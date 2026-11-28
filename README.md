@@ -3,6 +3,7 @@
 [![Last commit on main](https://img.shields.io/github/last-commit/Blooniverse/Blyss/main)](https://github.com/Blooniverse/Blyss/commits/main/)
 [![Build & test](https://github.com/Blooniverse/Blyss/actions/workflows/ci-dev-build-test.yml/badge.svg?branch=main&event=push)](https://github.com/Blooniverse/Blyss/actions/workflows/ci-dev-build-test.yml)
 [![CodeQL](https://github.com/Blooniverse/Blyss/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/Blooniverse/Blyss/actions/workflows/github-code-scanning/codeql)
+[![npm](https://img.shields.io/npm/v/@blooniverse/blyss)](https://www.npmjs.com/package/@blooniverse/blyss)
 
 Blyss is a lean, local-first SSG (static site generator) for Markdown++. Ships with a dependency-free Node.js server.
 
