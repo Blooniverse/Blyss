@@ -20,7 +20,7 @@
     "json-ld",
     "structured-data",
     "sitemap"
-],
+  ],
   "homepage": "https://github.com/Blooniverse/Blyss#readme",
   "bugs": {
     "url": "https://github.com/Blooniverse/Blyss/issues"
