@@ -1,7 +1,7 @@
 # This workflow will do a clean installation of node dependencies, cache/restore them, build the source code and run tests across different versions of node
 # For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
 
-name: Node.js build & test CI workflow
+name: CI > Node.js build & test
 
 # Runs for a pull request to main: when it is opened or reopened and when its branch gets new commits ("synchronize").
 # Runs for main after every push to it, the merge of a pull request or a commit made directly on main, unless only
