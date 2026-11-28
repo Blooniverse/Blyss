@@ -16,10 +16,10 @@
     "myst",
     "latex",
     "mathml",
-    "mermaid",
+    "mermaid-diagrams",
     "json-ld",
     "structured-data",
-    "sitemap"
+    "xml-sitemap"
   ],
   "homepage": "https://github.com/Blooniverse/Blyss#readme",
   "bugs": {
