@@ -1,6 +1,6 @@
 {
   "name": "@blooniverse/blyss",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "description": "Blyss is a lean, local-first Markdown++ SSG (static site generator), paired with a dependency-free Node.js server.",
   "keywords": [
     "static-site-generator",
