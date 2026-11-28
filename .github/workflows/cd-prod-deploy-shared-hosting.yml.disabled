@@ -1,6 +1,6 @@
 # Historical example.
 # Chk settings, esp. `rsync --delete`.
-name: Build and deploy Blyss to a shared hosting environment
+name: CI/CD > Build and deploy Blyss to a shared hosting environment
 
 on:
   push:
