@@ -27,9 +27,36 @@ const kinds = ["attention", "caution", "danger", "error", "hint", "important", "
 const refuse = ({ name, file }, option, value, requirement) =>
   new BlyssError(`Cannot build ${file}: its {${name}} directive cannot use ${option} ${JSON.stringify(value)}, which must be ${requirement}.`);
 
-// A directive has only the options that Blyss knows: any other stops the build rather than be ignored, so that a
-// page never lacks what its text asks for.
-function assertOptions({ name, options, file }, known) {
+// The options that MyST (https://mystmd.org) gives a directive but Blyss does not use, so that a text written for
+// MyST builds: Blyss ignores them and the build warns once for each file, directive and option.
+const myst = {
+  callout: ["icon", "enumerated", "numbered", "enumerator", "number"],
+  image: ["class", "height", "h", "w", "title", "enumerated", "numbered", "enumerator", "number"],
+  figure: ["class", "figclass", "height", "h", "w", "figwidth", "kind", "placeholder", "no-subfigures", "no-subfig",
+    "no-subfigure", "remove-input", "remove-output", "enumerator", "number"],
+  math: ["class", "enumerator", "number", "typst"]
+};
+const ignored = new Map();
+
+// The options that the build has ignored since it last asked, each as { file, message }, as blyss check reports them.
+export function takeIgnoredOptions() {
+  const notices = [...ignored.values()];
+  ignored.clear();
+  return notices;
+}
+
+// A directive has only the options that Blyss knows or that it ignores as MyST's, which it removes so that they
+// change nothing: any other, such as a misspelt one, stops the build rather than be ignored, so that a page never
+// lacks what its text asks for.
+function assertOptions({ name, options, file }, known, ignores = []) {
+  for (const option of Object.keys(options).filter(option => ignores.includes(option))) {
+    ignored.set(`${file}\n${name}\n${option}`,
+      { file, message: `Its {${name}} directive has the MyST option "${option}", which Blyss ignores.` });
+    delete options[option];
+  }
+  // Options between two lines of --- can hold a list or a group of fields, but an option that Blyss uses is a text.
+  const [nested, value] = Object.entries(options).find(([, value]) => typeof value !== "string") ?? [];
+  if (nested !== undefined) throw refuse({ name, file }, nested, value, "a text on the line of the option");
   const unknown = Object.keys(options).find(option => !known.includes(option));
   if (unknown === undefined) return;
   throw new BlyssError(`Cannot build ${file}: its {${name}} directive has the option "${unknown}", which Blyss does not know.\n` +
@@ -93,7 +120,7 @@ const words = (text, escaped = false) => ({ type: "text", raw: text, text, escap
 // click, and so does the option open, which tells whether it is open from the start.
 function admonition(directive, lexer) {
   const { name, argument, body, labels } = directive;
-  assertOptions(directive, ["class", "open", "label", "name"]);
+  assertOptions(directive, ["class", "open", "label", "name"], myst.callout);
   const ownKind = name !== "admonition";
   const open = flagOf(directive, "open");
   const classes = new Set(["admonition", ...(ownKind ? [name] : []), ...classesOf(directive), ...(open === undefined ? [] : ["dropdown"])]);
@@ -141,7 +168,7 @@ const urlOf = url => encodeURI(url).replace(/%25/g, "%");
 function picture(directive, lexer) {
   const { name, argument, options, body, file, labels } = directive;
   const figure = name === "figure";
-  assertOptions(directive, ["alt", "align", "width", "label", "name", ...(figure ? ["enumerated", "numbered"] : [])]);
+  assertOptions(directive, ["alt", "align", "width", "label", "name", ...(figure ? ["enumerated", "numbered"] : [])], myst[name]);
   if (!argument && !figure) {
     throw new BlyssError(`Cannot build ${file}: its {image} directive lacks the URL of its image, which follows its name, ` +
       "as in {image} /assets/img/harbour.jpg.");
@@ -189,7 +216,7 @@ function picturesOf({ url, tokens, file }) {
 // A formula on lines of its own, like one between $$ and $$ (see markdown.js).
 function math(directive) {
   const { argument, body, file } = directive;
-  assertOptions(directive, ["label", "name", "enumerated", "numbered"]);
+  assertOptions(directive, ["label", "name", "enumerated", "numbered"], myst.math);
   if (argument) {
     throw new BlyssError(`Cannot build ${file}: its {math} directive has ${JSON.stringify(argument)} after its name, ` +
       "but its formula stands on the lines below it.");
@@ -237,9 +264,6 @@ function partsOf(content, name, file) {
   let body = content;
   if (content.startsWith("---\n")) {
     ({ metadata: options, markdown: body } = readFrontMatter(content, file, `the options of its {${name}} directive`, "lack their"));
-    // A front matter can hold a list or a group of fields, but an option is a text.
-    const [nested, value] = Object.entries(options).find(([, value]) => typeof value !== "string") ?? [];
-    if (nested !== undefined) throw refuse({ name, file }, nested, value, "a text on the line of the option");
   } else {
     const lines = content.split("\n");
     let count = 0;

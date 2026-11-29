@@ -3,6 +3,7 @@ import { basename, extname, join, relative, sep } from "node:path";
 import { loadConfig } from "../config.js";
 import { BlyssError, BlyssErrors } from "../errors.js";
 import { dateAdvice, isDate } from "./dates.js";
+import { takeIgnoredOptions } from "./directives.js";
 import { loadComponents } from "./components.js";
 import { withBasePath } from "./html.js";
 import { createListRecords, parseTags, postsKey, tagKey, tagsKey, trailOf } from "./lists.js";
@@ -215,6 +216,8 @@ function assertUniqueTranslations(projectDir, records) {
 // of the files are gathered (see eachChecked), those of the files of the content first: a page of a faulty website
 // would show the faults of other files.
 export async function prepare(projectDir, configPath = './blyss.config.js', { drafts = false } = {}) {
+  // Options that an earlier build ignored, perhaps one that stopped, are not this build's.
+  takeIgnoredOptions();
   const loaded = await loadConfig(projectDir, configPath);
   assertSite(loaded);
   // The whole build uses the checked languages, which have every label and a default language, and the checked books.
@@ -281,13 +284,14 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
     });
     return { record, html: withBasePath(html, basePath) };
   }, { sequential: true });
-  return { config, content, records, pages, leftOut, components, translationIndex, publicDirectory, staticDirectory };
+  return { config, content, records, pages, leftOut, ignored: takeIgnoredOptions(), components, translationIndex, publicDirectory,
+    staticDirectory };
 }
 
 // With drafts, the build includes the pages, posts and docs that draft: true leaves out of every other build.
 export async function build(projectDir, configPath = './blyss.config.js', { drafts = false } = {}) {
   // Content is read, validated and rendered before the previous output is deleted.
-  const { config, records, pages, leftOut, components, translationIndex, publicDirectory, staticDirectory } =
+  const { config, records, pages, leftOut, ignored, components, translationIndex, publicDirectory, staticDirectory } =
     await prepare(projectDir, configPath, { drafts });
 
   // Without a static directory, there are no files to copy.
@@ -315,6 +319,7 @@ export async function build(projectDir, configPath = './blyss.config.js', { draf
   await writeFile(join(publicDirectory, 'sitemap.xml'), renderSitemap(sitemapRecords, translationIndex, config.site.defaultLanguage), 'utf8');
   console.log('Built /sitemap.xml');
   for (const file of leftOut) console.log(`Left out the draft ${file}`);
+  for (const { file, message } of ignored) console.log(`Warning: ${file}: ${message}`);
 
   const built = records.filter(record => record.draft).length;
   console.log(`Blyss built ${records.length} localized page(s)${built ? `, including ${built} draft(s)` : ''}.`);

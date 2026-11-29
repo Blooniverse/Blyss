@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1 — unreleased
+
+### Changes
+
+- **Options of MyST**: an option that MyST gives a directive but Blyss does
+  not use, such as `icon` of a callout, `height` of an image or `typst` of a
+  formula, no longer stops the build. Blyss ignores it, and `blyss build` and
+  `blyss check` warn of it once for each file, directive and option. An
+  option that neither knows, such as a misspelt one, still stops the build.
+
 ## 1.0.0 — 2026-11-28
 
 ### Breaking changes
