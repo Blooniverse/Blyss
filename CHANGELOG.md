@@ -1,16 +1,6 @@
 # Changelog
 
-## 1.0.1 — unreleased
-
-### Changes
-
-- **Options of MyST**: an option that MyST gives a directive but Blyss does
-  not use, such as `icon` of a callout, `height` of an image or `typst` of a
-  formula, no longer stops the build. Blyss ignores it, and `blyss build` and
-  `blyss check` warn of it once for each file, directive and option. An
-  option that neither knows, such as a misspelt one, still stops the build.
-
-## 1.0.0 — 2026-11-28
+## 1.0.0 — 2026-11-29
 
 ### Breaking changes
 
@@ -533,6 +523,11 @@
 
 ### Changes
 
+- **Options of MyST**: an option that MyST gives a directive but Blyss does
+  not use, such as `icon` of a callout, `height` of an image or `typst` of a
+  formula, no longer stops the build. Blyss ignores it, and `blyss build` and
+  `blyss check` warn of it once for each file, directive and option. An
+  option that neither knows, such as a misspelt one, still stops the build.
 - **Messages of the live demo**: plain words, without what the renderer or
   Mermaid report.
 - **Lists in the starter's book**: the docs list what they enumerate, such as
@@ -774,7 +769,7 @@
   the test files there, which coloured a truth value that a test compared as
   text, so that the test failed.
 
-## 0.5.0 — 2026-10-28
+## 0.9.1 — 2026-10-29
 
 ### Breaking changes
 
@@ -800,6 +795,6 @@
   control.
 - README updated with installation instructions and site-structure examples.
 
-## 0.4.0
+## 0.9.0
 
 Initial release.
