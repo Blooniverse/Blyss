@@ -8,7 +8,7 @@
 Blyss is a lean, local-first SSG (static site generator) for Markdown++. Ships with a dependency-free Node.js server.
 
 ↪︎ Multilingual sites with Markdown++ — featuring rich charts & diagrams, LaTeX maths, automatic references.
-- Technical & scientific: [MyST](https://mystmd.org/) subset!  
+- Technical & scientific: [MyST](https://mystmd.org/) directives and more!  
 
 ↪︎ Secure local control.
 - Creative: Authors co-design the visuals.
