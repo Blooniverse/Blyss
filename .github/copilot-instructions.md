@@ -27,13 +27,8 @@ Blyss is a lean multilingual (bilingual per default) SSG (static site generator)
 
 For every code change (apart from small edits, for instance an SVG file revision):
 
-1. Run node --check on all JavaScript files.
-2. Run npm run build (it renders starters/lean/ into public/).
-3. Validate generated JSON-LD by parsing it as JSON.
-4. Verify English and German routes.
-5. Verify the root 302 redirect.
-6. Verify a missing route returns 404.
-7. Check that recent posts are ordered by datePublished.
-8. Confirm that no generated template placeholders remain.
-9. Check that public/sitemap.xml lists every generated page except the 404 pages.
-10. Run npm test.
+1. Run node --check on all JavaScript files, including the browser scripts of starters/lean/.
+2. Run npm test. It builds starters/lean/ into public/, then its tests check the JSON-LD and its @graph, the English and German routes, the root 302 redirect, the 404 of a missing route, the order of recent posts by datePublished, that no template placeholders remain, and that public/sitemap.xml lists every page but the 404 pages.
+3. Run it as a user other than root: as root, the tests that need an unreadable file skip.
+
+A change to one of these guarantees comes with a test that checks it, rather than a step here.
