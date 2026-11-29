@@ -12,7 +12,7 @@ title: Warum Blyss
 - **Fußnoten**: `[^footnote]`
 - **Kompatibilität**: [Marktext.me](https://marktext.me), [Obsidian.md](https://obsidian.md) usw.
 
-#### Inhalte erstellen
+#### Inhalte
 - **3 Inhaltstypen**: Dokument, Seite, Beitrag.
     - Beliebig viele Bücher, jedes mit eigener Navigation.
     - `draft: true` im Front Matter.
@@ -24,7 +24,7 @@ title: Warum Blyss
 - **Mehrsprachig**: EN/DE sind die Voreinstellung und lassen sich erweitern.
 - **AIO und SEO**: Semantischer RDF-Graph (in JSON-LD) und eine klassische sitemap.xml.
 
-#### Lokale Kontrolle und Cybersicherheit
+#### Lokale Kontrolle und Sicherheit
 > [!IMPORTANT]
 > - **Local-first**: Volle Kontrolle für Entwickler und Autoren. Ideal für Git-basierte Workflows.
 > - **Cybersicherheit**:
@@ -33,4 +33,4 @@ title: Warum Blyss
 - **Bibliotheks-API**: `import { build, check, createContent } from "@blooniverse/blyss"`.
 - **Server**: Live-Vorschau und Checks. 
     - Änderungen werden live im Browser nachgeführt – automatisch.
-    - Inhaltsprüfung (samt Entwürfen) – mnit JSON-Berichten für Agenten und Skripte.
+    - Inhaltsprüfung (samt Entwürfen) – mit JSON-Berichten für Agenten und Skripte.
