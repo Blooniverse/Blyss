@@ -2554,12 +2554,36 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     }
   });
 
+  test("ignores an option that MyST gives a directive but Blyss does not use, and warns of it once for each file, directive and option", async () => {
+    const html = await page("en/pages/directives/index.html");
+    const myst = [["A note.", ":icon: false\nA note."], ["**Bold title**", ":icon: false\n**Bold title**"],
+      [":alt: A & B", ":alt: A & B\n:height: 2em\n:class: small"], ["align: center\n---", "align: center\nclass:\n  - small\n---"], ["{math}\n\\frac{1}{2}", "{math}\n:typst: 1/2\n\\frac{1}{2}"]]
+      .reduce((text, [search, replacement]) => {
+        assert.ok(text.includes(search), search);
+        return text.replace(search, replacement);
+      }, source);
+    const warnings = [["note", "icon"], ["image", "height"], ["image", "class"], ["figure", "class"], ["math", "typst"]]
+      .map(([name, option]) => `Its {${name}} directive has the MyST option "${option}", which Blyss ignores.`);
+    await writeFile(join(site, file), myst);
+    try {
+      const result = run(["build"], site);
+      assert.equal(result.status, 0, result.stderr);
+      assert.deepEqual(result.stdout.split("\n").filter(line => line.startsWith("Warning: ")), warnings.map(message => `Warning: ${file}: ${message}`));
+      assert.equal(await page("en/pages/directives/index.html"), html);
+      const check = run(["check", "--json"], site);
+      assert.equal(check.status, 0, check.stderr);
+      assert.deepEqual(JSON.parse(check.stdout).warnings.filter(warning => warning.file === file), warnings.map(message => ({ file, message })));
+    } finally {
+      await writeFile(join(site, file), source);
+    }
+  });
+
   test("refuses an option that it does not know, a value that an option cannot have and a directive that lacks its image or its formula, and keeps the previous output", async () => {
     const options = "; a line of text that starts like an option follows an empty line\\.\\n$";
     for (const [search, replacement, message] of [
-      ["A note.", ":icon: false\nA note.", 'its \\{note\\} directive has the option "icon", which Blyss does not know\\.\\n' +
+      ["A note.", ":icon: false\n:iconn: false\nA note.", 'its \\{note\\} directive has the option "iconn", which Blyss does not know\\.\\n' +
         `A \\{note\\} directive can have "class", "open", "label" and "name"${options}`],
-      [":alt: A & B", ":height: 2em", 'its \\{image\\} directive has the option "height", which Blyss does not know\\.\\n' +
+      [":width: 300", ":widht: 300", 'its \\{image\\} directive has the option "widht", which Blyss does not know\\.\\n' +
         `A \\{image\\} directive can have "alt", "align", "width", "label" and "name"${options}`],
       ["{image} /assets/img/my logo.svg", "{image}", "its \\{image\\} directive lacks the URL of its image, which follows its name, as in \\{image\\} /assets/img/harbour\\.jpg\\.\\n$"],
       [":align: right", ":align: right\n\nA text.", "its \\{image\\} directive has a text, which an image does not show\\.\\n" +
@@ -2568,6 +2592,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
       ["width: 50%", "width: half", 'its \\{figure\\} directive cannot use width "half", which must be a number, alone or with a unit of CSS, ' +
         'such as "50%", "300px" or "300"\\.\\n$'],
       ["align: center\n---", "align: center", "the options of its \\{figure\\} directive lack their closing ---\\.\\n$"],
+      ["align: center\n---", "align:\n  - center\n---", 'its \\{figure\\} directive cannot use align \\["center"\\], which must be a text on the line of the option\\.\\n$'],
       ["{math}\n\\frac{1}{2}", "{math} x\n\\frac{1}{2}", 'its \\{math\\} directive has "x" after its name, but its formula stands on the lines below it\\.\\n$'],
       ["{math}\n\\frac{1}{2}\n", "{math}\n", "its \\{math\\} directive has no formula\\.\\n$"],
       // A formula without dollar signs is refused without the advice on dollar signs.

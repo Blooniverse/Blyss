@@ -50,8 +50,9 @@ export async function check(projectDir, configPath = "./blyss.config.js") {
     const errors = (error.errors ?? [error]).map(locate);
     return { ok: false, errors, warnings: [], pages: 0, drafts: [], translations: [] };
   }
-  const { config, content, records } = prepared;
+  const { config, content, records, ignored } = prepared;
   const { warnings, translations } = warningsOf(projectDir, content, config.site.languages, config.books);
+  warnings.push(...ignored);
   const drafts = content.filter(record => record.draft).map(record => relative(projectDir, record.sourceFile));
   return { ok: true, errors: [], warnings, pages: records.length, drafts, translations };
 }
