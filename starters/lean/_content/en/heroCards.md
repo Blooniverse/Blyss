@@ -4,8 +4,8 @@ title: Why Blyss
 
 
 #### Markdown++
+- **Data visualisation**: Extensive charting — via [Flowchart.js](https://flowchart.js.org/), [Mermaid](https://mermaid.js.org/), even [Vega-Lite](https://vega.github.io/vega-lite/).
 - **Formulae**: LaTeX in Markdown to MathML in HTML — via [Temml.org](https://temml.org/).
-- **Diagrams**: Extensive charting — via [Flowchart.js](https://flowchart.js.org/), [Mermaid](https://mermaid.js.org/), even [Vega-Lite](https://vega.github.io/vega-lite/).
 - **Callouts & figures**: Admonitions, images and figures as [MyST](https://mystmd.org/) directives, plus GitHub alerts.
 - **Labels, numbers & references**: Numbered figures and formulae, and references that fill in their own text.
 - **Code highlighting**: Supports nearly 200 languages — via [Highlight.js](https://highlightjs.org/).
@@ -32,4 +32,6 @@ title: Why Blyss
 >     - 0 (ZERO) dependencies in the Node.js server!
 >     - 3 (THREE) dependencies in the SSG engine: `highlight.js`, `marked`, `temml` (nor any further dependencies)!
 - **Library API**: `import { build, check, createContent } from "@blooniverse/blyss"`.
-- **Live preview & checks**: Rebuild and reload on changes; check content including drafts, with JSON reports for agents and scripts.
+- **Server**: Live preview & checks: 
+    - Rebuild and reload on changes – automatically.
+    - Content checks including drafts – with JSON reports for agents and scripts.
