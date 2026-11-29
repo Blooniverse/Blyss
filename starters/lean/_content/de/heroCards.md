@@ -3,8 +3,8 @@ title: Warum Blyss
 ---
 
 #### Markdown++
+- **Datenvisualisierung**: Umfangreiche Diagramme – mit [Flowchart.js](https://flowchart.js.org/), [Mermaid](https://mermaid.js.org/) und sogar [Vega-Lite](https://vega.github.io/vega-lite/).
 - **Formeln**: LaTeX in Markdown wird zu MathML in HTML – mit [Temml.org](https://temml.org/).
-- **Diagramme**: Umfangreiche Diagramme – mit [Flowchart.js](https://flowchart.js.org/), [Mermaid](https://mermaid.js.org/) und sogar [Vega-Lite](https://vega.github.io/vega-lite/).
 - **Hinweise und Abbildungen**: Hinweise, Bilder und Abbildungen als [MyST](https://mystmd.org/)-Direktiven sowie GitHub Alerts.
 - **Labels, Nummern und Referenzen**: Nummerierte Abbildungen und Formeln sowie Referenzen, die ihren Text selbst ergänzen.
 - **Syntaxhervorhebung**: Unterstützt fast 200 Sprachen – mit [Highlight.js](https://highlightjs.org/).
@@ -31,4 +31,6 @@ title: Warum Blyss
 >     - 0 (NULL) Abhängigkeiten im Node.js-Server!
 >     - 3 (DREI) Abhängigkeiten in der SSG-Engine: `highlight.js`, `marked`, `temml` (und keine weiteren Abhängigkeiten)!
 - **Bibliotheks-API**: `import { build, check, createContent } from "@blooniverse/blyss"`.
-- **Live-Vorschau und Prüfungen**: Bei Änderungen neu bauen und neu laden; Inhalte samt Entwürfen prüfen, mit JSON-Berichten für Agenten und Skripte.
+- **Server**: Live-Vorschau und Checks. 
+    - Änderungen werden live im Browser nachgeführt – automatisch.
+    - Inhaltsprüfung (samt Entwürfen) – mnit JSON-Berichten für Agenten und Skripte.
