@@ -54,6 +54,9 @@ function assertOptions({ name, options, file }, known, ignores = []) {
       { file, message: `Its {${name}} directive has the MyST option "${option}", which Blyss ignores.` });
     delete options[option];
   }
+  // Options between two lines of --- can hold a list or a group of fields, but an option that Blyss uses is a text.
+  const [nested, value] = Object.entries(options).find(([, value]) => typeof value !== "string") ?? [];
+  if (nested !== undefined) throw refuse({ name, file }, nested, value, "a text on the line of the option");
   const unknown = Object.keys(options).find(option => !known.includes(option));
   if (unknown === undefined) return;
   throw new BlyssError(`Cannot build ${file}: its {${name}} directive has the option "${unknown}", which Blyss does not know.\n` +
@@ -261,9 +264,6 @@ function partsOf(content, name, file) {
   let body = content;
   if (content.startsWith("---\n")) {
     ({ metadata: options, markdown: body } = readFrontMatter(content, file, `the options of its {${name}} directive`, "lack their"));
-    // A front matter can hold a list or a group of fields, but an option is a text.
-    const [nested, value] = Object.entries(options).find(([, value]) => typeof value !== "string") ?? [];
-    if (nested !== undefined) throw refuse({ name, file }, nested, value, "a text on the line of the option");
   } else {
     const lines = content.split("\n");
     let count = 0;

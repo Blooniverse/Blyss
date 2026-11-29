@@ -2557,12 +2557,12 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
   test("ignores an option that MyST gives a directive but Blyss does not use, and warns of it once for each file, directive and option", async () => {
     const html = await page("en/pages/directives/index.html");
     const myst = [["A note.", ":icon: false\nA note."], ["**Bold title**", ":icon: false\n**Bold title**"],
-      [":alt: A & B", ":alt: A & B\n:height: 2em\n:class: small"], ["{math}\n\\frac{1}{2}", "{math}\n:typst: 1/2\n\\frac{1}{2}"]]
+      [":alt: A & B", ":alt: A & B\n:height: 2em\n:class: small"], ["align: center\n---", "align: center\nclass:\n  - small\n---"], ["{math}\n\\frac{1}{2}", "{math}\n:typst: 1/2\n\\frac{1}{2}"]]
       .reduce((text, [search, replacement]) => {
         assert.ok(text.includes(search), search);
         return text.replace(search, replacement);
       }, source);
-    const warnings = [["note", "icon"], ["image", "height"], ["image", "class"], ["math", "typst"]]
+    const warnings = [["note", "icon"], ["image", "height"], ["image", "class"], ["figure", "class"], ["math", "typst"]]
       .map(([name, option]) => `Its {${name}} directive has the MyST option "${option}", which Blyss ignores.`);
     await writeFile(join(site, file), myst);
     try {
@@ -2592,6 +2592,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
       ["width: 50%", "width: half", 'its \\{figure\\} directive cannot use width "half", which must be a number, alone or with a unit of CSS, ' +
         'such as "50%", "300px" or "300"\\.\\n$'],
       ["align: center\n---", "align: center", "the options of its \\{figure\\} directive lack their closing ---\\.\\n$"],
+      ["align: center\n---", "align:\n  - center\n---", 'its \\{figure\\} directive cannot use align \\["center"\\], which must be a text on the line of the option\\.\\n$'],
       ["{math}\n\\frac{1}{2}", "{math} x\n\\frac{1}{2}", 'its \\{math\\} directive has "x" after its name, but its formula stands on the lines below it\\.\\n$'],
       ["{math}\n\\frac{1}{2}\n", "{math}\n", "its \\{math\\} directive has no formula\\.\\n$"],
       // A formula without dollar signs is refused without the advice on dollar signs.
