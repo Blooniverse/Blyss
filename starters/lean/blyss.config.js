@@ -187,10 +187,10 @@ export default {
   // is not used, and overlay.showOn still applies.
   synchroniseHeroOverlay: false,
 
-  // 9. Components: the settings of the components in components/<name>/, whose texts are in
-  // _content/<language>/components/<name>.md. They apply wherever a template or the Markdown of a page shows a
-  // component by its name. A block gives a single one settings and a text of its own, as those of hero.md and of
-  // overlay.md do for the hero and the overlay. Each duration is a time in ms or s. The diagrams and the live demo
+  // 9. Components: the default settings of the components in components/<name>/, whose texts are in
+  // _content/<language>/components/<name>.md. Every instance of a component, in a template or in the Markdown of a
+  // page, starts from them; a block overrides any of them, and the text, for that one instance alone, as those of
+  // hero.md and of overlay.md do for the hero and the overlay. Each duration is a time in ms or s. The diagrams and the live demo
   // follow below.
   components: {
     // The slider runs through the whole numbers from start to end. Each step marks a value on the way and has a
