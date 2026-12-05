@@ -18,7 +18,7 @@ A name that starts with `.` or `_` is left out: such a file or directory of a co
 A component gets its values and is shown as follows:
 
 - `_content/<language>/components/<name>.md` supplies localized front matter and Markdown.
-- `components.<name>` in `blyss.config.js` supplies settings.
+- `components.<name>` in `blyss.config.js` supplies the default settings, which a block overrides for one occurrence.
 - A template can use `{{<name>}}`.
 - A paragraph containing only that placeholder in a page, post or doc displays the component; a block gives one occurrence its own values.
 - Components can appear several times on one page.

@@ -13,7 +13,7 @@ Eine Komponente liegt in `components/<name>/`; ihr Name beginnt mit einem latein
 - `<name>.data.js`: optional; sie prüft Einstellungen und bereitet Werte vor.
 - Weitere Dateien wie CSS und Browser-JavaScript: Sie werden unter `/components/<name>/` veröffentlicht; die Vorlage bindet sie selbst ein.
 - `_content/<Sprache>/components/<name>.md`: optional die sprachabhängigen Texte.
-- `components.<name>` in `blyss.config.js`: die globalen Einstellungen.
+- `components.<name>` in `blyss.config.js`: die Standardeinstellungen, die ein Block für ein einzelnes Vorkommen überschreibt.
 
 Ein Name, der mit `.` oder `_` beginnt, bleibt außen vor: Eine solche Datei oder ein solches Verzeichnis einer Komponente wird nicht veröffentlicht, wo immer es im Verzeichnis der Komponente liegt, und ein solches Verzeichnis in `components/` ist keine Komponente. Verwenden Sie diese Namen für alles, was der Browser nicht braucht: ein Modul, das eine Datendatei importiert, etwa `_helpers.js` neben ihr oder in `components/_shared/` für mehrere Komponenten, oder Notizen wie `_README.md`.
 
