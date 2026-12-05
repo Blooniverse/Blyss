@@ -11,7 +11,8 @@ import { forServer, tellServer } from "../src/server/watch.js";
 
 const [command, ...args] = process.argv.slice(2);
 const projectDir = process.cwd();
-const usage = `Usage: blyss init [directory]  copy the starter into a new or empty directory
+const usage = `Usage: blyss init [--starter <name|path>] [directory]
+                               copy a starter, by default lean, into a new or empty directory
        blyss new <page|post|doc> [--book <name>] [--lang <key>] [--slug <slug>] [--key <translationKey>] "<title>"
                                create a draft with a valid front matter; --book chooses the book of a doc
        blyss check [--json]    check the website with its drafts without writing anything
@@ -60,7 +61,7 @@ function parseArgs(args, { options = {}, switches = [], positional = 0 }) {
 
 const text = value => (value.trim() ? value : undefined);
 const commands = {
-  init: { positional: 1 },
+  init: { positional: 1, options: { "--starter": ["starter", text] } },
   new: { positional: 2, options: { "--book": ["book", text], "--lang": ["language", text], "--slug": ["slug", text], "--key": ["translationKey", text] } },
   check: { switches: ["--json"] },
   build: { switches: ["--drafts"] },
@@ -89,7 +90,7 @@ if ([command, ...args].some(arg => arg === "--help" || arg === "-h")) {
 } else if (parsed.problem) {
   refuse(parsed.problem);
 } else if (command === "init") {
-  init(projectDir, parsed.rest[0]).catch(error => fail("Init", error));
+  init(projectDir, parsed.rest[0], parsed.options).catch(error => fail("Init", error));
 } else if (command === "new") {
   const [kind, title] = parsed.rest;
   createContent(projectDir, { kind, title, ...parsed.options })
