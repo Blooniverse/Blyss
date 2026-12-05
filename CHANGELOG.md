@@ -16,6 +16,11 @@
   file in `static/` and works as before; to let the build write it, delete
   the file and add `hosting: ["azureStaticWebApps"]`.
 
+### Changes
+
+- **Renderer**: in the browser, code in nginx is highlighted too, beside
+  the languages that highlight.js calls common.
+
 ## 1.0.0 — 2026-11-29
 
 ### Breaking changes

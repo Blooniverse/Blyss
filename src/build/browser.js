@@ -35,12 +35,15 @@ const withoutSourceMap = source => source.replace(/\n\/\/# sourceMappingURL=\S+\
 // A CommonJS module of highlight.js as an expression of its value.
 const commonJs = source => `(module => {\n${source}\nreturn module.exports;\n})({ exports: {} })`;
 
-// highlight.js for the browser, as one module: its core and the languages that it calls common, such as JavaScript,
-// HTML, CSS, Bash, JSON, YAML and Markdown. The build knows every language of highlight.js; in the browser, code in
-// another language stays plain.
+// highlight.js for the browser, as one module: its core, the languages that it calls common, such as JavaScript,
+// HTML, CSS, Bash, JSON, YAML and Markdown, and those of moreLanguages, which the starter's texts use. The build knows
+// every language of highlight.js; in the browser, code in another language stays plain.
+const moreLanguages = ["nginx"];
+
 async function highlighter(directory) {
   const read = file => readFile(join(directory, "lib", file), "utf8");
-  const names = [...(await read("common.js")).matchAll(/registerLanguage\('([^']+)'/g)].map(match => match[1]);
+  const common = [...(await read("common.js")).matchAll(/registerLanguage\('([^']+)'/g)].map(match => match[1]);
+  const names = [...new Set([...common, ...moreLanguages])];
   const languages = await Promise.all(names.map(async name =>
     `hljs.registerLanguage(${JSON.stringify(name)}, ${commonJs(await read(join("languages", `${name}.js`)))});`));
   return `const hljs = ${commonJs(await read("core.js"))};\n${languages.join("\n")}\nexport default hljs;\n`;

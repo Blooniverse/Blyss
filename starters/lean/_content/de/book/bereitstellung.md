@@ -49,7 +49,7 @@ Der Starter nennt `"azureStaticWebApps"`. Eine gleichnamige Datei in `static/` s
 
 Andere Hosts halten diese Einstellungen außerhalb der Website, wo Blyss sie nicht schreiben kann. Auf einem eigenen Server mit nginx etwa:
 
-```text
+```nginx
 location = / { return 302 /en/; }
 error_page 404 /404.html;
 ```
