@@ -375,6 +375,7 @@ describe("blyss init", () => {
     await writeFile(join(cwd, "folder", "blyss.config.js"), "export default {};\n");
     await mkdir(join(cwd, "linked"));
     await symlink(join(cwd, "theme", "blyss.config.js"), join(cwd, "linked", "blyss.config.js"));
+    await symlink(join(cwd, "theme"), join(cwd, "alias"));
     for (const [args, message] of [
       [["init", "--starter", "dark", "site"], 'Cannot use --starter "dark": Blyss bundles the starters "lean".\n'],
       [["init", "--starter", "./nowhere", "site"], "Cannot use --starter ./nowhere: it does not exist.\n"],
@@ -382,13 +383,16 @@ describe("blyss init", () => {
       [["init", "--starter", ".", "site"], "Cannot use --starter .: it has no blyss.config.js.\n"],
       [["init", "--starter", "./folder", "site"], "Cannot use --starter ./folder: its package.json is a directory.\n"],
       [["init", "--starter", "./linked", "site"], "Cannot use --starter ./linked: it has no blyss.config.js.\n"],
-      [["init", "--starter", "./theme", join("theme", "site")], `Cannot initialize ${join(cwd, "theme", "site")}: it lies in its starter, ${join(cwd, "theme")}.\n`]
+      [["init", "--starter", "./theme", join("theme", "site")], `Cannot initialize ${join(cwd, "theme", "site")}: it lies in its starter, ${join(cwd, "theme")}.\n`],
+      [["init", "--starter", "./theme", join("theme", "..copy")], `Cannot initialize ${join(cwd, "theme", "..copy")}: it lies in its starter, ${join(cwd, "theme")}.\n`],
+      [["init", "--starter", "./theme", join("alias", "site")], `Cannot initialize ${join(cwd, "alias", "site")}: it lies in its starter, ${join(cwd, "theme")}.\n`],
+      [["init", "--starter", "./alias", join("theme", "site")], `Cannot initialize ${join(cwd, "theme", "site")}: it lies in its starter, ${join(cwd, "alias")}.\n`]
     ]) {
       const result = run(args, cwd);
       assert.equal(result.status, 1, args.join(" "));
       assert.ok(result.stderr.startsWith(message), result.stderr);
     }
-    assert.deepEqual((await readdir(cwd)).sort(), ["folder", "linked", "theme"]);
+    assert.deepEqual((await readdir(cwd)).sort(), ["alias", "folder", "linked", "theme"]);
     assert.deepEqual(await readdir(join(cwd, "theme")), ["blyss.config.js"]);
   });
 

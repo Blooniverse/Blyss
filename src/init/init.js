@@ -1,5 +1,5 @@
 import { constants } from "node:fs";
-import { copyFile, lstat, mkdir, readdir, readFile, rm, rmdir, stat, writeFile } from "node:fs/promises";
+import { copyFile, lstat, mkdir, readdir, readFile, realpath, rm, rmdir, stat, writeFile } from "node:fs/promises";
 import { builtinModules } from "node:module";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -137,6 +137,24 @@ function successMessage(cwd, destination, directory, starter) {
   return `Created ${from} in ${destination}.\n\nNext steps:\n${steps.map(step => `  ${step}`).join("\n")}`;
 }
 
+// The path with its links resolved; for a path not yet there, that of its nearest existing ancestor and the rest.
+async function canonical(path) {
+  const rest = [];
+  for (let current = path; ; current = dirname(current)) {
+    try {
+      return join(await realpath(current), ...rest);
+    } catch (error) {
+      if ((error.code !== "ENOENT" && error.code !== "ENOTDIR") || dirname(current) === current) throw error;
+      rest.unshift(basename(current));
+    }
+  }
+}
+
+function isWithin(parent, path) {
+  const inside = relative(parent, path);
+  return !inside || (inside !== ".." && !inside.startsWith(`..${sep}`) && !isAbsolute(inside));
+}
+
 // options.starter names a bundled starter, lean by default, or the path of a starter of your own.
 export async function init(projectDir, directory = ".", options = {}) {
   const cwd = resolve(projectDir);
@@ -145,8 +163,7 @@ export async function init(projectDir, directory = ".", options = {}) {
   let starter;
   try {
     starter = await starterOf(cwd, options.starter);
-    const inside = relative(starter.directory, destination);
-    if (!inside || (!inside.startsWith("..") && !isAbsolute(inside))) {
+    if (isWithin(await canonical(starter.directory), await canonical(destination))) {
       throw new BlyssError(`Cannot initialize ${destination}: it lies in its starter, ${starter.directory}.\nChoose a directory outside the starter.`);
     }
     const exists = await destinationExists(destination);
