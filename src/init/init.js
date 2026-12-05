@@ -1,5 +1,5 @@
 import { constants } from "node:fs";
-import { copyFile, mkdir, readdir, readFile, rm, rmdir, stat, writeFile } from "node:fs/promises";
+import { copyFile, lstat, mkdir, readdir, readFile, rm, rmdir, stat, writeFile } from "node:fs/promises";
 import { builtinModules } from "node:module";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,9 +7,12 @@ import { BlyssError } from "../errors.js";
 import { isSystemFile } from "../build/paths.js";
 
 const packageRoot = fileURLToPath(new URL("../../", import.meta.url));
-const starterDirectory = join(packageRoot, "starters", "lean");
-// npm never publishes files named .gitignore, so the starter stores them without the leading dot.
+const startersDirectory = join(packageRoot, "starters");
+const defaultStarter = "lean";
+// npm never publishes files named .gitignore, so a bundled starter stores them without the leading dot.
 const renamedFiles = new Map([["gitignore", ".gitignore"]]);
+// A starter of your own may be a website in use: its repository, its packages and its output stay behind.
+const skippedTopLevel = new Set([".git", "node_modules", "public"]);
 const validNamePart = /^[a-z0-9][a-z0-9._-]*$/;
 const reservedNames = new Set([...builtinModules, "node_modules", "favicon.ico"]);
 
@@ -26,9 +29,35 @@ function packageNameFor(destination) {
   return reservedNames.has(normalized) ? `${normalized}-website` : normalized;
 }
 
-async function renderPackageJson(destination) {
+// The starter: one bundled with Blyss by its name, such as lean, or a directory of your own by its path, which has a
+// separator or starts with a dot, as in ./my-starter.
+async function starterOf(cwd, starter = defaultStarter) {
+  const own = starter.includes("/") || starter.includes(sep) || starter.startsWith(".") || isAbsolute(starter);
+  if (!own) {
+    const names = (await readdir(startersDirectory, { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name);
+    if (!names.includes(starter)) {
+      throw new BlyssError(`Cannot use --starter ${JSON.stringify(starter)}: Blyss bundles the starters ${names.map(name => JSON.stringify(name)).join(", ")}.\n` +
+        "A starter of your own is a directory, given by its path, such as ./my-starter.");
+    }
+    return { directory: join(startersDirectory, starter), name: starter, bundled: true };
+  }
+  const directory = resolve(cwd, starter);
+  const info = await stat(directory).catch(error => {
+    if (error.code === "ENOENT") return undefined;
+    throw error;
+  });
+  const problem = !info ? "it does not exist" : !info.isDirectory() ? "it is not a directory"
+    : !(await lstat(join(directory, "blyss.config.js")).then(file => file.isFile(), () => false)) ? "it has no blyss.config.js"
+    : await lstat(join(directory, "package.json")).then(file => file.isDirectory(), () => false) ? "its package.json is a directory" : "";
+  if (problem) throw new BlyssError(`Cannot use --starter ${starter}: ${problem}.\nA starter is a Blyss website, with its blyss.config.js.`);
+  return { directory, name: starter, bundled: false };
+}
+
+// A starter without a package.json of its own, as a file, gets that of the default starter.
+async function renderPackageJson(starter, entries, destination) {
+  const own = entries.some(entry => entry.target === "package.json" && entry.source && !entry.isDirectory);
   const [template, blyss] = await Promise.all([
-    readFile(join(starterDirectory, "package.json"), "utf8"),
+    readFile(join(own ? starter.directory : join(startersDirectory, defaultStarter), "package.json"), "utf8"),
     readFile(join(packageRoot, "package.json"), "utf8").then(JSON.parse)
   ]);
   const values = {
@@ -42,16 +71,27 @@ async function renderPackageJson(destination) {
   });
 }
 
-async function readStarter() {
-  const entries = await readdir(starterDirectory, { recursive: true, withFileTypes: true });
-  return entries
-    .filter(entry => entry.isDirectory() || (entry.isFile() && !isSystemFile(entry.name)))
-    .map(entry => ({
-      source: join(entry.parentPath, entry.name),
-      target: join(relative(starterDirectory, entry.parentPath), renamedFiles.get(entry.name) ?? entry.name),
-      isDirectory: entry.isDirectory()
-    }))
-    .sort((left, right) => left.target.split(sep).length - right.target.split(sep).length);
+// Links are neither copied nor followed: a starter of your own could lead with them anywhere. The walk is its own,
+// because a recursive readdir follows links to directories on some versions of Node.js.
+async function readStarter(starter) {
+  const files = [];
+  const visit = async (directory, target) => {
+    for (const entry of await readdir(directory, { withFileTypes: true })) {
+      if (!target && !starter.bundled && skippedTopLevel.has(entry.name)) continue;
+      const source = join(directory, entry.name);
+      if (entry.isDirectory()) {
+        files.push({ source, target: join(target, entry.name), isDirectory: true });
+        await visit(source, join(target, entry.name));
+      } else if (entry.isFile() && !isSystemFile(entry.name)) {
+        files.push({ source, target: join(target, (starter.bundled && renamedFiles.get(entry.name)) || entry.name), isDirectory: false });
+      }
+    }
+  };
+  await visit(starter.directory, "");
+  files.sort((left, right) => left.target.split(sep).length - right.target.split(sep).length);
+  // A package.json that the starter lacks is written all the same.
+  if (!files.some(entry => entry.target === "package.json" && !entry.isDirectory)) files.push({ source: undefined, target: "package.json", isDirectory: false });
+  return files;
 }
 
 // A directory that holds nothing but .git, as after git init or after cloning an empty repository, counts as empty:
@@ -87,22 +127,31 @@ async function removeCreated(created) {
   }
 }
 
-function successMessage(cwd, destination, directory) {
+function successMessage(cwd, destination, directory, starter) {
   const steps = ["npm install", "npm run build", "npm start"];
   if (destination !== cwd) {
     const location = isAbsolute(directory) ? destination : relative(cwd, destination);
     steps.unshift(`cd ${/\s/.test(location) ? `"${location}"` : location}`);
   }
-  return `Created a lean Blyss website in ${destination}.\n\nNext steps:\n${steps.map(step => `  ${step}`).join("\n")}`;
+  const from = starter.bundled ? `a ${starter.name} Blyss website` : `a Blyss website from ${starter.directory}`;
+  return `Created ${from} in ${destination}.\n\nNext steps:\n${steps.map(step => `  ${step}`).join("\n")}`;
 }
 
-export async function init(projectDir, directory = ".") {
+// options.starter names a bundled starter, lean by default, or the path of a starter of your own.
+export async function init(projectDir, directory = ".", options = {}) {
   const cwd = resolve(projectDir);
   const destination = resolve(cwd, directory);
   const created = [];
+  let starter;
   try {
+    starter = await starterOf(cwd, options.starter);
+    const inside = relative(starter.directory, destination);
+    if (!inside || (!inside.startsWith("..") && !isAbsolute(inside))) {
+      throw new BlyssError(`Cannot initialize ${destination}: it lies in its starter, ${starter.directory}.\nChoose a directory outside the starter.`);
+    }
     const exists = await destinationExists(destination);
-    const [entries, packageJson] = await Promise.all([readStarter(), renderPackageJson(destination)]);
+    const entries = await readStarter(starter);
+    const packageJson = await renderPackageJson(starter, entries, destination);
     if (!exists) {
       // mkdir returns the first directory it created; record it and every directory below it.
       const first = await mkdir(destination, { recursive: true });
@@ -123,5 +172,5 @@ export async function init(projectDir, directory = ".") {
     if (error instanceof BlyssError || !error?.syscall) throw error;
     throw new BlyssError(`Cannot initialize ${destination}:\n  ${error.message}`, { cause: error });
   }
-  console.log(successMessage(cwd, destination, directory));
+  console.log(successMessage(cwd, destination, directory, starter));
 }
