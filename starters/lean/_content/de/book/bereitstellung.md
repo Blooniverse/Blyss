@@ -30,6 +30,32 @@ Kontrollieren Sie URLs und strukturierte Daten nach dem Build.
 
 Komponenten liegen unter `/components/`.
 
+## Dateien der Hosts
+
+`hosting` in `blyss.config.js` nennt die Hosts, für die der Build eine Konfigurationsdatei schreibt. Jede Datei leitet `/` weiter und beantwortet unbekannte URLs wie oben beschrieben; sie folgt dabei von selbst `site.defaultLanguage` und dem Pfad von `site.baseUrl`:
+
+| Wert | Datei in `public/` | Host |
+|---|---|---|
+| `"azureStaticWebApps"` | `staticwebapp.config.json` | Azure Static Web Apps |
+| `"apache"` | `.htaccess` | Apache, wie ihn das meiste Shared Webhosting betreibt |
+| `"netlify"` | `_redirects` | Netlify |
+| `"cloudflarePages"` | `_redirects` | Cloudflare Pages |
+
+```js
+hosting: ["azureStaticWebApps", "apache"],
+```
+
+Der Starter nennt `"azureStaticWebApps"`. Eine gleichnamige Datei oder Verknüpfung in `static/` stoppt den Build, damit keine Datei unbemerkt die andere ersetzt: Löschen Sie sie, oder entfernen Sie ihren Host aus `hosting`.
+
+Andere Hosts halten diese Einstellungen außerhalb der Website, wo Blyss sie nicht schreiben kann. Auf einem eigenen Server mit nginx etwa:
+
+```nginx
+location = / { return 302 /en/; }
+error_page 404 /404.html;
+```
+
+Firebase Hosting nimmt einen Eintrag `redirects` in seiner `firebase.json` und liefert `404.html` von selbst aus; AWS Amplify nimmt eine Weiterleitung in seiner Konsole, Amazon CloudFront eine CloudFront Function für `/`.
+
 ## Unterhalb eines Pfads
 
 Eine Website kann unterhalb eines Pfads ihrer Domain liegen, wie eine GitHub-Pages-Projektseite unter `https://user.github.io/repository/`. Setzen Sie `site.baseUrl` auf diese URL samt Pfad:
@@ -45,6 +71,7 @@ Inhalte, Vorlagen und Komponenten bleiben, wie sie sind: Schreiben Sie Links und
 - Steht eine URL an anderer Stelle, etwa in einem Inline-Skript oder einem `data-`-Attribut, schreiben Sie in einer Vorlage oder in der Vorlage einer Komponente `{{basePath}}` davor: Das ist der Pfad, hier `/repository`, und leer bei einer Website an der Wurzel ihrer Domain.
 - Ein Stylesheet verweist mit relativen URLs auf seine Dateien, etwa `url(../img/logo.svg)`.
 - Die Diagramme des Starters ergänzen den Pfad ihrer Bibliotheken in `static/` selbst.
+- Für Apache laden Sie `public/` in das Verzeichnis des Pfads hoch; `.htaccess` prüft den Pfad. Azure Static Web Apps, Netlify und Cloudflare Pages liefern `public/` an der Wurzel einer eigenen Domain aus, hinter einem Proxy, der den Pfad ergänzt: Ihre Dateien prüfen `/` und `/404.html` ohne ihn und leiten den Browser auf den Pfad weiter.
 
 ## GitHub Pages
 
@@ -83,7 +110,7 @@ jobs:
 
 ## Azure Static Web Apps
 
-`static/staticwebapp.config.json` richtet die Weiterleitung nach `/en/` und die 404-Antwort für [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/configuration) ein. Ändern Sie das Ziel, wenn Sie `site.defaultLanguage` ändern, ebenso im folgenden Workflow.
+Mit `"azureStaticWebApps"` in [`hosting`](#dateien-der-hosts) schreibt der Build `staticwebapp.config.json`, das die Weiterleitung zur Standardsprache und die 404-Antwort für [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/configuration) einrichtet. Ändern Sie bei einer neuen Standardsprache auch das Ziel im folgenden Workflow.
 
 Der Azure-Builddienst stellt möglicherweise kein Node.js 24 oder neuer bereit. Erstellen Sie die Website stattdessen in GitHub Actions und laden Sie `public/` mit `skip_app_build: true` hoch. Azure verlangt beim Upload eine `index.html`; der Workflow ergänzt dafür eine Datei, die die Weiterleitung auf `/` vor Besuchenden verbirgt:
 

@@ -28,6 +28,32 @@ Deploy `public/`, not the source directories. Blyss does not generate `public/in
 
 Component files are published below `/components/`.
 
+### Files of the hosts
+
+`hosting` in `blyss.config.js` lists the hosts that the build writes a configuration file for. Each file redirects `/` and answers missing routes as above, and follows `site.defaultLanguage` and the path of `site.baseUrl` by itself:
+
+| Value | File in `public/` | Host |
+|---|---|---|
+| `"azureStaticWebApps"` | `staticwebapp.config.json` | Azure Static Web Apps |
+| `"apache"` | `.htaccess` | Apache, as most shared web hosting runs it |
+| `"netlify"` | `_redirects` | Netlify |
+| `"cloudflarePages"` | `_redirects` | Cloudflare Pages |
+
+```js
+hosting: ["azureStaticWebApps", "apache"],
+```
+
+The starter lists `"azureStaticWebApps"`. A file or link of the same name in `static/` stops the build, so that no file replaces the other unnoticed: delete it, or remove its host from `hosting`.
+
+Other hosts keep these settings outside the website, where Blyss cannot write them. On a server of your own with nginx, for example:
+
+```nginx
+location = / { return 302 /en/; }
+error_page 404 /404.html;
+```
+
+Firebase Hosting takes a `redirects` entry in its `firebase.json` and serves `404.html` by itself; AWS Amplify takes a redirect in its console, and Amazon CloudFront a CloudFront Function for `/`.
+
 ### Below a path
 
 A website can lie below a path of its domain, as a GitHub Pages project site does at `https://user.github.io/repository/`. Set `site.baseUrl` to that URL, path included:
@@ -43,6 +69,7 @@ The content, the templates and the components stay as they are: write links and 
 - Where a URL stands elsewhere, as in an inline script or a `data-` attribute, write `{{basePath}}` before it, in a template or in the template of a component: it is the path, here `/repository`, and empty for a website at the root of its domain.
 - A stylesheet refers to its files with relative URLs, such as `url(../img/logo.svg)`.
 - The starter's diagrams add the path to their libraries in `static/` themselves.
+- For Apache, upload `public/` into the directory of the path; `.htaccess` matches the path. Azure Static Web Apps, Netlify and Cloudflare Pages serve `public/` at the root of a domain of their own, behind a proxy that adds the path: their files match `/` and `/404.html` without it and redirect the browser to the path.
 
 ### GitHub Pages
 
@@ -81,7 +108,7 @@ jobs:
 
 ### Azure Static Web Apps
 
-The starter's `static/staticwebapp.config.json` configures the redirect to `/en/` and the 404 response for Azure Static Web Apps. If the default language changes, update that redirect and any deployment workflow.
+With `"azureStaticWebApps"` in [`hosting`](#files-of-the-hosts), the build writes `staticwebapp.config.json`, which configures the redirect to the default language and the 404 response for Azure Static Web Apps.
 
 Azure's build service may not provide Node.js 24 or newer. Build in GitHub Actions and upload `public/` with `skip_app_build: true`:
 
