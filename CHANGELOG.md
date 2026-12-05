@@ -18,6 +18,13 @@
   file in `static/` and works as before; to let the build write it, delete
   the file and add `hosting: ["azureStaticWebApps"]`.
 
+- **Starters**: `blyss init --starter <name|path>` copies a starter bundled
+  with Blyss by its name, `lean` by default, or a directory of your own that
+  has a `blyss.config.js`, such as a website with its own theme, without its
+  `.git/`, `node_modules/`, `public/` and links. Without a `package.json`, it
+  gets that of the lean starter. The library's `init` takes the same as
+  `{ starter }`. The book explains how to adapt, replace or switch a theme.
+
 ### Changes
 
 - **Renderer**: in the browser, code in nginx is highlighted too, beside

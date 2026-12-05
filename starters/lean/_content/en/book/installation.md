@@ -26,6 +26,7 @@ Open `http://localhost:3000`. To add Blyss to an existing website instead, run `
 - If copying fails, it removes only what it created.
 - It names the package after the directory and depends on the running Blyss version.
 - It does not install dependencies, initialize Git, build, serve or use the network.
+- `--starter <name>` copies another starter bundled with Blyss; today that is only `lean`, the default. `--starter <path>`, such as `./my-site`, copies a directory of your own that has a `blyss.config.js`, such as a website with [a theme of your own](/en/book/templates/#your-own-theme). Its `.git/`, `node_modules/`, `public/` and links stay behind; without a `package.json` file, it gets that of the lean starter. The new website must lie outside it.
 
 ## Commands
 

@@ -56,6 +56,15 @@ The starter passes them, like `{{kind}}`, through body attributes and CSS variab
 
 A placeholder that its template cannot fill, such as a misspelt one, stops the build with a message that names the template. A fragment that only some languages have is empty in the others.
 
+## Your own theme
+
+Blyss has no theme of its own: the lean theme is the files that `blyss init` copied from the starter into the website, `templates/`, the stylesheets, fonts and images in `static/assets/`, and `components/`. They belong to the website, and no update of Blyss changes them. The texts in `_content/` stay as they are with any theme.
+
+- **Adapt it**: change these files.
+- **Replace it**: put templates, stylesheets and components of your own in their place, with the placeholders above.
+- **Keep several**: point `directories.templates`, `directories.static` and `directories.components` in `blyss.config.js` to the directories of a theme, such as `themes/dark/templates`; changing the three paths switches the theme.
+- **Start from it**: `blyss init --starter <path>` copies a website of your own, with its theme, into a new website, as `blyss init` copies the lean starter. See [Commands](/en/book/installation/#commands).
+
 ## Top bar and fonts
 
 The sticky top bar in `document.html` holds:

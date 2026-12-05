@@ -219,7 +219,7 @@ describe("blyss", () => {
     for (const args of [["--help"], ["-h"], ["build", "--help"]]) {
       const result = run(args, sandbox);
       assert.equal(result.status, 0, args.join(" "));
-      assert.match(result.stdout, /^Usage: blyss init \[directory\] .+\n {7}blyss new .+\n {31}\S.+\n {7}blyss check .+\n {7}blyss build .+\n {7}blyss serve .+\n {31}\S.+\n {7}blyss --help .+\n {7}blyss --version .+\n$/);
+      assert.match(result.stdout, /^Usage: blyss init \[--starter <name\|path>\] \[directory\]\n {31}\S.+\n {7}blyss new .+\n {31}\S.+\n {7}blyss check .+\n {7}blyss build .+\n {7}blyss serve .+\n {31}\S.+\n {7}blyss --help .+\n {7}blyss --version .+\n$/);
       assert.equal(result.stderr, "");
     }
     for (const flag of ["--version", "-v"]) {
@@ -236,7 +236,7 @@ describe("blyss", () => {
       [["serve", "--port", "http"], 'Cannot use --port "http".'], [["serve", "--hostbind", " "], 'Cannot use --hostbind " ".']]) {
       const result = run(args, cwd);
       assert.equal(result.status, 1, args.join(" "));
-      assert.ok(result.stderr.startsWith(`${problem}\nUsage: blyss init [directory] `), result.stderr);
+      assert.ok(result.stderr.startsWith(`${problem}\nUsage: blyss init [--starter <name|path>] [directory]\n`), result.stderr);
       assert.equal(result.stdout, "");
     }
     assert.deepEqual(await readdir(cwd), []);
@@ -330,9 +330,78 @@ describe("blyss init", () => {
     for (const args of [["init", "--force"], ["init", "one", "two"]]) {
       const result = run(args, cwd);
       assert.equal(result.status, 1);
-      assert.match(result.stderr, /^Unexpected argument: (--force|two)\nUsage: blyss init \[directory\]/);
+      assert.match(result.stderr, /^Unexpected argument: (--force|two)\nUsage: blyss init \[--starter/);
     }
     assert.deepEqual(await readdir(cwd), []);
+  });
+
+  test("copies a bundled starter by its name and a starter of your own by its path", async () => {
+    const cwd = await emptyDirectory("starters");
+    const lean = run(["init", "--starter", "lean", "lean"], cwd);
+    assert.equal(lean.status, 0, lean.stderr);
+    assert.match(lean.stdout, /^Created a lean Blyss website in /);
+    assert.deepEqual(await listFiles(join(cwd, "lean")), await starterFiles());
+
+    // A website in use as a starter: its repository, packages, output and links stay behind, and it gets a package.json.
+    const own = join(cwd, "own");
+    await cp(join(cwd, "lean"), own, { recursive: true });
+    await rm(join(own, "package.json"));
+    for (const file of [join(".git", "HEAD"), join("node_modules", "x", "index.js"), join("public", "index.html")]) {
+      await mkdir(dirname(join(own, file)), { recursive: true });
+      await writeFile(join(own, file), "");
+    }
+    // Links stay behind, and the walk does not follow them: the package.json behind one is not read either.
+    const outside = join(cwd, "outside");
+    await mkdir(outside);
+    await writeFile(join(outside, "package.json"), '{ "name": "outside" }\n');
+    await symlink(join(cwd, "lean", "blyss.config.js"), join(own, "static", "link.js"));
+    await symlink(outside, join(own, "static", "linked"), "dir");
+    await symlink(cwd, join(own, "_content", "up"), "dir");
+    await symlink(join(outside, "package.json"), join(own, "package.json"));
+    const result = run(["init", "--starter", "./own", "copy"], cwd);
+    assert.equal(result.status, 0, result.stderr);
+    assert.ok(result.stdout.startsWith(`Created a Blyss website from ${own} in `), result.stdout);
+    assert.deepEqual(await listFiles(join(cwd, "copy")), await starterFiles());
+    const sitePackage = JSON.parse(await readFile(join(cwd, "copy", "package.json"), "utf8"));
+    assert.equal(sitePackage.name, "copy");
+    assert.equal(sitePackage.dependencies["@blooniverse/blyss"], `^${blyss.version}`);
+
+    // Its own package.json keeps the markers that Blyss does not know and gets those that it does.
+    await rm(join(own, "package.json"));
+    await writeFile(join(own, "package.json"), '{ "name": "__SITE_PACKAGE_NAME__", "scripts": { "tag": "echo __BUILD_TAG__" } }\n');
+    const tagged = run(["init", "--starter", "./own", "tagged"], cwd);
+    assert.equal(tagged.status, 0, tagged.stderr);
+    assert.deepEqual(JSON.parse(await readFile(join(cwd, "tagged", "package.json"), "utf8")),
+      { name: "tagged", scripts: { tag: "echo __BUILD_TAG__" } });
+  });
+
+  test("refuses a starter that it does not bundle, a directory without blyss.config.js and a destination in its starter", async () => {
+    const cwd = await emptyDirectory("wrong-starters");
+    await mkdir(join(cwd, "theme"));
+    await writeFile(join(cwd, "theme", "blyss.config.js"), "export default {};\n");
+    await mkdir(join(cwd, "folder", "package.json"), { recursive: true });
+    await writeFile(join(cwd, "folder", "blyss.config.js"), "export default {};\n");
+    await mkdir(join(cwd, "linked"));
+    await symlink(join(cwd, "theme", "blyss.config.js"), join(cwd, "linked", "blyss.config.js"));
+    await symlink(join(cwd, "theme"), join(cwd, "alias"));
+    for (const [args, message] of [
+      [["init", "--starter", "dark", "site"], 'Cannot use --starter "dark": Blyss bundles the starters "lean".\n'],
+      [["init", "--starter", "./nowhere", "site"], "Cannot use --starter ./nowhere: it does not exist.\n"],
+      [["init", "--starter", "./theme/blyss.config.js", "site"], "Cannot use --starter ./theme/blyss.config.js: it is not a directory.\n"],
+      [["init", "--starter", ".", "site"], "Cannot use --starter .: it has no blyss.config.js.\n"],
+      [["init", "--starter", "./folder", "site"], "Cannot use --starter ./folder: its package.json is a directory.\n"],
+      [["init", "--starter", "./linked", "site"], "Cannot use --starter ./linked: it has no blyss.config.js.\n"],
+      [["init", "--starter", "./theme", join("theme", "site")], `Cannot initialize ${join(cwd, "theme", "site")}: it lies in its starter, ${join(cwd, "theme")}.\n`],
+      [["init", "--starter", "./theme", join("theme", "..copy")], `Cannot initialize ${join(cwd, "theme", "..copy")}: it lies in its starter, ${join(cwd, "theme")}.\n`],
+      [["init", "--starter", "./theme", join("alias", "site")], `Cannot initialize ${join(cwd, "alias", "site")}: it lies in its starter, ${join(cwd, "theme")}.\n`],
+      [["init", "--starter", "./alias", join("theme", "site")], `Cannot initialize ${join(cwd, "theme", "site")}: it lies in its starter, ${join(cwd, "alias")}.\n`]
+    ]) {
+      const result = run(args, cwd);
+      assert.equal(result.status, 1, args.join(" "));
+      assert.ok(result.stderr.startsWith(message), result.stderr);
+    }
+    assert.deepEqual((await readdir(cwd)).sort(), ["alias", "folder", "linked", "theme"]);
+    assert.deepEqual(await readdir(join(cwd, "theme")), ["blyss.config.js"]);
   });
 
   test("derives npm-compatible package names from the directory", async () => {

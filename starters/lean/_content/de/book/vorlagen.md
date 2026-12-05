@@ -56,6 +56,15 @@ Die Startervorlage übergibt sie, wie `{{kind}}`, über `data-*`-Attribute und C
 
 Ein Platzhalter, den seine Vorlage nicht füllen kann, etwa ein falsch geschriebener, stoppt den Build mit einer Meldung, die die Vorlage nennt. Ein Fragment, das nur manche Sprachen haben, ist in den anderen leer.
 
+## Eigenes Theme
+
+Blyss hat kein eigenes Theme: Das Lean-Theme sind die Dateien, die `blyss init` aus dem Starter in die Website kopiert hat, `templates/`, die Stylesheets, Schriften und Bilder in `static/assets/` und `components/`. Sie gehören der Website, und kein Update von Blyss ändert sie. Die Texte in `_content/` bleiben mit jedem Theme, wie sie sind.
+
+- **Anpassen**: Ändern Sie diese Dateien.
+- **Ersetzen**: Legen Sie eigene Vorlagen, Stylesheets und Komponenten an ihre Stelle, mit den Platzhaltern oben.
+- **Mehrere behalten**: Lassen Sie `directories.templates`, `directories.static` und `directories.components` in `blyss.config.js` auf die Verzeichnisse eines Themes zeigen, etwa `themes/dunkel/templates`; die drei Pfade wechseln das Theme.
+- **Davon ausgehen**: `blyss init --starter <pfad>` kopiert eine eigene Website samt Theme in eine neue Website, so wie `blyss init` den Lean-Starter kopiert. Siehe [Befehle](/de/book/installation/#befehle).
+
 ## Hero und Overlay
 
 `{{hero}}` und `{{overlay}}` fügen `hero.html` und `overlay.html`, die Vorlagen der beiden Bereiche, in `document.html` ein:

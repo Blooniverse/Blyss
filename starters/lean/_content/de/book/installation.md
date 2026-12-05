@@ -74,6 +74,7 @@ Die Befehle nehmen diese Argumente entgegen:
 - Ein fehlendes Verzeichnis wird angelegt, ein vorhandenes muss leer sein; ein Verzeichnis, das nur `.git` enthält, gilt als leer, sodass `git init` vorausgehen darf.
 - Es überschreibt nie vorhandene Dateien und bietet kein `--force`; bei einem Kopierfehler entfernt es nur selbst angelegte Dateien und Verzeichnisse.
 - Es installiert keine Pakete, initialisiert kein Git, erstellt oder startet die Website nicht und verwendet selbst kein Netzwerk. `npx` und `npm install` können hingegen Pakete herunterladen.
+- `--starter <name>` kopiert einen anderen mit Blyss gebündelten Starter; derzeit gibt es nur `lean`, den Standard. `--starter <pfad>`, etwa `./meine-website`, kopiert ein eigenes Verzeichnis mit einer `blyss.config.js`, etwa eine Website mit [eigenem Theme](/de/book/vorlagen/#eigenes-theme). Ihre Verzeichnisse `.git/`, `node_modules/` und `public/` und Verknüpfungen bleiben zurück; ohne `package.json` erhält sie die des Lean-Starters. Die neue Website muss außerhalb davon liegen.
 - Die erzeugte `package.json` trägt den Namen des Verzeichnisses, hängt von der ausgeführten Blyss-Version ab und bietet `npm run build`, `npm run build:drafts`, `npm run check`, `npm run dev` und `npm start`.
 
 Ohne `blyss.config.js` brechen `build` und `serve` ab und empfehlen `init`. `serve` erstellt die Website nicht: Fehlt `public/`, meldet der Server das und beantwortet jede Anfrage mit „404 Not Found“.

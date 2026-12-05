@@ -33,7 +33,7 @@ Blyss is a lean, local-first SSG (static site generator) for Markdown++. Ships w
     - In-browser content editing via: [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/).
 - **AI co-authoring**: Human and agent turns as attributed, dated `{contribution}` blocks.
     - `AGENTS.md` and `_authoring/` in the starter.
-- **Themeable**: Blyss comes with a lean starter.
+- **Themeable**: Own templates, styles and components; a lean starter included — see [your own theme](starters/lean/_content/en/book/templates.md#your-own-theme).
 - **Composable**: Markdown components and their fragments can be used anywhere.
 - **Configurable**: Via blyss.config.js and component Markdown.
 - **Multilingual**: EN/DE are defaults — they can be extended.
@@ -122,6 +122,7 @@ These are examples, not a sequence to run. After creating and installing a websi
 
 ```bash
 npx @blooniverse/blyss init my-site          # copy the starter
+npx @blooniverse/blyss init --starter ./site my-site  # copy a website of your own instead
 npx blyss new post --lang en "A title"       # create a draft page, post or doc
 npx blyss check                              # check content, including drafts; also: npm run check
 npx blyss check --json                       # report results as JSON
