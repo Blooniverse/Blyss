@@ -97,7 +97,7 @@ A new website is best started with `blyss init` (see Quick start above), which c
 
 To add Blyss to an existing website instead, that website must already contain the files of a Blyss website, as `blyss init` creates them. Next to its `package.json`, it has:
 
-- `blyss.config.js`, the settings;
+- `blyss.config.js`, the settings, incl. the web host's configuration (eg Azure SWA);
 - `_content/`, the pages, posts, docs and texts;
 - `templates/` and `components/`, the layout;
 - `static/`, the images, stylesheets and other files copied unchanged.
