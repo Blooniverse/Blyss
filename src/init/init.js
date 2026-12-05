@@ -66,7 +66,11 @@ async function renderPackageJson(starter, entries, destination) {
     SUPPORTED_NODE_RANGE: blyss.engines.node
   };
   return template.replace(/__([A-Z][A-Z_]*)__/g, (token, key) => {
-    if (typeof values[key] !== "string") throw new Error(`The starter contains an unknown token: ${token}`);
+    if (typeof values[key] !== "string") {
+      // A starter of your own may use such markers for itself, as in a script; only Blyss's own template must know each.
+      if (own && !starter.bundled) return token;
+      throw new Error(`The starter contains an unknown token: ${token}`);
+    }
     return JSON.stringify(values[key]).slice(1, -1);
   });
 }

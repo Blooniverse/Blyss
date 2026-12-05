@@ -365,6 +365,14 @@ describe("blyss init", () => {
     const sitePackage = JSON.parse(await readFile(join(cwd, "copy", "package.json"), "utf8"));
     assert.equal(sitePackage.name, "copy");
     assert.equal(sitePackage.dependencies["@blooniverse/blyss"], `^${blyss.version}`);
+
+    // Its own package.json keeps the markers that Blyss does not know and gets those that it does.
+    await rm(join(own, "package.json"));
+    await writeFile(join(own, "package.json"), '{ "name": "__SITE_PACKAGE_NAME__", "scripts": { "tag": "echo __BUILD_TAG__" } }\n');
+    const tagged = run(["init", "--starter", "./own", "tagged"], cwd);
+    assert.equal(tagged.status, 0, tagged.stderr);
+    assert.deepEqual(JSON.parse(await readFile(join(cwd, "tagged", "package.json"), "utf8")),
+      { name: "tagged", scripts: { tag: "echo __BUILD_TAG__" } });
   });
 
   test("refuses a starter that it does not bundle, a directory without blyss.config.js and a destination in its starter", async () => {
