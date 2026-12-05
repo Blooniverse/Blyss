@@ -33,4 +33,6 @@ For every code change (apart from small edits, for instance an SVG file revision
 
 3. Run it as a user other than root: as root, the tests that need an unreadable file skip.
 
+4. Before pushing a non-trivial change, have a code-review sub-agent (where available) review the diff, and fix what it finds. Test a generated file that another program reads, such as .htaccess, against that program, for instance in Docker.
+
 A change to one of these guarantees comes with a test that checks it, rather than a step here.
