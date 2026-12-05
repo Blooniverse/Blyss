@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
+import { cp, lstat, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { basename, extname, join, relative, sep } from "node:path";
 import { loadConfig } from "../config.js";
 import { BlyssError, BlyssErrors } from "../errors.js";
@@ -229,9 +229,10 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   const mainNavigation = mainNavigationOf(config);
   const basePath = basePathOf(config);
   const hosted = hostingFiles(hostingOf(config), config.site.defaultLanguage, basePath);
-  // A file of a host in static/ would be replaced by the one that the build writes, or would replace it.
+  // A file of a host in static/ would be replaced by the one that the build writes, or would replace it; a link, even
+  // one to nothing, would let the build write where it leads.
   for (const name of Object.keys(hosted)) {
-    if (await stat(join(staticDirectory, name)).then(() => true, error => error.code === 'ENOENT' ? false : Promise.reject(error))) {
+    if (await lstat(join(staticDirectory, name)).then(() => true, error => error.code === 'ENOENT' ? false : Promise.reject(error))) {
       throw new BlyssError(`Cannot build with ${join(relative(projectDir, staticDirectory), name)}: hosting makes the build write ${name} ` +
         'from blyss.config.js.\nDelete the file, or remove its host from hosting.');
     }

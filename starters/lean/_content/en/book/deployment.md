@@ -43,7 +43,7 @@ Component files are published below `/components/`.
 hosting: ["azureStaticWebApps", "apache"],
 ```
 
-The starter lists `"azureStaticWebApps"`. A file of the same name in `static/` stops the build, so that no file replaces the other unnoticed: delete it, or remove its host from `hosting`.
+The starter lists `"azureStaticWebApps"`. A file or link of the same name in `static/` stops the build, so that no file replaces the other unnoticed: delete it, or remove its host from `hosting`.
 
 Other hosts keep these settings outside the website, where Blyss cannot write them. On a server of your own with nginx, for example:
 
@@ -69,6 +69,7 @@ The content, the templates and the components stay as they are: write links and 
 - Where a URL stands elsewhere, as in an inline script or a `data-` attribute, write `{{basePath}}` before it, in a template or in the template of a component: it is the path, here `/repository`, and empty for a website at the root of its domain.
 - A stylesheet refers to its files with relative URLs, such as `url(../img/logo.svg)`.
 - The starter's diagrams add the path to their libraries in `static/` themselves.
+- For Apache, upload `public/` into the directory of the path; `.htaccess` matches the path. Azure Static Web Apps, Netlify and Cloudflare Pages serve `public/` at the root of a domain of their own, behind a proxy that adds the path: their files match `/` and `/404.html` without it and redirect the browser to the path.
 
 ### GitHub Pages
 

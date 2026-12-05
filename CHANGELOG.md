@@ -10,7 +10,9 @@
   `staticwebapp.config.json`, `.htaccess` and `_redirects`. Each redirects `/`
   to the default language with HTTP 302 and answers a missing route with
   `/404.html`, and follows `site.defaultLanguage` and the path of
-  `site.baseUrl` by itself. A file of the same name in `static/` stops the
+  `site.baseUrl` by itself: below a path, `.htaccess` matches it, and the
+  others, whose hosts serve `public/` behind a proxy that adds the path,
+  redirect to it. A file or link of the same name in `static/` stops the
   build. The starter lists `"azureStaticWebApps"` instead of keeping
   `static/staticwebapp.config.json`. A website made with 1.0.0 keeps its
   file in `static/` and works as before; to let the build write it, delete

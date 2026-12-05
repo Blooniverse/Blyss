@@ -45,7 +45,7 @@ Komponenten liegen unter `/components/`.
 hosting: ["azureStaticWebApps", "apache"],
 ```
 
-Der Starter nennt `"azureStaticWebApps"`. Eine gleichnamige Datei in `static/` stoppt den Build, damit keine Datei unbemerkt die andere ersetzt: Löschen Sie sie, oder entfernen Sie ihren Host aus `hosting`.
+Der Starter nennt `"azureStaticWebApps"`. Eine gleichnamige Datei oder Verknüpfung in `static/` stoppt den Build, damit keine Datei unbemerkt die andere ersetzt: Löschen Sie sie, oder entfernen Sie ihren Host aus `hosting`.
 
 Andere Hosts halten diese Einstellungen außerhalb der Website, wo Blyss sie nicht schreiben kann. Auf einem eigenen Server mit nginx etwa:
 
@@ -71,6 +71,7 @@ Inhalte, Vorlagen und Komponenten bleiben, wie sie sind: Schreiben Sie Links und
 - Steht eine URL an anderer Stelle, etwa in einem Inline-Skript oder einem `data-`-Attribut, schreiben Sie in einer Vorlage oder in der Vorlage einer Komponente `{{basePath}}` davor: Das ist der Pfad, hier `/repository`, und leer bei einer Website an der Wurzel ihrer Domain.
 - Ein Stylesheet verweist mit relativen URLs auf seine Dateien, etwa `url(../img/logo.svg)`.
 - Die Diagramme des Starters ergänzen den Pfad ihrer Bibliotheken in `static/` selbst.
+- Für Apache laden Sie `public/` in das Verzeichnis des Pfads hoch; `.htaccess` prüft den Pfad. Azure Static Web Apps, Netlify und Cloudflare Pages liefern `public/` an der Wurzel einer eigenen Domain aus, hinter einem Proxy, der den Pfad ergänzt: Ihre Dateien prüfen `/` und `/404.html` ohne ihn und leiten den Browser auf den Pfad weiter.
 
 ## GitHub Pages
 
