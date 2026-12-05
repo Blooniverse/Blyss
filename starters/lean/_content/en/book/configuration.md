@@ -7,7 +7,7 @@ translationKey: book-configuration
 
 ## Configuration
 
-The comments in `blyss.config.js` describe the starter's site, pagination, books, main navigation, layout, hero, overlay, components, directories and server settings, including their values and defaults. Beyond them:
+The comments in `blyss.config.js` describe the starter's site, pagination, books, main navigation, layout, hero, overlay, components, directories, server and hosting settings, including their values and defaults. Beyond them:
 
 - Paths in `directories` are relative to the website root.
 - `pagination.pageSize` must be a positive whole number.
@@ -49,7 +49,7 @@ mainNavigation: [
 
 Two further settings concern the languages:
 
-- `site.defaultLanguage` selects the `/` redirect and `/404.html`; if omitted it is the first configured language. If you change the default, update the redirect in `static/staticwebapp.config.json` and your deployment workflow too.
+- `site.defaultLanguage` selects the `/` redirect and `/404.html`; if omitted it is the first configured language. The files of the hosts in [`hosting`](/en/book/deployment/#files-of-the-hosts) follow it; if you change the default, update any redirect in your deployment workflow too.
 - `site.languageSwitcher: false` hides the switcher but keeps `hreflang` alternates.
 
 ### Add or remove a language

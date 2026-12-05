@@ -13,6 +13,7 @@
 //   9. components              the settings of each component
 //  10. directories             the directories of the website
 //  11. server                  the address and port of the local server
+//  12. hosting                 the hosts that the build writes configuration files for
 export default {
   // 1. Site
   site: {
@@ -274,6 +275,12 @@ export default {
     hostBind: "127.0.0.1",
     // The port, unless --port or the environment variable PORT names another.
     fallbackPort: 3000
-  }
-  
+  },
+
+  // 12. Hosting: the build writes into public/ the files that make a host redirect / to the default language with
+  // HTTP 302 and answer a missing route with /404.html and HTTP 404, as blyss serve does. They follow
+  // site.defaultLanguage and the path of site.baseUrl by themselves. "azureStaticWebApps" writes
+  // staticwebapp.config.json, "apache" .htaccess, as most shared web hosting reads, "netlify" and "cloudflarePages"
+  // _redirects; list any of them, or none. _content/en/book/deployment.md tells how to configure other hosts.
+  hosting: ["azureStaticWebApps"]
 };

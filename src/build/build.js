@@ -5,6 +5,7 @@ import { BlyssError, BlyssErrors } from "../errors.js";
 import { dateAdvice, isDate } from "./dates.js";
 import { takeIgnoredOptions } from "./directives.js";
 import { loadComponents } from "./components.js";
+import { hostingFiles, hostingOf } from "./hosting.js";
 import { withBasePath } from "./html.js";
 import { createListRecords, parseTags, postsKey, tagKey, tagsKey, trailOf } from "./lists.js";
 import { renderFragments } from "./fragments.js";
@@ -227,6 +228,14 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   const layout = layoutOf(config);
   const mainNavigation = mainNavigationOf(config);
   const basePath = basePathOf(config);
+  const hosted = hostingFiles(hostingOf(config), config.site.defaultLanguage, basePath);
+  // A file of a host in static/ would be replaced by the one that the build writes, or would replace it.
+  for (const name of Object.keys(hosted)) {
+    if (await stat(join(staticDirectory, name)).then(() => true, error => error.code === 'ENOENT' ? false : Promise.reject(error))) {
+      throw new BlyssError(`Cannot build with ${join(relative(projectDir, staticDirectory), name)}: hosting makes the build write ${name} ` +
+        'from blyss.config.js.\nDelete the file, or remove its host from hosting.');
+    }
+  }
 
   const readOptionalTemplate = name => readFile(join(templatesDirectory, name), 'utf8').catch(error => {
     if (error.code === 'ENOENT') return undefined;
@@ -285,13 +294,13 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
     return { record, html: withBasePath(html, basePath) };
   }, { sequential: true });
   return { config, content, records, pages, leftOut, ignored: takeIgnoredOptions(), components, translationIndex, publicDirectory,
-    staticDirectory };
+    staticDirectory, hosted };
 }
 
 // With drafts, the build includes the pages, posts and docs that draft: true leaves out of every other build.
 export async function build(projectDir, configPath = './blyss.config.js', { drafts = false } = {}) {
   // Content is read, validated and rendered before the previous output is deleted.
-  const { config, records, pages, leftOut, ignored, components, translationIndex, publicDirectory, staticDirectory } =
+  const { config, records, pages, leftOut, ignored, components, translationIndex, publicDirectory, staticDirectory, hosted } =
     await prepare(projectDir, configPath, { drafts });
 
   // Without a static directory, there are no files to copy.
@@ -318,6 +327,10 @@ export async function build(projectDir, configPath = './blyss.config.js', { draf
   const sitemapRecords = records.filter(record => !record.notFound);
   await writeFile(join(publicDirectory, 'sitemap.xml'), renderSitemap(sitemapRecords, translationIndex, config.site.defaultLanguage), 'utf8');
   console.log('Built /sitemap.xml');
+  for (const [name, text] of Object.entries(hosted)) {
+    await writeFile(join(publicDirectory, name), text, 'utf8');
+    console.log(`Built /${name}`);
+  }
   for (const file of leftOut) console.log(`Left out the draft ${file}`);
   for (const { file, message } of ignored) console.log(`Warning: ${file}: ${message}`);
 
