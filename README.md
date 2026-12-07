@@ -34,7 +34,7 @@ Blyss is a lean, local-first SSG (static site generator) for Markdown++. Ships w
 - **AI co-authoring**: Human and agent turns as attributed, dated `{contribution}` blocks.
     - `AGENTS.md` and `_authoring/` in the starter.
 - **Themeable**: Own templates, styles and components; a lean starter included — see [your own theme](starters/lean/_content/en/book/templates.md#your-own-theme).
-- **Composable**: Markdown components as plug-ins – decoupled from the engine & transferable between websites.
+- **Composable**: Markdown components as plug-ins – engine-decoupled & transferable between websites.
 - **Configurable**: Via blyss.config.js and component Markdown.
 - **Multilingual**: EN/DE are defaults — they can be extended.
 - **AIO & SEO**: Semantic RDF graph (in JSON-LD), plus a classic sitemap.xml.
