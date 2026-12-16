@@ -5,6 +5,7 @@
 # - Commit the package-lock.json produced by npm install for npm ci.
 # - Use the deployment token secret that Azure created for the app: put its name in place of
 #   AZURE_STATIC_WEB_APPS_API_TOKEN, twice below, or add the token to the repository as a secret of that name.
+# - For Dependabot pull requests, also store the deployment token as a Dependabot secret with the same name.
 # - Delete a workflow that Azure committed for the app: this one replaces it.
 # - For another default language, change /en/ in the stub below.
 name: CI/CD > Azure Static Web Apps
