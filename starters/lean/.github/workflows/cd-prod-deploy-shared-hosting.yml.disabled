@@ -1,0 +1,68 @@
+# Builds the website with Node.js 24 or newer and copies public/ over SSH with rsync to shared web hosting, as the
+# book's doc "Deployment and SEO" describes. To enable this workflow, remove .disabled from its name, and:
+# - Add "apache" to hosting in blyss.config.js, so that the build writes .htaccess for Apache, which most shared web
+#   hosting runs.
+# - Commit the package-lock.json produced by npm install for npm ci.
+# - Add these secrets to the repository:
+#   SRV_SSH_PRIVATE_KEY  a private key without passphrase, whose public key the server authorizes
+#   SRV_SSH_KNOWN_HOSTS  the host keys of the server, as ssh-keyscan prints them
+#   SRV_SSH_USER         the user on the server
+#   SRV_SSH_HOST         the address of the server
+#   SRV_DEPLOY_PATH      the directory of the website on the server
+# - rsync --delete removes every file in SRV_DEPLOY_PATH that public/ lacks, such as another website or a cgi-bin/ of
+#   the host: give the website a directory of its own.
+name: CI/CD > Build and deploy the website to a shared hosting environment
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/* # Blyss requires Node.js 24 or newer
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static website
+        run: npm run build
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SRV_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SRV_SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Deploy generated website
+        run: |
+          # Without SRV_DEPLOY_PATH, rsync --delete would empty the root directory of the server.
+          if [ -z "${{ secrets.SRV_DEPLOY_PATH }}" ]; then
+            echo "::error::The secret SRV_DEPLOY_PATH is missing or empty."
+            exit 1
+          fi
+          rsync -az --delete \
+            ./public/ \
+            "${{ secrets.SRV_SSH_USER }}@${{ secrets.SRV_SSH_HOST }}:${{ secrets.SRV_DEPLOY_PATH }}/"

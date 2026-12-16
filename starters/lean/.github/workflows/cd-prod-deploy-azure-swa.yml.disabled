@@ -1,0 +1,86 @@
+# Builds the website with Node.js 24 or newer and uploads public/ to Azure Static Web Apps, as the book's doc
+# "Deployment and SEO" describes, and gives each pull request a preview environment until it is closed. Azure explains
+# the settings of its deploy action at https://learn.microsoft.com/azure/static-web-apps/build-configuration.
+# To enable this workflow, remove .disabled from its name, and:
+# - Commit the package-lock.json produced by npm install for npm ci.
+# - Use the deployment token secret that Azure created for the app: put its name in place of
+#   AZURE_STATIC_WEB_APPS_API_TOKEN, twice below, or add the token to the repository as a secret of that name.
+# - Delete a workflow that Azure committed for the app: this one replaces it.
+# - For another default language, change /en/ in the stub below.
+name: CI/CD > Azure Static Web Apps
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    branches:
+      - main
+
+jobs:
+  build_and_deploy_job:
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
+    runs-on: ubuntu-latest
+    name: Build and Deploy Job
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          lfs: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/* # Blyss requires Node.js 24 or newer
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build with Blyss
+        run: npm run build
+
+      # Azure requires this stub; the configured / redirect hides it.
+      - name: Add index.html stub
+        run: echo '<!doctype html><title>Redirecting</title><meta http-equiv="refresh" content="0; url=/en/">' > public/index.html
+
+      - name: Install OIDC Client from Core Package
+        run: npm install @actions/core@1.6.0 @actions/http-client
+
+      - name: Get Id Token
+        uses: actions/github-script@v9
+        id: idtoken
+        with:
+          script: |
+            const coredemo = require('@actions/core')
+            return await coredemo.getIDToken()
+          result-encoding: string
+
+      - name: Build And Deploy
+        id: builddeploy
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: "upload"
+          app_location: "public"
+          api_location: "api" # Azure Functions, if any
+          output_location: ""
+          skip_app_build: true
+          # The tag v1 of the action doesn't declare github_id_token: GitHub warns, but passes it to the action.
+          github_id_token: ${{ steps.idtoken.outputs.result }}
+
+  close_pull_request_job:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    name: Close Pull Request Job
+    steps:
+      - name: Close Pull Request
+        id: closepullrequest
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: "close"
