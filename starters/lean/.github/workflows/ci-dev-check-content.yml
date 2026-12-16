@@ -18,5 +18,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+          # npm install needs no package-lock.json, but the npm cache that setup-node turns on for a package.json
+          # whose packageManager is npm would fail without one.
+          package-manager-cache: false
       - run: npm install --no-audit --no-fund
       - run: npm run check
