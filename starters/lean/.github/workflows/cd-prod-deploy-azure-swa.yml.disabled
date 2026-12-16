@@ -18,6 +18,12 @@ on:
     branches:
       - main
 
+# One run at a time for main and for each pull request, so that an older upload can neither overwrite a newer one nor
+# recreate the preview environment of a closed pull request.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build_and_deploy_job:
     if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')

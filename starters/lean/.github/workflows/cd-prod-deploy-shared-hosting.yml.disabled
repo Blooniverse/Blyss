@@ -21,9 +21,10 @@ on:
 permissions:
   contents: read
 
+# A newer run waits for the running one: a cancelled rsync --delete would leave the website half deployed.
 concurrency:
   group: production
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -57,12 +58,17 @@ jobs:
           chmod 600 ~/.ssh/known_hosts
 
       - name: Deploy generated website
+        # Through env, a $ or a backtick in a secret stays literal; written into the script, Bash would expand it.
+        env:
+          SRV_SSH_USER: ${{ secrets.SRV_SSH_USER }}
+          SRV_SSH_HOST: ${{ secrets.SRV_SSH_HOST }}
+          SRV_DEPLOY_PATH: ${{ secrets.SRV_DEPLOY_PATH }}
         run: |
           # Without SRV_DEPLOY_PATH, rsync --delete would empty the root directory of the server.
-          if [ -z "${{ secrets.SRV_DEPLOY_PATH }}" ]; then
+          if [ -z "$SRV_DEPLOY_PATH" ]; then
             echo "::error::The secret SRV_DEPLOY_PATH is missing or empty."
             exit 1
           fi
           rsync -az --delete \
             ./public/ \
-            "${{ secrets.SRV_SSH_USER }}@${{ secrets.SRV_SSH_HOST }}:${{ secrets.SRV_DEPLOY_PATH }}/"
+            "$SRV_SSH_USER@$SRV_SSH_HOST:$SRV_DEPLOY_PATH/"
