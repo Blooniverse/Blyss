@@ -10,12 +10,14 @@ translationKey: book-installation
 Blyss requires Node.js 24 or newer. To create a website from the bundled lean starter:
 
 ```bash
-npx @blooniverse/blyss init my-site
+npx @blooniverse/blyss@latest init my-site
 cd my-site
 npm install
 npm run build
 npm start
 ```
+
+`@latest` makes `npx` fetch the newest release of Blyss, rather than run an older one that is installed in the current project or globally.
 
 Open `http://localhost:3000`. To add Blyss to an existing website instead, run `npm install @blooniverse/blyss`.
 
@@ -31,16 +33,16 @@ Open `http://localhost:3000`. To add Blyss to an existing website instead, run `
 ## Commands
 
 ```bash
-npx @blooniverse/blyss init [directory]  # copy the starter
-npm run build                            # blyss build: generate directories.public
-npm run build:drafts                     # blyss build --drafts: generate it with the drafts
-npm start                                # blyss serve: serve it on 127.0.0.1, port 3000
-npm run dev                              # blyss serve --watch --drafts: rebuild and reload on each change
-npm run check                            # blyss check: check everything without writing
-npx blyss new post "A title"             # create a draft: a page, a post or a doc
+npx @blooniverse/blyss@latest init [directory]  # copy the starter
+npm run build                                   # blyss build: generate directories.public
+npm run build:drafts                            # blyss build --drafts: generate it with the drafts
+npm start                                       # blyss serve: serve it on 127.0.0.1, port 3000
+npm run dev                                     # blyss serve --watch --drafts: rebuild and reload on each change
+npm run check                                   # blyss check: check everything without writing
+npx blyss new post "A title"                    # create a draft: a page, a post or a doc
 ```
 
-Run these commands from the website root, where `blyss.config.js` lives: they call the Blyss that `npm install` put into the website. For `init`, write the full name `npx @blooniverse/blyss`: outside such a website, `npx blyss` fetches an unrelated npm package named `blyss`.
+Run these commands from the website root, where `blyss.config.js` lives: they call the Blyss that `npm install` put into the website. For `init`, write the full name `npx @blooniverse/blyss@latest`: outside such a website, `npx blyss` fetches an unrelated npm package named `blyss`.
 
 The commands take these arguments:
 

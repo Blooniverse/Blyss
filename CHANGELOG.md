@@ -29,6 +29,10 @@
 
 - **Renderer**: in the browser, code in nginx is highlighted too, beside
   the languages that highlight.js calls common.
+- **Docs**: the README, the book and the starter's home page create a
+  website with `npx @blooniverse/blyss@latest init`, so that `npx` fetches
+  the newest release instead of running an older one that is installed in
+  the current project or globally.
 
 ## 1.0.0 — 2026-11-29
 

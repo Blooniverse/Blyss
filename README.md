@@ -81,14 +81,16 @@ Website            │
 ## Quick start (from scratch)
 Requirements: Node.js 24 or newer and npm.
 ```bash
-npx @blooniverse/blyss init my-site   # copy the bundled starter into my-site/
+npx @blooniverse/blyss@latest init my-site   # copy the bundled starter into my-site/
 cd my-site
-npm install                           # install Blyss into the new website
-npm run build                         # generate public/
-npm start                             # serve public/ on localhost:3000 - via `blyss serve`
+npm install                                  # install Blyss into the new website
+npm run build                                # generate public/
+npm start                                    # serve public/ on localhost:3000 - via `blyss serve`
 ```
 
 `blyss init` only copies files. Installing dependencies, building and serving are separate steps.
+
+`@latest` makes `npx` fetch the newest release, rather than run an older one that is installed in the current project or globally; the new website then depends on that version, as `^1.2.3` in its `package.json`.
 
 
 ## Installation
@@ -121,18 +123,18 @@ Then add the scripts `"build": "blyss build"` and `"start": "blyss serve"` to `p
 These are examples, not a sequence to run. After creating and installing a website as in Quick start, run the `npx blyss` commands from its root:
 
 ```bash
-npx @blooniverse/blyss init my-site          # copy the starter
-npx @blooniverse/blyss init --starter ./site my-site  # copy a website of your own instead
-npx blyss new post --lang en "A title"       # create a draft page, post or doc
-npx blyss check                              # check content, including drafts; also: npm run check
-npx blyss check --json                       # report results as JSON
-npx blyss build                              # generate public/; also: npm run build
-npx blyss build --drafts                     # include drafts; also: npm run build:drafts
-npx blyss serve                              # serve public/; also: npm start
-npx blyss serve --watch                      # rebuild and reload on changes
-npx blyss serve --watch --drafts             # include drafts; also: npm run dev
-npx blyss --help                             # list commands
-npx blyss --version                          # show the Blyss version
+npx @blooniverse/blyss@latest init my-site  # copy the starter
+npx @blooniverse/blyss@latest init --starter ./site my-site  # copy a website of your own instead
+npx blyss new post --lang en "A title"      # create a draft page, post or doc
+npx blyss check                             # check content, including drafts; also: npm run check
+npx blyss check --json                      # report results as JSON
+npx blyss build                             # generate public/; also: npm run build
+npx blyss build --drafts                    # include drafts; also: npm run build:drafts
+npx blyss serve                             # serve public/; also: npm start
+npx blyss serve --watch                     # rebuild and reload on changes
+npx blyss serve --watch --drafts            # include drafts; also: npm run dev
+npx blyss --help                            # list commands
+npx blyss --version                         # show the Blyss version
 ```
 
 The `npm` scripts shown are included in the starter.
