@@ -21,10 +21,12 @@ on:
 permissions:
   contents: read
 
-# A newer run waits for the running one: a cancelled rsync --delete would leave the website half deployed.
+# The runs take turns, and each gets its turn: a cancelled rsync --delete would leave the website half deployed, and
+# as GitHub may start the runs in another order than their pushes, an older run must not replace the newest one.
 concurrency:
   group: production
   cancel-in-progress: false
+  queue: max
 
 jobs:
   deploy:
@@ -33,8 +35,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
-        with:
-          ref: main
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -62,6 +62,7 @@ jobs:
       - name: Deploy generated website
         # Through env, a $ or a backtick in a secret stays literal; written into the script, Bash would expand it.
         env:
+          GH_TOKEN: ${{ github.token }}
           SRV_SSH_USER: ${{ secrets.SRV_SSH_USER }}
           SRV_SSH_HOST: ${{ secrets.SRV_SSH_HOST }}
           SRV_DEPLOY_PATH: ${{ secrets.SRV_DEPLOY_PATH }}
@@ -70,6 +71,14 @@ jobs:
           if [ -z "$SRV_DEPLOY_PATH" ]; then
             echo "::error::The secret SRV_DEPLOY_PATH is missing or empty."
             exit 1
+          fi
+          # Only the newest commit of main is deployed: a run that starts after a newer push, or the re-run of an
+          # older run, deploys nothing, so that it cannot roll the website back. To restore an earlier version,
+          # revert the later commits on main.
+          newest="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)"
+          if [ "$newest" != "$GITHUB_SHA" ]; then
+            echo "::notice::Not deployed: $GITHUB_REF_NAME has moved on to $newest."
+            exit 0
           fi
           rsync -az --delete \
             ./public/ \

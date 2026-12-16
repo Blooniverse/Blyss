@@ -28,11 +28,16 @@
 - **Deploy workflows**: `blyss init` gives every new website two disabled
   workflows that build it with Node.js 24 or newer, as the book describes:
   one uploads `public/` to Azure Static Web Apps, with a preview
-  environment for each same-repository pull request (forks are skipped).
+  environment for each same-repository pull request, built from its head
+  commit (forks are skipped).
   Its build runs separately from deployment, which uploads only the static
   artifact without building Azure Functions; the other copies it over SSH with
   `rsync` to shared web hosting, and stops if `SRV_DEPLOY_PATH` is empty,
   as `rsync --delete` would then empty the root directory of the server.
+  Their runs take turns, and a run deploys only while its commit is still
+  the newest of `main` or of its open pull request, so that a run that
+  starts late, or an older one that is re-run, can neither roll the website
+  back nor recreate the preview of a closed pull request.
   They move from the repository's `.github/workflows/` into the starter's,
   and their comments list what to set before removing `.disabled` from a
   name.

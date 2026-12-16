@@ -20,11 +20,13 @@ on:
     branches:
       - main
 
-# One run at a time for main and for each pull request, so that an older upload can neither overwrite a newer one nor
-# recreate the preview environment of a closed pull request.
+# The runs of main, and those of each pull request, take turns, and each gets its turn. GitHub may start them in
+# another order than their events: a run deploys only while its commit is the newest of main or of its open pull
+# request, so that an older upload can neither overwrite a newer one nor recreate the preview of a closed one.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   build_job:
@@ -35,8 +37,11 @@ jobs:
       contents: read
 
     steps:
+      # A preview shows the head commit of its pull request, which deploy_job compares, not GitHub's merge of it into
+      # main as of the event, which can differ between two runs of the same head commit.
       - uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           submodules: true
           lfs: false
 
@@ -70,6 +75,7 @@ jobs:
     permissions:
       id-token: write
       contents: read
+      pull-requests: read
 
     steps:
       - name: Download website artifact
@@ -86,8 +92,29 @@ jobs:
             return await core.getIDToken()
           result-encoding: string
 
+      # A run that starts after a newer event, or the re-run of an older run, deploys nothing. The check belongs to
+      # this job, as a re-run of failed jobs reuses the artifact of a build_job that succeeded.
+      - name: Check that the commit is the newest
+        id: newest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
+          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ -n "$PULL_REQUEST" ]; then
+            newest="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL_REQUEST" --jq 'select(.state == "open") | .head.sha')"
+          else
+            newest="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)"
+          fi
+          if [ "$newest" = "$COMMIT" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Not deployed: only the newest commit of main or of an open pull request is deployed."
+          fi
+
       - name: Build And Deploy
         id: builddeploy
+        if: steps.newest.outputs.deploy == 'true'
         uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
@@ -103,9 +130,26 @@ jobs:
     if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     name: Close Pull Request Job
+    permissions:
+      pull-requests: read
     steps:
+      # A pull request reopened after this event keeps its preview.
+      - name: Check that the pull request is still closed
+        id: closed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
+        run: |
+          state="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL_REQUEST" --jq .state)"
+          if [ "$state" = closed ]; then
+            echo "close=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Not closed: pull request #$PULL_REQUEST was reopened."
+          fi
+
       - name: Close Pull Request
         id: closepullrequest
+        if: steps.closed.outputs.close == 'true'
         uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
