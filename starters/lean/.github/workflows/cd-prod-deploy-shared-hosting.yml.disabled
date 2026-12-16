@@ -5,7 +5,7 @@
 # - Commit the package-lock.json produced by npm install for npm ci.
 # - Add these secrets to the repository:
 #   SRV_SSH_PRIVATE_KEY  a private key without passphrase, whose public key the server authorizes
-#   SRV_SSH_KNOWN_HOSTS  the host keys of the server, as ssh-keyscan prints them
+#   SRV_SSH_KNOWN_HOSTS  the server's host keys from ssh-keyscan; verify their fingerprints with the hosting provider
 #   SRV_SSH_USER         the user on the server
 #   SRV_SSH_HOST         the address of the server
 #   SRV_DEPLOY_PATH      the directory of the website on the server
