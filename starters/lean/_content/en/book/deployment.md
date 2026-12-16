@@ -140,7 +140,7 @@ jobs:
 
 Use the deployment token secret created for your app. Commit the `package-lock.json` produced by `npm install` for `npm ci`.
 
-The starter has this workflow as `.github/workflows/cd-prod-deploy-azure-swa.yml.disabled`, with a preview environment for each pull request as well: to enable it, remove `.disabled` from its name, and delete a workflow that Azure committed for the app.
+The starter has this workflow as `.github/workflows/cd-prod-deploy-azure-swa.yml.disabled`, with a preview environment for each same-repository pull request as well: to enable it, remove `.disabled` from its name, and delete a workflow that Azure committed for the app. Pull requests from forks are skipped because they lack deployment secrets and write permissions.
 
 ### Shared web hosting
 

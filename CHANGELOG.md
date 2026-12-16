@@ -28,7 +28,8 @@
 - **Deploy workflows**: `blyss init` gives every new website two disabled
   workflows that build it with Node.js 24 or newer, as the book describes:
   one uploads `public/` to Azure Static Web Apps, with a preview
-  environment for each pull request; the other copies it over SSH with
+  environment for each same-repository pull request (forks are skipped);
+  the other copies it over SSH with
   `rsync` to shared web hosting, and stops if `SRV_DEPLOY_PATH` is empty,
   as `rsync --delete` would then empty the root directory of the server.
   They move from the repository's `.github/workflows/` into the starter's,

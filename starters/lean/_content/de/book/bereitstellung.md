@@ -141,7 +141,7 @@ jobs:
 
 Verwenden Sie den Namen des von Azure für Ihre App angelegten Token-Secrets. `npm ci` benötigt die durch `npm install` erzeugte und eingecheckte `package-lock.json`.
 
-Der Starter enthält diesen Workflow als `.github/workflows/cd-prod-deploy-azure-swa.yml.disabled`, zusätzlich mit einer Vorschauumgebung für jeden Pull Request: Entfernen Sie `.disabled` aus seinem Namen, um ihn zu aktivieren, und löschen Sie einen Workflow, den Azure für die App eingecheckt hat.
+Der Starter enthält diesen Workflow als `.github/workflows/cd-prod-deploy-azure-swa.yml.disabled`, zusätzlich mit einer Vorschauumgebung für jeden Pull Request aus demselben Repository: Entfernen Sie `.disabled` aus seinem Namen, um ihn zu aktivieren, und löschen Sie einen Workflow, den Azure für die App eingecheckt hat. Pull Requests aus Forks werden übersprungen, da ihnen Deployment-Secrets und Schreibrechte fehlen.
 
 ## Shared Webhosting
 
