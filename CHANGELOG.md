@@ -33,6 +33,10 @@
   website with `npx @blooniverse/blyss@latest init`, so that `npx` fetches
   the newest release instead of running an older one that is installed in
   the current project or globally.
+- **Agents**: `AGENTS.md` at the root of the repository replaces
+  `.github/copilot-instructions.md`, so that every agent that reads it,
+  Copilot included, gets the instructions for working on Blyss. It points
+  to the starter's `AGENTS.md` for the content of a website.
 
 ## 1.0.0 — 2026-11-29
 

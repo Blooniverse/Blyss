@@ -160,6 +160,7 @@ npm start       # preview public/ locally at http://localhost:3000 - via `blyss 
     1) *Test A*: Build a temporary website with that package – as users get it.
     2) *Test B (opt)*: Build a copy of an existing website with that package.
 - Treat `public/` as generated output; make changes in the source or starter.
+- Working with an AI agent: [`AGENTS.md`](AGENTS.md) tells it how to work on Blyss, and [the starter's](starters/lean/AGENTS.md) how to work on the content of a website.
 
 
 ## Documentation

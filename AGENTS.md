@@ -1,0 +1,108 @@
+# Working on Blyss as an agent
+
+Blyss is a lean multilingual (bilingual by default) static site generator for Node.js 24 and newer: in essence a Markdown transformer and a static-site server. This repository holds the engine, its tests and its CI. Its only website is the lean starter in `starters/lean/`, which `blyss init` copies and the tests build. For the content of a website, see [Websites: the content workflow](#websites-the-content-workflow).
+
+## Where things are
+
+| Path | Holds |
+| --- | --- |
+| `bin/blyss.js` | The CLI: `init`, `new`, `check`, `build` and `serve` |
+| `src/index.js` | The library API, which `exports` in `package.json` names |
+| `src/build/` | The build and `blyss check`: Markdown, front matter, templates, components, JSON-LD, the sitemap and the files of the hosts |
+| `src/server/` | `blyss serve` and its `--watch` |
+| `src/init/`, `src/new/` | `blyss init` and `blyss new` |
+| `starters/lean/` | The bundled starter, a complete website; its book in `_content/<language>/book/` documents Blyss |
+| `test/` | The tests, run with `node:test` |
+| `scripts/local-testing-package.sh` | A test of the packed npm package, as its users get it |
+| `blyss.config.js` | Only a preview of the starter: it builds `starters/lean/` into `public/` |
+| `public/` | The output of the last build: never edit it, each build replaces it |
+
+## Commands
+
+```bash
+npm ci          # install the three dependencies
+npm run build   # build starters/lean/ into public/
+npm run dev     # build with the drafts, serve on http://localhost:3000, rebuild and reload on each change
+npm test        # build, then run test/*.test.js
+scripts/local-testing-package.sh [path/to/website]   # pack Blyss, then build websites with the package
+```
+
+## Principles
+
+### Engine
+
+- Keep the implementation small and understandable.
+- Prefer built-in Node.js APIs.
+- Do not introduce dependencies without a demonstrated requirement.
+- Preserve compatibility with Node.js 24 and newer.
+- Keep this repository engine-only: website content, static assets, templates and components belong in `starters/lean/`; the root `blyss.config.js` only previews the starter.
+- Keep authored content, static assets, source code, templates, and generated output separate; only a component in `components/<name>/` keeps its template, stylesheet and script together, while its texts stay in `_content/`.
+- Keep every component configurable per instance: a block in the Markdown of a page, post or doc gives a component a text and settings of its own, without a change to the component or to `blyss.config.js`.
+- Treat `public/` as disposable generated output.
+
+### Languages
+
+- Preserve English and German language support.
+- Keep the engine open to any number of languages: take them, their order and the default language from `blyss.config.js`, never from hard-coded language keys.
+- Preserve clean localized URLs.
+- Preserve translation relationships through `translationKey`.
+
+### Output and server
+
+- Preserve Schema.org JSON-LD using `@graph`.
+- Do not generate `public/index.html`.
+- The server must redirect `/` to the configured default language with HTTP 302.
+- Prevent filesystem access outside `public/`.
+
+### Init and the starter
+
+- `blyss init` must never overwrite or delete files that existed before it ran.
+- Keep the starter in `starters/lean/` buildable and free of unreplaced tokens.
+
+## Code
+
+- Follow the style of the surrounding code: ES modules, built-in modules imported as `node:…`, double quotes and semicolons. No linter or formatter runs.
+- Comment only what the code does not say itself, such as a reason or a limit of a platform.
+- Throw `BlyssError` from `src/errors.js` for an error that the user can fix: the CLI prints only its message. `BlyssErrors` reports several at once, as a build does for every broken file.
+- `src/errors.js` and `src/build/{dates,directives,front-matter,html,markdown,settings}.js` run in the browser too: `src/build/browser.js` publishes them. They import other modules only by a relative path, never `node:…` or a package; `markdown.js` reaches the packages through `./libraries.js`. `test/live-demo.test.js` reads every line of theirs that starts with `import` or `export` and ends in a quoted string as an import: write such a string as a template literal.
+- Code that lists, copies, publishes or watches the files of a website skips those of the operating system, such as `.DS_Store`, with `isSystemFile` from `src/build/paths.js`.
+- `src/index.js` is the public API: removing or renaming one of its exports is a breaking change.
+
+## Validation
+
+For every code change (apart from small edits, for instance an SVG file revision or a README update):
+
+1. Run `node --check` on all JavaScript files, including the browser scripts of `starters/lean/`: `git ls-files -z --cached --others --exclude-standard '*.js' | xargs -0 -n1 node --check` (`--others` adds the new files that git does not track yet).
+
+2. Run `npm test` – it builds `starters/lean/` into `public/`, then its tests check the JSON-LD and its `@graph`, the English and German routes, the root 302 redirect, the 404 of a missing route, the order of recent posts by `datePublished`, that no template placeholders remain, and that `public/sitemap.xml` lists every page but the 404 pages.
+
+3. Run it as a user other than root: as root, the tests that need an unreadable file skip. In a container that runs as root: `npm run build && setpriv --reuid=nobody --regid=nogroup --clear-groups node --test test/*.test.js`.
+
+4. Before pushing a non-trivial change, have a code-review sub-agent (where available) review the diff, and fix what it finds. Test a generated file that another program reads, such as `.htaccess`, against that program, for instance in Docker.
+
+A change to one of these guarantees comes with a test that checks it, rather than a step here. Tests take their expectations from the files in `starters/lean/_content/` and check the structure, never the starter's prose or the number of its components.
+
+CI tests the newest Node.js 24 and 26. To test the oldest supported version: `N=$(npx -y node@24.0.0 -p process.execPath); "$N" bin/blyss.js build && "$N" --test test/*.test.js`.
+
+## Docs and changelog
+
+- Document a change that users notice in the starter's book, `starters/lean/_content/en/book/` and `de/book/`, in both languages alike, and in `README.md` where it covers the subject.
+- Add an entry to `CHANGELOG.md`, in the section of the unreleased version: `- **Topic**: what changed`. It goes under `### Breaking changes`, `### New features`, `### Changes` or `### Fixes`; these headings keep this order, so add a missing one in its place.
+- Leave `version` in `package.json`, the date of a version in `CHANGELOG.md` and the releases to the maintainer: `cd-prod-publish-npm.yml` publishes a GitHub release to npm.
+
+## Pull requests and CI
+
+- Name a branch after its kind: `feat/…`, `fix/…`, `docs/…` or `test/…`. The title of a pull request says what it does, such as "Add blyss init --starter and document own themes".
+- `ci-dev-build-test.yml` runs `npm ci`, the build and `npm test` on Node.js 24.x and 26.x. `main` takes changes only through pull requests whose checks `build (24.x)` and `build (26.x)` pass on a branch that is up to date with `main`.
+- Never add `paths` or `paths-ignore` to its `pull_request` trigger, nor end a pull request with a `[skip ci]` commit: the required checks would stay pending and block the merge.
+- Name a workflow `<ci|cd>-<env>-<action>-<target>.yml`. The badge in `README.md` reads the push runs of `ci-dev-build-test.yml`: renaming the workflow or removing its push trigger needs the badge changed.
+- Copilot reviews every push to a pull request that is not a draft. Address or answer its comments before calling a pull request ready.
+
+## Websites: the content workflow
+
+`starters/lean/AGENTS.md` is the content workflow that `blyss init` gives every new website, beside `_authoring/` and the book's doc "Agentic co-authoring". Update it with each change to a command, a front-matter field, a directive or the report of `blyss check`.
+
+It is written for the agents of a website. In this repository:
+
+- Write the starter's content directly, as its maintainer: its rules on `{contribution}` turns and `draft: true` apply to the websites, not to this work.
+- Run its commands from the root of the repository, whose `blyss.config.js` points them at the starter, with `node bin/blyss.js` in place of `npx blyss`: for instance `node bin/blyss.js check --json`. `npm run dev` stays the same. In `starters/lean/` no Blyss is installed, and `npx blyss` there fetches an unrelated npm package named `blyss`.
