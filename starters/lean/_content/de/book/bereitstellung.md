@@ -140,3 +140,9 @@ jobs:
 ```
 
 Verwenden Sie den Namen des von Azure für Ihre App angelegten Token-Secrets. `npm ci` benötigt die durch `npm install` erzeugte und eingecheckte `package-lock.json`.
+
+Der Starter enthält einen auf diesem Beispiel basierenden Workflow als `.github/workflows/cd-prod-deploy-azure-swa.yml.disabled`, zusätzlich mit einer Vorschauumgebung für jeden Pull Request aus demselben Repository: Entfernen Sie `.disabled` aus seinem Namen, um ihn zu aktivieren, und löschen Sie einen Workflow, den Azure für die App eingecheckt hat. Er erstellt und deployed in getrennten Jobs, damit der Build nicht auf das Deployment-Token zugreifen kann; er deployed nur die statische Website, keine Azure Functions. Pull Requests aus Forks werden übersprungen, da ihnen Deployment-Secrets und Schreibrechte fehlen.
+
+## Shared Webhosting
+
+Das meiste Shared Webhosting betreibt Apache: Ergänzen Sie `"apache"` in [`hosting`](#dateien-der-hosts), damit der Build `.htaccess` schreibt, und laden Sie den Inhalt von `public/` samt seinen versteckten Dateien hoch. Der Starter enthält einen Workflow, der die Website erstellt und `public/` per SSH mit rsync kopiert, als `.github/workflows/cd-prod-deploy-shared-hosting.yml.disabled`: Hinterlegen Sie die darin genannten Secrets im Repository, und entfernen Sie `.disabled` aus seinem Namen, um ihn zu aktivieren. Sein `rsync --delete` löscht die Dateien im Zielverzeichnis, die in `public/` fehlen; geben Sie der Website daher ein eigenes Verzeichnis.

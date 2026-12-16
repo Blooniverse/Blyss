@@ -25,10 +25,30 @@
   gets that of the lean starter. The library's `init` takes the same as
   `{ starter }`. The book explains how to adapt, replace or switch a theme.
 
+- **Deploy workflows**: `blyss init` gives every new website two disabled
+  workflows that build it with Node.js 24 or newer, as the book describes:
+  one uploads `public/` to Azure Static Web Apps, with a preview
+  environment for each same-repository pull request (forks are skipped).
+  Its build runs separately from deployment, which uploads only the static
+  artifact without building Azure Functions; the other copies it over SSH with
+  `rsync` to shared web hosting, and stops if `SRV_DEPLOY_PATH` is empty,
+  as `rsync --delete` would then empty the root directory of the server.
+  They move from the repository's `.github/workflows/` into the starter's,
+  and their comments list what to set before removing `.disabled` from a
+  name.
+
 ### Changes
 
 - **Renderer**: in the browser, code in nginx is highlighted too, beside
   the languages that highlight.js calls common.
+- **Docs**: the README, the book and the starter's home page create a
+  website with `npx @blooniverse/blyss@latest init`, so that `npx` fetches
+  the newest release instead of running an older one that is installed in
+  the current project or globally.
+- **Agents**: `AGENTS.md` at the root of the repository replaces
+  `.github/copilot-instructions.md`, so that every agent that reads it,
+  Copilot included, gets the instructions for working on Blyss. It points
+  to the starter's `AGENTS.md` for the content of a website.
 
 ## 1.0.0 — 2026-11-29
 

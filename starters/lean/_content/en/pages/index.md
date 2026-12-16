@@ -8,4 +8,10 @@ translationKey: home
 
 Author locally. Build locally. Publish when ready.
 
+```bash
+npx @blooniverse/blyss@latest init my-site
+```
+
+[Installation and commands](/en/book/installation/) explains the next steps.
+
 {{componentLiveDemo}}
