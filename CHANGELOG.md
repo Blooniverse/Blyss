@@ -54,6 +54,10 @@
   `.github/copilot-instructions.md`, so that every agent that reads it,
   Copilot included, gets the instructions for working on Blyss. It points
   to the starter's `AGENTS.md` for the content of a website.
+- **Workflows**: the starter's content check, the repository's tests and
+  its npm publishing use v7 of `actions/checkout` and `actions/setup-node`,
+  which run on Node.js 24: GitHub warns that v4 targets Node.js 20, which
+  is deprecated.
 
 ## 1.0.0 — 2026-11-29
 
