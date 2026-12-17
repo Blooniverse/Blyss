@@ -4,6 +4,11 @@
 
 ### New features
 
+- **Slogan**: a page's `slogan` in its front matter fills `{{slogan}}`,
+  which is its description if it has none. The starter's `home.html` shows
+  it below the title, so that the home page's description can be a sentence
+  for search engines and link previews. The starter's home pages get a new
+  description and a new subheading.
 - **Files of the hosts**: the setting `hosting` in `blyss.config.js` lists
   hosts, `"azureStaticWebApps"`, `"apache"`, `"netlify"` and
   `"cloudflarePages"`, and the build writes their files into `public/`:

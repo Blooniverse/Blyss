@@ -95,10 +95,10 @@ const deepGermanDoc = starterPagesOf.de.filter(page => page.section === "book")
 const sliderPost = starterEnglishPosts.find(post => post.markdown.includes("```{{componentSlider}}"));
 assert.ok(sliderPost, "The starter needs a post showing the slider component.");
 
-// The title, description and section headings of a text, as the pages show them.
+// The title, description, slogan and section headings of a text, as the pages show them.
 function wordingOf(source, heading = /^### (.+)$/gm) {
   const field = name => escapeHtml(source.match(new RegExp(`^${name}: (.*)$`, "m"))?.[1] ?? "");
-  return { title: field("title"), description: field("description"),
+  return { title: field("title"), description: field("description"), slogan: field("slogan"),
     headings: [...source.matchAll(heading)].map(match => escapeHtml(match[1])) };
 }
 
@@ -557,11 +557,12 @@ describe("a generated starter", () => {
   });
 
   test("renders the home pages with a site header and the title and slogan inside main", async () => {
-    const { title, description } = await starterText("en", "pages", "index.md");
+    const { title, description, slogan } = await starterText("en", "pages", "index.md");
     const english = (await readFile(join(site, "public", "en", "index.html"), "utf8")).replace(/>\s+</g, "><");
+    assert.ok(english.includes(`<meta name="description" content="${description}">`));
     assert.ok(english.includes(`<header class="site-bar">`));
     assert.ok(english.includes(`<nav aria-label="Main navigation">`));
-    assert.ok(english.includes(`</header><div class="page"><main><header><h1>${title}</h1><h2>${description}</h2></header><article>`));
+    assert.ok(english.includes(`</header><div class="page"><main><header><h1>${title}</h1><h2>${slogan || description}</h2></header><article>`));
     assert.match(english, /<\/article><\/main><\/div><aside class="hero" aria-label="Highlights">.*<\/aside><footer>/s);
     const german = await readFile(join(site, "public", "de", "index.html"), "utf8");
     const [slider, heroCards] = await Promise.all([starterText("de", "components", "componentSlider.md"), starterText("de", "heroCards.md")]);
@@ -964,6 +965,9 @@ describe("a site with a third language and German as its default", () => {
     const post = join(site, "_content", "fr", "posts", englishPost.file);
     await writeFile(post, (await readFile(post, "utf8")).replace(/^slug:.*\n/m, "")
       .replace(/^title:.*$/m, "title: Bonjour le monde\nslug: bonjour-le-monde"));
+    // The French home page has no slogan of its own, so it shows its description in its place.
+    const frenchHome = join(site, "_content", "fr", "pages", "index.md");
+    await writeFile(frenchHome, (await readFile(frenchHome, "utf8")).replace(/^slogan:.*\n/m, ""));
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
   });
@@ -987,6 +991,8 @@ describe("a site with a third language and German as its default", () => {
     const home = await page("fr/index.html");
     assert.ok(home.includes('<nav aria-label="Langue">'));
     assert.ok(home.includes("<span>Étape</span>"));
+    const { description } = await starterText("en", "pages", "index.md");
+    assert.ok(home.includes(`<h2>${description}</h2>`));
     assert.doesNotMatch(home, /{{\w+}}/);
   });
 

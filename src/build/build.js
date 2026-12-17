@@ -153,7 +153,7 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
       }
       return { sourceFile, type: 'draft', translationKeys: [metadata.translationKey, postsKey, tagsKey, ...tags.map(tag => tagKey(tag.slug))] };
     }
-    assertTexts(file, metadata, ["title", "description", "slug", "translationKey"]);
+    assertTexts(file, metadata, ["title", "description", "slogan", "slug", "translationKey"]);
     assertDates(file, metadata);
     const tags = type === 'post' ? parseTags(metadata.tags, languageKey, file) : [];
     // pages/404.md becomes /<language>/404.html, the file name static hosts expect for "not found" pages.
