@@ -1,7 +1,7 @@
 import { relative } from "node:path";
 import { BlyssError } from "../errors.js";
 import { prepare } from "./build.js";
-import { lexDocument } from "./markdown.js";
+import { headingsOf, lexDocument } from "./markdown.js";
 
 // The file that an error names, if it names one: that of the file it was found in, else the one its message starts
 // with, as in "Cannot build _content/en/pages/about.md: …". A URL, such as that of a generated page, is no file.
@@ -41,18 +41,10 @@ function warningsOf(projectDir, content, languages, books) {
 
 // The # headings of the text of a page, a post or a doc: its title is its heading, the only <h1> of the page.
 function topHeadingsOf(record, file) {
-  const found = [];
-  const walk = tokens => {
-    for (const token of tokens) {
-      if (token.type === "heading" && token.depth === 1) found.push(token.text);
-      // A callout of a kind takes a heading at its start as its title (see titleOf in directives.js).
-      const titled = token.type === "admonition" && token.ownKind && token.tokens[0]?.type === "heading";
-      for (const part of [token, ...token.items ?? []]) if (part.tokens) walk(titled && part === token ? part.tokens.slice(1) : part.tokens);
-    }
-  };
-  walk(lexDocument(record.markdown, file, record.languageConfig.labels).tokens);
-  return found.map(text => ({ file, message: `Its heading "# ${text}" is a second # heading beside its title, which the templates ` +
-    "show as the heading of the page: write it as ## or deeper, or make it the title in the front matter." }));
+  const { tokens } = lexDocument(record.markdown, file, record.languageConfig.labels);
+  return headingsOf(tokens).filter(({ depth }) => depth === 1).map(({ text }) => ({ file,
+    message: `Its heading "# ${text}" is a second # heading beside its title, which the templates ` +
+      "show as the heading of the page: write it as ## or deeper, or make it the title in the front matter." }));
 }
 
 // Checks the whole website as blyss build --drafts would build it, but writes nothing. Returns a report: the

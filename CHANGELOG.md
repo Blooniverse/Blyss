@@ -6,7 +6,8 @@
 
 - **Cards**: a `#` or `##` heading in `heroCards.md` or `overlayCards.md`
   stops the build, as a `###` heading does, instead of becoming a heading
-  of the card before it. Write `####` to start a card, or `#####` for a
+  of the card before it; so does a `#`, `##` or `###` heading in a
+  quotation or a list of a card. Write `####` to start a card, or `#####` for a
   heading within one.
 
 ### New features
