@@ -21,6 +21,7 @@ Ohne `home.html` beziehungsweise `book.html` dient `page.html` als Ersatz; ohne 
 Die Inhaltsvorlagen kennen diese Platzhalter:
 
 - `{{title}}` und `{{description}}`: Titel und Beschreibung der Seite.
+- `{{slogan}}`: ihr `slogan` oder, ohne ihn, ihre Beschreibung; `home.html` zeigt ihn unter dem Titel.
 - `{{dateBlock}}`: ihr `datePublished`, falls vorhanden.
 - `{{tags}}`: die Schlagwörter eines Beitrags.
 - `{{content}}`: ihr Text.

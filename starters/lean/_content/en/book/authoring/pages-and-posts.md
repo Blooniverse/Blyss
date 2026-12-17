@@ -33,7 +33,7 @@ Blyss publishes content by its directory in `_content/<language>/`:
 - Pages in `pages/` are published at `/<language>/pages/<slug>/`.
 - Posts in `posts/` are published at `/<language>/posts/<slug>/`.
 - [Docs](/en/book/authoring/books/docs/) in `book/` are published below `/<language>/book/`.
-- `pages/index.md` is the home page at `/<language>/`, and its title and description are the heading and slogan.
+- `pages/index.md` is the home page at `/<language>/`: its title is the heading, and its `slogan` the line below it, which is the description if the page has no slogan. The description stays what search engines and link previews show.
 
 The slug is the name of the file without `.md`: `posts/261110-hello-world.md` is published at `/<language>/posts/261110-hello-world/`, so name the files of each language in that language. The front matter needs a `slug` only for another one, as in `slug: my-first-post`. A slug is one part of a URL, without `/`, `\`, `?` or `#`.
 

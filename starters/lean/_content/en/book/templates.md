@@ -21,6 +21,7 @@ Without `home.html` or `book.html`, Blyss uses `page.html`; without a region tem
 Content templates can use these placeholders:
 
 - `{{title}}` and `{{description}}`: the title and the description of the page.
+- `{{slogan}}`: its `slogan`, or its description if it has none; `home.html` shows it below the title.
 - `{{dateBlock}}`: its `datePublished`, if it has one.
 - `{{tags}}`: the tags of a post.
 - `{{content}}`: its text.

@@ -36,7 +36,7 @@ Blyss veröffentlicht Inhalte nach ihrem Verzeichnis:
 - Seiten in `_content/de/pages/` erscheinen unter `/de/pages/<slug>/`.
 - Beiträge in `_content/de/posts/` erscheinen unter `/de/posts/<slug>/`.
 - [Dokumente](/de/book/verfassen/buecher/dokumente/) in `_content/de/book/` erscheinen unter `/de/book/`.
-- `pages/index.md` wird zur Startseite `/de/`.
+- `pages/index.md` wird zur Startseite `/de/`: Ihr Titel ist die Überschrift und ihr `slogan` die Zeile darunter, ohne Slogan ihre Beschreibung. Die Beschreibung bleibt, was Suchmaschinen und Linkvorschauen zeigen.
 - `pages/404.md` ist eine besondere [Fehlerseite](#fehlerseite).
 
 Der Slug ist der Name der Datei ohne `.md`: `posts/261110-init-hallo-welt.md` erscheint unter `/de/posts/261110-init-hallo-welt/`; benennen Sie die Dateien jeder Sprache deshalb in dieser Sprache. Das Front Matter braucht einen `slug` nur für einen anderen, etwa `slug: mein-erster-beitrag`. Ein Slug ist ein einzelner Teil der URL, ohne `/`, `\`, `?` oder `#`.

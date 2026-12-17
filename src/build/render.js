@@ -158,6 +158,8 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   const metadata = record.metadata;
   const title = metadata.title || site.name;
   const description = metadata.description || record.languageConfig.description;
+  // The slogan, such as the subheading of a home page, is its description unless it has one of its own.
+  const slogan = metadata.slogan || description;
   const kind = kindOf(record);
   const home = kind === "home";
   const isBook = record.type === "book";
@@ -183,7 +185,7 @@ export async function renderRecord({ record, file, templates, templateFile = nam
     ) : {}),
     bookToc: isBook ? renderToc(body.headings, record.languageConfig.labels.onThisPage) : "",
     bookMarkdownBase64: isBook ? Buffer.from(copyTitle + record.markdown, "utf8").toString("base64") : "",
-    title: escapeHtml(title), description: escapeHtml(description), dateBlock, tags: renderTags(record),
+    title: escapeHtml(title), description: escapeHtml(description), slogan: escapeHtml(slogan), dateBlock, tags: renderTags(record),
     basePath: escapeHtml(basePath),
     content: body.html
   }, templateFile(inner));
