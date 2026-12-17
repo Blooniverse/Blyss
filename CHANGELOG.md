@@ -56,6 +56,8 @@
 
 ### Changes
 
+- **Check**: `blyss check` warns of each `#` heading in the text of a page,
+  a post or a doc, whose title the templates already show as its heading.
 - **Starter**: a favicon, `static/assets/img/favicon.svg`, shows the
   mark of the placeholder logo in the browser's tab; `document.html` links it.
 - **Starter**: in centered text, such as the home page, a code block is as

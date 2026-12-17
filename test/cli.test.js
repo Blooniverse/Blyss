@@ -3285,6 +3285,22 @@ describe("co-authoring with agents", () => {
     assert.match(valid.stdout, /^Blyss checked \d+ localized page\(s\): no problems/m);
   });
 
+  test("blyss check warns of each # heading in the text of a page, which builds", async () => {
+    const headed = join("_content", "en", "posts", "headed.md");
+    await writeFile(join(site, headed), "---\ntitle: Headed\ntranslationKey: headed\n---\n\n# First\n\n- An item\n\n  # In a list\n\n" +
+      "```markdown\n# In code\n```\n\n:::{note}\n# A title\n\n# In a note\n:::\n\n## Second\n");
+    try {
+      const check = run(["check", "--json"], site);
+      assert.equal(check.status, 0, check.stderr);
+      const headings = JSON.parse(check.stdout).warnings.filter(warning => warning.file === headed)
+        .map(warning => warning.message.match(/^Its heading "(.*?)"/)?.[1]).filter(Boolean);
+      assert.deepEqual(headings, ["# First", "# In a list", "# In a note"]);
+      assert.equal(run(["build"], site).status, 0);
+    } finally {
+      await rm(join(site, headed), { force: true });
+    }
+  });
+
   test("blyss serve --watch rebuilds on a change and tells the page to reload, and --drafts needs --watch", async () => {
     assert.match(run(["serve", "--drafts"], site).stderr, /--watch/);
     const watched = join(site, "_content", "en", "pages", "watched.md");

@@ -24,7 +24,7 @@ npx blyss check --json                   # check everything, drafts included, wi
 npm run dev                              # serve with drafts on http://localhost:3000, rebuild and reload on each change
 ```
 
-Run `npx blyss check --json` after every change and fix each entry in `errors`; each names its `file` and, for a front matter, its `line`. The `warnings` list missing translations, which do not stop the build. Create files with `blyss new` rather than by hand: it chooses the file name, the URL and the `translationKey`, and never replaces a file.
+Run `npx blyss check --json` after every change and fix each entry in `errors`; each names its `file` and, for a front matter, its `line`. The `warnings`, which do not stop the build, list missing translations and each `#` heading in a text, whose title is already its heading: change such a heading to `##` or deeper. Create files with `blyss new` rather than by hand: it chooses the file name, the URL and the `translationKey`, and never replaces a file.
 
 ## Front matter
 
