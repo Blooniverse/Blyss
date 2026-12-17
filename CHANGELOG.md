@@ -12,6 +12,10 @@
 
 ### New features
 
+- **Commands**: the starter's stylesheet shows a dropdown with the class
+  `commands` as a code block whose title, the first command, stands alone
+  until a click shows the others. The starter's home pages show the quick
+  start this way, from `init` to `npm start`.
 - **Slogan**: a page's `slogan` in its front matter fills `{{slogan}}`,
   which is its description if it has none. The starter's `home.html` shows
   it below the title, so that the home page's description can be a sentence
