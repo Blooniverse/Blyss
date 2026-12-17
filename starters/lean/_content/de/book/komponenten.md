@@ -26,7 +26,7 @@ Eine Komponente verwenden Sie so:
 
 Die Vorlage erhält diese Werte; bei gleichen Namen ersetzen spätere Werte frühere in dieser Reihenfolge:
 
-1. `{{basePath}}`, den Pfad einer Website [unterhalb eines Pfads](/de/book/bereitstellung/#unterhalb-eines-pfads).
+1. `{{baseUrl}}`, die URL der Website, `site.baseUrl`, und `{{basePath}}`, den Pfad einer Website [unterhalb eines Pfads](/de/book/bereitstellung/#unterhalb-eines-pfads).
 2. Sprachlabels als `{{<key>Label}}`.
 3. Einfache Einstellungen.
 4. Front-Matter-Felder wie `{{title}}` und `{{content}}` für den gerenderten Text.
@@ -67,11 +67,12 @@ export const renderer = true;
 Der Build veröffentlicht dann die Module, mit denen er selbst Markdown liest, samt ihren Bibliotheken unter `/components/blyss-renderer/`. Ein Skript der Komponente importiert den Renderer von dort:
 
 ```js
-const { renderDocument, withBasePath } = await import("../blyss-renderer/renderer.js");
-const html = withBasePath(renderDocument(markdown, "this text", labels), basePath);
+const { renderDocument, withBasePath, withExternalLinks } = await import("../blyss-renderer/renderer.js");
+const html = withBasePath(withExternalLinks(renderDocument(markdown, "this text", labels), baseUrl), basePath);
 ```
 
 - `renderDocument(markdown, name, labels)` liefert dasselbe HTML wie die gleichnamige Funktion der Datendatei. `name` benennt den Text in einer Fehlermeldung, `labels` sind die einer Sprache.
+- `withExternalLinks(html, baseUrl)` öffnet Links zu anderen Websites in einem neuen Tab, wie der Build es auf jeder Seite tut.
 - `withBasePath(html, basePath)` ergänzt URLs, die mit `/` beginnen, um den Pfad einer Website unterhalb eines Pfads.
 - Ein Text, der sich nicht lesen lässt, wirft einen Fehler mit der Meldung des Builds.
 

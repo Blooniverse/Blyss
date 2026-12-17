@@ -174,7 +174,8 @@ customElements.define("component-live-demo", class extends HTMLElement {
       }
       if (turn !== this.#turn) return;
       try {
-        html = renderer.withBasePath(renderer.renderDocument(text, "this text", JSON.parse(this.dataset.labels)), this.dataset.basePath);
+        const rendered = renderer.renderDocument(text, "this text", JSON.parse(this.dataset.labels));
+        html = renderer.withBasePath(renderer.withExternalLinks(rendered, this.dataset.baseUrl), this.dataset.basePath);
       } catch {
         // The last result stays, and the message waits for a pause: a text is often invalid while it is written.
         this.#tell(this.dataset.failed, "invalid", true);
