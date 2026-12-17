@@ -70,7 +70,7 @@ component-live-demo .pane-head button { margin-left: auto; font-weight: 400; let
 component-live-demo :is(textarea, iframe) { display: block; flex: 1 0 auto; width: 100%; border: 0; background: none; }
 component-live-demo textarea {
   padding: .6em .8em;
-  font: max(16px, .85em) / 1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* at least 16px, below which phones zoom in */
+  font: max(16px, .85em) / 1.4 "Fira Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* at least 16px, below which phones zoom in */
   color: #d6e1ed;
   caret-color: var(--demo-teal);
   resize: vertical;

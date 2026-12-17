@@ -78,6 +78,10 @@
   their letters from another font. The text column is `75ch` instead of
   `70ch`, as its zeros are narrower, so that it stays as wide. The logo
   keeps its glyphs.
+- **Starter**: code is set in Fira Mono, also from Google Fonts, in place
+  of the monospaced font of each system, so that it looks the same
+  everywhere and matches Fira Sans Condensed. The system fonts remain its
+  fallback.
 - **Renderer**: in the browser, code in nginx is highlighted too, beside
   the languages that highlight.js calls common.
 - **Docs**: the README, the book and the starter's home page create a

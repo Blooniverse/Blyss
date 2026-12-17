@@ -119,9 +119,9 @@ Die Kopfleiste und die Farben des Starters passen Sie so an:
 - Suchfeld: Es ist in der Starter-Kopfleiste noch ohne Funktion und sendet nichts.
 - Farben für hervorgehobenen Code: Sie stehen in `static/assets/css/main.css`; erhalten Sie mindestens 4,5:1 Kontrast zum Codehintergrund.
 
-Der Starter lädt Fira Sans Condensed von Google Fonts; dabei wird die IP-Adresse der Besuchenden an Google übermittelt. Für lokales Hosting:
+Der Starter lädt Fira Sans Condensed, für Text, und Fira Mono, für Code, von Google Fonts; dabei wird die IP-Adresse der Besuchenden an Google übermittelt. Für lokales Hosting:
 
-1. Laden Sie die Schrift von [Google Fonts](https://fonts.google.com/specimen/Fira+Sans+Condensed).
+1. Laden Sie die Schriften von Google Fonts: [Fira Sans Condensed](https://fonts.google.com/specimen/Fira+Sans+Condensed) und [Fira Mono](https://fonts.google.com/specimen/Fira+Mono).
 2. Legen Sie die `.woff2`-Dateien unter `static/assets/fonts/` ab.
 3. Deklarieren Sie sie per `@font-face` in `static/assets/css/main.css`.
 4. Entfernen Sie die drei Google-Fonts-`link`-Elemente aus `document.html`.
