@@ -1679,7 +1679,7 @@ describe("a site with its own main navigation", () => {
     assert.match(content, /<a href="https:\/\/example\.org\/c" rel="nofollow noopener" target="_blank">merged<\/a>/);
   });
 
-  test("leaves the links below the path of baseUrl, scripts, styles and comments as they are, and reads the values of attributes whole", () => {
+  test("leaves the links below the path of baseUrl, scripts, styles and comments as they are, and reads every tag and character reference as a browser does", () => {
     const base = "https://user.github.io/blog";
     assert.equal(withExternalLinks('<a href="https://user.github.io/blog/x/">in</a><a href="https://user.github.io/blogger/">out</a>', base),
       '<a href="https://user.github.io/blog/x/">in</a><a href="https://user.github.io/blogger/" target="_blank" rel="noopener">out</a>');
@@ -1689,6 +1689,20 @@ describe("a site with its own main navigation", () => {
     assert.equal(withExternalLinks('<a href="https://x.org" title="a>b">x</a>', base), '<a href="https://x.org" title="a>b" target="_blank" rel="noopener">x</a>');
     assert.equal(withExternalLinks("<a href=https://x.org/docs/ title=it's>x</a><p>it's</p>", base),
       "<a href=https://x.org/docs/ title=it's target=\"_blank\" rel=\"noopener\">x</a><p>it's</p>");
+    const inert = `<div data-template="<a href='https://x.org/'>"></div><textarea><a href="https://x.org"></textarea><script>`;
+    assert.equal(withExternalLinks(`${inert}<a href="https://x.org">`, base), `${inert}<a href="https://x.org">`);
+    assert.equal(withExternalLinks('<style-guide><a href="https://x.org">x</a></style-guide><style>a{}</style>', base),
+      '<style-guide><a href="https://x.org" target="_blank" rel="noopener">x</a></style-guide><style>a{}</style>');
+    assert.equal(withExternalLinks(`<a href="https://x.org" rel='" onclick="alert(1)'>x</a>`, base),
+      '<a href="https://x.org" rel="&quot; onclick=&quot;alert(1) noopener" target="_blank">x</a>');
+    assert.equal(withExternalLinks('<a href="https&#58;//x.org/">x</a>', base), '<a href="https&#58;//x.org/" target="_blank" rel="noopener">x</a>');
+    assert.equal(withExternalLinks('<a href="//example.com/en/">x</a>', "http://example.com"), '<a href="//example.com/en/">x</a>');
+    const inertToo = `<div title="x"data-html="<a href='https://x.org'>"></div><img alt="<a href='https://x.org'>" / ><!--> -->`;
+    assert.equal(withExternalLinks(`${inertToo}<a href="\\\\x.org">x</a><a href="https:x.org">y</a>`, "https://example.com"),
+      `${inertToo}<a href="\\\\x.org" target="_blank" rel="noopener">x</a><a href="https:x.org">y</a>`);
+    assert.equal(withExternalLinks('<a href="https&Colon;//x.org/">x</a><a href="https:&tab;//x.org/">y</a>', base), '<a href="https&Colon;//x.org/">x</a><a href="https:&tab;//x.org/">y</a>');
+    const unclosed = `<a ${"x=y/".repeat(40)}`;
+    assert.equal(withExternalLinks(unclosed, base), unclosed);
   });
 
   test("links a draft, and the pages that only drafts make, for --drafts only", async () => {
