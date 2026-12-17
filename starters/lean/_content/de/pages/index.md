@@ -7,8 +7,15 @@ translationKey: home
 
 ### Markdown++ visualisiert: Charts, Formeln, Code & mehr.
 
+:::{admonition} `npx @blooniverse/blyss@latest init meine-website`
+:class: dropdown commands
+
 ```bash
-npx @blooniverse/blyss@latest init meine-website
+cd meine-website
+npm install
+npm run build
+npm start
 ```
+:::
 
 {{componentLiveDemo}}

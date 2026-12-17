@@ -235,7 +235,7 @@ Es ist generierte Ausgabe: Jeder Build legt es neu an.
 > [!IMPORTANT]
 > Ersetzen Sie die Platzhalterwerte, bevor Sie veröffentlichen.
 
-Eine Hinweisbox ist ein `div` mit den Klassen `admonition` und ihrer Art, ihr Titel ein Absatz mit der Klasse `admonition-title`; eine aufklappbare ist ein `details` mit ihrem Titel als `summary`. `static/assets/css/main.css` gestaltet sie im Starter, und jede weitere Klasse der Option `class` können Sie selbst gestalten. Die Option `label` benennt eine Hinweisbox; siehe [Labels und Nummern](/de/book/verfassen/labels-nummern-referenzen/#labels).
+Eine Hinweisbox ist ein `div` mit den Klassen `admonition` und ihrer Art, ihr Titel ein Absatz mit der Klasse `admonition-title`; eine aufklappbare ist ein `details` mit ihrem Titel als `summary`. `static/assets/css/main.css` gestaltet sie im Starter, und jede weitere Klasse der Option `class` können Sie selbst gestalten. Eine solche Klasse gestaltet der Starter selbst, `commands`: Sie macht eine aufklappbare Hinweisbox zu einem Codeblock aus Befehlen, wie auf der Startseite. Ihr Titel, ein Befehl als Code wie `` `npx …` ``, steht allein, bis ein Klick den Codeblock mit den übrigen darunter zeigt. Die Option `label` benennt eine Hinweisbox; siehe [Labels und Nummern](/de/book/verfassen/labels-nummern-referenzen/#labels).
 
 
 

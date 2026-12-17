@@ -234,7 +234,7 @@ It is generated output: every build recreates it.
 > [!IMPORTANT]
 > Replace the placeholder values before you publish.
 
-A callout is a `div` with the classes `admonition` and its kind, and its title a paragraph with the class `admonition-title`; a dropdown is a `details` with its title as its `summary`. The starter's `static/assets/css/main.css` styles them, and any further class of the option `class` is yours to style. The option `label` names a callout; see [Labels and numbers](/en/book/authoring/labels-numbers-references/#labels).
+A callout is a `div` with the classes `admonition` and its kind, and its title a paragraph with the class `admonition-title`; a dropdown is a `details` with its title as its `summary`. The starter's `static/assets/css/main.css` styles them, and any further class of the option `class` is yours to style. The starter styles one such class itself, `commands`, which makes a dropdown a code block of commands, as on the home page: its title, a command in code such as `` `npx …` ``, stands alone until a click shows the code block of the others below it. The option `label` names a callout; see [Labels and numbers](/en/book/authoring/labels-numbers-references/#labels).
 
 
 
