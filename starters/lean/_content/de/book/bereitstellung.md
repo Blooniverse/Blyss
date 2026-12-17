@@ -10,7 +10,7 @@ translationKey: book-deployment
 Vor der Veröffentlichung:
 
 - Setzen Sie `site.baseUrl`, Publisher-Daten und Sprachbeschreibungen in `blyss.config.js` auf die tatsächlichen Werte; ersetzen Sie auch die `Sitemap:`-URL in `static/robots.txt`.
-- Tauschen Sie das Platzhalterlogo und die Galeriebilder samt Beschreibungen in den sprachabhängigen Galerietexten aus.
+- Tauschen Sie das Platzhalterlogo, das Favicon und die Galeriebilder samt Beschreibungen in den sprachabhängigen Galerietexten aus.
 - Prüfen Sie, ob externe Abrufe von Google Fonts und jsDelivr für Ihre Website zulässig sind, oder hosten Sie [Schriften](/de/book/vorlagen/) und [Diagrammbibliotheken](/de/book/komponenten/) selbst.
 
 Für Suchmaschinen enthält die Website:

@@ -76,6 +76,8 @@ The sticky top bar in `document.html` holds:
 
 The bar wraps on narrow screens.
 
+The head of `document.html` links the placeholder favicon, the logo's mark. Replace `static/assets/img/favicon.svg` with your own.
+
 The template loads Titillium Web from Google Fonts, exposing visitors' IP addresses to Google. For privacy, host the font yourself:
 
 1. Download the font from [Google Fonts](https://fonts.google.com/specimen/Titillium+Web).
