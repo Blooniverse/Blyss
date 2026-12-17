@@ -112,6 +112,7 @@ Die `hero`-, `overlay`- und `close`-Labels unterstützen Beschriftung und Bedien
 Die Kopfleiste und die Farben des Starters passen Sie so an:
 
 - Logo: Ersetzen Sie `static/assets/img/logo.svg` und passen Sie `alt`, `width` und `height` in `templates/document.html` an.
+- Favicon: Der Kopf von `templates/document.html` verweist auf das Platzhalter-Favicon, das Zeichen des Logos. Ersetzen Sie `static/assets/img/favicon.svg` durch Ihr eigenes.
 - Navigation: Ihre Links zählt `mainNavigation` in `blyss.config.js` auf.
 - Suchfeld: Es ist in der Starter-Kopfleiste noch ohne Funktion und sendet nichts.
 - Farben für hervorgehobenen Code: Sie stehen in `static/assets/css/main.css`; erhalten Sie mindestens 4,5:1 Kontrast zum Codehintergrund.

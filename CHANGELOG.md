@@ -44,6 +44,8 @@
 
 ### Changes
 
+- **Starter**: a favicon, `static/assets/img/favicon.svg`, shows the
+  mark of the placeholder logo in the browser's tab; `document.html` links it.
 - **Renderer**: in the browser, code in nginx is highlighted too, beside
   the languages that highlight.js calls common.
 - **Docs**: the README, the book and the starter's home page create a
