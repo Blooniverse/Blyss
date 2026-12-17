@@ -545,7 +545,8 @@ describe("a generated starter", () => {
     assert.equal(await nav("en/pages/about"), '<nav aria-label="Main navigation">\n      <ul>\n' +
       '        <li><a href="/en/">Home</a></li>\n        <li><a href="/en/posts/">Posts</a></li>\n' +
       '        <li><a href="/en/tags/">Tags</a></li>\n        <li><a href="/en/book/">Documentation</a></li>\n' +
-      '        <li><a href="/en/pages/about/" aria-current="page">About</a></li>\n      </ul>\n    </nav>');
+      '        <li><a href="/en/pages/about/" aria-current="page">About</a></li>\n' +
+      '        <li><a href="https://github.com/Blooniverse/Blyss"><img src="/assets/img/github.svg" alt="Blyss on GitHub"></a></li>\n      </ul>\n    </nav>');
     // The home page holds every page, but is current on itself only.
     const first = async directory => `en/${directory}/${(await readdir(join(site, "public", "en", directory), { withFileTypes: true }))
       .find(entry => entry.isDirectory() && entry.name !== "page").name}`;
@@ -1635,7 +1636,9 @@ describe("a site with its own main navigation", () => {
     { translationKey: "plans", label: "plans" },
     { translationKey: "blyss:tags/roadmap" },
     { translationKey: "blyss:posts/page/3" },
-    { href: "https:github.com/Blooniverse/Blyss?tab=readme&lang=en", label: "source" }
+    { href: "https:github.com/Blooniverse/Blyss?tab=readme&lang=en", label: "source" },
+    { href: "https://example.com/", label: "source", icon: "/assets/img/source.svg" },
+    { translationKey: "faq", icon: "/assets/img/faq.svg" }
   ],\n`).replace('about: "About",', 'about: "About", plans: "Plans", source: "Source",')
       .replace('about: "Über uns",', 'about: "Über uns", plans: "Pläne", source: "Quelltext",').replace("pageSize: 10", "pageSize: 1");
     assert.equal((config.match(/plans: "/g) ?? []).length, 2);
@@ -1656,6 +1659,11 @@ describe("a site with its own main navigation", () => {
       `${source} Quelltext`]);
     assert.deepEqual(await links("en/posts/page/2"), ["/en/pages/about/ About", '/en/posts/ aria-current="true" Posts',
       "/en/pages/faq/ Questions &amp; answers", `${source} Source`]);
+    // A link with an icon shows the icon, with the text of the link as its alternative text.
+    const html = await readFile(join(site, "public", "en", "pages", "faq", "index.html"), "utf8");
+    assert.match(html, /<li><a href="https:\/\/example\.com\/"><img src="\/assets\/img\/source\.svg" alt="Source"><\/a><\/li>/);
+    assert.match(html, /<li><a href="\/en\/pages\/faq\/" aria-current="page"><img src="\/assets\/img\/faq\.svg" alt="Questions &amp; answers"><\/a><\/li>/);
+    assert.doesNotMatch(await readFile(join(site, "public", "de", "pages", "about", "index.html"), "utf8"), /faq\.svg/);
   });
 
   test("links a draft, and the pages that only drafts make, for --drafts only", async () => {
@@ -2922,7 +2930,10 @@ describe("invalid configuration", () => {
       ['["home"]', `mainNavigation[0] "home": ${either}`],
       ['[{ label: "home" }]', `mainNavigation[0] {"label":"home"}: ${either}`],
       ['[{ translationKey: "home", href: "https://example.com" }]', `mainNavigation[0] {"translationKey":"home","href":"https://example.com"}: ${either}`],
-      ['[{ translationKey: "home", text: "Home" }]', 'mainNavigation[0]: a link has no "text", only "translationKey", "href" and "label"'],
+      ['[{ translationKey: "home", text: "Home" }]', 'mainNavigation[0]: a link has no "text", only "translationKey", "href", "label" and "icon"'],
+      // A browser reads /\ as //, the start of another website.
+      ...['"assets/github.svg"', '"//example.com/github.svg"', '"/\\\\example.com/github.svg"', '"/assets/my icon.svg"', "true"].map(icon =>
+        [`[{ translationKey: "home", icon: ${icon} }]`, `mainNavigation[0].icon ${icon}: it must be the path of an image of the website, such as "/assets/img/github.svg"`]),
       ['[{ translationKey: "home" }, { translationKey: "my page" }]', 'mainNavigation[1].translationKey "my page": ' +
         'it must be the translationKey of a page, a post, a doc or a list, such as "about" or "blyss:posts"'],
       ['[{ href: "mailto:me@example.com", label: "home" }]', 'mainNavigation[0].href "mailto:me@example.com": ' +

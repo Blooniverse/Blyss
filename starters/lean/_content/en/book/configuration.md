@@ -27,13 +27,14 @@ mainNavigation: [
   { translationKey: "blyss:posts", label: "posts" },
   { translationKey: "book", label: "book" },
   { translationKey: "about" },
-  { href: "https://github.com/Blooniverse/Blyss", label: "github" }
+  { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/github.svg" }
 ],
 ```
 
 - A `translationKey` links the page, post or doc with that [translationKey](/en/book/authoring/translations/) in the language of each page; `blyss:posts` and `blyss:tags` link the archive and the tags, and `blyss:tags/` followed by the slug of a tag, such as `blyss:tags/markdown`, the page of that tag. A language without such a page, or with a draft only, lacks the link.
 - An `href` links another website.
 - `label` names a label of `site.languages`, such as `home`, which is the text of the link in each language; a label of your own, such as `github`, needs a text in each language. Without a label, a link to a page shows the title of that page; a link to another website needs one.
+- `icon`, the path of an image in `static/`, such as `/assets/img/github.svg`, shows that image instead of the text, which becomes its alternative text. The starter's stylesheet makes it as high as the text, and the starter's GitHub mark is `static/assets/img/github.svg`.
 - The link to the current page has `aria-current="page"`, and a link to a page that holds it, such as the start page of its book or the archive of the posts, has `aria-current="true"`. The home page holds every page, but is marked on itself only.
 - A `translationKey` that no page has, such as a misspelt one, stops the build. Without links, the placeholder is empty.
 

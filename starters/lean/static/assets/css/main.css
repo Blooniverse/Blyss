@@ -221,6 +221,10 @@ figcaption > :last-child { margin-bottom: 0; }
 
 nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: 0; list-style: none; }
 [aria-current="page"], [aria-current="true"] { font-weight: 700; text-decoration: none; }
+/* A link of the main navigation with an icon shows only the icon, as high as the text. */
+nav a:has(> img) { display: block; text-decoration: none; }
+nav a > img { display: block; width: auto; height: 1.25em; }
+nav a:hover > img { opacity: .7; }
 /* The top bar stays at the top of the window on every page and spans the page up to its frame. */
 .site-bar {
   position: sticky;
