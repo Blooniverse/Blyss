@@ -546,7 +546,7 @@ describe("a generated starter", () => {
       '        <li><a href="/en/">Home</a></li>\n        <li><a href="/en/posts/">Posts</a></li>\n' +
       '        <li><a href="/en/tags/">Tags</a></li>\n        <li><a href="/en/book/">Documentation</a></li>\n' +
       '        <li><a href="/en/pages/about/" aria-current="page">About</a></li>\n' +
-      '        <li><a href="https://github.com/Blooniverse/Blyss" target="_blank" rel="noopener"><img src="/assets/img/github.svg" alt="Blyss on GitHub"></a></li>\n      </ul>\n    </nav>');
+      '        <li><a target=_blank rel=noopener href="https://github.com/Blooniverse/Blyss"><img src="/assets/img/github.svg" alt="Blyss on GitHub"></a></li>\n      </ul>\n    </nav>');
     // The home page holds every page, but is current on itself only.
     const first = async directory => `en/${directory}/${(await readdir(join(site, "public", "en", directory), { withFileTypes: true }))
       .find(entry => entry.isDirectory() && entry.name !== "page").name}`;
@@ -1619,7 +1619,7 @@ describe("a site with its own main navigation", () => {
   const links = async path => {
     const html = await readFile(join(site, "public", path, "index.html"), "utf8");
     const nav = html.match(/<nav aria-label="(?:Main navigation|Hauptnavigation)">.*?<\/nav>/s)?.[0] ?? "";
-    return [...nav.matchAll(/<li><a href="([^"]*)"([^>]*)>([^<]*)<\/a><\/li>/g)].map(([, href, attributes, text]) => `${href}${attributes} ${text}`);
+    return [...nav.matchAll(/<li><a ([^>]*?)href="([^"]*)"([^>]*)>([^<]*)<\/a><\/li>/g)].map(([, before, href, after, text]) => `${before}${href}${after} ${text}`);
   };
 
   before(async () => {
@@ -1654,7 +1654,7 @@ describe("a site with its own main navigation", () => {
   test("links the pages of each language in their order, by their labels or titles, and leaves out those it lacks", async () => {
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
-    const source = 'https://github.com/Blooniverse/Blyss?tab=readme&amp;lang=en target="_blank" rel="noopener"';
+    const source = "target=_blank rel=noopener https://github.com/Blooniverse/Blyss?tab=readme&amp;lang=en";
     assert.deepEqual(await links("en/pages/about"), ['/en/pages/about/ aria-current="page" About', "/en/posts/ Posts",
       "/en/pages/faq/ Questions &amp; answers", `${source} Source`]);
     assert.deepEqual(await links("de/pages/about"), ['/de/pages/about/ aria-current="page" Über uns', "/de/posts/ Beiträge",
@@ -1670,39 +1670,62 @@ describe("a site with its own main navigation", () => {
 
   test("opens a link to another website in a new tab, unless it has a target of its own", async () => {
     const html = await readFile(join(site, "public", "en", "pages", "faq", "index.html"), "utf8");
-    const content = html.match(/<p>\s*<a href="https:\/\/example\.org\/a.*?<\/p>/s)?.[0];
+    const content = html.match(/<p>\s*<a target=_blank rel=noopener href="https:\/\/example\.org\/a.*?<\/p>/s)?.[0];
     assert.ok(content, html);
-    assert.match(content, /<a href="https:\/\/example\.org\/a\?b=1&amp;c=2" target="_blank" rel="noopener">Other<\/a>/);
+    assert.match(content, /<a target=_blank rel=noopener href="https:\/\/example\.org\/a\?b=1&amp;c=2">Other<\/a>/);
     assert.match(content, /<a href="https:\/\/example\.com\/en\/">own<\/a>/);
     assert.match(content, /<a href="\/en\/">root<\/a>/);
     assert.match(content, /<a href="https:\/\/example\.org\/b" target="_self">kept<\/a>/);
-    assert.match(content, /<a href="https:\/\/example\.org\/c" rel="nofollow noopener" target="_blank">merged<\/a>/);
+    assert.match(content, /<a target=_blank href="https:\/\/example\.org\/c" rel="nofollow noopener">merged<\/a>/);
   });
 
-  test("leaves the links below the path of baseUrl, scripts, styles and comments as they are, and reads every tag and character reference as a browser does", () => {
+  test("leaves the links below the path of baseUrl, scripts, styles and comments as they are, and reads the HTML as a browser does", () => {
     const base = "https://user.github.io/blog";
     assert.equal(withExternalLinks('<a href="https://user.github.io/blog/x/">in</a><a href="https://user.github.io/blogger/">out</a>', base),
-      '<a href="https://user.github.io/blog/x/">in</a><a href="https://user.github.io/blogger/" target="_blank" rel="noopener">out</a>');
+      '<a href="https://user.github.io/blog/x/">in</a><a target=_blank rel=noopener href="https://user.github.io/blogger/">out</a>');
+    const café = '<a href="https://example.com/caf%c3%a9/en/">in</a>';
+    assert.equal(withExternalLinks(café, "https://example.com/caf%C3%A9"), café);
     const untouched = "<script>a.innerHTML = \"<a href='https://x.org'>\";</script><style>a{}</style><!-- <a href=\"https://x.org\"> -->" +
       "<a title=' href=\"https://x.org\"' href=\"/in/\">in</a>";
     assert.equal(withExternalLinks(untouched, base), untouched);
-    assert.equal(withExternalLinks('<a href="https://x.org" title="a>b">x</a>', base), '<a href="https://x.org" title="a>b" target="_blank" rel="noopener">x</a>');
+    // A text such as that of a script ends at an end tag after its start tag, and a tag that never ends hides the rest.
+    for (const inert of [`<script data-end="</script>">const html = "<a href='https://x.org/'>";</script>`,
+      `<title data-end="</title>"><a href="https://x.org/"></title>`, `<script><!--<script></script><a href="https://x.org/"></script>`,
+      `<div data-template="<a href='https://x.org/' rel='onmouseover=alert(1)'>`]) {
+      assert.equal(withExternalLinks(inert, base), inert);
+    }
+    assert.equal(withExternalLinks('<a href="https://x.org" title="a>b">x</a>', base), '<a target=_blank rel=noopener href="https://x.org" title="a>b">x</a>');
     assert.equal(withExternalLinks("<a href=https://x.org/docs/ title=it's>x</a><p>it's</p>", base),
-      "<a href=https://x.org/docs/ title=it's target=\"_blank\" rel=\"noopener\">x</a><p>it's</p>");
+      "<a target=_blank rel=noopener href=https://x.org/docs/ title=it's>x</a><p>it's</p>");
     const inert = `<div data-template="<a href='https://x.org/'>"></div><textarea><a href="https://x.org"></textarea><script>`;
     assert.equal(withExternalLinks(`${inert}<a href="https://x.org">`, base), `${inert}<a href="https://x.org">`);
     assert.equal(withExternalLinks('<style-guide><a href="https://x.org">x</a></style-guide><style>a{}</style>', base),
-      '<style-guide><a href="https://x.org" target="_blank" rel="noopener">x</a></style-guide><style>a{}</style>');
-    assert.equal(withExternalLinks(`<a href="https://x.org" rel='" onclick="alert(1)'>x</a>`, base),
-      '<a href="https://x.org" rel="&quot; onclick=&quot;alert(1) noopener" target="_blank">x</a>');
-    assert.equal(withExternalLinks('<a href="https&#58;//x.org/">x</a>', base), '<a href="https&#58;//x.org/" target="_blank" rel="noopener">x</a>');
+      '<style-guide><a target=_blank rel=noopener href="https://x.org">x</a></style-guide><style>a{}</style>');
+    assert.equal(withExternalLinks('<a href="https&#58;//x.org/">x</a><a href="https:&bsol;&bsol;x.org">y</a>', base),
+      '<a target=_blank rel=noopener href="https&#58;//x.org/">x</a><a target=_blank rel=noopener href="https:&bsol;&bsol;x.org">y</a>');
     assert.equal(withExternalLinks('<a href="//example.com/en/">x</a>', "http://example.com"), '<a href="//example.com/en/">x</a>');
     const inertToo = `<div title="x"data-html="<a href='https://x.org'>"></div><img alt="<a href='https://x.org'>" / ><!--> -->`;
     assert.equal(withExternalLinks(`${inertToo}<a href="\\\\x.org">x</a><a href="https:x.org">y</a>`, "https://example.com"),
-      `${inertToo}<a href="\\\\x.org" target="_blank" rel="noopener">x</a><a href="https:x.org">y</a>`);
+      `${inertToo}<a target=_blank rel=noopener href="\\\\x.org">x</a><a href="https:x.org">y</a>`);
     assert.equal(withExternalLinks('<a href="https&Colon;//x.org/">x</a><a href="https:&tab;//x.org/">y</a>', base), '<a href="https&Colon;//x.org/">x</a><a href="https:&tab;//x.org/">y</a>');
     const unclosed = `<a ${"x=y/".repeat(40)}`;
     assert.equal(withExternalLinks(unclosed, base), unclosed);
+  });
+
+  test("adds noopener to a rel of its own, and where a browser may read the HTML otherwise, only what holds however it is read", () => {
+    const base = "https://example.com";
+    assert.equal(withExternalLinks('<a href=https://x.org rel=nofollow>a</a><a href=https://x.org rel="">b</a><a href=https://x.org rel>c</a>' +
+      `<a href=https://x.org rel=noreferrer>d</a><a href="https://x.org" rel='" onclick="alert(1)'>e</a><a href=https://x.org rel/>f</a>`, base),
+    '<a target=_blank href=https://x.org rel=nofollow&#32;noopener>a</a><a target=_blank href=https://x.org rel="noopener">b</a>' +
+      `<a target=_blank href=https://x.org rel=noopener>c</a><a target=_blank href=https://x.org rel=noreferrer>d</a>` +
+      `<a target=_blank href="https://x.org" rel='" onclick="alert(1) noopener'>e</a><a href=https://x.org rel/>f</a>`);
+    // In svg, a title holds tags: what follows "</title>" in this attribute is no tag, and stays as it is.
+    const breakout = `<svg><title><x y="</title><a href='https://x.org/' rel='onmouseover=alert(1)'>"></x></title></svg>`;
+    assert.equal(withExternalLinks(breakout, base), breakout);
+    for (const start of ["<svg></svg>", "<math></math>", "<select></select>", "<noscript></noscript>", "<template><col></template>"]) {
+      assert.equal(withExternalLinks(`${start}<a href=https://x.org rel=nofollow>a</a><a href=https://x.org>b</a>`, base),
+        `${start}<a href=https://x.org rel=nofollow>a</a><a target=_blank rel=noopener href=https://x.org>b</a>`);
+    }
   });
 
   test("links a draft, and the pages that only drafts make, for --drafts only", async () => {
@@ -1711,7 +1734,7 @@ describe("a site with its own main navigation", () => {
       assert.equal(result.status, 0, result.stderr);
       assert.deepEqual(await links("en/pages/about"), ['/en/pages/about/ aria-current="page" About', "/en/posts/ Posts",
         "/en/pages/faq/ Questions &amp; answers", "/en/pages/plans/ Plans", "/en/tags/roadmap/ Tag: Roadmap", "/en/posts/page/3/ Posts – Page 3",
-        'https://github.com/Blooniverse/Blyss?tab=readme&amp;lang=en target="_blank" rel="noopener" Source']);
+        "target=_blank rel=noopener https://github.com/Blooniverse/Blyss?tab=readme&amp;lang=en Source"]);
     } finally {
       assert.equal(run(["build"], site).status, 0);
     }
@@ -2309,7 +2332,7 @@ export default ({ settings, source, texts, refuse }) => {
     assert.ok(html.includes('<p><img src="/plot.png" alt="A plot of $f$ and [^a]">, <a href="/x/">a link to [^a]</a> ' +
       `and \`\`quotes&#39;&#39; before ${formula("q")}.</p>`));
     // A formula is found after every character at which marked ends a text.
-    assert.ok(html.includes('<p>After ~5, a_b, 5 * 3, a &lt; b, wow! and <a href="http://www.example.com" target="_blank" rel="noopener">www.example.com</a> ' +
+    assert.ok(html.includes('<p>After ~5, a_b, 5 * 3, a &lt; b, wow! and <a target=_blank rel=noopener href="http://www.example.com">www.example.com</a> ' +
       `comes ${formula("w")}.</p>`));
     const home = await page("en/index.html");
     assert.ok(home.includes(`<p>A formula ${formula("s")}.</p>`));

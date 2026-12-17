@@ -13,9 +13,10 @@
 ### New features
 
 - **Links to other websites**: a link that leads away from `site.baseUrl`
-  opens in a new tab, with `target="_blank"` and `rel="noopener"`, on
-  every page: in the content, the templates, the navigation and the
-  components. A link with a `target` of its own keeps it.
+  opens in a new tab, with `target=_blank` and `rel=noopener`, on every
+  page: in the content, the templates, the navigation and the components.
+  A link with a `target` of its own keeps it, and one with a `rel` of its
+  own gets `noopener` in it.
 - **Icons in the main navigation**: a link of `mainNavigation` takes an
   `icon`, the path of an image of the website, which it shows instead of its
   text, its alternative text then. The starter links its GitHub repository

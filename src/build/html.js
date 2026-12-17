@@ -12,41 +12,152 @@ export function withBasePath(html, basePath) {
 }
 
 // A link to another website opens in a new tab: an <a> whose href is an absolute http(s) URL outside baseUrl, another
-// origin or a path outside its path, gets target="_blank" and rel="noopener", so that the other website cannot reach
-// this page through window.opener. A link with a target of its own keeps it. Every tag is read whole, so that an <a>
-// in the value of an attribute stays as it is, as do comments and the text of script, style, textarea and title; one
-// that is never closed runs to the end, as in a browser.
+// origin or a path outside its path, gets target=_blank and rel=noopener, so that the other website cannot reach this
+// page through window.opener. A link with a target of its own keeps it; one with a rel of its own gets noopener in it.
+// The HTML is read as a browser reads it: tag by tag, past comments and the text of script, style, textarea, title and
+// the like, with the character references that spell ASCII. From the first svg, math, select, frameset, noscript or
+// col on, though, a browser may read it otherwise (in a template, a col has it skip the tags that follow), so an
+// addition must hold however it is read: a link only gets " target=_blank rel=noopener" right after "<a", before
+// whitespace that no "=" follows, and one whose rel lacks noopener stays as it is.
 export function withExternalLinks(html, baseUrl) {
-  const base = URL.parse(baseUrl ?? "");
-  const path = base?.pathname.replace(/\/+$/, "") ?? "";
-  const inside = url => url.origin === base?.origin && (url.pathname === path || url.pathname.startsWith(`${path}/`));
-  const value = String.raw`\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'<>][^\s<>]*(?=[\s>]|$))`;
-  const markup = new RegExp(String.raw`<!--(?:-?>|[\s\S]*?(?:--!?>|$))|<(script|style|textarea|title)(?=[\s/>])[\s\S]*?(?:<\/\1\s*>|$)|<([a-z][^\s/<>"']*)((?:(?:[\s/]+|(?<=["']))[^\s"'<>/=]+(?:${value})?)*)([\s/]*)>`, "gi");
-  return html.replace(markup, (match, text, name, body, close) => {
-    if (name?.toLowerCase() !== "a") return match;
-    const attributes = [...body.matchAll(new RegExp(String.raw`([^\s"'<>/=]+)(?:${value})?`, "g"))]
-      .map(found => ({ found, name: found[1].toLowerCase(), value: /=\s*(?:"([^"]*)"|'([^']*)'|(.*))$/s.exec(found[0])?.slice(1).find(part => part !== undefined) ?? "" }));
-    const href = attributes.find(attribute => attribute.name === "href");
-    if (!href || attributes.some(attribute => attribute.name === "target")) return match;
-    const address = decodeReferences(href.value).replace(/[\t\n\r]/g, "").replace(/^[\0- ]+|[\0- ]+$/g, "");
+  const base = urlOf(baseUrl ?? "");
+  const path = decodedPath(base?.pathname.replace(/\/+$/, "") ?? "");
+  const outside = href => {
+    const address = decodeReferences(href).replace(/[\t\n\r]/g, "").replace(/^[\0- ]+/, "");
     // As in a browser, a backslash stands for a slash, and http: or https: without slashes leaves the scheme of the
     // website relative.
     const scheme = /^https?:/i.exec(address)?.[0].toLowerCase();
     const absolute = /^(?:https?:)?[\\/]{2}/i.test(address) || (scheme && scheme !== base?.protocol);
-    const url = absolute && URL.parse(address, base ?? "https://invalid.invalid");
-    if (!url || inside(url)) return match;
-    const rel = attributes.find(attribute => attribute.name === "rel");
-    if (!rel) return `<a${body} target="_blank" rel="noopener"${close}>`;
-    const tokens = rel.value.split(/\s+/).filter(Boolean);
-    const shown = tokens.some(token => /^(?:noopener|noreferrer)$/i.test(decodeReferences(token))) ? tokens : [...tokens, "noopener"];
-    const at = rel.found.index;
-    return `<a${body.slice(0, at)}rel="${shown.join(" ").replaceAll('"', "&quot;")}"${body.slice(at + rel.found[0].length)} target="_blank"${close}>`;
-  });
+    const url = absolute && urlOf(address, base ?? "https://invalid.invalid");
+    const inside = url && url.origin === base?.origin && `${decodedPath(url.pathname)}/`.startsWith(`${path}/`);
+    return Boolean(url) && !inside;
+  };
+  const additions = [];
+  let plain = true;
+  for (let at = html.indexOf("<"); at !== -1; at = html.indexOf("<", at)) {
+    head.lastIndex = at;
+    const tag = head.exec(html);
+    if (!tag) {
+      if (html.startsWith("<!--", at)) {
+        comment.lastIndex = at;
+        if (!comment.test(html)) break;
+        at = comment.lastIndex;
+      } else if (/[!/?]/.test(html[at + 1] ?? "")) {
+        at = html.indexOf(">", at) + 1;
+        if (!at) break;
+      } else at += 1;
+      continue;
+    }
+    const attributes = readAttributes(html, head.lastIndex);
+    if (!attributes) break;
+    at = attributes.end;
+    if (tag[1]) continue;
+    const name = lowerCase(tag[2]);
+    if (/^(?:svg|math|select|frameset|noscript|col)$/.test(name)) plain = false;
+    if (name === "a") {
+      const href = attributes.get("href"), rel = attributes.get("rel");
+      const gap = skip(html, blanks, tag.index + 2);
+      if (href?.value == null || attributes.has("target") || gap === tag.index + 2 || html[gap] === "=" || !outside(href.value)) continue;
+      const opened = decodeReferences(rel?.value ?? "").split(/[\t\n\f\r ]+/).some(token => /^(?:noopener|noreferrer)$/i.test(token));
+      const merged = !rel || opened ? [] : !plain ? null : rel.value !== null
+        ? [rel.valueStart + rel.value.length, `${rel.value ? (rel.quoted ? " " : "&#32;") : ""}noopener`]
+        : /[\t\n\f\r >]/.test(html[rel.nameEnd]) ? [rel.nameEnd, "=noopener"] : null;
+      if (merged) additions.push([tag.index + 2, rel ? " target=_blank" : " target=_blank rel=noopener"], ...(merged.length ? [merged] : []));
+    } else if (/^(?:title|textarea|style|xmp|iframe|noembed|noframes|noscript)$/.test(name)) {
+      const end = new RegExp(`</${name}[\\t\\n\\f\\r />]`, "gi");
+      end.lastIndex = at;
+      at = end.exec(html)?.index ?? -1;
+    } else if (name === "script") at = scriptEnd(html, at);
+    else if (name === "plaintext") break;
+    if (at === -1) break;
+  }
+  let result = "", last = 0;
+  for (const [position, text] of additions) {
+    result += html.slice(last, position) + text;
+    last = position;
+  }
+  return result + html.slice(last);
 }
 
-// The character references that can spell a URL, such as https&#58;// or &colon;. Their names are case-sensitive;
-// those of the legacy ones, which a browser also reads without a semicolon, come first.
-const references = { amp: "&", AMP: "&", lt: "<", LT: "<", gt: ">", GT: ">", quot: '"', QUOT: '"', colon: ":", sol: "/", period: ".", quest: "?", num: "#", equals: "=", percnt: "%", apos: "'", Tab: "\t", NewLine: "\n" };
+const head = /<(\/?)([A-Za-z][^\t\n\f\r />]*)/y;
+const comment = /<!--(?:-?>|[\s\S]*?--!?>)/y;
+const blanks = /[\t\n\f\r ]*/y;
+const separators = /[\t\n\f\r /]*/y;
+const attributeName = /[^\t\n\f\r />][^\t\n\f\r />=]*/y;
+const unquoted = /[^\t\n\f\r >]*/y;
+const lowerCase = text => text.replace(/[A-Z]+/g, letters => letters.toLowerCase());
+function skip(html, pattern, at) {
+  pattern.lastIndex = at;
+  pattern.exec(html);
+  return pattern.lastIndex;
+}
+
+// The attributes of a tag, from the end of its name on, by their names in lower case; a name that comes again keeps
+// its first value. Nothing if the tag never ends: a browser leaves it out, with the rest of the HTML.
+function readAttributes(html, at) {
+  const attributes = new Map();
+  for (;;) {
+    at = skip(html, separators, at);
+    if (at === html.length) return;
+    if (html[at] === ">") return Object.assign(attributes, { end: at + 1 });
+    const nameEnd = skip(html, attributeName, at);
+    const attribute = { name: lowerCase(html.slice(at, nameEnd)), nameEnd, value: null };
+    at = skip(html, blanks, nameEnd);
+    if (html[at] === "=") {
+      const start = skip(html, blanks, at + 1);
+      const quote = html[start] === '"' || html[start] === "'" ? html[start] : "";
+      const end = quote ? html.indexOf(quote, start + 1) : skip(html, unquoted, start);
+      if (end === -1) return;
+      Object.assign(attribute, { value: html.slice(start + quote.length, end), valueStart: start + quote.length, quoted: Boolean(quote) });
+      at = end + quote.length;
+    }
+    if (!attributes.has(attribute.name)) attributes.set(attribute.name, attribute);
+  }
+}
+
+// Where the text of a script ends, at its end tag: "<!--" escapes the text, in which "<script" escapes it once more,
+// until "</script" or "-->" ends the one escape or "-->" both.
+function scriptEnd(html, at) {
+  const marks = /<!--|-->|<(\/?)script[\t\n\f\r />]/gi;
+  marks.lastIndex = at;
+  for (let escape = 0, mark; (mark = marks.exec(html));) {
+    if (mark[0] === "<!--") {
+      escape ||= 1;
+      marks.lastIndex = mark.index + 2;
+    } else if (mark[0] === "-->") escape = 0;
+    else if (!mark[1]) escape = escape && 2;
+    else if (escape < 2) return mark.index;
+    else escape = 1;
+  }
+  return -1;
+}
+
+function urlOf(address, base) {
+  try {
+    return new URL(address, base);
+  } catch {
+    return null;
+  }
+}
+
+function decodedPath(path) {
+  try {
+    return decodeURIComponent(path);
+  } catch {
+    return path;
+  }
+}
+
+// The character references that spell ASCII, such as https&#58;// or &bsol;&bsol;. Their names are case-sensitive;
+// the legacy ones, which a browser also reads without a semicolon, come first. Others, such as &eacute;, can change
+// only the host or the path of an absolute URL, and stay as they are.
+const references = {
+  amp: "&", AMP: "&", lt: "<", LT: "<", gt: ">", GT: ">", quot: '"', QUOT: '"', apos: "'", Tab: "\t", NewLine: "\n",
+  excl: "!", num: "#", dollar: "$", percnt: "%", lpar: "(", rpar: ")", ast: "*", midast: "*", plus: "+", comma: ",",
+  period: ".", sol: "/", colon: ":", semi: ";", equals: "=", quest: "?", commat: "@", lsqb: "[", lbrack: "[",
+  bsol: "\\", rsqb: "]", rbrack: "]", Hat: "^", lowbar: "_", UnderBar: "_", grave: "`", DiacriticalGrave: "`",
+  lcub: "{", lbrace: "{", verbar: "|", vert: "|", VerticalLine: "|", rcub: "}", rbrace: "}", fjlig: "fj"
+};
 const legacy = new Set(["amp", "AMP", "lt", "LT", "gt", "GT", "quot", "QUOT"]);
 function decodeReferences(value) {
   return value.replace(/&(?:#(\d+)|#[xX]([\da-fA-F]+)|([A-Za-z]+))(;?)/g, (match, decimal, hexadecimal, named, end, at) => {
@@ -56,6 +167,6 @@ function decodeReferences(value) {
       return known ? references[named] : match;
     }
     const code = decimal ? Number(decimal) : parseInt(hexadecimal, 16);
-    return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : match;
+    return String.fromCodePoint(code > 0 && code <= 0x10ffff ? code : 0xfffd);
   });
 }

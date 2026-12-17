@@ -32,7 +32,7 @@ A few rules complete the picture:
 - **Code blocks**: a code block stands between two lines of three backticks, or is indented by four spaces. The word after the opening backticks names its language.
 - **Nesting**: a list item or a quotation holds further blocks, such as a nested list, when they are indented below it.
 - **References**: `[a link][1]`, with `[1]: https://example.com/` on a line of its own anywhere in the file, keeps long URLs out of the text.
-- **Links to other websites**: a link whose URL starts with `http://`, `https://` or `//` and leads away from `site.baseUrl` opens in a new tab: Blyss gives it `target="_blank"` and `rel="noopener"`, in the content, the templates, the navigation and the components alike. A link in HTML with a `target` of its own keeps it.
+- **Links to other websites**: a link whose URL starts with `http://`, `https://` or `//` and leads away from `site.baseUrl` opens in a new tab: Blyss gives it `target=_blank` and `rel=noopener`, in the content, the templates, the navigation and the components alike. A link in HTML with a `target` of its own keeps it; one with a `rel` of its own gets `noopener` in it, unless an `<svg>`, a `<math>` (such as that of a formula), a `<select>`, a `<noscript>`, a `<frameset>` or a `<col>` precedes it on the page, after which browsers may read HTML differently: then it stays as it is.
 - **Escapes**: a backslash before a punctuation character, as in `\*`, shows that character as it is.
 - **HTML**: HTML within the Markdown passes through as it is.
 

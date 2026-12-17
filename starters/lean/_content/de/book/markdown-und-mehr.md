@@ -32,7 +32,7 @@ Einige Regeln vervollständigen das Bild:
 - **Codeblöcke**: Ein Codeblock steht zwischen zwei Zeilen aus drei Backticks oder ist um vier Leerzeichen eingerückt. Das Wort nach den öffnenden Backticks nennt seine Sprache.
 - **Verschachtelung**: Ein Listenpunkt oder ein Zitat enthält weitere Blöcke, etwa eine verschachtelte Liste, wenn sie darunter eingerückt sind.
 - **Verweise**: `[ein Link][1]`, mit `[1]: https://example.com/` auf einer eigenen Zeile irgendwo in der Datei, hält lange URLs aus dem Text heraus.
-- **Links zu anderen Websites**: Ein Link, dessen URL mit `http://`, `https://` oder `//` beginnt und von `site.baseUrl` wegführt, öffnet sich in einem neuen Tab: Blyss gibt ihm `target="_blank"` und `rel="noopener"`, im Inhalt, in den Vorlagen, in der Navigation und in den Komponenten gleichermaßen. Ein Link in HTML mit einem eigenen `target` behält es.
+- **Links zu anderen Websites**: Ein Link, dessen URL mit `http://`, `https://` oder `//` beginnt und von `site.baseUrl` wegführt, öffnet sich in einem neuen Tab: Blyss gibt ihm `target=_blank` und `rel=noopener`, im Inhalt, in den Vorlagen, in der Navigation und in den Komponenten gleichermaßen. Ein Link in HTML mit einem eigenen `target` behält es; einer mit einem eigenen `rel` erhält darin `noopener`, außer ihm geht auf der Seite ein `<svg>`, ein `<math>` (etwa das einer Formel), ein `<select>`, ein `<noscript>`, ein `<frameset>` oder ein `<col>` voraus, nach dem Browser HTML unterschiedlich lesen können: Dann bleibt er unverändert.
 - **Maskierung**: Ein Backslash vor einem Satzzeichen, wie in `\*`, zeigt dieses Zeichen so, wie es ist.
 - **HTML**: HTML im Markdown bleibt, wie es ist.
 
