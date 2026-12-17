@@ -12,6 +12,10 @@
 
 ### New features
 
+- **Icons in the main navigation**: a link of `mainNavigation` takes an
+  `icon`, the path of an image of the website, which it shows instead of its
+  text, its alternative text then. The starter links its GitHub repository
+  this way, with GitHub's mark, beside "About".
 - **Commands**: the starter's stylesheet shows a dropdown with the class
   `commands` as a code block whose title, the first command, stands alone
   until a click shows the others. The starter's home pages show the quick
