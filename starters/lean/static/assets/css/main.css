@@ -370,7 +370,8 @@ body:has(> .overlay) { padding-bottom: calc(var(--site-margin) + 2rem); } /* lea
 [data-align="center"] .page .component,
 :is([data-align-hero="center"], [data-align-hero="centerExtra"]) .hero-panel .component,
 :is([data-align-overlay="center"], [data-align-overlay="centerExtra"]) #overlay .component { margin-inline: auto; }
-/* In centered text, lists keep their markers next to their items, and tables are centered too. */
+/* In centered text, lists keep their markers next to their items, tables are centered too, and so is a code block,
+   as wide as its code, outside a component, which lays out its own. */
 :is([data-align="center"] .page, [data-align-hero="center"] .hero-panel, [data-align-overlay="center"] #overlay,
   [data-align-hero="centerExtra"] .hero-panel .component, [data-align-overlay="centerExtra"] #overlay .component) :is(ul, ol) {
   --list-indent: 0em;
@@ -378,6 +379,11 @@ body:has(> .overlay) { padding-bottom: calc(var(--site-margin) + 2rem); } /* lea
 }
 :is([data-align="center"] .page, [data-align-hero="center"] .hero-panel, [data-align-overlay="center"] #overlay,
   [data-align-hero="centerExtra"] .hero-panel .component, [data-align-overlay="centerExtra"] #overlay .component) table {
+  margin-inline: auto;
+}
+:is([data-align="center"] .page, [data-align-hero="center"] .hero-panel, [data-align-overlay="center"] #overlay) pre:not(.component pre) {
+  width: max-content;
+  max-width: 100%;
   margin-inline: auto;
 }
 
