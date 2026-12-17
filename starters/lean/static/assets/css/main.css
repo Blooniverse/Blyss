@@ -105,7 +105,7 @@ blockquote { padding-left: 1em; border-left: 3px solid var(--color202border); }
 a { color: inherit; text-decoration: underline var(--color202) dotted; }
 :focus-visible { outline: 2px solid var(--color202); outline-offset: 2px; }
 img { max-width: 100%; height: auto; }
-code { padding: .1em .25em; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85em; background: #f3f4f6; }
+code { padding: .1em .25em; border-radius: 4px; font-family: "Fira Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85em; background: #f3f4f6; }
 /* Code keeps its indentation in centered text. */
 pre { padding: .5em .75em; overflow: auto; border: 1px solid var(--card-border); border-radius: 6px; text-align: start; background: #f6f8fa; }
 pre code { padding: 0; background: none; }
