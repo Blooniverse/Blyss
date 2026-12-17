@@ -14,6 +14,7 @@ Blyss is a lean multilingual (bilingual by default) static site generator for No
 | `starters/lean/` | The bundled starter, a complete website; its book in `_content/<language>/book/` documents Blyss |
 | `test/` | The tests, run with `node:test` |
 | `scripts/local-testing-package.sh` | A test of the packed npm package, as its users get it |
+| `scripts/showcase/` | The source of the starter's showcase illustration, with texts, and `outline.js`, which turns them into outlines |
 | `blyss.config.js` | Only a preview of the starter: it builds `starters/lean/` into `public/` |
 | `public/` | The output of the last build: never edit it, each build replaces it |
 
