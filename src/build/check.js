@@ -1,6 +1,7 @@
 import { relative } from "node:path";
 import { BlyssError } from "../errors.js";
 import { prepare } from "./build.js";
+import { headingsOf, lexDocument } from "./markdown.js";
 
 // The file that an error names, if it names one: that of the file it was found in, else the one its message starts
 // with, as in "Cannot build _content/en/pages/about.md: …". A URL, such as that of a generated page, is no file.
@@ -38,6 +39,14 @@ function warningsOf(projectDir, content, languages, books) {
   return { warnings, translations };
 }
 
+// The # headings of the text of a page, a post or a doc: its title is its heading, the only <h1> of the page.
+function topHeadingsOf(record, file) {
+  const { tokens } = lexDocument(record.markdown, file, record.languageConfig.labels);
+  return headingsOf(tokens).filter(({ depth }) => depth === 1).map(({ text }) => ({ file,
+    message: `Its heading "# ${text}" is a second # heading beside its title, which the templates ` +
+      "show as the heading of the page: write it as ## or deeper, or make it the title in the front matter." }));
+}
+
 // Checks the whole website as blyss build --drafts would build it, but writes nothing. Returns a report: the
 // problems that would stop the build, each with its file and line if known, what the content lacks, the drafts and
 // the number of pages. An error that is not one of Blyss, such as a fault in a component, is thrown.
@@ -52,6 +61,7 @@ export async function check(projectDir, configPath = "./blyss.config.js") {
   }
   const { config, content, records, ignored } = prepared;
   const { warnings, translations } = warningsOf(projectDir, content, config.site.languages, config.books);
+  for (const record of content) warnings.push(...topHeadingsOf(record, relative(projectDir, record.sourceFile)));
   warnings.push(...ignored);
   const drafts = content.filter(record => record.draft).map(record => relative(projectDir, record.sourceFile));
   return { ok: true, errors: [], warnings, pages: records.length, drafts, translations };

@@ -174,6 +174,23 @@ function walk(tokens, visit) {
   }
 }
 
+// The headings that a text shows as headings, also those within quotations, lists and callouts, but not the heading
+// that a callout of a kind takes as its title (see titleOf in directives.js) nor those of a footnote without a
+// reference, which is not shown.
+export function headingsOf(tokens) {
+  const found = [];
+  const visit = list => {
+    for (const token of list) {
+      if (token.type === "heading") found.push(token);
+      if (token.type === "footnote" && !token.number) continue;
+      const titled = token.type === "admonition" && token.ownKind && token.tokens[0]?.type === "heading";
+      for (const part of [token, ...token.items ?? []]) if (part.tokens) visit(titled && part === token ? part.tokens.slice(1) : part.tokens);
+    }
+  };
+  visit(tokens);
+  return found;
+}
+
 // The formulas on lines of their own of a page, of a post or of a doc share one sequence of numbers, in the order
 // in which the page shows them: texts are its text and those of its footnotes. A formula that is to be numbered (see
 // labelDocument in directives.js) shows its number beside it, as \tag does, unless it has a tag of its own. The

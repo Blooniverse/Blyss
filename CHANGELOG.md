@@ -2,6 +2,14 @@
 
 ## 1.0.1 — unreleased
 
+### Breaking changes
+
+- **Cards**: a `#` or `##` heading in `heroCards.md` or `overlayCards.md`
+  stops the build, as a `###` heading does, instead of becoming a heading
+  of the card before it; so does a `#`, `##` or `###` heading in a
+  quotation or a list of a card. Write `####` to start a card, or `#####` for a
+  heading within one.
+
 ### New features
 
 - **Slogan**: a page's `slogan` in its front matter fills `{{slogan}}`,
@@ -49,6 +57,8 @@
 
 ### Changes
 
+- **Check**: `blyss check` warns of each `#` heading in the text of a page,
+  a post or a doc, whose title the templates already show as its heading.
 - **Starter**: a favicon, `static/assets/img/favicon.svg`, shows the
   mark of the placeholder logo in the browser's tab; `document.html` links it.
 - **Starter**: in centered text, such as the home page, a code block is as

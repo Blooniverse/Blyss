@@ -2748,12 +2748,16 @@ describe("invalid content", () => {
       `Cannot build ${hero}: its title holds a list or a group of fields, but it is a text.\nWrite the text on the line of the field.\n`],
     ["hero cards with content before their first #### heading", hero, "Introduction.\n\n#### Card\n\nText.\n",
       `Cannot build ${hero}: each of its cards starts with a #### heading, but there is content before the first one.\n`],
-    ["overlay cards with content before their first #### heading", overlay, "---\ntitle: Cards\n---\n\n## Text\n\n#### Card\n",
+    ["overlay cards with content before their first #### heading", overlay, "---\ntitle: Cards\n---\n\n- Item\n\n#### Card\n",
       `Cannot build ${overlay}: each of its cards starts with a #### heading, but there is content before the first one.\n`],
     ["hero cards using an old ### heading", hero, "### Old\n\nText.\n",
       `Cannot build ${hero}: its cards use a ### heading.\nChange each ### heading to #### to start a card below the region's title.\n`],
     ["overlay cards using an old ### heading after a card", overlay, "#### New\n\nText.\n\n### Old\n",
       `Cannot build ${overlay}: its cards use a ### heading.\nChange each ### heading to #### to start a card below the region's title.\n`],
+    ["hero cards using a ## heading after a card", hero, "#### Card\n\nText.\n\n## Section\n",
+      `Cannot build ${hero}: its cards use a ## heading.\nChange each ## heading to #### to start a card below the region's title.\n`],
+    ["hero cards using a ## heading in a quotation of a card", hero, "#### Card\n\n> ## Section\n",
+      `Cannot build ${hero}: its cards use a ## heading.\nChange each ## heading to #### to start a card below the region's title.\n`],
     ["overlay cards in a file with their former name", former, "---\ntitle: Cards\n---\n\n#### Card\n\nText.\n",
       `Cannot build ${former}: the cards of the overlay are those of overlayCards.md now.\nRename the file to overlayCards.md.\n`],
     ["a fragment whose name templates cannot use", fragment, "---\ntitle: Mine\n---\n",
@@ -3281,6 +3285,22 @@ describe("co-authoring with agents", () => {
     const valid = run(["check"], site);
     assert.equal(valid.status, 0, valid.stderr);
     assert.match(valid.stdout, /^Blyss checked \d+ localized page\(s\): no problems/m);
+  });
+
+  test("blyss check warns of each # heading in the text of a page, which builds", async () => {
+    const headed = join("_content", "en", "posts", "headed.md");
+    await writeFile(join(site, headed), "---\ntitle: Headed\ntranslationKey: headed\n---\n\n# First\n\n- An item\n\n  # In a list\n\n" +
+      "```markdown\n# In code\n```\n\n:::{note}\n# A title\n\n# In a note\n:::\n\n## Second[^shown]\n\n[^shown]: # In a footnote\n\n[^unused]: # Not shown\n");
+    try {
+      const check = run(["check", "--json"], site);
+      assert.equal(check.status, 0, check.stderr);
+      const headings = JSON.parse(check.stdout).warnings.filter(warning => warning.file === headed)
+        .map(warning => warning.message.match(/^Its heading "(.*?)"/)?.[1]).filter(Boolean);
+      assert.deepEqual(headings, ["# First", "# In a list", "# In a note", "# In a footnote"]);
+      assert.equal(run(["build"], site).status, 0);
+    } finally {
+      await rm(join(site, headed), { force: true });
+    }
   });
 
   test("blyss serve --watch rebuilds on a change and tells the page to reload, and --drafts needs --watch", async () => {

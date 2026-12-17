@@ -118,9 +118,12 @@ function readCards(projectDir, files, names, languages) {
     const region = names.find(region => name === `${region}Cards`);
     if (!region) continue;
     const { texts, before, headings } = splitTexts(markdown, file, languages[languageKey].labels, 4);
-    if (headings.includes(3)) {
-      throw new BlyssError(`Cannot build ${file}: its cards use a ### heading.\n` +
-        "Change each ### heading to #### to start a card below the region's title.");
+    // The region's title is the heading above the cards, so a heading of a card is never one of its level or above.
+    const above = headings.find(depth => depth < 4);
+    if (above) {
+      const hashes = "#".repeat(above);
+      throw new BlyssError(`Cannot build ${file}: its cards use a ${hashes} heading.\n` +
+        `Change each ${hashes} heading to #### to start a card below the region's title.`);
     }
     if (!before.every(isBlank)) {
       throw new BlyssError(`Cannot build ${file}: each of its cards starts with a #### heading, ` +
