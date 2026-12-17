@@ -5,14 +5,10 @@ slogan: Small source. Big expression.
 translationKey: home
 ---
 
-### Ihr Markdown++ visualisiert: Charts, Formeln, Code & mehr.
-
-Lokal kreieren. Lokal entwickeln. Publizieren.
+### Markdown++ visualisiert: Charts, Formeln, Code & mehr.
 
 ```bash
 npx @blooniverse/blyss@latest init meine-website
 ```
-
-[Installation und Einstieg](/de/book/installation/) erklärt die nächsten Schritte.
 
 {{componentLiveDemo}}
