@@ -5,14 +5,12 @@ slogan: Small source. Big expression.
 translationKey: home
 ---
 
-### Your Markdown++ visualised: charts, maths, code & more.
-
-Author locally. Build locally. Publish when ready.
+### Markdown++ visualised: charts, maths, code & more.
 
 ```bash
 npx @blooniverse/blyss@latest init my-site
 ```
 
-[Installation and commands](/en/book/installation/) explains the next steps.
+Author locally. Build locally. Publish when ready.
 
 {{componentLiveDemo}}
