@@ -115,6 +115,7 @@ The cards of the regions are the texts of `_content/<language>/heroCards.md` and
 
 - The file's title is the cards' heading.
 - Each `####` heading starts a card ending at the next `####` heading. Existing sites using `###` must change those headings to `####`.
+- A card can have `#####` and `######` headings of its own; a `#`, `##` or `###` heading stops the build.
 - Only whitespace and comments may precede the first heading.
 - The text of a component does not belong here but in its [block](/en/book/components/#components-of-the-hero-and-the-overlay) in `hero.md` or `overlay.md`.
 

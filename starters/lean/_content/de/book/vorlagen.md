@@ -92,6 +92,7 @@ Die Karten der Bereiche sind die Texte aus `_content/<Sprache>/heroCards.md` und
 
 - `title` ist ihre Überschrift.
 - Jede `####`-Überschrift beginnt eine Karte bis zur nächsten `####`-Überschrift. Bestehende Websites müssen dafür `###` in `####` ändern.
+- Eine Karte kann eigene `#####`- und `######`-Überschriften haben; eine `#`-, `##`- oder `###`-Überschrift stoppt den Build.
 - Vor der ersten `####`-Überschrift sind nur Leerraum und HTML-Kommentare erlaubt.
 - Der Text einer Komponente gehört nicht hierher, sondern in ihren [Block](/de/book/komponenten/#komponenten-in-hero-und-overlay) in `hero.md` oder `overlay.md`.
 

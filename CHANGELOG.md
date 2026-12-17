@@ -2,6 +2,13 @@
 
 ## 1.0.1 — unreleased
 
+### Breaking changes
+
+- **Cards**: a `#` or `##` heading in `heroCards.md` or `overlayCards.md`
+  stops the build, as a `###` heading does, instead of becoming a heading
+  of the card before it. Write `####` to start a card, or `#####` for a
+  heading within one.
+
 ### New features
 
 - **Slogan**: a page's `slogan` in its front matter fills `{{slogan}}`,
