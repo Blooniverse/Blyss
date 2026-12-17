@@ -41,8 +41,8 @@ Hinweisboxen folgen **MyST**.
 Von Blyss hervorgehoben:
 
 ```js
-const greet = name => `Hi, ${name}!`;
-console.log(greet("Blyss"));
+const f = name => `Hi, ${name}!`;
+console.log(f("Blyss"));
 ```
 ````
 

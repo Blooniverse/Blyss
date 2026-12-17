@@ -41,8 +41,8 @@ Callouts follow **MyST**.
 Highlighted by Blyss:
 
 ```js
-const greet = name => `Hi, ${name}!`;
-console.log(greet("Blyss"));
+const f = name => `Hi, ${name}!`;
+console.log(f("Blyss"));
 ```
 ````
 
