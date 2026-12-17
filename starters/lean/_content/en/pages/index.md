@@ -11,6 +11,4 @@ translationKey: home
 npx @blooniverse/blyss@latest init my-site
 ```
 
-Author locally. Build locally. Publish when ready.
-
 {{componentLiveDemo}}
