@@ -49,6 +49,12 @@
 - **Starter**: in centered text, such as the home page, a code block is as
   wide as its code and centered, as a table is; its lines still start at the
   left. A code block in a component keeps its own layout.
+- **Starter**: the text font is Fira Sans Condensed instead of Titillium
+  Web. It sets text about as wide, and adds Greek, Cyrillic and Vietnamese
+  to the Latin script of Titillium Web, so that the browser no longer takes
+  their letters from another font. The text column is `75ch` instead of
+  `70ch`, as its zeros are narrower, so that it stays as wide. The logo
+  keeps its glyphs.
 - **Renderer**: in the browser, code in nginx is highlighted too, beside
   the languages that highlight.js calls common.
 - **Docs**: the README, the book and the starter's home page create a

@@ -1,4 +1,4 @@
-/* A lean style after philippschaffner.ch: one palette, one gradient frame, 70ch lines. */
+/* A lean style after philippschaffner.ch: one palette, one gradient frame, 75ch lines. */
 
 :root {
   --color202: hsla(202, 100%, 25%, 1);
@@ -14,7 +14,7 @@
   --table-shade: hsla(202, 30%, 30%, .06);
   --radius: 8px;
   --bar-height: 2.25rem;
-  --column: 70ch; /* the width of the text column */
+  --column: 75ch; /* the width of the text column, about 39em in Fira Sans Condensed */
 }
 /* Registered as a length, --column is computed where it is set, in the font of the page's text, so that the footer,
    whose text is smaller, can line up with the text column. */
@@ -23,7 +23,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
-  font-family: "Titillium Web", "Aptos Narrow", system-ui, -apple-system, sans-serif;
+  font-family: "Fira Sans Condensed", "Aptos Narrow", system-ui, -apple-system, sans-serif;
   font-size: max(16px, 3vmin); /* grows with the window, but stays legible on phones */
   line-height: 1.4;
   scroll-padding-top: calc(var(--bar-height) + 1rem); /* keeps focused and linked elements clear of the sticky top bar */
