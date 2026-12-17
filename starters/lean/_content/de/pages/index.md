@@ -1,6 +1,6 @@
 ---
 title: Blyss SSG
-description: Blyss ist ein schlanker, local-first, mehrsprachiger Markdown++-Static-Site-Generator mit abhängigkeitsfreiem Node.js-Server. ↪︎Small source. Big expression.
+description: Blyss ist ein schlanker, mehrsprachiger, local-first Static-Site-Generator für Markdown++ — samt abhängigkeitsfreiem Node.js-Server. ↪︎Small source. Big expression.
 slogan: Small source. Big expression.
 translationKey: home
 ---
