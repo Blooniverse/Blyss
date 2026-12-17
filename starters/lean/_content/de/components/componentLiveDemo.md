@@ -11,7 +11,7 @@ diagramFailed: Die Vorschau zeigt noch die vorige Fassung: Etwas im Diagramm ist
 diagramUnavailable: Das Diagramm lässt sich gerade nicht zeichnen und bleibt deshalb Code.
 ---
 
-Notiz: Limitierte Demonstration. Eingaben werden gefiltert und bleiben lokal im Browser.
+Lokal kreieren. Lokal entwickeln. Publizieren.
 
 ### Text
 

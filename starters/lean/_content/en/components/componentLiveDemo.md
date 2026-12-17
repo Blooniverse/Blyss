@@ -11,7 +11,7 @@ diagramFailed: The preview still shows the previous version: something in the di
 diagramUnavailable: The diagram cannot be drawn right now, so it stays code.
 ---
 
-Note: Limited demonstration. Input is filtered and stays local in your browser.
+Author locally. Build locally. Publish when ready.
 
 ### Text
 
