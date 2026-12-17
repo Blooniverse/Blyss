@@ -10,7 +10,7 @@ import { after, before, describe, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { readRenderer } from "../src/build/browser.js";
 import { parseFrontMatter } from "../src/build/front-matter.js";
-import { escapeHtml } from "../src/build/html.js";
+import { escapeHtml, withExternalLinks } from "../src/build/html.js";
 import { parseTags } from "../src/build/lists.js";
 import { isSystemFile } from "../src/build/paths.js";
 import { fileFor, listenAddress } from "../src/server/server.js";
@@ -546,7 +546,7 @@ describe("a generated starter", () => {
       '        <li><a href="/en/">Home</a></li>\n        <li><a href="/en/posts/">Posts</a></li>\n' +
       '        <li><a href="/en/tags/">Tags</a></li>\n        <li><a href="/en/book/">Documentation</a></li>\n' +
       '        <li><a href="/en/pages/about/" aria-current="page">About</a></li>\n' +
-      '        <li><a href="https://github.com/Blooniverse/Blyss"><img src="/assets/img/github.svg" alt="Blyss on GitHub"></a></li>\n      </ul>\n    </nav>');
+      '        <li><a href="https://github.com/Blooniverse/Blyss" target="_blank" rel="noopener"><img src="/assets/img/github.svg" alt="Blyss on GitHub"></a></li>\n      </ul>\n    </nav>');
     // The home page holds every page, but is current on itself only.
     const first = async directory => `en/${directory}/${(await readdir(join(site, "public", "en", directory), { withFileTypes: true }))
       .find(entry => entry.isDirectory() && entry.name !== "page").name}`;
@@ -1619,7 +1619,7 @@ describe("a site with its own main navigation", () => {
   const links = async path => {
     const html = await readFile(join(site, "public", path, "index.html"), "utf8");
     const nav = html.match(/<nav aria-label="(?:Main navigation|Hauptnavigation)">.*?<\/nav>/s)?.[0] ?? "";
-    return [...nav.matchAll(/<li><a href="([^"]*)"((?: aria-current="\w+")?)>([^<]*)<\/a><\/li>/g)].map(([, href, current, text]) => `${href}${current} ${text}`);
+    return [...nav.matchAll(/<li><a href="([^"]*)"([^>]*)>([^<]*)<\/a><\/li>/g)].map(([, href, attributes, text]) => `${href}${attributes} ${text}`);
   };
 
   before(async () => {
@@ -1643,7 +1643,9 @@ describe("a site with its own main navigation", () => {
       .replace('about: "Über uns",', 'about: "Über uns", plans: "Pläne", source: "Quelltext",').replace("pageSize: 10", "pageSize: 1");
     assert.equal((config.match(/plans: "/g) ?? []).length, 2);
     await writeFile(join(site, "blyss.config.js"), config);
-    await writeFile(join(site, "_content", "en", "pages", "faq.md"), "---\ntitle: Questions & answers\ntranslationKey: faq\n---\n\nText.\n");
+    await writeFile(join(site, "_content", "en", "pages", "faq.md"), "---\ntitle: Questions & answers\ntranslationKey: faq\n---\n\n" +
+      "[Other](https://example.org/a?b=1&c=2) [own](https://example.com/en/) [root](/en/) " +
+      '<a href="https://example.org/b" target="_self">kept</a> <a href="https://example.org/c" rel="nofollow">merged</a>\n');
     await writeFile(join(site, "_content", "en", "pages", "plans.md"), "---\ntitle: Plans\ntranslationKey: plans\ndraft: true\n---\n\nText.\n");
     await writeFile(join(site, "_content", "en", "posts", "roadmap.md"),
       "---\ntitle: Roadmap\ndatePublished: 2026-12-01\ntags: Roadmap\ndraft: true\n---\n\nText.\n");
@@ -1652,7 +1654,7 @@ describe("a site with its own main navigation", () => {
   test("links the pages of each language in their order, by their labels or titles, and leaves out those it lacks", async () => {
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
-    const source = "https://github.com/Blooniverse/Blyss?tab=readme&amp;lang=en";
+    const source = 'https://github.com/Blooniverse/Blyss?tab=readme&amp;lang=en target="_blank" rel="noopener"';
     assert.deepEqual(await links("en/pages/about"), ['/en/pages/about/ aria-current="page" About', "/en/posts/ Posts",
       "/en/pages/faq/ Questions &amp; answers", `${source} Source`]);
     assert.deepEqual(await links("de/pages/about"), ['/de/pages/about/ aria-current="page" Über uns', "/de/posts/ Beiträge",
@@ -1666,13 +1668,36 @@ describe("a site with its own main navigation", () => {
     assert.doesNotMatch(await readFile(join(site, "public", "de", "pages", "about", "index.html"), "utf8"), /faq\.svg/);
   });
 
+  test("opens a link to another website in a new tab, unless it has a target of its own", async () => {
+    const html = await readFile(join(site, "public", "en", "pages", "faq", "index.html"), "utf8");
+    const content = html.match(/<p>\s*<a href="https:\/\/example\.org\/a.*?<\/p>/s)?.[0];
+    assert.ok(content, html);
+    assert.match(content, /<a href="https:\/\/example\.org\/a\?b=1&amp;c=2" target="_blank" rel="noopener">Other<\/a>/);
+    assert.match(content, /<a href="https:\/\/example\.com\/en\/">own<\/a>/);
+    assert.match(content, /<a href="\/en\/">root<\/a>/);
+    assert.match(content, /<a href="https:\/\/example\.org\/b" target="_self">kept<\/a>/);
+    assert.match(content, /<a href="https:\/\/example\.org\/c" rel="nofollow noopener" target="_blank">merged<\/a>/);
+  });
+
+  test("leaves the links below the path of baseUrl, scripts, styles and comments as they are, and reads the values of attributes whole", () => {
+    const base = "https://user.github.io/blog";
+    assert.equal(withExternalLinks('<a href="https://user.github.io/blog/x/">in</a><a href="https://user.github.io/blogger/">out</a>', base),
+      '<a href="https://user.github.io/blog/x/">in</a><a href="https://user.github.io/blogger/" target="_blank" rel="noopener">out</a>');
+    const untouched = "<script>a.innerHTML = \"<a href='https://x.org'>\";</script><style>a{}</style><!-- <a href=\"https://x.org\"> -->" +
+      "<a title=' href=\"https://x.org\"' href=\"/in/\">in</a>";
+    assert.equal(withExternalLinks(untouched, base), untouched);
+    assert.equal(withExternalLinks('<a href="https://x.org" title="a>b">x</a>', base), '<a href="https://x.org" title="a>b" target="_blank" rel="noopener">x</a>');
+    assert.equal(withExternalLinks("<a href=https://x.org/docs/ title=it's>x</a><p>it's</p>", base),
+      "<a href=https://x.org/docs/ title=it's target=\"_blank\" rel=\"noopener\">x</a><p>it's</p>");
+  });
+
   test("links a draft, and the pages that only drafts make, for --drafts only", async () => {
     try {
       const result = run(["build", "--drafts"], site);
       assert.equal(result.status, 0, result.stderr);
       assert.deepEqual(await links("en/pages/about"), ['/en/pages/about/ aria-current="page" About', "/en/posts/ Posts",
         "/en/pages/faq/ Questions &amp; answers", "/en/pages/plans/ Plans", "/en/tags/roadmap/ Tag: Roadmap", "/en/posts/page/3/ Posts – Page 3",
-        "https://github.com/Blooniverse/Blyss?tab=readme&amp;lang=en Source"]);
+        'https://github.com/Blooniverse/Blyss?tab=readme&amp;lang=en target="_blank" rel="noopener" Source']);
     } finally {
       assert.equal(run(["build"], site).status, 0);
     }
@@ -2270,7 +2295,7 @@ export default ({ settings, source, texts, refuse }) => {
     assert.ok(html.includes('<p><img src="/plot.png" alt="A plot of $f$ and [^a]">, <a href="/x/">a link to [^a]</a> ' +
       `and \`\`quotes&#39;&#39; before ${formula("q")}.</p>`));
     // A formula is found after every character at which marked ends a text.
-    assert.ok(html.includes('<p>After ~5, a_b, 5 * 3, a &lt; b, wow! and <a href="http://www.example.com">www.example.com</a> ' +
+    assert.ok(html.includes('<p>After ~5, a_b, 5 * 3, a &lt; b, wow! and <a href="http://www.example.com" target="_blank" rel="noopener">www.example.com</a> ' +
       `comes ${formula("w")}.</p>`));
     const home = await page("en/index.html");
     assert.ok(home.includes(`<p>A formula ${formula("s")}.</p>`));
