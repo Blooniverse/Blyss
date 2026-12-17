@@ -78,9 +78,9 @@ The bar wraps on narrow screens.
 
 The head of `document.html` links the placeholder favicon, the logo's mark. Replace `static/assets/img/favicon.svg` with your own.
 
-The template loads Titillium Web from Google Fonts, exposing visitors' IP addresses to Google. For privacy, host the font yourself:
+The template loads Fira Sans Condensed from Google Fonts, exposing visitors' IP addresses to Google. For privacy, host the font yourself:
 
-1. Download the font from [Google Fonts](https://fonts.google.com/specimen/Titillium+Web).
+1. Download the font from [Google Fonts](https://fonts.google.com/specimen/Fira+Sans+Condensed).
 2. Place the `.woff2` files in `static/assets/fonts/`.
 3. Declare them with `@font-face` in `static/assets/css/main.css`.
 4. Remove the three Google Fonts links from `document.html`.
