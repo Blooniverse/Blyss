@@ -20,7 +20,7 @@ export function withExternalLinks(html, baseUrl) {
   const base = URL.parse(baseUrl ?? "");
   const path = base?.pathname.replace(/\/+$/, "") ?? "";
   const inside = url => url.origin === base?.origin && (url.pathname === path || url.pathname.startsWith(`${path}/`));
-  const value = String.raw`\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'<>](?:[^\s<>]*[^\s"'<>])?(?=[\s>]|$))`;
+  const value = String.raw`\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'<>][^\s<>]*(?=[\s>]|$))`;
   const markup = new RegExp(String.raw`<!--(?:-?>|[\s\S]*?(?:--!?>|$))|<(script|style|textarea|title)(?=[\s/>])[\s\S]*?(?:<\/\1\s*>|$)|<([a-z][^\s/<>"']*)((?:(?:[\s/]+|(?<=["']))[^\s"'<>/=]+(?:${value})?)*)([\s/]*)>`, "gi");
   return html.replace(markup, (match, text, name, body, close) => {
     if (name?.toLowerCase() !== "a") return match;
