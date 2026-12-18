@@ -1703,6 +1703,8 @@ describe("a site with its own main navigation", () => {
       '<style-guide><a target=_blank rel=noopener href="https://x.org">x</a></style-guide><style>a{}</style>');
     assert.equal(withExternalLinks('<a href="https&#58;//x.org/">x</a><a href="https:&bsol;&bsol;x.org">y</a>', base),
       '<a target=_blank rel=noopener href="https&#58;//x.org/">x</a><a target=_blank rel=noopener href="https:&bsol;&bsol;x.org">y</a>');
+    assert.equal(withExternalLinks('<a href="https://&#128;.example/">x</a><a href="https://&#129;.example/">y</a>', base),
+      '<a target=_blank rel=noopener href="https://&#128;.example/">x</a><a href="https://&#129;.example/">y</a>');
     assert.equal(withExternalLinks('<a href="//example.com/en/">x</a>', "http://example.com"), '<a href="//example.com/en/">x</a>');
     const inertToo = `<div title="x"data-html="<a href='https://x.org'>"></div><img alt="<a href='https://x.org'>" / ><!--> -->`;
     assert.equal(withExternalLinks(`${inertToo}<a href="\\\\x.org">x</a><a href="https:x.org">y</a>`, "https://example.com"),

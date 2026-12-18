@@ -15,10 +15,10 @@ export function withBasePath(html, basePath) {
 // origin or a path outside its path, gets target=_blank and rel=noopener, so that the other website cannot reach this
 // page through window.opener. A link with a target of its own keeps it; one with a rel of its own gets noopener in it.
 // The HTML is read as a browser reads it: tag by tag, past comments and the text of script, style, textarea, title and
-// the like, with the character references that spell ASCII. From the first svg, math, select, frameset, noscript or
-// col on, though, a browser may read it otherwise (in a template, a col has it skip the tags that follow), so an
-// addition must hold however it is read: a link only gets " target=_blank rel=noopener" right after "<a", before
-// whitespace that no "=" follows, and one whose rel lacks noopener stays as it is.
+// the like, with the numeric character references and the named ones that spell ASCII. From the first svg, math,
+// select, frameset, noscript or col on, though, a browser may read it otherwise (in a template, a col has it skip the
+// tags that follow), so an addition must hold however it is read: a link only gets " target=_blank rel=noopener" right
+// after "<a", before whitespace that no "=" follows, and one whose rel lacks noopener stays as it is.
 export function withExternalLinks(html, baseUrl) {
   const base = urlOf(baseUrl ?? "");
   const path = decodedPath(base?.pathname.replace(/\/+$/, "") ?? "");
@@ -148,9 +148,10 @@ function decodedPath(path) {
   }
 }
 
-// The character references that spell ASCII, such as https&#58;// or &bsol;&bsol;. Their names are case-sensitive;
-// the legacy ones, which a browser also reads without a semicolon, come first. Others, such as &eacute;, can change
-// only the host or the path of an absolute URL, and stay as they are.
+// The character references as a browser reads them: the numeric ones, such as https&#58;//, those from &#128; to
+// &#159; as windows-1252 has them, and the named ones that spell ASCII, such as &bsol;&bsol;. Their names are
+// case-sensitive; the legacy ones, which a browser also reads without a semicolon, come first. Other names, such as
+// &eacute;, can change only the host or the path of an absolute URL, and stay as they are.
 const references = {
   amp: "&", AMP: "&", lt: "<", LT: "<", gt: ">", GT: ">", quot: '"', QUOT: '"', apos: "'", Tab: "\t", NewLine: "\n",
   excl: "!", num: "#", dollar: "$", percnt: "%", lpar: "(", rpar: ")", ast: "*", midast: "*", plus: "+", comma: ",",
@@ -159,6 +160,8 @@ const references = {
   lcub: "{", lbrace: "{", verbar: "|", vert: "|", VerticalLine: "|", rcub: "}", rbrace: "}", fjlig: "fj"
 };
 const legacy = new Set(["amp", "AMP", "lt", "LT", "gt", "GT", "quot", "QUOT"]);
+const windows1252 = "\u20ac\x81\u201a\u0192\u201e\u2026\u2020\u2021\u02c6\u2030\u0160\u2039\u0152\x8d\u017d\x8f" +
+  "\x90\u2018\u2019\u201c\u201d\u2022\u2013\u2014\u02dc\u2122\u0161\u203a\u0153\x9d\u017e\u0178";
 function decodeReferences(value) {
   return value.replace(/&(?:#(\d+)|#[xX]([\da-fA-F]+)|([A-Za-z]+))(;?)/g, (match, decimal, hexadecimal, named, end, at) => {
     if (named) {
@@ -167,6 +170,7 @@ function decodeReferences(value) {
       return known ? references[named] : match;
     }
     const code = decimal ? Number(decimal) : parseInt(hexadecimal, 16);
+    if (code >= 0x80 && code <= 0x9f) return windows1252[code - 0x80];
     return String.fromCodePoint(code > 0 && code <= 0x10ffff ? code : 0xfffd);
   });
 }
