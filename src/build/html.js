@@ -36,13 +36,12 @@ export function withExternalLinks(html, baseUrl) {
     const inside = url && url.origin === base?.origin && `${decodedPath(url.pathname)}/`.startsWith(`${path}/`);
     return Boolean(url) && !inside;
   };
-  const additions = [];
-  let plain = true, foreign = 0, noscript = Infinity, limit = Infinity, hidden = false, bare = false;
-  for (let at = html.indexOf("<"); at !== -1 && at <= noscript && at <= limit; at = html.indexOf("<", at)) {
-    if (at === noscript) noscript = Infinity;
-    if (at === limit) {
-      limit = Infinity;
-      hidden = false;
+  const additions = [], ends = [Infinity], scopes = [null], known = {}, paths = {};
+  let plain = true, foreign = null, hidden = -1, bare = false;
+  for (let at = html.indexOf("<"); at !== -1 && at <= ends.at(-1); at = html.indexOf("<", at)) {
+    if (at === ends.at(-1)) {
+      ends.pop();
+      if (scopes.pop() !== foreign) break;
     }
     head.lastIndex = at;
     const tag = head.exec(html);
@@ -70,12 +69,16 @@ export function withExternalLinks(html, baseUrl) {
     at = attributes.end;
     const name = lowerCase(tag[2]);
     if (name === "svg" || name === "math") {
-      if (tag[1]) foreign = Math.max(foreign - 1, 0);
-      else if (!attributes.selfClosing) foreign += 1;
+      // The svg and math elements that are open make a path, one object for the same names, from the innermost up: an
+      // end tag that does not close the innermost stops the search, as a browser may ignore it.
+      if (tag[1] && foreign) {
+        if (foreign.name !== name) break;
+        foreign = foreign.up;
+      } else if (!tag[1] && !attributes.selfClosing) foreign = (foreign ?? paths)[name] ??= { name, up: foreign };
     }
     if (tag[1]) continue;
     if (/^(?:svg|math|select|frameset|noscript|col)$/.test(name)) plain = false;
-    if (name === "a" && !hidden) {
+    if (name === "a" && tag.index > hidden) {
       const href = attributes.get("href"), rel = attributes.get("rel");
       const gap = skip(html, blanks, tag.index + 2);
       if (href?.value == null || attributes.has("target") || gap === tag.index + 2 || html[gap] === "=" || !outside(href.value)) continue;
@@ -84,19 +87,25 @@ export function withExternalLinks(html, baseUrl) {
         ? [rel.valueStart + rel.value.length, `${rel.value ? (rel.quoted ? " " : "&#32;") : ""}noopener`]
         : /[\t\n\f\r >]/.test(html[rel.nameEnd]) ? [rel.nameEnd, "=noopener"] : null;
       if (merged) additions.push([tag.index + 2, rel ? " target=_blank" : " target=_blank rel=noopener"], ...(merged.length ? [merged] : []));
-    } else if (name === "noscript") {
+    } else if (name === "noscript" || foreign && rawText.test(name)) {
       // A browser with JavaScript reads a noscript as text up to its end tag, as one in the HTML of a foreignObject and
       // the like, or out of the svg or the math, reads a title, a style or a script, whose links stay as they are: the
-      // search goes on past that end tag only if it reads it as a tag too, and stops at the next such element before
-      // it, but for a title, a style or a script that ends within a noscript.
-      if (noscript !== Infinity || limit !== Infinity) break;
-      noscript = textEnd(html, name, at);
-    } else if (foreign && rawText.test(name)) {
-      if (limit !== Infinity) break;
-      limit = textEnd(html, name, at);
-      if (limit > noscript) break;
-      bare = name !== "title";
-      hidden = !attributes.selfClosing;
+      // search goes on past that end tag only if it reads it as a tag too, with the svg and math elements open as at the
+      // start of each that ends there, and stops at such an element that starts within another but ends after it. In
+      // the text of one, another of its name ends where it does, so the search looks for each end tag once, but a
+      // script, whose end depends on the escapes before it, stops it there.
+      let end = known[name];
+      if (!(end >= at)) end = known[name] = textEnd(html, name, at);
+      else if (name === "script") break;
+      if (end > ends.at(-1) || end === ends.at(-1) && scopes.at(-1) !== foreign) break;
+      if (end < ends.at(-1)) {
+        ends.push(end);
+        scopes.push(foreign);
+      }
+      if (name !== "noscript") {
+        bare = name !== "title";
+        if (!attributes.selfClosing) hidden = Math.max(hidden, end);
+      }
     } else if (foreign) continue;
     else if (rawText.test(name)) at = textEnd(html, name, at);
     else if (name === "plaintext") break;
