@@ -39,6 +39,7 @@ scripts/local-testing-package.sh [path/to/website]   # pack Blyss, then build we
 - Keep this repository engine-only: website content, static assets, templates and components belong in `starters/lean/`; the root `blyss.config.js` only previews the starter.
 - Keep authored content, static assets, source code, templates, and generated output separate; only a component in `components/<name>/` keeps its template, stylesheet and script together, while its texts stay in `_content/`.
 - Keep every component configurable per instance: a block in the Markdown of a page, post or doc gives a component a text and settings of its own, without a change to the component or to `blyss.config.js`.
+- Trust the authors: their HTML passes through unsanitized. Code that reads it handles valid HTML and common mistakes; HTML malformed on purpose is out of scope.
 - Treat `public/` as disposable generated output.
 
 ### Languages
@@ -97,7 +98,7 @@ CI tests the newest Node.js 24 and 26. To test the oldest supported version: `N=
 - `ci-dev-build-test.yml` runs `npm ci`, the build and `npm test` on Node.js 24.x and 26.x. `main` takes changes only through pull requests whose checks `build (24.x)` and `build (26.x)` pass on a branch that is up to date with `main`.
 - Never add `paths` or `paths-ignore` to its `pull_request` trigger, nor end a pull request with a `[skip ci]` commit: the required checks would stay pending and block the merge.
 - Name a workflow `<ci|cd>-<env>-<action>-<target>.yml`. The badge in `README.md` reads the push runs of `ci-dev-build-test.yml`: renaming the workflow or removing its push trigger needs the badge changed.
-- Copilot reviews every push to a pull request that is not a draft. Address or answer its comments before calling a pull request ready.
+- Copilot reviews every push to a pull request that is not a draft. Address or answer its comments before calling a pull request ready. Fix a bug that real content can meet, a broken guarantee or a regression. Answer a finding that needs input malformed on purpose as won't-fix, with the reason. Ask the maintainer before a fix that grows the change well beyond its purpose.
 
 ## Websites: the content workflow
 
