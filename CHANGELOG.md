@@ -84,6 +84,8 @@
 
 ### Changes
 
+- **Init**: at a terminal, `blyss init` greets with BLYSS in large letters
+  above its message; a pipe or a log gets the message alone.
 - **Check**: `blyss check` warns of each `#` heading in the text of a page,
   a post or a doc, whose title the templates already show as its heading.
 - **Starter**: a favicon, `static/assets/img/favicon.svg`, shows the

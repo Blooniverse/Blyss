@@ -266,6 +266,15 @@ describe("blyss init <new-directory>", () => {
       `  cd ${join("new", "site")}\n  npm install\n  npm run build\n  npm start\n`);
   });
 
+  // script of util-linux runs the command in a terminal of its own.
+  const noTerminal = process.platform !== "linux" || spawnSync("script", ["--version"]).error;
+  test("greets a terminal with a banner above that message", { skip: noTerminal && "needs script of util-linux" }, () => {
+    const command = `"${process.execPath}" "${cli}" init "${join(sandbox, "terminal")}"`;
+    const terminal = spawnSync("script", ["-qec", command, "/dev/null"], { encoding: "utf8" });
+    assert.equal(terminal.status, 0, terminal.stdout);
+    assert.match(terminal.stdout.replaceAll("\r\n", "\n"), /^\n(?:[█╗╔═╝║╚ ]+\n){6}\nCreated a lean Blyss website in /);
+  });
+
   test("copies dotfiles such as .gitignore", async () => {
     const gitignore = await readFile(join(site, ".gitignore"), "utf8");
     for (const pattern of ["node_modules/", "public/", "*.log", ".DS_Store"]) {

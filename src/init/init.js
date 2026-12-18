@@ -131,6 +131,16 @@ async function removeCreated(created) {
   }
 }
 
+// Greets a person at a terminal; a pipe or a log gets only the message.
+const banner = [
+  "██████╗ ██╗     ██╗   ██╗███████╗███████╗",
+  "██╔══██╗██║     ╚██╗ ██╔╝██╔════╝██╔════╝",
+  "██████╔╝██║      ╚████╔╝ ███████╗███████╗",
+  "██╔══██╗██║       ╚██╔╝  ╚════██║╚════██║",
+  "██████╔╝███████╗   ██║   ███████║███████║",
+  "╚═════╝ ╚══════╝   ╚═╝   ╚══════╝╚══════╝",
+].join("\n");
+
 function successMessage(cwd, destination, directory, starter) {
   const steps = ["npm install", "npm run build", "npm start"];
   if (destination !== cwd) {
@@ -193,5 +203,6 @@ export async function init(projectDir, directory = ".", options = {}) {
     if (error instanceof BlyssError || !error?.syscall) throw error;
     throw new BlyssError(`Cannot initialize ${destination}:\n  ${error.message}`, { cause: error });
   }
+  if (process.stdout.isTTY) console.log(`\n${banner}\n`);
   console.log(successMessage(cwd, destination, directory, starter));
 }
