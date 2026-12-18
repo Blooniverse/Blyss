@@ -13,7 +13,7 @@ This website is built with [Blyss](https://blyss-ssg.dev), a static site generat
 - sets **no cookies** and stores nothing in your browser, neither in its local nor in its session storage;
 - takes **no digital fingerprint** of your browser or device;
 - adds **no analytics, no tracking pixels and no advertising**;
-- needs **no account, no login and no forms**, and so collects no personal data.
+- needs **no account, no login and no forms**, so the site itself does not ask you to submit personal data.
 
 The pages are plain files that the server sends as they are. Their few scripts, such as the one that copies a page as Markdown, run in your browser and collect nothing about you.
 

@@ -13,7 +13,7 @@ Diese Website ist mit [Blyss](https://blyss-ssg.dev) gebaut, einem Static-Site-G
 - setzt Blyss **keine Cookies** und speichert nichts in Ihrem Browser, weder im lokalen noch im Sitzungsspeicher;
 - nimmt Blyss **keinen digitalen Fingerabdruck** Ihres Browsers oder Geräts;
 - fügt Blyss **keine Analyse, keine Zählpixel und keine Werbung** hinzu;
-- braucht Blyss **kein Konto, keine Anmeldung und keine Formulare** und erhebt so keine personenbezogenen Daten.
+- braucht Blyss **kein Konto, keine Anmeldung und keine Formulare** und fordert Sie daher nicht auf, personenbezogene Daten einzugeben.
 
 Die Seiten sind einfache Dateien, die der Server so ausliefert, wie sie sind. Ihre wenigen Skripte, etwa jenes, das eine Seite als Markdown kopiert, laufen in Ihrem Browser und sammeln nichts über Sie.
 
