@@ -158,7 +158,7 @@ export default {
   layout: {
     margin: "2vmin", // the space between the frame and the content
     alignHome: "center", // or "left", which aligns all content of the home pages (only the home pages)
-    alignOther: "centerLeft", // or "left" or "center" ("centerLeft" centers the content but keeps its text left-aligned), which aligns all content of the other pages (pages, posts, docs, lists and not-found pages)
+    alignOther: "centerLeft", // or "left" or "center" ("centerLeft" centers the content but keeps its text left-aligned), which aligns all content of the other pages (pages, posts, docs, lists and not-found pages); the footer starts on the left on every page
     paddingHero: "1rem", // the space above and below the content of the hero
     alignHero: "centerExtra", // or "left" or "center" ("centerExtra" centers everything apart from the left-aligned cards of heroCards.md, including their headings), which aligns the content of the hero
     paddingOverlay: "1rem", // the space above and below the content of the opened overlay

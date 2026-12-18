@@ -5,7 +5,8 @@ title: Fußzeile
 <!--
 Die Fußzeile jeder deutschen Seite, die templates/document.html als {{footerSections}} zeigt: Jede ####-Überschrift
 beginnt einen Abschnitt, die nächste Spalte rechts. Text vor der ersten ####-Überschrift ist eine Spalte ohne Überschrift.
-Ersetzen Sie diese Platzhaltertexte durch Ihre eigenen.
+Ein einziger Absatz ohne Überschrift, etwa „© 2026 Name · [Impressum](…)“, ergibt eine flache, einzeilige Fußzeile, die
+hinter der Leiste des geschlossenen Overlays liegt. Ersetzen Sie diese Platzhaltertexte durch Ihre eigenen.
 -->
 
 #### Über uns

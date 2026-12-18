@@ -73,6 +73,8 @@ Blyss hat kein eigenes Theme: Das Lean-Theme sind die Dateien, die `blyss init` 
 - Der Hero begleitet die Startseiten.
 - Das Overlay begleitet die in `overlay.showOn` gewählten Seitentypen. Im Starter öffnet ein Knopf das Overlay als Panel; Schließen, Escape oder ein Klick außerhalb schließen es über die Popover-API.
 
+Im Starter schließt die Fußzeile, `footer.md`, jede Seite ab. Sie ist flach, beginnt links, was `alignHome` und `alignOther` auch sagen, und bleibt nicht haften. Ihre letzte Zeile, „Generiert mit Blyss“, ist so hoch wie die Leiste des Overlays und liegt am Ende der Seite hinter ihr. Ein `footer.md` aus einem einzigen Absatz ohne Überschrift teilt sich diese Zeile, sodass die ganze Fußzeile hinter der Leiste liegt. Eine längere ragt in der Tönung des Overlays über sie hinaus. Während die Fußzeile ins Bild kommt, geht die Leiste in ihr auf und lässt nur ihren Knopf zurück; die Links der Fußzeile bleiben durch die Leiste hindurch anklickbar.
+
 Ihren Inhalt bestimmen zwei Dateien je Sprache und die Schalter in `blyss.config.js`:
 
 - `_content/<Sprache>/hero.md` und `overlay.md` zeigen die [Komponenten eines Bereichs](/de/book/komponenten/#komponenten-in-hero-und-overlay) in ihrer Reihenfolge, über oder unter seinen Karten.
