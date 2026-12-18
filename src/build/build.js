@@ -6,7 +6,7 @@ import { dateAdvice, isDate } from "./dates.js";
 import { takeIgnoredOptions } from "./directives.js";
 import { loadComponents } from "./components.js";
 import { hostingFiles, hostingOf } from "./hosting.js";
-import { withBasePath } from "./html.js";
+import { withBasePath, withExternalLinks } from "./html.js";
 import { createListRecords, parseTags, postsKey, tagKey, tagsKey, trailOf } from "./lists.js";
 import { renderFragments } from "./fragments.js";
 import { readFrontMatter } from "./front-matter.js";
@@ -292,7 +292,7 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
       book: books.placeholders(record),
       trail: record.type === 'book' ? books.trail(record) : trailOf(record)
     });
-    return { record, html: withBasePath(html, basePath) };
+    return { record, html: withBasePath(withExternalLinks(html, config.site.baseUrl), basePath) };
   }, { sequential: true });
   return { config, content, records, pages, leftOut, ignored: takeIgnoredOptions(), components, translationIndex, publicDirectory,
     staticDirectory, hosted };

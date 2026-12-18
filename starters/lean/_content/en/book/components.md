@@ -95,7 +95,7 @@ Blocks must stand alone: within a list, a quotation or a directive they remain c
 
 Template placeholders are resolved in this order, with later values replacing earlier values of the same name:
 
-1. `{{basePath}}`, the path of a website [below a path](/en/book/deployment/#below-a-path).
+1. `{{baseUrl}}`, the URL of the website, `site.baseUrl`, and `{{basePath}}`, the path of a website [below a path](/en/book/deployment/#below-a-path).
 2. Language labels, `{{<key>Label}}`.
 3. Scalar settings, `{{<setting>}}`.
 4. Front-matter fields and `{{content}}`.
@@ -138,11 +138,12 @@ export const renderer = true;
 The build then publishes the modules with which it reads Markdown itself, and the libraries that they use, at `/components/blyss-renderer/`. A script of the component imports the renderer from there:
 
 ```js
-const { renderDocument, withBasePath } = await import("../blyss-renderer/renderer.js");
-const html = withBasePath(renderDocument(markdown, "this text", labels), basePath);
+const { renderDocument, withBasePath, withExternalLinks } = await import("../blyss-renderer/renderer.js");
+const html = withBasePath(withExternalLinks(renderDocument(markdown, "this text", labels), baseUrl), basePath);
 ```
 
 - `renderDocument(markdown, name, labels)` returns the same HTML as the function of that name in the data file. `name` names the text in an error message, and `labels` are those of a language.
+- `withExternalLinks(html, baseUrl)` opens the links to other websites in a new tab, as the build does on every page.
 - `withBasePath(html, basePath)` gives root-relative URLs the path of a website below a path.
 - A text that cannot be read throws an error with the message of the build.
 

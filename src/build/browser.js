@@ -17,8 +17,9 @@ const entry = version => `// The renderer of Blyss ${version} for the browser: i
 //
 // renderDocument(markdown, name, labels) returns the HTML of a text that is read like that of a page, of a post or
 // of a doc. name names the text in the message of an error, and labels are those of a language in blyss.config.js.
+// withExternalLinks(html, baseUrl) opens the links of that HTML to other websites in a new tab, as the build does.
 // withBasePath(html, basePath) gives the URLs of that HTML the path of a website that lies below one.
-export { withBasePath } from "./build/html.js";
+export { withBasePath, withExternalLinks } from "./build/html.js";
 export { renderDocument } from "./build/markdown.js";
 `;
 

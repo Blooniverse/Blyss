@@ -71,6 +71,8 @@ const isPublished = file => !/^[._]/.test(basename(file)) && !isSystemFile(file)
 // A component is a directory components/<name>/ with a template, <name>.html, which {{<name>}} shows in the templates
 // of the website and in its Markdown. The placeholders of that template are, each replacing an earlier one of its
 // name:
+// - {{baseUrl}}: the URL of the website, site.baseUrl, with which a script tells the links to other websites apart
+//   (see withExternalLinks in html.js);
 // - {{basePath}}: the path below which the website is hosted, for the URLs that the component writes outside href
 //   and src, which get that path by themselves (see withBasePath in build.js); the data file receives it as well;
 // - {{<key>Label}}: the labels of the page's language;
@@ -164,6 +166,7 @@ export async function loadComponents(projectDir, config, directory, texts) {
     const { labels } = config.site.languages[languageKey];
     const content = code ? escapeHtml(markdown.replace(/^\n+|\s+$/g, "")) : renderMarkdown(markdown, origin, labels);
     return {
+      baseUrl: escapeHtml(config.site.baseUrl),
       basePath: escapeHtml(basePath),
       ...labelValues(labels),
       ...scalars(ownSettings),

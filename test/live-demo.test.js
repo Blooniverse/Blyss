@@ -6,7 +6,7 @@ import { join, posix } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseFrontMatter } from "../src/build/front-matter.js";
-import { withBasePath } from "../src/build/html.js";
+import { withBasePath, withExternalLinks } from "../src/build/html.js";
 import { renderDocument } from "../src/build/markdown.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -79,6 +79,8 @@ describe("the renderer of Blyss in the browser", () => {
     const html = '<a href="/en/">Home</a> <img src="/assets/img/logo.svg" alt=""> <a href="//example.com/">Other</a>';
     assert.equal(browser.withBasePath(html, "/docs"), withBasePath(html, "/docs"));
     assert.ok(browser.withBasePath(html, "/docs").includes('src="/docs/assets/img/logo.svg"'));
+    assert.equal(browser.withExternalLinks(html, "https://example.org/"), withExternalLinks(html, "https://example.org/"));
+    assert.ok(browser.withExternalLinks(html, "https://example.org/").includes('<a target=_blank rel=noopener href="//example.com/">'));
   });
 
   test("is left out of a website without a component that asks for it, and refused if a data file asks for it wrongly", async () => {
@@ -199,7 +201,7 @@ describe("the live demo of the starter", () => {
     const demo = new Demo();
     demo.id = "demo";
     demo.dataset = {
-      labels: JSON.stringify(starterConfig.site.languages.en.labels), basePath: "",
+      labels: JSON.stringify(starterConfig.site.languages.en.labels), baseUrl: starterConfig.site.baseUrl, basePath: "",
       loading: "Loading", unavailable: "Preview unavailable", failed: "Check the text.",
       diagramFailed: "Check the diagram.", diagramUnavailable: "Diagram stays code.",
       libraryMermaid: pathToFileURL(join(site, "missing-mermaid.mjs")).href
@@ -239,10 +241,12 @@ describe("the live demo of the starter", () => {
     // arrives between that keystroke and the result that follows it.
     type("Passing by");
     t.mock.timers.tick(pause);
-    type("Fixed **text**");
+    type(`Fixed **text**, [own](${starterConfig.site.baseUrl}/en/) [other](https://other.example/)`);
     await import(pathToFileURL(renderer).href);
     await turn();
     await until(() => /<strong>text<\/strong>/.test(article.html));
+    // As in the build, a link to another website opens in a new tab.
+    assert.ok(article.html.includes(`<a href="${starterConfig.site.baseUrl}/en/">own</a> <a target=_blank rel=noopener href="https://other.example/">`), article.html);
     assert.ok(!article.shown.some(html => html.includes("Passing by")));
     assert.equal(status.textContent, "");
 
@@ -301,6 +305,7 @@ describe("the live demo of the starter", () => {
         assert.equal(example.result, renderDocument(example.markdown, file, labels), `${language}: ${example.name}`);
       }
       assert.deepEqual(JSON.parse(unescapeHtml(demo.match(/ data-labels="([^"]*)"/)[1])), labels, language);
+      assert.equal(demo.match(/ data-base-url="([^"]*)"/)?.[1], starterConfig.site.baseUrl, language);
       assert.doesNotMatch(demo.replace(/<(code|template)\b[^>]*>[\s\S]*?<\/\1>/g, ""), /{{\w+}}/, language);
     }
   });
