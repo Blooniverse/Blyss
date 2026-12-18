@@ -95,6 +95,14 @@
   their letters from another font. The text column is `75ch` instead of
   `70ch`, as its zeros are narrower, so that it stays as wide. The logo
   keeps its glyphs.
+- **Starter**: the footer is flat, tinted like the overlay and reaches
+  from frame to frame at the bottom of the page, also of a page shorter
+  than the window. It starts on the left whatever `layout.alignHome` and
+  `layout.alignOther` say, and is not sticky. Its last line lies behind the
+  bar of the closed overlay, through which its links stay clickable, and
+  the bar fades into the footer as the footer comes into view, leaving
+  only its button. A `footer.md` of a single paragraph without a heading
+  shares that line, so that the whole footer lies behind the bar.
 - **Starter**: code is set in Fira Mono, also from Google Fonts, in place
   of the monospaced font of each system, so that it looks the same
   everywhere and matches Fira Sans Condensed. The system fonts remain its
