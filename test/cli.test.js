@@ -1854,10 +1854,10 @@ describe("a site with its own hero cards and fragments", () => {
   });
 
   test("splits a fragment into sections at its #### headings, with what stands before the first one as a section of its own", async () => {
-    const footer = html => html.slice(html.indexOf('<div class="footer-sections">'), html.indexOf("<small>"));
+    const footer = html => html.slice(html.indexOf('<div class="footer-sections">'), html.indexOf("</footer>"));
     assert.equal(footer(await page("en/pages/about/index.html")), '<div class="footer-sections">\n<div>\n<p>Before the first.</p>\n</div>\n' +
-      '<div>\n<h4>First</h4>\n<h5>Within</h5>\n<p>Text.</p>\n</div>\n<div>\n<h4>Second</h4>\n<ul>\n<li>Item</li>\n</ul>\n</div>\n    </div>\n    ');
-    assert.equal(footer(await page("de/pages/about/index.html")), '<div class="footer-sections">\n\n    </div>\n    ');
+      '<div>\n<h4>First</h4>\n<h5>Within</h5>\n<p>Text.</p>\n</div>\n<div>\n<h4>Second</h4>\n<ul>\n<li>Item</li>\n</ul>\n</div>\n    </div>\n  ');
+    assert.equal(footer(await page("de/pages/about/index.html")), '<div class="footer-sections">\n\n    </div>\n  ');
   });
 
   test("gives templates each Markdown file directly in _content/<language>/ without publishing it", async () => {
