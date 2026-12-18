@@ -3,6 +3,9 @@
 
 name: CI > Node.js build & test
 
+permissions:
+  contents: read
+
 # Runs for a pull request to main: when it is opened or reopened and when its branch gets new commits ("synchronize").
 # Runs for main after every push to it, the merge of a pull request or a commit made directly on main, unless only
 # the files below have changed. A commit with [skip ci] in its message starts no run.
