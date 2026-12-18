@@ -3476,6 +3476,50 @@ describe("co-authoring with agents", () => {
     }
   });
 
+  test("blyss serve --watch polls with BLYSS_POLL=1, and --poll needs --watch", async () => {
+    assert.match(run(["serve", "--poll"], site).stderr, /--poll needs --watch/);
+    const directory = join(site, "_content", "en", "pages", "polled");
+    const polled = join(directory, "polled.md");
+    const page = async base => (await fetch(`${base}/en/pages/polled/polled/`)).text();
+    try {
+      await whileWatching(site, async (base, output) => {
+        assert.match(output(), /polling the sources/);
+        // A file in a directory that appears after the server has started, then a change to that file.
+        await mkdir(directory);
+        await writeFile(polled, "---\ntitle: Polled first\n---\n\nText.\n");
+        await until(async () => /Polled first/.test(await page(base)), "the page of a new file");
+        await writeFile(polled, "---\ntitle: Polled again\n---\n\nText.\n");
+        await until(async () => /Polled again/.test(await page(base)), "the page of a changed file");
+        // A file of the operating system changes the time of its directory, which causes no build.
+        const builds = () => output().split("Rebuilt:").length;
+        const settled = () => new Promise(resolve => setTimeout(resolve, 1500));
+        await settled();
+        const before = builds();
+        await writeFile(join(directory, ".DS_Store"), "");
+        await settled();
+        assert.equal(builds(), before, output());
+      }, { BLYSS_POLL: "1" });
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("blyss serve --watch --poll rebuilds once a file that it could not read is readable", { skip: cannotRestrict && "an unreadable file requires POSIX permissions and a non-root user" }, async () => {
+    const polled = join(site, "_content", "en", "pages", "permitted.md");
+    await writeFile(polled, "---\ntitle: Permitted\n---\n\nText.\n");
+    try {
+      await whileWatching(site, async (base, output) => {
+        await chmod(polled, 0o000);
+        await until(() => output().includes("not rebuilt"), "the build that cannot read the file");
+        const builds = output().split("Rebuilt:").length;
+        await chmod(polled, 0o644);
+        await until(() => output().split("Rebuilt:").length > builds, "the build once the file is readable");
+      }, { BLYSS_POLL: "1" });
+    } finally {
+      await rm(polled, { force: true });
+    }
+  });
+
   test("blyss serve --watch follows its configuration, a module that it imports and a source directory that appears", async () => {
     // A website whose configuration takes the names of its output directory and of that of its static files from
     // a module, which it imports in a form that only Node reads as an import. It names more to Node, none of which

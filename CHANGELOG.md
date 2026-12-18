@@ -12,6 +12,11 @@
 
 ### New features
 
+- **Polling**: `blyss serve --watch --poll`, or the environment variable
+  `BLYSS_POLL=1`, looks at the sources every half second instead of
+  waiting to be told of their changes. In a container of Docker or Podman
+  on macOS or Windows, a change that an editor on the host saves tells no
+  watcher in the container, so the website was not rebuilt.
 - **Footer**: `_content/<language>/footer.md` fills the starter's footer,
   each `####` heading starting a column, from left to right. Every
   fragment gives the templates `{{<name>Sections}}`, its text in sections,

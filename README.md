@@ -133,13 +133,14 @@ npx blyss build --drafts                    # include drafts; also: npm run buil
 npx blyss serve                             # serve public/; also: npm start
 npx blyss serve --watch                     # rebuild and reload on changes
 npx blyss serve --watch --drafts            # include drafts; also: npm run dev
+npx blyss serve --watch --poll              # poll for changes, as in a container on macOS
 npx blyss --help                            # list commands
 npx blyss --version                         # show the Blyss version
 ```
 
 The `npm` scripts shown are included in the starter.
 - For `new`, use `page`, `post` or `doc`; `--book`, `--lang`, `--slug` and `--key` customize the draft.
-- With `serve`, `--drafts` requires `--watch`.
+- With `serve`, `--drafts` and `--poll` require `--watch`. `BLYSS_POLL=1` turns polling on as well: in a container on macOS or Windows, the changes that the host makes to the files tell no watcher.
 - See [installation and commands](starters/lean/_content/en/book/installation.md) for details.
 
 

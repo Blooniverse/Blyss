@@ -17,8 +17,8 @@ const usage = `Usage: blyss init [--starter <name|path>] [directory]
                                create a draft with a valid front matter; --book chooses the book of a doc
        blyss check [--json]    check the website with its drafts without writing anything
        blyss build [--drafts]  build the website, with --drafts also its drafts
-       blyss serve [--hostbind <address>] [--port <number>] [--watch [--drafts]]
-                               serve it, by default on 127.0.0.1, port 3000; with --watch, rebuild and reload on changes
+       blyss serve [--hostbind <address>] [--port <number>] [--watch [--drafts] [--poll]]
+                               serve it, by default on 127.0.0.1, port 3000; with --watch, rebuild and reload on changes, with --poll found by polling
        blyss --help            show this help
        blyss --version         show the version of Blyss`;
 
@@ -66,7 +66,7 @@ const commands = {
   check: { switches: ["--json"] },
   build: { switches: ["--drafts"] },
   serve: {
-    switches: ["--watch", "--drafts"],
+    switches: ["--watch", "--drafts", "--poll"],
     options: {
       "--hostbind": ["hostBind", text],
       "--port": ["port", value => /^\d+$/.test(value) && Number(value) <= 65535 ? Number(value) : undefined]
@@ -76,6 +76,7 @@ const commands = {
 const known = Object.hasOwn(commands, command);
 let parsed = known ? parseArgs(args, commands[command]) : {};
 if (command === "serve" && parsed.options?.drafts && !parsed.options.watch) parsed = { problem: "--drafts needs --watch: blyss serve builds nothing without it." };
+if (command === "serve" && parsed.options?.poll && !parsed.options.watch) parsed = { problem: "--poll needs --watch: blyss serve watches nothing without it." };
 if (command === "new" && !parsed.problem && (!kinds.includes(parsed.rest[0]) || parsed.rest.length < 2)) {
   parsed = { problem: kinds.includes(parsed.rest[0]) ? `blyss new ${parsed.rest[0]} needs a title.`
     : "blyss new needs the kind of the content, page, post or doc, and its title." };

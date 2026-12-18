@@ -104,6 +104,10 @@ export function servedOf(projectDir, config) {
     sources: Object.values(sources) };
 }
 
+// True if the server is to poll its sources rather than watch them (see poll in watch.js): with the option poll,
+// or the environment variable BLYSS_POLL set to anything but 0 or false.
+const pollsFor = (options, env = process.env) => Boolean(options.poll) || !/^(?:0|false)?$/i.test(env.BLYSS_POLL?.trim() ?? "");
+
 // With the option watch, the server builds the website first and again whenever its sources change, each time with
 // its drafts if the option drafts is set, and the pages that it sends reload after each build. Each build reads the
 // configuration afresh (see watch.js): once it succeeds, the server serves what the configuration names by then,
@@ -191,9 +195,11 @@ export function serve(projectDir, config, options = {}) {
   server.listen(port, hostBind, async () => {
     console.log(`Blyss is serving ${served.publicName}/ on port ${port} of ${hostBind}: ${urlOf(hostBind, port)}`);
     if (watching) {
-      console.log(`Blyss is watching the sources of the website and rebuilds it${options.drafts ? " with its drafts" : ""} after each change.`);
+      const poll = pollsFor(options);
+      console.log(`Blyss is ${poll ? "polling" : "watching"} the sources of the website and rebuilds it${options.drafts ? " with its drafts" : ""} after each change.`);
       stopWatching = rebuildOnChange(projectDir, served, resolve(projectDir, "blyss.config.js"), {
         drafts: options.drafts,
+        poll,
         onBuilt: result => {
           if (result.ok && result.served) served = result.served;
           lastBuild = result;
