@@ -5,17 +5,15 @@ title: Fußzeile
 <!--
 Die Fußzeile jeder deutschen Seite, die templates/document.html als {{footerSections}} zeigt: Jede ####-Überschrift
 beginnt einen Abschnitt, die nächste Spalte rechts. Text vor der ersten ####-Überschrift ist eine Spalte ohne Überschrift.
+Ersetzen Sie diese Platzhaltertexte durch Ihre eigenen.
 -->
 
-#### Blyss
-Ein schlanker, mehrsprachiger Static-Site-Generator: Markdown hinein, eine Website heraus.
+#### Über uns
+Ein, zwei Sätze über Ihre Website und wer hinter ihr steht.
 
-#### Inhalte
-- [Beiträge](/de/posts/)
-- [Schlagwörter](/de/tags/)
-- [Dokumentation](/de/book/)
-
-#### Über
 - [Über uns](/de/pages/about/)
-- [Blyss auf GitHub](https://github.com/Blooniverse/Blyss)
-- [Blyss auf npm](https://www.npmjs.com/package/@blooniverse/blyss)
+
+#### Dokumentation
+- [Erste Schritte](/de/book/installation/)
+- [Verfassen](/de/book/verfassen/)
+- [Konfiguration](/de/book/konfiguration/)
