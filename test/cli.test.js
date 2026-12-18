@@ -3490,6 +3490,14 @@ describe("co-authoring with agents", () => {
         await until(async () => /Polled first/.test(await page(base)), "the page of a new file");
         await writeFile(polled, "---\ntitle: Polled again\n---\n\nText.\n");
         await until(async () => /Polled again/.test(await page(base)), "the page of a changed file");
+        // A file of the operating system changes the time of its directory, which causes no build.
+        const builds = () => output().split("Rebuilt:").length;
+        const settled = () => new Promise(resolve => setTimeout(resolve, 1500));
+        await settled();
+        const before = builds();
+        await writeFile(join(directory, ".DS_Store"), "");
+        await settled();
+        assert.equal(builds(), before, output());
       }, { BLYSS_POLL: "1" });
     } finally {
       await rm(directory, { recursive: true, force: true });
