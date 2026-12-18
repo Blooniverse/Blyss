@@ -3476,6 +3476,26 @@ describe("co-authoring with agents", () => {
     }
   });
 
+  test("blyss serve --watch polls with BLYSS_POLL=1, and --poll needs --watch", async () => {
+    assert.match(run(["serve", "--poll"], site).stderr, /--poll needs --watch/);
+    const directory = join(site, "_content", "en", "pages", "polled");
+    const polled = join(directory, "polled.md");
+    const page = async base => (await fetch(`${base}/en/pages/polled/polled/`)).text();
+    try {
+      await whileWatching(site, async (base, output) => {
+        assert.match(output(), /polling the sources/);
+        // A file in a directory that appears after the server has started, then a change to that file.
+        await mkdir(directory);
+        await writeFile(polled, "---\ntitle: Polled first\n---\n\nText.\n");
+        await until(async () => /Polled first/.test(await page(base)), "the page of a new file");
+        await writeFile(polled, "---\ntitle: Polled again\n---\n\nText.\n");
+        await until(async () => /Polled again/.test(await page(base)), "the page of a changed file");
+      }, { BLYSS_POLL: "1" });
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
   test("blyss serve --watch follows its configuration, a module that it imports and a source directory that appears", async () => {
     // A website whose configuration takes the names of its output directory and of that of its static files from
     // a module, which it imports in a form that only Node reads as an import. It names more to Node, none of which

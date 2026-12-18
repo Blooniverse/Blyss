@@ -42,9 +42,12 @@ services:
   dev:
     environment:
       - BLYSS_HOSTBIND=0.0.0.0
+      - BLYSS_POLL=1
     ports:
       - "127.0.0.1:3000:3000"
 ```
+
+Unter macOS und Windows läuft ein Container von Docker oder Podman in einer virtuellen Maschine, die den Ordner der Website mit dem Host teilt. Eine Änderung, die ein Editor auf dem Host dort speichert, erreicht die Dateien des Containers, doch dessen System teilt sie `blyss serve --watch` nicht mit: Die Website wird nicht neu erstellt. `BLYSS_POLL=1` oder `--poll` auf der Befehlszeile lässt den Server stattdessen jede halbe Sekunde nach den Dateien sehen. Jeder Wert außer einem leeren, `0` oder `false` schaltet das ein.
 
 ## Befehle
 
@@ -67,7 +70,7 @@ Die Befehle nehmen diese Argumente entgegen:
 - `blyss build --drafts` erstellt auch die [Entwürfe](/de/book/verfassen/seiten-und-beitraege/#entwürfe), die jeder andere Build auslässt.
 - `blyss --help` listet die Befehle auf, und `blyss --version` zeigt die Version von Blyss.
 - `blyss serve --hostbind <adresse> --port <zahl>` liefert auf einer anderen Adresse oder einem anderen Port aus.
-- `blyss serve --watch` erstellt die Website und danach bei jeder Änderung der Inhalte, Templates, Komponenten, statischen Dateien, von `blyss.config.js` oder eines Moduls, das sie oder die Datendatei einer Komponente importiert, neu und lädt die geöffneten Seiten neu. Ein gescheiterter Build zeigt seine Meldung auf der Seite. `--drafts` erstellt auch die Entwürfe. Eine geänderte Konfiguration gilt ab dem nächsten gelungenen Build, auch für die Verzeichnisse, die der Server überwacht und ausliefert; nur Adresse und Port verlangen einen Neustart des Servers.
+- `blyss serve --watch` erstellt die Website und danach bei jeder Änderung der Inhalte, Templates, Komponenten, statischen Dateien, von `blyss.config.js` oder eines Moduls, das sie oder die Datendatei einer Komponente importiert, neu und lädt die geöffneten Seiten neu. Ein gescheiterter Build zeigt seine Meldung auf der Seite. `--drafts` erstellt auch die Entwürfe, und `--poll` sieht jede halbe Sekunde nach Änderungen, statt auf eine Nachricht von ihnen zu warten; siehe [den Server in einem Container](#voraussetzungen-und-installation). Eine geänderte Konfiguration gilt ab dem nächsten gelungenen Build, auch für die Verzeichnisse, die der Server überwacht und ausliefert; nur Adresse und Port verlangen einen Neustart des Servers.
 - Jedes andere Argument beendet einen Befehl mit einer Meldung.
 
 `init` legt eine Website so an:

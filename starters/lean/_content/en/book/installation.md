@@ -51,7 +51,7 @@ The commands take these arguments:
 - `blyss build --drafts` builds the [drafts](/en/book/authoring/pages-and-posts/#drafts) as well, which every other build leaves out.
 - `blyss --help` lists the commands and `blyss --version` shows the version of Blyss.
 - `blyss serve --hostbind <address> --port <number>` serves on another address or port.
-- `blyss serve --watch` builds, then rebuilds on each change of the content, the templates, the components, the static files, `blyss.config.js` or a module that it or the data file of a component imports, and reloads the open pages. A failed build shows its message on the page. `--drafts` builds the drafts as well. A changed configuration applies from the next build that succeeds, also to the directories that the server watches and serves; only the address and the port need the server to start anew.
+- `blyss serve --watch` builds, then rebuilds on each change of the content, the templates, the components, the static files, `blyss.config.js` or a module that it or the data file of a component imports, and reloads the open pages. A failed build shows its message on the page. `--drafts` builds the drafts as well, and `--poll` looks for changes every half second instead of waiting to be told of them; see [the server in a container](#address-and-port-of-the-server). A changed configuration applies from the next build that succeeds, also to the directories that the server watches and serves; only the address and the port need the server to start anew.
 - Any other argument ends a command with a message.
 
 `build` and `serve` require `blyss.config.js`. `serve` does not build: for a website without `public/`, it says so and answers every request with "404 Not Found". The dependency-free server answers `GET` and `HEAD` requests:
@@ -80,9 +80,12 @@ services:
   dev:
     environment:
       - BLYSS_HOSTBIND=0.0.0.0
+      - BLYSS_POLL=1
     ports:
       - "127.0.0.1:3000:3000"
 ```
+
+On macOS and Windows, a container of Docker or Podman runs in a virtual machine, which shares the folder of the website with the host. A change that an editor on the host saves there reaches the files of the container, but the container's system does not tell `blyss serve --watch` of it: the website is not rebuilt. `BLYSS_POLL=1`, or `--poll` on the command line, makes the server look at the files every half second instead. Any value but an empty one, `0` or `false` turns polling on.
 
 ## Website structure
 

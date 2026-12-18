@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { existsSync, lstatSync, readFileSync, readlinkSync, realpathSync, statSync, watch } from "node:fs";
+import { existsSync, lstatSync, readdirSync, readFileSync, readlinkSync, realpathSync, statSync, watch } from "node:fs";
 import { registerHooks } from "node:module";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -36,14 +36,63 @@ function versionOf(path) {
   return `${mtimeNs} ${size} ${ino}`;
 }
 
+// How often, in milliseconds, a server that polls looks at what it watches.
+const pollInterval = 500;
+
+// What polling compares of a directory: each path in it, with all that it holds if recursive, with its version,
+// but none of the files of the operating system. Links to directories are not followed, as fs.watch follows none.
+// An entry that goes while it is looked at is passed over, as is a directory that cannot be read.
+function entriesOf(directory, recursive, entries = new Map()) {
+  let found = [];
+  try {
+    found = readdirSync(directory, { withFileTypes: true });
+  } catch {
+    return entries;
+  }
+  for (const entry of found) {
+    const path = join(directory, entry.name);
+    if (isSystemFile(path)) continue;
+    entries.set(path, versionOf(path));
+    if (recursive && entry.isDirectory()) entriesOf(path, recursive, entries);
+  }
+  return entries;
+}
+
+// Watches a directory as observe below does, but by looking at it again and again: for a file system that tells of
+// no change, as one that a virtual machine shares with its host, such as that of Podman or Docker on macOS, tells
+// none that the host makes.
+function poll(directory, recursive, changed) {
+  let target = nearest(directory);
+  let identity = identityOf(target);
+  let entries = target === directory ? entriesOf(directory, recursive) : new Map();
+  const timer = setInterval(() => {
+    const now = nearest(directory);
+    if (now !== target || identityOf(now) !== identity) {
+      const existed = target === directory;
+      target = now;
+      identity = identityOf(target);
+      entries = target === directory ? entriesOf(directory, recursive) : new Map();
+      if (existed || target === directory) changed();
+      return;
+    }
+    if (target !== directory) return;
+    const next = entriesOf(directory, recursive);
+    for (const [path, version] of next) if (entries.get(path) !== version) changed(path);
+    for (const path of entries.keys()) if (!next.has(path)) changed(path);
+    entries = next;
+  }, pollInterval);
+  return () => clearInterval(timer);
+}
+
 // Watches a directory, with all that it holds if recursive, and calls changed with the path of what has changed in
 // it, or without one if no more is known than that some of it may have changed: the directory has appeared, has
 // gone or has been replaced by another. While the directory is missing, such as static/ of a website without static
 // files, the nearest one above it is watched for it. Where a directory is watched by its number, as on Linux, one
 // that is removed and made anew at once would be watched on as the one that is gone, in vain: the directory above
 // it tells that reliably, so that it is watched as well, for nothing else. failed learns of a directory that cannot
-// be watched. Returns a function that stops watching.
-function observe(directory, recursive, changed, failed) {
+// be watched. With polling, it is looked at instead (see poll above). Returns a function that stops watching.
+function observe(directory, recursive, changed, failed, polling) {
+  if (polling) return poll(directory, recursive, changed);
   let watchers = [];
   let target;
   let identity;
@@ -226,11 +275,12 @@ export async function tellServer(served, build) {
 // of its own, which reads the configuration afresh and tells what it says by now and which modules it has imported
 // (see tellServer above): these are watched from then on, and the website is built once more if one of them has
 // changed since that build read it. Changes that follow each other within a moment cause one build, and a change
-// during a build causes another one after it. onBuilt learns how each build went:
+// during a build causes another one after it. With poll, the sources are looked at again and again rather than
+// watched (see poll above). onBuilt learns how each build went:
 // { ok: true, served } with what the build has told, or { ok: false, message } with what it wrote to stderr.
 // Returns a function that stops watching and starts no further build; a build that is running is not interrupted,
 // which would leave a part of the output: the promise that the function returns resolves once it ends.
-export function rebuildOnChange(projectDir, served, configFile, { drafts = false, onBuilt = () => {} } = {}) {
+export function rebuildOnChange(projectDir, served, configFile, { drafts = false, poll: polling = false, onBuilt = () => {} } = {}) {
   const configuration = resolve(projectDir, configFile);
   let sources = served.sources.map(directory => resolve(projectDir, directory));
   let output = resolve(projectDir, served.publicDirectory);
@@ -279,7 +329,7 @@ export function rebuildOnChange(projectDir, served, configFile, { drafts = false
       const counts = path => recursive ||
         (path ? files.has(path) : [...files.keys()].some(file => dirname(file) === directory && isStale(file)));
       // A file that the operating system writes into a folder that it shows, as the Finder does, changes no page.
-      watched.set(key, observe(directory, recursive, path => { if (!(path && isSystemFile(path)) && counts(path)) schedule(); }, failed));
+      watched.set(key, observe(directory, recursive, path => { if (!(path && isSystemFile(path)) && counts(path)) schedule(); }, failed, polling));
     }
   };
 
