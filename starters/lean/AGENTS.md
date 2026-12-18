@@ -7,7 +7,7 @@ This website is built with [Blyss](https://github.com/Blooniverse/Blyss), a stat
 | Path | Holds | You may |
 | --- | --- | --- |
 | `_content/<language>/pages/`, `posts/`, `book/` and each further book of `books` | Pages, posts and docs, one Markdown file each | Write |
-| `_content/<language>/*.md`, `components/` | Fragments of the templates and texts of components | Write if asked |
+| `_content/<language>/*.md`, `components/` | Fragments of the templates, such as the footer, `footer.md`, and texts of components | Write if asked |
 | `_authoring/` | Briefs, the style guide and the glossary; never published | Read; write briefs if asked |
 | `templates/`, `components/`, `static/`, `blyss.config.js` | The design and the settings | Change only if asked |
 | `public/` | The output of the last build | Never edit: each build replaces it |

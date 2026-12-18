@@ -86,6 +86,7 @@ A paragraph that consists of `{{recentPosts}}` alone lists the three newest post
 Markdown directly in `_content/<language>/`, such as `heroCards.md`, is a fragment, not a page:
 
 - `templates/document.html` can display its front-matter title and body as `{{<name>Title}}` and `{{<name>Content}}`.
+- `{{<name>Sections}}` displays its body in sections, each a `<div>` from one `####` heading to the next; text before the first `####` heading is a section of its own. The starter shows `footer.md` this way, as the columns of the footer, from left to right.
 - In a language that lacks the file, they are empty.
 - Fragment names start with a Latin letter and contain only Latin letters and digits.
 - The fragments `heroCards.md` and `overlayCards.md` also hold the cards of the [hero and the overlay](/en/book/templates/#hero-and-overlay). `hero.md` and `overlay.md` beside them are no fragments: they show the [components](/en/book/components/#components-of-the-hero-and-the-overlay) of these regions.

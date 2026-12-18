@@ -83,6 +83,7 @@ Ein Absatz, der nur aus `{{recentPosts}}` besteht, zeigt die drei neuesten Beitr
 Markdown-Dateien direkt in `_content/<Sprache>/`, etwa `heroCards.md`, sind Fragmente ohne eigene Seite:
 
 - `templates/document.html` kann deren Titel und Text mit `{{heroCardsTitle}}` und `{{heroCardsContent}}` einfügen.
+- `{{<name>Sections}}` zeigt den Text in Abschnitten, jeder ein `<div>` von einer `####`-Überschrift bis zur nächsten; Text vor der ersten `####`-Überschrift ist ein eigener Abschnitt. Der Starter zeigt so `footer.md` als die Spalten der Fußzeile, von links nach rechts.
 - Der Dateiname muss mit einem lateinischen Buchstaben beginnen und darf nur lateinische Buchstaben und Ziffern enthalten.
 - Fehlt die Datei in einer Sprache, sind ihre Platzhalter dort leer.
 - Die Fragmente `heroCards.md` und `overlayCards.md` enthalten zugleich die Karten von [Hero und Overlay](/de/book/vorlagen/#hero-und-overlay). `hero.md` und `overlay.md` daneben sind keine Fragmente: Sie zeigen die [Komponenten](/de/book/komponenten/#komponenten-in-hero-und-overlay) dieser Bereiche.

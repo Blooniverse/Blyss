@@ -43,7 +43,7 @@ Content templates can use these placeholders:
 - `{{kind}}`: `home`, `page`, `post`, `book`, `list` or `not-found`.
 - `{{basePath}}`: as in the content templates.
 - The layout placeholders below.
-- The labels of the page's language as `{{<key>Label}}`, fragments as `{{<name>Title}}` and `{{<name>Content}}`, and the placeholders of the components.
+- The labels of the page's language as `{{<key>Label}}`, fragments as `{{<name>Title}}`, `{{<name>Content}}` and `{{<name>Sections}}` (see [Fragments](/en/book/authoring/pages-and-posts/#fragments-and-components)), and the placeholders of the components.
 
 Template placeholders take precedence over components and fragments of the same name.
 

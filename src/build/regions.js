@@ -3,18 +3,9 @@ import { BlyssError } from "../errors.js";
 import { lexMarkdown } from "./markdown.js";
 import { componentOf, escapeHtml, kinds } from "./render.js";
 import { listOf, refuse } from "./settings.js";
-import { splitTexts } from "./texts.js";
+import { isBlank, splitTexts } from "./texts.js";
 
 const isObject = value => typeof value === "object" && value !== null && !Array.isArray(value);
-
-// HTML that holds only comments. The body of a comment never holds -->, so that text between two comments is no part
-// of either, and each comment can match only one way, so that the time to match grows with the HTML, not exponentially.
-const onlyComments = /^\s*(?:<!--(?:(?!-->)[\s\S])*-->\s*)+$/;
-
-// Whitespace, link reference definitions and comments may precede the first card of a region, and count for nothing
-// among its components.
-const isBlank = token =>
-  token.type === "space" || token.type === "def" || (token.type === "html" && onlyComments.test(token.raw));
 
 // The Markdown of the components of a region without what its comments hide. Such a comment hides what stands
 // between a line of <!-- and the next line of -->, whatever that is: the arrows of a diagram, -->, do not end it, as

@@ -43,7 +43,7 @@ Die Inhaltsvorlagen kennen diese Platzhalter:
 - `{{kind}}`: `home`, `page`, `post`, `book`, `list` oder `not-found`.
 - `{{basePath}}`: wie in den Inhaltsvorlagen.
 - Die Layout-Platzhalter unten.
-- Die Sprachlabels als `{{<key>Label}}`, etwa `{{postsLabel}}`, Fragmente als `{{<name>Title}}` und `{{<name>Content}}` sowie die Platzhalter der Komponenten, also ihre Namen in doppelten geschweiften Klammern.
+- Die Sprachlabels als `{{<key>Label}}`, etwa `{{postsLabel}}`, Fragmente als `{{<name>Title}}`, `{{<name>Content}}` und `{{<name>Sections}}` (siehe [Fragmente](/de/book/verfassen/seiten-und-beitraege/#fragmente-und-komponenten)) sowie die Platzhalter der Komponenten, also ihre Namen in doppelten geschweiften Klammern.
 
 Vorlageneigene Platzhalter haben Vorrang vor gleichnamigen Komponenten oder Fragmenten.
 

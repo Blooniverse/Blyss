@@ -106,7 +106,7 @@ function wordingOf(source, heading = /^### (.+)$/gm) {
 // engine.
 async function starterText(language, ...file) {
   const source = await readFile(join(starter, "_content", language, ...file), "utf8");
-  return wordingOf(source, /^(?:hero|overlay)Cards\.md$/.test(file.at(-1)) ? /^#### (.+)$/gm : undefined);
+  return wordingOf(source, /^(?:(?:hero|overlay)Cards|footer)\.md$/.test(file.at(-1)) ? /^#### (.+)$/gm : undefined);
 }
 
 // Those of the block that shows a component in a region of the starter, the hero or the overlay.
@@ -524,6 +524,22 @@ describe("a generated starter", () => {
     assert.match(await readFile(join(site, "public", "de", "404.html"), "utf8"), /<h1>Seite nicht gefunden<\/h1>/);
   });
 
+
+  test("shows the sections of footer.md as the columns of the footer of every page, from its #### headings", async () => {
+    const columns = html => {
+      const footer = html.slice(html.indexOf('<div class="footer-sections">'), html.indexOf("</footer>"));
+      // The comment above the first #### heading makes no column of its own.
+      assert.match(footer, /^<div class="footer-sections">\n<div>\n<h4>/);
+      return [...footer.matchAll(/<div>\n<h4>([^<]+)<\/h4>/g)].map(match => match[1]);
+    };
+    for (const language of ["en", "de"]) {
+      const { headings } = await starterText(language, "footer.md");
+      assert.ok(headings.length > 1, language);
+      for (const path of [`${language}/index.html`, `${language}/posts/index.html`, `${language}/book/index.html`, `${language}/404.html`]) {
+        assert.deepEqual(columns(await readFile(join(site, "public", path), "utf8")), headings, path);
+      }
+    }
+  });
   test("links each page, post and doc to its translation", async () => {
     const translated = starterPagesOf.en.filter(page => page.translationKey).map(page =>
       [page.path, starterPagesOf.de.find(other => other.translationKey === page.translationKey)?.path]).filter(([, german]) => german);
@@ -1817,6 +1833,9 @@ describe("a site with its own hero cards and fragments", () => {
     await writeFile(join(site, "_content", "en", "heroCards.md"),
       `---\ntitle: Nine <cards>\n---\n\n<!-- Each #### heading starts a card. --> <!-- Nine of them. -->\n\n${cards.join("\n\n")}\n`);
     await writeFile(join(site, "_content", "en", "notice.md"), "---\ntitle: Notice\n---\n\nClosed on *Monday*.\n");
+    await writeFile(join(site, "_content", "en", "footer.md"),
+      "---\n---\n\nBefore the first.\n\n#### First\n\n##### Within\n\nText.\n\n#### Second\n\n- Item\n");
+    await rm(join(site, "_content", "de", "footer.md"));
     const documentFile = join(site, "templates", "document.html");
     const template = await readFile(documentFile, "utf8");
     await writeFile(documentFile, template.replace('  <div class="page">',
@@ -1834,11 +1853,18 @@ describe("a site with its own hero cards and fragments", () => {
     assert.ok(hero.includes('<div>\n<h4>Two</h4>\n<pre tabindex="0"><code class="language-md"><span class="hljs-section">### Not a card</span>\n</code></pre>\n</div>'));
   });
 
+  test("splits a fragment into sections at its #### headings, with what stands before the first one as a section of its own", async () => {
+    const footer = html => html.slice(html.indexOf('<div class="footer-sections">'), html.indexOf("<small>"));
+    assert.equal(footer(await page("en/pages/about/index.html")), '<div class="footer-sections">\n<div>\n<p>Before the first.</p>\n</div>\n' +
+      '<div>\n<h4>First</h4>\n<h5>Within</h5>\n<p>Text.</p>\n</div>\n<div>\n<h4>Second</h4>\n<ul>\n<li>Item</li>\n</ul>\n</div>\n    </div>\n    ');
+    assert.equal(footer(await page("de/pages/about/index.html")), '<div class="footer-sections">\n\n    </div>\n    ');
+  });
+
   test("gives templates each Markdown file directly in _content/<language>/ without publishing it", async () => {
     assert.ok((await page("en/posts/index.html")).includes(
       '<section class="notice"><h2>Notice</h2><p>Closed on <em>Monday</em>.</p>\n</section>'));
     assert.ok((await page("de/posts/index.html")).includes('<section class="notice"><h2></h2></section>'));
-    for (const name of ["heroCards", "overlayCards", "notice"]) {
+    for (const name of ["heroCards", "overlayCards", "notice", "footer"]) {
       await assert.rejects(stat(join(site, "public", "en", name)), { code: "ENOENT" });
     }
   });
