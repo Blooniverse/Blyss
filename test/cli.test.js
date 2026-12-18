@@ -1755,7 +1755,8 @@ describe("a site with its own main navigation", () => {
       `<svg><title/></svg><math><mi><title></math><svg></title></svg></mi><style><p><base z='</style>' <a href=https://x.org/>`]) {
       assert.equal(withExternalLinks(parted, base), parted);
     }
-    for (const start of ["<svg></svg>", "<math></math>", "<select></select>", "<noscript></noscript>", "<template><col></template>"]) {
+    for (const start of ["<svg></svg>", "<math></math>", "<select></select>", "<noscript></noscript>", "<template><col></template>",
+      "<svg><script/><script/></svg>", "<!-- c --><svg><script/><script>s</script></svg>"]) {
       assert.equal(withExternalLinks(`${start}<a href=https://x.org rel=nofollow>a</a><a href=https://x.org>b</a>`, base),
         `${start}<a href=https://x.org rel=nofollow>a</a><a target=_blank rel=noopener href=https://x.org>b</a>`);
     }

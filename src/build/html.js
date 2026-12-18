@@ -37,7 +37,7 @@ export function withExternalLinks(html, baseUrl) {
     return Boolean(url) && !inside;
   };
   const additions = [], ends = [Infinity], scopes = [null], known = {}, paths = {};
-  let plain = true, foreign = null, hidden = -1, bare = false;
+  let plain = true, foreign = null, hidden = -1, bare = false, scriptText = 0;
   for (let at = html.indexOf("<"); at !== -1 && at <= ends.at(-1); at = html.indexOf("<", at)) {
     if (at === ends.at(-1)) {
       ends.pop();
@@ -92,11 +92,13 @@ export function withExternalLinks(html, baseUrl) {
       // the like, or out of the svg or the math, reads a title, a style or a script, whose links stay as they are: the
       // search goes on past that end tag only if it reads it as a tag too, with the svg and math elements open as at the
       // start of each that ends there, and stops at such an element that starts within another but ends after it. In
-      // the text of one, another of its name ends where it does, so the search looks for each end tag once, but a
-      // script, whose end depends on the escapes before it, stops it there.
+      // the text of one, another of its name ends where it does, so the search looks for each end tag once. The end of
+      // a script depends on the escapes before it, though: the search stops at one whose text starts after a "<!--" in
+      // the text of another.
       let end = known[name];
       if (!(end >= at)) end = known[name] = textEnd(html, name, at);
-      else if (name === "script") break;
+      else if (name === "script" && html.slice(scriptText, at).includes("<!--")) break;
+      if (name === "script") scriptText = at;
       if (end > ends.at(-1) || end === ends.at(-1) && scopes.at(-1) !== foreign) break;
       if (end < ends.at(-1)) {
         ends.push(end);
