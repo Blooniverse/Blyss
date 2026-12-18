@@ -116,7 +116,7 @@ function readAttributes(html, at) {
 }
 
 // Where the text of a script ends, at its end tag: "<!--" escapes the text, in which "<script" escapes it once more,
-// until "</script" or "-->" ends the one escape or "-->" both.
+// until "</script" or "-->" ends the one escape or "-->" both. "--!>", unlike in a comment, ends none.
 function scriptEnd(html, at) {
   const marks = /<!--|-->|<(\/?)script[\t\n\f\r />]/gi;
   marks.lastIndex = at;

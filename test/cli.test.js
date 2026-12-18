@@ -1691,6 +1691,7 @@ describe("a site with its own main navigation", () => {
     // A text such as that of a script ends at an end tag after its start tag, and a tag that never ends hides the rest.
     for (const inert of [`<script data-end="</script>">const html = "<a href='https://x.org/'>";</script>`,
       `<title data-end="</title>"><a href="https://x.org/"></title>`, `<script><!--<script></script><a href="https://x.org/"></script>`,
+      `<script><!--<script>--!></script><a href="https://x.org/"></script>`,
       `<div data-template="<a href='https://x.org/' rel='onmouseover=alert(1)'>`]) {
       assert.equal(withExternalLinks(inert, base), inert);
     }
