@@ -4,8 +4,21 @@ import { lexMarkdown, renderTokens } from "./markdown.js";
 import { escapeHtml } from "./render.js";
 
 // Whitespace, link reference definitions and comments before the first section of a fragment make no section.
+function isWhitespaceAndHtmlComments(raw) {
+  let i = 0;
+  while (i < raw.length) {
+    while (i < raw.length && /\s/.test(raw[i])) i++;
+    if (i >= raw.length) return true;
+    if (!raw.startsWith("<!--", i)) return false;
+    const end = raw.indexOf("-->", i + 4);
+    if (end === -1) return false;
+    i = end + 3;
+  }
+  return true;
+}
+
 const isBlank = token =>
-  token.type === "space" || token.type === "def" || (token.type === "html" && /^(?:\s*<!--[\s\S]*?-->)+\s*$/.test(token.raw));
+  token.type === "space" || token.type === "def" || (token.type === "html" && isWhitespaceAndHtmlComments(token.raw));
 
 // The sections of a fragment: each #### heading starts one, which runs up to the next one, and what stands before the
 // first one is a section without a heading. Each section is a <div>.
