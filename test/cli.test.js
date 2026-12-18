@@ -1722,9 +1722,30 @@ describe("a site with its own main navigation", () => {
     '<a target=_blank href=https://x.org rel=nofollow&#32;noopener>a</a><a target=_blank href=https://x.org rel="noopener">b</a>' +
       `<a target=_blank href=https://x.org rel=noopener>c</a><a target=_blank href=https://x.org rel=noreferrer>d</a>` +
       `<a target=_blank href="https://x.org" rel='" onclick="alert(1) noopener'>e</a><a href=https://x.org rel/>f</a>`);
-    // In svg, a title holds tags: what follows "</title>" in this attribute is no tag, and stays as it is.
-    const breakout = `<svg><title><x y="</title><a href='https://x.org/' rel='onmouseover=alert(1)'>"></x></title></svg>`;
-    assert.equal(withExternalLinks(breakout, base), breakout);
+    // In svg, a CDATA section holds text and "/>" closes a title, "/>" closes an svg, a script keeps its links, as it
+    // holds text in a foreignObject, and a noscript holds the tags that a browser without JavaScript shows, an svg too.
+    const foreign = "<noscript><a href=https://x.org>a<svg><title>t</title></svg></a></noscript><svg><title>t</title>" +
+      `<style><![CDATA[ a > b {} ]]></style><script><![CDATA[ if (a > 0 && b<c) {} ]]></script><foreignObject><script>` +
+      `s = "<a href='https://x.org'>";</script></foreignObject><a href=https://x.org>b</a><title/></svg><svg/><style>` +
+      "<a href=https://x.org/></style><a href=https://x.org>c</a>";
+    assert.equal(withExternalLinks(foreign, base), foreign.replaceAll("<a href=https://x.org>", "<a target=_blank rel=noopener href=https://x.org>"));
+    // Where a browser with JavaScript, or one that has left the svg, would read the tags otherwise, the search stops.
+    for (const parted of [`<svg><title><x y="</title><a href='https://x.org/' rel='onmouseover=alert(1)'>"></x></title></svg>`,
+      `<svg><script><![CDATA[ s = "</script><a href='https://x.org/'>"; ]]></script>`,
+      `<noscript><title></noscript><base data-x="</title>" <a href=https://x.org/>`,
+      `<noscript><!--</noscript><form data-x="-->" <a href=https://x.org/>`,
+      `<noscript><svg><title>t</title></svg><!--</noscript><base data-x="-->" <a href=https://x.org/>`,
+      `<svg><p><![CDATA[ > <base data-x="]]>" <a href=https://x.org/>`,
+      `<svg><foreignObject><div><![CDATA[ > <base data-x="]]>" <a href=https://x.org/>`,
+      `<svg><foreignObject><![CDATA[ > <!-- ]]><base data-x="-->" <a href=https://x.org/>`,
+      `<svg><style><p><![CDATA[ > <base data-x="]]></style>" <a href=https://x.org/>`,
+      `<svg><title><![CDATA[ > <base data-x="]]></title>" <a href=https://x.org/>`,
+      `<noscript><svg><title></noscript><plaintext></title><a href=https://x.org/>`,
+      `<svg><title><style><x a='</style><base b="'>" <a href=https://x.org/>`,
+      `<svg><foreignObject><title><style></style><x y='</title><base data-x="'>" <a href=https://x.org/>`,
+      `<svg><foreignObject><style><x a='</style><base b="'>" <a href=https://x.org/>`]) {
+      assert.equal(withExternalLinks(parted, base), parted);
+    }
     for (const start of ["<svg></svg>", "<math></math>", "<select></select>", "<noscript></noscript>", "<template><col></template>"]) {
       assert.equal(withExternalLinks(`${start}<a href=https://x.org rel=nofollow>a</a><a href=https://x.org>b</a>`, base),
         `${start}<a href=https://x.org rel=nofollow>a</a><a target=_blank rel=noopener href=https://x.org>b</a>`);

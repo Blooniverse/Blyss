@@ -18,7 +18,11 @@ export function withBasePath(html, basePath) {
 // the like, with the numeric character references and the named ones that spell ASCII. From the first svg, math,
 // select, frameset, noscript or col on, though, a browser may read it otherwise (in a template, a col has it skip the
 // tags that follow), so an addition must hold however it is read: a link only gets " target=_blank rel=noopener" right
-// after "<a", before whitespace that no "=" follows, and one whose rel lacks noopener stays as it is.
+// after "<a", before whitespace that no "=" follows, and one whose rel lacks noopener stays as it is. There, the HTML
+// is only searched for links, as a browser most likely reads it: a noscript holds the tags that a browser without
+// JavaScript shows, and in an svg or a math that "/>" does not close, a CDATA section holds text, and a title, a style
+// or a script holds tags, whose links stay as they are. A browser may read such an element as text instead, with
+// JavaScript or in the HTML of a foreignObject and the like, so the search stops unless both readings meet at its end.
 export function withExternalLinks(html, baseUrl) {
   const base = urlOf(baseUrl ?? "");
   const path = decodedPath(base?.pathname.replace(/\/+$/, "") ?? "");
@@ -33,8 +37,13 @@ export function withExternalLinks(html, baseUrl) {
     return Boolean(url) && !inside;
   };
   const additions = [];
-  let plain = true;
-  for (let at = html.indexOf("<"); at !== -1; at = html.indexOf("<", at)) {
+  let plain = true, foreign = 0, noscript = Infinity, limit = Infinity, hidden = false, bare = false;
+  for (let at = html.indexOf("<"); at !== -1 && at <= noscript && at <= limit; at = html.indexOf("<", at)) {
+    if (at === noscript) noscript = Infinity;
+    if (at === limit) {
+      limit = Infinity;
+      hidden = false;
+    }
     head.lastIndex = at;
     const tag = head.exec(html);
     if (!tag) {
@@ -42,19 +51,31 @@ export function withExternalLinks(html, baseUrl) {
         comment.lastIndex = at;
         if (!comment.test(html)) break;
         at = comment.lastIndex;
+      } else if (foreign && html.startsWith("<![CDATA[", at)) {
+        // Out of svg and math, the section is a comment up to its first ">", and what follows it is text up to "]]>"
+        // only if no tag starts in it; before any tag in a style or a script, it is text either way, while a title holds
+        // HTML, as a foreignObject does, in which a browser may read it as a comment too.
+        const end = html.indexOf("]]>", at + 9);
+        if (end === -1 || !bare && /<[!/?a-z]/i.test(html.slice(html.indexOf(">", at + 9), end))) break;
+        at = end;
       } else if (/[!/?]/.test(html[at + 1] ?? "")) {
         at = html.indexOf(">", at) + 1;
         if (!at) break;
       } else at += 1;
       continue;
     }
+    bare = false;
     const attributes = readAttributes(html, head.lastIndex);
     if (!attributes) break;
     at = attributes.end;
-    if (tag[1]) continue;
     const name = lowerCase(tag[2]);
+    if (name === "svg" || name === "math") {
+      if (tag[1]) foreign = Math.max(foreign - 1, 0);
+      else if (!attributes.selfClosing) foreign += 1;
+    }
+    if (tag[1]) continue;
     if (/^(?:svg|math|select|frameset|noscript|col)$/.test(name)) plain = false;
-    if (name === "a") {
+    if (name === "a" && !hidden) {
       const href = attributes.get("href"), rel = attributes.get("rel");
       const gap = skip(html, blanks, tag.index + 2);
       if (href?.value == null || attributes.has("target") || gap === tag.index + 2 || html[gap] === "=" || !outside(href.value)) continue;
@@ -63,13 +84,22 @@ export function withExternalLinks(html, baseUrl) {
         ? [rel.valueStart + rel.value.length, `${rel.value ? (rel.quoted ? " " : "&#32;") : ""}noopener`]
         : /[\t\n\f\r >]/.test(html[rel.nameEnd]) ? [rel.nameEnd, "=noopener"] : null;
       if (merged) additions.push([tag.index + 2, rel ? " target=_blank" : " target=_blank rel=noopener"], ...(merged.length ? [merged] : []));
-    } else if (/^(?:title|textarea|style|xmp|iframe|noembed|noframes|noscript)$/.test(name)) {
-      const end = new RegExp(`</${name}[\\t\\n\\f\\r />]`, "gi");
-      end.lastIndex = at;
-      at = end.exec(html)?.index ?? -1;
-    } else if (name === "script") at = scriptEnd(html, at);
+    } else if (name === "noscript") {
+      // A browser with JavaScript reads a noscript as text up to its end tag, as one in the HTML of a foreignObject and
+      // the like, or out of the svg or the math, reads a title, a style or a script, whose links stay as they are: the
+      // search goes on past that end tag only if it reads it as a tag too, and stops at the next such element before
+      // it, but for a title, a style or a script that ends within a noscript.
+      if (noscript !== Infinity || limit !== Infinity) break;
+      noscript = textEnd(html, name, at);
+    } else if (foreign && rawText.test(name)) {
+      if (limit !== Infinity) break;
+      limit = textEnd(html, name, at);
+      if (limit > noscript) break;
+      bare = name !== "title";
+      hidden = !attributes.selfClosing;
+    } else if (foreign) continue;
+    else if (rawText.test(name)) at = textEnd(html, name, at);
     else if (name === "plaintext") break;
-    if (at === -1) break;
   }
   let result = "", last = 0;
   for (const [position, text] of additions) {
@@ -80,6 +110,7 @@ export function withExternalLinks(html, baseUrl) {
 }
 
 const head = /<(\/?)([A-Za-z][^\t\n\f\r />]*)/y;
+const rawText = /^(?:title|textarea|style|xmp|iframe|noembed|noframes|script)$/;
 const comment = /<!--(?:-?>|[\s\S]*?--!?>)/y;
 const blanks = /[\t\n\f\r ]*/y;
 const separators = /[\t\n\f\r /]*/y;
@@ -92,14 +123,16 @@ function skip(html, pattern, at) {
   return pattern.lastIndex;
 }
 
-// The attributes of a tag, from the end of its name on, by their names in lower case; a name that comes again keeps
-// its first value. Nothing if the tag never ends: a browser leaves it out, with the rest of the HTML.
+// The attributes of a tag, from the end of its name on, by their names in lower case, with where the tag ends and
+// whether "/>" closes it; a name that comes again keeps its first value. Nothing if the tag never ends: a browser
+// leaves it out, with the rest of the HTML.
 function readAttributes(html, at) {
   const attributes = new Map();
   for (;;) {
+    const from = at;
     at = skip(html, separators, at);
     if (at === html.length) return;
-    if (html[at] === ">") return Object.assign(attributes, { end: at + 1 });
+    if (html[at] === ">") return Object.assign(attributes, { end: at + 1, selfClosing: at > from && html[at - 1] === "/" });
     const nameEnd = skip(html, attributeName, at);
     const attribute = { name: lowerCase(html.slice(at, nameEnd)), nameEnd, value: null };
     at = skip(html, blanks, nameEnd);
@@ -113,6 +146,14 @@ function readAttributes(html, at) {
     }
     if (!attributes.has(attribute.name)) attributes.set(attribute.name, attribute);
   }
+}
+
+// Where the text of a title, a style, a script and the like ends, at its end tag, or the end of the HTML.
+function textEnd(html, name, at) {
+  if (name === "script") return scriptEnd(html, at);
+  const end = new RegExp(`</${name}[\\t\\n\\f\\r />]`, "gi");
+  end.lastIndex = at;
+  return end.exec(html)?.index ?? html.length;
 }
 
 // Where the text of a script ends, at its end tag: "<!--" escapes the text, in which "<script" escapes it once more,
@@ -129,7 +170,7 @@ function scriptEnd(html, at) {
     else if (escape < 2) return mark.index;
     else escape = 1;
   }
-  return -1;
+  return html.length;
 }
 
 function urlOf(address, base) {
