@@ -40,9 +40,11 @@ function versionOf(path) {
 const pollInterval = 500;
 
 // What polling compares of a directory: each path in it, with all that it holds if recursive, with its version,
-// but none of the files of the operating system. A directory counts by its identity, not by the time of its last
-// change, which a file of the operating system changes as well; what it holds is compared of its own. Links to directories are not followed, as fs.watch follows none.
-// An entry that goes while it is looked at is passed over, as is a directory that cannot be read.
+// but none of the files of the operating system. A directory, or a link to one, counts by its identity, not by the
+// time of its last change, which a file of the operating system or a build changes as well; what it holds is
+// compared of its own. Links to directories are not followed, as fs.watch follows none. A file counts also by its
+// permissions: one that a build could not read may be readable now. An entry that goes while it is looked at is
+// passed over, as is a directory that cannot be read.
 function entriesOf(directory, recursive, entries = new Map()) {
   let found = [];
   try {
@@ -53,7 +55,8 @@ function entriesOf(directory, recursive, entries = new Map()) {
   for (const entry of found) {
     const path = join(directory, entry.name);
     if (isSystemFile(path)) continue;
-    entries.set(path, entry.isDirectory() ? identityOf(path) : versionOf(path));
+    const stats = statOf(path);
+    entries.set(path, stats.isDirectory?.() ? `${stats.ino} ${stats.birthtimeNs}` : `${stats.mtimeNs} ${stats.size} ${stats.ino} ${stats.mode}`);
     if (recursive && entry.isDirectory()) entriesOf(path, recursive, entries);
   }
   return entries;

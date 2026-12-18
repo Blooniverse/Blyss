@@ -3504,6 +3504,22 @@ describe("co-authoring with agents", () => {
     }
   });
 
+  test("blyss serve --watch --poll rebuilds once a file that it could not read is readable", { skip: cannotRestrict && "an unreadable file requires POSIX permissions and a non-root user" }, async () => {
+    const polled = join(site, "_content", "en", "pages", "permitted.md");
+    await writeFile(polled, "---\ntitle: Permitted\n---\n\nText.\n");
+    try {
+      await whileWatching(site, async (base, output) => {
+        await chmod(polled, 0o000);
+        await until(() => output().includes("not rebuilt"), "the build that cannot read the file");
+        const builds = output().split("Rebuilt:").length;
+        await chmod(polled, 0o644);
+        await until(() => output().split("Rebuilt:").length > builds, "the build once the file is readable");
+      }, { BLYSS_POLL: "1" });
+    } finally {
+      await rm(polled, { force: true });
+    }
+  });
+
   test("blyss serve --watch follows its configuration, a module that it imports and a source directory that appears", async () => {
     // A website whose configuration takes the names of its output directory and of that of its static files from
     // a module, which it imports in a form that only Node reads as an import. It names more to Node, none of which
