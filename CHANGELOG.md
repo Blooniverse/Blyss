@@ -106,6 +106,8 @@
   only its button. A short, flat `footer.md`, a single paragraph or
   sections of a `####` heading and one paragraph each, fills that line,
   so that the whole footer lies behind the bar. The footer leaves the frame visible.
+- **Starter**: the about page invites authors, users and developers to
+  contribute, and links the repository on GitHub with its mark.
 - **Starter**: code is set in Fira Mono, also from Google Fonts, in place
   of the monospaced font of each system, so that it looks the same
   everywhere and matches Fira Sans Condensed. The system fonts remain its
