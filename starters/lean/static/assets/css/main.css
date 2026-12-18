@@ -257,6 +257,19 @@ nav a:hover > img { opacity: .7; }
 }
 
 footer { margin-top: 4vh; font-size: .9rem; color: var(--color202grey); letter-spacing: -.03em; line-height: 1.1; }
+/* The sections of _content/<language>/footer.md, each from one #### heading to the next, in columns from the left to
+   the right, as many as fit side by side. */
+.footer-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1rem 2rem;
+  margin-bottom: 1.5rem;
+}
+.footer-sections:not(:has(> div)) { display: none; } /* without footer.md */
+.footer-sections > div > :last-child { margin-bottom: 0; }
+.footer-sections h4 { margin: 0 0 .4em; font-size: 1em; color: var(--color202); }
+.footer-sections :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.footer-sections li { margin: 0 0 .3em; }
 
 /* Docs (templates/book.html): the navigation of the documentation, beside the doc on wide screens and above it on
    others, the table of contents at the start of the doc and the links to the previous and the next doc below it. */

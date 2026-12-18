@@ -12,6 +12,10 @@
 
 ### New features
 
+- **Footer**: `_content/<language>/footer.md` fills the starter's footer,
+  each `####` heading starting a column, from left to right. Every
+  fragment gives the templates `{{<name>Sections}}`, its text in sections,
+  each a `<div>` from one `####` heading to the next.
 - **Links to other websites**: a link that leads away from `site.baseUrl`
   opens in a new tab, with `target=_blank` and `rel=noopener`, on every
   page: in the content, the templates, the navigation and the components,
