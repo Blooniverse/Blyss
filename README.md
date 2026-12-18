@@ -124,9 +124,9 @@ These are examples, not a sequence to run. After creating and installing a websi
 
 ```bash
 npx @blooniverse/blyss@latest init my-site  # copy the starter
-npx @blooniverse/blyss@latest init --starter ./site my-site  # copy a website of your own instead
+npx @blooniverse/blyss@latest init --starter ./site my-site  # copy a website of your own
 npx blyss new post --lang en "A title"      # create a draft page, post or doc
-npx blyss check                             # check content, including drafts; also: npm run check
+npx blyss check                             # check content, incl. drafts; also: npm run check
 npx blyss check --json                      # report results as JSON
 npx blyss build                             # generate public/; also: npm run build
 npx blyss build --drafts                    # include drafts; also: npm run build:drafts
