@@ -85,7 +85,7 @@ npx @blooniverse/blyss@latest init my-site   # copy the bundled starter into my-
 cd my-site
 npm install                                  # install Blyss into the new website
 npm run build                                # generate public/
-npm start                                    # serve public/ on localhost:3000 - via `blyss serve`
+npm start                                    # serve public/ on localhost:3000
 ```
 
 `blyss init` only copies files. Installing dependencies, building and serving are separate steps.
