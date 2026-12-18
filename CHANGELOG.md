@@ -111,6 +111,14 @@
   which run on Node.js 24: GitHub warns that v4 targets Node.js 20, which
   is deprecated.
 
+### Fixes
+
+- **Comments in regions**: text between two HTML comments on one line, such
+  as `<!-- a --> text <!-- b -->`, before the first card of
+  `heroCards.md` or `overlayCards.md`, or in `hero.md` or `overlay.md`,
+  stops the build instead of counting as a comment. A line of many
+  comments followed by text no longer makes the build hang.
+
 ## 1.0.0 — 2026-11-29
 
 ### Breaking changes

@@ -1831,7 +1831,7 @@ describe("a site with its own hero cards and fragments", () => {
     const cards = [`#### One\n\n${long}\n\n##### Part of one\n\nMore.`, "#### Two\n\n```md\n### Not a card\n```",
       ...[3, 4, 5, 6, 7, 8, 9].map(number => `#### Card ${number}\n\nText.`)];
     await writeFile(join(site, "_content", "en", "heroCards.md"),
-      `---\ntitle: Nine <cards>\n---\n\n<!-- Each #### heading starts a card. -->\n\n${cards.join("\n\n")}\n`);
+      `---\ntitle: Nine <cards>\n---\n\n<!-- Each #### heading starts a card. --> <!-- Nine of them. -->\n\n${cards.join("\n\n")}\n`);
     await writeFile(join(site, "_content", "en", "notice.md"), "---\ntitle: Notice\n---\n\nClosed on *Monday*.\n");
     await writeFile(join(site, "_content", "en", "footer.md"),
       "---\n---\n\nBefore the first.\n\n#### First\n\n##### Within\n\nText.\n\n#### Second\n\n- Item\n");
@@ -2158,6 +2158,8 @@ export default ({ languageKey }) => { appendFileSync(${JSON.stringify(calls)}, l
     await writeFile(configFile, config);
     for (const [hero, problem] of [
       ["Some *text*.\n", /hero\.md: it shows the components of the hero, but "Some \*text\*\." shows none\.\nShow a component with a paragraph /],
+      ["<!-- a --> Some text. <!-- b -->\n",
+        /hero\.md: it shows the components of the hero, but "<!-- a --> Some text\. <!-- b -->" shows none\.\nShow a component /],
       ["{{componentSlyder}}\n", /hero\.md: there is no component "componentSlyder" in components\/\.\n$/],
       ["{{componentSliderHero}}\n", /hero\.md: componentSliderHero was a variant of componentSlider, and components have no variants any more\.\nWrite componentSlider instead: /],
       ["```{{componentSlider}}\n---\nregionPosition: sideways\n---\n```\n",
@@ -2877,6 +2879,10 @@ describe("invalid content", () => {
     ["hero cards whose title is a list", hero, "---\ntitle:\n  - Why\n---\n\n#### Card\n\nText.\n",
       `Cannot build ${hero}: its title holds a list or a group of fields, but it is a text.\nWrite the text on the line of the field.\n`],
     ["hero cards with content before their first #### heading", hero, "Introduction.\n\n#### Card\n\nText.\n",
+      `Cannot build ${hero}: each of its cards starts with a #### heading, but there is content before the first one.\n`],
+    ["hero cards with text between two comments before their first #### heading", hero, "<!-- a --> Introduction. <!-- b -->\n\n#### Card\n",
+      `Cannot build ${hero}: each of its cards starts with a #### heading, but there is content before the first one.\n`],
+    ["hero cards with text after many comments before their first #### heading", hero, `${"<!-- -->".repeat(60)} Introduction.\n\n#### Card\n`,
       `Cannot build ${hero}: each of its cards starts with a #### heading, but there is content before the first one.\n`],
     ["overlay cards with content before their first #### heading", overlay, "---\ntitle: Cards\n---\n\n- Item\n\n#### Card\n",
       `Cannot build ${overlay}: each of its cards starts with a #### heading, but there is content before the first one.\n`],
