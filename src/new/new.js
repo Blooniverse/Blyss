@@ -6,10 +6,10 @@ import { dateAdvice, isDate } from "../build/dates.js";
 import { parseFrontMatter } from "../build/front-matter.js";
 import { languagesOf } from "../build/languages.js";
 import { isSystemFile, resolvePaths } from "../build/paths.js";
-import { booksOf } from "../build/settings.js";
+import { booksOf, isBookName, orderBooks } from "../build/settings.js";
 
 // The kinds of content that blyss new creates: pages and posts lie in pages/ and posts/ of _content/<language>/, docs in
-// the directory of their book.
+// the directory of their book in books/.
 export const kinds = ["page", "post", "doc"];
 
 // The part of a URL that a title makes: Latin letters and digits, joined by hyphens, as in "hello-world" for
@@ -26,36 +26,69 @@ function valueOf(text) {
   return plain ? text : `"${text.replace(/["\\]/g, "\\$&")}"`;
 }
 
+// A value on a command line that Blyss suggests, in quotes if a shell would read it otherwise, so that POSIX shells and
+// PowerShell alike read it as it is. A start of letters, digits and _ . : / - needs none if it begins with a letter or
+// digit, since PowerShell reads a -, . or : at the beginning in its own way: -v1.0 as -v1 and .0. Any other value is in
+// double quotes, as a title is, such as "what's-new", unless a shell would expand some of it there, as $5 or !, or end
+// them at “, ” or „, as PowerShell does; then in single quotes, such as '$5-off', unless an apostrophe or ‘, ’, ‚ or ‛
+// would end them. A value with both is in quotes only after its start, since PowerShell ends a value that starts with a
+// quote at the closing one: its apostrophes in double quotes, the rest in single quotes, such as it"'"'s-$5'.
+// PowerShell reads one without such a start in parts.
+export function argumentOf(value) {
+  const text = String(value);
+  const start = /^[\p{L}\p{N}][\p{L}\p{M}\p{N}_.:/-]*/u.exec(text)?.[0] ?? "";
+  if (start && start === text) return text;
+  if (!/[$`"\\!“”„]/.test(text)) return `"${text}"`;
+  if (!/['‘’‚‛]/.test(text)) return `'${text}'`;
+  return start + text.slice(start.length).replace(/(['‘’‚‛]+)|[^'‘’‚‛]+/gu, (part, apostrophes) => apostrophes ? `"${part}"` : `'${part}'`);
+}
+
 // Today in the time zone of this computer, as in 2026-11-26.
 function today(now = new Date()) {
   return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(part => String(part).padStart(2, "0")).join("-");
 }
 
-// The first file of the content, other than path, whose translationKey is key. A key that blyss new makes may be that
-// of another page: "Guide setup" in the book "book" and "Setup" in the book "book-guide" both make book-guide-setup.
-async function ownerOf(contentDirectory, key, path) {
+// The Markdown files of the content, as the build finds them, sorted.
+async function markdownFilesOf(contentDirectory) {
   const entries = await readdir(contentDirectory, { recursive: true, withFileTypes: true }).catch(error => {
     if (error.code === "ENOENT") return [];
     throw error;
   });
-  const files = entries.filter(entry => entry.isFile() && extname(entry.name).toLowerCase() === ".md" && !isSystemFile(entry.name))
-    .map(entry => join(entry.parentPath, entry.name)).filter(file => file !== path).sort();
-  for (const file of files) {
-    try {
-      if (parseFrontMatter(await readFile(file, "utf8")).metadata.translationKey === key) return file;
-    } catch {
-      // A front matter that cannot be read is for blyss check to report.
-    }
+  return entries.filter(entry => entry.isFile() && extname(entry.name).toLowerCase() === ".md" && !isSystemFile(entry.name))
+    .map(entry => join(entry.parentPath, entry.name)).sort();
+}
+
+// The books, as the build finds them: the directories of _content/<language>/books/ with Markdown, in any language.
+function booksIn(contentDirectory, files) {
+  return files.map(file => relative(contentDirectory, file).split(sep))
+    .filter(parts => parts.length > 3 && parts[1] === "books" && isBookName(parts[2])).map(parts => parts[2]);
+}
+
+// The translationKey of a file, if its front matter can be read: one that cannot is for blyss check to report.
+async function translationKeyOf(file) {
+  try {
+    return parseFrontMatter(await readFile(file, "utf8")).metadata.translationKey;
+  } catch {
+    return undefined;
+  }
+}
+
+// The first file of the content, other than path, whose translationKey is key. A key that blyss new makes may be that
+// of another page: "Guide setup" in the book "blyss" and "Setup" in the book "blyss-guide" both make blyss-guide-setup.
+async function ownerOf(files, key, path) {
+  for (const file of files.filter(file => file !== path)) {
+    if (await translationKeyOf(file) === key) return file;
   }
 }
 
 // Creates the Markdown file of a page, a post or a doc as a draft, with a front matter that a build accepts, and
-// returns its path. language is a key of site.languages, the default language if omitted; book is one of books for a
-// doc, the first if omitted; slug names the file and the end of the URL, from the title if omitted; translationKey
-// links it to its translations: that of a page in another language, or a new one, which starts with the name of the
-// book for a doc, as in book-hello-world. The file and the translationKey of a post start with its date, as in
-// 261126-hello-world. Only translationKey links translations: a new one that another file has already is refused. An
-// existing file is never replaced.
+// returns its path. language is a key of site.languages, the default language if omitted; book is the book of a doc,
+// the first of the books (see orderBooks) if omitted, and a new one only with the slug index, its start page, which a
+// language needs before the other docs of the book; slug names the file and the end of the URL, from the title if
+// omitted; translationKey links it to its translations: that of a page in another language, or a new one, which for a
+// doc starts with the name of its book, as in guide-hello-world, and is that name for the start page of a book. The
+// file and the translationKey of a post start with its date, as in 261126-hello-world. Only translationKey links
+// translations: a new one that another file has already is refused. An existing file is never replaced.
 export async function createContent(projectDir, { kind, title, language, book, slug, translationKey, date = today() } = {}) {
   if (!kinds.includes(kind)) throw new BlyssError(`Cannot create a "${kind}": blyss new creates a page, a post or a doc.`);
   if (book !== undefined && kind !== "doc") {
@@ -74,11 +107,6 @@ export async function createContent(projectDir, { kind, title, language, book, s
       `only ${Object.keys(languages).join(", ")}.`);
   }
   const books = kind === "doc" ? booksOf(config) : [];
-  const section = kind === "doc" ? book ?? books[0] : `${kind}s`;
-  if (kind === "doc" && !books.includes(section)) {
-    throw new BlyssError(books.length ? `Cannot create a doc in the book "${section}": books has no such book, only ${books.join(", ")}.`
-      : "Cannot create a doc: books names no book. Add one, such as \"book\".");
-  }
   const name = slug ?? slugOf(cleanTitle);
   if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) {
     throw new BlyssError(`Cannot create a ${kind} with the slug "${name}": a slug consists of lower-case Latin letters, ` +
@@ -87,11 +115,42 @@ export async function createContent(projectDir, { kind, title, language, book, s
   if (translationKey !== undefined && !/^\S+$/.test(translationKey)) {
     throw new BlyssError(`Cannot create a ${kind} with the translationKey "${translationKey}": a translationKey has no spaces.`);
   }
-  const fileName = kind === "post" ? `${date.slice(2, 10).replaceAll("-", "")}-${name}` : name;
-  const key = translationKey ?? (kind === "doc" ? `${section}-${name}` : fileName);
   const { contentDirectory } = resolvePaths(projectDir, config);
-  const path = join(contentDirectory, languageKey, section, `${fileName}.md`);
-  const owner = translationKey === undefined && await ownerOf(contentDirectory, key, path);
+  // The files of the content name the books and the translationKeys that are taken: a page or a post with a
+  // translationKey of its own needs none of them.
+  const files = kind === "doc" || translationKey === undefined ? await markdownFilesOf(contentDirectory) : [];
+  let bookName;
+  if (kind === "doc") {
+    const found = orderBooks(books, booksIn(contentDirectory, files));
+    // A doc needs the start page in its own language, so the advice keeps the language of the command.
+    const start = `blyss new doc --book ${book ?? "guide"} --slug index${language === undefined ? "" : ` --lang ${language}`} "<title>"`;
+    if (book === undefined && !found.length) {
+      throw new BlyssError(`Cannot create a doc: there is no book yet.\nStart one with its start page, as in ${start}.`);
+    }
+    if (book !== undefined && !isBookName(book)) {
+      throw new BlyssError(`Cannot create a doc in the book "${book}": the name of a book consists of lower-case Latin letters, ` +
+        'digits and hyphens, such as "guide", since URLs use it as a directory.');
+    }
+    if (book !== undefined && !found.includes(book) && name !== "index") {
+      throw new BlyssError(`Cannot create a doc in the book "${book}": there is no such book` +
+        `${found.length ? `, only ${found.join(", ")}` : ""}.\nStart it with its start page, as in ${start}.`);
+    }
+    bookName = book ?? found[0];
+  }
+  const fileName = kind === "post" ? `${date.slice(2, 10).replaceAll("-", "")}-${name}` : name;
+  const key = translationKey ?? (bookName === undefined ? fileName : name === "index" ? bookName : `${bookName}-${name}`);
+  const section = bookName === undefined ? [`${kind}s`] : ["books", bookName];
+  const path = join(contentDirectory, languageKey, ...section, `${fileName}.md`);
+  // The build refuses a doc without the start page of its book in its language.
+  const startOf = language => join(contentDirectory, language, ...section, "index.md");
+  if (bookName !== undefined && name !== "index" && !files.includes(startOf(languageKey))) {
+    const translated = Object.keys(languages).map(startOf).find(file => files.includes(file));
+    const startKey = translated && await translationKeyOf(translated);
+    throw new BlyssError(`Cannot create ${relative(projectDir, path)}: there is no ${relative(projectDir, startOf(languageKey))}, ` +
+      "the start page of its book.\nCreate the start page first, as in blyss new doc --book " +
+      `${bookName} --slug index --lang ${languageKey}${startKey ? ` --key ${argumentOf(startKey)}` : ""} "<title>".`);
+  }
+  const owner = translationKey === undefined && await ownerOf(files, key, path);
   if (owner) {
     const ownerFile = relative(projectDir, owner);
     throw new BlyssError(`Cannot create ${relative(projectDir, path)}: its translationKey "${key}" is that of ${ownerFile} already.\n` +

@@ -11,7 +11,7 @@ Blyss is a lean multilingual (bilingual by default) static site generator for No
 | `src/build/` | The build and `blyss check`: Markdown, front matter, templates, components, JSON-LD, the sitemap and the files of the hosts |
 | `src/server/` | `blyss serve` and its `--watch` |
 | `src/init/`, `src/new/` | `blyss init` and `blyss new` |
-| `starters/lean/` | The bundled starter, a complete website; its book in `_content/<language>/book/` documents Blyss |
+| `starters/lean/` | The bundled starter, a complete website; its book in `_content/<language>/books/blyss/` documents Blyss |
 | `test/` | The tests, run with `node:test` |
 | `scripts/local-testing-package.sh` | A test of the packed npm package, as its users get it |
 | `scripts/showcase/` | The source of the starter's showcase illustration, with texts, and `outline.js`, which turns them into outlines |
@@ -88,7 +88,7 @@ CI tests the newest Node.js 24 and 26. To test the oldest supported version: `N=
 
 ## Docs and changelog
 
-- Document a change that users notice in the starter's book, `starters/lean/_content/en/book/` and `de/book/`, in both languages alike, and in `README.md` where it covers the subject.
+- Document a change that users notice in the starter's book, `starters/lean/_content/en/books/blyss/` and `de/books/blyss/`, in both languages alike, and in `README.md` where it covers the subject.
 - Add an entry to `CHANGELOG.md`, in the section of the unreleased version: `- **Topic**: what changed`. It goes under `### Breaking changes`, `### New features`, `### Changes` or `### Fixes`; these headings keep this order, so add a missing one in its place.
 - Leave `version` in `package.json`, the date of a version in `CHANGELOG.md` and the releases to the maintainer: `cd-prod-publish-npm.yml` publishes a GitHub release to npm.
 

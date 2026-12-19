@@ -46,7 +46,7 @@ export function mainNavigationOf(config) {
 // (see lists.js).
 const listOfPage = key => /^(blyss:posts|blyss:tags\/[^/]+)\/page\/(?:[2-9]|[1-9]\d+)$/.exec(key)?.[1];
 
-// The key of the menu of the books: their start pages, in the order of books (see renderMainNavigation).
+// The key of the menu of the books: their start pages, in the order of the books (see orderBooks and renderMainNavigation).
 export const booksKey = "blyss:books";
 
 // A translationKey that no page has, not even a draft that the build leaves out, is a mistake, such as a misspelt one.
@@ -67,8 +67,8 @@ export function assertMainNavigation(links, translationIndex, draftKeys) {
 // link to the page itself is the current page, and a link to a page that holds it, such as the start page of its book
 // or the archive of the posts, is current as well, except the home page, which holds every page.
 // The link of "blyss:books" is a menu, a <details>, of bookStarts, the start pages of the books of the language in the
-// order of books, with label as its button, or the label book without one; a single book is a link like any other, and
-// a language without books lacks it.
+// order of the books, with label as its button, or the label book without one; a single book is a link like any other,
+// and a language without books lacks it.
 export function renderMainNavigation(record, links, translationIndex, bookStarts = []) {
   const { labels } = record.languageConfig;
   const shown = (text, icon) => (icon === undefined ? escapeHtml(text) : `<img src="${escapeHtml(icon)}" alt="${escapeHtml(text)}">`);

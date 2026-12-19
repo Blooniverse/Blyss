@@ -1,0 +1,149 @@
+---
+title: Deployment and SEO
+description: Prepare and deploy the generated website.
+order: 6
+translationKey: blyss-deployment
+---
+
+## Before production
+
+Before you publish a website:
+
+- Replace the values marked `CHANGE BEFORE PRODUCTION` in `blyss.config.js` and the `Sitemap:` URL in `static/robots.txt`. Set `site.baseUrl` to the public URL.
+- Replace the placeholder logo, favicon and gallery images and their localized descriptions.
+- Decide whether to [host fonts](/en/books/blyss/templates/#top-bar-and-fonts) and [diagram libraries](/en/books/blyss/components/#host-diagram-libraries-yourself) locally instead of exposing visitors' IP addresses to external providers.
+
+For search engines, Blyss generates:
+
+- Canonical and `hreflang` links. The `x-default` alternate of a page is its translation in the default language.
+- Schema.org JSON-LD using `@graph`. In it, a post is a `BlogPosting` and a doc a `TechArticle`, each with its headline, its dates and the publisher of the website as its author. A doc is part (`isPartOf`) of the start page of its section, which is part of the start page above it, up to the start page of its book, which is part of the website. A `BreadcrumbList` leads from the start page of the book to a doc, as the navigation of the book does, from the archive to a post, and from the tags to the page of a tag; a further page of a list follows its first page.
+- `sitemap.xml`, which lists generated pages and their translations except 404 pages.
+
+For feed readers, Blyss writes RSS 2.0 feeds for each language: `/<language>/feed.xml` with its posts, and one for each book with its docs, `feed.xml` at the URL of its start page, such as `/<language>/books/blyss/feed.xml`. Pages are in no feed. Each item has the title, the URL and the `description` of its page, the tags of a post are its categories, and its date is its `datePublished`, or its `dateModified` without one. The newest items come first and undated ones last; a later edit of a page does not move it up, so that services that share the new items of a feed, such as Bridgy Fed, do not share it again. `{{feedLinks}}` in `templates/document.html` links each page to the feed of the posts first, and a doc to that of its book after it. `feeds` in `blyss.config.js` sets the number of items of each feed, `maxItems`, 20 by default, or turns the feeds off with `enabled: false`. A file in `static/` at the path of a feed stops the build.
+
+## Hosting
+
+Deploy `public/`, not the source directories. Blyss does not generate `public/index.html`, so configure the host as `blyss serve` already does:
+
+- Redirect `/` to the configured default language with HTTP 302.
+- Serve `/404.html` with HTTP 404 for missing routes.
+
+Component files are published below `/components/`.
+
+### Files of the hosts
+
+`hosting` in `blyss.config.js` lists the hosts that the build writes a configuration file for. Each file redirects `/` and answers missing routes as above, and follows `site.defaultLanguage` and the path of `site.baseUrl` by itself:
+
+| Value | File in `public/` | Host |
+|---|---|---|
+| `"azureStaticWebApps"` | `staticwebapp.config.json` | Azure Static Web Apps |
+| `"apache"` | `.htaccess` | Apache, as most shared web hosting runs it |
+| `"netlify"` | `_redirects` | Netlify |
+| `"cloudflarePages"` | `_redirects` | Cloudflare Pages |
+
+```js
+hosting: ["azureStaticWebApps", "apache"],
+```
+
+The starter lists `"azureStaticWebApps"`. A file or link of the same name in `static/` stops the build, so that no file replaces the other unnoticed: delete it, or remove its host from `hosting`.
+
+Other hosts keep these settings outside the website, where Blyss cannot write them. On a server of your own with nginx, for example:
+
+```nginx
+location = / { return 302 /en/; }
+error_page 404 /404.html;
+```
+
+Firebase Hosting takes a `redirects` entry in its `firebase.json` and serves `404.html` by itself; AWS Amplify takes a redirect in its console, and Amazon CloudFront a CloudFront Function for `/`.
+
+### Below a path
+
+A website can lie below a path of its domain, as a GitHub Pages project site does at `https://user.github.io/repository/`. Set `site.baseUrl` to that URL, path included:
+
+```js
+baseUrl: "https://user.github.io/repository",
+```
+
+The content, the templates and the components stay as they are: write links and files from the root of the website, as in `/en/posts/` and `/assets/css/main.css`.
+
+- The build puts the path before every `href`, `src`, `poster` and `action` that starts with a single `/`.
+- `blyss serve` serves the website below the path, at `http://localhost:3000/repository/`.
+- Where a URL stands elsewhere, as in an inline script or a `data-` attribute, write `{{basePath}}` before it, in a template or in the template of a component: it is the path, here `/repository`, and empty for a website at the root of its domain.
+- A stylesheet refers to its files with relative URLs, such as `url(../img/logo.svg)`.
+- The starter's diagrams add the path to their libraries in `static/` themselves.
+- For Apache, upload `public/` into the directory of the path; `.htaccess` matches the path. Azure Static Web Apps, Netlify and Cloudflare Pages serve `public/` at the root of a domain of their own, behind a proxy that adds the path: their files match `/` and `/404.html` without it and redirect the browser to the path.
+
+### GitHub Pages
+
+GitHub Pages shows `404.html` for missing URLs, but cannot redirect `/`. Build in GitHub Actions and add a page that sends visitors to the default language. For a project site, set `site.baseUrl` as for a website [below a path](#below-a-path), and choose "GitHub Actions" as the source of Pages in the settings of the repository:
+
+```yaml
+name: Deploy
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/* # Blyss requires Node.js 24 or newer
+      - run: npm ci
+      - run: npm run build
+      # GitHub Pages cannot redirect / to the default language: this page does, also below a path.
+      - run: echo '<!doctype html><title>Redirecting</title><meta http-equiv="refresh" content="0; url=en/">' > public/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v5
+```
+
+### Azure Static Web Apps
+
+With `"azureStaticWebApps"` in [`hosting`](#files-of-the-hosts), the build writes `staticwebapp.config.json`, which configures the redirect to the default language and the 404 response for Azure Static Web Apps.
+
+Azure's build service may not provide Node.js 24 or newer. Build in GitHub Actions and upload `public/` with `skip_app_build: true`:
+
+```yaml
+name: Deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/* # Blyss requires Node.js 24 or newer
+      - run: npm ci
+      - run: npm run build
+      # Azure requires this stub; the configured / redirect hides it.
+      - run: echo '<!doctype html><title>Redirecting</title><meta http-equiv="refresh" content="0; url=/en/">' > public/index.html
+      - uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: public
+          output_location: ""
+          skip_app_build: true
+```
+
+Use the deployment token secret created for your app. Commit the `package-lock.json` produced by `npm install` for `npm ci`.
+
+The starter has a workflow based on this example as `.github/workflows/cd-prod-deploy-azure-swa.yml.disabled`, with a preview environment for each same-repository pull request as well: to enable it, remove `.disabled` from its name, and delete a workflow that Azure committed for the app. It builds and deploys in separate jobs so that the build cannot access the deployment token; it deploys only the static website, not Azure Functions. Pull requests from forks are skipped because they lack deployment secrets and write permissions. A preview shows the newest commit of its pull request as it was pushed, not merged into `main`. Its runs take turns, and a run deploys only while its commit is still the newest of `main` or of its open pull request: a run that GitHub starts late, or an older run that you re-run, deploys nothing, so that it can neither roll the website back nor recreate the preview of a closed pull request. To restore an earlier version, revert the later commits on `main`.
+
+### Shared web hosting
+
+Most shared web hosting runs Apache: add `"apache"` to [`hosting`](#files-of-the-hosts), so that the build writes `.htaccess`, and upload the content of `public/` with its hidden files. The starter has a workflow that builds the website and copies `public/` over SSH with rsync, as `.github/workflows/cd-prod-deploy-shared-hosting.yml.disabled`: to enable it, add the secrets that it lists to the repository, and remove `.disabled` from its name. Its `rsync --delete` removes the files in the target directory that `public/` lacks, so give the website a directory of its own. Like the workflow for Azure, its runs take turns, and it deploys only the newest commit of `main`.

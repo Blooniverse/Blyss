@@ -1,5 +1,6 @@
 import { relative } from "node:path";
 import { BlyssError } from "../errors.js";
+import { argumentOf } from "../new/new.js";
 import { prepare } from "./build.js";
 import { headingsOf, lexDocument } from "./markdown.js";
 
@@ -10,9 +11,21 @@ function locate(error) {
   return { ...(file ? { file } : {}), ...(error.line ? { line: error.line } : {}), message: error.message };
 }
 
+// The arguments of blyss new for the translation of a page, before its language, translationKey and title: its kind;
+// the book of a doc, unless it is the first, into which blyss new puts a doc (see orderBooks); and the slug of a file
+// whose name matters, which blyss new would otherwise take from the title: index for the home page and the start page
+// of a book, 404 for the page "not found". blyss new creates files only at the top of pages/ and of a book, not in
+// their sections, so the start page of a section gets no such slug: with it, blyss new would create the home page or
+// the start page of the book.
+function newArgumentsOf(record, books) {
+  const book = record.type === "book" && record.book !== books[0] ? ` --book ${record.book}` : "";
+  const start = record.type === "book" ? `/${record.languageKey}/books/${record.book}/` : `/${record.languageKey}/`;
+  const slug = record.notFound ? " --slug 404" : record.url === start ? " --slug index" : "";
+  return `${record.type === "book" ? "doc" : record.type}${book}${slug}`;
+}
+
 // What the content still lacks, which does not stop a build: a page without a translationKey, which links it to no
-// translation, and a translationKey without a page in each language. blyss new puts a doc into the first of books
-// unless --book names another.
+// translation, and a translationKey without a page in each language.
 function warningsOf(projectDir, content, languages, books) {
   const warnings = [];
   const byKey = new Map();
@@ -23,18 +36,17 @@ function warningsOf(projectDir, content, languages, books) {
       warnings.push({ file, message: "It has no translationKey, which links a page to its translations." });
       continue;
     }
-    const kind = record.type !== "book" ? record.type : record.book === books[0] ? "doc" : `doc --book ${record.book}`;
-    if (!byKey.has(key)) byKey.set(key, { kind, files: new Map() });
+    if (!byKey.has(key)) byKey.set(key, { args: newArgumentsOf(record, books), files: new Map() });
     byKey.get(key).files.set(record.languageKey, file);
   }
   const translations = [];
-  for (const [translationKey, { kind, files }] of byKey) {
+  for (const [translationKey, { args, files }] of byKey) {
     const missing = Object.keys(languages).filter(language => !files.has(language));
     translations.push({ translationKey, files: Object.fromEntries(files), missing });
     if (!missing.length) continue;
     warnings.push({ file: files.values().next().value,
       message: `Its translationKey "${translationKey}" has no page in ${missing.join(", ")}: ` +
-        `create the translation with the same translationKey, as in blyss new ${kind} --lang ${missing[0]} --key ${translationKey} "<title>".` });
+        `create the translation with the same translationKey, as in blyss new ${args} --lang ${missing[0]} --key ${argumentOf(translationKey)} "<title>".` });
   }
   return { warnings, translations };
 }

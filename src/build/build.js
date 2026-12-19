@@ -14,7 +14,7 @@ import { readFrontMatter } from "./front-matter.js";
 import { languagesOf } from "./languages.js";
 import { isSystemFile, resolvePaths } from "./paths.js";
 import { renderRecord } from "./render.js";
-import { assertSite, basePathOf, booksOf, isBookName, layoutOf } from "./settings.js";
+import { assertSite, basePathOf, booksOf, isBookName, layoutOf, orderBooks } from "./settings.js";
 import { arrangeRegions } from "./regions.js";
 import { renderSitemap } from "./sitemap.js";
 import { arrangeBooks } from "./book.js";
@@ -22,8 +22,8 @@ import { assertMainNavigation, mainNavigationOf } from "./navigation.js";
 import { indexTranslations } from "./translations.js";
 
 // The sections of _content/<language>/ that hold published content, and the type of their content: the pages, the
-// posts and the docs of each book that config.books names.
-const sectionsOf = books => ({ pages: 'page', posts: 'post', ...Object.fromEntries(books.map(book => [book, 'book'])) });
+// posts and the docs of the books, each book a directory of books/.
+const sections = { pages: 'page', posts: 'post', books: 'book' };
 
 async function findMarkdownFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -105,7 +105,6 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
   });
   // Sorted paths make the output independent of the filesystem.
   const files = found.sort();
-  const sections = sectionsOf(config.books);
   return eachChecked(files, sourceFile => relative(projectDir, sourceFile), async sourceFile => {
     const file = relative(projectDir, sourceFile);
     const parts = relative(contentDirectory, sourceFile).split(sep);
@@ -133,14 +132,24 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
       throw new BlyssError(`Cannot build ${file}: the text of a component lies directly in ` +
         `${join(relative(projectDir, contentDirectory), languageKey, 'components')}.`);
     }
+    const directory = (...names) => join(relative(projectDir, contentDirectory), languageKey, ...names, sep);
     if (!Object.hasOwn(sections, section)) {
-      const directories = Object.keys(sections).map(name => join(relative(projectDir, contentDirectory), languageKey, name, sep));
       throw new BlyssError(`Cannot build ${file}: there is no content section "${section}".\n` +
-        `Move the file into ${directories.slice(0, -1).join(", ")} or ${directories.at(-1)}` +
-        (isBookName(section) ? `, or add "${section}" to books to make it a book.` : "."));
+        `Move the file into ${directory("pages")}, ${directory("posts")} or the directory of a book in ${directory("books")}` +
+        (isBookName(section) ? `, or move ${directory(section)} into ${directory("books")} to make it a book.` : "."));
     }
     const type = sections[section];
-    const nested = parts.slice(2, -1);
+    // The docs of a book lie in its directory of books/, which is named after the book.
+    const book = type === 'book' ? parts[2] : undefined;
+    if (type === 'book' && parts.length === 3) {
+      throw new BlyssError(`Cannot build ${file}: a doc lies in the directory of its book.\n` +
+        `Move the file into a directory of ${directory("books")}, such as ${directory("books", "guide")}, which names its book.`);
+    }
+    if (type === 'book' && !isBookName(book)) {
+      throw new BlyssError(`Cannot build ${file}: "${book}" cannot be the name of a book.\nRename ${directory("books", book)}: ` +
+        'the name of a book consists of lower-case Latin letters, digits and hyphens, such as "guide", since URLs use it as a directory.');
+    }
+    const nested = parts.slice(book ? 3 : 2, -1);
     const draft = isDraft(file, metadata);
     // Nothing else of a draft that is left out is checked: it may lack what a page needs. The translationKeys of the
     // pages that it would make tell that a link of mainNavigation to them is no mistake: its own, those of its tags,
@@ -152,7 +161,8 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
       } catch {
         // Tags that a page cannot have stop the build of the draft only.
       }
-      return { sourceFile, type: 'draft', translationKeys: [metadata.translationKey, postsKey, tagsKey, ...tags.map(tag => tagKey(tag.slug))] };
+      return { sourceFile, type: 'draft', ...(book ? { book } : {}),
+        translationKeys: [metadata.translationKey, postsKey, tagsKey, ...tags.map(tag => tagKey(tag.slug))] };
     }
     assertTexts(file, metadata, ["title", "description", "slogan", "slug", "translationKey"]);
     assertDates(file, metadata);
@@ -171,12 +181,12 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
       }
     }
     // Like their files, pages, posts and docs are published under /<language>/pages/, /<language>/posts/ and the
-    // directory of their book, such as /<language>/book/; the index.md of a directory of pages or docs at the URL of
-    // the directory, except the home page, pages/index.md, at /<language>/.
-    const urlParts = [languageKey, section, ...nested, slug];
+    // directory of their book in /<language>/books/, such as /<language>/books/guide/; the index.md of a directory of
+    // pages or docs at the URL of the directory, except the home page, pages/index.md, at /<language>/.
+    const urlParts = [languageKey, section, ...(book ? [book] : []), ...nested, slug];
     if (type !== 'post' && filename === 'index') urlParts.pop();
     if (type === 'page' && !nested.length && filename === 'index') urlParts.pop();
-    return { sourceFile, languageKey, languageConfig, type, ...(type === 'book' ? { book: section } : {}),
+    return { sourceFile, languageKey, languageConfig, type, ...(book ? { book } : {}),
       metadata, markdown, tags, draft, ...locate(urlParts) };
   });
 }
@@ -222,7 +232,7 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   takeIgnoredOptions();
   const loaded = await loadConfig(projectDir, configPath);
   assertSite(loaded);
-  // The whole build uses the checked languages, which have every label and a default language, and the checked books.
+  // The whole build uses the checked languages, which have every label and a default language, and the books in order.
   const config = { ...loaded, site: { ...loaded.site, ...languagesOf(loaded) }, books: booksOf(loaded) };
   const { componentsDirectory, contentDirectory, publicDirectory, staticDirectory, templatesDirectory } = resolvePaths(projectDir, config);
   const locate = createLocator(config, publicDirectory);
@@ -262,6 +272,8 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
     readOptionalTemplate('overlay.html')
   ]);
   const content = discovered.filter(record => ['page', 'post', 'book'].includes(record.type));
+  // The books are the directories of books/ with Markdown, drafts included, as blyss new finds them; books orders them.
+  config.books = orderBooks(config.books, discovered.flatMap(record => record.book ?? []));
   // The files of the drafts that this build leaves out.
   const leftOut = discovered.filter(record => record.type === 'draft').map(record => relative(projectDir, record.sourceFile));
   const fragmentRecords = discovered.filter(record => record.type === 'fragment');

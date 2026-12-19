@@ -20,6 +20,8 @@ describe("copying documentation Markdown", () => {
   const copied = `# Copy: "test" \\*bold\\* &amp; \\<tag\\> \\[link\\](https\\://example.com) \\# person\\@example.com www\\.example.com\n${body}`;
   const run = args => spawnSync(process.execPath, [cli, ...args], { cwd: site, encoding: "utf8" });
   const page = path => readFile(join(site, "public", path, "index.html"), "utf8");
+  // A book of the test's own, beside those of the starter.
+  const book = "books/manual";
 
   before(async () => {
     site = await mkdtemp(join(tmpdir(), "blyss-copy-"));
@@ -27,19 +29,18 @@ describe("copying documentation Markdown", () => {
     assert.equal(result.status, 0, result.stderr);
     const config = join(site, "blyss.config.js");
     await writeFile(config, (await readFile(config, "utf8")).replace('baseUrl: "https://example.com"', 'baseUrl: "https://example.com/docs"'));
-    // The docs need the start page of the book, which the starter may lack.
+    // The docs need the start page of their book.
     for (const language of ["en", "de"]) {
-      await mkdir(join(site, "_content", language, "book"), { recursive: true });
-      await writeFile(join(site, "_content", language, "book", "index.md"), "---\ntitle: Book\n---\n\nText.\n", { flag: "wx" })
-        .catch(error => { if (error.code !== "EEXIST") throw error; });
+      await mkdir(join(site, "_content", language, book), { recursive: true });
+      await writeFile(join(site, "_content", language, book, "index.md"), "---\ntitle: Manual\ntranslationKey: manual\n---\n\nText.\n");
     }
-    await writeFile(join(site, "_content/de/book/kopieren.md"), "---\ntitle: Kopieren\n---\n\nDer *Text*.\n");
-    await writeFile(join(site, "_content/en/book/copy-test.md"),
+    await writeFile(join(site, `_content/de/${book}/kopieren.md`), "---\ntitle: Kopieren\n---\n\nDer *Text*.\n");
+    await writeFile(join(site, `_content/en/${book}/copy-test.md`),
       `---\ntitle: ${JSON.stringify(title)}\ndescription: Private description\ntranslationKey: copy-test\n---\n${body}`);
-    await writeFile(join(site, "_content/en/book/untitled.md"), "---\ndescription: Private description\n---\n\nUntitled body.\n");
-    await writeFile(join(site, "_content/en/book/no-front-matter.md"), "No front matter.\n");
-    await writeFile(join(site, "_content/en/book/no-blank-line.md"), "---\ntitle: Tight\n---\nBody immediately follows.\n");
-    await writeFile(join(site, "_content/en/book/private-draft.md"), "---\ntitle: Private draft\ndraft: true\n---\nsecret draft body\n");
+    await writeFile(join(site, `_content/en/${book}/untitled.md`), "---\ndescription: Private description\n---\n\nUntitled body.\n");
+    await writeFile(join(site, `_content/en/${book}/no-front-matter.md`), "No front matter.\n");
+    await writeFile(join(site, `_content/en/${book}/no-blank-line.md`), "---\ntitle: Tight\n---\nBody immediately follows.\n");
+    await writeFile(join(site, `_content/en/${book}/private-draft.md`), "---\ntitle: Private draft\ndraft: true\n---\nsecret draft body\n");
     await writeFile(join(site, "_content/en/posts/copy-test-post.md"), "---\ntitle: Post\n---\n\nPost body.\n");
     result = run(["build"]);
     assert.equal(result.status, 0, result.stderr);
@@ -47,30 +48,30 @@ describe("copying documentation Markdown", () => {
   after(() => rm(site, { recursive: true, force: true }));
 
   test("copies the title as a heading and the authored body on documentation pages in both languages", async () => {
-    const html = await page("en/book/copy-test");
+    const html = await page(`en/${book}/copy-test`);
     const encoded = html.match(/data-markdown="([^"]*)"/)[1];
     assert.equal(Buffer.from(encoded, "base64").toString("utf8"), copied);
     assert.equal(marked.parse(copied).split("\n")[0], `<h1>${escapeHtml(title)}</h1>`);
     assert.match(html, /<button type="button">Copy Markdown<\/button>/);
     assert.match(html, /src="\/docs\/assets\/js\/copy-markdown\.js"/);
-    const german = await page("de/book/kopieren");
+    const german = await page(`de/${book}/kopieren`);
     assert.equal(Buffer.from(german.match(/data-markdown="([^"]*)"/)[1], "base64").toString("utf8"), "# Kopieren\n\nDer *Text*.\n");
     assert.match(german, /<button type="button">Markdown kopieren<\/button>/);
     for (const path of ["en", "en/pages/about", "en/posts/copy-test-post", "en/posts"]) {
       assert.doesNotMatch(await page(path), /class="copy-markdown"/, path);
     }
-    assert.ok(!(await readdir(join(site, "public/en/book"))).includes("private-draft"));
+    assert.ok(!(await readdir(join(site, "public", "en", book))).includes("private-draft"));
   });
 
   test("leaves out front matter when there is no authored title", async () => {
     for (const [path, expected] of [["untitled", "\nUntitled body.\n"], ["no-front-matter", "No front matter.\n"]]) {
-      const html = await page(`en/book/${path}`);
+      const html = await page(`en/${book}/${path}`);
       assert.equal(Buffer.from(html.match(/data-markdown="([^"]*)"/)[1], "base64").toString("utf8"), expected);
     }
   });
 
   test("separates the heading from a body that starts immediately after front matter", async () => {
-    const html = await page("en/book/no-blank-line");
+    const html = await page(`en/${book}/no-blank-line`);
     assert.equal(Buffer.from(html.match(/data-markdown="([^"]*)"/)[1], "base64").toString("utf8"),
       "# Tight\n\nBody immediately follows.\n");
   });
