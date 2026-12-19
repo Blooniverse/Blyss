@@ -1915,6 +1915,8 @@ describe("a site with drafts", () => {
 describe("a site with its own main navigation", () => {
   let site;
   let config;
+  // With a post a page, the page of the archive that only the draft post below makes.
+  const draftPage = starterEnglishPosts.length + 1;
   const block = source => source.slice(source.indexOf("  mainNavigation: ["), source.indexOf("\n  ],\n", source.indexOf("  mainNavigation: [")) + 6);
   // Each link of the main navigation of a page, as its href, its aria-current and its text.
   const links = async path => {
@@ -1927,7 +1929,7 @@ describe("a site with its own main navigation", () => {
     site = join(sandbox, "main-navigation");
     assert.equal(run(["init", site], sandbox).status, 0);
     const source = await readFile(join(site, "blyss.config.js"), "utf8");
-    // A link without a label, to an archive with two pages, to a page without a German translation, to a draft, to
+    // A link without a label, to an archive of several pages, to a page without a German translation, to a draft, to
     // the page of a tag and to a page of the archive that only a draft post makes, and to another website, whose
     // address lacks the // that a browser needs, with labels of the site's own.
     config = source.replace(block(source), `  mainNavigation: [
@@ -1936,7 +1938,7 @@ describe("a site with its own main navigation", () => {
     { translationKey: "faq" },
     { translationKey: "plans", label: "plans" },
     { translationKey: "blyss:tags/roadmap" },
-    { translationKey: "blyss:posts/page/3" },
+    { translationKey: "blyss:posts/page/${draftPage}" },
     { href: "https:github.com/Blooniverse/Blyss?tab=readme&lang=en", label: "source" },
     { href: "https://example.com/", label: "source", icon: "/assets/img/source.svg" },
     { translationKey: "faq", icon: "/assets/img/faq.svg" }
@@ -2068,7 +2070,8 @@ describe("a site with its own main navigation", () => {
       const result = run(["build", "--drafts"], site);
       assert.equal(result.status, 0, result.stderr);
       assert.deepEqual(await links("en/pages/about"), ['/en/pages/about/ aria-current="page" About', "/en/posts/ Posts",
-        "/en/pages/faq/ Questions &amp; answers", "/en/pages/plans/ Plans", "/en/tags/roadmap/ Tag: Roadmap", "/en/posts/page/3/ Posts – Page 3",
+        "/en/pages/faq/ Questions &amp; answers", "/en/pages/plans/ Plans", "/en/tags/roadmap/ Tag: Roadmap",
+        `/en/posts/page/${draftPage}/ Posts – Page ${draftPage}`,
         "target=_blank rel=noopener https://github.com/Blooniverse/Blyss?tab=readme&amp;lang=en Source"]);
     } finally {
       assert.equal(run(["build"], site).status, 0);
