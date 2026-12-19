@@ -20,7 +20,7 @@ The languages are the keys of `site.languages` in `blyss.config.js`, such as `en
 npx blyss new post --lang en "A title"   # also page or doc; creates a draft with a valid front matter
 npx blyss new post --lang de --key <translationKey> "Ein Titel"   # the translation of a page in another language
 npx blyss new doc --book <name> "A title"   # a doc in another book than the first, in the order of books in blyss.config.js
-npx blyss new doc --book <name> --slug index "A title"   # the start page of a new book, in _content/<language>/books/<name>/
+npx blyss new doc --book <name> --slug index "A title"   # the start page of a book, in _content/<language>/books/<name>/, before its other docs in that language
 npx blyss check --json                   # check everything, drafts included, without writing; exit code 1 on problems
 npm run dev                              # serve with drafts on http://localhost:3000, rebuild and reload on each change
 ```

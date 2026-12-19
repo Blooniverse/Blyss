@@ -1639,6 +1639,30 @@ describe("a site with several books", () => {
     assert.equal(run(["new", "doc", "Title"], bookless).stdout,
       `Created ${join("_content", "en", "books", "guide", "title.md")} as a draft: remove its line draft: true to publish it.\n`);
   });
+
+  test("blyss new creates a doc only in a language with the start page of its book, whose translation it advises", async () => {
+    const [english, german] = ["en", "de"].map(language => join("_content", language, "books", "manual"));
+    try {
+      assert.equal(run(["new", "doc", "--book", "manual", "--slug", "index", "--key", "handbook", "Manual"], site).status, 0);
+      const refused = run(["new", "doc", "--book", "manual", "--lang", "de", "Einrichtung"], site);
+      assert.equal(refused.status, 1);
+      assert.equal(refused.stderr, `Cannot create ${join(german, "einrichtung.md")}: there is no ${join(german, "index.md")}, ` +
+        "the start page of its book.\n" +
+        'Create the start page first, as in blyss new doc --book manual --slug index --lang de --key handbook "<title>".\n');
+      await assert.rejects(stat(join(site, german)), { code: "ENOENT" });
+      const args = refused.stderr.match(/, as in blyss new (.+) "<title>"\.\n$/)[1].split(" ");
+      for (const command of [[...args, "Handbuch"], ["doc", "--book", "manual", "--lang", "de", "Einrichtung"]]) {
+        const result = run(["new", ...command], site);
+        assert.equal(result.status, 0, result.stderr);
+      }
+      const check = run(["check", "--json"], site);
+      assert.equal(check.status, 0, check.stdout);
+      const { translations } = JSON.parse(check.stdout);
+      assert.deepEqual(translations.find(entry => entry.translationKey === "handbook")?.missing, []);
+    } finally {
+      for (const book of [english, german]) await rm(join(site, book), { recursive: true, force: true });
+    }
+  });
 });
 
 describe("a site with drafts", () => {
@@ -1908,7 +1932,7 @@ describe("a site with its own main navigation", () => {
   test("lets a website of drafts only link the lists that its drafts make", async () => {
     const drafts = join(sandbox, "main-navigation-drafts");
     assert.equal(run(["init", drafts], sandbox).status, 0);
-    const files = (await listFiles(join(drafts, "_content"))).filter(file => /^(?:en|de)\/(?:pages|posts|book)\/.*\.md$/.test(file));
+    const files = (await listFiles(join(drafts, "_content"))).filter(file => /^(?:en|de)\/(?:pages|posts|books)\/.*\.md$/.test(file));
     assert.ok(files.length);
     for (const file of files) {
       const source = await readFile(join(drafts, "_content", file), "utf8");

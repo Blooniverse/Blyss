@@ -27,6 +27,6 @@ Jedes Buch braucht eine eigene Startseite, `index.md`, und hat eine eigene Navig
 So fügen Sie ein Buch hinzu:
 
 1. Legen Sie seine Startseite in jeder Sprache an, etwa `_content/de/books/guide/index.md`, mit einem eigenen `translationKey` wie `guide`. `npx blyss new doc --book guide --slug index --lang de "Anleitung"` legt sie an, mit dem Namen des Buchs als `translationKey`, und `npx blyss new doc --book guide --slug index --lang en --key guide "Guide"` ihre Übersetzung.
-2. Legen Sie seine Dokumente an, etwa mit `npx blyss new doc --book guide --lang de "Ein Titel"`; ohne `--book` legt `blyss new doc` ein Dokument im ersten Buch an.
+2. Legen Sie seine Dokumente an, etwa mit `npx blyss new doc --book guide --lang de "Ein Titel"`; ohne `--book` legt `blyss new doc` ein Dokument im ersten Buch an. In einer Sprache ohne die Startseite des Buchs legt es kein Dokument an und nennt den Befehl, der die Startseite anlegt.
 3. Um das Buch unter den anderen einzuordnen, ergänzen Sie seinen Namen in `books`.
 4. Der Link `blyss:books` in [`mainNavigation`](/de/books/blyss/konfiguration/#hauptnavigation), den der Starter hat, fügt seine Startseite dem Menü der Bücher in der Kopfleiste hinzu. Ohne diesen Link ergänzen Sie den `translationKey` seiner Startseite in `mainNavigation`. Ein Label jeder Sprache in `site.languages`, etwa `guide`, kann den Link benennen; ohne Label zeigt er den Titel der Startseite.

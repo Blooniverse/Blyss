@@ -27,6 +27,6 @@ Each book needs its own start page, `index.md`, and has its own navigation and i
 To add a book:
 
 1. Create its start page in each language, such as `_content/en/books/guide/index.md`, with a `translationKey` of its own, such as `guide`. `npx blyss new doc --book guide --slug index "Guide"` creates it, with the name of the book as its `translationKey`, and `npx blyss new doc --book guide --slug index --lang de --key guide "Anleitung"` its translation.
-2. Create its docs, such as with `npx blyss new doc --book guide "A title"`; without `--book`, `blyss new doc` puts a doc into the first book.
+2. Create its docs, such as with `npx blyss new doc --book guide "A title"`; without `--book`, `blyss new doc` puts a doc into the first book. In a language without the start page of the book, it creates no doc and names the command that creates the start page.
 3. To place the book among the others, add its name to `books`.
 4. The link `blyss:books` of [`mainNavigation`](/en/books/blyss/configuration/#main-navigation), which the starter has, adds its start page to the menu of the books in the top bar. Without that link, add the `translationKey` of its start page to `mainNavigation`. A label of each language in `site.languages`, such as `guide`, can name the link; without one, it shows the title of the start page.

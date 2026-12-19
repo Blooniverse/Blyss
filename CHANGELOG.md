@@ -168,6 +168,10 @@
   start page of a book, the `blyss new` command that `blyss check` suggests
   has `--slug index` or `--slug 404`, so that it creates `index.md` or
   `404.md` instead of a file named after the title.
+- **Docs without a start page**: `blyss new doc` no longer creates a doc in a
+  language that lacks the start page of its book, which `blyss check` and
+  builds with drafts refused. It names the command that creates the start
+  page, with the `translationKey` of the start page in another language.
 
 ## 1.0.0 — 2026-11-29
 
