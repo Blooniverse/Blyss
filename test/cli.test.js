@@ -3303,7 +3303,8 @@ describe("invalid configuration", () => {
 
   // Each value would delete the website or one of its sources if Blyss accepted it.
   for (const [value, requirement] of [[".", "a subdirectory of SITE"], ["..", "a subdirectory of SITE"],
-    ["_content", "separate from directories.content"], ["static/assets", "separate from directories.static"]]) {
+    ["_content", "separate from directories.content"], ["static/assets", "separate from directories.static"],
+    ["dist/.blyss.deleting", "named other than .blyss.deleting, to which a build moves the previous output"]]) {
     test(`refuses directories.public "${value}" without deleting anything`, async () => {
       const files = await listFiles(join(sandbox, "unsafe"));
       const message = `Cannot use directories.public "${value}": every build deletes it, so it must be ` +

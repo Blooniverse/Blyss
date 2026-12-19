@@ -37,6 +37,7 @@ export function resolvePaths(projectDir, config) {
     `every build deletes it, so it must be ${requirement}.\nUse a dedicated directory such as "public".`);
   if (publicDirectory === root || !within(root, publicDirectory)) throw refusePublic(`a subdirectory of ${root}`);
   const deleted = deletedOutputOf(publicDirectory);
+  if (deleted === publicDirectory) throw refusePublic(`named other than ${deletedOutputName}, to which a build moves the previous output`);
   for (const name of ["components", "content", "static", "templates"]) {
     const directory = paths[`${name}Directory`];
     if (within(publicDirectory, directory) || within(directory, publicDirectory)) throw refusePublic(`separate from directories.${name}`);
