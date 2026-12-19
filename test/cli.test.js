@@ -376,7 +376,7 @@ describe("blyss init", () => {
     await cp(join(cwd, "lean"), own, { recursive: true });
     await rm(join(own, "package.json"));
     for (const file of [join(".git", "HEAD"), join("node_modules", "x", "index.js"), join("public", "index.html"),
-      join(".blyss.deleting", "index.html")]) {
+      join(".blyss.deleting", "index.html"), join("static", ".blyss.deleting", "index.html")]) {
       await mkdir(dirname(join(own, file)), { recursive: true });
       await writeFile(join(own, file), "");
     }

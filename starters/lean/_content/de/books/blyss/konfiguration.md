@@ -20,7 +20,7 @@ Weitere Einstellungen:
 Für die Verzeichnisse unter `directories` gilt:
 
 - Alle Verzeichnisse werden relativ zum Website-Wurzelverzeichnis aufgelöst.
-- Jeder Build löscht und erstellt `directories.public` neu.
+- Jeder Build löscht und erstellt `directories.public` neu. Die bisherige Ausgabe verschiebt er dazu nach `.blyss.deleting/` neben `directories.public` und löscht sie dort: Schreibt ein anderes Programm währenddessen in die Ausgabe, etwa der Finder von macOS, bricht der Build nicht ab. Legen Sie dort keine eigenen Dateien ab; kein Verzeichnis aus `directories` darf darin liegen.
 - `directories.public` muss ein Unterverzeichnis der Website sein und darf weder `components`, das konfigurierte Inhaltsverzeichnis, `static` oder `templates` enthalten noch darin liegen.
 
 Ungültige Einstellungen werden vor dem Löschen der bisherigen Ausgabe abgelehnt.

@@ -10,6 +10,7 @@ translationKey: blyss-configuration
 The comments in `blyss.config.js` describe the starter's site, pagination, books, main navigation, layout, hero, overlay, components, directories, server and hosting settings, including their values and defaults. Beyond them:
 
 - Paths in `directories` are relative to the website root.
+- Each build moves the previous output aside, to `.blyss.deleting/` beside `directories.public`, and deletes it there: another program that writes into the output meanwhile, such as the Finder of macOS, does not stop the build. Keep no files of your own there; no directory of `directories` may lie in it.
 - `pagination.pageSize` must be a positive whole number.
 - `books` orders the [books](/en/books/blyss/authoring/books/#several-books) of the website, the directories of `_content/<language>/books/`: those it names come first, the others follow by name.
 - `mainNavigation` lists the links of the top bar; see [Main navigation](#main-navigation).
