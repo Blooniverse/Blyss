@@ -388,6 +388,39 @@ footer:has(> .footer-sections > div:only-child > p:only-child) > .footer-section
 .post-index ul { margin: .2em 0 .5em; }
 .post-index li { margin: .15em 0; }
 .post-index time { color: var(--color202grey); }
+/* The tag index: a cloud of the tags across the whole width of the page, on a soft tint with puffy edges. Each tag
+   is the larger, the bolder and the darker by its data-weight, from 1 for the rarest tag to 9 for the most used one,
+   and the more so on a wide screen; the lines are centered, and some tags lie a little higher or lower. */
+body[data-kind="list"] main:has(.tag-cloud) { max-width: none; }
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .6em 1.1em;
+  margin: 2rem 1rem 3rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 7vw, 6rem);
+  list-style: none;
+  line-height: 1.1;
+  text-align: center;
+  border-radius: 48% 52% 45% 55% / 60% 50% 50% 40%;
+  background: hsla(202, 80%, 96%, 1);
+  box-shadow: 0 0 1.5rem 1rem hsla(202, 80%, 96%, 1);
+}
+.tag-cloud li { --weight: 1; position: relative; min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-size: calc(.9rem + (var(--weight) - 1) * clamp(.2rem, .35vw, .35rem)); }
+.tag-cloud li:nth-child(3n + 1) { top: -.15em; }
+.tag-cloud li:nth-child(4n + 2) { top: .15em; }
+.tag-cloud a { color: color-mix(in srgb, var(--color202) calc((var(--weight) - 1) * 12.5%), var(--color202grey)); }
+.tag-cloud a:not(:hover) { text-decoration: none; }
+.tag-count { font-size: .75rem; font-weight: 400; color: var(--color202grey); }
+.tag-cloud [data-weight="2"] { --weight: 2; }
+.tag-cloud [data-weight="3"] { --weight: 3; }
+.tag-cloud [data-weight="4"] { --weight: 4; }
+.tag-cloud [data-weight="5"] { --weight: 5; font-weight: 600; }
+.tag-cloud [data-weight="6"] { --weight: 6; font-weight: 600; }
+.tag-cloud [data-weight="7"] { --weight: 7; font-weight: 600; }
+.tag-cloud [data-weight="8"] { --weight: 8; font-weight: 700; }
+.tag-cloud [data-weight="9"] { --weight: 9; font-weight: 700; }
 @media (min-width: 48rem) and (orientation: landscape) {
   body[data-kind="list"] main:has(.post-list) { max-width: calc(var(--column) + 18rem); }
   .post-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, 16rem); gap: 2rem; align-items: start; }
