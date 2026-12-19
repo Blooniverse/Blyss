@@ -172,6 +172,14 @@
   to the starter's `AGENTS.md` for the content of a website. It says that
   Blyss trusts its authors, so that a review finding that needs input
   malformed on purpose is answered as won't-fix.
+- **Release posts**: each version of Blyss gets a post in the starter, in
+  every language, and the posts on all earlier versions stay. `AGENTS.md`
+  tells an agent how to write it from the version's section of this
+  changelog, and the steps of a release in `cd-prod-publish-npm.yml` have
+  it written before the release is published.
+- **Tests**: the tests of the starter expect a further page of its archive
+  and of each tag for every `pagination.pageSize` of their posts, so that
+  they hold as the starter's posts add up.
 - **Workflows**: the starter's content check, the repository's tests and
   its npm publishing use v7 of `actions/checkout` and `actions/setup-node`,
   which run on Node.js 24: GitHub warns that v4 targets Node.js 20, which
