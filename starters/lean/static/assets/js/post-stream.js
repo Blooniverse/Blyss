@@ -12,6 +12,7 @@ if (stream && "IntersectionObserver" in window) {
   const pager = () => stream.querySelector(':scope > nav a[rel="next"]');
   let loaded = 0;
   let loading = false;
+  let failed = false;
 
   const loadMore = async clicked => {
     const link = pager();
@@ -34,9 +35,11 @@ if (stream && "IntersectionObserver" in window) {
       else link.closest("nav").remove();
       loaded++;
     } catch (error) {
-      // The link still leads to the next page.
+      // From now on, the link leads to the next page, as without this script; a click that failed follows it.
+      failed = true;
       loaded = automaticPages;
       console.error(error);
+      if (clicked) location.assign(link.href);
     } finally {
       status.textContent = "";
       loading = false;
@@ -54,7 +57,7 @@ if (stream && "IntersectionObserver" in window) {
     observer.observe(nav);
     stream.addEventListener("click", event => {
       const link = pager();
-      if (!link || loading || event.target.closest('a[rel="next"]') !== link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!link || loading || failed || event.target.closest('a[rel="next"]') !== link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       loadMore(true);
     });

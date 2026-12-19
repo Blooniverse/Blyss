@@ -9,8 +9,8 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const script = await readFile(join(root, "starters/lean/static/assets/js/post-stream.js"), "utf8");
 
 // A stream whose pager links page 2, the last; its observer never reports the pager in view, so that only clicks
-// load. The fetch of page 2 resolves when resolve() is called.
-function load() {
+// load. The fetch of page 2 resolves when resolve() is called, with an error if it fails.
+function load({ fails = false } = {}) {
   const handlers = {};
   const cards = [];
   let resolve;
@@ -37,9 +37,10 @@ function load() {
     createElement: () => ({ setAttribute: () => {} }),
     importNode: node => node
   };
-  const fetch = () => new Promise(done => { resolve = () => done({ ok: true, text: async () => "" }); });
+  const fetch = () => new Promise(done => { resolve = () => done({ ok: !fails, status: 500, url: "/en/posts/page/2/", text: async () => "" }); });
+  const location = { assign: url => { location.assigned = url; } };
   runInNewContext(script, {
-    document, fetch, IntersectionObserver, window: { IntersectionObserver }, console,
+    document, fetch, IntersectionObserver, window: { IntersectionObserver }, location, console: { error: () => {} },
     DOMParser: class { parseFromString() { return page; } }
   });
   const click = target => {
@@ -48,7 +49,7 @@ function load() {
     return event.prevented;
   };
   const target = node => ({ closest: () => node });
-  return { click, link: target(link), other: target(null), cards, nav, settle: async () => { resolve(); await new Promise(setImmediate); } };
+  return { click, link: target(link), other: target(null), cards, nav, location, settle: async () => { resolve(); await new Promise(setImmediate); } };
 }
 
 describe("the stream of the posts", () => {
@@ -66,6 +67,15 @@ describe("the stream of the posts", () => {
     stream.click(stream.link);
     await stream.settle();
     assert.equal(stream.click(stream.other), false);
+  });
+
+  test("follows the older posts when a page fails to load, and no longer loads in place", async () => {
+    const stream = load({ fails: true });
+    assert.equal(stream.click(stream.link), true);
+    await stream.settle();
+    assert.equal(stream.location.assigned, "/en/posts/page/2/");
+    assert.equal(stream.cards.length, 0);
+    assert.equal(stream.click(stream.link), false);
   });
 
   test("lets a click on the older posts navigate while a page is loading", async () => {
