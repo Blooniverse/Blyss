@@ -105,7 +105,8 @@ export async function createContent(projectDir, { kind, title, language, book, s
   let bookName;
   if (kind === "doc") {
     const found = orderBooks(books, booksIn(contentDirectory, files));
-    const start = `blyss new doc --book ${book ?? "guide"} --slug index "<title>"`;
+    // A doc needs the start page in its own language, so the advice keeps the language of the command.
+    const start = `blyss new doc --book ${book ?? "guide"} --slug index${language === undefined ? "" : ` --lang ${language}`} "<title>"`;
     if (book === undefined && !found.length) {
       throw new BlyssError(`Cannot create a doc: there is no book yet.\nStart one with its start page, as in ${start}.`);
     }

@@ -1630,14 +1630,16 @@ describe("a site with several books", () => {
     const bookless = join(sandbox, "bookless");
     assert.equal(run(["init", bookless], sandbox).status, 0);
     for (const language of ["en", "de"]) await rm(join(bookless, "_content", language, "books"), { recursive: true, force: true });
-    const result = run(["new", "doc", "Title"], bookless);
+    // The advice starts the book in the language of the doc, which needs its start page there.
+    const result = run(["new", "doc", "--lang", "de", "Titel"], bookless);
     assert.equal(result.status, 1);
     assert.equal(result.stderr, "Cannot create a doc: there is no book yet.\n" +
-      'Start one with its start page, as in blyss new doc --book guide --slug index "<title>".\n');
-    const start = run(["new", "doc", "--book", "guide", "--slug", "index", "Guide"], bookless);
+      'Start one with its start page, as in blyss new doc --book guide --slug index --lang de "<title>".\n');
+    const args = result.stderr.match(/, as in blyss new (.+) "<title>"\.\n$/)[1].split(" ");
+    const start = run(["new", ...args, "Anleitung"], bookless);
     assert.equal(start.status, 0, start.stderr);
-    assert.equal(run(["new", "doc", "Title"], bookless).stdout,
-      `Created ${join("_content", "en", "books", "guide", "title.md")} as a draft: remove its line draft: true to publish it.\n`);
+    assert.equal(run(["new", "doc", "--lang", "de", "Titel"], bookless).stdout,
+      `Created ${join("_content", "de", "books", "guide", "titel.md")} as a draft: remove its line draft: true to publish it.\n`);
   });
 
   test("blyss new creates a doc only in a language with the start page of its book, whose translation it advises", async () => {
