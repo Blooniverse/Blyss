@@ -1288,7 +1288,7 @@ describe("a site with several tagged posts", () => {
     assert.ok(posts.includes("<pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>\n      <category>Static Sites</category>\n      " +
       "<category>Über Blyss</category>"));
     assert.doesNotMatch(posts, /lastBuildDate/);
-    assert.ok(links(await feed("de")).includes("https://example.com/de/posts/dollar/"));
+    assert.ok(new Set(links(await feed("de"))).has("https://example.com/de/posts/dollar/"));
     // The docs of the book have a feed of their own, beside its start page; the pages have none.
     const book = await bookOf("en");
     const docs = links(await feed(book));
@@ -1330,15 +1330,15 @@ describe("a site with several tagged posts", () => {
     }
   });
 
-  test("leaves the characters that XML forbids out of a feed", async () => {
+  test("keeps a description as text and leaves the characters that XML forbids out of a feed", async () => {
     const post = join(site, "_content", "en", "posts", "pasted.md");
     // A vertical tab, as a word processor pastes it.
-    await writeFile(post, "---\ntitle: Pasted\ndescription: A\vB\ndatePublished: 2026-12-30\n---\n");
+    await writeFile(post, "---\ntitle: Pasted\ndescription: Use <details> A\vB\ndatePublished: 2026-12-30\n---\n");
     try {
       const result = run(["build"], site);
       assert.equal(result.status, 0, result.stderr);
       const feed = await readFile(join(site, "public", "en", "feed.xml"), "utf8");
-      assert.ok(feed.includes("<description>AB</description>"));
+      assert.ok(feed.includes("<description>Use &amp;lt;details&amp;gt; AB</description>"));
       assert.doesNotMatch(feed, /\v/);
     } finally {
       await rm(post);

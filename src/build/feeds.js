@@ -29,6 +29,9 @@ const newestFirst = records => [...records].sort((left, right) => compare(timeOf
 // RSS dates are those of RFC 822, such as "Tue, 10 Nov 2026 00:00:00 GMT"; a date without a time is midnight UTC.
 const rssDate = date => new Date(date).toUTCString();
 
+// A description of RSS is HTML, but a description in Blyss is text: escaping it twice keeps a literal "<details>".
+const describe = text => `<description>${escapeXml(escapeHtml(text))}</description>`;
+
 function renderItem(record) {
   const { title, description } = record.metadata;
   const lines = [
@@ -36,7 +39,7 @@ function renderItem(record) {
     `      <link>${escapeXml(record.canonicalUrl)}</link>`,
     `      <guid isPermaLink="true">${escapeXml(record.canonicalUrl)}</guid>`
   ];
-  if (description) lines.push(`      <description>${escapeXml(description)}</description>`);
+  if (description) lines.push(`      ${describe(description)}`);
   if (dateOf(record)) lines.push(`      <pubDate>${escapeXml(rssDate(dateOf(record)))}</pubDate>`);
   for (const tag of record.tags ?? []) lines.push(`      <category>${escapeXml(tag.name)}</category>`);
   return `    <item>\n${lines.join("\n")}\n    </item>`;
@@ -46,7 +49,7 @@ function renderFeed({ title, link, self, languageConfig, items }) {
   const lines = [
     `    <title>${escapeXml(title)}</title>`,
     `    <link>${escapeXml(link)}</link>`,
-    `    <description>${escapeXml(languageConfig.description || title)}</description>`,
+    `    ${describe(languageConfig.description || title)}`,
     `    <language>${escapeXml(languageConfig.locale)}</language>`,
     `    <atom:link href="${escapeXml(self)}" rel="self" type="application/rss+xml"/>`
   ];
