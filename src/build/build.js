@@ -285,6 +285,7 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
     const html = await renderRecord({
       record, file: fileOf(record), templates, templateFile, translationIndex, site: config.site, records: content, layout, regions, basePath,
       mainNavigation,
+      bookNames: config.books,
       fragments: fragments.get(record.languageKey),
       components: components.placeholders(record.languageKey, fileOf(record)),
       languages: components.languages,

@@ -150,11 +150,11 @@ function renderTags(record) {
 // names the component that shows the code blocks of a language, and former tells what to write instead of a name
 // that no longer shows a component; regions tells which of the hero and the overlay the page shows (see
 // regions.js); book holds the navigation and the pager of a doc (see book.js), and trail the pages that its
-// BreadcrumbList leads through (see json-ld.js); mainNavigation holds the links of the top bar (see navigation.js); basePath
+// BreadcrumbList leads through (see json-ld.js); mainNavigation holds the links of the top bar (see navigation.js), bookNames the names of the books; basePath
 // is the path below which the website is hosted, {{basePath}} in every template.
 export async function renderRecord({ record, file, templates, templateFile = name => `${name}.html`, translationIndex, site, records = [],
   layout, fragments = {}, components = {}, languages = new Map(), former = () => "", regions = { of: () => ({}) }, book = {},
-  trail = [], mainNavigation = [], basePath = "" }) {
+  trail = [], mainNavigation = [], bookNames = [], basePath = "" }) {
   const metadata = record.metadata;
   const title = metadata.title || site.name;
   const description = metadata.description || record.languageConfig.description;
@@ -207,7 +207,7 @@ export async function renderRecord({ record, file, templates, templateFile = nam
     jsonLd: renderJsonLd(createJsonLd({ site, record, contributions: body.contributions, trail })),
     languageKey: escapeHtml(record.languageKey),
     kind,
-    mainNavigation: renderMainNavigation(record, mainNavigation, translationIndex),
+    mainNavigation: renderMainNavigation(record, mainNavigation, translationIndex, records, bookNames),
     languageSwitcher: site.languageSwitcher ? renderLanguageSwitcher(record, translationIndex, site) : "",
     layoutMargin: escapeHtml(layout.margin),
     layoutPaddingHero: escapeHtml(layout.paddingHero),

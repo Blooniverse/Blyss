@@ -12,6 +12,12 @@
 
 ### New features
 
+- **Menu of the books**: the link `{ translationKey: "blyss:books", label: "book" }`
+  of `mainNavigation`, which the starter now has instead of its link to
+  `book`, is a dropdown menu of the start pages of the books of a language,
+  in the order of `books`; with one book, it is a link to its start page.
+  The starter's `static/assets/js/menu.js` closes the menu at a click
+  elsewhere and at Escape.
 - **Polling**: `blyss serve --watch --poll`, or the environment variable
   `BLYSS_POLL=1`, looks at the sources every half second instead of
   waiting to be told of their changes. In a container of Docker or Podman

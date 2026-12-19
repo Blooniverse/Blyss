@@ -25,17 +25,18 @@ The starter's placeholder name, public URL, publisher and language descriptions 
 mainNavigation: [
   { translationKey: "home", label: "home" },
   { translationKey: "blyss:posts", label: "posts" },
-  { translationKey: "book", label: "book" },
+  { translationKey: "blyss:books", label: "book" },
   { translationKey: "about" },
   { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/github.svg" }
 ],
 ```
 
 - A `translationKey` links the page, post or doc with that [translationKey](/en/book/authoring/translations/) in the language of each page; `blyss:posts` and `blyss:tags` link the archive and the tags, and `blyss:tags/` followed by the slug of a tag, such as `blyss:tags/markdown`, the page of that tag. A language without such a page, or with a draft only, lacks the link.
+- `blyss:books` links the [books](/en/book/authoring/books/): with several books in a language, it is a menu whose button shows its label, or the label `book` without one, and which lists the start page of each book, in the order of `books`, by its title. A click elsewhere or Escape closes it, by the starter's `static/assets/js/menu.js`. With one book in a language, it is a link to its start page, like any other.
 - An `href` links another website.
 - `label` names a label of `site.languages`, such as `home`, which is the text of the link in each language; a label of your own, such as `github`, needs a text in each language. Without a label, a link to a page shows the title of that page; a link to another website needs one.
 - `icon`, the path of an image in `static/`, such as `/assets/img/github.svg`, shows that image instead of the text, which becomes its alternative text. The starter's stylesheet makes it as high as the text, and the starter's GitHub mark is `static/assets/img/github.svg`.
-- The link to the current page has `aria-current="page"`, and a link to a page that holds it, such as the start page of its book or the archive of the posts, has `aria-current="true"`. The home page holds every page, but is marked on itself only.
+- The link to the current page has `aria-current="page"`, and a link to a page that holds it, such as the start page of its book or the archive of the posts, has `aria-current="true"`; the starter's stylesheet also marks the button of the menu of the books while a page of a book is shown. The home page holds every page, but is marked on itself only.
 - A `translationKey` that no page has, such as a misspelt one, stops the build. Without links, the placeholder is empty.
 
 ## Languages

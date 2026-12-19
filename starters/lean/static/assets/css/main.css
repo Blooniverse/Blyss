@@ -231,6 +231,28 @@ nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: 0; list-styl
 nav a:has(> img) { display: block; text-decoration: none; }
 nav a > img { display: block; width: auto; height: 1.25em; }
 nav a:hover > img { opacity: .7; }
+/* The menu of the books, "blyss:books" of mainNavigation, opens below its button; assets/js/menu.js closes it at a
+   click elsewhere and at Escape. */
+.site-bar details { position: relative; }
+.site-bar summary { cursor: pointer; list-style: none; }
+.site-bar summary::-webkit-details-marker { display: none; }
+.site-bar summary::after { content: "▾"; margin-left: .25em; }
+.site-bar summary > img { display: inline-block; width: auto; height: 1.25em; vertical-align: middle; }
+.site-bar details:has([aria-current]) > summary { font-weight: 700; }
+.site-bar details > ul {
+  position: absolute;
+  top: calc(100% + .4rem);
+  left: 0;
+  z-index: 4;
+  display: block;
+  min-width: max-content;
+  padding: .35rem .75rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / .08);
+}
+.site-bar details li { margin: .25em 0; }
 /* The top bar stays at the top of the window on every page and spans the page up to its frame. */
 .site-bar {
   position: sticky;
