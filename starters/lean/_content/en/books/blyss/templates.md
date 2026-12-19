@@ -14,9 +14,10 @@ Blyss has no built-in templates: it renders the content of a page with a content
 - `page.html`: that of the pages, and of every other kind of page without a template of its own.
 - `post.html`: that of the posts.
 - `book.html`: that of the docs.
+- `list.html`: that of the lists, the archive of the posts, the tag index and the pages of each tag. A list is no article of its own, so the starter's `list.html` puts it directly into `<main>`, while each card of a post is an `<article>`.
 - `hero.html` and `overlay.html`: the templates of the two regions.
 
-Without `home.html` or `book.html`, Blyss uses `page.html`; without a region template, that region is absent.
+Without `home.html`, `book.html` or `list.html`, Blyss uses `page.html`; without a region template, that region is absent.
 
 Content templates can use these placeholders:
 
@@ -24,7 +25,7 @@ Content templates can use these placeholders:
 - `{{slogan}}`: its `slogan`, or its description if it has none; `home.html` shows it below the title.
 - `{{dateBlock}}`: its `datePublished`, if it has one.
 - `{{tags}}`: the tags of a post.
-- `{{content}}`: its text.
+- `{{content}}`: its text; in `list.html`, the list that Blyss generates.
 - `{{basePath}}`: the path of a website [below a path](/en/books/blyss/deployment/#below-a-path), and empty otherwise.
 - The placeholders of the [components](/en/books/blyss/components/).
 - In `book.html` also `{{bookNavigation}}`, `{{bookToc}}` and `{{bookPager}}`: the navigation of the book, the table of contents of the doc, and the links to the previous and the next doc. They are empty outside docs. See [Navigation](/en/books/blyss/authoring/books/navigation/).

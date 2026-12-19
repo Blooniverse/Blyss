@@ -14,9 +14,10 @@ Blyss liefert keine eingebauten Standardvorlagen; bearbeiten Sie die Kopien in `
 - `page.html`: die der Seiten und jedes anderen Seitentyps ohne eigene Vorlage.
 - `post.html`: die der Beiträge.
 - `book.html`: die der Dokumente.
+- `list.html`: die der Listen, also des Archivs der Beiträge, des Index der Schlagwörter und der Seiten der einzelnen Schlagwörter. Eine Liste ist kein eigener Artikel; daher setzt `list.html` des Starters sie direkt in `<main>`, während jede Karte eines Beitrags ein `<article>` ist.
 - `hero.html` und `overlay.html`: die Vorlagen der beiden Bereiche.
 
-Ohne `home.html` beziehungsweise `book.html` dient `page.html` als Ersatz; ohne die Vorlage eines Bereichs entfällt dieser.
+Ohne `home.html`, `book.html` beziehungsweise `list.html` dient `page.html` als Ersatz; ohne die Vorlage eines Bereichs entfällt dieser.
 
 Die Inhaltsvorlagen kennen diese Platzhalter:
 
@@ -24,7 +25,7 @@ Die Inhaltsvorlagen kennen diese Platzhalter:
 - `{{slogan}}`: ihr `slogan` oder, ohne ihn, ihre Beschreibung; `home.html` zeigt ihn unter dem Titel.
 - `{{dateBlock}}`: ihr `datePublished`, falls vorhanden.
 - `{{tags}}`: die Schlagwörter eines Beitrags.
-- `{{content}}`: ihr Text.
+- `{{content}}`: ihr Text; in `list.html` die Liste, die Blyss erzeugt.
 - `{{basePath}}`: der Pfad einer Website [unterhalb eines Pfads](/de/books/blyss/bereitstellung/#unterhalb-eines-pfads), sonst leer.
 - Die Platzhalter der [Komponenten](/de/books/blyss/komponenten/).
 - In `book.html` zusätzlich `{{bookNavigation}}`, `{{bookToc}}` und `{{bookPager}}`: Navigation, Inhaltsverzeichnis sowie vorheriges und nächstes Dokument. Außerhalb von Dokumenten sind sie leer. Mehr dazu unter [Navigation](/de/books/blyss/verfassen/buecher/navigation/).

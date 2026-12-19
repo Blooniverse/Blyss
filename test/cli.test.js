@@ -1306,6 +1306,24 @@ describe("a site with several tagged posts", () => {
     assert.match(await page("en/tags/blyss"), /<a lang="de" hreflang="de" href="\/de\/tags\/blyss\/">Deutsch<\/a>/);
   });
 
+  test("renders the lists with list.html, and with page.html without it", async () => {
+    const opening = async path => (await main(path)).replace(/\s+/g, "");
+    for (const path of ["en/posts", "en/posts/page/2", "en/tags", "en/tags/blyss"]) {
+      assert.match(await opening(path), /^<main><header><h1>[^<]+<\/h1><\/header><(?:ul|div)/, path);
+    }
+    const template = join(site, "templates", "list.html");
+    const source = await readFile(template, "utf8");
+    await rm(template);
+    try {
+      const result = run(["build"], site);
+      assert.equal(result.status, 0, result.stderr);
+      assert.match(await opening("en/tags"), /^<main><article><header><h1>Tags<\/h1><\/header><ul/);
+    } finally {
+      await writeFile(template, source);
+      assert.equal(run(["build"], site).status, 0);
+    }
+  });
+
   test("writes a sitemap of every page with dates and translations", async () => {
     const sitemap = await readFile(join(site, "public", "sitemap.xml"), "utf8");
     const pages = (await listFiles(join(site, "public"))).filter(file => file.endsWith("index.html"))
