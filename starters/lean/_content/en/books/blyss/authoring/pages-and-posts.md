@@ -77,6 +77,9 @@ Posts may have tags as `tags: [Blyss, Markdown]`, a comma-separated value or a Y
 - Tag URLs use ASCII slugs, and matching slugs link across languages.
 - The newest post determines a tag's displayed spelling.
 - Archives and tag pages are ordered newest first and paginated by `pagination.pageSize`, with later pages at `page/2/` and so on.
+- Each page of such a list shows its posts as cards: the title, the date, the `description` as the teaser, the tags and a "Read more" link. A post without a description has a card without a teaser.
+- Beside the cards, an index lists every post of the list, folded by year, with only the newest year open. It needs no pager of its own.
+- The starter's `static/assets/js/post-stream.js` continues the cards as one scrolls: when the pager comes into view, it adds the cards of the next page, twice in a row, and then one more page at each click on "Older posts". Without JavaScript, the pager leads from page to page. The labels `readMore`, `allPosts`, `undated` (the group of the posts without a date) and `loadingPosts` translate the texts of the lists.
 - URL collisions stop the build.
 
 A paragraph that consists of `{{recentPosts}}` alone lists the three newest posts of its language, ordered by `datePublished`. In code and in running text, the placeholder stays as it is written.

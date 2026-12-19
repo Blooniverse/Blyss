@@ -363,6 +363,45 @@ footer:has(> .footer-sections > div:only-child > p:only-child) > .footer-section
   }
 }
 
+/* The archive and the tag pages: the stream of the cards of the posts, and beside it on wide screens the index of all
+   posts, folded by year, which stays in view and scrolls if it is longer. On narrow screens, the index follows. */
+.post-card {
+  margin-bottom: 1rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: start;
+}
+.post-card h2 { margin: 0 0 .25rem; font-size: 1.3rem; }
+.post-card h2 a:not(:hover) { text-decoration: none; }
+.post-card p { margin-bottom: .3em; }
+.post-card :is(.post-card-date, .post-card-tags) { font-size: .85rem; color: var(--color202grey); }
+.post-card-more { margin: 0; }
+.post-stream > nav ul { justify-content: space-between; }
+.post-stream > nav li:has([rel="next"]) { margin-left: auto; }
+.post-stream-status:empty { display: none; }
+.post-stream-status { font-style: italic; color: var(--color202grey); }
+.post-index { margin-top: 2rem; font-size: .9rem; text-align: start; }
+.post-index h2 { margin-top: 0; font-size: 1.1rem; }
+.post-index summary { cursor: pointer; font-weight: 700; color: var(--color202); }
+.post-index ul { margin: .2em 0 .5em; }
+.post-index li { margin: .15em 0; }
+.post-index time { color: var(--color202grey); }
+@media (min-width: 48rem) and (orientation: landscape) {
+  body[data-kind="list"] main:has(.post-list) { max-width: calc(var(--column) + 18rem); }
+  .post-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, 16rem); gap: 2rem; align-items: start; }
+  .post-index {
+    position: sticky;
+    top: calc(var(--bar-height) + 1rem);
+    max-height: calc(100svh - var(--bar-height) - 4rem);
+    overflow: auto;
+    margin: 0;
+    padding-left: 1rem;
+    border-left: 1px solid var(--card-border);
+  }
+}
+
 /* layout.alignHome and layout.alignOther in blyss.config.js align the page, but not the footer: "center" centers the
    text column and its text, and "centerLeft" only the column. */
 [data-align="center"] > .page { text-align: center; }

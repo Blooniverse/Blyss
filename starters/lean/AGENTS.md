@@ -39,7 +39,7 @@ Each file starts with a front matter between two lines of `---`. Blyss reads a s
 | Field | For | Value |
 | --- | --- | --- |
 | `title` | all | The heading of the page. Do not repeat it as `# Heading` in the text. |
-| `description` | all | One sentence for search engines, link previews and the RSS feeds. |
+| `description` | all | One sentence for search engines, link previews and the RSS feeds; on a post, also its teaser in the archive and on the tag pages. |
 | `slogan` | home pages mostly | A short line that `home.html` shows below the title in place of the description. |
 | `translationKey` | all | The same key in every language links the translations. Unique per language. |
 | `datePublished`, `dateModified` | posts mostly | `2026-11-26` or `2026-11-26T09:30:00+01:00` |

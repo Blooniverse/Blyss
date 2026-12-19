@@ -115,6 +115,16 @@
 
 ### Changes
 
+- **Archive and tag pages**: each page of a list shows its posts as cards, with
+  the date, the `description` as the teaser, the tags and a "Read more" link,
+  and beside them an index of every post of the list, folded by year. The
+  starter's `static/assets/js/post-stream.js` adds the cards of the older pages
+  as one scrolls; the pager remains for readers without JavaScript. New
+  labels: `readMore`, `allPosts`, `undated` and `loadingPosts`, English by
+  default. To update a website, add the labels in each language, copy the
+  script, add it to `templates/document.html` as the starter does, and copy
+  the rules of `.post-card`, `.post-stream`, `.post-index` and `.post-list`
+  from the starter's `static/assets/css/main.css`.
 - **Banner**: at a terminal, `blyss init` and `blyss serve` (so also
   `npm start` and `npm run dev`) greet with BLYSS in large letters and the
   name and version of its npm package, in a frame, above their messages; a
