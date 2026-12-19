@@ -1666,7 +1666,7 @@ describe("a site with several books", () => {
     }
   });
 
-  test("blyss check and blyss new suggest commands that a shell runs with the translationKey as it is", { skip: process.platform === "win32" && "runs the suggested commands in sh" }, async () => {
+  test("blyss check and blyss new suggest commands that a shell reads with the translationKey as it is", { skip: process.platform === "win32" && "reads the suggested commands with sh" }, async () => {
     const [english, german] = ["en", "de"].map(language => join("_content", language, "books", "manual"));
     // A shell would read the apostrophe as a quote, and $5 as a parameter.
     for (const [key, argument] of [["user's-manual", `"user's-manual"`], ["it's-$5", `'it'\\''s-$5'`]]) {
@@ -1678,8 +1678,11 @@ describe("a site with several books", () => {
         assert.ok(message?.endsWith(suggestion), message);
         const refused = run(["new", "doc", "--book", "manual", "--lang", "de", "Einrichtung"], site);
         assert.ok(refused.stderr.endsWith(`${suggestion}\n`), refused.stderr);
-        const args = message.match(/, as in blyss new (.+) "<title>"\.$/)[1];
-        const created = spawnSync("sh", ["-c", `"$0" "$1" new ${args} Handbuch`, process.execPath, cli], { cwd: site, encoding: "utf8" });
+        // The arguments of the suggested command, one per line, as sh reads them.
+        const suggested = message.match(/, as in blyss new (.+) "<title>"\.$/)[1];
+        const args = spawnSync("sh", ["-c", `printf '%s\\n' ${suggested}`], { encoding: "utf8" }).stdout.split("\n").slice(0, -1);
+        assert.deepEqual(args, ["doc", "--book", "manual", "--slug", "index", "--lang", "de", "--key", key]);
+        const created = run(["new", ...args, "Handbuch"], site);
         assert.equal(created.stdout, `Created ${join(german, "index.md")} as a draft: remove its line draft: true to publish it.\n`, created.stderr);
         const { translations } = JSON.parse(run(["check", "--json"], site).stdout);
         assert.deepEqual(translations.find(entry => entry.translationKey === key)?.missing, []);
