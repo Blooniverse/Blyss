@@ -68,13 +68,17 @@ const englishPost = starterEnglishPosts.find(post =>
   post.metadata.translationKey && starterGermanPosts.some(other => other.metadata.translationKey === post.metadata.translationKey));
 assert.ok(englishPost, "The starter needs a translated post for the translation tests.");
 const germanPost = starterGermanPosts.find(post => post.metadata.translationKey === englishPost.metadata.translationKey);
+const { default: starterConfig } = await import(pathToFileURL(join(starter, "blyss.config.js")).href);
 // The pages that the content of a language makes in the starter, as paths in public/: one for each page, post and doc
-// that is no draft, with its section and its translationKey, and the lists of the posts and of their tags. The tests
-// take them from the content, which may change, rather than naming them.
+// that is no draft, with its section and its translationKey, and the lists of the posts and of their tags, each with a
+// page for every pageSize of its posts. The tests take them from the content, which may change, rather than naming them.
 async function starterPages(language) {
   const directory = join(starter, "_content", language);
+  const pageSize = starterConfig.pagination?.pageSize ?? 10;
   const pages = [];
-  const tags = new Set();
+  let posts = 0;
+  // The number of posts with each tag, by its slug.
+  const tags = new Map();
   for (const section of ["pages", "posts", "books"]) {
     const files = await listStarterFiles(join(directory, section)).catch(error => error.code === "ENOENT" ? [] : Promise.reject(error));
     for (const file of files.filter(file => file.endsWith(".md") && !(section === "pages" && file === "404.md"))) {
@@ -84,11 +88,16 @@ async function starterPages(language) {
       const parts = [section, ...posix.dirname(file).split("/").filter(part => part !== "."), ...slug === "index" ? [] : [slug]];
       if (section === "pages" && parts.length === 1) parts.shift();
       pages.push({ path: `${language}/${parts.map(part => `${part}/`).join("")}index.html`, section, translationKey: metadata.translationKey });
-      if (section === "posts") for (const tag of parseTags(metadata.tags, language, file)) tags.add(tag.slug);
+      if (section === "posts") {
+        posts += 1;
+        for (const tag of parseTags(metadata.tags, language, file)) tags.set(tag.slug, (tags.get(tag.slug) ?? 0) + 1);
+      }
     }
   }
-  const lists = pages.some(page => page.section === "posts")
-    ? ["posts/", "tags/", ...[...tags].map(tag => `tags/${tag}/`)].map(path => `${language}/${path}index.html`) : [];
+  // The first page of a list keeps its path; the further ones add page/<n>/.
+  const paged = (path, count) => Array.from({ length: Math.ceil(count / pageSize) }, (_, index) => index ? `${path}page/${index + 1}/` : path);
+  const lists = posts ? [...paged("posts/", posts), "tags/", ...[...tags].flatMap(([tag, count]) => paged(`tags/${tag}/`, count))]
+    .map(path => `${language}/${path}index.html`) : [];
   return [...pages, ...lists.map(path => ({ path, section: "lists" }))];
 }
 
@@ -98,7 +107,6 @@ const deepGermanDoc = starterPagesOf.de.filter(page => page.section === "books")
   .sort((a, b) => b.path.split("/").length - a.path.split("/").length)[0]?.path;
 // The first book of the starter in the order of its books, as blyss new doc chooses it, or "guide" if it has none: the
 // tests of the docs use it, and ensureBook gives a site that lacks it its start pages.
-const { default: starterConfig } = await import(pathToFileURL(join(starter, "blyss.config.js")).href);
 const firstBook = orderBooks(starterConfig.books ?? [], [...starterPagesOf.en, ...starterPagesOf.de]
   .filter(page => page.section === "books").map(page => page.path.split("/")[2]))[0] ?? "guide";
 const sliderPost = starterEnglishPosts.find(post => post.markdown.includes("```{{componentSlider}}"));
@@ -1946,6 +1954,8 @@ describe("a site with drafts", () => {
 describe("a site with its own main navigation", () => {
   let site;
   let config;
+  // With a post a page, the page of the archive that only the draft post below makes.
+  const draftPage = starterEnglishPosts.length + 1;
   const block = source => source.slice(source.indexOf("  mainNavigation: ["), source.indexOf("\n  ],\n", source.indexOf("  mainNavigation: [")) + 6);
   // Each link of the main navigation of a page, as its href, its aria-current and its text.
   const links = async path => {
@@ -1958,7 +1968,7 @@ describe("a site with its own main navigation", () => {
     site = join(sandbox, "main-navigation");
     assert.equal(run(["init", site], sandbox).status, 0);
     const source = await readFile(join(site, "blyss.config.js"), "utf8");
-    // A link without a label, to an archive with two pages, to a page without a German translation, to a draft, to
+    // A link without a label, to an archive of several pages, to a page without a German translation, to a draft, to
     // the page of a tag and to a page of the archive that only a draft post makes, and to another website, whose
     // address lacks the // that a browser needs, with labels of the site's own.
     config = source.replace(block(source), `  mainNavigation: [
@@ -1967,7 +1977,7 @@ describe("a site with its own main navigation", () => {
     { translationKey: "faq" },
     { translationKey: "plans", label: "plans" },
     { translationKey: "blyss:tags/roadmap" },
-    { translationKey: "blyss:posts/page/3" },
+    { translationKey: "blyss:posts/page/${draftPage}" },
     { href: "https:github.com/Blooniverse/Blyss?tab=readme&lang=en", label: "source" },
     { href: "https://example.com/", label: "source", icon: "/assets/img/source.svg" },
     { translationKey: "faq", icon: "/assets/img/faq.svg" }
@@ -2099,7 +2109,8 @@ describe("a site with its own main navigation", () => {
       const result = run(["build", "--drafts"], site);
       assert.equal(result.status, 0, result.stderr);
       assert.deepEqual(await links("en/pages/about"), ['/en/pages/about/ aria-current="page" About', "/en/posts/ Posts",
-        "/en/pages/faq/ Questions &amp; answers", "/en/pages/plans/ Plans", "/en/tags/roadmap/ Tag: Roadmap", "/en/posts/page/3/ Posts – Page 3",
+        "/en/pages/faq/ Questions &amp; answers", "/en/pages/plans/ Plans", "/en/tags/roadmap/ Tag: Roadmap",
+        `/en/posts/page/${draftPage}/ Posts – Page ${draftPage}`,
         "target=_blank rel=noopener https://github.com/Blooniverse/Blyss?tab=readme&amp;lang=en Source"]);
     } finally {
       assert.equal(run(["build"], site).status, 0);

@@ -157,6 +157,9 @@
   of the monospaced font of each system, so that it looks the same
   everywhere and matches Fira Sans Condensed. The system fonts remain its
   fallback.
+- **Starter**: a post, "One apostrophe, six shells", tells of a day of work
+  on Blyss with an AI agent, and of the quotes that a suggested command
+  needs so that POSIX shells and PowerShell read it alike.
 - **Renderer**: in the browser, code in nginx is highlighted too, beside
   the languages that highlight.js calls common.
 - **Docs**: the README, the book and the starter's home page create a
@@ -169,6 +172,14 @@
   to the starter's `AGENTS.md` for the content of a website. It says that
   Blyss trusts its authors, so that a review finding that needs input
   malformed on purpose is answered as won't-fix.
+- **Release posts**: each version of Blyss gets a post in the starter, in
+  every language, and the posts on all earlier versions stay; the first is
+  on 1.0.0. `AGENTS.md` tells an agent how to write it from the version's
+  section of this changelog, and the steps of a release in
+  `cd-prod-publish-npm.yml` have it written before the release is published.
+- **Tests**: the tests of the starter expect a further page of its archive
+  and of each tag for every `pagination.pageSize` of their posts, so that
+  they hold as the starter's posts add up.
 - **Workflows**: the starter's content check, the repository's tests and
   its npm publishing use v7 of `actions/checkout` and `actions/setup-node`,
   which run on Node.js 24: GitHub warns that v4 targets Node.js 20, which
