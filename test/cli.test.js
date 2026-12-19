@@ -1665,6 +1665,29 @@ describe("a site with several books", () => {
       for (const book of [english, german]) await rm(join(site, book), { recursive: true, force: true });
     }
   });
+
+  test("blyss check and blyss new suggest commands that a shell runs with the translationKey as it is", { skip: process.platform === "win32" && "runs the suggested commands in sh" }, async () => {
+    const [english, german] = ["en", "de"].map(language => join("_content", language, "books", "manual"));
+    // A shell would read the apostrophe as a quote, and $5 as a parameter.
+    for (const [key, argument] of [["user's-manual", `"user's-manual"`], ["it's-$5", `'it'\\''s-$5'`]]) {
+      try {
+        assert.equal(run(["new", "doc", "--book", "manual", "--slug", "index", "--key", key, "Manual"], site).status, 0);
+        const suggestion = `, as in blyss new doc --book manual --slug index --lang de --key ${argument} "<title>".`;
+        const { warnings } = JSON.parse(run(["check", "--json"], site).stdout);
+        const message = warnings.find(warning => warning.file === join(english, "index.md"))?.message;
+        assert.ok(message?.endsWith(suggestion), message);
+        const refused = run(["new", "doc", "--book", "manual", "--lang", "de", "Einrichtung"], site);
+        assert.ok(refused.stderr.endsWith(`${suggestion}\n`), refused.stderr);
+        const args = message.match(/, as in blyss new (.+) "<title>"\.$/)[1];
+        const created = spawnSync("sh", ["-c", `"$0" "$1" new ${args} Handbuch`, process.execPath, cli], { cwd: site, encoding: "utf8" });
+        assert.equal(created.stdout, `Created ${join(german, "index.md")} as a draft: remove its line draft: true to publish it.\n`, created.stderr);
+        const { translations } = JSON.parse(run(["check", "--json"], site).stdout);
+        assert.deepEqual(translations.find(entry => entry.translationKey === key)?.missing, []);
+      } finally {
+        for (const book of [english, german]) await rm(join(site, book), { recursive: true, force: true });
+      }
+    }
+  });
 });
 
 describe("a site with drafts", () => {

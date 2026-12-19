@@ -26,6 +26,15 @@ function valueOf(text) {
   return plain ? text : `"${text.replace(/["\\]/g, "\\$&")}"`;
 }
 
+// A value on a command line that Blyss suggests, in quotes if a shell would read it otherwise: in double quotes, as a
+// title is, such as "what's-new", unless a shell would expand some of it there, as $5 or !; then in single quotes, in
+// which '\'' is an apostrophe, such as 'it'\''s-$5'.
+export function argumentOf(value) {
+  const text = String(value);
+  if (/^[\p{L}\p{M}\p{N}_.:/-]+$/u.test(text)) return text;
+  return /[$`"\\!]/.test(text) ? `'${text.replaceAll("'", "'\\''")}'` : `"${text}"`;
+}
+
 // Today in the time zone of this computer, as in 2026-11-26.
 function today(now = new Date()) {
   return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(part => String(part).padStart(2, "0")).join("-");
@@ -131,7 +140,7 @@ export async function createContent(projectDir, { kind, title, language, book, s
     const startKey = translated && await translationKeyOf(translated);
     throw new BlyssError(`Cannot create ${relative(projectDir, path)}: there is no ${relative(projectDir, startOf(languageKey))}, ` +
       "the start page of its book.\nCreate the start page first, as in blyss new doc --book " +
-      `${bookName} --slug index --lang ${languageKey}${startKey ? ` --key ${startKey}` : ""} "<title>".`);
+      `${bookName} --slug index --lang ${languageKey}${startKey ? ` --key ${argumentOf(startKey)}` : ""} "<title>".`);
   }
   const owner = translationKey === undefined && await ownerOf(files, key, path);
   if (owner) {

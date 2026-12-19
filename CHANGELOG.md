@@ -172,6 +172,10 @@
   language that lacks the start page of its book, which `blyss check` and
   builds with drafts refused. It names the command that creates the start
   page, with the `translationKey` of the start page in another language.
+- **Translation keys in commands**: the `blyss new` commands that
+  `blyss check` and `blyss new` suggest put a `translationKey` that a shell
+  would read otherwise in quotes, as in `--key "what's-new"`, so that they
+  run as suggested.
 
 ## 1.0.0 — 2026-11-29
 

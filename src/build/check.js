@@ -1,5 +1,6 @@
 import { relative } from "node:path";
 import { BlyssError } from "../errors.js";
+import { argumentOf } from "../new/new.js";
 import { prepare } from "./build.js";
 import { headingsOf, lexDocument } from "./markdown.js";
 
@@ -45,7 +46,7 @@ function warningsOf(projectDir, content, languages, books) {
     if (!missing.length) continue;
     warnings.push({ file: files.values().next().value,
       message: `Its translationKey "${translationKey}" has no page in ${missing.join(", ")}: ` +
-        `create the translation with the same translationKey, as in blyss new ${args} --lang ${missing[0]} --key ${translationKey} "<title>".` });
+        `create the translation with the same translationKey, as in blyss new ${args} --lang ${missing[0]} --key ${argumentOf(translationKey)} "<title>".` });
   }
   return { warnings, translations };
 }
