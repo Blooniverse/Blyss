@@ -344,7 +344,7 @@ export async function build(projectDir, configPath = './blyss.config.js', { draf
   });
   const deleted = deletedOutputOf(publicDirectory);
   await remove(deleted);
-  // An output that cannot be moved, such as the mount point of a volume, is deleted where it is.
+  // An output that cannot be moved is deleted where it is, as before.
   await rename(publicDirectory, deleted).then(() => remove(deleted), error => error.code === 'ENOENT' || remove(publicDirectory));
   await mkdir(publicDirectory, { recursive: true });
   if (hasStatic) await cp(staticDirectory, publicDirectory, { recursive: true, force: true, filter: file => !isSystemFile(file) });
