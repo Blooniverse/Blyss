@@ -66,10 +66,10 @@ export function assertMainNavigation(links, translationIndex, draftKeys) {
 // The top bar of record: a link whose page its language lacks, as a draft or an untranslated page, is left out. The
 // link to the page itself is the current page, and a link to a page that holds it, such as the start page of its book
 // or the archive of the posts, is current as well, except the home page, which holds every page.
-// The link of "blyss:books" is a menu, a <details>, of the start pages of the books of the language, in the order of
-// books, with label as its button, or the label book without one; a single book is a link like any other, and a
-// language without books lacks it. records are the pages, posts and docs of the website, books the names of the books.
-export function renderMainNavigation(record, links, translationIndex, records = [], books = []) {
+// The link of "blyss:books" is a menu, a <details>, of bookStarts, the start pages of the books of the language in the
+// order of books, with label as its button, or the label book without one; a single book is a link like any other, and
+// a language without books lacks it.
+export function renderMainNavigation(record, links, translationIndex, bookStarts = []) {
   const { labels } = record.languageConfig;
   const shown = (text, icon) => (icon === undefined ? escapeHtml(text) : `<img src="${escapeHtml(icon)}" alt="${escapeHtml(text)}">`);
   const linkTo = (page, text, icon) => {
@@ -81,10 +81,8 @@ export function renderMainNavigation(record, links, translationIndex, records = 
   const items = links.flatMap(({ translationKey, href, label, icon }) => {
     if (href !== undefined) return [`<li><a href="${escapeHtml(href)}">${shown(labels[label], icon)}</a></li>`];
     if (translationKey === booksKey) {
-      const starts = books.flatMap(book => records.filter(item => item.type === "book" && item.book === book &&
-        item.languageKey === record.languageKey && item.url === `/${record.languageKey}/${book}/`));
-      if (starts.length < 2) return starts.map(page => `<li>${linkTo(page, label === undefined ? titleOf(page) : labels[label], icon)}</li>`);
-      const entries = starts.map(page => `<li>${linkTo(page, titleOf(page))}</li>`).join("\n            ");
+      if (bookStarts.length < 2) return bookStarts.map(page => `<li>${linkTo(page, label === undefined ? titleOf(page) : labels[label], icon)}</li>`);
+      const entries = bookStarts.map(page => `<li>${linkTo(page, titleOf(page))}</li>`).join("\n            ");
       return [`<li><details>\n          <summary>${shown(labels[label ?? "book"], icon)}</summary>\n          <ul>\n            ${entries}\n          </ul>\n        </details></li>`];
     }
     const page = translationIndex.get(translationKey)?.find(item => item.languageKey === record.languageKey);
