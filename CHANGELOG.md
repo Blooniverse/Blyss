@@ -112,6 +112,14 @@
   They move from the repository's `.github/workflows/` into the starter's,
   and their comments list what to set before removing `.disabled` from a
   name.
+- **Template of the lists**: `templates/list.html`, optional like
+  `home.html` and `book.html`, renders the archive of the posts, the tag
+  index and the pages of each tag; without it, they keep `page.html`. The
+  starter's `list.html` puts the list directly into `<main>`, without an
+  `<article>` around it, since a list is no article of its own. To give a
+  website the template, copy the starter's `templates/list.html` and the
+  rule `:is(article, body[data-kind="list"] main) > header` of its
+  `static/assets/css/main.css`.
 
 ### Changes
 

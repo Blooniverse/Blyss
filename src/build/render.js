@@ -168,8 +168,9 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   const isBook = record.type === "book";
   const dateBlock = metadata.datePublished
     ? `    <p><time datetime="${escapeHtml(metadata.datePublished)}">${escapeHtml(metadata.datePublished)}</time></p>` : "";
-  // Without a home.html or a book.html template, home pages and docs use page.html.
-  const inner = (record.type === "post" && templates.post && "post") || (isBook && templates.book && "book") || (home && templates.home && "home") || "page";
+  // Without a home.html, a book.html or a list.html template, home pages, docs and lists use page.html.
+  const inner = (record.type === "post" && templates.post && "post") || (isBook && templates.book && "book") || (home && templates.home && "home") ||
+    (kind === "list" && templates.list && "list") || "page";
   const innerTemplate = templates[inner];
   const shown = regions.of(kind, record.languageKey);
   const regionTemplates = Object.values(shown).map(region => region?.template ?? "").join("");
