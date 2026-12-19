@@ -5,15 +5,16 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "nod
 import { fileURLToPath } from "node:url";
 import { greet } from "../banner.js";
 import { BlyssError } from "../errors.js";
-import { isSystemFile } from "../build/paths.js";
+import { deletedOutputName, isSystemFile } from "../build/paths.js";
 
 const packageRoot = fileURLToPath(new URL("../../", import.meta.url));
 const startersDirectory = join(packageRoot, "starters");
 const defaultStarter = "lean";
 // npm never publishes files named .gitignore, so a bundled starter stores them without the leading dot.
 const renamedFiles = new Map([["gitignore", ".gitignore"]]);
-// A starter of your own may be a website in use: its repository, its packages and its output stay behind.
-const skippedTopLevel = new Set([".git", "node_modules", "public"]);
+// A starter of your own may be a website in use: its repository, its packages and its output stay behind, also the
+// previous output that an interrupted build has left (see build in src/build/build.js).
+const skippedTopLevel = new Set([".git", "node_modules", "public", deletedOutputName]);
 const validNamePart = /^[a-z0-9][a-z0-9._-]*$/;
 const reservedNames = new Set([...builtinModules, "node_modules", "favicon.ico"]);
 

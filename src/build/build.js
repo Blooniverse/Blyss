@@ -1,5 +1,5 @@
 import { cp, lstat, mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
-import { basename, dirname, extname, join, relative, sep } from "node:path";
+import { basename, extname, join, relative, sep } from "node:path";
 import { loadConfig } from "../config.js";
 import { BlyssError, BlyssErrors } from "../errors.js";
 import { dateAdvice, isDate } from "./dates.js";
@@ -12,7 +12,7 @@ import { createListRecords, parseTags, postsKey, tagKey, tagsKey, trailOf } from
 import { renderFragments } from "./fragments.js";
 import { readFrontMatter } from "./front-matter.js";
 import { languagesOf } from "./languages.js";
-import { isSystemFile, resolvePaths } from "./paths.js";
+import { deletedOutputOf, isSystemFile, resolvePaths } from "./paths.js";
 import { renderRecord } from "./render.js";
 import { assertSite, basePathOf, booksOf, isBookName, layoutOf, orderBooks } from "./settings.js";
 import { arrangeRegions } from "./regions.js";
@@ -342,7 +342,7 @@ export async function build(projectDir, configPath = './blyss.config.js', { draf
     throw new BlyssError(`${relative(projectDir, path) || '.'} could not be deleted: another program keeps writing into ` +
       `${relative(projectDir, error.path) || '.'}. Stop it, or let it write elsewhere, and build again.`);
   });
-  const deleted = join(dirname(publicDirectory), `.${basename(publicDirectory)}.deleting`);
+  const deleted = deletedOutputOf(publicDirectory);
   await remove(deleted);
   // An output that cannot be moved, such as the mount point of a volume, is deleted where it is.
   await rename(publicDirectory, deleted).then(() => remove(deleted), error => error.code === 'ENOENT' || remove(publicDirectory));

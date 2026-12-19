@@ -1,5 +1,5 @@
 node_modules/
 public/
-.public.deleting/
+.blyss.deleting/
 *.log
 .DS_Store

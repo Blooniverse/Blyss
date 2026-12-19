@@ -371,11 +371,12 @@ describe("blyss init", () => {
     assert.match(lean.stdout, /^Created a lean Blyss website in /);
     assert.deepEqual(await listFiles(join(cwd, "lean")), await starterFiles());
 
-    // A website in use as a starter: its repository, packages, output and links stay behind, and it gets a package.json.
+    // A website in use as a starter: its repository, packages, output, output left by an interrupted build and links stay behind, and it gets a package.json.
     const own = join(cwd, "own");
     await cp(join(cwd, "lean"), own, { recursive: true });
     await rm(join(own, "package.json"));
-    for (const file of [join(".git", "HEAD"), join("node_modules", "x", "index.js"), join("public", "index.html")]) {
+    for (const file of [join(".git", "HEAD"), join("node_modules", "x", "index.js"), join("public", "index.html"),
+      join(".blyss.deleting", "index.html")]) {
       await mkdir(dirname(join(own, file)), { recursive: true });
       await writeFile(join(own, file), "");
     }
@@ -3316,6 +3317,17 @@ describe("invalid configuration", () => {
     });
   }
 
+  test("refuses a source in the directory to which a build moves the previous output, without deleting anything", async () => {
+    const files = await listFiles(join(sandbox, "unsafe"));
+    await withConfig('static: "static"', 'static: ".blyss.deleting"', async () => {
+      const result = run(["build"], site);
+      assert.equal(result.status, 1);
+      assert.equal(result.stderr, 'Cannot use directories.static ".blyss.deleting": every build deletes .blyss.deleting, beside ' +
+        "directories.public, so it must be outside it.\nUse another directory.\n");
+    });
+    assert.deepEqual(await listFiles(join(sandbox, "unsafe")), files);
+  });
+
   test("refuses a pagination.pageSize that is not a whole number greater than 0", async () => {
     for (const value of ["0", '"10"']) {
       await withConfig("pageSize: 10", `pageSize: ${value}`, async () => {
@@ -3630,7 +3642,7 @@ describe("a website whose output another program writes into", () => {
     const [code] = await exited;
     assert.equal(code, 0, stderr);
     assert.ok((await stat(join(directory, "index.html"))).isFile());
-    await assert.rejects(stat(join(site, ".public.deleting")), { code: "ENOENT" });
+    await assert.rejects(stat(join(site, ".blyss.deleting")), { code: "ENOENT" });
   });
 });
 

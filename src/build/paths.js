@@ -36,9 +36,19 @@ export function resolvePaths(projectDir, config) {
   const refusePublic = requirement => new BlyssError(`Cannot use directories.public "${directories.public}": ` +
     `every build deletes it, so it must be ${requirement}.\nUse a dedicated directory such as "public".`);
   if (publicDirectory === root || !within(root, publicDirectory)) throw refusePublic(`a subdirectory of ${root}`);
+  const deleted = deletedOutputOf(publicDirectory);
   for (const name of ["components", "content", "static", "templates"]) {
     const directory = paths[`${name}Directory`];
     if (within(publicDirectory, directory) || within(directory, publicDirectory)) throw refusePublic(`separate from directories.${name}`);
+    if (within(deleted, directory)) {
+      throw new BlyssError(`Cannot use directories.${name} "${directories[name]}": every build deletes ` +
+        `${nodePath.relative(root, deleted)}, beside directories.public, so it must be outside it.\nUse another directory.`);
+    }
   }
   return paths;
 }
+
+// Where a build moves the previous output to delete it (see build in build.js), beside the output. Its name is the
+// same for every output, so that a single line of .gitignore covers it.
+export const deletedOutputName = ".blyss.deleting";
+export const deletedOutputOf = publicDirectory => resolve(publicDirectory, "..", deletedOutputName);
