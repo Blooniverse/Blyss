@@ -54,7 +54,7 @@ if (stream && "IntersectionObserver" in window) {
     observer.observe(nav);
     stream.addEventListener("click", event => {
       const link = pager();
-      if (event.target.closest('a[rel="next"]') !== link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!link || loading || event.target.closest('a[rel="next"]') !== link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       loadMore(true);
     });
