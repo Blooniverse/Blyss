@@ -3453,6 +3453,28 @@ describe("co-authoring with agents", () => {
     await rm(join(site, "_content", "en", "pages", "greetings.md"));
   });
 
+  test("blyss check advises the slug of a translation whose file name matters, with which blyss new creates it", async () => {
+    const german = join("_content", "de", "pages");
+    const lacking = [join(german, "index.md"), join(german, "404.md")];
+    const originals = await Promise.all(lacking.map(file => readFile(join(site, file), "utf8")));
+    try {
+      await Promise.all(lacking.map(file => rm(join(site, file))));
+      assert.equal(run(["new", "doc", "--book", "manual", "--slug", "index", "Manual"], site).status, 0);
+      const { warnings } = JSON.parse(run(["check", "--json"], site).stdout);
+      for (const [file, translation] of [[join("_content", "en", "pages", "index.md"), lacking[0]],
+        [join("_content", "en", "pages", "404.md"), lacking[1]],
+        [join("_content", "en", "books", "manual", "index.md"), join("_content", "de", "books", "manual", "index.md")]]) {
+        const args = warnings.find(warning => warning.file === file)?.message.match(/, as in blyss new (.+) "<title>"\.$/)?.[1];
+        assert.ok(args, file);
+        const result = run(["new", ...args.split(" "), "Titel"], site);
+        assert.equal(result.stdout, `Created ${translation} as a draft: remove its line draft: true to publish it.\n`, result.stderr);
+      }
+    } finally {
+      await Promise.all(lacking.map((file, index) => writeFile(join(site, file), originals[index])));
+      for (const language of ["en", "de"]) await rm(join(site, "_content", language, "books", "manual"), { recursive: true, force: true });
+    }
+  });
+
   test("the library rejects invalid post dates without creating files", async () => {
     const { createContent } = await import("@blooniverse/blyss");
     const content = join(site, "_content");

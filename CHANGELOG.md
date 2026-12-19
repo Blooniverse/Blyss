@@ -164,6 +164,10 @@
   `heroCards.md` or `overlayCards.md`, or in `hero.md` or `overlay.md`,
   stops the build instead of counting as a comment. A line of many
   comments followed by text no longer makes the build hang.
+- **Missing translations**: for the home page, the page "not found" and the
+  start page of a book, the `blyss new` command that `blyss check` suggests
+  has `--slug index` or `--slug 404`, so that it creates `index.md` or
+  `404.md` instead of a file named after the title.
 
 ## 1.0.0 — 2026-11-29
 
