@@ -173,10 +173,10 @@
   Blyss trusts its authors, so that a review finding that needs input
   malformed on purpose is answered as won't-fix.
 - **Release posts**: each version of Blyss gets a post in the starter, in
-  every language, and the posts on all earlier versions stay. `AGENTS.md`
-  tells an agent how to write it from the version's section of this
-  changelog, and the steps of a release in `cd-prod-publish-npm.yml` have
-  it written before the release is published.
+  every language, and the posts on all earlier versions stay; the first is
+  on 1.0.0. `AGENTS.md` tells an agent how to write it from the version's
+  section of this changelog, and the steps of a release in
+  `cd-prod-publish-npm.yml` have it written before the release is published.
 - **Tests**: the tests of the starter expect a further page of its archive
   and of each tag for every `pagination.pageSize` of their posts, so that
   they hold as the starter's posts add up.
