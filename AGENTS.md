@@ -97,9 +97,9 @@ CI tests the newest Node.js 24 and 26. To test the oldest supported version: `N=
 Each version of Blyss gets a post in the starter, and the posts on all versions stay in `_content/`: `blyss init` copies them into every new website. When the maintainer asks for the post on a version, as the steps of a release in `cd-prod-publish-npm.yml` have them do:
 
 - Take its content from the version's section of `CHANGELOG.md` and the docs that it concerns, nothing else. Open with what the version brings its users, explain each breaking change with the steps to update, and sum up the rest. Link those docs in the starter's book, `CHANGELOG.md` on GitHub and the release, `https://github.com/Blooniverse/Blyss/releases/tag/v<version>`.
-- Write it in each language of the starter, each text for its readers, as `starters/lean/_authoring/style-guide.md` asks. Give it a title that names the version and what it brings most, and the slug `init-blyss-<version>` with hyphens for the dots: `node bin/blyss.js new post --slug init-blyss-1-0-1 "<title>"`, adding `--lang <language> --key <its translationKey>` for each further language. Then remove `draft: true`, so that the post ships with the version.
+- Write it in each language of the starter, each text for its readers, as `starters/lean/_authoring/style-guide.md` asks. Give it a title that names the version and what it brings most, and in every language the slug `blyss-release-v<version>` with hyphens for the dots: `node bin/blyss.js new post --slug blyss-release-v1-0-1 "<title>"`, adding `--lang <language> --key <its translationKey>` for each further language. Then remove `draft: true`, so that the post ships with the version.
 - Date it with the date of the version in `CHANGELOG.md`, or today while it has none: in `datePublished`, and at the start of the names of its files and of its `translationKey`. `blyss new` dates it today: if the version's date differs, change all three in every language.
-- Keep the posts on the versions before, `*-init-blyss-*.md`, in every language: never remove one.
+- Keep the posts on the versions before, `*-blyss-release-v*.md`, in every language: never remove one.
 - Run `node bin/blyss.js check --json` and `npm test`, and open a pull request.
 
 ## Pull requests and CI

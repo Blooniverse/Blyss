@@ -2,7 +2,7 @@
 title: One apostrophe, six shells
 description: A day of work on Blyss with an AI agent, and an apostrophe that only six real shells could settle.
 datePublished: 2026-12-19
-translationKey: 261219-init-one-apostrophe-six-shells
+translationKey: 261219-one-apostrophe-six-shells
 tags: [Blyss, AI]
 ---
 
