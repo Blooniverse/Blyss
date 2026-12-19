@@ -3,6 +3,7 @@ import { copyFile, lstat, mkdir, readdir, readFile, realpath, rm, rmdir, stat, w
 import { builtinModules } from "node:module";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { greet } from "../banner.js";
 import { BlyssError } from "../errors.js";
 import { isSystemFile } from "../build/paths.js";
 
@@ -193,5 +194,6 @@ export async function init(projectDir, directory = ".", options = {}) {
     if (error instanceof BlyssError || !error?.syscall) throw error;
     throw new BlyssError(`Cannot initialize ${destination}:\n  ${error.message}`, { cause: error });
   }
+  greet();
   console.log(successMessage(cwd, destination, directory, starter));
 }

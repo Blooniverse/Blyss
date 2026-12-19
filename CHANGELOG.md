@@ -84,6 +84,10 @@
 
 ### Changes
 
+- **Banner**: at a terminal, `blyss init` and `blyss serve` (so also
+  `npm start` and `npm run dev`) greet with BLYSS in large letters and the
+  name and version of its npm package, in a frame, above their messages; a
+  pipe or a log gets the messages alone.
 - **Check**: `blyss check` warns of each `#` heading in the text of a page,
   a post or a doc, whose title the templates already show as its heading.
 - **Starter**: a favicon, `static/assets/img/favicon.svg`, shows the

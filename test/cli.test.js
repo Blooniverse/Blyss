@@ -17,6 +17,9 @@ import { fileFor, listenAddress } from "../src/server/server.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const cli = join(root, "bin", "blyss.js");
+// script of util-linux runs a command in a terminal of its own.
+const noTerminal = process.platform !== "linux" ||
+  !/util-linux/.test(spawnSync("script", ["--version"], { encoding: "utf8" }).stdout ?? "");
 const starter = join(root, "starters", "lean");
 const blyss = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
 const validPackageName = /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/;
@@ -264,6 +267,18 @@ describe("blyss init <new-directory>", () => {
   test("prints the destination and next steps", () => {
     assert.equal(result.stdout, `Created a lean Blyss website in ${site}.\n\nNext steps:\n` +
       `  cd ${join("new", "site")}\n  npm install\n  npm run build\n  npm start\n`);
+  });
+
+  test("greets a terminal with a banner above that message", { skip: noTerminal && "needs script of util-linux" }, async () => {
+    const command = `"${process.execPath}" "${cli}" init "${join(sandbox, "terminal")}"`;
+    const terminal = spawnSync("script", ["-qec", command, "/dev/null"], { encoding: "utf8" });
+    assert.equal(terminal.status, 0, terminal.stdout);
+    const output = terminal.stdout.replaceAll("\r\n", "\n");
+    const { name, version } = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
+    assert.match(output, /^\n╭─+╮\n(?:│ .+ │\n){8}╰─+╯\n\nCreated a lean Blyss website in /);
+    assert.ok(output.includes(`NPM package: ${name} ${version}`));
+    const frame = output.split("\n\n")[0].trim().split("\n");
+    assert.ok(frame.every(line => line.length === frame[0].length), "a frame of even width");
   });
 
   test("copies dotfiles such as .gitignore", async () => {
@@ -846,6 +861,24 @@ describe("blyss serve", () => {
       }
       assert.equal(stdout, `Blyss is serving public/ on port ${port} of 127.0.0.1: http://127.0.0.1:${port}/\n`);
       assert.equal((await fetch(`http://127.0.0.1:${port}/`, { redirect: "manual" })).status, 302);
+    } finally {
+      server.kill();
+    }
+    await exited;
+  });
+
+  test("greets a terminal with the banner before it serves", { skip: noTerminal && "needs script of util-linux", timeout: 15_000 }, async () => {
+    const port = await freePort();
+    const server = spawn("script", ["-qec", `"${process.execPath}" "${cli}" serve --port ${port}`, "/dev/null"], { cwd: site });
+    const exited = once(server, "exit");
+    server.stdout.setEncoding("utf8");
+    try {
+      let stdout = "";
+      for await (const chunk of server.stdout) {
+        stdout += chunk;
+        if (/Blyss is serving[^\n]*\n/.test(stdout)) break;
+      }
+      assert.match(stdout.replaceAll("\r\n", "\n"), /^\n╭─+╮\n(?:│ .+ │\n){8}╰─+╯\n\nBlyss is serving public\//);
     } finally {
       server.kill();
     }
