@@ -18,7 +18,8 @@ import { fileFor, listenAddress } from "../src/server/server.js";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const cli = join(root, "bin", "blyss.js");
 // script of util-linux runs a command in a terminal of its own.
-const noTerminal = process.platform !== "linux" || spawnSync("script", ["--version"]).error;
+const noTerminal = process.platform !== "linux" ||
+  !/util-linux/.test(spawnSync("script", ["--version"], { encoding: "utf8" }).stdout ?? "");
 const starter = join(root, "starters", "lean");
 const blyss = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
 const validPackageName = /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/;
