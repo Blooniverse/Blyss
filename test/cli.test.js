@@ -1127,6 +1127,14 @@ describe("a site with several tagged posts", () => {
     return html.slice(html.indexOf("<main>"), html.indexOf("</main>"));
   };
   const postSlugs = async path => [...(await main(path)).matchAll(/href="\/\w+\/posts\/([^/"]+)\/"/g)].map(match => match[1]);
+  // The posts of the cards of a list, and those of its index, by the year under which it lists them.
+  const cardSlugs = async path => [...(await main(path)).matchAll(/<h2><a href="\/\w+\/posts\/([^/"]+)\/">/g)].map(match => match[1]);
+  const indexOf = async path => {
+    const html = await main(path);
+    const index = html.slice(html.indexOf('<aside class="post-index">'), html.indexOf("</aside>"));
+    return [...index.matchAll(/<details( open)?>\n<summary>([^<]+)<\/summary>\n([\s\S]*?)<\/details>/g)].map(([, open, year, list]) =>
+      [`${year}${open ? " open" : ""}`, [...list.matchAll(/href="\/\w+\/posts\/([^/"]+)\/"/g)].map(match => match[1])]);
+  };
   // The path of the start page of the one book of a language, such as en/books/blyss, beside which its feed lies.
   const bookOf = async language => {
     const feeds = (await listFiles(join(site, "public", language))).filter(file => file.endsWith("/feed.xml"));
@@ -1158,10 +1166,10 @@ describe("a site with several tagged posts", () => {
         "---\ntitle: Style\ndatePublished: 2026-11-12\ntranslationKey: fixture-style\ntags: Blyss\n---\n\nText.\n");
     }
     const posts = {
-      oldest: ["title: Oldest\ndatePublished: 2026-01-01\ntags: Blyss", "Text."],
+      oldest: ["title: Oldest\ndatePublished: 2025-12-31\ntags: Blyss", "Text."],
       newest: ['title: </script><script>alert(1)</script>\ndatePublished: 2026-12-31\ntags:\n  - Static Sites\n  - "Über Blyss"',
         "Text."],
-      older: ["title: Older\ndatePublished: 2026-06-30\ntags: [blyss, static sites]", "Text."]
+      older: ["title: Older\ndescription: Notes on <static> sites & more.\ndatePublished: 2026-06-30\ntags: [blyss, static sites]", "Text."]
     };
     for (const [slug, [frontMatter, body]] of Object.entries(posts)) {
       await writeFile(join(site, "_content", "en", "posts", `${slug}.md`), `---\n${frontMatter}\n---\n\n${body}\n`);
@@ -1193,7 +1201,7 @@ describe("a site with several tagged posts", () => {
   test("shows the cards of heroCards.md in the hero of the home pages and those of overlayCards.md in the overlay of the other pages", async () => {
     const region = async (path, start) => {
       const html = await readFile(join(site, "public", path), "utf8");
-      return html.includes(start) ? html.slice(html.indexOf(start), html.indexOf("</aside>")) : "";
+      return html.includes(start) ? html.slice(html.indexOf(start), html.indexOf("</aside>", html.indexOf(start))) : "";
     };
     const hero = path => region(path, '<aside class="hero"');
     const overlay = path => region(path, '<div id="overlay"');
@@ -1216,11 +1224,34 @@ describe("a site with several tagged posts", () => {
   });
 
   test("archives all posts newest first, pageSize posts per page", async () => {
-    assert.deepEqual(await postSlugs("en/posts"), ["newest", "fixture-style"]);
-    assert.deepEqual(await postSlugs("en/posts/page/2"), ["fixture-intro", "older"]);
-    assert.deepEqual(await postSlugs("en/posts/page/3"), ["oldest"]);
+    assert.deepEqual(await cardSlugs("en/posts"), ["newest", "fixture-style"]);
+    assert.deepEqual(await cardSlugs("en/posts/page/2"), ["fixture-intro", "older"]);
+    assert.deepEqual(await cardSlugs("en/posts/page/3"), ["oldest"]);
     await assert.rejects(stat(join(site, "public", "en", "posts", "page", "4")), { code: "ENOENT" });
     assert.match(await page("en"), /<a href="\/en\/posts\/">Posts<\/a>/);
+  });
+
+  test("shows each post of a list as a card, with its description as the teaser", async () => {
+    const card = async (path, slug) => {
+      const html = await main(path);
+      const start = html.indexOf(`<article class="post-card">\n  <h2><a href="/en/posts/${slug}/">`);
+      assert.notEqual(start, -1, `${path}: ${slug}`);
+      return html.slice(start, html.indexOf("</article>", start));
+    };
+    const older = await card("en/posts/page/2", "older");
+    assert.ok(older.includes('<p class="post-card-date"><time datetime="2026-06-30">2026-06-30</time></p>'), older);
+    assert.ok(older.includes('<p class="post-card-teaser">Notes on &lt;static&gt; sites &amp; more.</p>'), older);
+    assert.ok(older.includes('<a href="/en/tags/static-sites/" rel="tag">Static Sites</a>'), older);
+    assert.ok(older.includes('<a href="/en/posts/older/" aria-label="Read more: Older">Read more</a>'), older);
+    assert.doesNotMatch(await card("en/tags/blyss/page/2", "oldest"), /post-card-teaser/);
+    assert.match(await main("en/posts"), /<section class="post-stream" data-post-stream data-loading-label="Loading older posts…">/);
+  });
+
+  test("lists every post of a list beside its cards, by year, with only the newest year open", async () => {
+    const all = [["2026 (4) open", ["newest", "fixture-style", "fixture-intro", "older"]], ["2025 (1)", ["oldest"]]];
+    for (const path of ["en/posts", "en/posts/page/2", "en/posts/page/3"]) assert.deepEqual(await indexOf(path), all, path);
+    assert.deepEqual(await indexOf("en/tags/static-sites"), [["2026 (2) open", ["newest", "older"]]]);
+    assert.match(await main("de/posts"), /<nav aria-label="Alle Beiträge">\n<h2>Alle Beiträge<\/h2>/);
   });
 
   test("rejects a post at the URL of a generated page", async () => {
@@ -1245,8 +1276,8 @@ describe("a site with several tagged posts", () => {
     assert.ok((await main("en/posts/page/2")).includes(pager("/en/posts/", "/en/posts/page/3/")));
     assert.ok((await main("en/posts/page/3")).includes(pager("/en/posts/page/2/", null)));
     assert.match(await page("en/posts/page/2"), /<title>Posts – Page 2 \| My Website<\/title>/);
-    assert.doesNotMatch(await main("de/tags/markdown"), /<nav/);
-    assert.doesNotMatch(await main("en/tags/static-sites"), /<nav/);
+    assert.doesNotMatch(await main("de/tags/markdown"), /<nav aria-label="Seitennavigation"/);
+    assert.doesNotMatch(await main("en/tags/static-sites"), /<nav aria-label="Pagination"/);
     await assert.rejects(stat(join(site, "public", "en", "tags", "static-sites", "page")), { code: "ENOENT" });
   });
 
@@ -1259,11 +1290,11 @@ describe("a site with several tagged posts", () => {
     const tags = [...(await main("en/tags")).matchAll(/<li><a href="[^"]+">([^<]+)<\/a> (\(\d+\))<\/li>/g)];
     assert.deepEqual(tags.map(([, name, count]) => `${name} ${count}`),
       ["Blyss (4)", "Markdown (1)", "Static Sites (2)", "Über Blyss (1)"]);
-    assert.deepEqual(await postSlugs("en/tags/blyss"), ["fixture-style", "fixture-intro"]);
-    assert.deepEqual(await postSlugs("en/tags/blyss/page/2"), ["older", "oldest"]);
+    assert.deepEqual(await cardSlugs("en/tags/blyss"), ["fixture-style", "fixture-intro"]);
+    assert.deepEqual(await cardSlugs("en/tags/blyss/page/2"), ["older", "oldest"]);
     await assert.rejects(stat(join(site, "public", "en", "tags", "blyss", "page", "3")), { code: "ENOENT" });
-    assert.deepEqual(await postSlugs("en/tags/static-sites"), ["newest", "older"]);
-    assert.deepEqual(await postSlugs("en/tags/uber-blyss"), ["newest"]);
+    assert.deepEqual(await cardSlugs("en/tags/static-sites"), ["newest", "older"]);
+    assert.deepEqual(await cardSlugs("en/tags/uber-blyss"), ["newest"]);
     assert.match(await page("en/tags/blyss"), /<a lang="de" hreflang="de" href="\/de\/tags\/blyss\/">Deutsch<\/a>/);
   });
 
@@ -1383,7 +1414,7 @@ describe("a site with several tagged posts", () => {
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
     const post = graph.find(node => node["@type"] === "BlogPosting");
     assert.equal(post.headline, "Oldest");
-    assert.equal(post.datePublished, "2026-01-01");
+    assert.equal(post.datePublished, "2025-12-31");
     assert.deepEqual(post.author, { "@id": "https://example.com/#publisher" });
   });
 
@@ -1409,7 +1440,7 @@ describe("a site with several tagged posts", () => {
 
   test("escapes JSON-LD so that content cannot close its script element", async () => {
     const html = await page("en/posts/newest");
-    assert.equal(html.match(/<\/script/gi).length, 3, "the scripts of the menus of the top bar and of the overlay's slider, and JSON-LD");
+    assert.equal(html.match(/<\/script/gi).length, 4, "the scripts of the menus of the top bar, of the post stream and of the overlay's slider, and JSON-LD");
     const jsonLd = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const post = jsonLd["@graph"].find(node => node["@type"] === "BlogPosting");
     assert.equal(post.name, "</script><script>alert(1)</script>");
