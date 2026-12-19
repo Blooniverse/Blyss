@@ -33,10 +33,52 @@ function renderList(items) {
   return items.length ? `<ul>\n${items.map(item => `  <li>${item}</li>`).join("\n")}\n</ul>\n` : "";
 }
 
+const timeOf = date => (date ? `<time datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>` : "");
+const titleOf = post => post.metadata.title || post.url;
+
 function renderPostItem(post) {
   const date = post.metadata.datePublished;
-  const time = date ? `<time datetime="${escapeHtml(date)}">${escapeHtml(date)}</time> ` : "";
-  return `${time}<a href="${escapeHtml(post.url)}">${escapeHtml(post.metadata.title || post.url)}</a>`;
+  return `${date ? `${timeOf(date)} ` : ""}<a href="${escapeHtml(post.url)}">${escapeHtml(titleOf(post))}</a>`;
+}
+
+// A card of the stream: the title, the date, the description as the teaser, the tags and a link to the post.
+function renderPostCard(post, labels) {
+  const { datePublished: date, description } = post.metadata;
+  const url = escapeHtml(post.url);
+  const title = escapeHtml(titleOf(post));
+  const tags = post.tags.map(tag => `<a href="${escapeHtml(tag.url)}" rel="tag">${escapeHtml(tag.name)}</a>`);
+  return [
+    '<article class="post-card">',
+    `  <h2><a href="${url}">${title}</a></h2>`,
+    date && `  <p class="post-card-date">${timeOf(date)}</p>`,
+    description && `  <p class="post-card-teaser">${escapeHtml(description)}</p>`,
+    tags.length && `  <p class="post-card-tags">${escapeHtml(labels.tags)}: ${tags.join(", ")}</p>`,
+    `  <p class="post-card-more"><a href="${url}" aria-label="${escapeHtml(labels.readMore)}: ${title}">${escapeHtml(labels.readMore)}</a></p>`,
+    "</article>\n"
+  ].filter(Boolean).join("\n");
+}
+
+// Every post of a list, newest first, under the year of its date; undated posts come last, as in newestFirst. Each
+// year folds, and only the newest is open, so that the index stays short without a pager of its own.
+function renderPostIndex(posts, labels) {
+  const years = new Map();
+  for (const post of posts) {
+    const year = /^\d{4}/.exec(post.metadata.datePublished ?? "")?.[0] ?? labels.undated;
+    if (!years.has(year)) years.set(year, []);
+    years.get(year).push(post);
+  }
+  const groups = [...years].map(([year, listed], index) => `<details${index ? "" : " open"}>\n` +
+    `<summary>${escapeHtml(year)} (${listed.length})</summary>\n${renderList(listed.map(renderPostItem))}</details>\n`);
+  return `<nav aria-label="${escapeHtml(labels.allPosts)}">\n<h2>${escapeHtml(labels.allPosts)}</h2>\n${groups.join("")}</nav>\n`;
+}
+
+// A page of a list: the cards of its posts, which the starter's post-stream.js continues with those of the older
+// pages, followed by the pager, and beside them the index of all posts of the list.
+function renderPostListPage(listed, posts, labels, pager) {
+  if (!posts.length) return "";
+  return `<div class="post-list">\n<section class="post-stream" data-post-stream data-loading-label="${escapeHtml(labels.loadingPosts)}">\n` +
+    `${listed.map(post => renderPostCard(post, labels)).join("")}${pager}</section>\n` +
+    `<aside class="post-index">\n${renderPostIndex(posts, labels)}</aside>\n</div>\n`;
 }
 
 function renderPager(labels, newerUrl, olderUrl) {
@@ -78,7 +120,7 @@ export function createListRecords(config, records, locate) {
         pages.push({ list, posts: posts.slice(start, start + pageSize) });
       }
       pages.forEach(({ list, posts: listed }, index) => {
-        list.html = renderList(listed.map(renderPostItem)) + renderPager(labels, pages[index - 1]?.list.url, pages[index + 1]?.list.url);
+        list.html = renderPostListPage(listed, posts, labels, renderPager(labels, pages[index - 1]?.list.url, pages[index + 1]?.list.url));
       });
       return pages[0].list;
     };

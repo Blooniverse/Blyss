@@ -50,6 +50,10 @@ export default {
           pagination: "Pagination",
           newerPosts: "Newer posts",
           olderPosts: "Older posts",
+          readMore: "Read more", // the cards of the archive and the tag pages, down to loadingPosts
+          allPosts: "All posts",
+          undated: "Undated",
+          loadingPosts: "Loading older posts…",
           book: "Documentation",
           onThisPage: "On this page",
           copyMarkdown: "Copy Markdown",
@@ -97,6 +101,10 @@ export default {
           pagination: "Seitennavigation",
           newerPosts: "Neuere Beiträge",
           olderPosts: "Ältere Beiträge",
+          readMore: "Weiterlesen",
+          allPosts: "Alle Beiträge",
+          undated: "Ohne Datum",
+          loadingPosts: "Ältere Beiträge werden geladen …",
           book: "Dokumentation",
           onThisPage: "Auf dieser Seite",
           copyMarkdown: "Markdown kopieren",
@@ -130,7 +138,7 @@ export default {
   },
 
   // 2. Pagination
-  pagination: { pageSize: 10 }, // posts per archive and tag page; later pages are at <list>/page/<n>/
+  pagination: { pageSize: 10 }, // posts per archive and tag page, shown as cards, which post-stream.js continues while one scrolls; later pages are at <list>/page/<n>/
 
   // 3. Books: each directory of _content/<language>/books/ is a book, its name the start of its URLs, as "blyss" is in
   // /en/books/blyss/. Each book has its own start page, index.md, its own navigation and its own links to the previous
