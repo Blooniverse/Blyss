@@ -26,13 +26,21 @@ function valueOf(text) {
   return plain ? text : `"${text.replace(/["\\]/g, "\\$&")}"`;
 }
 
-// A value on a command line that Blyss suggests, in quotes if a shell would read it otherwise: in double quotes, as a
-// title is, such as "what's-new", unless a shell would expand some of it there, as $5 or !; then in single quotes, in
-// which '\'' is an apostrophe, such as 'it'\''s-$5'.
+// A value on a command line that Blyss suggests, in quotes if a shell would read it otherwise, so that POSIX shells and
+// PowerShell alike read it as it is. A start of letters, digits and _ . : / - needs none if it begins with a letter or
+// digit, since PowerShell reads a -, . or : at the beginning in its own way: -v1.0 as -v1 and .0. Any other value is in
+// double quotes, as a title is, such as "what's-new", unless a shell would expand some of it there, as $5 or !, or end
+// them at “, ” or „, as PowerShell does; then in single quotes, such as '$5-off', unless an apostrophe or ‘, ’, ‚ or ‛
+// would end them. A value with both is in quotes only after its start, since PowerShell ends a value that starts with a
+// quote at the closing one: its apostrophes in double quotes, the rest in single quotes, such as it"'"'s-$5'.
+// PowerShell reads one without such a start in parts.
 export function argumentOf(value) {
   const text = String(value);
-  if (/^[\p{L}\p{M}\p{N}_.:/-]+$/u.test(text)) return text;
-  return /[$`"\\!]/.test(text) ? `'${text.replaceAll("'", "'\\''")}'` : `"${text}"`;
+  const start = /^[\p{L}\p{N}][\p{L}\p{M}\p{N}_.:/-]*/u.exec(text)?.[0] ?? "";
+  if (start && start === text) return text;
+  if (!/[$`"\\!“”„]/.test(text)) return `"${text}"`;
+  if (!/['‘’‚‛]/.test(text)) return `'${text}'`;
+  return start + text.slice(start.length).replace(/(['‘’‚‛]+)|[^'‘’‚‛]+/gu, (part, apostrophes) => apostrophes ? `"${part}"` : `'${part}'`);
 }
 
 // Today in the time zone of this computer, as in 2026-11-26.
