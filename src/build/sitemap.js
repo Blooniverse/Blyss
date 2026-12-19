@@ -1,7 +1,9 @@
 import { alternatesFor } from "./translations.js";
 
-function escapeXml(value) {
-  return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
+// XML forbids most control characters, such as a vertical tab pasted from a word processor: one would make the whole
+// file unreadable, so they are removed.
+export function escapeXml(value) {
+  return String(value).replace(/[^\t\n\r\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu, "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
 }
 
 // The dates of the pages are checked when their content is read (see assertDates in build.js).

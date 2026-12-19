@@ -12,6 +12,13 @@
 
 ### New features
 
+- **RSS feeds**: the build writes an RSS 2.0 feed of the posts of each language,
+  `/<language>/feed.xml`, and one of the docs of each book, `feed.xml` at the URL of
+  its start page, such as `/<language>/book/feed.xml`, newest first by `datePublished`.
+  `feeds: { enabled, maxItems }` in `blyss.config.js` turns them off or sets
+  their length, 20 by default. `{{feedLinks}}` links each page to the feed of
+  the posts, and a doc to that of its book: add it to the `<head>` of your
+  `templates/document.html`, after `{{alternateLinks}}`, as the starter has it.
 - **Menu of the books**: the link `{ translationKey: "blyss:books", label: "book" }`
   of `mainNavigation`, which the starter now has instead of its link to
   `book`, is a dropdown menu of the start pages of the books of a language,
