@@ -36,7 +36,7 @@ function renderPager(previous, next, labels) {
   return `<nav aria-label="${escapeHtml(labels.pagination)}">\n<ul>\n${links.map(link => `  <li>${link}</li>`).join("\n")}\n</ul>\n</nav>\n`;
 }
 
-// The docs of a book lie in its directory of a language, such as _content/<language>/book/, and each directory
+// The docs of a book lie in its directory of a language, such as _content/<language>/books/guide/, and each directory
 // within it is a section: its index.md is the start page of the section and names it in the navigation. Like the
 // sidebars of Docusaurus or MkDocs, the navigation follows the directories, and the docs beside each other are sorted
 // by their order, then by their titles. The previous and the next doc are those before and after a doc in the
@@ -45,11 +45,12 @@ function renderPager(previous, next, labels) {
 export function arrangeBooks(projectDir, contentDirectory, records, drafts = []) {
   const docs = new Map();
   const sections = new Map();
-  // Each book of each language has a navigation of its own, such as en/book or de/guide.
+  // Each book of each language has a navigation of its own, such as en/guide or de/guide.
   const bookOf = record => `${record.languageKey}/${record.book}`;
   for (const record of records.filter(item => item.type === "book")) {
     const file = relative(projectDir, record.sourceFile);
-    const [, , ...path] = relative(contentDirectory, record.sourceFile).split(sep);
+    // The path within the book, after <language>/books/<book>/.
+    const [, , , ...path] = relative(contentDirectory, record.sourceFile).split(sep);
     const directories = path.slice(0, -1);
     const isIndex = basename(record.sourceFile, ".md") === "index";
     const doc = { record, file, title: record.metadata.title || record.url, order: orderOf(record, file), children: [],
@@ -68,7 +69,7 @@ export function arrangeBooks(projectDir, contentDirectory, records, drafts = [])
     }
     const section = sections.get(`${bookOf(record)}/${parent.join("/")}`);
     if (!section) {
-      const index = join(relative(projectDir, contentDirectory), record.languageKey, record.book, ...parent, "index.md");
+      const index = join(relative(projectDir, contentDirectory), record.languageKey, "books", record.book, ...parent, "index.md");
       if (drafts.includes(index)) {
         throw new BlyssError(`Cannot build ${file}: ${index}, the start page of its section, is a draft.\n` +
           "Make the doc a draft as well, or publish the start page: its title names the section in the navigation.");

@@ -19,7 +19,7 @@ export default {
   site: {
     name: "My Website", // CHANGE BEFORE PRODUCTION
     baseUrl: "https://example.com", // CHANGE BEFORE PRODUCTION: canonical, hreflang and JSON-LD URLs use it; with a path, as in "https://example.com/docs", the website lies below that path
-    defaultLanguage: "en", // the language of / and /404.html, one of the languages below (the first, if omitted); see _content/en/book/configuration.md
+    defaultLanguage: "en", // the language of / and /404.html, one of the languages below (the first, if omitted); see _content/en/books/blyss/configuration.md
     languageSwitcher: true, // or false, which hides the language switcher of the top bar; the hreflang alternates remain
     // Dedicated RDF graph nodes (serialised as JSON-LD):
     publisher: {
@@ -28,8 +28,8 @@ export default {
       url: "https://example.com" // CHANGE BEFORE PRODUCTION
     },
     // The languages, in the order of the language switcher. A key such as "en" names the language's directory in _content/
-    // and starts its URLs; every language needs a label, a locale and the same labels. _content/en/book/configuration.md
-    // tells how to add one.
+    // and starts its URLs; every language needs a label, a locale and the same labels.
+    // _content/en/books/blyss/configuration.md tells how to add one.
     languages: {
       en: {
         label: "English",
@@ -131,12 +131,12 @@ export default {
   // 2. Pagination
   pagination: { pageSize: 10 }, // posts per archive and tag page; later pages are at <list>/page/<n>/
 
-  // 3. Books: each name is a directory of docs in _content/<language>/ and the start of their URLs, as "book" is in
-  // /en/book/. Each book has its own start page, index.md, its own navigation and its own links to the previous and the
-  // next doc; blyss new doc puts a doc into the first book unless --book names another. Add a name, such as "guide",
-  // for a second book, which the link "blyss:books" of mainNavigation adds to its menu; _content/en/book/authoring/books/index.md
-  // tells more.
-  books: ["book"],
+  // 3. Books: each directory of _content/<language>/books/ is a book, its name the start of its URLs, as "blyss" is in
+  // /en/books/blyss/. Each book has its own start page, index.md, its own navigation and its own links to the previous
+  // and the next doc. books orders them, in the menu of the link "blyss:books" of mainNavigation and for blyss new doc,
+  // which puts a doc into the first book unless --book names another: the books it names come first, in its order, the
+  // others follow by name. _content/en/books/blyss/authoring/books/index.md tells more.
+  books: ["blyss"],
 
   // 4. Main navigation: the links of the top bar, in this order, which templates/document.html shows by the
   // placeholder mainNavigation. A translationKey links the page, the post, the doc or the list of that key in the
@@ -179,7 +179,7 @@ export default {
     showOn: { // the kinds of pages that have the overlay: the three content types, then the other kinds
       page: true, // the pages in _content/<language>/pages/
       post: true, // the posts in _content/<language>/posts/
-      book: true, // the docs of every book, such as those in _content/<language>/book/
+      book: true, // the docs of every book, in _content/<language>/books/
       home: false, // the home pages, which have the hero
       list: true, // the archive and the tag pages
       "not-found": true // the "not found" pages
@@ -237,7 +237,7 @@ export default {
     },
     // The diagrams show the fenced code blocks in their languages: mermaid, flowchart or flow, and vega-lite. The
     // browser draws them with the libraries below, which it loads from these URLs when a page shows such a diagram.
-    // By default they come from the content delivery network jsDelivr; _content/en/book/components.md tells how to
+    // By default they come from the content delivery network jsDelivr; _content/en/books/blyss/components.md tells how to
     // host them yourself.
     componentMermaid: {
       library: "https://cdn.jsdelivr.net/npm/mermaid@12.3.0/dist/mermaid.esm.min.mjs", // or your copy, such as "/assets/mermaid/mermaid.esm.min.mjs"
@@ -285,6 +285,6 @@ export default {
   // HTTP 302 and answer a missing route with /404.html and HTTP 404, as blyss serve does. They follow
   // site.defaultLanguage and the path of site.baseUrl by themselves. "azureStaticWebApps" writes
   // staticwebapp.config.json, "apache" .htaccess, as most shared web hosting reads, "netlify" and "cloudflarePages"
-  // _redirects; list any of them, or none. _content/en/book/deployment.md tells how to configure other hosts.
+  // _redirects; list any of them, or none. _content/en/books/blyss/deployment.md tells how to configure other hosts.
   hosting: ["azureStaticWebApps"]
 };

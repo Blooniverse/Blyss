@@ -13,6 +13,7 @@ import { parseFrontMatter } from "../src/build/front-matter.js";
 import { escapeHtml, withExternalLinks } from "../src/build/html.js";
 import { parseTags } from "../src/build/lists.js";
 import { isSystemFile } from "../src/build/paths.js";
+import { orderBooks } from "../src/build/settings.js";
 import { fileFor, listenAddress } from "../src/server/server.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -74,7 +75,7 @@ async function starterPages(language) {
   const directory = join(starter, "_content", language);
   const pages = [];
   const tags = new Set();
-  for (const section of ["pages", "posts", "book"]) {
+  for (const section of ["pages", "posts", "books"]) {
     const files = await listStarterFiles(join(directory, section)).catch(error => error.code === "ENOENT" ? [] : Promise.reject(error));
     for (const file of files.filter(file => file.endsWith(".md") && !(section === "pages" && file === "404.md"))) {
       const { metadata } = parseFrontMatter(await readFile(join(directory, section, file), "utf8"));
@@ -92,9 +93,14 @@ async function starterPages(language) {
 }
 
 const starterPagesOf = { en: await starterPages("en"), de: await starterPages("de") };
-// The doc of the starter's German book that lies deepest within its sections, if it has a book.
-const deepGermanDoc = starterPagesOf.de.filter(page => page.section === "book")
+// The doc of the starter's German books that lies deepest within its sections, if it has a book.
+const deepGermanDoc = starterPagesOf.de.filter(page => page.section === "books")
   .sort((a, b) => b.path.split("/").length - a.path.split("/").length)[0]?.path;
+// The first book of the starter in the order of its books, as blyss new doc chooses it, or "guide" if it has none: the
+// tests of the docs use it, and ensureBook gives a site that lacks it its start pages.
+const { default: starterConfig } = await import(pathToFileURL(join(starter, "blyss.config.js")).href);
+const firstBook = orderBooks(starterConfig.books ?? [], [...starterPagesOf.en, ...starterPagesOf.de]
+  .filter(page => page.section === "books").map(page => page.path.split("/")[2]))[0] ?? "guide";
 const sliderPost = starterEnglishPosts.find(post => post.markdown.includes("```{{componentSlider}}"));
 assert.ok(sliderPost, "The starter needs a post showing the slider component.");
 
@@ -141,11 +147,11 @@ async function showHiddenBlocks(site) {
   }
 }
 
-// Gives each language of a site a book with a start page, unless it has one: the tests of the docs need a book, which
-// the starter may have or not.
+// Gives each language of a site the start page of firstBook, unless it has one: the tests of the docs need a book,
+// which the starter may have or not.
 async function ensureBook(site) {
   for (const language of ["en", "de"]) {
-    const directory = join(site, "_content", language, "book");
+    const directory = join(site, "_content", language, "books", firstBook);
     await mkdir(directory, { recursive: true });
     await writeFile(join(directory, "index.md"), "---\ntitle: Book\n---\n\nText.\n", { flag: "wx" })
       .catch(error => { if (error.code !== "EEXIST") throw error; });
@@ -550,7 +556,7 @@ describe("a generated starter", () => {
     for (const language of ["en", "de"]) {
       const { headings } = await starterText(language, "footer.md");
       assert.ok(headings.length > 1, language);
-      for (const path of [`${language}/index.html`, `${language}/posts/index.html`, `${language}/book/index.html`, `${language}/404.html`]) {
+      for (const path of [`${language}/index.html`, `${language}/posts/index.html`, `${language}/books/${firstBook}/index.html`, `${language}/404.html`]) {
         assert.deepEqual(columns(await readFile(join(site, "public", path), "utf8")), headings, path);
       }
     }
@@ -575,7 +581,7 @@ describe("a generated starter", () => {
     };
     assert.equal(await nav("en/pages/about"), '<nav aria-label="Main navigation">\n      <ul>\n' +
       '        <li><a href="/en/">Home</a></li>\n        <li><a href="/en/posts/">Posts</a></li>\n' +
-      '        <li><a href="/en/tags/">Tags</a></li>\n        <li><a href="/en/book/">Documentation</a></li>\n' +
+      '        <li><a href="/en/tags/">Tags</a></li>\n' + `        <li><a href="/en/books/${firstBook}/">Documentation</a></li>\n` +
       '        <li><a href="/en/pages/about/" aria-current="page">About</a></li>\n' +
       '        <li><a target=_blank rel=noopener href="https://github.com/Blooniverse/Blyss"><img src="/assets/img/github.svg" alt="Blyss on GitHub"></a></li>\n      </ul>\n    </nav>');
     // The home page holds every page, but is current on itself only.
@@ -583,7 +589,7 @@ describe("a generated starter", () => {
       .find(entry => entry.isDirectory() && entry.name !== "page").name}`;
     for (const [path, current] of [["en", '/en/" aria-current="page'], ["en/posts", '/en/posts/" aria-current="page'],
       [await first("posts"), '/en/posts/" aria-current="true'], [await first("tags"), '/en/tags/" aria-current="true'],
-      [await first("book"), '/en/book/" aria-current="true']]) {
+      [await first(`books/${firstBook}`), `/en/books/${firstBook}/" aria-current="true`]]) {
       assert.deepEqual((await nav(path)).match(/[^"]+" aria-current="[^"]+/g), [current], path);
     }
   });
@@ -703,7 +709,7 @@ describe("a generated starter", () => {
 
   test("marks every page with its kind and the layout of blyss.config.js", async () => {
     const { default: { layout } } = await import(pathToFileURL(join(site, "blyss.config.js")).href);
-    const kindOf = { pages: "page", posts: "post", book: "book", lists: "list" };
+    const kindOf = { pages: "page", posts: "post", books: "book", lists: "list" };
     const kinds = Object.fromEntries([...starterPagesOf.en, ...starterPagesOf.de]
       .map(page => [page.path, /^[a-z]+\/index\.html$/.test(page.path) ? "home" : kindOf[page.section]]));
     Object.assign(kinds, { "en/404.html": "not-found", "de/404.html": "not-found" });
@@ -1183,7 +1189,7 @@ describe("a site with several tagged posts", () => {
     assert.deepEqual(cards(await hero("de/index.html")), heroGerman.headings);
     assert.equal(await overlay("en/index.html"), "");
     const about = await overlay("en/pages/about/index.html");
-    for (const path of ["en/posts/older/index.html", "en/tags/index.html", "en/book/index.html", "en/404.html"]) {
+    for (const path of ["en/posts/older/index.html", "en/tags/index.html", `en/books/${firstBook}/index.html`, "en/404.html"]) {
       assert.equal(await overlay(path), about, path);
       assert.equal(await hero(path), "", path);
     }
@@ -1322,13 +1328,14 @@ describe("a site with technical documentation", () => {
   before(async () => {
     site = join(sandbox, "book");
     assert.equal(run(["init", site], sandbox).status, 0);
-    const docs = join(site, "_content", "en", "book");
-    await rm(docs, { recursive: true, force: true });
+    // The book "manual" in place of those of the starter.
+    for (const language of ["en", "de"]) await rm(join(site, "_content", language, "books"), { recursive: true, force: true });
+    const docs = join(site, "_content", "en", "books", "manual");
     await mkdir(join(docs, "guides"), { recursive: true });
     const headings = "## Overview\n\n### Details\n\n#### Deep\n\n## Overview\n\n## Overlay\n\n## Install & *run*\n\n## ???\n\n## Demo\n\n" +
       '<div id="demo">Demo</div>';
     for (const [file, frontMatter, body = "Text."] of [
-      ["index.md", "title: Docs\ntranslationKey: book"],
+      ["index.md", "title: Docs\ntranslationKey: manual"],
       ["zebra.md", "title: Zebra\norder: 1"],
       ["apple.md", "title: Apple\norder: 1\ndatePublished: 2026-11-01\ntags: Blyss"],
       ["later.md", "title: Later"],
@@ -1339,11 +1346,10 @@ describe("a site with technical documentation", () => {
       await writeFile(join(docs, file), `---\n${frontMatter}\n---\n\n${body}\n`);
     }
     // German docs with a section within a section, whose last doc leads to the doc that follows the outer section's.
-    const german = join(site, "_content", "de", "book");
-    await rm(german, { recursive: true, force: true });
+    const german = join(site, "_content", "de", "books", "manual");
     await mkdir(join(german, "teil", "unter"), { recursive: true });
     for (const [file, frontMatter, body = "Text."] of [
-      ["index.md", "title: Doku\ntranslationKey: book"],
+      ["index.md", "title: Doku\ntranslationKey: manual"],
       ["teil/index.md", "title: Teil"],
       ["teil/unter/index.md", "title: Unter\norder: 1"],
       ["teil/unter/erst.md", "title: Erst\norder: 1"],
@@ -1357,30 +1363,30 @@ describe("a site with technical documentation", () => {
   });
 
   test("lists the docs by directory, then by order and title, and marks the current one", async () => {
-    assert.equal(part(await page("en/book/guides/setup"), '<nav aria-label="Documentation">', "</nav>"),
-      '<nav aria-label="Documentation">\n<ul>\n  <li><a href="/en/book/">Docs</a></li>\n' +
-      '  <li><a href="/en/book/apple/">Apple</a></li>\n  <li><a href="/en/book/zebra/">Zebra</a></li>\n' +
-      '  <li><a href="/en/book/guides/">Guides</a>\n    <ul>\n' +
-      '      <li><a href="/en/book/guides/setup/" aria-current="page">Setup</a></li>\n' +
-      '      <li><a href="/en/book/guides/shipping/">Deploy</a></li>\n    </ul>\n  </li>\n' +
-      '  <li><a href="/en/book/later/">Later</a></li>\n</ul>\n</nav>');
+    assert.equal(part(await page("en/books/manual/guides/setup"), '<nav aria-label="Documentation">', "</nav>"),
+      '<nav aria-label="Documentation">\n<ul>\n  <li><a href="/en/books/manual/">Docs</a></li>\n' +
+      '  <li><a href="/en/books/manual/apple/">Apple</a></li>\n  <li><a href="/en/books/manual/zebra/">Zebra</a></li>\n' +
+      '  <li><a href="/en/books/manual/guides/">Guides</a>\n    <ul>\n' +
+      '      <li><a href="/en/books/manual/guides/setup/" aria-current="page">Setup</a></li>\n' +
+      '      <li><a href="/en/books/manual/guides/shipping/">Deploy</a></li>\n    </ul>\n  </li>\n' +
+      '  <li><a href="/en/books/manual/later/">Later</a></li>\n</ul>\n</nav>');
   });
 
   test("links each doc to the previous and the next doc of the navigation", async () => {
     const pager = (previous, next) => '<nav aria-label="Pagination">\n<ul>\n' +
-      (previous ? `  <li><a href="/en/book/${previous[0]}" rel="prev">Previous: ${previous[1]}</a></li>\n` : "") +
-      (next ? `  <li><a href="/en/book/${next[0]}" rel="next">Next: ${next[1]}</a></li>\n` : "") + "</ul>\n</nav>";
-    assert.ok((await page("en/book")).includes(pager(null, ["apple/", "Apple"])));
-    assert.ok((await page("en/book/guides")).includes(pager(["zebra/", "Zebra"], ["guides/setup/", "Setup"])));
-    assert.ok((await page("en/book/later")).includes(pager(["guides/shipping/", "Deploy"], null)));
+      (previous ? `  <li><a href="/en/books/manual/${previous[0]}" rel="prev">Previous: ${previous[1]}</a></li>\n` : "") +
+      (next ? `  <li><a href="/en/books/manual/${next[0]}" rel="next">Next: ${next[1]}</a></li>\n` : "") + "</ul>\n</nav>";
+    assert.ok((await page("en/books/manual")).includes(pager(null, ["apple/", "Apple"])));
+    assert.ok((await page("en/books/manual/guides")).includes(pager(["zebra/", "Zebra"], ["guides/setup/", "Setup"])));
+    assert.ok((await page("en/books/manual/later")).includes(pager(["guides/shipping/", "Deploy"], null)));
     // From the last doc of a section within a section to the doc that follows the section, in German.
-    assert.ok((await page("de/book/teil/unter/letzt")).includes('<nav aria-label="Seitennavigation">\n<ul>\n' +
-      '  <li><a href="/de/book/teil/unter/erst/" rel="prev">Zurück: Erst</a></li>\n' +
-      '  <li><a href="/de/book/teil/danach/" rel="next">Weiter: Danach</a></li>\n</ul>\n</nav>'));
+    assert.ok((await page("de/books/manual/teil/unter/letzt")).includes('<nav aria-label="Seitennavigation">\n<ul>\n' +
+      '  <li><a href="/de/books/manual/teil/unter/erst/" rel="prev">Zurück: Erst</a></li>\n' +
+      '  <li><a href="/de/books/manual/teil/danach/" rel="next">Weiter: Danach</a></li>\n</ul>\n</nav>'));
   });
 
   test("gives the headings of a doc unique ids and lists its ## and ### headings above its text", async () => {
-    const html = await page("en/book/guides/setup");
+    const html = await page("en/books/manual/guides/setup");
     for (const heading of ['<h2 id="overview">Overview</h2>', '<h3 id="details">Details</h3>', '<h4 id="deep">Deep</h4>',
       '<h2 id="overview-1">Overview</h2>', '<h2 id="overlay-1">Overlay</h2>', '<h2 id="install--run">Install &amp; <em>run</em></h2>',
       '<h2 id="section">???</h2>', '<h2 id="demo-1">Demo</h2>']) {
@@ -1393,44 +1399,46 @@ describe("a site with technical documentation", () => {
       '  <li><a href="#demo-1">Demo</a></li>\n</ul>\n</nav>'));
     const ids = html.match(/ id="[^"]+"/g);
     assert.equal(ids.length, new Set(ids).size);
-    assert.ok((await page("de/book/teil/unter/letzt")).includes('<h2 id="überschriften">Überschriften</h2>'));
-    assert.doesNotMatch(await page("en/book/later"), /On this page/);
+    assert.ok((await page("de/books/manual/teil/unter/letzt")).includes('<h2 id="überschriften">Überschriften</h2>'));
+    assert.doesNotMatch(await page("en/books/manual/later"), /On this page/);
   });
 
   test("describes docs as TechArticle and keeps them out of the posts and the tags", async () => {
-    const html = await page("en/book/apple");
+    const html = await page("en/books/manual/apple");
     assert.ok(html.includes('<body data-kind="book" '));
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
     const doc = graph.find(node => node["@type"] === "TechArticle");
-    assert.equal(doc.url, "https://example.com/en/book/apple/");
+    assert.equal(doc.url, "https://example.com/en/books/manual/apple/");
     assert.equal(doc.headline, "Apple");
     assert.equal(doc.datePublished, "2026-11-01");
     assert.deepEqual(doc.mainEntityOfPage, { "@id": `${doc.url}#webpage` });
     assert.equal(doc.keywords, undefined);
     for (const path of ["en/posts", "en/tags", "en/tags/blyss"]) {
-      assert.doesNotMatch(part(await page(path), "<main>", "</main>"), /\/book\//, path);
+      assert.doesNotMatch(part(await page(path), "<main>", "</main>"), /\/books\//, path);
     }
-    assert.ok((await readFile(join(site, "public", "sitemap.xml"), "utf8")).includes("<loc>https://example.com/en/book/guides/shipping/</loc>"));
+    assert.ok((await readFile(join(site, "public", "sitemap.xml"), "utf8"))
+      .includes("<loc>https://example.com/en/books/manual/guides/shipping/</loc>"));
   });
 
   test("makes each doc part of the start page above it, and leads from the start page of its book to it", async () => {
     const graphOf = async path => JSON.parse((await page(path)).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
     const id = path => `https://example.com/${path}/#webpage`;
-    const graph = await graphOf("de/book/teil/unter/erst");
+    const graph = await graphOf("de/books/manual/teil/unter/erst");
     assert.deepEqual(graph.slice(2).map(node => [node["@type"], node["@id"], node.name, node.isPartOf?.["@id"]]), [
-      ["TechArticle", id("de/book/teil/unter/erst"), "Erst", id("de/book/teil/unter")],
-      ["TechArticle", id("de/book"), "Doku", "https://example.com/#website"],
-      ["TechArticle", id("de/book/teil"), "Teil", id("de/book")],
-      ["TechArticle", id("de/book/teil/unter"), "Unter", id("de/book/teil")],
-      ["BreadcrumbList", "https://example.com/de/book/teil/unter/erst/#breadcrumb", undefined, undefined]
+      ["TechArticle", id("de/books/manual/teil/unter/erst"), "Erst", id("de/books/manual/teil/unter")],
+      ["TechArticle", id("de/books/manual"), "Doku", "https://example.com/#website"],
+      ["TechArticle", id("de/books/manual/teil"), "Teil", id("de/books/manual")],
+      ["TechArticle", id("de/books/manual/teil/unter"), "Unter", id("de/books/manual/teil")],
+      ["BreadcrumbList", "https://example.com/de/books/manual/teil/unter/erst/#breadcrumb", undefined, undefined]
     ]);
-    assert.deepEqual(graph.at(-1).itemListElement, [["Doku", "de/book"], ["Teil", "de/book/teil"], ["Unter", "de/book/teil/unter"],
-      ["Erst", "de/book/teil/unter/erst"]].map(([name, path], index) =>
+    assert.deepEqual(graph.at(-1).itemListElement, [["Doku", "de/books/manual"], ["Teil", "de/books/manual/teil"],
+      ["Unter", "de/books/manual/teil/unter"], ["Erst", "de/books/manual/teil/unter/erst"]].map(([name, path], index) =>
       ({ "@type": "ListItem", position: index + 1, name, item: `https://example.com/${path}/` })));
     // A doc with a slug of its own is listed at its URL.
-    assert.equal((await graphOf("en/book/guides/shipping")).at(-1).itemListElement[2].item, "https://example.com/en/book/guides/shipping/");
+    assert.equal((await graphOf("en/books/manual/guides/shipping")).at(-1).itemListElement[2].item,
+      "https://example.com/en/books/manual/guides/shipping/");
     // The start page of a book is part of the website and has no BreadcrumbList, which needs two items.
-    const start = await graphOf("en/book");
+    const start = await graphOf("en/books/manual");
     assert.equal(start.length, 3);
     assert.deepEqual(start[2].isPartOf, { "@id": "https://example.com/#website" });
   });
@@ -1442,7 +1450,7 @@ describe("a site with technical documentation", () => {
     try {
       const result = run(["build"], site);
       assert.equal(result.status, 0, result.stderr);
-      const html = await page("en/book/guides/setup");
+      const html = await page("en/books/manual/guides/setup");
       assert.match(html, /<main>\s*<article>\s*<header>\s*<h1>Setup<\/h1>\s*<\/header>\s*<h2 id="overview">Overview<\/h2>/);
       assert.doesNotMatch(html, /<nav aria-label="(?:Documentation|On this page|Pagination)">/);
     } finally {
@@ -1455,26 +1463,24 @@ describe("a site with several books", () => {
   let site;
   const page = path => readFile(join(site, "public", path, "index.html"), "utf8");
   const part = (html, start, end) => html.slice(html.indexOf(start), html.indexOf(end, html.indexOf(start)) + end.length);
-  const guide = join("_content", "en", "guide");
+  const guide = join("_content", "en", "books", "guide");
+  // The book of the starter, which books names, comes before the guide, which it does not name.
+  const first = `books/${firstBook}`;
 
   before(async () => {
     site = join(sandbox, "books");
     assert.equal(run(["init", site], sandbox).status, 0);
-    const config = join(site, "blyss.config.js");
-    const source = await readFile(config, "utf8");
-    assert.ok(source.includes('books: ["book"],'));
-    await writeFile(config, source.replace('books: ["book"],', 'books: ["book", "guide"],'));
     // Both books have a section "intro" with a doc "setup"; the guide has a German start page as well.
-    await rm(join(site, "_content", "en", "book"), { recursive: true, force: true });
+    await rm(join(site, "_content", "en", "books", firstBook), { recursive: true, force: true });
     for (const [file, frontMatter] of [
-      ["en/book/index.md", "title: Docs"],
-      ["en/book/intro/index.md", "title: Intro"],
-      ["en/book/intro/setup.md", "title: Setup"],
-      ["en/guide/index.md", "title: Guide\ntranslationKey: guide"],
-      ["en/guide/intro/index.md", "title: Intro\norder: 1"],
-      ["en/guide/intro/setup.md", "title: Setup"],
-      ["en/guide/later.md", "title: Later\norder: 2"],
-      ["de/guide/index.md", "title: Anleitung\ntranslationKey: guide"]
+      [`en/${first}/index.md`, "title: Docs"],
+      [`en/${first}/intro/index.md`, "title: Intro"],
+      [`en/${first}/intro/setup.md`, "title: Setup"],
+      ["en/books/guide/index.md", "title: Guide\ntranslationKey: guide"],
+      ["en/books/guide/intro/index.md", "title: Intro\norder: 1"],
+      ["en/books/guide/intro/setup.md", "title: Setup"],
+      ["en/books/guide/later.md", "title: Later\norder: 2"],
+      ["de/books/guide/index.md", "title: Anleitung\ntranslationKey: guide"]
     ]) {
       await mkdir(dirname(join(site, "_content", file)), { recursive: true });
       await writeFile(join(site, "_content", file), `---\n${frontMatter}\n---\n\nText.\n`);
@@ -1484,40 +1490,44 @@ describe("a site with several books", () => {
   });
 
   test("gives each book its own navigation, also for sections and docs of the same names", async () => {
-    assert.equal(part(await page("en/guide/intro/setup"), '<nav aria-label="Documentation">', "</nav>"),
-      '<nav aria-label="Documentation">\n<ul>\n  <li><a href="/en/guide/">Guide</a></li>\n' +
-      '  <li><a href="/en/guide/intro/">Intro</a>\n    <ul>\n' +
-      '      <li><a href="/en/guide/intro/setup/" aria-current="page">Setup</a></li>\n    </ul>\n  </li>\n' +
-      '  <li><a href="/en/guide/later/">Later</a></li>\n</ul>\n</nav>');
-    assert.equal(part(await page("en/book/intro/setup"), '<nav aria-label="Documentation">', "</nav>"),
-      '<nav aria-label="Documentation">\n<ul>\n  <li><a href="/en/book/">Docs</a></li>\n' +
-      '  <li><a href="/en/book/intro/">Intro</a>\n    <ul>\n' +
-      '      <li><a href="/en/book/intro/setup/" aria-current="page">Setup</a></li>\n    </ul>\n  </li>\n</ul>\n</nav>');
-    assert.ok((await page("de/guide")).includes('<nav aria-label="Dokumentation">\n<ul>\n  <li><a href="/de/guide/" aria-current="page">Anleitung</a></li>\n</ul>\n</nav>'));
+    assert.equal(part(await page("en/books/guide/intro/setup"), '<nav aria-label="Documentation">', "</nav>"),
+      '<nav aria-label="Documentation">\n<ul>\n  <li><a href="/en/books/guide/">Guide</a></li>\n' +
+      '  <li><a href="/en/books/guide/intro/">Intro</a>\n    <ul>\n' +
+      '      <li><a href="/en/books/guide/intro/setup/" aria-current="page">Setup</a></li>\n    </ul>\n  </li>\n' +
+      '  <li><a href="/en/books/guide/later/">Later</a></li>\n</ul>\n</nav>');
+    assert.equal(part(await page(`en/${first}/intro/setup`), '<nav aria-label="Documentation">', "</nav>"),
+      `<nav aria-label="Documentation">\n<ul>\n  <li><a href="/en/${first}/">Docs</a></li>\n` +
+      `  <li><a href="/en/${first}/intro/">Intro</a>\n    <ul>\n` +
+      `      <li><a href="/en/${first}/intro/setup/" aria-current="page">Setup</a></li>\n    </ul>\n  </li>\n</ul>\n</nav>`);
+    assert.ok((await page("de/books/guide")).includes('<nav aria-label="Dokumentation">\n<ul>\n' +
+      '  <li><a href="/de/books/guide/" aria-current="page">Anleitung</a></li>\n</ul>\n</nav>'));
   });
 
   test('"blyss:books" of the main navigation is a menu of the start pages of the books in their order, or a link with one book', async () => {
     const config = join(site, "blyss.config.js");
     const source = await readFile(config, "utf8");
     assert.ok(source.includes('{ translationKey: "blyss:books", label: "book" }'));
+    assert.ok(source.includes(`books: ["${firstBook}"],`));
     const label = language => source.match(new RegExp(`${language}: \\{[\\s\\S]*?\\bbook: "([^"]*)"`))[1];
     const titleOf = async file => (await readFile(join(site, "_content", file), "utf8")).match(/^title: (.*)$/m)[1];
     const menu = (language, entries) => `<li><details>\n          <summary>${label(language)}</summary>\n          <ul>\n` +
       entries.map(([url, title, current = ""]) => `            <li><a href="${url}"${current}>${title}</a></li>\n`).join("") + "          </ul>\n        </details></li>";
-    assert.ok((await page("en/guide/intro/setup")).includes(menu("en", [["/en/book/", "Docs"], ["/en/guide/", "Guide", ' aria-current="true"']])));
-    assert.ok((await page("de/guide")).includes(menu("de", [["/de/book/", await titleOf("de/book/index.md")], ["/de/guide/", "Anleitung", ' aria-current="page"']])));
-    // In the order of books; a language with one book has a link to it.
-    const german = join(site, "_content", "de", "guide", "index.md");
+    assert.ok((await page("en/books/guide/intro/setup")).includes(menu("en", [[`/en/${first}/`, "Docs"], ["/en/books/guide/", "Guide", ' aria-current="true"']])));
+    assert.ok((await page("de/books/guide")).includes(menu("de", [[`/de/${first}/`, await titleOf(`de/${first}/index.md`)],
+      ["/de/books/guide/", "Anleitung", ' aria-current="page"']])));
+    // The books that books names come first, in its order, which passes over a name without a book; a language with one
+    // book has a link to it.
+    const german = join(site, "_content", "de", "books", "guide", "index.md");
     const start = await readFile(german, "utf8");
     try {
-      await writeFile(config, source.replace('books: ["book", "guide"],', 'books: ["guide", "book"],'));
+      await writeFile(config, source.replace(`books: ["${firstBook}"],`, 'books: ["missing", "guide"],'));
       await rm(german);
       const result = run(["build"], site);
       assert.equal(result.status, 0, result.stderr);
-      assert.ok((await page("en/pages/about")).includes(menu("en", [["/en/guide/", "Guide"], ["/en/book/", "Docs"]])));
-      const html = await page("de/book");
+      assert.ok((await page("en/pages/about")).includes(menu("en", [["/en/books/guide/", "Guide"], [`/en/${first}/`, "Docs"]])));
+      const html = await page(`de/${first}`);
       assert.doesNotMatch(html, /<details>/);
-      assert.ok(html.includes(`<li><a href="/de/book/" aria-current="page">${label("de")}</a></li>`));
+      assert.ok(html.includes(`<li><a href="/de/${first}/" aria-current="page">${label("de")}</a></li>`));
     } finally {
       await writeFile(config, source);
       await writeFile(german, start);
@@ -1527,26 +1537,26 @@ describe("a site with several books", () => {
 
   test("never links the last or the first doc of a book to a doc of another book", async () => {
     const pager = (...links) => '<nav aria-label="Pagination">\n<ul>\n' + links.map(link => `  <li>${link}</li>\n`).join("") + "</ul>\n</nav>";
-    assert.equal(part(await page("en/book/intro/setup"), '<nav aria-label="Pagination">', "</nav>"),
-      pager('<a href="/en/book/intro/" rel="prev">Previous: Intro</a>'));
-    assert.equal(part(await page("en/guide"), '<nav aria-label="Pagination">', "</nav>"),
-      pager('<a href="/en/guide/intro/" rel="next">Next: Intro</a>'));
-    assert.equal(part(await page("en/guide/later"), '<nav aria-label="Pagination">', "</nav>"),
-      pager('<a href="/en/guide/intro/setup/" rel="prev">Previous: Setup</a>'));
+    assert.equal(part(await page(`en/${first}/intro/setup`), '<nav aria-label="Pagination">', "</nav>"),
+      pager(`<a href="/en/${first}/intro/" rel="prev">Previous: Intro</a>`));
+    assert.equal(part(await page("en/books/guide"), '<nav aria-label="Pagination">', "</nav>"),
+      pager('<a href="/en/books/guide/intro/" rel="next">Next: Intro</a>'));
+    assert.equal(part(await page("en/books/guide/later"), '<nav aria-label="Pagination">', "</nav>"),
+      pager('<a href="/en/books/guide/intro/setup/" rel="prev">Previous: Setup</a>'));
   });
 
   test("publishes the docs of every book as docs, with their translations, in the sitemap", async () => {
-    const html = await page("en/guide/later");
+    const html = await page("en/books/guide/later");
     assert.ok(html.includes('<body data-kind="book" '));
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
-    assert.equal(graph.find(node => node["@type"] === "TechArticle").url, "https://example.com/en/guide/later/");
+    assert.equal(graph.find(node => node["@type"] === "TechArticle").url, "https://example.com/en/books/guide/later/");
     // A doc of a section with the name of a section of another book is part of its own book.
-    const setup = JSON.parse((await page("en/guide/intro/setup")).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+    const setup = JSON.parse((await page("en/books/guide/intro/setup")).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
     assert.deepEqual(setup.at(-1).itemListElement.map(item => item.item),
-      ["en/guide/", "en/guide/intro/", "en/guide/intro/setup/"].map(path => `https://example.com/${path}`));
-    assert.ok((await page("en/guide")).includes('<link rel="alternate" hreflang="de" href="https://example.com/de/guide/">'));
+      ["en/books/guide/", "en/books/guide/intro/", "en/books/guide/intro/setup/"].map(path => `https://example.com/${path}`));
+    assert.ok((await page("en/books/guide")).includes('<link rel="alternate" hreflang="de" href="https://example.com/de/books/guide/">'));
     const sitemap = await readFile(join(site, "public", "sitemap.xml"), "utf8");
-    for (const url of ["en/guide/intro/setup/", "en/book/intro/setup/", "de/guide/"]) {
+    for (const url of ["en/books/guide/intro/setup/", `en/${first}/intro/setup/`, "de/books/guide/"]) {
       assert.ok(sitemap.includes(`<loc>https://example.com/${url}</loc>`), url);
     }
   });
@@ -1567,9 +1577,10 @@ describe("a site with several books", () => {
   });
 
   test("blyss new puts a doc into the book of --book, the first by default, which blyss check names, and reuses no translationKey", async () => {
-    const created = { guide: join(guide, "hello-world.md"), book: join("_content", "en", "book", "first.md") };
+    const created = { guide: join(guide, "hello-world.md"), book: join("_content", "en", "books", firstBook, "first.md") };
     try {
-      for (const [args, file, key] of [[["--book", "guide", "Hello World"], created.guide, "guide-hello-world"], [["First"], created.book, "book-first"]]) {
+      for (const [args, file, key] of [[["--book", "guide", "Hello World"], created.guide, "guide-hello-world"],
+        [["First"], created.book, `${firstBook}-first`]]) {
         const result = run(["new", "doc", ...args], site);
         assert.equal(result.stdout, `Created ${file} as a draft: remove its line draft: true to publish it.\n`, result.stderr);
         assert.match(await readFile(join(site, file), "utf8"), new RegExp(`^translationKey: ${key}$`, "m"));
@@ -1577,26 +1588,56 @@ describe("a site with several books", () => {
       const { warnings } = JSON.parse(run(["check", "--json"], site).stdout);
       const advice = file => warnings.find(warning => warning.file === file)?.message.replace(/^.*, as in /, "");
       assert.equal(advice(created.guide), 'blyss new doc --book guide --lang de --key guide-hello-world "<title>".');
-      assert.equal(advice(created.book), 'blyss new doc --lang de --key book-first "<title>".');
+      assert.equal(advice(created.book), `blyss new doc --lang de --key ${firstBook}-first "<title>".`);
       for (const [args, message] of [
-        [["doc", "--book", "manual", "Title"], 'Cannot create a doc in the book "manual": books has no such book, only book, guide.\n'],
+        [["doc", "--book", "manual", "Title"], `Cannot create a doc in the book "manual": there is no such book, only ${firstBook}, guide.\n` +
+          'Start it with its start page, as in blyss new doc --book manual --slug index "<title>".\n'],
+        [["doc", "--book", "My guide", "Title"], 'Cannot create a doc in the book "My guide": the name of a book consists of ' +
+          'lower-case Latin letters, digits and hyphens, such as "guide", since URLs use it as a directory.\n'],
         [["page", "--book", "guide", "Title"], 'Cannot create a page in the book "guide": a book holds docs, so --book is for blyss new doc.\n'],
         [["page", "Guide Hello World"], `Cannot create ${join("_content", "en", "pages", "guide-hello-world.md")}: its translationKey ` +
           `"guide-hello-world" is that of ${created.guide} already.\n` +
           "Give the new one a translationKey of its own with --key, or a slug of its own with --slug.\n"],
-        [["doc", "--lang", "de", "--slug", "first", "Erste Schritte"], `Cannot create ${join("_content", "de", "book", "first.md")}: ` +
-          `its translationKey "book-first" is that of ${created.book} already.\n` +
-          `Give --key book-first to make the new one the translation of ${created.book}, or give it a translationKey of its own with --key.\n`]
+        [["doc", "--lang", "de", "--slug", "first", "Erste Schritte"], `Cannot create ${join("_content", "de", "books", firstBook, "first.md")}: ` +
+          `its translationKey "${firstBook}-first" is that of ${created.book} already.\n` +
+          `Give --key ${firstBook}-first to make the new one the translation of ${created.book}, or give it a translationKey of its own with --key.\n`]
       ]) {
         const result = run(["new", ...args], site);
         assert.equal(result.status, 1, args.join(" "));
         assert.equal(result.stderr, message);
       }
       await assert.rejects(stat(join(site, "_content", "en", "pages", "guide-hello-world.md")), { code: "ENOENT" });
-      await assert.rejects(stat(join(site, "_content", "de", "book", "first.md")), { code: "ENOENT" });
+      await assert.rejects(stat(join(site, "_content", "de", "books", firstBook, "first.md")), { code: "ENOENT" });
+      await assert.rejects(stat(join(site, "_content", "en", "books", "manual")), { code: "ENOENT" });
     } finally {
       for (const file of Object.values(created)) await rm(join(site, file), { force: true });
     }
+  });
+
+  test("blyss new starts a book with its start page, the first of a website without books", async () => {
+    const manual = join("_content", "en", "books", "manual");
+    try {
+      for (const [args, file, key] of [[["--book", "manual", "--slug", "index", "Manual"], join(manual, "index.md"), "manual"],
+        // The start page of the new book is a draft, which makes it a book as well.
+        [["--book", "manual", "Setup"], join(manual, "setup.md"), "manual-setup"]]) {
+        const result = run(["new", "doc", ...args], site);
+        assert.equal(result.stdout, `Created ${file} as a draft: remove its line draft: true to publish it.\n`, result.stderr);
+        assert.match(await readFile(join(site, file), "utf8"), new RegExp(`^translationKey: ${key}$`, "m"));
+      }
+    } finally {
+      await rm(join(site, manual), { recursive: true, force: true });
+    }
+    const bookless = join(sandbox, "bookless");
+    assert.equal(run(["init", bookless], sandbox).status, 0);
+    for (const language of ["en", "de"]) await rm(join(bookless, "_content", language, "books"), { recursive: true, force: true });
+    const result = run(["new", "doc", "Title"], bookless);
+    assert.equal(result.status, 1);
+    assert.equal(result.stderr, "Cannot create a doc: there is no book yet.\n" +
+      'Start one with its start page, as in blyss new doc --book guide --slug index "<title>".\n');
+    const start = run(["new", "doc", "--book", "guide", "--slug", "index", "Guide"], bookless);
+    assert.equal(start.status, 0, start.stderr);
+    assert.equal(run(["new", "doc", "Title"], bookless).stdout,
+      `Created ${join("_content", "en", "books", "guide", "title.md")} as a draft: remove its line draft: true to publish it.\n`);
   });
 });
 
@@ -1604,7 +1645,7 @@ describe("a site with drafts", () => {
   let site;
   const page = path => readFile(join(site, "public", path), "utf8");
   const drafts = { post: join("_content", "en", "posts", "zeppelin.md"), page: join("_content", "en", "pages", "quokka.md"),
-    doc: join("_content", "en", "book", "yucca.md") };
+    doc: join("_content", "en", "books", firstBook, "yucca.md") };
   // The pages of the output, and its sitemap, that name a draft or link to one.
   const traces = async () => {
     const files = (await listFiles(join(site, "public"))).filter(file => /\.(?:html|xml)$/.test(file));
@@ -1645,7 +1686,7 @@ describe("a site with drafts", () => {
     await writeFile(join(site, drafts.page), "---\ntitle: Quokka\ndraft: true\n---\n\nText.\n");
     const result = run(["build", "--drafts"], site);
     assert.equal(result.status, 0, result.stderr);
-    for (const url of ["/en/posts/zeppelin/", "/en/pages/quokka/", "/en/book/yucca/"]) {
+    for (const url of ["/en/posts/zeppelin/", "/en/pages/quokka/", `/en/books/${firstBook}/yucca/`]) {
       assert.ok(result.stdout.includes(`Built ${url} (draft)\n`), url);
     }
     assert.match(result.stdout, /\nBlyss built \d+ localized page\(s\), including 3 draft\(s\)\.\n$/);
@@ -1658,16 +1699,16 @@ describe("a site with drafts", () => {
     assert.ok((await page("en/tags/xylophone/index.html")).includes('<a href="/en/posts/zeppelin/">Zeppelin</a>'));
     assert.ok((await page("de/posts/luftschiff/index.html"))
       .includes('<link rel="alternate" hreflang="en" href="https://example.com/en/posts/zeppelin/">'));
-    const book = await page("en/book/index.html");
+    const book = await page(`en/books/${firstBook}/index.html`);
     const navigation = book.slice(book.indexOf('<nav aria-label="Documentation">'));
-    assert.ok(navigation.slice(0, navigation.indexOf("</nav>")).includes('<li><a href="/en/book/yucca/">Yucca</a></li>'));
+    assert.ok(navigation.slice(0, navigation.indexOf("</nav>")).includes(`<li><a href="/en/books/${firstBook}/yucca/">Yucca</a></li>`));
     assert.ok((await page("en/pages/quokka/index.html")).includes("<h1>Quokka</h1>"));
-    assert.ok((await page("sitemap.xml")).includes("<loc>https://example.com/en/book/yucca/</loc>"));
+    assert.ok((await page("sitemap.xml")).includes(`<loc>https://example.com/en/books/${firstBook}/yucca/</loc>`));
   });
 
   test("refuses a doc whose section has a draft as its start page and a draft that is neither true nor false", async () => {
-    const index = join("_content", "en", "book", "guides", "index.md");
-    const doc = join("_content", "en", "book", "guides", "setup.md");
+    const index = join("_content", "en", "books", firstBook, "guides", "index.md");
+    const doc = join("_content", "en", "books", firstBook, "guides", "setup.md");
     await mkdir(join(site, dirname(index)));
     await writeFile(join(site, index), "---\ntitle: Guides\ndraft: true\n---\n");
     for (const [frontMatter, message] of [
@@ -1685,7 +1726,7 @@ describe("a site with drafts", () => {
     await writeFile(join(site, doc), "---\ntitle: Setup\ndraft: true\n---\n");
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
-    await assert.rejects(stat(join(site, "public", "en", "book", "guides")), { code: "ENOENT" });
+    await assert.rejects(stat(join(site, "public", "en", "books", firstBook, "guides")), { code: "ENOENT" });
   });
 });
 
@@ -2101,7 +2142,7 @@ describe("a site with its own hero and overlay", () => {
     for (const heading of headings.overlay.en) assert.ok(overlay.includes(heading), heading);
     const home = await page("en/index.html");
     assert.equal(home.match(/ id="[^"]+"/g).length, new Set(home.match(/ id="[^"]+"/g)).size);
-    for (const [path, shown] of [["en/book/index.html", false], ["de/book/index.html", false],
+    for (const [path, shown] of [[`en/books/${firstBook}/index.html`, false], [`de/books/${firstBook}/index.html`, false],
       [`en/posts/${englishPost.slug}/index.html`, true], ["de/tags/index.html", true], ["404.html", true]]) {
       assert.equal(Boolean(await region(path, "overlay")), shown, path);
       assert.equal(await region(path, "hero"), "", path);
@@ -2126,7 +2167,7 @@ describe("a site with its own hero and overlay", () => {
     const hero = await region("de/index.html", "hero");
     assert.deepEqual(components(hero), []);
     for (const heading of headings.hero.de) assert.ok(hero.includes(heading), heading);
-    for (const path of ["de/index.html", "en/pages/about/index.html", "en/book/index.html", "en/404.html"]) {
+    for (const path of ["de/index.html", "en/pages/about/index.html", `en/books/${firstBook}/index.html`, "en/404.html"]) {
       const overlay = await region(path, "overlay");
       assert.deepEqual(components(overlay), [], path);
       assert.ok(overlay.includes(headings.overlay[path.slice(0, 2)][0]), path);
@@ -2189,7 +2230,7 @@ export default ({ languageKey }) => { appendFileSync(${JSON.stringify(calls)}, l
 `);
       await writeRegions("", "```{{probe}}\n---\nlevel: 5\n---\n```\n");
       await buildWith("  hero: {},\n  overlay: {},");
-      for (const path of ["en/pages/about/index.html", "en/posts/index.html", "de/book/index.html", "de/404.html"]) {
+      for (const path of ["en/pages/about/index.html", "en/posts/index.html", `de/books/${firstBook}/index.html`, "de/404.html"]) {
         assert.ok((await page(path)).includes('<p id="probe-1">5</p>'), path);
       }
       // Once for the component as it is and once for the block, in each of the two languages.
@@ -2254,7 +2295,7 @@ export default ({ languageKey }) => { appendFileSync(${JSON.stringify(calls)}, l
     await writeFile(configFile, config);
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
-    for (const path of ["en/index.html", "de/pages/about/index.html", "en/book/index.html"]) {
+    for (const path of ["en/index.html", "de/pages/about/index.html", `en/books/${firstBook}/index.html`]) {
       const html = await page(path);
       assert.doesNotMatch(html, /<aside|{{\w+}}/, path);
     }
@@ -2646,7 +2687,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     await writeFile(join(site, "_content", "de", "pages", "labels.md"),
       "---\ntitle: Labels\n---\n\n:::{figure} /assets/img/logo.svg\n:label: logo\nDas Logo.\n:::\n\n> [!TIP]\n> Ein Rat.\n\nSiehe [](#logo).\n");
     // In a doc, a heading with a label has it as its id, which the heading below it leaves alone.
-    await writeFile(join(site, "_content", "en", "book", "labelled.md"), "---\ntitle: Labelled\norder: 9\n---\n\n(setup)=\n## Setup\n\n## Setup\n");
+    await writeFile(join(site, "_content", "en", "books", firstBook, "labelled.md"), "---\ntitle: Labelled\norder: 9\n---\n\n(setup)=\n## Setup\n\n## Setup\n");
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
   });
@@ -2720,7 +2761,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     assert.match(html, /<div id="flow">\n(?:<(?:link|script) [^\n]+\n)*<component-mermaid class="component" id="componentMermaid-1" /);
     assert.equal(html.match(/ id="[^"]+"/g).length, new Set(html.match(/ id="[^"]+"/g)).size);
     assert.ok((await page("de/pages/labels/index.html")).includes('<p><span class="caption-number">Abbildung 1:</span> Das Logo.</p>'));
-    const doc = await page("en/book/labelled/index.html");
+    const doc = await page(`en/books/${firstBook}/labelled/index.html`);
     assert.ok(doc.includes('<h2 id="setup">Setup</h2>\n<h2 id="setup-1">Setup</h2>'));
     assert.ok(doc.includes('<li><a href="#setup">Setup</a></li>\n  <li><a href="#setup-1">Setup</a></li>'));
   });
@@ -2902,15 +2943,18 @@ describe("invalid content", () => {
   const variant = join("_content", "en", "components", "componentSliderHero.md");
   const french = join("_content", "fr", "pages", "index.md");
   const loose = join("_content", "index.md");
-  const section = join("_content", "en", "docs", "intro.md");
-  const doc = join("_content", "en", "book", "guides", "setup.md");
-  const sectionIndex = join("_content", "en", "book", "guides", "index.md");
-  const order = join("_content", "en", "book", "order.md");
+  // A doc where a book lay before books/.
+  const section = join("_content", "en", "book", "intro.md");
+  const doc = join("_content", "en", "books", firstBook, "guides", "setup.md");
+  const sectionIndex = join("_content", "en", "books", firstBook, "guides", "index.md");
+  const order = join("_content", "en", "books", firstBook, "order.md");
+  const loneDoc = join("_content", "en", "books", "intro.md");
+  const misnamed = join("_content", "en", "books", "My guide", "index.md");
   const open = join("_content", "en", "posts", "open.md");
   const escape = join("_content", "en", "posts", "escape.md");
   const twin = join("_content", "en", "pages", "twin.md");
   const dated = join("_content", "en", "posts", "dated.md");
-  const modified = join("_content", "en", "book", "modified.md");
+  const modified = join("_content", "en", "books", firstBook, "modified.md");
   const english = join("_content", "en", sep);
   const notADate = "Write a date as 2026-11-10, or with its time as 2026-11-10T09:30:00+01:00.\n";
   const cases = [
@@ -2971,11 +3015,19 @@ describe("invalid content", () => {
     ["content outside the directories of the languages", loose, "---\ntitle: Home\n---\n",
       `Cannot build ${loose}: content lies in the directory of its language, such as ${english}.\n`],
     ["content outside the sections of a language", section, "---\ntitle: Intro\n---\n",
-      `Cannot build ${section}: there is no content section "docs".\nMove the file into ${join(english, "pages", sep)}, ` +
-      `${join(english, "posts", sep)} or ${join(english, "book", sep)}, or add "docs" to books to make it a book.\n`],
-    ["content in a section whose name no book can have", join("_content", "en", "tags", "intro.md"), "---\ntitle: Intro\n---\n",
-      `Cannot build ${join("_content", "en", "tags", "intro.md")}: there is no content section "tags".\nMove the file into ` +
-      `${join(english, "pages", sep)}, ${join(english, "posts", sep)} or ${join(english, "book", sep)}.\n`],
+      `Cannot build ${section}: there is no content section "book".\nMove the file into ${join(english, "pages", sep)}, ` +
+      `${join(english, "posts", sep)} or the directory of a book in ${join(english, "books", sep)}, or move ` +
+      `${join(english, "book", sep)} into ${join(english, "books", sep)} to make it a book.\n`],
+    ["content in a section whose name no book can have", join("_content", "en", "Docs", "intro.md"), "---\ntitle: Intro\n---\n",
+      `Cannot build ${join("_content", "en", "Docs", "intro.md")}: there is no content section "Docs".\nMove the file into ` +
+      `${join(english, "pages", sep)}, ${join(english, "posts", sep)} or the directory of a book in ${join(english, "books", sep)}.\n`],
+    // A draft, which this build leaves out, makes a book as well, so it has to lie where a doc of a book can.
+    ["a draft outside the directories of the books", loneDoc, "---\ntitle: Intro\ndraft: true\n---\n",
+      `Cannot build ${loneDoc}: a doc lies in the directory of its book.\nMove the file into a directory of ` +
+      `${join(english, "books", sep)}, such as ${join(english, "books", "guide", sep)}, which names its book.\n`],
+    ["a draft in a book whose name no URL can have", misnamed, "---\ntitle: Guide\ndraft: true\n---\n",
+      `Cannot build ${misnamed}: "My guide" cannot be the name of a book.\nRename ${join(english, "books", "My guide", sep)}: ` +
+      'the name of a book consists of lower-case Latin letters, digits and hyphens, such as "guide", since URLs use it as a directory.\n'],
     ["a doc in a directory without index.md", doc, "---\ntitle: Setup\n---\n",
       `Cannot build ${doc}: there is no ${sectionIndex}, the start page of its section.\n` +
       `Add ${sectionIndex}: its title names the section in the navigation.\n`],
@@ -3090,16 +3142,14 @@ describe("invalid configuration", () => {
     }
   });
 
-  test("refuses books that are not a list of distinct names that no other content or URL has", async () => {
+  test("refuses books that are not a list of distinct names of books", async () => {
     for (const [replacement, message] of [
-      ['books: "guide",', 'books "guide": it must be a list of the names of the books, such as ["book", "guide"]'],
-      ['books: ["book", "My guide"],', 'books[1] "My guide": it must be a name of lower-case Latin letters, digits and hyphens, ' +
+      ['books: "guide",', 'books "guide": it must be a list of the names of the books, such as ["blyss", "guide"]'],
+      ['books: ["guide", "My guide"],', 'books[1] "My guide": it must be a name of lower-case Latin letters, digits and hyphens, ' +
         'such as "guide", since URLs use it as a directory'],
-      ['books: ["tags"],', 'books[0] "tags": "pages", "posts", "tags" and "components" are directories or URLs of their own, ' +
-        "so a book needs another name"],
-      ['books: ["book", "guide", "book"],', 'books[2] "book": books names each book once']
+      ['books: ["guide", "tags", "guide"],', 'books[2] "guide": books names each book once']
     ]) {
-      await withConfig('books: ["book"],', replacement, async () => {
+      await withConfig(`books: ["${firstBook}"],`, replacement, async () => {
         const result = run(["build"], site);
         assert.equal(result.status, 1, replacement);
         assert.equal(result.stderr, `Cannot use ${message}.\n`);
@@ -3381,7 +3431,7 @@ describe("co-authoring with agents", () => {
     }
     assert.match(created.page, /^_content[\\/]de[\\/]pages[\\/]gruesse-aus-der-strasse-page\.md$/);
     assert.match(created.post, /^_content[\\/]de[\\/]posts[\\/]\d{6}-gruesse-aus-der-strasse-post\.md$/);
-    assert.match(created.doc, /^_content[\\/]de[\\/]book[\\/]gruesse-aus-der-strasse-doc\.md$/);
+    assert.equal(created.doc, join("_content", "de", "books", firstBook, "gruesse-aus-der-strasse-doc.md"));
     const before = await readFile(join(site, created.page), "utf8");
     const again = run(["new", "page", "--lang", "de", "Grüße aus der Straße page"], site);
     assert.equal(again.status, 1);

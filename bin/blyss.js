@@ -14,7 +14,7 @@ const projectDir = process.cwd();
 const usage = `Usage: blyss init [--starter <name|path>] [directory]
                                copy a starter, by default lean, into a new or empty directory
        blyss new <page|post|doc> [--book <name>] [--lang <key>] [--slug <slug>] [--key <translationKey>] "<title>"
-                               create a draft with a valid front matter; --book chooses the book of a doc
+                               create a draft with a valid front matter; --book chooses the book of a doc, which --slug index starts
        blyss check [--json]    check the website with its drafts without writing anything
        blyss build [--drafts]  build the website, with --drafts also its drafts
        blyss serve [--hostbind <address>] [--port <number>] [--watch [--drafts] [--poll]]

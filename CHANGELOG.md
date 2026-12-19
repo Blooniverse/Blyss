@@ -9,13 +9,31 @@
   of the card before it; so does a `#`, `##` or `###` heading in a
   quotation or a list of a card. Write `####` to start a card, or `#####` for a
   heading within one.
+- **Books**: each book is a directory of `_content/<language>/books/`, its
+  docs published below `/<language>/books/<book>/`: those in
+  `_content/en/books/guide/` below `/en/books/guide/`. `books` in
+  `blyss.config.js` no longer names the books, only orders them, in the
+  menu of the books and for `blyss new doc`: those it names come first, in
+  its order, the others follow by name. A book may now be named `pages`,
+  `posts`, `tags` or `components`. `blyss new doc --book <name> --slug index
+  "<title>"` starts a book with its start page, whose `translationKey` is
+  the name of the book. The starter's book is `blyss`, at
+  `/<language>/books/blyss/`, its `translationKey`s `blyss` and `blyss-…`.
+  To update a website, move `_content/<language>/book/` to
+  `_content/<language>/books/book/` in each language, as the build tells, or
+  under another name; then update the links to its docs, and redirect the
+  old URLs at the host, as Apache does with
+  `RedirectMatch 301 "^/(en|de)/book/(.*)$" "/$1/books/book/$2"`. The file
+  that `hosting` makes the build write takes no such rule: add it to the
+  configuration of the server, or remove the host from `hosting` and keep a
+  file of your own in `static/`.
 
 ### New features
 
 - **Menu of the books**: the link `{ translationKey: "blyss:books", label: "book" }`
   of `mainNavigation`, which the starter now has instead of its link to
   `book`, is a dropdown menu of the start pages of the books of a language,
-  in the order of `books`; with one book, it is a link to its start page.
+  in the order of the books; with one book, it is a link to its start page.
   The starter's `static/assets/js/menu.js` closes the menu at a click
   elsewhere and at Escape.
 - **Polling**: `blyss serve --watch --poll`, or the environment variable

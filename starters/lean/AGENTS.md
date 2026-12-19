@@ -6,7 +6,7 @@ This website is built with [Blyss](https://github.com/Blooniverse/Blyss), a stat
 
 | Path | Holds | You may |
 | --- | --- | --- |
-| `_content/<language>/pages/`, `posts/`, `book/` and each further book of `books` | Pages, posts and docs, one Markdown file each | Write |
+| `_content/<language>/pages/`, `posts/` and `books/<book>/` | Pages, posts and docs, one Markdown file each | Write |
 | `_content/<language>/*.md`, `components/` | Fragments of the templates, such as the footer, `footer.md`, and texts of components | Write if asked |
 | `_authoring/` | Briefs, the style guide and the glossary; never published | Read; write briefs if asked |
 | `templates/`, `components/`, `static/`, `blyss.config.js` | The design and the settings | Change only if asked |
@@ -19,7 +19,8 @@ The languages are the keys of `site.languages` in `blyss.config.js`, such as `en
 ```bash
 npx blyss new post --lang en "A title"   # also page or doc; creates a draft with a valid front matter
 npx blyss new post --lang de --key <translationKey> "Ein Titel"   # the translation of a page in another language
-npx blyss new doc --book <name> "A title"   # a doc in another book than the first of books in blyss.config.js
+npx blyss new doc --book <name> "A title"   # a doc in another book than the first, in the order of books in blyss.config.js
+npx blyss new doc --book <name> --slug index "A title"   # the start page of a new book, in _content/<language>/books/<name>/
 npx blyss check --json                   # check everything, drafts included, without writing; exit code 1 on problems
 npm run dev                              # serve with drafts on http://localhost:3000, rebuild and reload on each change
 ```
@@ -75,7 +76,7 @@ Your text, in Markdown.
 
 ## Markdown
 
-Blyss reads GitHub Flavored Markdown with a few additions; the starter's book documents them in `_content/en/book/authoring/`:
+Blyss reads GitHub Flavored Markdown with a few additions; the starter's book documents them in `_content/en/books/blyss/authoring/`:
 
 - Callouts: `:::{note}` … `:::`, also `tip`, `warning`, `important`, `caution` and the other kinds of MyST, or `> [!NOTE]`.
 - Images and figures: `:::{figure} /assets/img/name.jpg` with `:alt:` and a caption as the body. Files lie in `static/`, linked from `/`.

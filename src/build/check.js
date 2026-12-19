@@ -11,8 +11,8 @@ function locate(error) {
 }
 
 // What the content still lacks, which does not stop a build: a page without a translationKey, which links it to no
-// translation, and a translationKey without a page in each language. blyss new puts a doc into the first of books
-// unless --book names another.
+// translation, and a translationKey without a page in each language. blyss new puts a doc into the first of the books,
+// in their order (see orderBooks), unless --book names another.
 function warningsOf(projectDir, content, languages, books) {
   const warnings = [];
   const byKey = new Map();

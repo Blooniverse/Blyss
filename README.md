@@ -28,12 +28,12 @@ Blyss is a lean, local-first SSG (static site generator) for Markdown++. Ships w
     - **Footnotes**: `[^footnote]`
     - **Compatibility**: [Marktext.me](https://marktext.me), [Obsidian.md](https://obsidian.md), etc.
 - **Authoring with 3 content types**: book doc, page, post.
-    - Any number of books, each with its own navigation.
+    - Any number of books in `_content/<language>/books/`, each with its own navigation.
     - `draft: true` in Frontmatter.
     - In-browser content editing via: [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/).
 - **AI co-authoring**: Human and agent turns as attributed, dated `{contribution}` blocks.
     - `AGENTS.md` and `_authoring/` in the starter.
-- **Themeable**: Own templates, styles and components; a lean starter included — see [your own theme](starters/lean/_content/en/book/templates.md#your-own-theme).
+- **Themeable**: Own templates, styles and components; a lean starter included — see [your own theme](starters/lean/_content/en/books/blyss/templates.md#your-own-theme).
 - **Composable**: Markdown components as plug-ins – engine-decoupled & transferable between websites.
 - **Configurable**: Via blyss.config.js and component Markdown.
 - **Multilingual**: EN/DE are defaults — they can be extended.
@@ -141,7 +141,7 @@ npx blyss --version                         # show the Blyss version
 The `npm` scripts shown are included in the starter.
 - For `new`, use `page`, `post` or `doc`; `--book`, `--lang`, `--slug` and `--key` customize the draft.
 - With `serve`, `--drafts` and `--poll` require `--watch`. `BLYSS_POLL=1` turns polling on as well: in a container on macOS or Windows, the changes that the host makes to the files tell no watcher.
-- See [installation and commands](starters/lean/_content/en/book/installation.md) for details.
+- See [installation and commands](starters/lean/_content/en/books/blyss/installation.md) for details.
 
 
 ## Development (contributors)
@@ -166,9 +166,9 @@ npm start       # preview public/ locally at http://localhost:3000 - via `blyss 
 
 ## Documentation
 
-- [Documentation book](starters/lean/_content/en/book/index.md) ([Deutsch](starters/lean/_content/de/book/index.md)): setup, authoring & deployment.
+- [Documentation book](starters/lean/_content/en/books/blyss/index.md) ([Deutsch](starters/lean/_content/de/books/blyss/index.md)): setup, authoring & deployment.
 > [!TIP]
-> In a built starter, visit `/en/book/` or `/de/book/`.
+> In a built starter, visit `/en/books/blyss/` or `/de/books/blyss/`.
 
 
 ## License
