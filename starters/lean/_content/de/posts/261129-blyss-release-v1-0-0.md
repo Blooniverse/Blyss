@@ -1,12 +1,12 @@
 ---
-title: "Blyss 1.0.0: ein mehrsprachiger Static-Site-Generator auf npm"
-description: Blyss 1.0.0 ist auf npm und GitHub erschienen, mit einem zweisprachigen Starter, Büchern, Formeln, Komponenten und Co-Authoring mit KI-Agenten.
+title: "Blyss 1.0.0: die erste Version auf npm"
+description: Blyss 1.0.0 bringt den mehrsprachigen Static-Site-Generator auf npm, mit zweisprachigem Starter, Büchern, Formeln, Komponenten und Co-Authoring mit KI-Agenten.
 datePublished: 2026-11-29
 translationKey: 261129-blyss-release-v1-0-0
 tags: [Blyss]
 ---
 
-Blyss 1.0.0 ist erschienen, auf npm als [`@blooniverse/blyss`](https://www.npmjs.com/package/@blooniverse/blyss) und auf [GitHub](https://github.com/Blooniverse/Blyss/releases/tag/v1.0.0). Blyss macht aus Markdown eine statische Website, in so vielen Sprachen, wie Sie brauchen; Englisch und Deutsch sind schon dabei. Dafür genügen Node.js 24 oder neuer und drei Pakete, die selbst keine Abhängigkeiten haben: marked, Temml und highlight.js.
+Blyss 1.0.0 ist die erste Version von Blyss auf npm, als [`@blooniverse/blyss`](https://www.npmjs.com/package/@blooniverse/blyss), und auf [GitHub](https://github.com/Blooniverse/Blyss/releases/tag/v1.0.0). Blyss macht aus Markdown eine statische Website, in so vielen Sprachen, wie Sie brauchen; Englisch und Deutsch sind schon dabei. Dafür genügen Node.js 24 oder neuer und drei Pakete, die selbst keine Abhängigkeiten haben: marked, Temml und highlight.js.
 
 ## Eine Website anlegen
 
@@ -32,4 +32,4 @@ npm start
 
 ## Von Blyss 0.9
 
-Eine Website, die mit Blyss 0.9 entstanden ist, braucht Änderungen: Seiten erscheinen unterhalb von `/<sprache>/pages/`, Dollarzeichen beginnen Formeln, und `draft: true` hält eine Seite jetzt aus dem Build heraus, um nur einige zu nennen. Das [Changelog von 1.0.0](https://github.com/Blooniverse/Blyss/blob/main/CHANGELOG.md#100--2026-11-29) führt sie alle unter „Breaking changes“ auf. Lesen Sie es, bevor Sie aktualisieren.
+Eine Website, die mit Blyss 0.9 entstanden ist, braucht Änderungen: `content/` heißt jetzt `_content/`, Seiten erscheinen unterhalb von `/<sprache>/pages/`, und Dollarzeichen beginnen Formeln, um nur einige zu nennen. Das [Changelog von 1.0.0](https://github.com/Blooniverse/Blyss/blob/main/CHANGELOG.md#100--2026-11-29) führt sie alle unter „Breaking changes“ auf. Lesen Sie es, bevor Sie aktualisieren.

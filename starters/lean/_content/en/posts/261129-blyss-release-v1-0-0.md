@@ -1,12 +1,12 @@
 ---
-title: "Blyss 1.0.0: a multilingual static site generator on npm"
-description: Blyss 1.0.0 is on npm and GitHub, with a bilingual starter, books, formulas, components and co-authoring with AI agents.
+title: "Blyss 1.0.0: the first release on npm"
+description: Blyss 1.0.0 brings the multilingual static site generator to npm, with a bilingual starter, books, formulas, components and co-authoring with AI agents.
 datePublished: 2026-11-29
 translationKey: 261129-blyss-release-v1-0-0
 tags: [Blyss]
 ---
 
-Blyss 1.0.0 is out, on npm as [`@blooniverse/blyss`](https://www.npmjs.com/package/@blooniverse/blyss) and on [GitHub](https://github.com/Blooniverse/Blyss/releases/tag/v1.0.0). It turns Markdown into a static website in as many languages as you need, English and German to start with. It runs on Node.js 24 or newer and depends on three packages only, none of which has dependencies of its own: marked, Temml and highlight.js.
+Blyss 1.0.0 is the first release of Blyss on npm, as [`@blooniverse/blyss`](https://www.npmjs.com/package/@blooniverse/blyss), and on [GitHub](https://github.com/Blooniverse/Blyss/releases/tag/v1.0.0). It turns Markdown into a static website in as many languages as you need, English and German to start with. It runs on Node.js 24 or newer and depends on three packages only, none of which has dependencies of its own: marked, Temml and highlight.js.
 
 ## Start a website
 
@@ -32,4 +32,4 @@ Then open `http://localhost:3000`. [Installation and commands](/en/books/blyss/i
 
 ## From Blyss 0.9
 
-A website made with Blyss 0.9 needs changes: pages are published below `/<language>/pages/`, dollar signs start formulas, and `draft: true` now keeps a page out of the build, to name a few. The [changelog of 1.0.0](https://github.com/Blooniverse/Blyss/blob/main/CHANGELOG.md#100--2026-11-29) lists them all under "Breaking changes". Read it before you update.
+A website made with Blyss 0.9 needs changes: `content/` is now `_content/`, pages are published below `/<language>/pages/`, and dollar signs start formulas, to name a few. The [changelog of 1.0.0](https://github.com/Blooniverse/Blyss/blob/main/CHANGELOG.md#100--2026-11-29) lists them all under "Breaking changes". Read it before you update.
