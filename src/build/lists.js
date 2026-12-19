@@ -33,6 +33,17 @@ function renderList(items) {
   return items.length ? `<ul>\n${items.map(item => `  <li>${item}</li>`).join("\n")}\n</ul>\n` : "";
 }
 
+// The tags of a language, each with a weight from 1 to 9 by its number of posts, on a logarithmic scale from the
+// rarest tag to the most used one, so that the differences among the rarer tags stay visible.
+function renderTagCloud(tags) {
+  if (!tags.length) return "";
+  const counts = tags.map(tag => Math.log(tag.posts.length));
+  const [min, max] = [Math.min(...counts), Math.max(...counts)];
+  const weightOf = tag => max === min ? 1 : 1 + Math.round(8 * (Math.log(tag.posts.length) - min) / (max - min));
+  return `<ul class="tag-cloud">\n${tags.map(tag => `  <li data-weight="${weightOf(tag)}"><a href="${escapeHtml(tag.url)}">` +
+    `${escapeHtml(tag.name)}</a> <span class="tag-count">(${tag.posts.length})</span></li>`).join("\n")}\n</ul>\n`;
+}
+
 const timeOf = date => (date ? `<time datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>` : "");
 const titleOf = post => post.metadata.title || post.url;
 
@@ -140,8 +151,7 @@ export function createListRecords(config, records, locate) {
 
     const archive = addPostLists([languageKey, "posts"], labels.posts, postsKey, posts);
     for (const post of posts) post.parent = archive;
-    const tagIndex = addList([languageKey, "tags"], labels.tags, tagsKey, renderList(sortedTags.map(tag =>
-      `<a href="${escapeHtml(tag.url)}">${escapeHtml(tag.name)}</a> (${tag.posts.length})`)));
+    const tagIndex = addList([languageKey, "tags"], labels.tags, tagsKey, renderTagCloud(sortedTags));
     for (const tag of sortedTags) {
       addPostLists([languageKey, "tags", tag.slug], `${labels.tag}: ${tag.name}`, tagKey(tag.slug), tag.posts, tagIndex);
     }

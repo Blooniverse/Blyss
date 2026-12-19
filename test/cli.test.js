@@ -1294,10 +1294,13 @@ describe("a site with several tagged posts", () => {
       '<a href="/en/tags/static-sites/" rel="tag">Static Sites</a></p>'));
   });
 
-  test("lists every tag with its post count and the posts of each tag", async () => {
-    const tags = [...(await main("en/tags")).matchAll(/<li><a href="[^"]+">([^<]+)<\/a> (\(\d+\))<\/li>/g)];
-    assert.deepEqual(tags.map(([, name, count]) => `${name} ${count}`),
-      ["Blyss (4)", "Markdown (1)", "Static Sites (2)", "Über Blyss (1)"]);
+  test("lists every tag with its post count in a cloud, weighted by it, and the posts of each tag", async () => {
+    const cloud = await main("en/tags");
+    assert.match(cloud, /<ul class="tag-cloud">/);
+    const tags = [...cloud.matchAll(/<li data-weight="(\d)"><a href="([^"]+)">([^<]+)<\/a> <span class="tag-count">\((\d+)\)<\/span><\/li>/g)];
+    assert.deepEqual(tags.map(([, weight, href, name, count]) => `${name} (${count}) ${weight} ${href}`),
+      ["Blyss (4) 9 /en/tags/blyss/", "Markdown (1) 1 /en/tags/markdown/", "Static Sites (2) 5 /en/tags/static-sites/",
+        "Über Blyss (1) 1 /en/tags/uber-blyss/"]);
     assert.deepEqual(await cardSlugs("en/tags/blyss"), ["fixture-style", "fixture-intro"]);
     assert.deepEqual(await cardSlugs("en/tags/blyss/page/2"), ["older", "oldest"]);
     await assert.rejects(stat(join(site, "public", "en", "tags", "blyss", "page", "3")), { code: "ENOENT" });
