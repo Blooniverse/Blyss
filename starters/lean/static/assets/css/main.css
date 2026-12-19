@@ -245,7 +245,9 @@ nav a:hover > img { opacity: .7; }
   left: 0;
   z-index: 4;
   display: block;
-  min-width: max-content;
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 2 * var(--site-margin))); /* longer titles wrap */
+  overflow-wrap: anywhere;
   padding: .35rem .75rem;
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
