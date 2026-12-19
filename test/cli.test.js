@@ -3608,6 +3608,32 @@ describe("a website without a directory or a template", () => {
   });
 });
 
+describe("a website whose output another program writes into", () => {
+  test("builds while another program keeps adding a file to public/", async () => {
+    const site = join(sandbox, "written-into");
+    assert.equal(run(["init", site], sandbox).status, 0);
+    assert.equal(run(["build"], site).status, 0);
+    // As Finder does with .DS_Store, through the mount of a container, while the build deletes the output.
+    const directory = join(site, "public", "en");
+    const build = spawn(process.execPath, [cli, "build"], { cwd: site, stdio: ["ignore", "ignore", "pipe"] });
+    let stderr = "";
+    build.stderr.on("data", chunk => { stderr += chunk; });
+    let running = true;
+    const exited = once(build, "exit").finally(() => { running = false; });
+    while (running) {
+      try {
+        mkdirSync(directory, { recursive: true });
+        writeFileSync(join(directory, ".DS_Store"), "");
+      } catch {}
+      await new Promise(resolve => setImmediate(resolve));
+    }
+    const [code] = await exited;
+    assert.equal(code, 0, stderr);
+    assert.ok((await stat(join(directory, "index.html"))).isFile());
+    await assert.rejects(stat(join(site, ".public.deleting")), { code: "ENOENT" });
+  });
+});
+
 describe("missing configuration", () => {
   test("build and serve fail with an actionable message", async () => {
     const site = await emptyDirectory("unconfigured");

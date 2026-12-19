@@ -187,6 +187,13 @@
 
 ### Fixes
 
+- **Output written into during a build**: a build no longer fails with
+  `ENOTEMPTY` when another program adds a file to `public/` while the build
+  deletes it, as Finder does with `.DS_Store` through the mount of a
+  container under `blyss serve --watch --poll`. The build moves the previous
+  output aside, to `.public.deleting/`, before deleting it. Add
+  `.public.deleting/` to the `.gitignore` of an existing website: a build
+  that is interrupted meanwhile leaves it behind, until the next build.
 - **Comments in regions**: text between two HTML comments on one line, such
   as `<!-- a --> text <!-- b -->`, before the first card of
   `heroCards.md` or `overlayCards.md`, or in `hero.md` or `overlay.md`,
