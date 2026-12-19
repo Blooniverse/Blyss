@@ -871,11 +871,12 @@ describe("blyss serve", () => {
     const port = await freePort();
     const server = spawn("script", ["-qec", `"${process.execPath}" "${cli}" serve --port ${port}`, "/dev/null"], { cwd: site });
     const exited = once(server, "exit");
+    server.stdout.setEncoding("utf8");
     try {
       let stdout = "";
       for await (const chunk of server.stdout) {
         stdout += chunk;
-        if (stdout.includes("Blyss is serving")) break;
+        if (/Blyss is serving[^\n]*\n/.test(stdout)) break;
       }
       assert.match(stdout.replaceAll("\r\n", "\n"), /^\n╭─+╮\n(?:│ .+ │\n){8}╰─+╯\n\nBlyss is serving public\//);
     } finally {
