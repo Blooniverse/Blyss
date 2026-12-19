@@ -193,6 +193,12 @@
   `blyss check` and `blyss new` suggest put a `translationKey` that a shell
   would read otherwise in quotes that POSIX shells and PowerShell read alike,
   as in `--key "what's-new"`, so that they run as suggested.
+- **Hello-world post**: the starter's post "Hello Blyss" names its own files
+  and URLs, such as `_content/en/posts/000000-init-hello-world.md` at
+  `/en/posts/000000-init-hello-world/`, instead of names that no file has.
+- **Changelog**: the section of 0.9.1 no longer says that it was published
+  on npm, where Blyss first appeared with 1.0.0, nor lists the directories
+  that 1.0.0 renamed.
 
 ## 1.0.0 — 2026-11-29
 
@@ -967,10 +973,6 @@
 
 ### Breaking changes
 
-- **Directories renamed**: `_components/` and `_templates/` are now
-  `components/` and `templates/`, published at `/components/<name>/`, and
-  `content/` is now `_content/`. Rename them in existing websites and set
-  `directories.components`, `directories.templates` and `directories.content`.
 - `src/build/paths.js` no longer exports path constants. It now exports
   `resolvePaths(projectDir, config)` which resolves all directories relative
   to `projectDir`.
@@ -981,7 +983,6 @@
 
 ### New features
 
-- **npm package**: published as `@blooniverse/blyss`.
 - **CLI**: `bin/blyss.js` provides the `blyss build` and `blyss serve`
   commands; `projectDir` defaults to `process.cwd()`.
 - **`package.json`**: `bin`, `files`, and `name` fields set for publishing.
