@@ -1,0 +1,31 @@
+// The menus of the top bar, such as that of the books, are <details>: a click elsewhere and Escape close them, and a
+// menu that would reach beyond the right edge of the window opens further left.
+const menus = document.querySelectorAll(".site-bar details");
+
+if (menus.length) {
+  for (const menu of menus) {
+    menu.addEventListener("toggle", () => {
+      const list = menu.querySelector("ul");
+      if (!menu.open || !list) return;
+      list.style.left = "";
+      const bar = menu.closest(".site-bar");
+      const edge = document.documentElement.clientWidth - parseFloat(getComputedStyle(bar).paddingRight);
+      const beyond = list.getBoundingClientRect().right - edge;
+      if (beyond > 0) list.style.left = `${-beyond}px`;
+    });
+  }
+  document.addEventListener("click", event => {
+    for (const menu of menus) {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    }
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    for (const menu of menus) {
+      if (!menu.open) continue;
+      const focused = menu.contains(document.activeElement);
+      menu.open = false;
+      if (focused) menu.querySelector("summary").focus();
+    }
+  });
+}

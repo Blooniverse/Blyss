@@ -33,17 +33,18 @@ Ungültige Einstellungen werden vor dem Löschen der bisherigen Ausgabe abgelehn
 mainNavigation: [
   { translationKey: "home", label: "home" },
   { translationKey: "blyss:posts", label: "posts" },
-  { translationKey: "book", label: "book" },
+  { translationKey: "blyss:books", label: "book" },
   { translationKey: "about" },
   { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/github.svg" }
 ],
 ```
 
 - Ein `translationKey` verlinkt die Seite, den Beitrag oder das Dokument mit diesem [`translationKey`](/de/book/verfassen/uebersetzungen/) in der Sprache der jeweiligen Seite; `blyss:posts` und `blyss:tags` verlinken das Archiv und die Schlagwörter, `blyss:tags/` mit dem Slug eines Schlagworts, etwa `blyss:tags/markdown`, dessen Seite. Einer Sprache ohne eine solche Seite, oder nur mit einem Entwurf davon, fehlt der Link.
+- `blyss:books` verlinkt die [Bücher](/de/book/verfassen/buecher/): Bei mehreren Büchern in einer Sprache ist es ein Menü, dessen Schaltfläche sein Label zeigt, ohne Label das Label `book`, und das die Startseite jedes Buchs in der Reihenfolge von `books` mit ihrem Titel aufzählt. Ein Klick daneben oder Escape schließt es, dank `static/assets/js/menu.js` des Starters. Bei einem Buch in einer Sprache ist es ein Link zu dessen Startseite wie jeder andere.
 - Eine `href` verlinkt eine andere Website.
 - `label` nennt ein Label aus `site.languages`, etwa `home`, das in jeder Sprache der Text des Links ist; ein eigenes Label wie `github` braucht einen Text in jeder Sprache. Ohne Label zeigt ein Link zu einer Seite deren Titel; ein Link zu einer anderen Website braucht eines.
 - `icon`, der Pfad eines Bildes in `static/`, etwa `/assets/img/github.svg`, zeigt dieses Bild statt des Textes, der zu seinem Alternativtext wird. Das Stylesheet des Starters macht es so hoch wie den Text; das GitHub-Zeichen des Starters ist `static/assets/img/github.svg`.
-- Der Link zur aktuellen Seite erhält `aria-current="page"`, ein Link zu einer Seite, die sie enthält, etwa zur Startseite ihres Buchs oder zum Archiv der Beiträge, `aria-current="true"`. Die Startseite enthält jede Seite, wird aber nur auf sich selbst markiert.
+- Der Link zur aktuellen Seite erhält `aria-current="page"`, ein Link zu einer Seite, die sie enthält, etwa zur Startseite ihres Buchs oder zum Archiv der Beiträge, `aria-current="true"`; das Stylesheet des Starters hebt außerdem die Schaltfläche des Menüs der Bücher hervor, solange eine Seite eines Buchs angezeigt wird. Die Startseite enthält jede Seite, wird aber nur auf sich selbst markiert.
 - Ein `translationKey`, den keine Seite hat, etwa ein falsch geschriebener, stoppt den Build. Ohne Links ist der Platzhalter leer.
 
 ## Sprachen

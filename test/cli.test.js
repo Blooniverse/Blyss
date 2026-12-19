@@ -1292,7 +1292,7 @@ describe("a site with several tagged posts", () => {
 
   test("escapes JSON-LD so that content cannot close its script element", async () => {
     const html = await page("en/posts/newest");
-    assert.equal(html.match(/<\/script/gi).length, 2, "the script of the overlay's slider and JSON-LD");
+    assert.equal(html.match(/<\/script/gi).length, 3, "the scripts of the menus of the top bar and of the overlay's slider, and JSON-LD");
     const jsonLd = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const post = jsonLd["@graph"].find(node => node["@type"] === "BlogPosting");
     assert.equal(post.name, "</script><script>alert(1)</script>");
@@ -1494,6 +1494,35 @@ describe("a site with several books", () => {
       '  <li><a href="/en/book/intro/">Intro</a>\n    <ul>\n' +
       '      <li><a href="/en/book/intro/setup/" aria-current="page">Setup</a></li>\n    </ul>\n  </li>\n</ul>\n</nav>');
     assert.ok((await page("de/guide")).includes('<nav aria-label="Dokumentation">\n<ul>\n  <li><a href="/de/guide/" aria-current="page">Anleitung</a></li>\n</ul>\n</nav>'));
+  });
+
+  test('"blyss:books" of the main navigation is a menu of the start pages of the books in their order, or a link with one book', async () => {
+    const config = join(site, "blyss.config.js");
+    const source = await readFile(config, "utf8");
+    assert.ok(source.includes('{ translationKey: "blyss:books", label: "book" }'));
+    const label = language => source.match(new RegExp(`${language}: \\{[\\s\\S]*?\\bbook: "([^"]*)"`))[1];
+    const titleOf = async file => (await readFile(join(site, "_content", file), "utf8")).match(/^title: (.*)$/m)[1];
+    const menu = (language, entries) => `<li><details>\n          <summary>${label(language)}</summary>\n          <ul>\n` +
+      entries.map(([url, title, current = ""]) => `            <li><a href="${url}"${current}>${title}</a></li>\n`).join("") + "          </ul>\n        </details></li>";
+    assert.ok((await page("en/guide/intro/setup")).includes(menu("en", [["/en/book/", "Docs"], ["/en/guide/", "Guide", ' aria-current="true"']])));
+    assert.ok((await page("de/guide")).includes(menu("de", [["/de/book/", await titleOf("de/book/index.md")], ["/de/guide/", "Anleitung", ' aria-current="page"']])));
+    // In the order of books; a language with one book has a link to it.
+    const german = join(site, "_content", "de", "guide", "index.md");
+    const start = await readFile(german, "utf8");
+    try {
+      await writeFile(config, source.replace('books: ["book", "guide"],', 'books: ["guide", "book"],'));
+      await rm(german);
+      const result = run(["build"], site);
+      assert.equal(result.status, 0, result.stderr);
+      assert.ok((await page("en/pages/about")).includes(menu("en", [["/en/guide/", "Guide"], ["/en/book/", "Docs"]])));
+      const html = await page("de/book");
+      assert.doesNotMatch(html, /<details>/);
+      assert.ok(html.includes(`<li><a href="/de/book/" aria-current="page">${label("de")}</a></li>`));
+    } finally {
+      await writeFile(config, source);
+      await writeFile(german, start);
+      assert.equal(run(["build"], site).status, 0);
+    }
   });
 
   test("never links the last or the first doc of a book to a doc of another book", async () => {
@@ -3085,7 +3114,7 @@ describe("invalid configuration", () => {
     const label = 'it must be the name of a label of site.languages, such as "home" or "posts"';
     const unknown = (index, key) => `mainNavigation[${index}].translationKey "${key}": no page has it.\n` +
       'Correct it or remove the link, or give this translationKey to a page; "blyss:posts" is the key of the archive, "blyss:tags" ' +
-      'that of the tags, and "blyss:tags/" followed by the slug of a tag that of its page';
+      'that of the tags, "blyss:tags/" followed by the slug of a tag that of its page, and "blyss:books" that of the menu of the books';
     for (const [links, message] of [
       ['"home"', 'mainNavigation "home": it must be a list of links, such as [{ translationKey: "home", label: "home" }]'],
       ['["home"]', `mainNavigation[0] "home": ${either}`],
@@ -3096,7 +3125,7 @@ describe("invalid configuration", () => {
       ...['"assets/github.svg"', '"//example.com/github.svg"', '"/\\\\example.com/github.svg"', '"/assets/my icon.svg"', "true"].map(icon =>
         [`[{ translationKey: "home", icon: ${icon} }]`, `mainNavigation[0].icon ${icon}: it must be the path of an image of the website, such as "/assets/img/github.svg"`]),
       ['[{ translationKey: "home" }, { translationKey: "my page" }]', 'mainNavigation[1].translationKey "my page": ' +
-        'it must be the translationKey of a page, a post, a doc or a list, such as "about" or "blyss:posts"'],
+        'it must be the translationKey of a page, a post, a doc or a list, such as "about" or "blyss:posts", or "blyss:books"'],
       ['[{ href: "mailto:me@example.com", label: "home" }]', 'mainNavigation[0].href "mailto:me@example.com": ' +
         'it must be the URL of another website, such as "https://github.com"'],
       ['[{ href: "https://example.com" }]', `mainNavigation[0].label undefined: ${label}, for the text of the link`],
