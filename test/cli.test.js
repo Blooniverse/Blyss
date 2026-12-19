@@ -1296,7 +1296,7 @@ describe("a site with several tagged posts", () => {
 
   test("lists every tag with its post count in a cloud, weighted by it, and the posts of each tag", async () => {
     const cloud = await main("en/tags");
-    assert.match(cloud, /<ul class="tag-cloud">/);
+    assert.match(cloud, /<ul class="tag-cloud" role="list">/);
     const tags = [...cloud.matchAll(/<li data-weight="(\d)"><a href="([^"]+)">([^<]+)<\/a> <span class="tag-count">\((\d+)\)<\/span><\/li>/g)];
     assert.deepEqual(tags.map(([, weight, href, name, count]) => `${name} (${count}) ${weight} ${href}`),
       ["Blyss (4) 9 /en/tags/blyss/", "Markdown (1) 1 /en/tags/markdown/", "Static Sites (2) 5 /en/tags/static-sites/",

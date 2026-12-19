@@ -407,7 +407,7 @@ body[data-kind="list"] main:has(.tag-cloud) { max-width: none; }
   background: hsla(202, 80%, 96%, 1);
   box-shadow: 0 0 1.5rem 1rem hsla(202, 80%, 96%, 1);
 }
-.tag-cloud li { --weight: 1; position: relative; font-size: calc(.9rem + (var(--weight) - 1) * clamp(.2rem, .35vw, .35rem)); }
+.tag-cloud li { --weight: 1; position: relative; min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-size: calc(.9rem + (var(--weight) - 1) * clamp(.2rem, .35vw, .35rem)); }
 .tag-cloud li:nth-child(3n + 1) { top: -.15em; }
 .tag-cloud li:nth-child(4n + 2) { top: .15em; }
 .tag-cloud a { color: color-mix(in srgb, var(--color202) calc((var(--weight) - 1) * 12.5%), var(--color202grey)); }

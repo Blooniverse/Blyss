@@ -34,13 +34,14 @@ function renderList(items) {
 }
 
 // The tags of a language, each with a weight from 1 to 9 by its number of posts, on a logarithmic scale from the
-// rarest tag to the most used one, so that the differences among the rarer tags stay visible.
+// rarest tag to the most used one, so that the differences among the rarer tags stay visible. role="list" keeps the
+// list a list for VoiceOver in Safari, which drops it from a list without markers.
 function renderTagCloud(tags) {
   if (!tags.length) return "";
   const counts = tags.map(tag => Math.log(tag.posts.length));
   const [min, max] = [Math.min(...counts), Math.max(...counts)];
   const weightOf = tag => max === min ? 1 : 1 + Math.round(8 * (Math.log(tag.posts.length) - min) / (max - min));
-  return `<ul class="tag-cloud">\n${tags.map(tag => `  <li data-weight="${weightOf(tag)}"><a href="${escapeHtml(tag.url)}">` +
+  return `<ul class="tag-cloud" role="list">\n${tags.map(tag => `  <li data-weight="${weightOf(tag)}"><a href="${escapeHtml(tag.url)}">` +
     `${escapeHtml(tag.name)}</a> <span class="tag-count">(${tag.posts.length})</span></li>`).join("\n")}\n</ul>\n`;
 }
 
