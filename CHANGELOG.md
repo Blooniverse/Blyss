@@ -193,6 +193,9 @@
   `blyss check` and `blyss new` suggest put a `translationKey` that a shell
   would read otherwise in quotes that POSIX shells and PowerShell read alike,
   as in `--key "what's-new"`, so that they run as suggested.
+- **Hello-world post**: the starter's post "Hello Blyss" names its own files
+  and URLs, such as `_content/en/posts/000000-init-hello-world.md` at
+  `/en/posts/000000-init-hello-world/`, instead of names that no file has.
 
 ## 1.0.0 — 2026-11-29
 
