@@ -124,7 +124,7 @@ table { display: block; width: max-content; max-width: 100%; overflow-x: auto; b
 :is(th, td) { padding: .35em .8em; border: 1px solid var(--table-line); }
 tr:nth-child(even) { background: var(--table-shade); }
 time { color: var(--color202grey); }
-article > header { margin-bottom: 1rem; }
+:is(article, body[data-kind="list"] main) > header { margin-bottom: 1rem; }
 article > header p { margin: 0; font-size: .9rem; }
 .copy-markdown { margin-top: .75rem; font-size: .8rem; }
 .copy-markdown button { padding: .3em .65em; border: 1px solid var(--color202); border-radius: 4px; color: var(--color202); background: white; font: inherit; cursor: pointer; }

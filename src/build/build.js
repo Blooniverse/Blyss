@@ -259,15 +259,16 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
     throw new BlyssError(`Cannot build without ${join(relative(projectDir, templatesDirectory), name)}: ` +
       'a website needs the templates document.html, page.html and post.html.\nCreate the template, or set directories.templates to their directory.');
   };
-  // home.html and book.html are optional: without them, home pages and docs use page.html. So are hero.html and
-  // overlay.html: without them, the website has no hero or no overlay.
-  const [discovered, document, page, post, home, book, hero, overlay] = await Promise.all([
+  // home.html, book.html and list.html are optional: without them, home pages, docs and lists use page.html. So are
+  // hero.html and overlay.html: without them, the website has no hero or no overlay.
+  const [discovered, document, page, post, home, book, list, hero, overlay] = await Promise.all([
     discoverContent(projectDir, config, contentDirectory, locate, drafts),
     readTemplate('document.html'),
     readTemplate('page.html'),
     readTemplate('post.html'),
     readOptionalTemplate('home.html'),
     readOptionalTemplate('book.html'),
+    readOptionalTemplate('list.html'),
     readOptionalTemplate('hero.html'),
     readOptionalTemplate('overlay.html')
   ]);
@@ -297,7 +298,7 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
         'Delete the file, or set feeds.enabled to false in blyss.config.js.');
     }
   }
-  const templates = { document, page, post, home, book };
+  const templates = { document, page, post, home, book, list };
   const translationIndex = indexTranslations(records, config.site.languages);
   assertMainNavigation(mainNavigation, translationIndex, discovered.filter(record => record.type === 'draft').flatMap(record => record.translationKeys));
 
