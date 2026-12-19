@@ -14,6 +14,7 @@
 //  10. directories             the directories of the website
 //  11. server                  the address and port of the local server
 //  12. hosting                 the hosts that the build writes configuration files for
+//  13. feeds                   the RSS feeds of the posts and of the books
 export default {
   // 1. Site
   site: {
@@ -286,5 +287,16 @@ export default {
   // site.defaultLanguage and the path of site.baseUrl by themselves. "azureStaticWebApps" writes
   // staticwebapp.config.json, "apache" .htaccess, as most shared web hosting reads, "netlify" and "cloudflarePages"
   // _redirects; list any of them, or none. _content/en/books/blyss/deployment.md tells how to configure other hosts.
-  hosting: ["azureStaticWebApps"]
+  hosting: ["azureStaticWebApps"],
+
+  // 13. Feeds: the RSS feeds that the build writes for each language: /<language>/feed.xml of its posts, and one of
+  // the docs of each book, feed.xml at the URL of its start page, such as /<language>/books/blyss/feed.xml. Each item
+  // has the title, the URL, the description and the datePublished (or dateModified) of its page, and the tags of a post;
+  // undated items follow the dated ones.
+  // Pages are in no feed. {{feedLinks}} in templates/document.html links each page to the feed of the posts, and a doc
+  // to that of its book as well.
+  feeds: {
+    enabled: true, // or false, which writes no feeds
+    maxItems: 20 // the newest items of each feed, from 1 up
+  }
 };

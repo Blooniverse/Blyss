@@ -523,9 +523,19 @@ describe("a generated starter", () => {
     const componentFiles = (await listStarterFiles(join(starter, "components")))
       .filter(file => file.includes("/") && !/(?:^|\/)[._]/.test(file) && !/\.(?:html|data\.js)$/.test(file));
     const rendererFiles = Object.keys(await readRenderer()).map(file => `blyss-renderer/${file}`);
+    // Each language has a feed of its posts, and each book one beside its start page: the feeds that the pages link.
+    const feeds = (await listFiles(join(site, "public"))).filter(file => file.endsWith("/feed.xml"));
+    const linked = new Set();
+    for (const page of pages) {
+      const html = await readFile(join(site, "public", page), "utf8");
+      for (const [, href] of html.matchAll(/<link rel="alternate" type="application\/rss\+xml" title="[^"]+" href="\/([^"]+)">/g)) linked.add(href);
+    }
+    assert.deepEqual(feeds, [...linked].sort());
+    for (const language of ["en", "de"]) assert.ok(feeds.includes(`${language}/feed.xml`), language);
+    for (const feed of feeds) assert.ok(/^\w+\/feed\.xml$/.test(feed) || pages.includes(feed.replace(/feed\.xml$/, "index.html")), feed);
     assert.deepEqual(await listFiles(join(site, "public")), [...await listStarterFiles(join(starter, "static")),
       ...[...componentFiles, ...rendererFiles].map(file => `components/${file}`), "sitemap.xml", "staticwebapp.config.json", ...pages,
-      ...notFoundPages].sort());
+      ...notFoundPages, ...feeds].sort());
     for (const page of [...pages, ...notFoundPages]) {
       const html = await readFile(join(site, "public", page), "utf8");
       assert.doesNotMatch(html.replace(/<code\b[^>]*>[\s\S]*?<\/code>/g, ""), /{{\w+}}/, page);
@@ -978,6 +988,7 @@ describe("a website below a path", () => {
     assert.ok(paths.includes('<img src="/docs/assets/img/logo.svg" '));
     assert.ok(paths.includes('data-library="/docs/assets/mermaid/mermaid.esm.min.mjs"'));
     assert.ok((await page("sitemap.xml")).includes("<loc>https://example.com/docs/en/</loc>"));
+    assert.ok((await page("en", "feed.xml")).includes('<atom:link href="https://example.com/docs/en/feed.xml" rel="self"'));
   });
 
   test("is served below the path, to which / redirects", { timeout: 15_000 }, async () => {
@@ -1116,6 +1127,12 @@ describe("a site with several tagged posts", () => {
     return html.slice(html.indexOf("<main>"), html.indexOf("</main>"));
   };
   const postSlugs = async path => [...(await main(path)).matchAll(/href="\/\w+\/posts\/([^/"]+)\/"/g)].map(match => match[1]);
+  // The path of the start page of the one book of a language, such as en/books/blyss, beside which its feed lies.
+  const bookOf = async language => {
+    const feeds = (await listFiles(join(site, "public", language))).filter(file => file.endsWith("/feed.xml"));
+    assert.equal(feeds.length, 1, feeds.join(", "));
+    return `${language}/${feeds[0].replace(/\/feed\.xml$/, "")}`;
+  };
 
   before(async () => {
     site = join(sandbox, "blog");
@@ -1265,6 +1282,100 @@ describe("a site with several tagged posts", () => {
     const german = sitemap.split("<url>").find(entry => entry.includes("<loc>https://example.com/de/posts/dollar/</loc>"));
     assert.deepEqual([...german.matchAll(/hreflang="([\w-]+)"/g)].map(match => match[1]), ["de"]);
     assert.doesNotMatch(await page("de/posts/dollar"), /hreflang="x-default"/);
+  });
+
+  test("writes RSS feeds of the posts and of the docs of each language, newest first, and links the pages to them", async () => {
+    const feed = path => readFile(join(site, "public", path, "feed.xml"), "utf8");
+    const links = xml => [...xml.matchAll(/<item>\s*<title>[^<]*<\/title>\s*<link>([^<]+)<\/link>/g)].map(match => match[1]);
+    const posts = await feed("en");
+    assert.deepEqual(links(posts), ["newest", "fixture-style", "fixture-intro", "older", "oldest"]
+      .map(slug => `https://example.com/en/posts/${slug}/`));
+    assert.ok(posts.includes("<title>&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;</title>"));
+    assert.ok(posts.includes("<pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>\n      <category>Static Sites</category>\n      " +
+      "<category>Über Blyss</category>"));
+    assert.doesNotMatch(posts, /lastBuildDate/);
+    assert.ok(new Set(links(await feed("de"))).has("https://example.com/de/posts/dollar/"));
+    // The docs of the book have a feed of their own, beside its start page; the pages have none.
+    const book = await bookOf("en");
+    const docs = links(await feed(book));
+    assert.ok(docs.includes(`https://example.com/${book}/`));
+    assert.ok(docs.every(link => link.startsWith(`https://example.com/${book}/`)), docs.join("\n"));
+    await assert.rejects(stat(join(site, "public", "en", "pages", "feed.xml")), { code: "ENOENT" });
+    // Every page links the feed of the posts first, and a doc the feed of its book after it.
+    const postsLink = '<link rel="alternate" type="application/rss+xml" title="My Website – Posts" href="/en/feed.xml">';
+    for (const path of ["en", "en/posts/oldest", "en/tags", book]) {
+      const html = await page(path);
+      const feedLinks = [...html.matchAll(/<link rel="alternate" type="application\/rss\+xml"[^>]*>/g)].map(match => match[0]);
+      assert.deepEqual(feedLinks.slice(0, 1), [postsLink], path);
+      assert.equal(feedLinks.length, path === book ? 2 : 1, path);
+    }
+    assert.match(await page(book), new RegExp(`title="My Website – [^"]+" href="/${book}/feed\\.xml">`));
+  });
+
+  test("shortens the feeds to feeds.maxItems, writes none with feeds.enabled false, and refuses a bad setting", async () => {
+    const configFile = join(site, "blyss.config.js");
+    const config = await readFile(configFile, "utf8");
+    assert.ok(config.includes("maxItems: 20"));
+    try {
+      await writeFile(configFile, config.replace("maxItems: 20", "maxItems: 2"));
+      assert.equal(run(["build"], site).status, 0);
+      const posts = await readFile(join(site, "public", "en", "feed.xml"), "utf8");
+      assert.equal(posts.match(/<item>/g).length, 2);
+      assert.ok(posts.includes("<link>https://example.com/en/posts/fixture-style/</link>"));
+      await writeFile(configFile, config.replace("enabled: true, // or false", "enabled: false, // or false"));
+      assert.equal(run(["build"], site).status, 0);
+      await assert.rejects(stat(join(site, "public", "en", "feed.xml")), { code: "ENOENT" });
+      assert.doesNotMatch(await page("en"), /application\/rss\+xml/);
+      await writeFile(configFile, config.replace("maxItems: 20", "maxItems: 0"));
+      const result = run(["build"], site);
+      assert.equal(result.status, 1);
+      assert.equal(result.stderr, "Cannot use feeds.maxItems 0: it must be a whole number greater than 0.\n");
+    } finally {
+      await writeFile(configFile, config);
+      assert.equal(run(["build"], site).status, 0);
+    }
+  });
+
+  test("keeps a description as text and leaves the characters that XML forbids out of a feed", async () => {
+    const post = join(site, "_content", "en", "posts", "pasted.md");
+    // A vertical tab, as a word processor pastes it.
+    await writeFile(post, "---\ntitle: Pasted\ndescription: Use <details> A\vB\ndatePublished: 2026-12-30\n---\n");
+    try {
+      const result = run(["build"], site);
+      assert.equal(result.status, 0, result.stderr);
+      const feed = await readFile(join(site, "public", "en", "feed.xml"), "utf8");
+      assert.ok(feed.includes("<description>Use &amp;lt;details&amp;gt; AB</description>"));
+      assert.doesNotMatch(feed, /\v/);
+    } finally {
+      await rm(post);
+      assert.equal(run(["build"], site).status, 0);
+    }
+  });
+
+  test("refuses a page below the URL of a feed and a feed in static/", async () => {
+    // The directories of a book's start page and of its file are alike.
+    const book = await bookOf("en");
+    const doc = join("_content", ...book.split("/"), "feed.md");
+    await writeFile(join(site, doc), "---\ntitle: Feed\nslug: feed.xml\n---\n");
+    try {
+      const result = run(["build"], site);
+      assert.equal(result.status, 1);
+      assert.equal(result.stderr, `Cannot build ${doc}: its URL /${book}/feed.xml/ lies below the feed /${book}/feed.xml.\n` +
+        "Give it another slug, or set feeds.enabled to false in blyss.config.js.\n");
+    } finally {
+      await rm(join(site, doc));
+    }
+    const file = join("static", "en", "feed.xml");
+    await mkdir(join(site, "static", "en"), { recursive: true });
+    await writeFile(join(site, file), "<rss/>");
+    try {
+      const result = run(["build"], site);
+      assert.equal(result.status, 1);
+      assert.equal(result.stderr, `Cannot build with ${file}: the build writes the feed /en/feed.xml.\n` +
+        "Delete the file, or set feeds.enabled to false in blyss.config.js.\n");
+    } finally {
+      await rm(join(site, "static", "en"), { recursive: true });
+    }
   });
 
   test("describes a post as a BlogPosting with its title as its headline and the publisher as its author", async () => {
@@ -1558,6 +1669,20 @@ describe("a site with several books", () => {
     const sitemap = await readFile(join(site, "public", "sitemap.xml"), "utf8");
     for (const url of ["en/books/guide/intro/setup/", `en/${first}/intro/setup/`, "de/books/guide/"]) {
       assert.ok(sitemap.includes(`<loc>https://example.com/${url}</loc>`), url);
+    }
+  });
+
+  test("gives each book a feed of its own docs and links its docs to that feed", async () => {
+    for (const book of [first, "books/guide"]) {
+      const path = `en/${book}`;
+      const feed = await readFile(join(site, "public", path, "feed.xml"), "utf8");
+      const links = [...feed.matchAll(/<item>\s*<title>[^<]*<\/title>\s*<link>([^<]+)<\/link>/g)].map(match => match[1]);
+      assert.ok(links.includes(`https://example.com/${path}/intro/setup/`));
+      assert.ok(links.every(link => link.startsWith(`https://example.com/${path}/`)), links.join("\n"));
+      const html = await page(`${path}/intro/setup`);
+      assert.ok(html.includes(`href="/${path}/feed.xml"`));
+      const other = book === first ? "books/guide" : first;
+      assert.ok(!html.includes(`href="/en/${other}/feed.xml"`));
     }
   });
 

@@ -5,6 +5,7 @@ import { BlyssError, BlyssErrors } from "../errors.js";
 import { dateAdvice, isDate } from "./dates.js";
 import { takeIgnoredOptions } from "./directives.js";
 import { loadComponents } from "./components.js";
+import { assertFeedUrls, createFeeds } from "./feeds.js";
 import { hostingFiles, hostingOf } from "./hosting.js";
 import { withBasePath, withExternalLinks } from "./html.js";
 import { createListRecords, parseTags, postsKey, tagKey, tagsKey, trailOf } from "./lists.js";
@@ -286,6 +287,16 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   const records = [...content, ...createListRecords(config, content, locate)];
   assertUniqueUrls(projectDir, records);
   assertUniqueTranslations(projectDir, records);
+  const feeds = createFeeds(config, records, locate, books.starts);
+  assertFeedUrls(feeds, records, record => (record.sourceFile ? relative(projectDir, record.sourceFile) : record.url));
+  // As with the files of the hosts, a feed in static/ would replace the one that the build writes, or be replaced by it.
+  for (const feed of feeds) {
+    const file = relative(publicDirectory, feed.outputFile);
+    if (await lstat(join(staticDirectory, file)).then(() => true, error => error.code === 'ENOENT' ? false : Promise.reject(error))) {
+      throw new BlyssError(`Cannot build with ${join(relative(projectDir, staticDirectory), file)}: the build writes the feed ${feed.url}.\n` +
+        'Delete the file, or set feeds.enabled to false in blyss.config.js.');
+    }
+  }
   const templates = { document, page, post, home, book };
   const translationIndex = indexTranslations(records, config.site.languages);
   assertMainNavigation(mainNavigation, translationIndex, discovered.filter(record => record.type === 'draft').flatMap(record => record.translationKeys));
@@ -297,6 +308,7 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
     const html = await renderRecord({
       record, file: fileOf(record), templates, templateFile, translationIndex, site: config.site, records: content, layout, regions, basePath,
       mainNavigation,
+      feeds,
       bookStarts: books.starts(record.languageKey, config.books),
       fragments: fragments.get(record.languageKey),
       components: components.placeholders(record.languageKey, fileOf(record)),
@@ -308,13 +320,13 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
     return { record, html: withBasePath(withExternalLinks(html, config.site.baseUrl), basePath) };
   }, { sequential: true });
   return { config, content, records, pages, leftOut, ignored: takeIgnoredOptions(), components, translationIndex, publicDirectory,
-    staticDirectory, hosted };
+    staticDirectory, hosted, feeds };
 }
 
 // With drafts, the build includes the pages, posts and docs that draft: true leaves out of every other build.
 export async function build(projectDir, configPath = './blyss.config.js', { drafts = false } = {}) {
   // Content is read, validated and rendered before the previous output is deleted.
-  const { config, records, pages, leftOut, ignored, components, translationIndex, publicDirectory, staticDirectory, hosted } =
+  const { config, records, pages, leftOut, ignored, components, translationIndex, publicDirectory, staticDirectory, hosted, feeds } =
     await prepare(projectDir, configPath, { drafts });
 
   // Without a static directory, there are no files to copy.
@@ -341,6 +353,11 @@ export async function build(projectDir, configPath = './blyss.config.js', { draf
   const sitemapRecords = records.filter(record => !record.notFound);
   await writeFile(join(publicDirectory, 'sitemap.xml'), renderSitemap(sitemapRecords, translationIndex, config.site.defaultLanguage), 'utf8');
   console.log('Built /sitemap.xml');
+  for (const feed of feeds) {
+    await mkdir(join(feed.outputFile, '..'), { recursive: true });
+    await writeFile(feed.outputFile, feed.xml, 'utf8');
+    console.log(`Built ${feed.url}`);
+  }
   for (const [name, text] of Object.entries(hosted)) {
     await writeFile(join(publicDirectory, name), text, 'utf8');
     console.log(`Built /${name}`);

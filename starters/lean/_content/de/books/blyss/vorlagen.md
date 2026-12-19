@@ -38,6 +38,7 @@ Die Inhaltsvorlagen kennen diese Platzhalter:
 - `{{robots}}`: bittet Suchmaschinen, eine Fehlerseite nicht zu indexieren, und ist auf allen anderen Seiten leer.
 - `{{locale}}` und `{{languageKey}}`: Locale und Schlüssel der Sprache der Seite.
 - `{{canonicalUrl}}`, `{{alternateLinks}}` und `{{jsonLd}}`: die kanonische URL der Seite, die Links zu ihren Übersetzungen und ihr JSON-LD.
+- `{{feedLinks}}`: die Links zu den [RSS-Feeds](/de/books/blyss/bereitstellung/): dem der Beiträge der Sprache der Seite und in einem Dokument danach dem seines Buchs; leer, wenn `feeds.enabled` `false` ist.
 - `{{languageSwitcher}}`: der Sprachwechsler, sofern `site.languageSwitcher` ihn nicht ausblendet.
 - `{{mainNavigation}}`: die Links der Kopfleiste, die `mainNavigation` in `blyss.config.js` aufzählt; siehe [Hauptnavigation](/de/books/blyss/konfiguration/#hauptnavigation).
 - `{{kind}}`: `home`, `page`, `post`, `book`, `list` oder `not-found`.
