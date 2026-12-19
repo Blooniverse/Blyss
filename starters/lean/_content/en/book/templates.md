@@ -38,6 +38,7 @@ Content templates can use these placeholders:
 - `{{robots}}`: asks search engines not to index a not-found page, and is empty on every other page.
 - `{{locale}}` and `{{languageKey}}`: the locale and the key of the page's language.
 - `{{canonicalUrl}}`, `{{alternateLinks}}` and `{{jsonLd}}`: the canonical URL of the page, the links to its translations and its JSON-LD.
+- `{{feedLinks}}`: the links to the [RSS feeds](/en/book/deployment/): that of the posts of the page's language, and in a doc that of its book after it; empty if `feeds.enabled` is `false`.
 - `{{languageSwitcher}}`: the language switcher, unless `site.languageSwitcher` hides it.
 - `{{mainNavigation}}`: the links of the top bar, which `mainNavigation` in `blyss.config.js` lists; see [Main navigation](/en/book/configuration/#main-navigation).
 - `{{kind}}`: `home`, `page`, `post`, `book`, `list` or `not-found`.

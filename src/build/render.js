@@ -1,4 +1,5 @@
 import { BlyssError } from "../errors.js";
+import { renderFeedLinks } from "./feeds.js";
 import { escapeHtml } from "./html.js";
 import { createJsonLd, renderJsonLd } from "./json-ld.js";
 import { lexDocument, renderInlineTokens, renderTokens } from "./markdown.js";
@@ -152,10 +153,11 @@ function renderTags(record) {
 // regions.js); book holds the navigation and the pager of a doc (see book.js), and trail the pages that its
 // BreadcrumbList leads through (see json-ld.js); mainNavigation holds the links of the top bar, and bookStarts the
 // start pages of the books of the record's language (see navigation.js); basePath is the path below which the
-// website is hosted, {{basePath}} in every template.
+// website is hosted, {{basePath}} in every template; feeds are the RSS feeds of the website, which {{feedLinks}} links
+// to (see feeds.js).
 export async function renderRecord({ record, file, templates, templateFile = name => `${name}.html`, translationIndex, site, records = [],
   layout, fragments = {}, components = {}, languages = new Map(), former = () => "", regions = { of: () => ({}) }, book = {},
-  trail = [], mainNavigation = [], bookStarts = [], basePath = "" }) {
+  trail = [], mainNavigation = [], bookStarts = [], basePath = "", feeds = [] }) {
   const metadata = record.metadata;
   const title = metadata.title || site.name;
   const description = metadata.description || record.languageConfig.description;
@@ -205,6 +207,7 @@ export async function renderRecord({ record, file, templates, templateFile = nam
     robots: record.notFound ? '  <meta name="robots" content="noindex">' : "",
     canonicalUrl: escapeHtml(record.canonicalUrl),
     alternateLinks: renderAlternateLinks(record, translationIndex, site.defaultLanguage),
+    feedLinks: renderFeedLinks(record, feeds),
     jsonLd: renderJsonLd(createJsonLd({ site, record, contributions: body.contributions, trail })),
     languageKey: escapeHtml(record.languageKey),
     kind,
