@@ -268,11 +268,16 @@ describe("blyss init <new-directory>", () => {
 
   // script of util-linux runs the command in a terminal of its own.
   const noTerminal = process.platform !== "linux" || spawnSync("script", ["--version"]).error;
-  test("greets a terminal with a banner above that message", { skip: noTerminal && "needs script of util-linux" }, () => {
+  test("greets a terminal with a banner above that message", { skip: noTerminal && "needs script of util-linux" }, async () => {
     const command = `"${process.execPath}" "${cli}" init "${join(sandbox, "terminal")}"`;
     const terminal = spawnSync("script", ["-qec", command, "/dev/null"], { encoding: "utf8" });
     assert.equal(terminal.status, 0, terminal.stdout);
-    assert.match(terminal.stdout.replaceAll("\r\n", "\n"), /^\n(?:[█╗╔═╝║╚ ]+\n){6}\nCreated a lean Blyss website in /);
+    const output = terminal.stdout.replaceAll("\r\n", "\n");
+    const { name, version } = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
+    assert.match(output, /^\n╭─+╮\n(?:│ .+ │\n){8}╰─+╯\n\nCreated a lean Blyss website in /);
+    assert.ok(output.includes(`NPM package: ${name} ${version}`));
+    const frame = output.split("\n\n")[0].trim().split("\n");
+    assert.ok(frame.every(line => line.length === frame[0].length), "a frame of even width");
   });
 
   test("copies dotfiles such as .gitignore", async () => {
