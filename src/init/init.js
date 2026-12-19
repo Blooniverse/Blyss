@@ -3,6 +3,7 @@ import { copyFile, lstat, mkdir, readdir, readFile, realpath, rm, rmdir, stat, w
 import { builtinModules } from "node:module";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { greet } from "../banner.js";
 import { BlyssError } from "../errors.js";
 import { isSystemFile } from "../build/paths.js";
 
@@ -131,26 +132,6 @@ async function removeCreated(created) {
   }
 }
 
-// Greets a person at a terminal; a pipe or a log gets only the message.
-const logo = [
-  "██████╗ ██╗   ██╗   ██╗███████╗███████╗",
-  "██╔══██╗██║   ╚██╗ ██╔╝██╔════╝██╔════╝",
-  "██████╔╝██║    ╚████╔╝ ███████╗███████╗",
-  "██╔══██╗██║     ╚██╔╝  ╚════██║╚════██║",
-  "██████╔╝███████╗ ██║   ███████║███████║",
-  "╚═════╝ ╚══════╝ ╚═╝   ╚══════╝╚══════╝",
-];
-
-function banner({ name, version }) {
-  const lines = [...logo, "", `NPM package: ${name} ${version}`];
-  const width = Math.max(...lines.map(line => line.length));
-  return [
-    `╭${"─".repeat(width + 4)}╮`,
-    ...lines.map(line => `│  ${line.padEnd(width)}  │`),
-    `╰${"─".repeat(width + 4)}╯`
-  ].join("\n");
-}
-
 function successMessage(cwd, destination, directory, starter) {
   const steps = ["npm install", "npm run build", "npm start"];
   if (destination !== cwd) {
@@ -213,6 +194,6 @@ export async function init(projectDir, directory = ".", options = {}) {
     if (error instanceof BlyssError || !error?.syscall) throw error;
     throw new BlyssError(`Cannot initialize ${destination}:\n  ${error.message}`, { cause: error });
   }
-  if (process.stdout.isTTY) console.log(`\n${banner(JSON.parse(await readFile(join(packageRoot, "package.json"), "utf8")))}\n`);
+  greet();
   console.log(successMessage(cwd, destination, directory, starter));
 }

@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { isIPv6 } from "node:net";
 import nodePath, { extname, join, resolve } from "node:path";
 import { pipeline } from "node:stream";
+import { greet } from "../banner.js";
 import { languagesOf } from "../build/languages.js";
 import { resolvePaths, within } from "../build/paths.js";
 import { assertSite, basePathOf, refuse } from "../build/settings.js";
@@ -193,6 +194,7 @@ export function serve(projectDir, config, options = {}) {
     process.exitCode = 1;
   });
   server.listen(port, hostBind, async () => {
+    greet();
     console.log(`Blyss is serving ${served.publicName}/ on port ${port} of ${hostBind}: ${urlOf(hostBind, port)}`);
     if (watching) {
       const poll = pollsFor(options);
