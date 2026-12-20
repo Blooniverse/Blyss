@@ -107,8 +107,8 @@ These rules apply to the texts of `README.md`, `AGENTS.md` and the starter, `sta
 - Never translate code: commands, options, keys, paths and identifiers stay as they are; translate only the texts of examples.
 - Let a link's text name its target, never "here" or "hier", and link a page in its own language.
 - Spell out an abbreviation where a text first uses it, followed by the abbreviation in parentheses, which later mentions use: "Azure Static Web Apps (Azure SWA)". An abbreviation that every reader knows, such as HTML or URL, needs neither.
-- Keep punctuation simple: write "eg" and "ie" without full stops and without a comma after them, never "e.g." or "i.e.,".
-- Check a text with [Vale](https://vale.sh/): `vale sync` once, then `vale README.md AGENTS.md starters/lean`. `.vale.ini` and the style in `.github/styles/Blyss/` check most of these rules; `ci-dev-lint-prose.yml` annotates the lines that a pull request adds. Vale cannot judge a term, a gender form without a star, a translated piece of code or a link into the other language, and it skips the texts inside a fenced directive such as `{contribution}`, in the settings of a component and in `blyss.config.js`: check those yourself.
+- Keep punctuation simple: write "eg" and "ie" without full stops and without a comma after them, never `e.g.` or `i.e.,`.
+- Check a text with [Vale](https://vale.sh/): `vale sync` once, then `vale README.md AGENTS.md starters/lean`. `.vale.ini` and the style in `.github/styles/Blyss/` check most of these rules; `ci-dev-lint-prose.yml` annotates the lines that a pull request adds. Vale cannot judge a term, a gender form without a star, a translated piece of code or a link into the other language, it checks that a paragraph spells out an abbreviation, not that it does so before the first use, and it skips the texts inside a fenced directive such as `{contribution}`, in the settings of a component and in `blyss.config.js`: check those yourself.
 
 ## Release posts
 

@@ -5,5 +5,5 @@ level: warning
 ignorecase: true
 nonword: true
 swap:
-  '\be\.\s?g\.,?(?=\s)|\beg,(?=\s)': eg
-  '\bi\.\s?e\.,?(?=\s)|\bie,(?=\s)': ie
+  '\be\.\s?g\.,?(?!\w)|\beg,(?!\w)': eg
+  '\bi\.\s?e\.,?(?!\w)|\bie,(?!\w)': ie
