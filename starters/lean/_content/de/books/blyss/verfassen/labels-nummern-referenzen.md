@@ -5,7 +5,7 @@ order: 6
 translationKey: blyss-labels-nbrs-refs
 ---
 
-Ein Label benennt ein Element einer Seite, eines Beitrags oder eines Dokuments. Blyss nummeriert die Abbildungen und die Formeln, die ein Label haben, sowie die Fußnoten: jede Art für sich, in der Reihenfolge, in der die Seite sie zeigt, und auf jeder Seite ab 1. Ein Verweis auf ein Label zeigt dann die Nummer oder den Namen seines Elements.
+Ein *Label* benennt ein Element einer Seite, eines Beitrags oder eines Dokuments. Blyss nummeriert die Abbildungen und die Formeln, die ein Label haben, sowie die Fußnoten: jede Art für sich, in der Reihenfolge, in der die Seite sie zeigt, und auf jeder Seite ab 1. Ein Verweis auf ein Label zeigt dann die Nummer oder den Namen seines Elements.
 
 
 
@@ -136,7 +136,7 @@ Blyss nummeriert die Fußnoten einer Seite in der Reihenfolge ihrer ersten Verwe
 (verweise)=
 ## Verweise
 
-Ein Verweis ist ein Link ohne Text zu einem Label seiner Seite. Wie in [Myst](https://mystmd.org/guide/cross-references) füllt Blyss aus, was das Label benennt, und hält es aktuell, wenn sich die Reihenfolge der Seite ändert:
+Ein *Verweis* ist ein Link ohne Text zu einem Label seiner Seite. Wie in [Myst](https://mystmd.org/guide/cross-references) füllt Blyss aus, was das Label benennt, und hält es aktuell, wenn sich die Reihenfolge der Seite ändert:
 
 - `[](#abb-ringe)` ergibt [](#abb-ringe), und `[](#abb-ansichten-b)` ergibt [](#abb-ansichten-b), das zweite Bild seiner Abbildung.
 - `[](#gl-flaeche)` ergibt [](#gl-flaeche).

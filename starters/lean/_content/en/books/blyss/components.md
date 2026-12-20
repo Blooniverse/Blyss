@@ -7,7 +7,7 @@ translationKey: blyss-components
 
 ## Files and usage
 
-A component is a directory `components/<name>/`, named with Latin letters and digits starting with a letter. It holds:
+A *component* is a directory `components/<name>/`, named with Latin letters and digits starting with a letter. It holds:
 
 - `<name>.html`: its template, the only required file. It can link to its own `<name>.css` and `<name>.js`.
 - `<name>.data.js`: optional; it checks settings and prepares template values.

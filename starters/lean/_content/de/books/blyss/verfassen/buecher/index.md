@@ -5,7 +5,7 @@ order: 2
 translationKey: blyss-authoring-books
 ---
 
-Ein Buch ist die Dokumentation einer Website, wie diese hier. Seine Dokumente sind die Markdown-Dateien in seinem Verzeichnis von `_content/<Sprache>/books/`, für dieses etwa `_content/<Sprache>/books/blyss/`, veröffentlicht unterhalb von `/<Sprache>/books/blyss/`. Anders als Seiten und Beiträge sind Dokumente in Abschnitte gegliedert, und Blyss verknüpft sie: durch eine Navigation, durch ein Inhaltsverzeichnis in jedem Dokument und durch Links zum vorherigen und zum nächsten Dokument. Eine Website kann [mehrere Bücher](#mehrere-bücher) haben.
+Ein *Buch* ist die Dokumentation einer Website, wie diese hier. Seine *Dokumente* sind die Markdown-Dateien in seinem Verzeichnis von `_content/<Sprache>/books/`, für dieses etwa `_content/<Sprache>/books/blyss/`, veröffentlicht unterhalb von `/<Sprache>/books/blyss/`. Anders als Seiten und Beiträge sind Dokumente in Abschnitte gegliedert, und Blyss verknüpft sie: durch eine Navigation, durch ein Inhaltsverzeichnis in jedem Dokument und durch Links zum vorherigen und zum nächsten Dokument. Eine Website kann [mehrere Bücher](#mehrere-bücher) haben.
 
 - [Dokumente](/de/books/blyss/verfassen/buecher/dokumente/): ein Dokument oder einen Abschnitt hinzufügen und unter den anderen einordnen.
 - [Navigation](/de/books/blyss/verfassen/buecher/navigation/): wie Blyss die Dokumente und ihre Überschriften verlinkt.

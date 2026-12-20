@@ -7,7 +7,7 @@ translationKey: blyss-components
 
 ## Aufbau und Verwendung
 
-Eine Komponente liegt in `components/<name>/`; ihr Name beginnt mit einem lateinischen Buchstaben und enthält nur lateinische Buchstaben und Ziffern. Zu ihr gehören:
+Eine *Komponente* liegt in `components/<name>/`; ihr Name beginnt mit einem lateinischen Buchstaben und enthält nur lateinische Buchstaben und Ziffern. Zu ihr gehören:
 
 - `<name>.html`: die Vorlage, als einzige Datei benötigt.
 - `<name>.data.js`: optional; sie prüft Einstellungen und bereitet Werte vor.

@@ -35,7 +35,7 @@ Blyss publishes content by its directory in `_content/<language>/`:
 - [Docs](/en/books/blyss/authoring/books/docs/) in `books/<book>/` are published below `/<language>/books/<book>/`, such as those of this book in `books/blyss/` below `/<language>/books/blyss/`.
 - `pages/index.md` is the home page at `/<language>/`: its title is the heading, and its `slogan` the line below it, which is the description if the page has no slogan. The description stays what search engines and link previews show.
 
-The slug is the name of the file without `.md`: `posts/261110-hello-world.md` is published at `/<language>/posts/261110-hello-world/`, so name the files of each language in that language. The front matter needs a `slug` only for another one, as in `slug: my-first-post`. A slug is one part of a URL, without `/`, `\`, `?` or `#`.
+The *slug* is the name of the file without `.md`: `posts/261110-hello-world.md` is published at `/<language>/posts/261110-hello-world/`, so name the files of each language in that language. The front matter needs a `slug` only for another one, as in `slug: my-first-post`. A slug is one part of a URL, without `/`, `\`, `?` or `#`.
 
 `pages/404.md` is the not-found page of its language:
 
@@ -47,7 +47,7 @@ Images and other files of a page lie in `static/`, as in `static/assets/img/`, a
 
 ## Drafts
 
-`draft: true` in its front matter makes a page, a post or a doc a draft:
+`draft: true` in its front matter makes a page, a post or a doc a *draft*:
 
 ```markdown
 ---
@@ -76,7 +76,7 @@ Posts may have tags as `tags: [Blyss, Markdown]`, a comma-separated value or a Y
 - It generates `/<language>/posts/`, `/<language>/tags/` and `/<language>/tags/<tag>/`; do not create content at those URLs.
 - Tag URLs use ASCII slugs, and matching slugs link across languages.
 - The newest post determines a tag's displayed spelling.
-- The tag index is a tag cloud across the whole width of the page: the tags in alphabetical order, each with the number of its posts and the larger the more there are. Its `data-weight` runs from `1` for the rarest tag to `9` for the most used one, in logarithmic steps, so that the differences among the rarer tags stay visible; if all tags have as many posts, all get `1`. The starter's stylesheet sets the font size by it, and your own theme can do the same.
+- The tag index is a *tag cloud* across the whole width of the page: the tags in alphabetical order, each with the number of its posts and the larger the more there are. Its `data-weight` runs from `1` for the rarest tag to `9` for the most used one, in logarithmic steps, so that the differences among the rarer tags stay visible; if all tags have as many posts, all get `1`. The starter's stylesheet sets the font size by it, and your own theme can do the same.
 - Archives and tag pages are ordered newest first and paginated by `pagination.pageSize`, with later pages at `page/2/` and so on.
 - Each page of such a list shows its posts as cards: the title, the date, the `description` as the teaser, the tags and a "Read more" link. A post without a description has a card without a teaser.
 - Beside the cards, an index lists every post of the list, folded by year, with only the newest year open. It needs no pager of its own.
@@ -87,7 +87,7 @@ A paragraph that consists of `{{recentPosts}}` alone lists the three newest post
 
 ## Fragments and components
 
-Markdown directly in `_content/<language>/`, such as `heroCards.md`, is a fragment, not a page:
+Markdown directly in `_content/<language>/`, such as `heroCards.md`, is a *fragment*, not a page:
 
 - `templates/document.html` can display its front-matter title and body as `{{<name>Title}}` and `{{<name>Content}}`.
 - `{{<name>Sections}}` displays its body in sections, each a `<div>` from one `####` heading to the next; text before the first `####` heading is a section of its own. The starter shows `footer.md` this way, as the columns of the footer, from left to right.

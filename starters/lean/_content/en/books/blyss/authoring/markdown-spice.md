@@ -11,7 +11,7 @@ Beyond plain Markdown, Blyss renders formulae, diagrams, callouts and figures as
 
 ## Formulae
 
-A formula is LaTeX between dollar signs. Within a text, one dollar sign stands on each side, as in $e^{i\pi} + 1 = 0$. A formula on lines of its own stands between two dollar signs on each side:
+A *formula* is LaTeX between dollar signs. Within a text, one dollar sign stands on each side, as in $e^{i\pi} + 1 = 0$. A formula on lines of its own stands between two dollar signs on each side:
 
 $$
 x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
@@ -165,7 +165,7 @@ The language `vega-lite` shows a [Vega-Lite](https://vega.github.io/vega-lite/) 
 
 ## Callouts
 
-A callout sets a note or a warning apart from the text around it. As in [Myst](https://mystmd.org/guide/admonitions), it is a [directive](#directives) with the name of its kind:
+A *callout* sets a note or a warning apart from the text around it. As in [Myst](https://mystmd.org/guide/admonitions), it is a [directive](#directives) with the name of its kind:
 
 ````markdown
 ```{note}
@@ -296,7 +296,7 @@ Two images of the gallery.
 
 Callouts, `{image}`, `{figure}` and `{math}` are directives of [Myst](https://mystmd.org/guide/syntax-overview), and, with Blyss's own [`{contribution}`](/en/books/blyss/authoring/agentic-co-authoring/#turns-of-humans-and-agents), the only ones that Blyss reads. They share one form:
 
-- **Name**: the opening fence names the directive in braces. The text after the name is its argument, such as a title or a URL.
+- **Name**: the opening fence names the directive in braces. The text after the name is its *argument*, such as a title or a URL.
 - **Fences**: a directive stands between two lines of at least three backticks or of at least three colons, which mean the same. Colons suit a body of Markdown, such as that of a callout: another tool, such as Github, then shows the body as text rather than as code. Backticks suit a formula.
 - **Nesting**: the closing fence is at least as long as the opening one. A directive therefore holds a directive or a code block with a shorter fence, or with the other kind of fence.
 - **Options**: they follow the opening fence at once, as lines of `:key: value` or, as in the block of a component, as lines of `key: value` between two lines of `---`. A line of text that starts like an option follows an empty line.

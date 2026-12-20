@@ -5,7 +5,7 @@ order: 5
 translationKey: blyss-agentic-co-authoring
 ---
 
-Ein Text, den ein Mensch und ein KI-Agent gemeinsam schreiben, zeigt, wer was geschrieben hat: Jeder Wechsel ist ein `{contribution}`, seinem Autor zugeschrieben und datiert.
+Ein Text, den ein Mensch und ein KI-Agent gemeinsam schreiben, zeigt, wer was geschrieben hat: Jeder *Wechsel* ist ein `{contribution}`, seinem Autor zugeschrieben und datiert.
 
 
 
@@ -55,7 +55,7 @@ Einer, der jede Sprache in eigenen Markdown-Dateien hält.
 Der Starter bereitet eine Website auf das Schreiben mit Agenten vor, mit Dateien, die Blyss weder liest noch veröffentlicht:
 
 - `AGENTS.md` sagt einem Agenten, wie er an der Website arbeitet: seine Wechsel unter dem letzten anzufügen und nie einen anderen zu ändern, eine neue Seite als [Entwurf](/de/books/blyss/verfassen/seiten-und-beitraege/#entwürfe) zu belassen und erst fertig zu sein, wenn [`npx blyss check --json`](/de/books/blyss/installation/#befehle) `"ok": true` meldet.
-- `_authoring/` enthält das Material hinter den Seiten: den Styleguide `style-guide.md`, das Glossar `glossary.md` mit den Begriffen in jeder Sprache und in `briefs/` ein Briefing pro Inhalt, die Aufgabe, die ein Mensch einem Agenten gibt.
+- `_authoring/` enthält das Material hinter den Seiten: den Styleguide `style-guide.md`, das Glossar `glossary.md` mit den Begriffen in jeder Sprache und in `briefs/` ein *Briefing* pro Inhalt, die Aufgabe, die ein Mensch einem Agenten gibt.
 - `.github/workflows/ci-dev-check-content.yml` führt `blyss check` für jeden Pull Request aus, sodass ein Wechsel, der den Build brechen würde, dort auffällt.
 
 Ein Text wächst dann in Wechseln:

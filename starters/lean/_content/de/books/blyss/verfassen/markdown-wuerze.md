@@ -11,7 +11,7 @@ translationKey: blyss-markdown-spice
 
 ## Formeln
 
-Eine Formel ist LaTeX zwischen Dollarzeichen. Im Text steht auf jeder Seite ein Dollarzeichen, wie in $e^{i\pi} + 1 = 0$. Eine Formel auf eigenen Zeilen steht zwischen je zwei Dollarzeichen:
+Eine *Formel* ist LaTeX zwischen Dollarzeichen. Im Text steht auf jeder Seite ein Dollarzeichen, wie in $e^{i\pi} + 1 = 0$. Eine Formel auf eigenen Zeilen steht zwischen je zwei Dollarzeichen:
 
 $$
 x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
@@ -166,7 +166,7 @@ In diesem interaktiven Beispiel zum Wetter in Seattle wird eine CSV-Datei gelade
 
 ## Hinweisboxen
 
-Eine Hinweisbox hebt eine Anmerkung oder eine Warnung vom umgebenden Text ab. Wie in [Myst](https://mystmd.org/guide/admonitions) ist sie eine [Direktive](#direktiven) mit dem Namen ihrer Art:
+Eine *Hinweisbox* hebt eine Anmerkung oder eine Warnung vom umgebenden Text ab. Wie in [Myst](https://mystmd.org/guide/admonitions) ist sie eine [Direktive](#direktiven) mit dem Namen ihrer Art:
 
 ````markdown
 ```{note}
@@ -297,7 +297,7 @@ Zwei Bilder der Galerie.
 
 Hinweisboxen, `{image}`, `{figure}` und `{math}` sind Direktiven von [Myst](https://mystmd.org/guide/syntax-overview), und mit Blyss' eigenem [`{contribution}`](/de/books/blyss/verfassen/agentisches-co-authoring/#wechsel-von-mensch-und-agent) die einzigen, die Blyss liest. Sie haben dieselbe Form:
 
-- **Name**: Die öffnende Zeile nennt die Direktive in geschweiften Klammern. Der Text hinter dem Namen ist ihr Argument, etwa ein Titel oder eine URL.
+- **Name**: Die öffnende Zeile nennt die Direktive in geschweiften Klammern. Der Text hinter dem Namen ist ihr *Argument*, etwa ein Titel oder eine URL.
 - **Begrenzung**: Eine Direktive steht zwischen zwei Zeilen aus mindestens drei Backticks oder aus mindestens drei Doppelpunkten; beides bedeutet dasselbe. Doppelpunkte eignen sich für einen Inhalt aus Markdown, etwa den einer Hinweisbox: Andere Werkzeuge wie Github zeigen ihn dann als Text statt als Code. Backticks eignen sich für eine Formel.
 - **Verschachtelung**: Die schließende Zeile ist mindestens so lang wie die öffnende. Eine Direktive enthält deshalb eine Direktive oder einen Codeblock mit kürzerer Begrenzung oder mit der anderen Art von Begrenzung.
 - **Optionen**: Sie folgen unmittelbar auf die öffnende Zeile, als Zeilen der Form `:key: value` oder, wie im Block einer Komponente, als Zeilen der Form `key: value` zwischen zwei Zeilen aus `---`. Eine Textzeile, die wie eine Option beginnt, folgt auf eine Leerzeile.

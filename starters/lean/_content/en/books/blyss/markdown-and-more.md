@@ -47,7 +47,7 @@ Blyss reads Markdown with [marked](https://marked.js.org/) and extends it with c
 
 ### Front matter
 
-Every file starts with front matter, as introduced by [Jekyll](https://jekyllrb.com/docs/front-matter/): lines of `key: value` between two lines of `---`, such as the `title`, the `description` and the `translationKey` that links the languages of a text. Blyss reads a simple subset of YAML: each field on a line of its own, with lists and groups of fields indented below a field without a value. See [Pages and posts](/en/books/blyss/authoring/pages-and-posts/#front-matter-and-urls).
+Every file starts with *front matter*, as introduced by [Jekyll](https://jekyllrb.com/docs/front-matter/): lines of `key: value` between two lines of `---`, such as the `title`, the `description` and the `translationKey` that links the languages of a text. Blyss reads a simple subset of YAML: each field on a line of its own, with lists and groups of fields indented below a field without a value. See [Pages and posts](/en/books/blyss/authoring/pages-and-posts/#front-matter-and-urls).
 
 
 ### Github Flavored Markdown
@@ -87,7 +87,7 @@ As on Github, a fenced code block in the language `mermaid` shows a [Mermaid](ht
 
 ### Components
 
-The components of a website, such as the slider and the gallery, are what shortcodes are to [Hugo](https://gohugo.io/content-management/shortcodes/): reusable parts that a text places. A component block is a fenced block that names the component in double braces. It can hold front matter of its own, with the settings of that one occurrence, and a body with its text. The double braces set it apart from a directive and match the placeholders of the templates. See [Components](/en/books/blyss/components/#blocks).
+The *components* of a website, such as the slider and the gallery, are what shortcodes are to [Hugo](https://gohugo.io/content-management/shortcodes/): reusable parts that a text places. A *component block* is a fenced block that names the component in double braces. It can hold front matter of its own, with the settings of that one occurrence, and a body with its text. The double braces set it apart from a directive and match the placeholders of the templates. See [Components](/en/books/blyss/components/#blocks).
 
 
 ### Further reading

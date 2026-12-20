@@ -98,7 +98,7 @@ Formulas use the local Temml stylesheet and font in `static/assets/temml/`, with
 `{{hero}}` and `{{overlay}}` insert the templates of the two regions in `document.html`:
 
 - The hero follows home-page content.
-- The overlay is a bottom bar whose button opens a panel. Close it with its button, Escape or an outside click; the browser's Popover API does this without Javascript.
+- The *overlay* is a bottom bar whose button opens a panel. Close it with its button, Escape or an outside click; the browser's Popover API does this without Javascript.
 
 In the starter, the footer, `footer.md`, ends every page. It is flat, starts on the left whatever `alignHome` and `alignOther` say, and is not sticky. It ends in a strip as tall as the overlay's bar, which lies behind it at the end of the page. A flat `footer.md` fills that strip: a single paragraph without a heading, or sections of a `####` heading and one paragraph each, such as the starter's, each heading before its paragraph. Short, they make one line, so that the whole footer lies behind the bar; longer, they wrap, each section in its column. A longer footer rises above it in the overlay's tint. While the footer comes into view, the bar fades into it and leaves only its button, and the links of the footer stay clickable through the bar.
 
@@ -115,7 +115,7 @@ Region templates can use these placeholders:
 - `{{cardsTitle}}` and `{{cards}}`: the heading and the cards of the region.
 - The document placeholders other than the two region placeholders.
 
-The cards of the regions are the texts of `_content/<language>/heroCards.md` and `overlayCards.md`:
+The *cards* of the regions are the texts of `_content/<language>/heroCards.md` and `overlayCards.md`:
 
 - The file's title is the cards' heading.
 - Each `####` heading starts a card ending at the next `####` heading. Existing sites using `###` must change those headings to `####`.

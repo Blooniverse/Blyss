@@ -92,7 +92,7 @@ Die Vorlagen der Bereiche kennen diese Platzhalter:
 - `{{cardsTitle}}` und `{{cards}}`: Überschrift und Karten des Bereichs.
 - Die Platzhalter von `document.html` außer `{{hero}}` und `{{overlay}}`.
 
-Die Karten der Bereiche sind die Texte aus `_content/<Sprache>/heroCards.md` und `overlayCards.md`:
+Die *Karten* der Bereiche sind die Texte aus `_content/<Sprache>/heroCards.md` und `overlayCards.md`:
 
 - `title` ist ihre Überschrift.
 - Jede `####`-Überschrift beginnt eine Karte bis zur nächsten `####`-Überschrift. Bestehende Websites müssen dafür `###` in `####` ändern.

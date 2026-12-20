@@ -47,7 +47,7 @@ Blyss liest Markdown mit [marked](https://marked.js.org/) und erweitert es um Ko
 
 ### Front Matter
 
-Jede Datei beginnt mit Front Matter, wie es [Jekyll](https://jekyllrb.com/docs/front-matter/) eingeführt hat: Zeilen aus `key: value` zwischen zwei Zeilen aus `---`, etwa der `title`, die `description` und der `translationKey`, der die Sprachen eines Textes verbindet. Blyss liest eine einfache Teilmenge von YAML: jedes Feld auf einer eigenen Zeile, mit Listen und Gruppen von Feldern eingerückt unter einem Feld ohne Wert. Siehe [Seiten und Beiträge](/de/books/blyss/verfassen/seiten-und-beitraege/#front-matter-und-urls).
+Jede Datei beginnt mit *Front Matter*, wie es [Jekyll](https://jekyllrb.com/docs/front-matter/) eingeführt hat: Zeilen aus `key: value` zwischen zwei Zeilen aus `---`, etwa der `title`, die `description` und der `translationKey`, der die Sprachen eines Textes verbindet. Blyss liest eine einfache Teilmenge von YAML: jedes Feld auf einer eigenen Zeile, mit Listen und Gruppen von Feldern eingerückt unter einem Feld ohne Wert. Siehe [Seiten und Beiträge](/de/books/blyss/verfassen/seiten-und-beitraege/#front-matter-und-urls).
 
 
 ### Github Flavored Markdown
@@ -87,7 +87,7 @@ Wie auf Github zeigt ein umzäunter Codeblock in der Sprache `mermaid` ein [Merm
 
 ### Komponenten
 
-Die Komponenten einer Website, etwa der Slider und die Galerie, sind, was Shortcodes für [Hugo](https://gohugo.io/content-management/shortcodes/) sind: wiederverwendbare Teile, die ein Text platziert. Ein Komponentenblock ist ein umzäunter Block, der die Komponente in doppelten geschweiften Klammern nennt. Er kann eigenes Front Matter mit den Einstellungen dieses einen Vorkommens enthalten, und einen Body mit seinem Text. Die doppelten Klammern unterscheiden ihn von einer Direktive und entsprechen den Platzhaltern der Vorlagen. Siehe [Komponenten](/de/books/blyss/komponenten/#blöcke-pro-verwendung).
+Die *Komponenten* einer Website, etwa der Slider und die Galerie, sind, was Shortcodes für [Hugo](https://gohugo.io/content-management/shortcodes/) sind: wiederverwendbare Teile, die ein Text platziert. Ein *Komponentenblock* ist ein umzäunter Block, der die Komponente in doppelten geschweiften Klammern nennt. Er kann eigenes Front Matter mit den Einstellungen dieses einen Vorkommens enthalten, und einen Body mit seinem Text. Die doppelten Klammern unterscheiden ihn von einer Direktive und entsprechen den Platzhaltern der Vorlagen. Siehe [Komponenten](/de/books/blyss/komponenten/#blöcke-pro-verwendung).
 
 
 ### Weiterlesen

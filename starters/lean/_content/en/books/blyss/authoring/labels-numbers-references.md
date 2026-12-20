@@ -5,7 +5,7 @@ order: 6
 translationKey: blyss-labels-nbrs-refs
 ---
 
-A label names an element of a page, a post or a doc. Blyss numbers the figures and the formulae that have a label, as well as the footnotes: each kind on its own, in the order in which the page shows it, and from 1 on every page. A reference to a label then shows the number or the name of its element.
+A *label* names an element of a page, a post or a doc. Blyss numbers the figures and the formulae that have a label, as well as the footnotes: each kind on its own, in the order in which the page shows it, and from 1 on every page. A reference to a label then shows the number or the name of its element.
 
 
 
@@ -136,7 +136,7 @@ Blyss numbers the footnotes of a page in the order of their first references, wh
 (references)=
 ## References
 
-A reference is a link without a text to a label of its page. As in [Myst](https://mystmd.org/guide/cross-references), Blyss fills in what the label names, and keeps it right when the order of the page changes:
+A *reference* is a link without a text to a label of its page. As in [Myst](https://mystmd.org/guide/cross-references), Blyss fills in what the label names, and keeps it right when the order of the page changes:
 
 - `[](#fig-rings)` gives [](#fig-rings), and `[](#fig-views-b)` gives [](#fig-views-b), the second image of its figure.
 - `[](#eq-area)` gives [](#eq-area).

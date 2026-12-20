@@ -39,13 +39,13 @@ Blyss veröffentlicht Inhalte nach ihrem Verzeichnis:
 - `pages/index.md` wird zur Startseite `/de/`: Ihr Titel ist die Überschrift und ihr `slogan` die Zeile darunter, ohne Slogan ihre Beschreibung. Die Beschreibung bleibt, was Suchmaschinen und Linkvorschauen zeigen.
 - `pages/404.md` ist eine besondere [Fehlerseite](#fehlerseite).
 
-Der Slug ist der Name der Datei ohne `.md`: `posts/261110-init-hallo-welt.md` erscheint unter `/de/posts/261110-init-hallo-welt/`; benennen Sie die Dateien jeder Sprache deshalb in dieser Sprache. Das Front Matter braucht einen `slug` nur für einen anderen, etwa `slug: mein-erster-beitrag`. Ein Slug ist ein einzelner Teil der URL, ohne `/`, `\`, `?` oder `#`.
+Der *Slug* ist der Name der Datei ohne `.md`: `posts/261110-init-hallo-welt.md` erscheint unter `/de/posts/261110-init-hallo-welt/`; benennen Sie die Dateien jeder Sprache deshalb in dieser Sprache. Das Front Matter braucht einen `slug` nur für einen anderen, etwa `slug: mein-erster-beitrag`. Ein Slug ist ein einzelner Teil der URL, ohne `/`, `\`, `?` oder `#`.
 
 Bilder und andere Dateien einer Seite liegen in `static/`, etwa in `static/assets/img/`, und eine Seite verlinkt sie von der Wurzel der Website aus, etwa mit `![Der Hafen](/assets/img/hafen.jpg)`; eine [Abbildung](/de/books/blyss/verfassen/markdown-wuerze/#bilder-und-abbildungen) gibt einem Bild eine Bildunterschrift, eine Breite und eine Ausrichtung. Blyss veröffentlicht nur die Markdown-Dateien aus `_content/`, nicht die anderen Dateien daneben.
 
 ## Entwürfe
 
-`draft: true` im Front Matter macht eine Seite, einen Beitrag oder ein Dokument zu einem Entwurf:
+`draft: true` im Front Matter macht eine Seite, einen Beitrag oder ein Dokument zu einem *Entwurf*:
 
 ```markdown
 ---
@@ -74,7 +74,7 @@ Beiträge können Tags als `tags: [Blyss, Markdown]`, `tags: Blyss, Markdown` od
 - Es erzeugt pro Sprache das Archiv `/de/posts/`, den Index `/de/tags/` und Seiten wie `/de/tags/markdown/`. Belegen Sie diese URLs nicht mit eigenen Inhalten: Kollisionen mit anderen Dateien oder generierten Seiten stoppen den Build.
 - Tags erhalten ASCII-Slugs: `Über Blyss` wird `/de/tags/uber-blyss/`.
 - Gleiche Slugs verbinden Tagseiten über Sprachen hinweg; angezeigt wird die Schreibweise des neuesten Beitrags.
-- Der Index der Schlagwörter ist eine Schlagwortwolke über die ganze Breite der Seite: die Schlagwörter alphabetisch, jedes mit der Zahl seiner Beiträge und umso größer, je mehr es sind. Sein `data-weight` reicht von `1` für das seltenste bis `9` für das häufigste Schlagwort, in logarithmischen Stufen, damit auch die Unterschiede zwischen den selteneren sichtbar bleiben; haben alle gleich viele Beiträge, erhalten alle `1`. Das Stylesheet des Starters setzt danach die Schriftgröße, ein eigenes Theme kann es ebenso tun.
+- Der Index der Schlagwörter ist eine *Schlagwortwolke* über die ganze Breite der Seite: die Schlagwörter alphabetisch, jedes mit der Zahl seiner Beiträge und umso größer, je mehr es sind. Sein `data-weight` reicht von `1` für das seltenste bis `9` für das häufigste Schlagwort, in logarithmischen Stufen, damit auch die Unterschiede zwischen den selteneren sichtbar bleiben; haben alle gleich viele Beiträge, erhalten alle `1`. Das Stylesheet des Starters setzt danach die Schriftgröße, ein eigenes Theme kann es ebenso tun.
 - Archiv und Tagseiten sind nach Datum absteigend sortiert und zeigen `pagination.pageSize` Beiträge pro Seite; weitere Seiten liegen etwa unter `/de/posts/page/2/` und `/de/tags/markdown/page/2/`, mit Links zu neueren und älteren Beiträgen.
 - Jede Seite einer solchen Liste zeigt ihre Beiträge als Karten: den Titel, das Datum, die `description` als Anreißer, die Schlagwörter und einen Link „Weiterlesen“. Ein Beitrag ohne Beschreibung erhält eine Karte ohne Anreißer.
 - Neben den Karten listet ein Index alle Beiträge der Liste auf, nach Jahren eingeklappt, nur das neueste Jahr offen. Er braucht keine eigene Seitennavigation.
@@ -84,7 +84,7 @@ Ein Absatz, der nur aus `{{recentPosts}}` besteht, zeigt die drei neuesten Beitr
 
 ## Fragmente und Komponenten
 
-Markdown-Dateien direkt in `_content/<Sprache>/`, etwa `heroCards.md`, sind Fragmente ohne eigene Seite:
+Markdown-Dateien direkt in `_content/<Sprache>/`, etwa `heroCards.md`, sind *Fragmente* ohne eigene Seite:
 
 - `templates/document.html` kann deren Titel und Text mit `{{heroCardsTitle}}` und `{{heroCardsContent}}` einfügen.
 - `{{<name>Sections}}` zeigt den Text in Abschnitten, jeder ein `<div>` von einer `####`-Überschrift bis zur nächsten; Text vor der ersten `####`-Überschrift ist ein eigener Abschnitt. Der Starter zeigt so `footer.md` als die Spalten der Fußzeile, von links nach rechts.
