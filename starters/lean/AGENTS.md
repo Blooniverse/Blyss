@@ -68,7 +68,7 @@ Your text, in Markdown.
 :::
 ```
 
-- `:by:` is required: `human` or `agent`. Always write `:by: agent` for your own turns, with your name as `:author:` and today's `:date:`.
+- `:by:` is required: `human` or `agent`. Always write `:by: agent` for your own turns, with your name as `:author:` and today's `:date:`, such as `2026-11-27`, or with the time and its time zone, such as `2026-11-27T09:30:00+01:00`.
 - Add your turn below the last one. Never change, shorten or reorder another author's contribution, and never write a turn as `:by: human`.
 - Reply to a particular turn by giving it a label on the line above, `(reply-1)=`, and linking to it: `[the question above](#reply-1)`.
 - Keep a new post or page as `draft: true` until the human publishes it. Leave publishing to the human.

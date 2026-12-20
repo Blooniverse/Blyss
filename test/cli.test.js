@@ -3823,7 +3823,7 @@ describe("co-authoring with agents", () => {
   test("renders the turns of a human and an agent, attributed, and names their authors as contributors", async () => {
     await writeFile(join(site, turns), "---\ntitle: Turns\ndatePublished: 2026-11-26\ntranslationKey: turns\n---\n\n" +
       contribution(":by: human\n:author: Ada\n:date: 2026-11-26", "A question.") + "\n(answer)=\n" +
-      contribution(":by: agent\n:author: Claude\n:date: 2026-11-27", "An *answer*.") + "\n" +
+      contribution(":by: agent\n:author: Claude\n:date: 2026-11-27T09:30:00+01:00", "An *answer*.") + "\n" +
       contribution(":by: human", "Thanks, see [the answer](#answer)[^remark].") +
       // A turn in a footnote that the page shows, and one in a footnote that nothing refers to.
       "\n[^remark]: A remark.\n\n" + contribution(":by: agent\n:author: Robin", "A turn in a footnote.").replace(/^(?=.)/gm, "    ") +
@@ -3834,7 +3834,7 @@ describe("co-authoring with agents", () => {
     const sections = [...html.matchAll(/<section class="contribution contribution-(human|agent)"[^>]*>/g)];
     assert.deepEqual(sections.map(([, by]) => by), ["human", "agent", "human", "agent"]);
     assert.match(sections[1][0], /id="answer"/);
-    assert.match(html, /<span class="contribution-author">Claude<\/span> <time datetime="2026-11-27">2026-11-27<\/time><\/p>\n<p>An <em>answer<\/em>.<\/p>/);
+    assert.match(html, /<span class="contribution-author">Claude<\/span> <time datetime="2026-11-27T09:30:00\+01:00">2026-11-27T09:30:00\+01:00<\/time><\/p>\n<p>An <em>answer<\/em>.<\/p>/);
     const page = jsonLdOf(html)["@graph"].find(node => node.contributor);
     assert.deepEqual(page.contributor.map(({ "@type": type, name }) => [type, name]),
       [["Person", "Ada"], ["SoftwareApplication", "Claude"], [undefined, undefined], ["SoftwareApplication", "Robin"]]);
