@@ -4,7 +4,7 @@ title: Gut zu wissen
 
 #### Auf den Seiten Ihrer Wahl
 
-Das Overlay wartet als Leiste am unteren Fensterrand. `overlay.showOn` in `blyss.config.js` schaltet es für jede Art von Seite ein oder aus: Seiten, Beiträge, Dokumente, Startseiten, Listen und „Nicht gefunden“-Seiten.
+Das Overlay wartet als Leiste am unteren Fensterrand. `overlay.showOn` in `blyss.config.js` schaltet es für jede Art von Seite ein oder aus: Seiten, Beiträge, Dokumente, Startseiten, Listen und "Nicht gefunden"-Seiten.
 
 #### Eigene Inhalte
 

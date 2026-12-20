@@ -32,4 +32,4 @@ npm start
 
 ## Von Blyss 0.9
 
-Eine Website, die mit Blyss 0.9 entstanden ist, braucht Änderungen: `content/` heißt jetzt `_content/`, Seiten erscheinen unterhalb von `/<sprache>/pages/`, und Dollarzeichen beginnen Formeln, um nur einige zu nennen. Das [Changelog von 1.0.0](https://github.com/Blooniverse/Blyss/blob/main/CHANGELOG.md#100--2026-11-29) führt sie alle unter „Breaking changes“ auf. Lesen Sie es, bevor Sie aktualisieren.
+Eine Website, die mit Blyss 0.9 entstanden ist, braucht Änderungen: `content/` heißt jetzt `_content/`, Seiten erscheinen unterhalb von `/<sprache>/pages/`, und Dollarzeichen beginnen Formeln, um nur einige zu nennen. Das [Changelog von 1.0.0](https://github.com/Blooniverse/Blyss/blob/main/CHANGELOG.md#100--2026-11-29) führt sie alle unter "Breaking changes" auf. Lesen Sie es, bevor Sie aktualisieren.

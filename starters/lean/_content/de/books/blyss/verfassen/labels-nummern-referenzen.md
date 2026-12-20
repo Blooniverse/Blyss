@@ -144,15 +144,15 @@ Ein *Verweis* ist ein Link ohne Text zu einem Label seiner Seite. Wie in [Myst](
 
 Was ein Verweis zeigt, hängt von seinem Element ab:
 
-- **Nummerierte Abbildung**: das Label `figure` der Sprache und ihre Nummer, wie in „Abbildung 1“. Ein Bild von ihr ergänzt seinen Buchstaben, wie in „Abbildung 2b“.
-- **Nummerierte Formel**: ihre Nummer in Klammern, wie in „(1)“, oder ihr `\tag{…}`.
+- **Nummerierte Abbildung**: das Label `figure` der Sprache und ihre Nummer, wie in "Abbildung 1". Ein Bild von ihr ergänzt seinen Buchstaben, wie in "Abbildung 2b".
+- **Nummerierte Formel**: ihre Nummer in Klammern, wie in "(1)", oder ihr `\tag{…}`.
 - **Name**: der Text einer Überschrift, der Titel einer Hinweisbox und, bei einer Abbildung ohne Nummer, der erste Absatz ihrer Bildunterschrift.
 - **Alles andere**, etwa ein Absatz, eine Liste oder ein `{image}`, hat weder Nummer noch Namen. Ein Link dorthin braucht einen Text: `[diese Anmerkung](#anmerkung)` ergibt [diese Anmerkung](#anmerkung).
 
 Ein Link mit Text behält ihn. In diesem Text steht `{number}` für die Nummer seines Elements und `{name}` für dessen Namen, außer in Code:
 
 - `[Abb. {number}](#abb-ringe)` ergibt [Abb. {number}](#abb-ringe), und `[Formel {number}](#gl-flaeche)` ergibt [Formel {number}](#gl-flaeche).
-- `[der Abschnitt „{name}“](#verweise)` ergibt [der Abschnitt „{name}“](#verweise).
+- `[der Abschnitt „{name}“](#verweise)` ergibt [der Abschnitt "{name}"](#verweise).
 
 Auch drei Rollen von Myst schreiben einen Verweis, jeweils vor dem Label in Backticks oder vor einem Text und dem Label in spitzen Klammern:
 
@@ -162,7 +162,7 @@ Auch drei Rollen von Myst schreiben einen Verweis, jeweils vor dem Label in Back
 Blyss ist hier strenger als Myst:
 
 - **Fehlendes Label**: Der Build stoppt bei einem Verweis auf ein Label, das seine Seite nicht hat. Geben Sie dem Element ein Label oder dem Link einen Text.
-- **Fehlende Nummer oder fehlender Name**: Der Build stoppt bei einem Verweis, der eine Nummer oder einen Namen verlangt, die sein Element nicht hat. Myst zeigt dann „??“ oder das Label.
+- **Fehlende Nummer oder fehlender Name**: Der Build stoppt bei einem Verweis, der eine Nummer oder einen Namen verlangt, die sein Element nicht hat. Myst zeigt dann "??" oder das Label.
 - **Andere Links**: Nur ein Verweis zeigt einen Text, ohne einen zu haben. Jeder andere Link ohne Text stoppt den Build, auch einer zu einem Label einer anderen Seite, wie in `[](/de/books/blyss/verfassen/labels-nummern-referenzen/#abb-ringe)`. Schreiben Sie den Text eines solchen Links selbst, denn die Nummern beginnen auf jeder Seite neu.
 
 

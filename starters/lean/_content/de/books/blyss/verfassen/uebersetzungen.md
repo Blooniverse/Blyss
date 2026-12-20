@@ -26,7 +26,7 @@ Innerhalb einer Sprache hat jede Seite ihren eigenen Schlüssel: Zwei Seiten ein
 
 Jede Sprache braucht:
 
-- `pages/index.md` und `pages/about.md` mit dem `translationKey` des Starters, `home` und `about`, und die Startseite jedes Buchs, etwa `books/blyss/index.md`, denn die [Hauptnavigation](/de/books/blyss/konfiguration/#hauptnavigation) des Starters verlinkt die Startseite und die Seite „Über uns“ über ihren `translationKey` und die Startseiten der Bücher über `blyss:books`;
+- `pages/index.md` und `pages/about.md` mit dem `translationKey` des Starters, `home` und `about`, und die Startseite jedes Buchs, etwa `books/blyss/index.md`, denn die [Hauptnavigation](/de/books/blyss/konfiguration/#hauptnavigation) des Starters verlinkt die Startseite und die Seite "Über uns" über ihren `translationKey` und die Startseiten der Bücher über `blyss:books`;
 - ihre eigene Fehlerseite, `pages/404.md`;
 - ihre eigenen Komponenten und Karten für [Hero und Overlay](/de/books/blyss/vorlagen/#hero-und-overlay) und ihre eigenen Texte für die [Komponenten](/de/books/blyss/komponenten/);
 - ihre eigenen Labels in `blyss.config.js`.

@@ -132,7 +132,7 @@ heightOverall: 12rem
 ```
 ````
 
-Der Text, der in der Galerie einem Bild in seinem Listenpunkt folgt, hier „Ankunft im Morgengrauen“, ist der Text dieses Bildes: Die Galerie zeigt ihn unter ihrem Bildstreifen, solange das Bild in der Mitte steht, und unter dem vergrößerten Bild.
+Der Text, der in der Galerie einem Bild in seinem Listenpunkt folgt, hier "Ankunft im Morgengrauen", ist der Text dieses Bildes: Die Galerie zeigt ihn unter ihrem Bildstreifen, solange das Bild in der Mitte steht, und unter dem vergrößerten Bild.
 
 Für einen Block gilt:
 

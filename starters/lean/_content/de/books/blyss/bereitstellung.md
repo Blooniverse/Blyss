@@ -77,7 +77,7 @@ Inhalte, Vorlagen und Komponenten bleiben, wie sie sind: Schreiben Sie Links und
 
 ## Github Pages
 
-Github Pages zeigt `404.html` für unbekannte URLs, kann `/` aber nicht weiterleiten. Erstellen Sie die Website in Github Actions und ergänzen Sie eine Seite, die Besuchende zur Standardsprache schickt. Setzen Sie für eine Projektseite `site.baseUrl` wie für eine Website [unterhalb eines Pfads](#unterhalb-eines-pfads), und wählen Sie in den Einstellungen des Repositorys „Github Actions“ als Quelle von Pages:
+Github Pages zeigt `404.html` für unbekannte URLs, kann `/` aber nicht weiterleiten. Erstellen Sie die Website in Github Actions und ergänzen Sie eine Seite, die Besuchende zur Standardsprache schickt. Setzen Sie für eine Projektseite `site.baseUrl` wie für eine Website [unterhalb eines Pfads](#unterhalb-eines-pfads), und wählen Sie in den Einstellungen des Repositorys "Github Actions" als Quelle von Pages:
 
 ```yaml
 name: Deploy

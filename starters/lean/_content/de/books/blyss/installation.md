@@ -35,7 +35,7 @@ Der Server lauscht auf `127.0.0.1`, sodass nur dieser Computer ihn erreicht. Er 
 
 Eine leere Umgebungsvariable gilt als nicht gesetzt. `0.0.0.0` lauscht in allen Netzen, sodass auch andere Geräte den Server erreichen.
 
-In einem Container, etwa von Docker oder Podman, ist `127.0.0.1` der Container selbst: Anfragen des Hosts bleiben dann ohne Antwort („Empty reply from server“). Setzen Sie im Container `BLYSS_HOSTBIND=0.0.0.0` und überlassen Sie es der Portzuordnung, wer sich verbindet; `127.0.0.1:3000:3000` in `compose.yaml` lässt nur den Host zu:
+In einem Container, etwa von Docker oder Podman, ist `127.0.0.1` der Container selbst: Anfragen des Hosts bleiben dann ohne Antwort ("Empty reply from server"). Setzen Sie im Container `BLYSS_HOSTBIND=0.0.0.0` und überlassen Sie es der Portzuordnung, wer sich verbindet; `127.0.0.1:3000:3000` in `compose.yaml` lässt nur den Host zu:
 
 ```yaml
 services:
@@ -82,7 +82,7 @@ Die Befehle nehmen diese Argumente entgegen:
 - `--starter <name>` kopiert einen anderen mit Blyss gebündelten Starter; derzeit gibt es nur `lean`, den Standard. `--starter <pfad>`, etwa `./meine-website`, kopiert ein eigenes Verzeichnis mit einer `blyss.config.js`, etwa eine Website mit [eigenem Theme](/de/books/blyss/vorlagen/#eigenes-theme). Ihre Verzeichnisse `.git/`, `node_modules/` und `public/` und Verknüpfungen bleiben zurück; ohne `package.json` erhält sie die des Lean-Starters. Die neue Website muss außerhalb davon liegen.
 - Die erzeugte `package.json` trägt den Namen des Verzeichnisses, hängt von der ausgeführten Blyss-Version ab und bietet `npm run build`, `npm run build:drafts`, `npm run check`, `npm run dev` und `npm start`.
 
-Ohne `blyss.config.js` brechen `build` und `serve` ab und empfehlen `init`. `serve` erstellt die Website nicht: Fehlt `public/`, meldet der Server das und beantwortet jede Anfrage mit „404 Not Found“.
+Ohne `blyss.config.js` brechen `build` und `serve` ab und empfehlen `init`. `serve` erstellt die Website nicht: Fehlt `public/`, meldet der Server das und beantwortet jede Anfrage mit "404 Not Found".
 
 ## Aufbau
 

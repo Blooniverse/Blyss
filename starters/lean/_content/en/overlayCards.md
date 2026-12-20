@@ -4,7 +4,7 @@ title: Good to know
 
 #### On the pages you choose
 
-The overlay waits as a bar at the bottom of the window. `overlay.showOn` in `blyss.config.js` switches it on or off for each kind of page: pages, posts, docs, home pages, lists and “not found” pages.
+The overlay waits as a bar at the bottom of the window. `overlay.showOn` in `blyss.config.js` switches it on or off for each kind of page: pages, posts, docs, home pages, lists and "not found" pages.
 
 #### Its own content
 
