@@ -11,7 +11,7 @@ Ein Text, den ein Mensch und ein KI-Agent gemeinsam schreiben, zeigt, wer was ge
 
 ## Wechsel von Mensch und Agent
 
-`{contribution}` ist eine eigene Direktive von Blyss, in der Form der [Direktiven](/de/books/blyss/verfassen/markdown-wuerze/#direktiven) von MyST:
+`{contribution}` ist eine eigene Direktive von Blyss, in der Form der [Direktiven](/de/books/blyss/verfassen/markdown-wuerze/#direktiven) von Myst:
 
 ````markdown
 :::{contribution}

@@ -21,7 +21,7 @@ Blyss wandelt jede Formel beim Erstellen der Website in MathML um, das Browser o
 
 Auf das erste Dollarzeichen einer Formel folgt kein Leerzeichen, vor dem zweiten steht keines, und auf das zweite folgt keine Ziffer; Preise wie 5 $ und 10 $ oder `$5 and $10` bleiben deshalb Text. Schreiben Sie `\$` für jedes andere Dollarzeichen, das keine Formel beginnt. Dollarzeichen in Code bleiben Text; eine Formel endet vor einem Codeabschnitt und wird in einer Bildbeschreibung nicht gerendert. Auch `$$…$$` innerhalb eines Textes wird unterstützt. [Temml](https://temml.org/docs/en/supported.html) listet das unterstützte LaTeX auf.
 
-Wie in [MyST](https://mystmd.org/guide/math) kommt eine Formel auch ohne Dollarzeichen aus, was sich für Texte über Preise eignet:
+Wie in [Myst](https://mystmd.org/guide/math) kommt eine Formel auch ohne Dollarzeichen aus, was sich für Texte über Preise eignet:
 
 - Im Text steht `{math}` vor dem LaTeX in Backticks: `` {math}`a^2 + b^2 = c^2` `` ergibt {math}`a^2 + b^2 = c^2`.
 - Auf eigenen Zeilen ist eine Formel der Inhalt einer `{math}`-[Direktive](#direktiven):
@@ -44,7 +44,7 @@ Formeln funktionieren auch in Komponententexten, Fragmenten und den Karten der B
 
 ## Diagramme
 
-Ein Codeblock in der Sprache einer Diagramm-Komponente zeigt statt seines Codes das Diagramm. Der Browser zeichnet es, sobald es in die Nähe des Fensters kommt, mit einer Bibliothek, die er dann lädt; bis dahin und ohne JavaScript ist der Code zu sehen.
+Ein Codeblock in der Sprache einer Diagramm-Komponente zeigt statt seines Codes das Diagramm. Der Browser zeichnet es, sobald es in die Nähe des Fensters kommt, mit einer Bibliothek, die er dann lädt; bis dahin und ohne Javascript ist der Code zu sehen.
 
 
 ### Mermaid
@@ -166,7 +166,7 @@ In diesem interaktiven Beispiel zum Wetter in Seattle wird eine CSV-Datei gelade
 
 ## Hinweisboxen
 
-Eine Hinweisbox hebt eine Anmerkung oder eine Warnung vom umgebenden Text ab. Wie in [MyST](https://mystmd.org/guide/admonitions) ist sie eine [Direktive](#direktiven) mit dem Namen ihrer Art:
+Eine Hinweisbox hebt eine Anmerkung oder eine Warnung vom umgebenden Text ab. Wie in [Myst](https://mystmd.org/guide/admonitions) ist sie eine [Direktive](#direktiven) mit dem Namen ihrer Art:
 
 ````markdown
 ```{note}
@@ -215,7 +215,7 @@ Eine Hinweisbox hat drei weitere Formen:
 
 - **Aufklappbar**: Die Klasse `dropdown` macht eine Hinweisbox aufklappbar; ein Klick auf ihren Titel öffnet sie. Die Option `open` zeigt sie von Anfang an geöffnet.
 - **`{admonition}`**: eine Hinweisbox ohne eigene Art. Sie hat den Titel, den sie erhält, oder keinen, und die Farbe der Art, die eine ihrer Klassen nennt.
-- **Alerts**: Wie auf GitHub ist ein Zitat, das mit `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` oder `[!CAUTION]` beginnt, eine Hinweisbox dieser Art. Jede seiner Zeilen beginnt mit `>`.
+- **Alerts**: Wie auf Github ist ein Zitat, das mit `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` oder `[!CAUTION]` beginnt, eine Hinweisbox dieser Art. Jede seiner Zeilen beginnt mit `>`.
 
 ````markdown
 :::{admonition} Warum liegt `public/` nicht in Git?
@@ -241,7 +241,7 @@ Eine Hinweisbox ist ein `div` mit den Klassen `admonition` und ihrer Art, ihr Ti
 
 ## Bilder und Abbildungen
 
-`![Beschreibung](URL)` zeigt ein Bild im Text. Wie in [MyST](https://mystmd.org/guide/figures) zeigen zwei [Direktiven](#direktiven) ein Bild auf eigenen Zeilen, jeweils mit der URL des Bildes hinter ihrem Namen:
+`![Beschreibung](URL)` zeigt ein Bild im Text. Wie in [Myst](https://mystmd.org/guide/figures) zeigen zwei [Direktiven](#direktiven) ein Bild auf eigenen Zeilen, jeweils mit der URL des Bildes hinter ihrem Namen:
 
 - `{image}` zeigt das Bild allein.
 - `{figure}` zeigt es mit einer Bildunterschrift, dem Inhalt der Direktive.
@@ -295,13 +295,13 @@ Zwei Bilder der Galerie.
 
 ## Direktiven
 
-Hinweisboxen, `{image}`, `{figure}` und `{math}` sind Direktiven von [MyST](https://mystmd.org/guide/syntax-overview), und mit Blyss' eigenem [`{contribution}`](/de/books/blyss/verfassen/agentisches-co-authoring/#wechsel-von-mensch-und-agent) die einzigen, die Blyss liest. Sie haben dieselbe Form:
+Hinweisboxen, `{image}`, `{figure}` und `{math}` sind Direktiven von [Myst](https://mystmd.org/guide/syntax-overview), und mit Blyss' eigenem [`{contribution}`](/de/books/blyss/verfassen/agentisches-co-authoring/#wechsel-von-mensch-und-agent) die einzigen, die Blyss liest. Sie haben dieselbe Form:
 
 - **Name**: Die öffnende Zeile nennt die Direktive in geschweiften Klammern. Der Text hinter dem Namen ist ihr Argument, etwa ein Titel oder eine URL.
-- **Begrenzung**: Eine Direktive steht zwischen zwei Zeilen aus mindestens drei Backticks oder aus mindestens drei Doppelpunkten; beides bedeutet dasselbe. Doppelpunkte eignen sich für einen Inhalt aus Markdown, etwa den einer Hinweisbox: Andere Werkzeuge wie GitHub zeigen ihn dann als Text statt als Code. Backticks eignen sich für eine Formel.
+- **Begrenzung**: Eine Direktive steht zwischen zwei Zeilen aus mindestens drei Backticks oder aus mindestens drei Doppelpunkten; beides bedeutet dasselbe. Doppelpunkte eignen sich für einen Inhalt aus Markdown, etwa den einer Hinweisbox: Andere Werkzeuge wie Github zeigen ihn dann als Text statt als Code. Backticks eignen sich für eine Formel.
 - **Verschachtelung**: Die schließende Zeile ist mindestens so lang wie die öffnende. Eine Direktive enthält deshalb eine Direktive oder einen Codeblock mit kürzerer Begrenzung oder mit der anderen Art von Begrenzung.
 - **Optionen**: Sie folgen unmittelbar auf die öffnende Zeile, als Zeilen der Form `:key: value` oder, wie im Block einer Komponente, als Zeilen der Form `key: value` zwischen zwei Zeilen aus `---`. Eine Textzeile, die wie eine Option beginnt, folgt auf eine Leerzeile.
-- **Strenge**: Eine Option, die MyST kennt, Blyss aber nicht nutzt, etwa `icon` einer Hinweisbox oder `height` eines Bildes, ändert nichts; der Build und `blyss check` warnen davor, damit für MyST geschriebene Texte unverändert bauen. Jede andere Option, etwa eine falsch geschriebene, stoppt den Build mit einer Meldung, die die Datei nennt. Dasselbe gilt für ein Bild ohne URL und für ein ungültiges `width` oder `align`.
+- **Strenge**: Eine Option, die Myst kennt, Blyss aber nicht nutzt, etwa `icon` einer Hinweisbox oder `height` eines Bildes, ändert nichts; der Build und `blyss check` warnen davor, damit für Myst geschriebene Texte unverändert bauen. Jede andere Option, etwa eine falsch geschriebene, stoppt den Build mit einer Meldung, die die Datei nennt. Dasselbe gilt für ein Bild ohne URL und für ein ungültiges `width` oder `align`.
 - **Andere Namen**: Eine Begrenzung mit einem anderen Namen in geschweiften Klammern bleibt, was sie in Markdown ist: ein Codeblock zwischen Backticks und Text zwischen Doppelpunkten.
 
 Direktiven funktionieren in jedem Markdown-Text, auch in einer Liste, einem Zitat oder einer anderen Direktive. In einer Direktive bleibt, wie in einer Liste, ein Diagramm oder der [Block einer Komponente](/de/books/blyss/komponenten/#blöcke-pro-verwendung), den doppelte geschweifte Klammern benennen, Code.
@@ -326,7 +326,7 @@ Ein Block ohne Sprache oder in einer, die der Hervorheber nicht kennt, bleibt sc
 
 ## Aufgabenlisten
 
-Ein Listenpunkt, der mit `[ ]` oder `[x]` beginnt, zeigt ein Kontrollkästchen, wie auf GitHub und in Editoren wie MarkText:
+Ein Listenpunkt, der mit `[ ]` oder `[x]` beginnt, zeigt ein Kontrollkästchen, wie auf Github und in Editoren wie Marktext:
 
 ```markdown
 - [x] Text schreiben

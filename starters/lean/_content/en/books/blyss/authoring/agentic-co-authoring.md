@@ -11,7 +11,7 @@ A text that a human and an AI agent write together shows who wrote what: each tu
 
 ## Turns of humans and agents
 
-`{contribution}` is a directive of Blyss's own, in the form of the [directives](/en/books/blyss/authoring/markdown-spice/#directives) of MyST:
+`{contribution}` is a directive of Blyss's own, in the form of the [directives](/en/books/blyss/authoring/markdown-spice/#directives) of Myst:
 
 ````markdown
 :::{contribution}

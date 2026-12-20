@@ -11,7 +11,7 @@ Jede Seite, jeder Beitrag und jedes Dokument einer Blyss-Website ist eine Markdo
 
 ## Markdown in Kürze
 
-Markdown ist reiner Text, der sich so, wie er ist, gut liest und zu HTML wird. John Gruber hat es 2004 mit Hilfe von Aaron Swartz geschaffen; seine Website [daringfireball.net](https://daringfireball.net/) enthält die ursprüngliche Beschreibung der Syntax. CommonMark, auf [commonmark.org](https://commonmark.org/), legt sie eindeutig fest und bietet eine kurze Hilfe und ein Tutorial von zehn Minuten. Blyss folgt CommonMark.
+Markdown ist reiner Text, der sich so, wie er ist, gut liest und zu HTML wird. John Gruber hat es 2004 mit Hilfe von Aaron Swartz geschaffen; seine Website [daringfireball.net](https://daringfireball.net/) enthält die ursprüngliche Beschreibung der Syntax. Commonmark, auf [commonmark.org](https://commonmark.org/), legt sie eindeutig fest und bietet eine kurze Hilfe und ein Tutorial von zehn Minuten. Blyss folgt Commonmark.
 
 | Schreiben Sie | für |
 | --- | --- |
@@ -42,7 +42,7 @@ Einige Regeln vervollständigen das Bild:
 
 ## Die Obermenge von Blyss
 
-Blyss liest Markdown mit [marked](https://marked.js.org/) und erweitert es um Konventionen, die sich anderswo bewährt haben. Es erfindet wenig selbst: Schreibt ein anderes Werkzeug etwas bereits auf eine bestimmte Weise, schreibt Blyss es genauso, damit ein Text übertragbar bleibt und sich auf GitHub, in einem Editor und in anderen Werkzeugen gut liest. Wo es eine Konvention liest, ist es streng: Ein Fehler hält den Build mit einer Meldung an, die die Datei nennt, statt auf der Website zu erscheinen.
+Blyss liest Markdown mit [marked](https://marked.js.org/) und erweitert es um Konventionen, die sich anderswo bewährt haben. Es erfindet wenig selbst: Schreibt ein anderes Werkzeug etwas bereits auf eine bestimmte Weise, schreibt Blyss es genauso, damit ein Text übertragbar bleibt und sich auf Github, in einem Editor und in anderen Werkzeugen gut liest. Wo es eine Konvention liest, ist es streng: Ein Fehler hält den Build mit einer Meldung an, die die Datei nennt, statt auf der Website zu erscheinen.
 
 
 ### Front Matter
@@ -50,29 +50,29 @@ Blyss liest Markdown mit [marked](https://marked.js.org/) und erweitert es um Ko
 Jede Datei beginnt mit Front Matter, wie es [Jekyll](https://jekyllrb.com/docs/front-matter/) eingeführt hat: Zeilen aus `key: value` zwischen zwei Zeilen aus `---`, etwa der `title`, die `description` und der `translationKey`, der die Sprachen eines Textes verbindet. Blyss liest eine einfache Teilmenge von YAML: jedes Feld auf einer eigenen Zeile, mit Listen und Gruppen von Feldern eingerückt unter einem Feld ohne Wert. Siehe [Seiten und Beiträge](/de/books/blyss/verfassen/seiten-und-beitraege/#front-matter-und-urls).
 
 
-### GitHub Flavored Markdown
+### Github Flavored Markdown
 
-[GitHub Flavored Markdown](https://github.github.com/gfm/) ist CommonMark mit einigen Ergänzungen, die die meisten Markdown-Editoren kennen. Blyss liest sie alle:
+[Github Flavored Markdown](https://github.github.com/gfm/) ist Commonmark mit einigen Ergänzungen, die die meisten Markdown-Editoren kennen. Blyss liest sie alle:
 
 - **Tabellen** aus Zellen zwischen senkrechten Strichen, wie oben, mit einer Zeile aus Bindestrichen unter der Kopfzeile.
 - **Durchstreichen** zwischen Tilden: `~~alt~~` ergibt ~~alt~~.
 - **Autolinks**: Eine bloße URL wie https://example.com/ wird zum Link.
 - **Aufgabenlisten**: Ein Listenpunkt, der mit `[ ]` oder `[x]` beginnt, zeigt ein Kontrollkästchen.
 - **Alerts**: Ein Zitat, das mit `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` oder `[!CAUTION]` beginnt, wird zur Hinweisbox.
-- **Überschriften-IDs**: Jede Überschrift eines Dokuments erhält eine ID aus ihrem Text, wie auf GitHub, sodass Links zu ihr auf beiden gleich aussehen.
+- **Überschriften-IDs**: Jede Überschrift eines Dokuments erhält eine ID aus ihrem Text, wie auf Github, sodass Links zu ihr auf beiden gleich aussehen.
 
-Die Fußnoten von GitHub, ein Name in eckigen Klammern nach einem Zirkumflex, gehen auf [PHP Markdown Extra](https://michelf.ca/projects/php-markdown/extra/) und [Pandoc](https://pandoc.org/MANUAL.html#footnotes) zurück. Blyss nummeriert sie in der Reihenfolge ihrer Verweise und listet sie unter dem Text auf.
+Die Fußnoten von Github, ein Name in eckigen Klammern nach einem Zirkumflex, gehen auf [PHP Markdown Extra](https://michelf.ca/projects/php-markdown/extra/) und [Pandoc](https://pandoc.org/MANUAL.html#footnotes) zurück. Blyss nummeriert sie in der Reihenfolge ihrer Verweise und listet sie unter dem Text auf.
 
 
-### MyST
+### Myst
 
-[MyST](https://mystmd.org/), kurz für Markedly Structured Text, bringt die Struktur wissenschaftlichen Schreibens nach Markdown. Es hat sie von reStructuredText und Sphinx übernommen, den Werkzeugen der Python-Dokumentation. Blyss liest drei seiner Ideen:
+[Myst](https://mystmd.org/), kurz für Markedly Structured Text, bringt die Struktur wissenschaftlichen Schreibens nach Markdown. Es hat sie von reStructuredText und Sphinx übernommen, den Werkzeugen der Python-Dokumentation. Blyss liest drei seiner Ideen:
 
 - **Direktiven**: ein umzäunter Block, der eine Direktive in einfachen geschweiften Klammern nennt, mit Optionen unter dem öffnenden Zaun. Blyss kennt die Hinweisboxen, etwa `{note}` und `{warning}`, sowie `{image}`, `{figure}` und `{math}`. Ein Zaun aus Doppelpunkten enthält Markdown, das andere Werkzeuge als Text zeigen.
 - **Rollen**: ein Wort in geschweiften Klammern vor einem Code-Abschnitt, etwa `{math}`, `{ref}`, `{eq}` und `{numref}`.
 - **Labels und Referenzen**: Eine Zeile `(label)=` über einem Block, oder die Option `label`, benennt ein Element. Ein Link ohne Text zu diesem Label, etwa `[](#fig-rings)`, zeigt seine Nummer oder seinen Namen.
 
-Jeder andere Name in geschweiften Klammern bleibt, was er in Markdown ist, sodass ein MyST-Text mit Direktiven, die Blyss nicht kennt, trotzdem gebaut wird.
+Jeder andere Name in geschweiften Klammern bleibt, was er in Markdown ist, sodass ein Myst-Text mit Direktiven, die Blyss nicht kennt, trotzdem gebaut wird.
 
 
 ### Formeln
@@ -82,7 +82,7 @@ Mathematik zwischen Dollarzeichen, `$…$` innerhalb eines Textes und `$$…$$` 
 
 ### Diagramme
 
-Wie auf GitHub zeigt ein umzäunter Codeblock in der Sprache `mermaid` ein [Mermaid](https://mermaid.js.org/)-Diagramm. Blyss ergänzt `flowchart` für [flowchart.js](https://flowchart.js.org/) und `vega-lite` für Diagramme von [Vega-Lite](https://vega.github.io/vega-lite/). Ohne JavaScript, und überall sonst, wo der Text gelesen wird, erscheint der Code eines Diagramms als Code.
+Wie auf Github zeigt ein umzäunter Codeblock in der Sprache `mermaid` ein [Mermaid](https://mermaid.js.org/)-Diagramm. Blyss ergänzt `flowchart` für [flowchart.js](https://flowchart.js.org/) und `vega-lite` für Diagramme von [Vega-Lite](https://vega.github.io/vega-lite/). Ohne Javascript, und überall sonst, wo der Text gelesen wird, erscheint der Code eines Diagramms als Code.
 
 
 ### Komponenten

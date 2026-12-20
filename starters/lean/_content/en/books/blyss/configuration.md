@@ -10,7 +10,7 @@ translationKey: blyss-configuration
 The comments in `blyss.config.js` describe the starter's site, pagination, books, main navigation, layout, hero, overlay, components, directories, server and hosting settings, including their values and defaults. Beyond them:
 
 - Paths in `directories` are relative to the website root.
-- Each build moves the previous output aside, to `.blyss.deleting/` beside `directories.public`, and deletes it there: another program that writes into the output meanwhile, such as the Finder of macOS, does not stop the build. Keep no files of your own there: no directory of `directories` may lie in it or be named so.
+- Each build moves the previous output aside, to `.blyss.deleting/` beside `directories.public`, and deletes it there: another program that writes into the output meanwhile, such as the Finder of Macos, does not stop the build. Keep no files of your own there: no directory of `directories` may lie in it or be named so.
 - `pagination.pageSize` must be a positive whole number.
 - `books` orders the [books](/en/books/blyss/authoring/books/#several-books) of the website, the directories of `_content/<language>/books/`: those it names come first, the others follow by name.
 - `mainNavigation` lists the links of the top bar; see [Main navigation](#main-navigation).
@@ -36,7 +36,7 @@ mainNavigation: [
 - `blyss:books` links the [books](/en/books/blyss/authoring/books/): with several books in a language, it is a menu whose button shows its label, or the label `book` without one, and which lists the start page of each book, in the order of the books, by its title. A click elsewhere or Escape closes it, by the starter's `static/assets/js/menu.js`. With one book in a language, it is a link to its start page, like any other.
 - An `href` links another website.
 - `label` names a label of `site.languages`, such as `home`, which is the text of the link in each language; a label of your own, such as `github`, needs a text in each language. Without a label, a link to a page shows the title of that page; a link to another website needs one.
-- `icon`, the path of an image in `static/`, such as `/assets/img/github.svg`, shows that image instead of the text, which becomes its alternative text. The starter's stylesheet makes it as high as the text, and the starter's GitHub mark is `static/assets/img/github.svg`.
+- `icon`, the path of an image in `static/`, such as `/assets/img/github.svg`, shows that image instead of the text, which becomes its alternative text. The starter's stylesheet makes it as high as the text, and the starter's Github mark is `static/assets/img/github.svg`.
 - The link to the current page has `aria-current="page"`, and a link to a page that holds it, such as the start page of its book or the archive of the posts, has `aria-current="true"`; the starter's stylesheet also marks the button of the menu of the books while a page of a book is shown. The home page holds every page, but is marked on itself only.
 - A `translationKey` that no page has, such as a misspelt one, stops the build. Without links, the placeholder is empty.
 

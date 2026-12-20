@@ -11,7 +11,7 @@ Every page, post and doc of a Blyss website is a Markdown file. This doc sums up
 
 ## Markdown in brief
 
-Markdown is plain text that reads well as it is and turns into HTML. John Gruber created it in 2004, with help from Aaron Swartz; his website [daringfireball.net](https://daringfireball.net/) has the original description of its syntax. CommonMark, at [commonmark.org](https://commonmark.org/), specifies it unambiguously and offers a short help and a ten-minute tutorial. Blyss follows CommonMark.
+Markdown is plain text that reads well as it is and turns into HTML. John Gruber created it in 2004, with help from Aaron Swartz; his website [daringfireball.net](https://daringfireball.net/) has the original description of its syntax. Commonmark, at [commonmark.org](https://commonmark.org/), specifies it unambiguously and offers a short help and a ten-minute tutorial. Blyss follows Commonmark.
 
 | Write | to get |
 | --- | --- |
@@ -42,7 +42,7 @@ Headings in a doc start at the second level: the title in the front matter is th
 
 ## The superset of Blyss
 
-Blyss reads Markdown with [marked](https://marked.js.org/) and extends it with conventions that have proved themselves elsewhere. It invents little of its own: if another tool already writes something in a certain way, Blyss writes it the same way, so that a text stays portable and readable on GitHub, in an editor and in other tools. Where it reads a convention, it is strict: a mistake stops the build with a message that names the file, rather than showing up on the website.
+Blyss reads Markdown with [marked](https://marked.js.org/) and extends it with conventions that have proved themselves elsewhere. It invents little of its own: if another tool already writes something in a certain way, Blyss writes it the same way, so that a text stays portable and readable on Github, in an editor and in other tools. Where it reads a convention, it is strict: a mistake stops the build with a message that names the file, rather than showing up on the website.
 
 
 ### Front matter
@@ -50,29 +50,29 @@ Blyss reads Markdown with [marked](https://marked.js.org/) and extends it with c
 Every file starts with front matter, as introduced by [Jekyll](https://jekyllrb.com/docs/front-matter/): lines of `key: value` between two lines of `---`, such as the `title`, the `description` and the `translationKey` that links the languages of a text. Blyss reads a simple subset of YAML: each field on a line of its own, with lists and groups of fields indented below a field without a value. See [Pages and posts](/en/books/blyss/authoring/pages-and-posts/#front-matter-and-urls).
 
 
-### GitHub Flavored Markdown
+### Github Flavored Markdown
 
-[GitHub Flavored Markdown](https://github.github.com/gfm/) is CommonMark with a few additions that most Markdown editors know. Blyss reads them all:
+[Github Flavored Markdown](https://github.github.com/gfm/) is Commonmark with a few additions that most Markdown editors know. Blyss reads them all:
 
 - **Tables** of cells between vertical bars, as above, with a line of hyphens below the header.
 - **Strikethrough** between tildes: `~~old~~` gives ~~old~~.
 - **Autolinks**: a bare URL such as https://example.com/ becomes a link.
 - **Task lists**: a list item that starts with `[ ]` or `[x]` shows a checkbox.
 - **Alerts**: a quotation that starts with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` becomes a callout.
-- **Heading ids**: each heading of a doc gets an id from its text, as on GitHub, so that links to it look alike on both.
+- **Heading ids**: each heading of a doc gets an id from its text, as on Github, so that links to it look alike on both.
 
-The footnotes of GitHub, a name in square brackets after a caret, go back to [PHP Markdown Extra](https://michelf.ca/projects/php-markdown/extra/) and [Pandoc](https://pandoc.org/MANUAL.html#footnotes). Blyss numbers them in the order of their references and lists them below the text.
+The footnotes of Github, a name in square brackets after a caret, go back to [PHP Markdown Extra](https://michelf.ca/projects/php-markdown/extra/) and [Pandoc](https://pandoc.org/MANUAL.html#footnotes). Blyss numbers them in the order of their references and lists them below the text.
 
 
-### MyST
+### Myst
 
-[MyST](https://mystmd.org/), short for Markedly Structured Text, brings the structure of scientific writing to Markdown. It adopted it from reStructuredText and Sphinx, the tools of the Python documentation. Blyss reads three of its ideas:
+[Myst](https://mystmd.org/), short for Markedly Structured Text, brings the structure of scientific writing to Markdown. It adopted it from reStructuredText and Sphinx, the tools of the Python documentation. Blyss reads three of its ideas:
 
 - **Directives**: a fenced block that names a directive in single braces, with options below the opening fence. Blyss knows the callouts, such as `{note}` and `{warning}`, as well as `{image}`, `{figure}` and `{math}`. A fence of colons holds a body of Markdown that other tools show as text.
 - **Roles**: a word in braces before a code span, such as `{math}`, `{ref}`, `{eq}` and `{numref}`.
 - **Labels and references**: a line `(label)=` above a block, or the option `label`, names an element. A link without a text to that label, such as `[](#fig-rings)`, shows its number or its name.
 
-Any other name in braces stays what it is in Markdown, so a MyST text with directives that Blyss does not know still builds.
+Any other name in braces stays what it is in Markdown, so a Myst text with directives that Blyss does not know still builds.
 
 
 ### Formulae
@@ -82,7 +82,7 @@ Mathematics between dollar signs, `$…$` within a text and `$$…$$` on lines o
 
 ### Diagrams
 
-As on GitHub, a fenced code block in the language `mermaid` shows a [Mermaid](https://mermaid.js.org/) diagram. Blyss adds `flowchart` for [flowchart.js](https://flowchart.js.org/) and `vega-lite` for [Vega-Lite](https://vega.github.io/vega-lite/) charts. Without JavaScript, and wherever else the text is read, the code of a diagram shows as code.
+As on Github, a fenced code block in the language `mermaid` shows a [Mermaid](https://mermaid.js.org/) diagram. Blyss adds `flowchart` for [flowchart.js](https://flowchart.js.org/) and `vega-lite` for [Vega-Lite](https://vega.github.io/vega-lite/) charts. Without Javascript, and wherever else the text is read, the code of a diagram shows as code.
 
 
 ### Components

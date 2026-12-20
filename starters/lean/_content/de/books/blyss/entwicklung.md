@@ -33,7 +33,7 @@ npm test
 
 ## Markdown-Abhängigkeiten
 
-`src/build/markdown.js` liest Markdown, `src/build/directives.js` die Direktiven von MyST. Die Engine hat drei Abhängigkeiten:
+`src/build/markdown.js` liest Markdown, `src/build/directives.js` die Direktiven von Myst. Die Engine hat drei Abhängigkeiten:
 
 - `marked` für Markdown. Getestet ist die Engine mit `marked` 18; Versionen vor 16.3.0 fehlen Hooks, die Formeln vor Markdown-Hervorhebung schützen.
 - `temml` für MathML. Temml ist auf eine exakte Version festgelegt, da der Starter das zugehörige Stylesheet und die Schrift mitliefert. Nach einer Versionsänderung kopieren Sie `Temml-Local.css` und `Temml.woff2` aus `node_modules/temml/dist/` nach `starters/lean/static/assets/temml/`; ein Test prüft deren Übereinstimmung.

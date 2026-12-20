@@ -47,7 +47,7 @@ services:
       - "127.0.0.1:3000:3000"
 ```
 
-Unter macOS und Windows läuft ein Container von Docker oder Podman in einer virtuellen Maschine, die den Ordner der Website mit dem Host teilt. Eine Änderung, die ein Editor auf dem Host dort speichert, erreicht die Dateien des Containers, doch dessen System teilt sie `blyss serve --watch` nicht mit: Die Website wird nicht neu erstellt. `BLYSS_POLL=1` oder `--poll` auf der Befehlszeile lässt den Server stattdessen jede halbe Sekunde nach den Dateien sehen. Jeder Wert außer einem leeren, `0` oder `false` schaltet das ein.
+Unter Macos und Windows läuft ein Container von Docker oder Podman in einer virtuellen Maschine, die den Ordner der Website mit dem Host teilt. Eine Änderung, die ein Editor auf dem Host dort speichert, erreicht die Dateien des Containers, doch dessen System teilt sie `blyss serve --watch` nicht mit: Die Website wird nicht neu erstellt. `BLYSS_POLL=1` oder `--poll` auf der Befehlszeile lässt den Server stattdessen jede halbe Sekunde nach den Dateien sehen. Jeder Wert außer einem leeren, `0` oder `false` schaltet das ein.
 
 ## Befehle
 
@@ -66,7 +66,7 @@ Führen Sie diese Befehle im Wurzelverzeichnis der Website aus, in dem `blyss.co
 Die Befehle nehmen diese Argumente entgegen:
 
 - `blyss new <page|post|doc> "<titel>"` legt einen [Entwurf](/de/books/blyss/verfassen/seiten-und-beitraege/#entwürfe) in der Standardsprache an, mit einem Front Matter, den der Build annimmt, und ersetzt nie eine Datei. `--lang <schlüssel>` wählt eine andere Sprache, `--slug <slug>` einen anderen Dateinamen, und `--key <translationKey>` macht ihn zur Übersetzung einer Seite in einer anderen Sprache; ohne diese Option weist er einen translationKey zurück, den schon eine andere Datei trägt. `--book <name>` legt ein Dokument in einem der anderen [Bücher](/de/books/blyss/verfassen/buecher/#mehrere-bücher) an oder beginnt mit `--slug index` ein neues Buch mit seiner Startseite; ohne diese Option kommt es ins erste. Beiträge tragen ihr Datum im Namen, etwa `261126-ein-titel.md`.
-- `blyss check` erstellt alles samt Entwürfen, ohne zu schreiben: Es meldet jede fehlerhafte Datei auf einmal, dann die Seiten ohne `translationKey` oder ohne Übersetzung, jede `#`-Überschrift im Text einer Seite, eines Beitrags oder eines Dokuments, da die Vorlagen schon den Titel als Überschrift zeigen, und die [Optionen aus MyST](/de/books/blyss/verfassen/markdown-wuerze/), die Blyss ignoriert. `--json` gibt den Bericht für ein Skript oder einen KI-Agenten aus. Es endet mit dem Exit-Code 1, wenn ein Build scheitern würde.
+- `blyss check` erstellt alles samt Entwürfen, ohne zu schreiben: Es meldet jede fehlerhafte Datei auf einmal, dann die Seiten ohne `translationKey` oder ohne Übersetzung, jede `#`-Überschrift im Text einer Seite, eines Beitrags oder eines Dokuments, da die Vorlagen schon den Titel als Überschrift zeigen, und die [Optionen aus Myst](/de/books/blyss/verfassen/markdown-wuerze/), die Blyss ignoriert. `--json` gibt den Bericht für ein Skript oder einen KI-Agenten aus. Es endet mit dem Exit-Code 1, wenn ein Build scheitern würde.
 - `blyss build --drafts` erstellt auch die [Entwürfe](/de/books/blyss/verfassen/seiten-und-beitraege/#entwürfe), die jeder andere Build auslässt.
 - `blyss --help` listet die Befehle auf, und `blyss --version` zeigt die Version von Blyss.
 - `blyss serve --hostbind <adresse> --port <zahl>` liefert auf einer anderen Adresse oder einem anderen Port aus.
@@ -95,6 +95,6 @@ Ohne `blyss.config.js` brechen `build` und `serve` ab und empfehlen `init`. `ser
 | `blyss.config.js` | Einstellungen der Website |
 | `public/` | Generierte Ausgabe, nicht von Hand bearbeiten |
 
-Blyss übergeht die Dateien, die Betriebssysteme selbst in die angezeigten Ordner schreiben: `.DS_Store` und `._<Name>` von macOS, `Thumbs.db` und `desktop.ini` von Windows. Es veröffentlicht sie nicht und erstellt die Website ihretwegen nicht neu.
+Blyss übergeht die Dateien, die Betriebssysteme selbst in die angezeigten Ordner schreiben: `.DS_Store` und `._<Name>` von Macos, `Thumbs.db` und `desktop.ini` von Windows. Es veröffentlicht sie nicht und erstellt die Website ihretwegen nicht neu.
 
 Der mit Blyss gelieferte Starter `starters/lean/` bleibt unverändert; die erzeugte Website ist Ihre eigene Kopie. Jeder Build löscht und erzeugt das konfigurierte Ausgabeverzeichnis neu. Bearbeiten Sie stattdessen die Quelldateien. Weiter geht es mit der [Konfiguration](/de/books/blyss/konfiguration/).

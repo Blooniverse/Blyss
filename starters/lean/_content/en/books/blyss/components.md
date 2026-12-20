@@ -147,7 +147,7 @@ const html = withBasePath(withExternalLinks(renderDocument(markdown, "this text"
 - `withBasePath(html, basePath)` gives root-relative URLs the path of a website below a path.
 - A text that cannot be read throws an error with the message of the build.
 
-The renderer is about 1 MB of JavaScript, which a script should load only when it needs it. It is published under Blyss's licence, the GPL-3.0, beside the licences of marked, Temml and highlight.js. Without such a component, a website does not publish it. The live demo on the starter's home pages uses it: remove `{{componentLiveDemo}}` from `pages/index.md` to do without it.
+The renderer is about 1 MB of Javascript, which a script should load only when it needs it. It is published under Blyss's licence, the GPL-3.0, beside the licences of marked, Temml and highlight.js. Without such a component, a website does not publish it. The live demo on the starter's home pages uses it: remove `{{componentLiveDemo}}` from `pages/index.md` to do without it.
 
 ## Diagrams and code blocks
 
@@ -157,7 +157,7 @@ The starter includes three diagram components, each for the fenced code blocks o
 - flowchart.js: `flowchart` or `flow`.
 - Vega-Lite: `vega-lite`.
 
-See [Markdown spice](/en/books/blyss/authoring/markdown-spice/#diagrams) for examples. The browser loads each library only when a diagram comes near the window or its overlay opens; code remains visible without JavaScript or if drawing fails. Localized component files provide error messages and flowchart yes/no labels.
+See [Markdown spice](/en/books/blyss/authoring/markdown-spice/#diagrams) for examples. The browser loads each library only when a diagram comes near the window or its overlay opens; code remains visible without Javascript or if drawing fails. Localized component files provide error messages and flowchart yes/no labels.
 
 Each diagram's settings and library URLs are documented in `blyss.config.js`. A block named `{{componentMermaid}}`, for example, supplies a title and settings for one diagram, followed by its code. Vega-Lite expects JSON and stops the build if it is invalid; `"width": "container"` makes a chart as wide as the text. Diagrams inherit the surrounding font; flowchart colour is set in `components/componentFlowchart/componentFlowchart.css`.
 
@@ -170,7 +170,7 @@ A component can claim fenced-code languages by exporting `languages`, for exampl
 
 ### Host diagram libraries yourself
 
-By default the libraries come from jsDelivr, exposing the visitor's IP address to it. Copy the following into `static/` and point the corresponding settings in `blyss.config.js` at their local `/assets/...` URLs:
+By default the libraries come from Jsdelivr, exposing the visitor's IP address to it. Copy the following into `static/` and point the corresponding settings in `blyss.config.js` at their local `/assets/...` URLs:
 
 | Setting | Source files |
 | --- | --- |

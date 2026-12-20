@@ -22,7 +22,7 @@ npm test        # build and run the test suite
 
 Keep website content, assets, templates and components in the starter, from which `blyss init` copies them. `public/` is disposable.
 
-The engine reads Markdown in `src/build/markdown.js`, and the directives of MyST in `src/build/directives.js`. It has three dependencies:
+The engine reads Markdown in `src/build/markdown.js`, and the directives of Myst in `src/build/directives.js`. It has three dependencies:
 
 - `marked` for Markdown. It is tested with `marked` 18; versions before 16.3.0 lack a required hook.
 - `temml` for MathML. It is pinned to an exact version because the starter ships its stylesheet and font. When updating Temml, copy `Temml-Local.css` and `Temml.woff2` from `node_modules/temml/dist/` into `starters/lean/static/assets/temml/`; a test checks this.
@@ -30,4 +30,4 @@ The engine reads Markdown in `src/build/markdown.js`, and the directives of MyST
 
 Only `src/build/libraries.js` names these dependencies. For a component that reads Markdown in the browser, `src/build/browser.js` publishes `markdown.js` and the modules that it imports as they are, with a `libraries.js` that names copies of the libraries. These modules must therefore use nothing that only Node.js has; a test checks their imports.
 
-Blyss was initially developed with assistance from Microsoft 365 Copilot in August 2026 and is co-developed by Blooniverse and GitHub Copilot.
+Blyss was initially developed with assistance from Microsoft 365 Copilot in August 2026 and is co-developed by Blooniverse and Github Copilot.
