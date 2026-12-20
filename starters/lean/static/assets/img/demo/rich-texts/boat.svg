@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+<title>A sailing boat on the sea</title>
+<rect width="300" height="200" fill="#f5b83d"/>
+<circle cx="236" cy="52" r="26" fill="#fff"/>
+<path fill="#fff" d="M150 30v104H88z"/>
+<path fill="#a3d7f5" d="M156 50v84h50z"/>
+<path fill="#0d1f26" d="M80 142h140l-20 24H100z"/>
+<path fill="#005180" d="M0 160q25-10 50 0t50 0 50 0 50 0 50 0 50 0v40H0z"/>
+</svg>

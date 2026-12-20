@@ -1,0 +1,75 @@
+---
+title: Flower
+description: An experimental, playful component that drops a petal at each click and reveals the text that the petal held.
+order: 8
+translationKey: demo-components-flower
+---
+
+Something to play with: the flower is an experimental component. Click or touch a petal, and it twirls to the ground and leaves a short text behind.
+
+## See it
+
+```{{componentFlower}}
+---
+title: Five small wishes
+petals: 5
+colourBaseHue: 330
+---
+
+### Sun
+
+A warm morning.
+
+### Tea
+
+A cup that stays hot.
+
+### Book
+
+A chapter more.
+
+### Walk
+
+A path by the lake.
+
+### Sleep
+
+A long, quiet night.
+```
+
+## The code
+
+````markdown
+```{{componentFlower}}
+---
+title: Five small wishes
+petals: 5
+colourBaseHue: 330
+---
+
+### Sun
+
+A warm morning.
+
+### Tea
+
+A cup that stays hot.
+
+### Book
+
+A chapter more.
+
+### Walk
+
+A path by the lake.
+
+### Sleep
+
+A long, quiet night.
+```
+````
+
+## How to
+
+- Set `petals` from 3 to 24, and `colourBaseHue` from 0 to 360 for the colour of the petals.
+- Start the text of each petal with a `###` heading: the first text belongs to the first petal, and so on.

@@ -1,0 +1,83 @@
+---
+title: Gallery
+description: Show a series of images as a strip that visitors browse, enlarge and read the captions of.
+order: 1
+translationKey: demo-components-gallery
+---
+
+Tell a story in pictures: the gallery lines up your images, brings one to the centre at a time with its caption, and enlarges it with a click or a touch. You write a plain list of images, and Blyss does the rest.
+
+## See it
+
+A day at the lake, from dawn to night. Use the arrows to move along, and click or touch the image in the centre to see it larger.
+
+```{{componentGallery}}
+---
+title: A day at the lake
+---
+
+- ![A lake at dawn below a peach sky, the sun just above the hills](/assets/img/demo/components/dawn.svg) Dawn: the first light on the water
+- ![The lake in the morning below a light blue sky, with green hills](/assets/img/demo/components/morning.svg) Morning: the hills turn green
+- ![The lake at noon below a bright blue sky, the sun high above](/assets/img/demo/components/noon.svg) Noon: the sun at its highest
+- ![The lake at sunset below an orange sky, the red sun low on the right](/assets/img/demo/components/sunset.svg) Sunset: the water glows *orange*
+- ![The lake at dusk below a violet sky, with the first star](/assets/img/demo/components/dusk.svg) Dusk: the first star appears
+- ![The lake at night below a crescent moon and stars](/assets/img/demo/components/night.svg) Night: moonlight on the lake
+```
+
+The same gallery can look quite different. This one shows only the evening, with taller images, a centre that hardly grows and slower scrolling:
+
+```{{componentGallery}}
+---
+title: The evening
+heightOverall: 12rem
+heightCenter: 110%
+animationSpeedScrolling: 800ms
+---
+
+- ![The lake at sunset below an orange sky, the red sun low on the right](/assets/img/demo/components/sunset.svg) Sunset
+- ![The lake at dusk below a violet sky, with the first star](/assets/img/demo/components/dusk.svg) Dusk
+- ![The lake at night below a crescent moon and stars](/assets/img/demo/components/night.svg) Night
+```
+
+## The code
+
+Each gallery is a block named `{{componentGallery}}`. Its settings stand between the two lines of `---`, and the list of images follows them:
+
+````markdown
+```{{componentGallery}}
+---
+title: A day at the lake
+---
+
+- ![A lake at dawn below a peach sky, the sun just above the hills](/assets/img/demo/components/dawn.svg) Dawn: the first light on the water
+- ![The lake in the morning below a light blue sky, with green hills](/assets/img/demo/components/morning.svg) Morning: the hills turn green
+- ![The lake at noon below a bright blue sky, the sun high above](/assets/img/demo/components/noon.svg) Noon: the sun at its highest
+- ![The lake at sunset below an orange sky, the red sun low on the right](/assets/img/demo/components/sunset.svg) Sunset: the water glows *orange*
+- ![The lake at dusk below a violet sky, with the first star](/assets/img/demo/components/dusk.svg) Dusk: the first star appears
+- ![The lake at night below a crescent moon and stars](/assets/img/demo/components/night.svg) Night: moonlight on the lake
+```
+
+```{{componentGallery}}
+---
+title: The evening
+heightOverall: 12rem
+heightCenter: 110%
+animationSpeedScrolling: 800ms
+---
+
+- ![The lake at sunset below an orange sky, the red sun low on the right](/assets/img/demo/components/sunset.svg) Sunset
+- ![The lake at dusk below a violet sky, with the first star](/assets/img/demo/components/dusk.svg) Dusk
+- ![The lake at night below a crescent moon and stars](/assets/img/demo/components/night.svg) Night
+```
+````
+
+## How to
+
+- Put your images in `static/`, for instance in `static/assets/img/`, and link them from `/assets/img/…`.
+- Write one list item per image: the image with its alt text, then its caption, which may hold Markdown such as *emphasis*.
+- Set `title` and any setting of the gallery in the block, such as `heightOverall` for the height of the strip or `heightExpanded` for the enlarged image.
+- Leave a setting out, and the gallery keeps the one of `components.componentGallery` in `blyss.config.js`.
+
+## Learn more
+
+- [Blocks in the Documentation](/en/books/blyss/components/#blocks)

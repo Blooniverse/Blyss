@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img">
+<title>Night at the lake</title>
+<rect width="300" height="200" fill="#0d1f26"/>
+<path fill="#f2efd9" d="M222 32a20 20 0 1 0 14 34 16 16 0 1 1-14-34z"/>
+<g fill="#f2efd9"><circle cx="40" cy="30" r="1.5"/><circle cx="96" cy="58" r="2"/><circle cx="150" cy="22" r="1.5"/><circle cx="270" cy="88" r="1.5"/><circle cx="185" cy="70" r="1"/></g>
+<path fill="#1d3440" d="M0 140v-22q50-30 105-6t100-14 95 10v32z"/>
+<rect y="140" width="300" height="60" fill="#163240"/>
+<path fill="#f2efd9" opacity=".4" d="M208 152h30v2h-30zm6 9h18v2h-18z"/>
+<path fill="#09171d" d="M300 200v-34q-50-16-100 0t-60 34z"/>
+</svg>

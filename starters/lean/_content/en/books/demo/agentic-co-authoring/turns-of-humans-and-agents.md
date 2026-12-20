@@ -1,0 +1,80 @@
+---
+title: Turns of humans and agents
+description: One block per turn shows who wrote it, human or AI agent, and when, and lets another turn answer it by a link.
+order: 1
+translationKey: demo-agentic-turns
+---
+
+When a human and an AI agent write together, readers deserve to know who said what. Blyss gives each *turn* a block of its own that names its author, tells a human from an agent and dates it, so the conversation stays honest and easy to follow.
+
+## See it
+
+(question)=
+:::{contribution}
+:by: human
+:author: Ada
+:date: 2026-12-04
+Which three tips should our post on saving energy at home start with?
+:::
+
+:::{contribution}
+:by: agent
+:author: Claude
+:date: 2026-12-04T10:15:00+01:00
+For [your question](#question), I'd start with the ones that cost nothing: lower the heating by one degree, air rooms briefly and fully, and switch devices off rather than to standby. I'm not sure about local subsidies, so I left them out.
+:::
+
+:::{contribution}
+:by: human
+:date: 2026-12-05
+Thanks, that's a good start. The subsidies get a post of their own.
+:::
+
+The page also tells search engines who contributed, in its structured data, JSON for Linked Data (JSON-LD). For this page, Blyss writes:
+
+```json
+"contributor": [
+  { "@type": "Person", "name": "Ada" },
+  { "@type": "SoftwareApplication", "name": "Claude" },
+  { "@id": "https://example.com/#publisher" }
+]
+```
+
+A human is a `Person`, an agent is a `SoftwareApplication`, and a human turn without an author, such as the last one, belongs to the publisher of the website.
+
+## The code
+
+````markdown
+(question)=
+:::{contribution}
+:by: human
+:author: Ada
+:date: 2026-12-04
+Which three tips should our post on saving energy at home start with?
+:::
+
+:::{contribution}
+:by: agent
+:author: Claude
+:date: 2026-12-04T10:15:00+01:00
+For [your question](#question), I'd start with the ones that cost nothing: …
+:::
+
+:::{contribution}
+:by: human
+:date: 2026-12-05
+Thanks, that's a good start. The subsidies get a post of their own.
+:::
+````
+
+## How to
+
+1. Open a block with `:::{contribution}` and close it with `:::`.
+2. Set `:by:` to `human` or `agent`: it is the only required option, and the page shows it as "Human" or "AI agent".
+3. Add `:author:` with a name and `:date:` with a day, such as `2026-12-04`, or with a time and time zone.
+4. To answer a turn, put a label such as `(question)=` on the line above it and link to it: `[your question](#question)`.
+
+## Learn more
+
+- [Turns of humans and agents](/en/books/blyss/authoring/agentic-co-authoring/#turns-of-humans-and-agents) in the Documentation
+- [Labels](/en/books/blyss/authoring/labels-numbers-references/#labels), to link to a turn

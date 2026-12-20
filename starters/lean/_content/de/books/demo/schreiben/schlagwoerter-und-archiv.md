@@ -1,0 +1,51 @@
+---
+title: Schlagwörter und Archiv
+description: Jeder Beitrag im Archiv und auf den Seiten seiner Schlagwörter, als Karten, die beim Scrollen von selbst weiterladen.
+order: 3
+translationKey: demo-writing-tags
+---
+
+Wer einen Beitrag mag, möchte oft mehr davon lesen. Blyss bietet Ihren Leserinnen und Lesern ein Archiv aller Beiträge und eine Seite für jedes Schlagwort, gebaut aus den Schlagwörtern in Ihrem Front Matter, ohne dass Sie etwas von Hand pflegen.
+
+## So sieht es aus
+
+Öffnen Sie die Listen dieser Website:
+
+- [Beiträge](/de/posts/): das Archiv, die neuesten zuerst.
+- [Schlagwörter](/de/tags/): eine *Schlagwortwolke*, in der ein Schlagwort umso größer erscheint, je mehr Beiträge es hat.
+- [Schlagwort: Blyss](/de/tags/blyss/): alle Beiträge mit dem Schlagwort "Blyss".
+
+Jede Liste zeigt ihre Beiträge als Karten, mit Titel, Datum, Beschreibung, Schlagwörtern und einem Link "Weiterlesen". Daneben fasst ein Index alle Beiträge nach Jahren zusammen. Scrollen Lesende nach unten, kommen die nächsten Karten von selbst hinzu, und danach bringt ein Klick auf "Ältere Beiträge" weitere:
+
+```{image} /assets/img/demo/writing/post-stream.svg
+:alt: Karten von Beiträgen in einer Spalte, von unten kommen weitere hinzu
+:width: 60%
+:align: center
+```
+
+Ohne Javascript funktionieren dieselben Listen als einfache Seiten, `/de/posts/page/2/` und so weiter.
+
+## Der Code
+
+Die Schlagwörter eines Beitrags, in seinem Front Matter:
+
+````yaml
+tags: [Blyss, Markdown]
+````
+
+Die Zahl der Karten pro Seite, in `blyss.config.js`:
+
+````js
+pagination: { pageSize: 10 },
+````
+
+## So geht's
+
+1. Geben Sie jedem Beitrag ein paar `tags`: Blyss legt für jedes Schlagwort eine Seite an, etwa `/de/tags/markdown/`.
+2. Schreiben Sie ein Schlagwort in allen Beiträgen gleich; der neueste Beitrag bestimmt, wie es erscheint.
+3. Verlinken Sie Archiv und Schlagwörter in der oberen Leiste: Die `mainNavigation` des Starters enthält sie schon, als `blyss:posts` und `blyss:tags`.
+4. Ändern Sie `pagination.pageSize` in `blyss.config.js` für mehr oder weniger Karten pro Seite.
+
+## Mehr erfahren
+
+- [Beiträge und Listen](/de/books/blyss/verfassen/seiten-und-beitraege/#beiträge-und-listen) in der Dokumentation

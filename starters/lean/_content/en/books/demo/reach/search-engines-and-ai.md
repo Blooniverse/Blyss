@@ -1,0 +1,90 @@
+---
+title: Found by search engines and AI
+description: Every page carries Schema.org structured data in one graph, which search engines and AI assistants read without a plugin.
+order: 1
+translationKey: demo-reach-search-engines
+---
+
+Search engines and assistants based on artificial intelligence (AI) understand a page better when it tells them what it is. Blyss writes that description into every page for you: what kind of text it is, who publishes it, which website and book it belongs to, and the path that leads to it.
+
+## See it
+
+This very doc carries Schema.org JSON-LD, a small graph of facts in a `<script>` element of its HTML, which visitors do not see. An excerpt of its graph, with the publisher, the website and the start pages above the doc left out:
+
+```json
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#webpage",
+      "url": "https://example.com/en/books/demo/reach/search-engines-and-ai/",
+      "name": "Found by search engines and AI",
+      "description": "Every page carries Schema.org structured data in one graph, which search engines and AI assistants read without a plugin.",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://example.com/en/books/demo/reach/#webpage" },
+      "publisher": { "@id": "https://example.com/#publisher" },
+      "headline": "Found by search engines and AI",
+      "author": { "@id": "https://example.com/#publisher" },
+      "mainEntityOfPage": { "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#webpage" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Demo Book", "item": "https://example.com/en/books/demo/" },
+        { "@type": "ListItem", "position": 2, "name": "Reach your readers", "item": "https://example.com/en/books/demo/reach/" },
+        { "@type": "ListItem", "position": 3, "name": "Found by search engines and AI", "item": "https://example.com/en/books/demo/reach/search-engines-and-ai/" }
+      ]
+    }
+  ]
+}
+```
+
+Each kind of page gets the type that fits it:
+
+- A post is a `BlogPosting`, with its dates and tags.
+- A doc is a `TechArticle`, part of the start pages of its chapter and its book.
+- The archive, the tags and the page of a tag are each a `CollectionPage` with the list of what they show.
+- Every other page is a `WebPage`.
+
+To see the whole graph, open the source of this page in your browser and look for `application/ld+json`.
+
+## The code
+
+The graph comes from the front matter and from `blyss.config.js`, which you write anyway. This doc's front matter:
+
+```yaml
+---
+title: Found by search engines and AI
+description: Every page carries Schema.org structured data in one graph, which search engines and AI assistants read without a plugin.
+order: 1
+translationKey: demo-reach-search-engines
+---
+```
+
+And the website and its publisher, in `blyss.config.js`:
+
+```js
+site: {
+  name: "My Website",
+  baseUrl: "https://example.com",
+  publisher: {
+    type: "Organization", // or "Person"
+    name: "Example Publisher",
+    url: "https://example.com"
+  },
+  // …
+},
+```
+
+## How to
+
+1. Set `site.name`, `site.baseUrl` and `site.publisher` in `blyss.config.js` to your real values.
+2. Give every page a `title` and a `description`: they become its name and its description in the graph.
+3. Date your posts with `datePublished`, and `dateModified` after a later edit.
+4. Build, and test a page with a validator for structured data, such as that of Schema.org.
+
+## Learn more
+
+- [Deployment and SEO: before production](/en/books/blyss/deployment/#before-production)

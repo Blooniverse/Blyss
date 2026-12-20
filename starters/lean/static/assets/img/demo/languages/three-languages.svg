@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img">
+<title>Three languages of one website, each with its own pages, joined by one key</title>
+<rect width="320" height="180" fill="#0d1f26"/>
+<path fill="none" stroke="#a3d7f5" stroke-width="4" d="M160 150V128M64 128h192M64 128v-14M160 128v-14M256 128v-14"/>
+<circle cx="160" cy="154" r="10" fill="#a3d7f5"/>
+<rect x="24" y="20" width="80" height="94" rx="8" fill="#a3d7f5"/>
+<circle cx="44" cy="40" r="9" fill="#005180"/>
+<path fill="none" stroke="#005180" stroke-width="5" stroke-linecap="round" d="M38 64h52M38 80h40M38 96h52"/>
+<rect x="120" y="20" width="80" height="94" rx="8" fill="#f5b83d"/>
+<path fill="#005180" d="M140 31l9 18h-18z"/>
+<path fill="none" stroke="#005180" stroke-width="5" stroke-linecap="round" d="M134 64h52M134 80h36M134 96h52"/>
+<rect x="216" y="20" width="80" height="94" rx="8" fill="#ffffff"/>
+<rect x="227" y="31" width="17" height="17" fill="#005180"/>
+<path fill="none" stroke="#005180" stroke-width="5" stroke-linecap="round" d="M230 64h52M230 80h44M230 96h52"/>
+</svg>

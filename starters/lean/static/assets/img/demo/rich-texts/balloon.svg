@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+<title>A hot-air balloon</title>
+<rect width="200" height="300" fill="#a3d7f5"/>
+<circle cx="46" cy="250" r="22" fill="#fff"/>
+<circle cx="72" cy="256" r="16" fill="#fff"/>
+<path fill="#f5b83d" d="M100 40a62 62 0 0 1 62 62c0 40-40 66-46 96H84c-6-30-46-56-46-96a62 62 0 0 1 62-62z"/>
+<path fill="#005180" d="M100 40c-18 0-26 30-26 62 0 40 8 66 10 96h32c2-30 10-56 10-96 0-32-8-62-26-62z"/>
+<path fill="none" stroke="#0d1f26" stroke-width="3" d="M86 198l4 24M114 198l-4 24"/>
+<rect x="86" y="222" width="28" height="22" rx="3" fill="#0d1f26"/>
+</svg>

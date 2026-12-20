@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img">
+<title>An editor and a browser side by side, linked by a circular arrow</title>
+<rect width="300" height="200" fill="#a3d7f5"/>
+<rect x="16" y="40" width="112" height="120" rx="6" fill="#0d1f26"/>
+<path fill="none" stroke="#a3d7f5" stroke-width="5" stroke-linecap="round" d="M30 62h50M30 78h80M30 94h64M30 110h76M30 126h40"/>
+<path fill="none" stroke="#f5b83d" stroke-width="5" stroke-linecap="round" d="M30 142h56"/>
+<rect x="172" y="40" width="112" height="120" rx="6" fill="#fff"/>
+<rect x="172" y="40" width="112" height="16" rx="6" fill="#005180"/>
+<rect x="186" y="68" width="84" height="30" rx="4" fill="#f5b83d"/>
+<path fill="none" stroke="#a3d7f5" stroke-width="5" stroke-linecap="round" d="M186 112h84M186 126h60M186 140h72"/>
+<path fill="none" stroke="#005180" stroke-width="6" stroke-linecap="round" d="M136 80a20 20 0 0 1 28 0M164 120a20 20 0 0 1-28 0"/>
+<path fill="#005180" d="M158 70l12 6-6 12zM142 130l-12-6 6-12z"/>
+</svg>

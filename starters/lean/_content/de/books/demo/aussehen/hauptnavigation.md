@@ -1,0 +1,51 @@
+---
+title: Hauptnavigation
+description: Die Links der Kopfleiste in jeder Sprache, ein Menü der Bücher und Symbole für Links zu anderen Websites.
+order: 3
+translationKey: demo-look-navigation
+---
+
+Die Kopfleiste führt Ihre Leserinnen und Leser überallhin, wo es wichtig ist, und zwar in ihrer Sprache. Sie zählen die Links einmal auf; Blyss findet in jeder Sprache die passende Seite, hebt die aktuelle hervor und lässt einen Link weg, wenn einer Sprache die Seite fehlt.
+
+## So sieht es aus
+
+Sehen Sie oben auf diese Seite:
+
+```{figure} /assets/img/demo/look/main-navigation.svg
+:alt: Skizze der Kopfleiste: das Logo, Links mit hervorgehobenem aktuellem Link, das geöffnete Menü der Bücher unter seiner Schaltfläche, ein Link als Symbol, das Suchfeld und der Sprachwechsler
+:width: 80%
+:align: center
+
+Die Kopfleiste mit geöffnetem Menü der Bücher.
+```
+
+- **Startseite**, **Beiträge**, **Schlagwörter** und **Über uns** verlinken je eine deutsche Seite dieser Website; wechseln Sie zu Englisch, führen sie zu den englischen.
+- **Bücher** ist ein Menü, weil diese Website zwei Bücher hat: die Dokumentation und dieses Demo-Buch. Solange Sie ein Dokument eines der beiden lesen, ist es fett. Ein Klick daneben oder Escape schließt es.
+- **Das Github-Zeichen** ist ein Link zu einer anderen Website, als Symbol dargestellt. Screenreader lesen sein Label vor: "Blyss auf Github".
+
+## Der Code
+
+Die Links des Starters in `blyss.config.js`:
+
+```js
+mainNavigation: [
+  { translationKey: "home", label: "home" },
+  { translationKey: "blyss:posts", label: "posts" },
+  { translationKey: "blyss:tags", label: "tags" },
+  { translationKey: "blyss:books", label: "books" },
+  { translationKey: "about", label: "about" },
+  { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/github.svg" }
+],
+```
+
+## So geht's
+
+1. Verlinken Sie eine Seite, einen Beitrag oder ein Dokument über seinen `translationKey`; `blyss:posts` verlinkt das Archiv der Beiträge, `blyss:tags` die Schlagwörter.
+2. Ergänzen Sie `blyss:books` für die Bücher: Ein Buch ergibt einen Link, mehrere ergeben ein Menü.
+3. Verlinken Sie eine andere Website mit `href` und geben Sie ihr ein `label`.
+4. Nennen Sie in `label` ein Label aus `site.languages` für den Text eines Links in jeder Sprache; ohne Label zeigt ein Link zu einer Seite deren Titel.
+5. Ergänzen Sie `icon`, den Pfad eines Bildes in `static/`, um das Bild statt des Textes zu zeigen.
+
+## Mehr erfahren
+
+- [Hauptnavigation](/de/books/blyss/konfiguration/#hauptnavigation)

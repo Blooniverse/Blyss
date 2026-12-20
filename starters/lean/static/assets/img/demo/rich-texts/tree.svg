@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<title>A round tree under a sun</title>
+<rect width="240" height="240" fill="#f5b83d"/>
+<circle cx="190" cy="50" r="24" fill="#fff"/>
+<rect x="110" y="130" width="20" height="90" fill="#0d1f26"/>
+<circle cx="120" cy="104" r="62" fill="#005180"/>
+<circle cx="98" cy="88" r="16" fill="#a3d7f5" opacity=".5"/>
+<rect y="214" width="240" height="26" fill="#0d1f26"/>
+</svg>

@@ -132,9 +132,14 @@
 ### Changes
 
 - **Starter books**: the starter has a second book, the Demo Book in
-  `_content/<language>/books/demo/`, with two chapters on Blyss, so that its
-  top bar shows the menu of the books, now titled by the new label `books`
-  ("Books", "Bücher"). Replace or delete the book in your website.
+  `_content/<language>/books/demo/`, so that its top bar shows the menu of
+  the books, now titled by the new label `books` ("Books", "Bücher"). The
+  Demo Book shows authors and users what Blyss can do: each aspect and each
+  component has a doc of its own, with a live demonstration, its code, a
+  short how-to and a link to the documentation, in seven chapters on
+  writing, rich texts, components, languages, agentic co-authoring, the
+  look and the reach of a website. Its images are in
+  `static/assets/img/demo/`. Replace or delete the book in your website.
 - **Starter texts**: the starter's texts and the README follow the
   editorial rules of `AGENTS.md`: British spelling, brands without mixed
   case, such as Github and Myst, straight quotation marks, German pair or

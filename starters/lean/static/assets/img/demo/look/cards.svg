@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150">
+<title>Three cards side by side under a heading, each with a title, a list and, in one, a callout</title>
+<rect x="2" y="2" width="236" height="146" rx="6" fill="#dde3e7"/>
+<rect x="12" y="12" width="56" height="10" fill="#1a2b33"/>
+<g fill="#fafafa" stroke="#e5e7eb"><rect x="12" y="32" width="68" height="106" rx="5"/><rect x="86" y="32" width="68" height="106" rx="5"/><rect x="160" y="32" width="68" height="106" rx="5"/></g>
+<g fill="#005180"><rect x="18" y="39" width="44" height="6" rx="2"/><rect x="92" y="39" width="36" height="6" rx="2"/><rect x="166" y="39" width="50" height="6" rx="2"/></g>
+<g fill="#7d8e98"><circle cx="21" cy="56" r="1.8"/><circle cx="21" cy="66" r="1.8"/><circle cx="21" cy="76" r="1.8"/><circle cx="21" cy="86" r="1.8"/><circle cx="95" cy="56" r="1.8"/><circle cx="95" cy="66" r="1.8"/><circle cx="95" cy="76" r="1.8"/></g>
+<g fill="#c9d3d9"><rect x="26" y="54" width="48" height="4" rx="2"/><rect x="26" y="64" width="40" height="4" rx="2"/><rect x="26" y="74" width="46" height="4" rx="2"/><rect x="26" y="84" width="30" height="4" rx="2"/><rect x="100" y="54" width="46" height="4" rx="2"/><rect x="100" y="64" width="48" height="4" rx="2"/><rect x="100" y="74" width="34" height="4" rx="2"/></g>
+<rect x="166" y="52" width="56" height="40" rx="3" fill="#fff4dd"/>
+<rect x="166" y="52" width="3" height="40" fill="#f5b83d"/>
+<g fill="#c9d3d9"><rect x="174" y="60" width="42" height="4" rx="2"/><rect x="174" y="70" width="36" height="4" rx="2"/><rect x="174" y="80" width="40" height="4" rx="2"/><rect x="166" y="100" width="56" height="4" rx="2"/><rect x="166" y="110" width="40" height="4" rx="2"/></g>
+</svg>

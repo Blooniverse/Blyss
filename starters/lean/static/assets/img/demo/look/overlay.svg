@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170">
+<title>The overlay closed, as a bar with a button at the bottom of the window, and opened, as a panel with a component and cards</title>
+<rect x="3" y="3" width="140" height="164" rx="4" fill="#fff" stroke="#a3d7f5" stroke-width="4"/>
+<rect x="20" y="16" width="70" height="8" rx="2" fill="#005180"/>
+<g fill="#c9d3d9"><rect x="20" y="34" width="104" height="4" rx="2"/><rect x="20" y="44" width="96" height="4" rx="2"/><rect x="20" y="54" width="104" height="4" rx="2"/><rect x="20" y="64" width="60" height="4" rx="2"/><rect x="20" y="80" width="100" height="4" rx="2"/><rect x="20" y="90" width="104" height="4" rx="2"/><rect x="20" y="100" width="80" height="4" rx="2"/><rect x="20" y="116" width="104" height="4" rx="2"/><rect x="20" y="126" width="70" height="4" rx="2"/></g>
+<rect x="5" y="146" width="136" height="19" fill="#dde3e7" opacity=".9"/>
+<rect x="104" y="150" width="32" height="11" rx="3" fill="#222"/>
+<path fill="#f5b83d" d="M152 78h12v-8l14 15-14 15v-8h-12z"/>
+<rect x="177" y="3" width="140" height="164" rx="4" fill="#fff" stroke="#a3d7f5" stroke-width="4"/>
+<rect x="194" y="16" width="70" height="8" rx="2" fill="#005180"/>
+<g fill="#c9d3d9"><rect x="194" y="34" width="104" height="4" rx="2"/></g>
+<rect x="179" y="40" width="136" height="125" fill="#dde3e7"/>
+<path stroke="#c9d3d9" d="M179 40h136"/>
+<rect x="278" y="45" width="32" height="11" rx="3" fill="#222"/>
+<rect x="210" y="64" width="72" height="6" rx="3" fill="#a3d7f5"/>
+<circle cx="258" cy="67" r="6" fill="#005180"/>
+<rect x="223" y="80" width="46" height="8" fill="#1a2b33"/>
+<g fill="#fafafa" stroke="#e5e7eb"><rect x="186" y="96" width="38" height="60" rx="3"/><rect x="228" y="96" width="38" height="60" rx="3"/><rect x="270" y="96" width="38" height="60" rx="3"/></g>
+<g fill="#005180"><rect x="190" y="101" width="24" height="4" rx="2"/><rect x="232" y="101" width="20" height="4" rx="2"/><rect x="274" y="101" width="26" height="4" rx="2"/></g>
+<g fill="#c9d3d9"><rect x="190" y="111" width="30" height="3" rx="1.5"/><rect x="190" y="118" width="26" height="3" rx="1.5"/><rect x="232" y="111" width="30" height="3" rx="1.5"/><rect x="232" y="118" width="22" height="3" rx="1.5"/><rect x="274" y="111" width="30" height="3" rx="1.5"/><rect x="274" y="118" width="30" height="3" rx="1.5"/><rect x="274" y="125" width="16" height="3" rx="1.5"/></g>
+</svg>

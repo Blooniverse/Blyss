@@ -1,0 +1,67 @@
+---
+title: Mermaid-Diagramme
+description: Zeichnen Sie Flussdiagramme, Tortendiagramme und Zeitleisten aus wenigen Zeilen Text, mit Mermaid und auf Wunsch mit Titel.
+order: 4
+translationKey: demo-components-mermaid
+---
+
+Beschreiben Sie ein Diagramm in Worten, und die Seite zeichnet es: Mit Mermaid werden wenige Zeilen Text zu einem Flussdiagramm, einem Tortendiagramm oder einer Zeitleiste. Ändern Sie eine Zeile, und das Diagramm folgt, ganz ohne Zeichenprogramm.
+
+## So sieht es aus
+
+```mermaid
+flowchart LR
+  idea[Eine Idee] --> draft[Ein Entwurf]
+  draft --> review{Fertig?}
+  review -- ja --> publish[Veröffentlichen]
+  review -- noch nicht --> draft
+```
+
+Ein Block namens `{{componentMermaid}}` gibt einem Diagramm einen eigenen Titel und eigene Einstellungen, hier das Theme `forest`:
+
+```{{componentMermaid}}
+---
+title: So verbringen wir einen Sonntag
+theme: forest
+---
+pie
+  "Ausschlafen" : 3
+  "Ein Spaziergang am See" : 2
+  "Kochen" : 2
+  "Lesen" : 4
+```
+
+## Der Code
+
+````markdown
+```mermaid
+flowchart LR
+  idea[Eine Idee] --> draft[Ein Entwurf]
+  draft --> review{Fertig?}
+  review -- ja --> publish[Veröffentlichen]
+  review -- noch nicht --> draft
+```
+
+```{{componentMermaid}}
+---
+title: So verbringen wir einen Sonntag
+theme: forest
+---
+pie
+  "Ausschlafen" : 3
+  "Ein Spaziergang am See" : 2
+  "Kochen" : 2
+  "Lesen" : 4
+```
+````
+
+## So geht's
+
+- Schreiben Sie das Diagramm in einen Codeblock in der Sprache `mermaid`; die [Dokumentation von Mermaid](https://mermaid.js.org/) nennt alle Diagrammarten.
+- Für einen eigenen Titel oder ein eigenes Theme nennen Sie den Block `{{componentMermaid}}` und setzen `title` und `theme` zwischen zwei Zeilen `---` über den Code.
+- Der Browser zeichnet ein Diagramm, sobald es in die Nähe des Fensters kommt; bis dahin und ohne Javascript ist der Code zu sehen.
+- Mermaid kommt standardmäßig aus einem Content Delivery Network; Sie können die [Diagrammbibliotheken auch selbst hosten](/de/books/blyss/komponenten/#diagramme-und-eigenes-hosting).
+
+## Mehr erfahren
+
+- [Diagramme in der Dokumentation](/de/books/blyss/verfassen/markdown-wuerze/#diagramme)

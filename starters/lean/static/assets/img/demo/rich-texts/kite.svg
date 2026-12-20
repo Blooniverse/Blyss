@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+<title>A kite above blue hills</title>
+<rect width="300" height="200" fill="#a3d7f5"/>
+<path fill="#005180" d="M0 172q80-34 150-6t150-8v42H0z"/>
+<path fill="#f5b83d" d="M196 22 236 66 196 128 156 66z"/>
+<path fill="#0d1f26" d="M196 22v106L156 66z" opacity=".25"/>
+<path fill="none" stroke="#0d1f26" stroke-width="2" d="M196 128q-10 20-34 26t-50 40"/>
+<path fill="#fff" d="m168 150 8 4-6 6zM136 168l8 2-4 7z"/>
+</svg>
