@@ -152,7 +152,7 @@ Was ein Verweis zeigt, hängt von seinem Element ab:
 Ein Link mit Text behält ihn. In diesem Text steht `{number}` für die Nummer seines Elements und `{name}` für dessen Namen, außer in Code:
 
 - `[Abb. {number}](#abb-ringe)` ergibt [Abb. {number}](#abb-ringe), und `[Formel {number}](#gl-flaeche)` ergibt [Formel {number}](#gl-flaeche).
-- `[der Abschnitt „{name}“](#verweise)` ergibt [der Abschnitt "{name}"](#verweise).
+- `[der Abschnitt "{name}"](#verweise)` ergibt [der Abschnitt "{name}"](#verweise).
 
 Auch drei Rollen von Myst schreiben einen Verweis, jeweils vor dem Label in Backticks oder vor einem Text und dem Label in spitzen Klammern:
 
