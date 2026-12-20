@@ -116,10 +116,13 @@
   `home.html` and `book.html`, renders the archive of the posts, the tag
   index and the pages of each tag; without it, they keep `page.html`. The
   starter's `list.html` puts the list directly into `<main>`, without an
-  `<article>` around it, since a list is no article of its own. To give a
-  website the template, copy the starter's `templates/list.html` and the
-  rule `:is(article, body[data-kind="list"] main) > header` of its
-  `static/assets/css/main.css`.
+  `<article>` around it, since a list is no article of its own. With
+  `alignOther: "centerLeft"`, the starter centers the heading of a list over
+  the cards beside the index, and that of the tag index in the same place.
+  To give a website the template, copy the starter's `templates/list.html` and the
+  rules of its `static/assets/css/main.css` on
+  `:is(article, body[data-kind="list"] main) > header` and on
+  `body[data-kind="list"][data-align="centerLeft"] main > header`.
 - **Lists in JSON-LD**: the `CollectionPage` of the archive, of the tag
   index and of the page of each tag has an `ItemList` as its `mainEntity`,
   which lists the posts that the page shows, newest first and numbered

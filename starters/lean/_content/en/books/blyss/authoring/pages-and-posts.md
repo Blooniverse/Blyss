@@ -80,6 +80,7 @@ Posts may have tags as `tags: [Blyss, Markdown]`, a comma-separated value or a Y
 - Archives and tag pages are ordered newest first and paginated by `pagination.pageSize`, with later pages at `page/2/` and so on.
 - Each page of such a list shows its posts as cards: the title, the date, the `description` as the teaser, the tags and a "Read more" link. A post without a description has a card without a teaser.
 - Beside the cards, an index lists every post of the list, folded by year, with every year closed until a reader opens it. It needs no pager of its own.
+- With `alignOther: "centerLeft"`, the starter centers the heading of a list over its cards rather than over the cards and the index, and that of the tag index in the same place.
 - The starter's `static/assets/js/post-stream.js` continues the cards as one scrolls: when the pager comes into view, it adds the cards of the next page, twice in a row, and then one more page at each click on "Older posts". Without Javascript, the pager leads from page to page. The labels `readMore`, `allPosts`, `undated` (the group of the posts without a date) and `loadingPosts` translate the texts of the lists.
 - URL collisions stop the build.
 
