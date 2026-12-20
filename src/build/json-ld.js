@@ -75,6 +75,20 @@ export function createJsonLd({ site, record, contributions = [], trail = [] }) {
   }
 
   const page = graph[2];
+  // A list is a CollectionPage whose main entity is the list of the pages that it shows, each by its URL, as in a
+  // BreadcrumbList: the nodes of those pages are in their own graphs.
+  if (record.itemList?.items.length) {
+    const { order, start, items } = record.itemList;
+    page.mainEntity = { "@id": `${canonicalUrl}#itemlist` };
+    graph.push({
+      "@type": "ItemList",
+      "@id": `${canonicalUrl}#itemlist`,
+      itemListOrder: `https://schema.org/ItemListOrder${order}`,
+      itemListElement: items.map((item, index) => ({
+        "@type": "ListItem", position: start + index + 1, name: item.name, item: urlOf(item)
+      }))
+    });
+  }
   // Posts and docs are articles: they have a headline, an author, who is the publisher of the website, and dates, and
   // they are the main entity of their page.
   if (record.type === "post" || record.type === "book") {

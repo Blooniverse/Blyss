@@ -1467,6 +1467,24 @@ describe("a site with several tagged posts", () => {
     for (const path of ["en/posts", "en/tags", "de/tags"]) assert.equal(await crumbs(path), undefined, path);
   });
 
+  test("makes the posts or the tags that a list shows the ItemList that is its main entity", async () => {
+    const itemList = async path => {
+      const graph = JSON.parse((await page(path)).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+      const list = graph.find(node => node["@type"] === "ItemList");
+      assert.deepEqual(graph[2].mainEntity, { "@id": `https://example.com/${path}/#itemlist` }, path);
+      assert.equal(list["@id"], `https://example.com/${path}/#itemlist`, path);
+      return [list.itemListOrder, list.itemListElement.map(item => `${item.position} ${item.item}`)];
+    };
+    const posts = (start, slugs, language = "en") => slugs.map((slug, index) => `${start + index} https://example.com/${language}/posts/${slug}/`);
+    // A further page of a list goes on counting from the pages before it.
+    for (const [path, start] of [["en/posts", 1], ["en/posts/page/2", 3], ["en/tags/blyss/page/2", 3], ["de/posts", 1]]) {
+      assert.deepEqual(await itemList(path), ["https://schema.org/ItemListOrderDescending", posts(start, await cardSlugs(path), path.slice(0, 2))]);
+    }
+    const tags = [...(await main("en/tags")).matchAll(/<a href="([^"]+)">/g)].map((match, index) => `${index + 1} https://example.com${match[1]}`);
+    assert.ok(tags.length > 1);
+    assert.deepEqual(await itemList("en/tags"), ["https://schema.org/ItemListOrderAscending", tags]);
+  });
+
   test("escapes JSON-LD so that content cannot close its script element", async () => {
     const html = await page("en/posts/newest");
     assert.equal(html.match(/<\/script/gi).length, 4, "the scripts of the menus of the top bar, of the post stream and of the overlay's slider, and JSON-LD");

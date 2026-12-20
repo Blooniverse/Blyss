@@ -110,6 +110,8 @@ function pageSizeOf(config) {
 // Creates the post archive, the tag index and one page per tag for every language with content.
 // Tag pages share a translationKey across languages when their slugs match.
 // Like Hugo, long post lists are split into pages: the first keeps the list's URL, later ones add /page/<n>/.
+// The itemList of a list names what its page shows, for its JSON-LD (see json-ld.js): the posts, newest first, which
+// keep their positions in the whole list across its pages, or the tags in alphabetical order.
 // The parent of a list or a post is the list above it, which its trail follows (see trailOf): the archive is above
 // its posts, the tags are above the page of each tag, and the first page of a list is above its further pages.
 export function createListRecords(config, records, locate) {
@@ -132,6 +134,7 @@ export function createListRecords(config, records, locate) {
         pages.push({ list, posts: posts.slice(start, start + pageSize) });
       }
       pages.forEach(({ list, posts: listed }, index) => {
+        list.itemList = { order: "Descending", start: index * pageSize, items: listed.map(post => ({ name: titleOf(post), url: post.url })) };
         list.html = renderPostListPage(listed, posts, labels, renderPager(labels, pages[index - 1]?.list.url, pages[index + 1]?.list.url));
       });
       return pages[0].list;
@@ -153,6 +156,7 @@ export function createListRecords(config, records, locate) {
     const archive = addPostLists([languageKey, "posts"], labels.posts, postsKey, posts);
     for (const post of posts) post.parent = archive;
     const tagIndex = addList([languageKey, "tags"], labels.tags, tagsKey, renderTagCloud(sortedTags));
+    tagIndex.itemList = { order: "Ascending", start: 0, items: sortedTags.map(({ name, url }) => ({ name, url })) };
     for (const tag of sortedTags) {
       addPostLists([languageKey, "tags", tag.slug], `${labels.tag}: ${tag.name}`, tagKey(tag.slug), tag.posts, tagIndex);
     }

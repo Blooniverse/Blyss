@@ -120,6 +120,11 @@
   website the template, copy the starter's `templates/list.html` and the
   rule `:is(article, body[data-kind="list"] main) > header` of its
   `static/assets/css/main.css`.
+- **Lists in JSON-LD**: the `CollectionPage` of the archive, of the tag
+  index and of the page of each tag has an `ItemList` as its `mainEntity`,
+  which lists the posts that the page shows, newest first and numbered
+  across the pages of the list, or the tags in alphabetical order, each with
+  its URL.
 
 ### Changes
 
