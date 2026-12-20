@@ -3322,7 +3322,7 @@ describe("invalid configuration", () => {
   // Each value would delete the website or one of its sources if Blyss accepted it.
   for (const [value, requirement] of [[".", "a subdirectory of SITE"], ["..", "a subdirectory of SITE"],
     ["_content", "separate from directories.content"], ["static/assets", "separate from directories.static"],
-    ["dist/.blyss.deleting", "named other than .blyss.deleting, to which a build moves the previous output"]]) {
+    ["dist/.Blyss.Deleting", "named other than .blyss.deleting, to which a build moves the previous output"]]) {
     test(`refuses directories.public "${value}" without deleting anything`, async () => {
       const files = await listFiles(join(sandbox, "unsafe"));
       const message = `Cannot use directories.public "${value}": every build deletes it, so it must be ` +
@@ -3341,12 +3341,14 @@ describe("invalid configuration", () => {
 
   test("refuses a source in the directory to which a build moves the previous output, without deleting anything", async () => {
     const files = await listFiles(join(sandbox, "unsafe"));
-    await withConfig('static: "static"', 'static: ".blyss.deleting"', async () => {
-      const result = run(["build"], site);
-      assert.equal(result.status, 1);
-      assert.equal(result.stderr, 'Cannot use directories.static ".blyss.deleting": every build deletes .blyss.deleting, beside ' +
-        "directories.public, so it must be outside it.\nUse another directory.\n");
-    });
+    for (const value of [".blyss.deleting", ".BLYSS.DELETING/assets"]) {
+      await withConfig('static: "static"', `static: "${value}"`, async () => {
+        const result = run(["build"], site);
+        assert.equal(result.status, 1);
+        assert.equal(result.stderr, `Cannot use directories.static "${value}": every build deletes .blyss.deleting, beside ` +
+          "directories.public, so it must be outside it.\nUse another directory.\n");
+      });
+    }
     assert.deepEqual(await listFiles(join(sandbox, "unsafe")), files);
   });
 
