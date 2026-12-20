@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 180" role="img">
+<title>A brief, a human's turn, an agent's checked turn, a review in the preview and a merge, with a loop back for changes</title>
+<defs>
+<marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+<path d="M0 0 10 5 0 10z" fill="#0d1f26"/>
+</marker>
+</defs>
+<rect width="480" height="180" rx="16" fill="#eef7fc"/>
+<circle cx="56" cy="84" r="34" fill="#a3d7f5"/>
+<rect x="42" y="65" width="28" height="38" rx="3" fill="#fff"/>
+<path d="M48 76h16M48 84h16M48 92h10" stroke="#005180" stroke-width="3" stroke-linecap="round"/>
+<circle cx="152" cy="84" r="34" fill="#005180"/>
+<circle cx="152" cy="74" r="9" fill="#fff"/>
+<path d="M134 104a18 16 0 0 1 36 0z" fill="#fff"/>
+<circle cx="248" cy="84" r="34" fill="#f5b83d"/>
+<path d="M248 72v-8" stroke="#fff" stroke-width="3"/>
+<circle cx="248" cy="63" r="3.5" fill="#fff"/>
+<rect x="232" y="72" width="32" height="26" rx="6" fill="#fff"/>
+<circle cx="242" cy="85" r="3.5" fill="#0d1f26"/>
+<circle cx="254" cy="85" r="3.5" fill="#0d1f26"/>
+<circle cx="272" cy="60" r="11" fill="#0d1f26"/>
+<path d="M266 60l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="84" r="34" fill="#a3d7f5"/>
+<rect x="322" y="67" width="44" height="34" rx="4" fill="#fff" stroke="#005180" stroke-width="3"/>
+<path d="M322 76h44" stroke="#005180" stroke-width="3"/>
+<path d="M331 89q13-12 26 0-13 12-26 0z" fill="#005180"/>
+<circle cx="344" cy="89" r="3.5" fill="#fff"/>
+<circle cx="440" cy="84" r="34" fill="#005180"/>
+<path d="M428 68v34M452 68c0 18-24 16-24 30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<circle cx="428" cy="66" r="5" fill="#f5b83d"/>
+<circle cx="452" cy="66" r="5" fill="#f5b83d"/>
+<circle cx="428" cy="104" r="5" fill="#f5b83d"/>
+<g stroke="#0d1f26" stroke-width="3">
+<path d="M92 84h20" marker-end="url(#tip)"/>
+<path d="M188 84h20" marker-end="url(#tip)"/>
+<path d="M284 84h20" marker-end="url(#tip)"/>
+<path d="M380 84h20" marker-end="url(#tip)"/>
+</g>
+<path d="M334 124Q296 164 260 126" fill="none" stroke="#005180" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#tip)"/>
+</svg>

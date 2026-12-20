@@ -1,12 +1,19 @@
 ---
 title: Demo Book
-description: A second book of the starter, on why to choose Blyss and how to make a website known.
+description: A tour of everything Blyss does for authors and readers, each feature shown live, with its code and a short how-to.
 translationKey: demo
 ---
 
-This book shows that a website can hold several books: the top bar lists them in a menu, and each has its own navigation, its own links to the previous and the next doc and its own feed. Its docs make the case for Blyss. Replace or delete it in your website: it lies in `_content/<language>/books/demo/`, and `books` in `blyss.config.js` names it.
+Welcome to the tour. Each doc of this book shows one thing that Blyss does for you: first the feature itself, live on the page, then the few lines of Markdown or settings behind it, then a short how-to. Where you want the full story, a link leads into the [Documentation](/en/books/blyss/).
+
+This book is itself a demonstration: a website can hold several books, which the top bar lists in a menu, and each has its own navigation, its own previous and next links and its own feed. Replace or delete it in your website: it lies in `_content/<language>/books/demo/`, and `books` in `blyss.config.js` names it.
 
 ## Chapters
 
-1. [Why Blyss](/en/books/demo/why-blyss/): a small tool, and a website in every language you write in.
-2. [Spreading the word](/en/books/demo/spreading-the-word/): how search engines find a Blyss website, and how to launch one.
+1. [Write with ease](/en/books/demo/writing/): pages, posts, books, drafts and a live preview, from the first word to the finished text.
+2. [Rich texts](/en/books/demo/rich-texts/): callouts, figures, formulae, footnotes and cross-references that number themselves.
+3. [Components](/en/books/demo/components/): galleries, sliders, diagrams, charts and a live Markdown editor, placed with one block.
+4. [Every language first](/en/books/demo/languages/): a website whose languages are equals, linked page by page.
+5. [Agentic co-authoring](/en/books/demo/agentic-co-authoring/): write with an AI agent in turns, each signed and dated.
+6. [Look and feel](/en/books/demo/look-and-feel/): the lean theme, its layout, the hero, the overlay and a theme of your own.
+7. [Reach your readers](/en/books/demo/reach/): search engines, feeds and any host, with privacy built in.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<title>A page and the graph of linked facts that it carries for search engines</title>
+<rect width="320" height="180" fill="#a3d7f5"/>
+<rect x="28" y="24" width="104" height="132" rx="6" fill="#fff"/>
+<rect x="42" y="40" width="64" height="10" rx="3" fill="#005180"/>
+<path fill="#0d1f26" opacity=".25" d="M42 62h76v6H42zm0 14h68v6H42zm0 14h76v6H42zm0 14h56v6H42zm0 14h72v6H42z"/>
+<path fill="none" stroke="#005180" stroke-width="4" stroke-linecap="round" d="M132 90h48"/>
+<g fill="none" stroke="#005180" stroke-width="3">
+<path d="M196 90 236 50M196 90l40 40M236 50l46 0M236 50l0 80M236 130l46 0M282 50l0 80"/>
+</g>
+<circle cx="196" cy="90" r="18" fill="#f5b83d"/>
+<circle cx="236" cy="50" r="13" fill="#005180"/>
+<circle cx="236" cy="130" r="13" fill="#005180"/>
+<circle cx="282" cy="50" r="11" fill="#fff"/>
+<circle cx="282" cy="130" r="11" fill="#fff"/>
+<circle cx="282" cy="90" r="8" fill="#0d1f26"/>
+<path fill="none" stroke="#0d1f26" stroke-width="3" d="M282 61v21m0 16v21"/>
+</svg>

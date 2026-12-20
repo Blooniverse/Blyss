@@ -1,0 +1,48 @@
+---
+title: Any editor you like
+description: Your website is plain Markdown files in folders, so you can write with the editor you already know.
+order: 11
+translationKey: demo-writing-editors
+---
+
+There is no special program to learn and no database to log in to. Every page, post and doc of a Blyss website is a plain Markdown file in a folder, so you can write with whatever editor you enjoy, and your texts stay yours, readable in any of them for years to come.
+
+## See it
+
+```{image} /assets/img/demo/writing/any-editor.svg
+:alt: A folder of text files, opened in three different editors
+:width: 60%
+:align: center
+```
+
+This very doc is the file `_content/en/books/demo/writing/any-editor.md`. Open it in a plain text editor, in a code editor or in a Markdown app, and you see the same text. Markdown apps such as [Marktext](https://marktext.me) and [Obsidian](https://obsidian.md) open such files directly; with Obsidian, the folder `_content/` can be your vault.
+
+Blyss's additions to Markdown, such as callouts and component blocks, are plain text as well: an editor that does not know them shows them as text or as code, and nothing gets lost.
+
+## The code
+
+The content of a website is a tree of folders, one per language and kind of text:
+
+````text
+_content/
+├── en/
+│   ├── pages/    about.md, privacy.md …
+│   ├── posts/    261219-one-apostrophe-six-shells.md …
+│   └── books/    blyss/, demo/
+└── de/
+    ├── pages/    about.md, datenschutz.md …
+    ├── posts/    261219-ein-apostroph-sechs-shells.md …
+    └── books/    blyss/, demo/
+````
+
+## How to
+
+1. Open the folder of your website, or just `_content/`, in your editor.
+2. Edit and save; with the [live preview](/en/books/demo/writing/live-preview/) running, your browser shows the change.
+3. Keep your website in Git to track every change, and to work on it from several computers or with others.
+4. Prefer to edit in the browser? Content management systems that edit Markdown files in a Git repository, such as [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/), can work on these files too; you set them up yourself, as Blyss brings no configuration for them.
+
+## Learn more
+
+- [Markdown and more](/en/books/blyss/markdown-and-more/) in the Documentation, on what Blyss reads in a Markdown file
+- [Website structure](/en/books/blyss/installation/#website-structure), the folders of a website

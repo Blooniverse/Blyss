@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<title>A folder of static files that travels to several web servers</title>
+<rect width="320" height="180" fill="#005180"/>
+<path fill="#f5b83d" d="M24 58a6 6 0 0 1 6-6h30l10 10h48a6 6 0 0 1 6 6v58a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6z"/>
+<rect x="40" y="76" width="22" height="28" rx="2" fill="#fff"/>
+<rect x="68" y="76" width="22" height="28" rx="2" fill="#fff"/>
+<rect x="96" y="76" width="16" height="28" rx="2" fill="#fff" opacity=".7"/>
+<g fill="none" stroke="#a3d7f5" stroke-width="4" stroke-linecap="round">
+<path d="M136 92 200 36M136 92h64M136 92l64 56"/>
+<path d="M190 32l10 4-4 10M190 82l10 10-10 10M190 152l10-4-4-10"/>
+</g>
+<g fill="#fff">
+<rect x="212" y="18" width="84" height="36" rx="5"/>
+<rect x="212" y="74" width="84" height="36" rx="5"/>
+<rect x="212" y="130" width="84" height="36" rx="5"/>
+</g>
+<g fill="#0d1f26">
+<rect x="222" y="30" width="44" height="12" rx="3"/>
+<rect x="222" y="86" width="44" height="12" rx="3"/>
+<rect x="222" y="142" width="44" height="12" rx="3"/>
+</g>
+<g fill="#f5b83d">
+<circle cx="282" cy="36" r="5"/>
+<circle cx="282" cy="92" r="5"/>
+<circle cx="282" cy="148" r="5"/>
+</g>
+</svg>

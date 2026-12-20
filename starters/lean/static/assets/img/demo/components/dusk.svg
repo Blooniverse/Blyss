@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img">
+<title>Dusk at the lake</title>
+<rect width="300" height="200" fill="#5b5f97"/>
+<rect y="96" width="300" height="44" fill="#d98b7a"/>
+<circle cx="70" cy="40" r="2.5" fill="#fff"/>
+<path fill="#3e3f6b" d="M0 140v-22q50-30 105-6t100-14 95 10v32z"/>
+<rect y="140" width="300" height="60" fill="#4c5285"/>
+<path fill="#d98b7a" opacity=".5" d="M20 152h80v3H20zm150 8h90v3h-90z"/>
+<path fill="#262744" d="M0 200v-34q50-16 100 0t60 34z"/>
+</svg>

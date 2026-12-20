@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img">
+<title>Noon at the lake</title>
+<rect width="300" height="200" fill="#5fb6ec"/>
+<circle cx="150" cy="38" r="22" fill="#ffe066"/>
+<path fill="#6fb35a" d="M0 140v-22q50-30 105-6t100-14 95 10v32z"/>
+<rect y="140" width="300" height="60" fill="#3a9bd5"/>
+<path fill="#fff" opacity=".6" d="M30 156h44v3H30zm110 18h70v3h-70z"/>
+<path fill="#3c7f3a" d="M300 200v-34q-50-16-100 0t-60 34z"/>
+</svg>

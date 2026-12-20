@@ -1,12 +1,19 @@
 ---
 title: Demo-Buch
-description: Ein zweites Buch des Starters über die Gründe für Blyss und darüber, wie eine Website bekannt wird.
+description: Ein Rundgang durch alles, was Blyss für Autorinnen, Autoren und Lesende tut, jede Funktion live gezeigt, mit Code und kurzer Anleitung.
 translationKey: demo
 ---
 
-Dieses Buch zeigt, dass eine Website mehrere Bücher haben kann: Die obere Leiste führt sie in einem Menü, und jedes hat seine eigene Navigation, seine eigenen Links zum vorigen und zum nächsten Dokument und seinen eigenen Feed. Seine Dokumente werben für Blyss. Ersetzen oder löschen Sie es in Ihrer Website: Es liegt in `_content/<Sprache>/books/demo/`, und `books` in `blyss.config.js` nennt es.
+Willkommen zum Rundgang. Jedes Dokument dieses Buchs zeigt eine Sache, die Blyss für Sie erledigt: zuerst die Funktion selbst, live auf der Seite, dann die wenigen Zeilen Markdown oder Einstellungen dahinter, dann eine kurze Anleitung. Wo Sie mehr wissen möchten, führt ein Link in die [Dokumentation](/de/books/blyss/).
+
+Dieses Buch ist selbst eine Vorführung: Eine Website kann mehrere Bücher haben, die die obere Leiste in einem Menü führt, und jedes hat seine eigene Navigation, seine eigenen Links zum vorigen und zum nächsten Dokument und seinen eigenen Feed. Ersetzen oder löschen Sie es in Ihrer Website: Es liegt in `_content/<Sprache>/books/demo/`, und `books` in `blyss.config.js` nennt es.
 
 ## Kapitel
 
-1. [Warum Blyss](/de/books/demo/warum-blyss/): ein kleines Werkzeug und eine Website in jeder Sprache, in der Sie schreiben.
-2. [Weitersagen](/de/books/demo/weitersagen/): wie Suchmaschinen eine Blyss-Website finden, und wie Sie eine starten.
+1. [Leicht geschrieben](/de/books/demo/schreiben/): Seiten, Beiträge, Bücher, Entwürfe und eine Live-Vorschau, vom ersten Wort bis zum fertigen Text.
+2. [Reichhaltige Texte](/de/books/demo/reichhaltige-texte/): Hinweisboxen, Abbildungen, Formeln, Fußnoten und Querverweise, die sich selbst nummerieren.
+3. [Komponenten](/de/books/demo/komponenten/): Galerien, Schieberegler, Diagramme und ein Markdown-Editor zum Ausprobieren, eingefügt mit einem Block.
+4. [Jede Sprache zuerst](/de/books/demo/sprachen/): eine Website, deren Sprachen gleichberechtigt sind, Seite für Seite verknüpft.
+5. [Agentisches Co-Authoring](/de/books/demo/agentisches-co-authoring/): mit einem KI-Agenten im Wechsel schreiben, jeder Wechsel mit Namen und Datum.
+6. [Aussehen](/de/books/demo/aussehen/): das schlanke Theme, sein Layout, der Hero, das Overlay und ein Theme ganz nach Ihrem Geschmack.
+7. [Ihre Leserschaft erreichen](/de/books/demo/reichweite/): Suchmaschinen, Feeds und jeder Host, mit Datenschutz von Anfang an.

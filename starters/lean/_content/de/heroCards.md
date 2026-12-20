@@ -23,6 +23,7 @@ title: Warum Blyss
 - **Konfigurierbar**: Über blyss.config.js und das Markdown der Komponenten.
 - **Mehrsprachig**: EN/DE sind die Voreinstellung und lassen sich erweitern.
 - **KI-Optimierung (AIO) und SEO**: Semantischer Graph im Resource Description Framework (RDF), als JSON-LD, und eine klassische sitemap.xml.
+- **RSS-Feeds**: Really-Simple-Syndication-Feeds (RSS) der Beiträge jeder Sprache und der Dokumente jedes Buchs.
 
 #### Lokale Kontrolle und Sicherheit
 > [!IMPORTANT]

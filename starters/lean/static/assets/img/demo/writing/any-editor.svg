@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img">
+<title>A folder of text files, opened in three different editors</title>
+<rect width="300" height="200" fill="#f5b83d"/>
+<path fill="#005180" d="M110 120h28l8 8h44v52h-80z"/>
+<rect x="118" y="104" width="22" height="28" rx="2" fill="#fff"/>
+<rect x="144" y="100" width="22" height="28" rx="2" fill="#fff"/>
+<rect x="170" y="108" width="22" height="24" rx="2" fill="#fff"/>
+<path fill="#0d1f26" d="M110 136h80v44h-80z" opacity=".35"/>
+<path fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 6" d="M130 96 72 60M150 92V48M170 96l58-36"/>
+<rect x="20" y="16" width="76" height="50" rx="6" fill="#0d1f26"/>
+<rect x="112" y="8" width="76" height="44" rx="6" fill="#fff"/>
+<rect x="204" y="16" width="76" height="50" rx="6" fill="#a3d7f5"/>
+<path fill="none" stroke-width="4" stroke-linecap="round" d="M30 32h40M30 44h56M122 22h40M122 34h56M214 32h40M214 44h56" stroke="#f5b83d"/>
+</svg>

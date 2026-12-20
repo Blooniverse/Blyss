@@ -11,3 +11,14 @@ The terms of the website in each of its languages. Add a column for each further
 | draft | Entwurf | `draft: true` |
 | contribution | Beitrag im Wechsel | A turn of a human or an agent, `{contribution}` |
 | AI agent | KI-Agent | The label of an agent's contribution |
+| turn | Wechsel | One `{contribution}` of a human or an agent |
+| brief | Briefing | A task for an agent in `_authoring/briefs/` |
+| tag | Schlagwort | A `tags` entry of a post |
+| callout | Hinweisbox | `{note}`, `{tip}` and the other kinds |
+| figure | Abbildung | `{figure}` |
+| formula | Formel | LaTeX in `$…$` or `$$…$$` |
+| reference | Verweis | `{ref}`, `{numref}`, `{eq}` |
+| component | Komponente | A directory in `components/` |
+| card | Karte | A card of `heroCards.md` or `overlayCards.md` |
+| language switcher | Sprachwechsler | The language menu of the top bar |
+| live preview | Live-Vorschau | `npm run dev` |

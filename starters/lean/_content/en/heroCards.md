@@ -24,6 +24,7 @@ title: Why Blyss
 - **Configurable**: Via blyss.config.js and component Markdown.
 - **Multilingual**: EN/DE are defaults — they can be extended.
 - **AI optimisation (AIO) & SEO**: Semantic graph in the Resource Description Framework (RDF), as JSON-LD, plus a classic sitemap.xml.
+- **RSS feeds**: Really Simple Syndication (RSS) feeds of the posts of each language and of the docs of each book.
 
 #### Local control & cybersecurity
 > [!IMPORTANT]

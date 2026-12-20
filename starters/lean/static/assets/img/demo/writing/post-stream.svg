@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" role="img">
+<title>Cards of posts in a column, with more cards joining from below</title>
+<rect width="300" height="200" fill="#0d1f26"/>
+<g fill="#fff">
+<rect x="60" y="16" width="180" height="40" rx="6"/>
+<rect x="60" y="64" width="180" height="40" rx="6"/>
+<rect x="60" y="112" width="180" height="40" rx="6"/>
+</g>
+<g fill="#a3d7f5" opacity=".45">
+<rect x="60" y="160" width="180" height="40" rx="6"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-width="6">
+<path stroke="#005180" d="M74 30h90M74 78h70M74 126h100"/>
+<path stroke="#a3d7f5" d="M74 44h130M74 92h140M74 140h110"/>
+</g>
+<g fill="#f5b83d">
+<circle cx="222" cy="30" r="6"/>
+<circle cx="222" cy="78" r="6"/>
+<circle cx="222" cy="126" r="6"/>
+</g>
+<path fill="#f5b83d" d="M266 110h12v40h10l-16 20-16-20h10z"/>
+</svg>

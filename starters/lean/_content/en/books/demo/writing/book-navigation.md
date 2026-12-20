@@ -1,0 +1,64 @@
+---
+title: Book navigation
+description: The side navigation, "On this page" and the links to the previous and the next doc, all made from your folders and headings.
+order: 5
+translationKey: demo-writing-navigation
+---
+
+A long book needs good signposts. Blyss sets them up from what you write anyway, your folders and your headings, so your readers always know where they are and where to go next.
+
+## See it
+
+Look around this doc: everything that helps you find your way here was made by Blyss.
+
+### The side navigation
+
+On a wide screen, the navigation stays beside the text while you scroll; on a narrow one, it sits above it. It lists the start page of the book, then its chapters and docs, and highlights the doc you are reading.
+
+### On this page
+
+The box at the top of this doc lists its `##` headings, each with its `###` headings, such as this one. Each entry leads straight to its heading.
+
+### Previous and next
+
+At the bottom, two links lead to the previous and the next doc, in the order of the navigation, so a reader can go through the whole book from cover to cover.
+
+## The code
+
+A chapter, such as this one, is a folder with an `index.md` as its start page. The `order` in the front matter of each file sets its place:
+
+````text
+_content/en/books/demo/
+├── index.md             the start page of the book
+└── writing/             a chapter
+    ├── index.md         order: 1, the start page of the chapter
+    ├── books.md         order: 4
+    └── book-navigation.md   order: 5
+````
+
+````markdown
+---
+title: Book navigation
+description: The side navigation, "On this page" and the links to the previous and the next doc.
+order: 5
+translationKey: demo-writing-navigation
+---
+
+A long book needs good signposts.
+
+## See it
+
+### The side navigation
+````
+
+## How to
+
+1. Group the docs of a chapter in a folder, and give the folder an `index.md` with the title of the chapter.
+2. Number the docs with `order`, from `1`: lower numbers come first.
+3. Use `##` and `###` headings: they make up "On this page".
+4. Keep headings short, since "On this page" lists them.
+
+## Learn more
+
+- [Navigation](/en/books/blyss/authoring/books/navigation/) in the Documentation
+- [Adding a section](/en/books/blyss/authoring/books/docs/#adding-a-section), the folders of a book

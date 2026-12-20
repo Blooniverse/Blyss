@@ -1,0 +1,90 @@
+---
+title: Von Suchmaschinen und KI gefunden
+description: Jede Seite trägt strukturierte Daten nach Schema.org in einem Graphen, den Suchmaschinen und KI-Assistenten ohne Plugin lesen.
+order: 1
+translationKey: demo-reach-search-engines
+---
+
+Suchmaschinen und Assistenten auf Basis künstlicher Intelligenz (KI) verstehen eine Seite besser, wenn sie ihnen sagt, was sie ist. Blyss schreibt diese Beschreibung für Sie in jede Seite: welche Art Text sie enthält, wer sie veröffentlicht, zu welcher Website und welchem Buch sie gehört und auf welchem Weg man zu ihr gelangt.
+
+## So sieht es aus
+
+Dieses Dokument selbst trägt Schema.org-JSON-LD, einen kleinen Graphen von Angaben in einem `<script>`-Element seines HTML, den Besuchende nicht sehen. Ein Auszug daraus, ohne den Publisher, die Website und die Startseiten oberhalb des Dokuments:
+
+```json
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#webpage",
+      "url": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/",
+      "name": "Von Suchmaschinen und KI gefunden",
+      "description": "Jede Seite trägt strukturierte Daten nach Schema.org in einem Graphen, den Suchmaschinen und KI-Assistenten ohne Plugin lesen.",
+      "inLanguage": "de",
+      "isPartOf": { "@id": "https://example.com/de/books/demo/reichweite/#webpage" },
+      "publisher": { "@id": "https://example.com/#publisher" },
+      "headline": "Von Suchmaschinen und KI gefunden",
+      "author": { "@id": "https://example.com/#publisher" },
+      "mainEntityOfPage": { "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#webpage" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Demo-Buch", "item": "https://example.com/de/books/demo/" },
+        { "@type": "ListItem", "position": 2, "name": "Ihre Leserschaft erreichen", "item": "https://example.com/de/books/demo/reichweite/" },
+        { "@type": "ListItem", "position": 3, "name": "Von Suchmaschinen und KI gefunden", "item": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/" }
+      ]
+    }
+  ]
+}
+```
+
+Jede Art von Seite erhält den passenden Typ:
+
+- Ein Beitrag ist ein `BlogPosting`, mit seinen Daten und Schlagwörtern.
+- Ein Dokument ist ein `TechArticle`, Teil der Startseiten seines Kapitels und seines Buchs.
+- Das Archiv, die Schlagwörter und die Seite eines Schlagworts sind jeweils eine `CollectionPage` mit der Liste dessen, was sie zeigen.
+- Jede andere Seite ist eine `WebPage`.
+
+Den ganzen Graphen sehen Sie im Quelltext dieser Seite: Suchen Sie dort nach `application/ld+json`.
+
+## Der Code
+
+Der Graph entsteht aus dem Front Matter und aus `blyss.config.js`, die Sie ohnehin schreiben. Das Front Matter dieses Dokuments:
+
+```yaml
+---
+title: Von Suchmaschinen und KI gefunden
+description: Jede Seite trägt strukturierte Daten nach Schema.org in einem Graphen, den Suchmaschinen und KI-Assistenten ohne Plugin lesen.
+order: 1
+translationKey: demo-reach-search-engines
+---
+```
+
+Dazu die Website und ihr Publisher in `blyss.config.js`:
+
+```js
+site: {
+  name: "My Website",
+  baseUrl: "https://example.com",
+  publisher: {
+    type: "Organization", // oder "Person"
+    name: "Example Publisher",
+    url: "https://example.com"
+  },
+  // …
+},
+```
+
+## So geht's
+
+1. Setzen Sie `site.name`, `site.baseUrl` und `site.publisher` in `blyss.config.js` auf Ihre tatsächlichen Werte.
+2. Geben Sie jeder Seite einen `title` und eine `description`: Sie werden zu ihrem Namen und ihrer Beschreibung im Graphen.
+3. Datieren Sie Ihre Beiträge mit `datePublished` und nach einer späteren Änderung mit `dateModified`.
+4. Erstellen Sie die Website und prüfen Sie eine Seite mit einem Validator für strukturierte Daten, etwa dem von Schema.org.
+
+## Mehr erfahren
+
+- [Veröffentlichung: Vor der Veröffentlichung](/de/books/blyss/bereitstellung/#vor-der-veröffentlichung)

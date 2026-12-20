@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 130">
+<title>The top bar: logo, links with the current one marked, the open menu of the books, an icon link, a search field and the language switcher</title>
+<rect x="2" y="2" width="316" height="126" rx="4" fill="#fff" stroke="#a3d7f5" stroke-width="4"/>
+<path stroke="#e5e7eb" stroke-width="1.5" d="M4 34h312"/>
+<rect x="12" y="12" width="30" height="12" rx="3" fill="#005180"/>
+<g fill="#7d8e98"><rect x="54" y="16" width="20" height="4" rx="2"/><rect x="82" y="16" width="18" height="4" rx="2"/><rect x="154" y="16" width="18" height="4" rx="2"/></g>
+<rect x="108" y="15" width="24" height="6" rx="2" fill="#005180"/>
+<path fill="#005180" d="M136 16h7l-3.5 4z"/>
+<circle cx="184" cy="18" r="6" fill="#0d1f26"/>
+<circle cx="184" cy="18" r="2.5" fill="#fff"/>
+<rect x="218" y="12" width="56" height="12" rx="4" fill="#fff" stroke="#a3d7f5" stroke-width="1.5"/>
+<rect x="282" y="16" width="26" height="4" rx="2" fill="#7d8e98"/>
+<rect x="104" y="30" width="86" height="46" rx="6" fill="#fff" stroke="#e5e7eb"/>
+<rect x="114" y="42" width="56" height="5" rx="2.5" fill="#005180"/>
+<rect x="114" y="58" width="44" height="5" rx="2.5" fill="#7d8e98"/>
+<g fill="#c9d3d9"><rect x="40" y="94" width="240" height="5" rx="2.5"/><rect x="40" y="106" width="200" height="5" rx="2.5"/></g>
+</svg>

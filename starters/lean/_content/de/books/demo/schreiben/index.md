@@ -1,0 +1,28 @@
+---
+title: Leicht geschrieben
+description: Seiten, Beiträge, Bücher, Entwürfe und eine Live-Vorschau, alles vom ersten Wort bis zum fertigen Text.
+order: 1
+translationKey: demo-writing
+---
+
+Mit Blyss schreiben Sie einfache Textdateien und erhalten eine ganze Website: Seiten, die bleiben, Beiträge mit Datum und Schlagwörtern und Bücher wie dieses. Jede Änderung sehen Sie im Browser, sobald Sie speichern, und ein einziger Befehl prüft alles, bevor es online geht.
+
+```{image} /assets/img/demo/writing/writing.svg
+:alt: Ein beschriebenes Blatt neben einem Bleistift
+:width: 50%
+:align: center
+```
+
+## In diesem Kapitel
+
+1. [Seiten](/de/books/demo/schreiben/seiten/): bleibende Seiten wie "Über uns", jede unter einer klaren Adresse.
+2. [Beiträge](/de/books/demo/schreiben/beitraege/): Neuigkeiten und Geschichten mit Datum, die neuesten genau dort, wo Sie sie haben möchten.
+3. [Schlagwörter und Archiv](/de/books/demo/schreiben/schlagwoerter-und-archiv/): jeder Beitrag über sein Thema zu finden, in Listen, die von selbst weiterladen.
+4. [Bücher](/de/books/demo/schreiben/buecher/): so viele Bücher, wie Sie möchten, jedes mit eigener Navigation und eigenem Feed.
+5. [Navigation im Buch](/de/books/demo/schreiben/navigation-im-buch/): die Navigation am Rand, "Auf dieser Seite" und die Links zum vorigen und zum nächsten Dokument.
+6. [Markdown kopieren](/de/books/demo/schreiben/markdown-kopieren/): Ein Klick übergibt den Text eines Dokuments an Ihre Notizen oder einen KI-Assistenten.
+7. [Entwürfe](/de/books/demo/schreiben/entwuerfe/): in Ruhe schreiben; nichts geht online, bevor Sie es wollen.
+8. [Live-Vorschau](/de/books/demo/schreiben/live-vorschau/): speichern, und der Browser zeigt die Änderung.
+9. [Ein neuer Text mit einem Befehl](/de/books/demo/schreiben/neu-mit-einem-befehl/): eine Seite, ein Beitrag oder ein Dokument, bereit zum Füllen.
+10. [Geprüft, bevor es online geht](/de/books/demo/schreiben/vor-dem-start-geprueft/): alle Probleme auf einmal, mit dem Weg zur Lösung.
+11. [Jeder Editor, den Sie mögen](/de/books/demo/schreiben/jeder-editor/): einfache Markdown-Dateien in Ordnern, darum passt Ihr Lieblingseditor.

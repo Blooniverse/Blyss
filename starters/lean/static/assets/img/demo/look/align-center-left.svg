@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150">
+<title>Centred column, left-aligned text: the text column stands in the middle, and its lines start on its left</title>
+<rect x="3" y="3" width="194" height="144" rx="4" fill="#fff" stroke="#a3d7f5" stroke-width="4"/>
+<rect x="40" y="14" width="120" height="122" fill="none" stroke="#f5b83d" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="45" y="20" width="80" height="10" rx="2" fill="#005180"/>
+<g fill="#c9d3d9"><rect x="45" y="42" width="110" height="5" rx="2.5"/><rect x="45" y="53" width="96" height="5" rx="2.5"/><rect x="45" y="64" width="108" height="5" rx="2.5"/><rect x="45" y="75" width="64" height="5" rx="2.5"/><rect x="45" y="92" width="104" height="5" rx="2.5"/><rect x="45" y="103" width="110" height="5" rx="2.5"/><rect x="45" y="114" width="50" height="5" rx="2.5"/></g>
+</svg>
