@@ -128,6 +128,10 @@
 
 ### Changes
 
+- **Starter books**: the starter has a second book, the Demo Book in
+  `_content/<language>/books/demo/`, with two chapters on Blyss, so that its
+  top bar shows the menu of the books, now titled by the new label `books`
+  ("Books", "Bücher"). Replace or delete the book in your website.
 - **Starter links**: the links of the top bar, of the footer, of the tag
   cloud and of the list pages, but the titles of the post cards, are no
   longer underlined; while hovered, they show their dotted underline barely,

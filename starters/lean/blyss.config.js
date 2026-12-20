@@ -55,6 +55,7 @@ export default {
           undated: "Undated",
           loadingPosts: "Loading older posts…",
           book: "Documentation",
+          books: "Books", // the button of the menu of the books in the top bar
           onThisPage: "On this page",
           copyMarkdown: "Copy Markdown",
           markdownCopied: "Markdown copied.",
@@ -106,6 +107,7 @@ export default {
           undated: "Ohne Datum",
           loadingPosts: "Ältere Beiträge werden geladen …",
           book: "Dokumentation",
+          books: "Bücher",
           onThisPage: "Auf dieser Seite",
           copyMarkdown: "Markdown kopieren",
           markdownCopied: "Markdown kopiert.",
@@ -145,7 +147,7 @@ export default {
   // and the next doc. books orders them, in the menu of the link "blyss:books" of mainNavigation and for blyss new doc,
   // which puts a doc into the first book unless --book names another: the books it names come first, in its order, the
   // others follow by name. _content/en/books/blyss/authoring/books/index.md tells more.
-  books: ["blyss"],
+  books: ["blyss", "demo"],
 
   // 4. Main navigation: the links of the top bar, in this order, which templates/document.html shows by the
   // placeholder mainNavigation. A translationKey links the page, the post, the doc or the list of that key in the
@@ -158,7 +160,7 @@ export default {
     { translationKey: "home", label: "home" },
     { translationKey: "blyss:posts", label: "posts" },
     { translationKey: "blyss:tags", label: "tags" },
-    { translationKey: "blyss:books", label: "book" },
+    { translationKey: "blyss:books", label: "books" },
     { translationKey: "about", label: "about" },
     { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/github.svg" } // CHANGE BEFORE PRODUCTION: your repository, or remove the link
   ],

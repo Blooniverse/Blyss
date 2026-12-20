@@ -33,7 +33,7 @@ Ungültige Einstellungen werden vor dem Löschen der bisherigen Ausgabe abgelehn
 mainNavigation: [
   { translationKey: "home", label: "home" },
   { translationKey: "blyss:posts", label: "posts" },
-  { translationKey: "blyss:books", label: "book" },
+  { translationKey: "blyss:books", label: "books" },
   { translationKey: "about" },
   { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/github.svg" }
 ],

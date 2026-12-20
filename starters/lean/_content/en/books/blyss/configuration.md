@@ -26,7 +26,7 @@ The starter's placeholder name, public URL, publisher and language descriptions 
 mainNavigation: [
   { translationKey: "home", label: "home" },
   { translationKey: "blyss:posts", label: "posts" },
-  { translationKey: "blyss:books", label: "book" },
+  { translationKey: "blyss:books", label: "books" },
   { translationKey: "about" },
   { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/github.svg" }
 ],
