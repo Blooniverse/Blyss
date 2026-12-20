@@ -4,11 +4,9 @@ link: https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md#writing
 level: warning
 ignorecase: true
 exceptions:
-  - prize
-  - prizes
-  - seize
-  - seized
-  - seizes
+  - Belize
+  - 'priz(?:e|es|ed|ing)'
+  - 'seiz(?:e|es|ed|ing)'
 swap:
   '(\w{2,})(?<![^a]s|a)iz(e|es|ed|ing|ation|ations|er|ers)': $1is$2
   '(ana|cata|para)lyz(e|es|ed|ing)': $1lys$2
