@@ -5,7 +5,7 @@ order: 2
 translationKey: blyss-authoring-books
 ---
 
-A book is the documentation of a website, such as this one. Its docs are the Markdown files in its directory of `_content/<language>/books/`, such as `_content/<language>/books/blyss/` for this one, published below `/<language>/books/blyss/`. Unlike pages and posts, docs are arranged in sections, and Blyss links them: by a navigation, by a table of contents in each doc and by links to the previous and the next doc. A website can have [several books](#several-books).
+A *book* is the documentation of a website, such as this one. Its *docs* are the Markdown files in its directory of `_content/<language>/books/`, such as `_content/<language>/books/blyss/` for this one, published below `/<language>/books/blyss/`. Unlike pages and posts, docs are arranged in sections, and Blyss links them: by a navigation, by a table of contents in each doc and by links to the previous and the next doc. A website can have [several books](#several-books).
 
 - [Docs](/en/books/blyss/authoring/books/docs/): add a doc or a section and place it among the others.
 - [Navigation](/en/books/blyss/authoring/books/navigation/): how Blyss links the docs and their headings.
@@ -22,7 +22,7 @@ A website can have more than one book, such as a user guide beside its developer
 books: ["blyss", "guide"],
 ```
 
-Each book needs its own start page, `index.md`, and has its own navigation and its own links to the previous and the next doc, which never lead into another book. In the JSON-LD, its docs are part of its start page, and their breadcrumbs start there. Otherwise all books are alike: their docs use `templates/book.html`, follow `overlay.showOn.book` and are described as TechArticle in the JSON-LD.
+Each book needs its own start page, `index.md`, and has its own navigation and its own links to the previous and the next doc, which never lead into another book. In the JSON-LD, its docs are part of its start page, and their breadcrumbs start there. Otherwise all books are alike: their docs use `templates/book.html`, follow `overlay.showOn.book` and are described as `TechArticle` in the JSON-LD.
 
 To add a book:
 

@@ -18,11 +18,11 @@ Dokumente haben das [Front Matter der Seiten](/de/books/blyss/verfassen/seiten-u
 - `translationKey` verknüpft seine Übersetzungen, wie auf jeder Seite.
 - `draft: true` lässt das Dokument beim Build aus, wie eine Seite oder einen Beitrag; siehe [Entwürfe](/de/books/blyss/verfassen/seiten-und-beitraege/#entwürfe).
 
-Der Button **Markdown kopieren** des Starters kopiert den geschriebenen Text eines Dokuments und stellt dessen `title`, falls vorhanden, als Markdown-Überschrift voran. Front Matter und Navigation lässt er aus. Platzhalter für Komponenten bleiben wie geschrieben erhalten und werden nicht durch ihren dargestellten Inhalt ersetzt. Der kopierte Text ist Teil der veröffentlichten Seite und für ihre Besucher zugänglich. Das Kopieren benötigt HTTPS oder localhost und die Erlaubnis für die Zwischenablage.
+Der Button **Markdown kopieren** des Starters kopiert den geschriebenen Text eines Dokuments und stellt dessen `title`, falls vorhanden, als Markdown-Überschrift voran. Front Matter und Navigation lässt er aus. Platzhalter für Komponenten bleiben wie geschrieben erhalten und werden nicht durch ihren dargestellten Inhalt ersetzt. Der kopierte Text ist Teil der veröffentlichten Seite und für ihre Besucherinnen und Besucher zugänglich. Das Kopieren benötigt HTTPS oder localhost und die Erlaubnis für die Zwischenablage.
 
 ## Einen Abschnitt hinzufügen
 
-Ein Verzeichnis wie `_content/de/books/blyss/verfassen/` ist ein Abschnitt der Dokumentation. Seine `index.md` ist die Startseite des Abschnitts, und ihr Titel benennt den Abschnitt in der Navigation; das Feld `order` dieser Datei ordnet den Abschnitt ein. Ein Abschnitt kann weitere Abschnitte enthalten: Dieses Dokument liegt in `_content/de/books/blyss/verfassen/buecher/`. Blyss bricht mit einer Fehlermeldung ab, wenn einem Verzeichnis mit Dokumenten seine `index.md` fehlt oder wenn diese Startseite ein Entwurf ist, ein Dokument ihres Abschnitts aber nicht.
+Ein Verzeichnis wie `_content/de/books/blyss/verfassen/` ist ein *Abschnitt* der Dokumentation. Seine `index.md` ist die Startseite des Abschnitts, und ihr Titel benennt den Abschnitt in der Navigation; das Feld `order` dieser Datei ordnet den Abschnitt ein. Ein Abschnitt kann weitere Abschnitte enthalten: Dieses Dokument liegt in `_content/de/books/blyss/verfassen/buecher/`. Blyss bricht mit einer Fehlermeldung ab, wenn einem Verzeichnis mit Dokumenten seine `index.md` fehlt oder wenn diese Startseite ein Entwurf ist, ein Dokument ihres Abschnitts aber nicht.
 
 ## Dokumente übersetzen
 

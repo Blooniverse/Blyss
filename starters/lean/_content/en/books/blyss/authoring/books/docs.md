@@ -22,7 +22,7 @@ The starter's **Copy Markdown** button copies a doc's authored body, preceded by
 
 ## Adding a section
 
-A directory, such as `_content/en/books/blyss/authoring/`, is a section of the documentation. Its `index.md` is the start page of the section, and its title names the section in the navigation; the `order` of this file places the section. A section can hold further sections: this doc lies in `_content/en/books/blyss/authoring/books/`. Blyss stops with an error if a directory with docs lacks its `index.md`, or if that start page is a draft while a doc of its section is not.
+A directory, such as `_content/en/books/blyss/authoring/`, is a *section* of the documentation. Its `index.md` is the start page of the section, and its title names the section in the navigation; the `order` of this file places the section. A section can hold further sections: this doc lies in `_content/en/books/blyss/authoring/books/`. Blyss stops with an error if a directory with docs lacks its `index.md`, or if that start page is a draft while a doc of its section is not.
 
 ## Translating docs
 

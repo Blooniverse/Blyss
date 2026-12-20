@@ -76,9 +76,9 @@ Your text, in Markdown.
 
 ## Markdown
 
-Blyss reads GitHub Flavored Markdown with a few additions; the starter's book documents them in `_content/en/books/blyss/authoring/`:
+Blyss reads Github Flavored Markdown with a few additions; the starter's book documents them in `_content/en/books/blyss/authoring/`:
 
-- Callouts: `:::{note}` … `:::`, also `tip`, `warning`, `important`, `caution` and the other kinds of MyST, or `> [!NOTE]`.
+- Callouts: `:::{note}` … `:::`, also `tip`, `warning`, `important`, `caution` and the other kinds of Myst, or `> [!NOTE]`.
 - Images and figures: `:::{figure} /assets/img/name.jpg` with `:alt:` and a caption as the body. Files lie in `static/`, linked from `/`.
 - Formulas: `$…$` within a line, `$$…$$` on lines of their own.
 - Diagrams: code blocks in `mermaid`, `flowchart` or `vega-lite`.

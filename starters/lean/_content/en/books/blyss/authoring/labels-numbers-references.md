@@ -5,7 +5,7 @@ order: 6
 translationKey: blyss-labels-nbrs-refs
 ---
 
-A label names an element of a page, a post or a doc. Blyss numbers the figures and the formulae that have a label, as well as the footnotes: each kind on its own, in the order in which the page shows it, and from 1 on every page. A reference to a label then shows the number or the name of its element.
+A *label* names an element of a page, a post or a doc. Blyss numbers the figures and the formulae that have a label, as well as the footnotes: each kind on its own, in the order in which the page shows it, and from 1 on every page. A reference to a label then shows the number or the name of its element.
 
 
 
@@ -136,7 +136,7 @@ Blyss numbers the footnotes of a page in the order of their first references, wh
 (references)=
 ## References
 
-A reference is a link without a text to a label of its page. As in [MyST](https://mystmd.org/guide/cross-references), Blyss fills in what the label names, and keeps it right when the order of the page changes:
+A *reference* is a link without a text to a label of its page. As in [Myst](https://mystmd.org/guide/cross-references), Blyss fills in what the label names, and keeps it right when the order of the page changes:
 
 - `[](#fig-rings)` gives [](#fig-rings), and `[](#fig-views-b)` gives [](#fig-views-b), the second image of its figure.
 - `[](#eq-area)` gives [](#eq-area).
@@ -154,15 +154,15 @@ A link with a text keeps it. In that text, `{number}` stands for the number of i
 - `[Fig. {number}](#fig-rings)` gives [Fig. {number}](#fig-rings), and `[formula {number}](#eq-area)` gives [formula {number}](#eq-area).
 - `[the section "{name}"](#references)` gives [the section "{name}"](#references).
 
-Three roles of MyST write a reference as well, each before the label in backticks, or before a text and the label in angle brackets:
+Three roles of Myst write a reference as well, each before the label in backticks, or before a text and the label in angle brackets:
 
 - `` {ref}`fig-rings` `` gives {ref}`fig-rings`, and `` {eq}`eq-area` `` gives {eq}`eq-area`.
 - `` {numref}`Fig. %s <fig-rings>` `` gives {numref}`Fig. %s <fig-rings>`: `%s` stands for the number, like `{number}`.
 
-Blyss is stricter than MyST here:
+Blyss is stricter than Myst here:
 
 - **Missing label**: the build stops at a reference to a label that its page lacks. Label the element, or give the link a text.
-- **Missing number or name**: the build stops at a reference that asks for a number or a name that its element lacks. MyST shows "??" or the label then.
+- **Missing number or name**: the build stops at a reference that asks for a number or a name that its element lacks. Myst shows "??" or the label then.
 - **Other links**: only a reference shows a text without having one. Any other link without a text stops the build, also one to a label of another page, as in `[](/en/books/blyss/authoring/labels-numbers-references/#fig-rings)`. Write the text of such a link yourself, as numbers start anew on every page.
 
 

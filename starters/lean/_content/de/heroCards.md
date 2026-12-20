@@ -5,7 +5,7 @@ title: Warum Blyss
 #### Markdown++
 - **Datenvisualisierung**: Umfangreiche Diagramme – mit [Flowchart.js](https://flowchart.js.org/), [Mermaid](https://mermaid.js.org/) und sogar [Vega-Lite](https://vega.github.io/vega-lite/).
 - **Formeln**: LaTeX in Markdown wird zu MathML in HTML – mit [Temml.org](https://temml.org/).
-- **Hinweise und Abbildungen**: Hinweise, Bilder und Abbildungen als [MyST](https://mystmd.org/)-Direktiven sowie GitHub Alerts.
+- **Hinweise und Abbildungen**: Hinweise, Bilder und Abbildungen als [Myst](https://mystmd.org/)-Direktiven sowie Github Alerts.
 - **Labels, Nummern und Referenzen**: Nummerierte Abbildungen und Formeln sowie Referenzen, die ihren Text selbst ergänzen.
 - **Syntaxhervorhebung**: Unterstützt fast 200 Sprachen – mit [Highlight.js](https://highlightjs.org/).
 - **Aufgabenlisten**: `- [x]` und `- [ ]` als Checkboxen.
@@ -22,14 +22,14 @@ title: Warum Blyss
 - **Kombinierbar**: Markdown-Komponenten und ihre Fragmente lassen sich überall verwenden.
 - **Konfigurierbar**: Über blyss.config.js und das Markdown der Komponenten.
 - **Mehrsprachig**: EN/DE sind die Voreinstellung und lassen sich erweitern.
-- **AIO und SEO**: Semantischer RDF-Graph (in JSON-LD) und eine klassische sitemap.xml.
+- **KI-Optimierung (AIO) und SEO**: Semantischer Graph im Resource Description Framework (RDF), als JSON-LD, und eine klassische sitemap.xml.
 
 #### Lokale Kontrolle und Sicherheit
 > [!IMPORTANT]
-> - **Local-first**: Volle Kontrolle für Entwickler und Autoren. Ideal für Git-basierte Workflows.
+> - **Local-first**: Volle Kontrolle für alle, die entwickeln und schreiben. Ideal für Git-basierte Workflows.
 > - **Cybersicherheit**:
 >     - 0 (NULL) Abhängigkeiten im Node.js-Server!
->     - 3 (DREI) Abhängigkeiten in der SSG-Engine: `highlight.js`, `marked`, `temml` (und keine weiteren Abhängigkeiten)!
+>     - 3 (DREI) Abhängigkeiten in der Build-Engine: `highlight.js`, `marked`, `temml` (und keine weiteren Abhängigkeiten)!
 - **Bibliotheks-API**: `import { build, check, createContent } from "@blooniverse/blyss"`.
 - **Server**: Live-Vorschau und Checks. 
     - Änderungen werden live im Browser nachgeführt – automatisch.

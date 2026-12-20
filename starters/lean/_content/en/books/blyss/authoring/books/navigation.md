@@ -11,7 +11,7 @@ The navigation lists the start page of the documentation first, then its docs an
 
 ## Headings
 
-Each heading of a doc gets an id from its text, as on GitHub: this one is `#headings`. A [label](/en/books/blyss/authoring/labels-numbers-references/#labels) above a heading gives it an id of your choice. The table of contents at the top lists the second-level headings, each with its third-level headings.
+Each heading of a doc gets an id from its text, as on Github: this one is `#headings`. A [label](/en/books/blyss/authoring/labels-numbers-references/#labels) above a heading gives it an id of your choice. The table of contents at the top lists the second-level headings, each with its third-level headings.
 
 ### Tips
 
@@ -20,4 +20,4 @@ Each heading of a doc gets an id from its text, as on GitHub: this one is `#head
 
 ## Templates
 
-`templates/book.html` arranges the docs: the navigation, the title, the table of contents, the text and the links to the previous and the next doc. Its placeholders are named bookNavigation, bookToc and bookPager, each in double curly braces. Without this template, docs use `templates/page.html`.
+`templates/book.html` arranges the docs: the navigation, the title, the table of contents, the text and the links to the previous and the next doc. Its placeholders are named `bookNavigation`, `bookToc` and `bookPager`, each in double curly braces. Without this template, docs use `templates/page.html`.

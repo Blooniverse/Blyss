@@ -5,13 +5,13 @@ order: 5
 translationKey: blyss-agentic-co-authoring
 ---
 
-A text that a human and an AI agent write together shows who wrote what: each turn is a `{contribution}`, attributed to its author and dated.
+A text that a human and an AI agent write together shows who wrote what: each *turn* is a `{contribution}`, attributed to its author and dated.
 
 
 
 ## Turns of humans and agents
 
-`{contribution}` is a directive of Blyss's own, in the form of the [directives](/en/books/blyss/authoring/markdown-spice/#directives) of MyST:
+`{contribution}` is a directive of Blyss's own, in the form of the [directives](/en/books/blyss/authoring/markdown-spice/#directives) of Myst:
 
 ````markdown
 :::{contribution}
@@ -55,7 +55,7 @@ One that keeps each language in Markdown files of its own.
 The starter prepares a website for writing with agents, with files that Blyss neither reads nor publishes:
 
 - `AGENTS.md` tells an agent how to work on the website: to add its turns below the last one and never to change another, to keep a new page a [draft](/en/books/blyss/authoring/pages-and-posts/#drafts) and to finish once [`npx blyss check --json`](/en/books/blyss/installation/#commands) reports `"ok": true`.
-- `_authoring/` holds the material behind the pages: the style guide `style-guide.md`, the glossary `glossary.md` with the terms in every language, and in `briefs/` one brief per piece of content, the task that a human gives an agent.
+- `_authoring/` holds the material behind the pages: the style guide `style-guide.md`, the glossary `glossary.md` with the terms in every language, and in `briefs/` one *brief* per piece of content, the task that a human gives an agent.
 - `.github/workflows/ci-dev-check-content.yml` runs `blyss check` on every pull request, so that a turn that would break the build shows up there.
 
 A text then grows in turns:

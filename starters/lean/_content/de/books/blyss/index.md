@@ -21,7 +21,7 @@ Die Kapitel 1 und 2 richten sich an die Autorinnen und Autoren einer Website, di
 
 ## Über diese Dokumentation
 
-- **Gegenstand**: Blyss und sein Starter „lean“ in der Version, mit der diese Website angelegt wurde; das [Changelog](https://github.com/Blooniverse/Blyss/blob/main/CHANGELOG.md) nennt spätere Änderungen.
+- **Gegenstand**: Blyss und sein Starter "lean" in der Version, mit der diese Website angelegt wurde; das [Changelog](https://github.com/Blooniverse/Blyss/blob/main/CHANGELOG.md) nennt spätere Änderungen.
 - **Quelle**: die Markdown-Dateien in `_content/de/books/blyss/`. Das Buch gehört zum Starter, und Blyss erstellt es wie jede andere Seite: Passen Sie es für Ihre eigene Website an oder ersetzen Sie es.
 - **Sprachen**: Deutsch und [Englisch](/en/books/blyss/); der Sprachwechsler führt zur Übersetzung des aktuellen Dokuments.
 - **Lesen**: Die Navigation listet die Dokumente auf, das Inhaltsverzeichnis die Überschriften des aktuellen Dokuments, und die Links unter einem Dokument führen zum vorherigen und zum nächsten.

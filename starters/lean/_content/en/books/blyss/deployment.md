@@ -10,7 +10,7 @@ translationKey: blyss-deployment
 Before you publish a website:
 
 - Replace the values marked `CHANGE BEFORE PRODUCTION` in `blyss.config.js` and the `Sitemap:` URL in `static/robots.txt`. Set `site.baseUrl` to the public URL.
-- Replace the placeholder logo, favicon and gallery images and their localized descriptions.
+- Replace the placeholder logo, favicon and gallery images and their localised descriptions.
 - Decide whether to [host fonts](/en/books/blyss/templates/#top-bar-and-fonts) and [diagram libraries](/en/books/blyss/components/#host-diagram-libraries-yourself) locally instead of exposing visitors' IP addresses to external providers.
 
 For search engines, Blyss generates:
@@ -54,11 +54,11 @@ location = / { return 302 /en/; }
 error_page 404 /404.html;
 ```
 
-Firebase Hosting takes a `redirects` entry in its `firebase.json` and serves `404.html` by itself; AWS Amplify takes a redirect in its console, and Amazon CloudFront a CloudFront Function for `/`.
+Firebase Hosting takes a `redirects` entry in its `firebase.json` and serves `404.html` by itself; AWS Amplify takes a redirect in its console, and Amazon Cloudfront a Cloudfront Function for `/`.
 
 ### Below a path
 
-A website can lie below a path of its domain, as a GitHub Pages project site does at `https://user.github.io/repository/`. Set `site.baseUrl` to that URL, path included:
+A website can lie below a path of its domain, as a Github Pages project site does at `https://user.github.io/repository/`. Set `site.baseUrl` to that URL, path included:
 
 ```js
 baseUrl: "https://user.github.io/repository",
@@ -73,9 +73,9 @@ The content, the templates and the components stay as they are: write links and 
 - The starter's diagrams add the path to their libraries in `static/` themselves.
 - For Apache, upload `public/` into the directory of the path; `.htaccess` matches the path. Azure Static Web Apps, Netlify and Cloudflare Pages serve `public/` at the root of a domain of their own, behind a proxy that adds the path: their files match `/` and `/404.html` without it and redirect the browser to the path.
 
-### GitHub Pages
+### Github Pages
 
-GitHub Pages shows `404.html` for missing URLs, but cannot redirect `/`. Build in GitHub Actions and add a page that sends visitors to the default language. For a project site, set `site.baseUrl` as for a website [below a path](#below-a-path), and choose "GitHub Actions" as the source of Pages in the settings of the repository:
+Github Pages shows `404.html` for missing URLs, but cannot redirect `/`. Build in Github Actions and add a page that sends visitors to the default language. For a project site, set `site.baseUrl` as for a website [below a path](#below-a-path), and choose "Github Actions" as the source of Pages in the settings of the repository:
 
 ```yaml
 name: Deploy
@@ -112,7 +112,7 @@ jobs:
 
 With `"azureStaticWebApps"` in [`hosting`](#files-of-the-hosts), the build writes `staticwebapp.config.json`, which configures the redirect to the default language and the 404 response for Azure Static Web Apps.
 
-Azure's build service may not provide Node.js 24 or newer. Build in GitHub Actions and upload `public/` with `skip_app_build: true`:
+Azure's build service may not provide Node.js 24 or newer. Build in Github Actions and upload `public/` with `skip_app_build: true`:
 
 ```yaml
 name: Deploy
@@ -142,7 +142,7 @@ jobs:
 
 Use the deployment token secret created for your app. Commit the `package-lock.json` produced by `npm install` for `npm ci`.
 
-The starter has a workflow based on this example as `.github/workflows/cd-prod-deploy-azure-swa.yml.disabled`, with a preview environment for each same-repository pull request as well: to enable it, remove `.disabled` from its name, and delete a workflow that Azure committed for the app. It builds and deploys in separate jobs so that the build cannot access the deployment token; it deploys only the static website, not Azure Functions. Pull requests from forks are skipped because they lack deployment secrets and write permissions. A preview shows the newest commit of its pull request as it was pushed, not merged into `main`. Its runs take turns, and a run deploys only while its commit is still the newest of `main` or of its open pull request: a run that GitHub starts late, or an older run that you re-run, deploys nothing, so that it can neither roll the website back nor recreate the preview of a closed pull request. To restore an earlier version, revert the later commits on `main`.
+The starter has a workflow based on this example as `.github/workflows/cd-prod-deploy-azure-swa.yml.disabled`, with a preview environment for each same-repository pull request as well: to enable it, remove `.disabled` from its name, and delete a workflow that Azure committed for the app. It builds and deploys in separate jobs so that the build cannot access the deployment token; it deploys only the static website, not Azure Functions. Pull requests from forks are skipped because they lack deployment secrets and write permissions. A preview shows the newest commit of its pull request as it was pushed, not merged into `main`. Its runs take turns, and a run deploys only while its commit is still the newest of `main` or of its open pull request: a run that Github starts late, or an older run that you re-run, deploys nothing, so that it can neither roll the website back nor recreate the preview of a closed pull request. To restore an earlier version, revert the later commits on `main`.
 
 ### Shared web hosting
 
