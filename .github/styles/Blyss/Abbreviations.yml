@@ -1,11 +1,11 @@
 extends: conditional
-message: "Spell out '%s' where the text first uses it, as in 'static site generator (SSG)', unless every reader knows it."
+message: "Spell out '%s' where the text first uses it, followed by it in parentheses, as in 'Azure Static Web Apps (Azure SWA)', unless every reader knows it."
 link: https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md#writing
 level: warning
 ignorecase: false
 scope: [paragraph, list, table.cell]
 first: '\b([A-Z]{3,5})\b'
-second: '(?:\b\p{L}[\p{L}-]*\s+)+\(([A-Z]{3,5})\)'
+second: '(?:\b\p{L}[\p{L}-]*\s+)+\((?:\p{L}+\s+)*([A-Z]{3,5})\)'
 exceptions:
   - "NULL"
   - AGENTS
