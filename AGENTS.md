@@ -39,14 +39,14 @@ scripts/local-testing-package.sh [path/to/website]   # pack Blyss, then build we
 - Keep this repository engine-only: website content, static assets, templates and components belong in `starters/lean/`; the root `blyss.config.js` only previews the starter.
 - Keep authored content, static assets, source code, templates, and generated output separate; only a component in `components/<name>/` keeps its template, stylesheet and script together, while its texts stay in `_content/`.
 - Keep every component configurable per instance: a block in the Markdown of a page, post or doc gives a component a text and settings of its own, without a change to the component or to `blyss.config.js`.
-- Trust the authors: their HTML passes through unsanitized. Code that reads it handles valid HTML and common mistakes; HTML malformed on purpose is out of scope.
+- Trust the authors: their HTML passes through unsanitised. Code that reads it handles valid HTML and common mistakes; HTML malformed on purpose is out of scope.
 - Treat `public/` as disposable generated output.
 
 ### Languages
 
 - Preserve English and German language support.
 - Keep the engine open to any number of languages: take them, their order and the default language from `blyss.config.js`, never from hard-coded language keys.
-- Preserve clean localized URLs.
+- Preserve clean localised URLs.
 - Preserve translation relationships through `translationKey`.
 
 ### Output and server
@@ -74,7 +74,7 @@ scripts/local-testing-package.sh [path/to/website]   # pack Blyss, then build we
 
 For every code change (apart from small edits, for instance an SVG file revision or a README update):
 
-1. Run `node --check` on all JavaScript files, including the browser scripts of `starters/lean/`: `git ls-files -z --cached --others --exclude-standard '*.js' | xargs -0 -n1 node --check` (`--others` adds the new files that git does not track yet).
+1. Run `node --check` on all Javascript files, including the browser scripts of `starters/lean/`: `git ls-files -z --cached --others --exclude-standard '*.js' | xargs -0 -n1 node --check` (`--others` adds the new files that git does not track yet).
 
 2. Run `npm test` – it builds `starters/lean/` into `public/`, then its tests check the JSON-LD and its `@graph`, the English and German routes, the root 302 redirect, the 404 of a missing route, the order of recent posts by `datePublished`, that no template placeholders remain, and that `public/sitemap.xml` lists every page but the 404 pages.
 
@@ -90,7 +90,7 @@ CI tests the newest Node.js 24 and 26. To test the oldest supported version: `N=
 
 - Document a change that users notice in the starter's book, `starters/lean/_content/en/books/blyss/` and `de/books/blyss/`, in both languages alike, and in `README.md` where it covers the subject.
 - Add an entry to `CHANGELOG.md`, in the section of the unreleased version: `- **Topic**: what changed`. It goes under `### Breaking changes`, `### New features`, `### Changes` or `### Fixes`; these headings keep this order, so add a missing one in its place.
-- Leave `version` in `package.json`, the date of a version in `CHANGELOG.md` and the releases to the maintainer: `cd-prod-publish-npm.yml` publishes a GitHub release to npm.
+- Leave `version` in `package.json`, the date of a version in `CHANGELOG.md` and the releases to the maintainer: `cd-prod-publish-npm.yml` publishes a Github release to npm.
 
 ## Writing
 
