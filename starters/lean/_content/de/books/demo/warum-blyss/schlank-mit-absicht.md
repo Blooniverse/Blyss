@@ -19,4 +19,4 @@ Lesen Sie `blyss.config.js` einmal von oben bis unten: Seine Kommentare erkläre
 
 ## Schnell gelernt
 
-Wer Markdown kennt, kennt den Großteil von Blyss. Seine Ergänzungen, etwa Hinweisboxen, Abbildungen und Formeln, folgen den Direktiven von MyST, sodass ein Text für Blyss auch anderswo gut lesbar bleibt. Den Rest erklärt die [Blyss-Dokumentation](/de/books/blyss/).
+Wer Markdown kennt, kennt den Großteil von Blyss. Seine Ergänzungen, etwa Hinweisboxen, Abbildungen und Formeln, folgen den Direktiven von Myst, sodass ein Text für Blyss auch anderswo gut lesbar bleibt. Den Rest erklärt die [Blyss-Dokumentation](/de/books/blyss/).

@@ -19,4 +19,4 @@ Read `blyss.config.js` from top to bottom once: its comments explain every setti
 
 ## Fast to learn
 
-If you know Markdown, you know most of Blyss. Its additions, such as callouts, figures and formulas, follow the directives of MyST, so a text written for Blyss also reads well elsewhere. The [Blyss documentation](/en/books/blyss/) covers the rest.
+If you know Markdown, you know most of Blyss. Its additions, such as callouts, figures and formulas, follow the directives of Myst, so a text written for Blyss also reads well elsewhere. The [Blyss documentation](/en/books/blyss/) covers the rest.
