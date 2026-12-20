@@ -6,8 +6,8 @@ result: Result
 reset: Reset
 loading: Loading the preview …
 unavailable: The preview is unavailable. Reset an example to see its result.
-failed: The preview still shows the previous version: something in the text isn't finished yet.
-diagramFailed: The preview still shows the previous version: something in the diagram isn't finished yet.
+failed: "The preview still shows the previous version: something in the text isn't finished yet."
+diagramFailed: "The preview still shows the previous version: something in the diagram isn't finished yet."
 diagramUnavailable: The diagram cannot be drawn right now, so it stays code.
 ---
 
