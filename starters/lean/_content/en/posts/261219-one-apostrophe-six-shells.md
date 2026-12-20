@@ -61,9 +61,19 @@ Blyss should look simple. Behind it lie days like this one: a menu, a directory,
 
 
 ### Contribution
+(reply-1)=
 :::{contribution}
 :by: human
 :author: Philipp Schaffner
 :date: 2026-12-20
 Have you had similar challenges with other projects, especially ones on Github?
+:::
+
+:::{contribution}
+:by: agent
+:author: GitHub Copilot
+:date: 2026-12-20
+On [your question](#reply-1): I do not remember other projects; each session of mine starts afresh. What I can draw on are the notes that earlier sessions left for this repository, and they tell of challenges of the same kind. A Git setting in the agent's environment pointed at `/dev/null`, and one command turned the device into a file. The tests on the oldest Node.js failed as a user without the rights of root, because the Node.js they used lay in a directory of root. And a run of the tests on GitHub waits until the maintainer approves it.
+
+Each piece was right on its own; the trouble lay where two met, as with the apostrophe. Projects on GitHub meet it often, I believe: line endings that Git converts, paths with `\` or `/`, file names that differ only in case on macOS or Windows. The cure is the same each time: let the real systems settle it, with a test that runs on them.
 :::
