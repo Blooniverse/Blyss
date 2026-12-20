@@ -5,14 +5,16 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "nod
 import { fileURLToPath } from "node:url";
 import { greet } from "../banner.js";
 import { BlyssError } from "../errors.js";
-import { isSystemFile } from "../build/paths.js";
+import { deletedOutputName, isSystemFile } from "../build/paths.js";
 
 const packageRoot = fileURLToPath(new URL("../../", import.meta.url));
 const startersDirectory = join(packageRoot, "starters");
 const defaultStarter = "lean";
 // npm never publishes files named .gitignore, so a bundled starter stores them without the leading dot.
 const renamedFiles = new Map([["gitignore", ".gitignore"]]);
-// A starter of your own may be a website in use: its repository, its packages and its output stay behind.
+// A starter of your own may be a website in use: its repository, its packages and its output stay behind, and at
+// any depth, beside an output such as dist/public, the previous output that an interrupted build has left (see build
+// in src/build/build.js).
 const skippedTopLevel = new Set([".git", "node_modules", "public"]);
 const validNamePart = /^[a-z0-9][a-z0-9._-]*$/;
 const reservedNames = new Set([...builtinModules, "node_modules", "favicon.ico"]);
@@ -82,7 +84,7 @@ async function readStarter(starter) {
   const files = [];
   const visit = async (directory, target) => {
     for (const entry of await readdir(directory, { withFileTypes: true })) {
-      if (!target && !starter.bundled && skippedTopLevel.has(entry.name)) continue;
+      if (!starter.bundled && (!target && skippedTopLevel.has(entry.name) || entry.name === deletedOutputName)) continue;
       const source = join(directory, entry.name);
       if (entry.isDirectory()) {
         files.push({ source, target: join(target, entry.name), isDirectory: true });

@@ -371,11 +371,12 @@ describe("blyss init", () => {
     assert.match(lean.stdout, /^Created a lean Blyss website in /);
     assert.deepEqual(await listFiles(join(cwd, "lean")), await starterFiles());
 
-    // A website in use as a starter: its repository, packages, output and links stay behind, and it gets a package.json.
+    // A website in use as a starter: its repository, packages, output, output left by an interrupted build and links stay behind, and it gets a package.json.
     const own = join(cwd, "own");
     await cp(join(cwd, "lean"), own, { recursive: true });
     await rm(join(own, "package.json"));
-    for (const file of [join(".git", "HEAD"), join("node_modules", "x", "index.js"), join("public", "index.html")]) {
+    for (const file of [join(".git", "HEAD"), join("node_modules", "x", "index.js"), join("public", "index.html"),
+      join(".blyss.deleting", "index.html"), join("static", ".blyss.deleting", "index.html")]) {
       await mkdir(dirname(join(own, file)), { recursive: true });
       await writeFile(join(own, file), "");
     }
@@ -3338,7 +3339,8 @@ describe("invalid configuration", () => {
 
   // Each value would delete the website or one of its sources if Blyss accepted it.
   for (const [value, requirement] of [[".", "a subdirectory of SITE"], ["..", "a subdirectory of SITE"],
-    ["_content", "separate from directories.content"], ["static/assets", "separate from directories.static"]]) {
+    ["_content", "separate from directories.content"], ["static/assets", "separate from directories.static"],
+    ["dist/.Blyss.Deleting", "named other than .blyss.deleting, to which a build moves the previous output"]]) {
     test(`refuses directories.public "${value}" without deleting anything`, async () => {
       const files = await listFiles(join(sandbox, "unsafe"));
       const message = `Cannot use directories.public "${value}": every build deletes it, so it must be ` +
@@ -3354,6 +3356,19 @@ describe("invalid configuration", () => {
       assert.deepEqual(await listFiles(join(sandbox, "unsafe")), files);
     });
   }
+
+  test("refuses a source in the directory to which a build moves the previous output, without deleting anything", async () => {
+    const files = await listFiles(join(sandbox, "unsafe"));
+    for (const value of [".blyss.deleting", ".BLYSS.DELETING/assets"]) {
+      await withConfig('static: "static"', `static: "${value}"`, async () => {
+        const result = run(["build"], site);
+        assert.equal(result.status, 1);
+        assert.equal(result.stderr, `Cannot use directories.static "${value}": every build deletes .blyss.deleting, beside ` +
+          "directories.public, so it must be outside it.\nUse another directory.\n");
+      });
+    }
+    assert.deepEqual(await listFiles(join(sandbox, "unsafe")), files);
+  });
 
   test("refuses a pagination.pageSize that is not a whole number greater than 0", async () => {
     for (const value of ["0", '"10"']) {
@@ -3644,6 +3659,32 @@ describe("a website without a directory or a template", () => {
     assert.equal(result.status, 0, result.stderr);
     assert.ok((await stat(join(site, "public", "en", "index.html"))).isFile());
     await assert.rejects(stat(join(site, "public", "assets")), { code: "ENOENT" });
+  });
+});
+
+describe("a website whose output another program writes into", () => {
+  test("builds while another program keeps adding a file to public/", async () => {
+    const site = join(sandbox, "written-into");
+    assert.equal(run(["init", site], sandbox).status, 0);
+    assert.equal(run(["build"], site).status, 0);
+    // As Finder does with .DS_Store, through the mount of a container, while the build deletes the output.
+    const directory = join(site, "public", "en");
+    const build = spawn(process.execPath, [cli, "build"], { cwd: site, stdio: ["ignore", "ignore", "pipe"] });
+    let stderr = "";
+    build.stderr.on("data", chunk => { stderr += chunk; });
+    let running = true;
+    const exited = once(build, "exit").finally(() => { running = false; });
+    while (running) {
+      try {
+        mkdirSync(directory, { recursive: true });
+        writeFileSync(join(directory, ".DS_Store"), "");
+      } catch {}
+      await new Promise(resolve => setImmediate(resolve));
+    }
+    const [code] = await exited;
+    assert.equal(code, 0, stderr);
+    assert.ok((await stat(join(directory, "index.html"))).isFile());
+    await assert.rejects(stat(join(site, ".blyss.deleting")), { code: "ENOENT" });
   });
 });
 
