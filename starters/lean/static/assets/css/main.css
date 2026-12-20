@@ -93,6 +93,51 @@ body[data-kind="home"] article > h3::after {
   mask-image: linear-gradient(to right, transparent, black 15%, black 70%, transparent);
 }
 
+/* On pages, posts and lists, a stroke in the colours of the frame bends from below the "B" of the logo down to the
+   second letter of the heading, behind it. It is the rounded bottom-left padding of a box from the one to the other,
+   cut out by the mask and coloured by the background. .page is a container, so that 100cqw, its width, gives the room
+   between its edge, where the logo lies, and the heading in the middle. Where the heading starts at the edge, as with
+   "left" or on a phone, the padding and the stroke are 0. */
+body:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) > .page { container-type: inline-size; }
+body:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) :is(main > header, main > article > header) > h1 {
+  position: relative;
+  isolation: isolate;
+}
+body[data-align="center"]:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) :is(main > header, main > article > header) > h1 {
+  width: fit-content; /* so that the box starts where its text does */
+  max-width: 100%; /* so that a long word still breaks */
+  margin-inline: auto;
+}
+body:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) :is(main > header, main > article > header) > h1::before,
+body:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) :is(main > header, main > article > header) > h1::after {
+  --room: calc((100cqw - 100%) / 2); /* percentages of the heading's width, in left, right, margin and padding */
+  --stroke: clamp(0px, (var(--room) - 2rem) * 1000, var(--width));
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -.5rem;
+  bottom: -.1em;
+  left: calc(.75rem - var(--room)); /* the middle of the "B", 1.5rem wide */
+  right: calc(100% - 1.6rem); /* the middle of the second letter */
+  padding: 0 0 var(--stroke) var(--stroke);
+  border-bottom-left-radius: 100% 100%;
+  background: linear-gradient(to bottom right, hsla(40, 90%, 60%, 0), var(--color040border) 25%, var(--color202border) 90%);
+  -webkit-mask: var(--grain, linear-gradient(#000 0 0)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: source-in, xor;
+  mask: var(--grain, linear-gradient(#000 0 0)) intersect, linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+body:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) :is(main > header, main > article > header) > h1::before { --width: 3px; }
+/* A wider fringe around the line, roughened by a grain like that of a dry brush. */
+body:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) :is(main > header, main > article > header) > h1::after {
+  --width: 12px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3 -1.1'/%3E%3C/filter%3E%3Crect width='64' height='64' filter='url(%23g)'/%3E%3C/svg%3E");
+  margin: 0 0 calc(var(--stroke) * -.35) calc(var(--stroke) * -.35);
+  opacity: .55;
+}
+body[data-align="left"]:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) :is(main > header, main > article > header) > h1::before,
+body[data-align="left"]:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) :is(main > header, main > article > header) > h1::after { display: none; }
+
 main { max-width: var(--column); overflow-wrap: break-word; } /* a long word, such as a path in code, breaks rather than widen the page */
 :is(p, ul, ol, pre, blockquote, table, figure, .admonition) { margin-bottom: .6em; }
 hr { margin: 1.5em 0; border: 0; border-top: 1px solid var(--table-line); }

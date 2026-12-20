@@ -145,6 +145,10 @@
   cloud and of the list pages, but the titles of the post cards, are no
   longer underlined; while hovered, they show their dotted underline barely,
   almost transparent, on the list pages a little more visibly.
+- **Starter headings**: on pages, posts and list pages, a brush-like stroke
+  tinted from yellow to blue like the frame bends from below the logo down to
+  the second letter of the heading, behind it. It shows only where the heading stands
+  away from the logo, so neither with `alignOther: "left"` nor on a phone.
 - **Tag cloud**: the tag index, `/<language>/tags/`, is a tag cloud across
   the whole width of the page: each tag keeps its post count and is the
   larger the more posts it has, by its `data-weight` from 1 to 9 on a
