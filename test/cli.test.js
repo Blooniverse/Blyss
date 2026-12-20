@@ -1272,10 +1272,10 @@ describe("a site with several tagged posts", () => {
     assert.match(await main("en/posts"), /<section class="post-stream" data-post-stream data-loading-label="Loading older posts…">/);
   });
 
-  test("lists every post of a list beside its cards, by year, with only the newest year open", async () => {
-    const all = [["2026 (4) open", ["newest", "fixture-style", "fixture-intro", "older"]], ["2025 (1)", ["oldest"]]];
+  test("lists every post of a list beside its cards, by year, with every year closed", async () => {
+    const all = [["2026 (4)", ["newest", "fixture-style", "fixture-intro", "older"]], ["2025 (1)", ["oldest"]]];
     for (const path of ["en/posts", "en/posts/page/2", "en/posts/page/3"]) assert.deepEqual(await indexOf(path), all, path);
-    assert.deepEqual(await indexOf("en/tags/static-sites"), [["2026 (2) open", ["newest", "older"]]]);
+    assert.deepEqual(await indexOf("en/tags/static-sites"), [["2026 (2)", ["newest", "older"]]]);
     assert.match(await main("de/posts"), /<nav aria-label="Alle Beiträge">\n<h2>Alle Beiträge<\/h2>/);
   });
 

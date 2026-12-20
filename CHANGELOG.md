@@ -116,10 +116,13 @@
   `home.html` and `book.html`, renders the archive of the posts, the tag
   index and the pages of each tag; without it, they keep `page.html`. The
   starter's `list.html` puts the list directly into `<main>`, without an
-  `<article>` around it, since a list is no article of its own. To give a
-  website the template, copy the starter's `templates/list.html` and the
-  rule `:is(article, body[data-kind="list"] main) > header` of its
-  `static/assets/css/main.css`.
+  `<article>` around it, since a list is no article of its own. With
+  `alignOther: "centerLeft"`, the starter centers the heading of a list over
+  the cards beside the index, and that of the tag index in the same place.
+  To give a website the template, copy the starter's `templates/list.html` and the
+  rules of its `static/assets/css/main.css` on
+  `:is(article, body[data-kind="list"] main) > header` and on
+  `body[data-kind="list"][data-align="centerLeft"] main > header`.
 - **Lists in JSON-LD**: the `CollectionPage` of the archive, of the tag
   index and of the page of each tag has an `ItemList` as its `mainEntity`,
   which lists the posts that the page shows, newest first and numbered
@@ -146,11 +149,14 @@
   the whole width of the page: each tag keeps its post count and is the
   larger the more posts it has, by its `data-weight` from 1 to 9 on a
   logarithmic scale, which the starter's stylesheet turns into font sizes.
-  To give a website the cloud, copy the `.tag-cloud` rules of the starter's
+  The starter draws it as a ragged cloud, tinted from yellow to blue like the
+  frame of the page, with its tags higher or lower, wider apart or slightly
+  tilted. To give a website the cloud, copy the `.tag-cloud` rules of the starter's
   `static/assets/css/main.css` into its stylesheet.
 - **Archive and tag pages**: each page of a list shows its posts as cards, with
   the date, the `description` as the teaser, the tags and a "Read more" link,
-  and beside them an index of every post of the list, folded by year. The
+  and beside them an index of every post of the list, folded by year, with
+  every year closed at first. The
   starter's `static/assets/js/post-stream.js` adds the cards of the older pages
   as one scrolls; the pager remains for readers without JavaScript. New
   labels: `readMore`, `allPosts`, `undated` and `loadingPosts`, English by
@@ -220,6 +226,9 @@
 
 ### Fixes
 
+- **Starter lines**: a thematic break, `---` in Markdown, has room above
+  and below it in the starter's stylesheet, as a soft line in its palette,
+  instead of touching the heading that follows it.
 - **Output written into during a build**: a build no longer fails with
   `ENOTEMPTY` when another program adds a file to `public/` while the build
   deletes it, as Finder does with `.DS_Store` through the mount of a

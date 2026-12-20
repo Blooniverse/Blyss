@@ -71,7 +71,7 @@ function renderPostCard(post, labels) {
 }
 
 // Every post of a list, newest first, under the year of its date; undated posts come last, as in newestFirst. Each
-// year folds, and only the newest is open, so that the index stays short without a pager of its own.
+// year folds, and all start closed, so that the index stays short without a pager of its own.
 function renderPostIndex(posts, labels) {
   const years = new Map();
   for (const post of posts) {
@@ -79,7 +79,7 @@ function renderPostIndex(posts, labels) {
     if (!years.has(year)) years.set(year, []);
     years.get(year).push(post);
   }
-  const groups = [...years].map(([year, listed], index) => `<details${index ? "" : " open"}>\n` +
+  const groups = [...years].map(([year, listed]) => "<details>\n" +
     `<summary>${escapeHtml(year)} (${listed.length})</summary>\n${renderList(listed.map(renderPostItem))}</details>\n`);
   return `<nav aria-label="${escapeHtml(labels.allPosts)}">\n<h2>${escapeHtml(labels.allPosts)}</h2>\n${groups.join("")}</nav>\n`;
 }
