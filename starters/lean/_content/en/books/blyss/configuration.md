@@ -32,7 +32,7 @@ mainNavigation: [
 ],
 ```
 
-- A `translationKey` links the page, post or doc with that [translationKey](/en/books/blyss/authoring/translations/) in the language of each page; `blyss:posts` and `blyss:tags` link the archive and the tags, and `blyss:tags/` followed by the slug of a tag, such as `blyss:tags/markdown`, the page of that tag. A language without such a page, or with a draft only, lacks the link.
+- A `translationKey` links the page, post or doc with that [`translationKey`](/en/books/blyss/authoring/translations/) in the language of each page; `blyss:posts` and `blyss:tags` link the archive and the tags, and `blyss:tags/` followed by the slug of a tag, such as `blyss:tags/markdown`, the page of that tag. A language without such a page, or with a draft only, lacks the link.
 - `blyss:books` links the [books](/en/books/blyss/authoring/books/): with several books in a language, it is a menu whose button shows its label, or the label `book` without one, and which lists the start page of each book, in the order of the books, by its title. A click elsewhere or Escape closes it, by the starter's `static/assets/js/menu.js`. With one book in a language, it is a link to its start page, like any other.
 - An `href` links another website.
 - `label` names a label of `site.languages`, such as `home`, which is the text of the link in each language; a label of your own, such as `github`, needs a text in each language. Without a label, a link to a page shows the title of that page; a link to another website needs one.

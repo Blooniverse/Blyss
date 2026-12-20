@@ -15,4 +15,4 @@ What you and the agents you work with need to write the content of this website.
 3. The human reviews the diff and the preview of `npm run dev`, which shows the drafts, then answers in a turn of their own or asks for changes.
 4. Once the text is done, the human removes `draft: true` and merges: the pages show every turn, attributed to its author.
 
-The Git history shows who changed what and when, and the pull requests keep the discussion of each turn. A tool such as n8n, Activepieces or Windmill, or a GitHub Actions workflow, can start the agent's turn when a pull request or an issue gets a label, and the `blyss check` workflow in `.github/workflows/` checks every pull request.
+The Git history shows who changed what and when, and the pull requests keep the discussion of each turn. A tool such as n8n, Activepieces or Windmill, or a Github Actions workflow, can start the agent's turn when a pull request or an issue gets a label, and the `blyss check` workflow in `.github/workflows/` checks every pull request.

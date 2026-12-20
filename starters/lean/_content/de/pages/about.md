@@ -15,4 +15,4 @@ Neu bei GitHub? Mit einem kostenlosen Konto melden Sie Issues und schlagen Ände
 
 Wer mit Blyss schreibt, es nutzt oder entwickelt, ist willkommen beizutragen: Melden Sie Fehler, schlagen Sie Ideen vor oder verbessern Sie die Dokumentation oder den Code.
 
-<a href="https://github.com/Blooniverse/Blyss"><img src="/assets/img/github.svg" alt="Blyss auf GitHub" width="32" height="32"></a>
+<a href="https://github.com/Blooniverse/Blyss"><img src="/assets/img/github.svg" alt="Blyss auf Github" width="32" height="32"></a>

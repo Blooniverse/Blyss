@@ -22,7 +22,7 @@ A website can have more than one book, such as a user guide beside its developer
 books: ["blyss", "guide"],
 ```
 
-Each book needs its own start page, `index.md`, and has its own navigation and its own links to the previous and the next doc, which never lead into another book. In the JSON-LD, its docs are part of its start page, and their breadcrumbs start there. Otherwise all books are alike: their docs use `templates/book.html`, follow `overlay.showOn.book` and are described as TechArticle in the JSON-LD.
+Each book needs its own start page, `index.md`, and has its own navigation and its own links to the previous and the next doc, which never lead into another book. In the JSON-LD, its docs are part of its start page, and their breadcrumbs start there. Otherwise all books are alike: their docs use `templates/book.html`, follow `overlay.showOn.book` and are described as `TechArticle` in the JSON-LD.
 
 To add a book:
 

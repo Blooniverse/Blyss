@@ -22,7 +22,7 @@ Eine Website kann mehr als ein Buch haben, etwa ein Benutzerhandbuch neben ihrer
 books: ["blyss", "guide"],
 ```
 
-Jedes Buch braucht eine eigene Startseite, `index.md`, und hat eine eigene Navigation und eigene Links zum vorherigen und zum nächsten Dokument, die nie in ein anderes Buch führen. Im JSON-LD sind seine Dokumente Teil seiner Startseite, und ihre Breadcrumbs beginnen dort. Ansonsten gleichen sich alle Bücher: Ihre Dokumente verwenden `templates/book.html`, folgen `overlay.showOn.book` und erscheinen im JSON-LD als TechArticle.
+Jedes Buch braucht eine eigene Startseite, `index.md`, und hat eine eigene Navigation und eigene Links zum vorherigen und zum nächsten Dokument, die nie in ein anderes Buch führen. Im JSON-LD sind seine Dokumente Teil seiner Startseite, und ihre Breadcrumbs beginnen dort. Ansonsten gleichen sich alle Bücher: Ihre Dokumente verwenden `templates/book.html`, folgen `overlay.showOn.book` und erscheinen im JSON-LD als `TechArticle`.
 
 So fügen Sie ein Buch hinzu:
 
