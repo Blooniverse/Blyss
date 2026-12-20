@@ -150,7 +150,8 @@
   `static/assets/css/main.css` into its stylesheet.
 - **Archive and tag pages**: each page of a list shows its posts as cards, with
   the date, the `description` as the teaser, the tags and a "Read more" link,
-  and beside them an index of every post of the list, folded by year. The
+  and beside them an index of every post of the list, folded by year, with
+  every year closed at first. The
   starter's `static/assets/js/post-stream.js` adds the cards of the older pages
   as one scrolls; the pager remains for readers without JavaScript. New
   labels: `readMore`, `allPosts`, `undated` and `loadingPosts`, English by

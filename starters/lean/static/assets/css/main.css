@@ -372,7 +372,7 @@ footer:has(> .footer-sections > div:only-child > p:only-child) > .footer-section
 }
 
 /* The archive and the tag pages: the stream of the cards of the posts, and beside it on wide screens the index of all
-   posts, folded by year, which stays in view and scrolls if it is longer. On narrow screens, the index follows. */
+   posts, folded by year and closed, which stays in view and scrolls if it is longer. On narrow screens, the index follows. */
 .post-card {
   margin-bottom: 1rem;
   padding: .75rem 1rem;
