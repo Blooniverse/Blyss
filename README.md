@@ -139,7 +139,7 @@ npx blyss --version                         # show the Blyss version
 ```
 
 The `npm` scripts shown are included in the starter.
-- For `new`, use `page`, `post` or `doc`; `--book`, `--lang`, `--slug` and `--key` customize the draft.
+- For `new`, use `page`, `post` or `doc`; `--book`, `--lang`, `--slug` and `--key` customise the draft.
 - With `serve`, `--drafts` and `--poll` require `--watch`. `BLYSS_POLL=1` turns polling on as well: in a container on Macos or Windows, the changes that the host makes to the files tell no watcher.
 - See [installation and commands](starters/lean/_content/en/books/blyss/installation.md) for details.
 
@@ -171,6 +171,6 @@ npm start       # preview public/ locally at http://localhost:3000 - via `blyss 
 > In a built starter, visit `/en/books/blyss/` or `/de/books/blyss/`.
 
 
-## License
+## Licence
 
 Blyss and its starter are licensed under the [GNU General Public License v3.0](LICENSE). The starter also ships the stylesheet and the font of [Temml](https://temml.org/) under the [MIT License](starters/lean/static/assets/temml/LICENSE.txt). Its Github mark, `static/assets/img/github.svg`, is from [Primer Octicons](https://github.com/primer/octicons), under the MIT License that the file includes.

@@ -1,6 +1,6 @@
 ---
 title: Templates and the lean theme
-description: Customize templates, layout, regions and fonts.
+description: Customise templates, layout, regions and fonts.
 order: 3
 translationKey: blyss-templates
 ---
@@ -102,11 +102,11 @@ Formulas use the local Temml stylesheet and font in `static/assets/temml/`, with
 
 In the starter, the footer, `footer.md`, ends every page. It is flat, starts on the left whatever `alignHome` and `alignOther` say, and is not sticky. It ends in a strip as tall as the overlay's bar, which lies behind it at the end of the page. A flat `footer.md` fills that strip: a single paragraph without a heading, or sections of a `####` heading and one paragraph each, such as the starter's, each heading before its paragraph. Short, they make one line, so that the whole footer lies behind the bar; longer, they wrap, each section in its column. A longer footer rises above it in the overlay's tint. While the footer comes into view, the bar fades into it and leaves only its button, and the links of the footer stay clickable through the bar.
 
-`_content/<language>/hero.md` and `overlay.md` show the [components of a region](/en/books/blyss/components/#components-of-the-hero-and-the-overlay), above or below its cards. The `hero`, `overlay` and `synchroniseHeroOverlay` comments in `blyss.config.js` explain the switches of the cards, the page kinds and the synchronization. Beyond them:
+`_content/<language>/hero.md` and `overlay.md` show the [components of a region](/en/books/blyss/components/#components-of-the-hero-and-the-overlay), above or below its cards. The `hero`, `overlay` and `synchroniseHeroOverlay` comments in `blyss.config.js` explain the switches of the cards, the page kinds and the synchronisation. Beyond them:
 
 - A region without a component and without cards is omitted.
 - `overlay.showOn` applies to page kinds, not individual pages; an unnamed kind is enabled.
-- Layout settings still apply separately when the regions are synchronized.
+- Layout settings still apply separately when the regions are synchronised.
 
 Region templates can use these placeholders:
 

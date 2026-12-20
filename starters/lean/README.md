@@ -17,7 +17,7 @@ Writing with an AI agent: see [`AGENTS.md`](AGENTS.md), [`_authoring/`](_authori
 
 See [installation and commands](_content/en/books/blyss/installation.md) and [authoring](_content/en/books/blyss/authoring/index.md). `public/` is disposable: each build recreates it.
 
-## Customize
+## Customise
 
 Edit `_content/` for pages, posts, docs and texts; `templates/`, `components/` and `static/` for the theme; and the commented `blyss.config.js` for settings. The book covers [templates](_content/en/books/blyss/templates.md), [components](_content/en/books/blyss/components.md) and [languages](_content/en/books/blyss/configuration.md#languages). Component blocks can give each occurrence its own text and settings.
 

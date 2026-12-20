@@ -10,7 +10,7 @@ translationKey: blyss-deployment
 Before you publish a website:
 
 - Replace the values marked `CHANGE BEFORE PRODUCTION` in `blyss.config.js` and the `Sitemap:` URL in `static/robots.txt`. Set `site.baseUrl` to the public URL.
-- Replace the placeholder logo, favicon and gallery images and their localized descriptions.
+- Replace the placeholder logo, favicon and gallery images and their localised descriptions.
 - Decide whether to [host fonts](/en/books/blyss/templates/#top-bar-and-fonts) and [diagram libraries](/en/books/blyss/components/#host-diagram-libraries-yourself) locally instead of exposing visitors' IP addresses to external providers.
 
 For search engines, Blyss generates:
