@@ -146,7 +146,9 @@
   the whole width of the page: each tag keeps its post count and is the
   larger the more posts it has, by its `data-weight` from 1 to 9 on a
   logarithmic scale, which the starter's stylesheet turns into font sizes.
-  To give a website the cloud, copy the `.tag-cloud` rules of the starter's
+  The starter draws it as a ragged cloud, tinted from yellow to blue like the
+  frame of the page, with its tags higher or lower, wider apart or slightly
+  tilted. To give a website the cloud, copy the `.tag-cloud` rules of the starter's
   `static/assets/css/main.css` into its stylesheet.
 - **Archive and tag pages**: each page of a list shows its posts as cards, with
   the date, the `description` as the teaser, the tags and a "Read more" link,

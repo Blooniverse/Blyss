@@ -396,28 +396,51 @@ footer:has(> .footer-sections > div:only-child > p:only-child) > .footer-section
 .post-index ul { margin: .2em 0 .5em; }
 .post-index li { margin: .15em 0; }
 .post-index time { color: var(--color202grey); }
-/* The tag index: a cloud of the tags across the whole width of the page, on a soft tint with puffy edges. Each tag
-   is the larger, the bolder and the darker by its data-weight, from 1 for the rarest tag to 9 for the most used one,
-   and the more so on a wide screen; the lines are centered, and some tags lie a little higher or lower. */
+/* The tag index: a cloud of the tags across the whole width of the page, on a soft tint from yellow to blue like the
+   frame, whose puffs give it ragged edges. Each tag is the larger, the bolder and the darker by its data-weight, from
+   1 for the rarest tag to 9 for the most used one, and the more so on a wide screen; the lines are centered, and the
+   tags lie higher or lower, wider apart or slightly tilted, in patterns that rarely repeat. */
 body[data-kind="list"] main:has(.tag-cloud) { max-width: none; }
 .tag-cloud {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: .6em 1.1em;
-  margin: 2rem 1rem 3rem;
+  gap: 1em 1.1em;
+  margin: 3.5rem 1rem;
   padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 7vw, 6rem);
   list-style: none;
   line-height: 1.1;
   text-align: center;
-  border-radius: 48% 52% 45% 55% / 60% 50% 50% 40%;
-  background: hsla(202, 80%, 96%, 1);
-  box-shadow: 0 0 1.5rem 1rem hsla(202, 80%, 96%, 1);
+}
+.tag-cloud::before {
+  --puff: black 55%, transparent 100%;
+  content: "";
+  position: absolute;
+  inset: -3rem -1rem;
+  z-index: -1;
+  background: linear-gradient(15deg, hsla(40, 90%, 84%, 1), hsla(202, 80%, 86%, 1));
+  -webkit-mask-image: radial-gradient(44% 44% at 50% 52%, var(--puff)), radial-gradient(16% 36% at 18% 42%, var(--puff)),
+    radial-gradient(18% 36% at 79% 40%, var(--puff)), radial-gradient(16% 30% at 31% 67%, var(--puff)),
+    radial-gradient(18% 30% at 66% 69%, var(--puff)), radial-gradient(14% 26% at 46% 27%, var(--puff)),
+    radial-gradient(10% 24% at 11% 63%, var(--puff)), radial-gradient(10% 22% at 89% 63%, var(--puff));
+  mask-image: radial-gradient(44% 44% at 50% 52%, var(--puff)), radial-gradient(16% 36% at 18% 42%, var(--puff)),
+    radial-gradient(18% 36% at 79% 40%, var(--puff)), radial-gradient(16% 30% at 31% 67%, var(--puff)),
+    radial-gradient(18% 30% at 66% 69%, var(--puff)), radial-gradient(14% 26% at 46% 27%, var(--puff)),
+    radial-gradient(10% 24% at 11% 63%, var(--puff)), radial-gradient(10% 22% at 89% 63%, var(--puff));
 }
 .tag-cloud li { --weight: 1; position: relative; min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-size: calc(.9rem + (var(--weight) - 1) * clamp(.2rem, .35vw, .35rem)); }
-.tag-cloud li:nth-child(3n + 1) { top: -.15em; }
-.tag-cloud li:nth-child(4n + 2) { top: .15em; }
+.tag-cloud li:nth-child(3n + 1) { top: -.3em; }
+.tag-cloud li:nth-child(3n + 2) { top: .25em; }
+.tag-cloud li:nth-child(5n + 2) { translate: 0 .4em; }
+.tag-cloud li:nth-child(5n + 4) { translate: .3em -.45em; }
+.tag-cloud li:nth-child(4n + 1) { rotate: -2.5deg; }
+.tag-cloud li:nth-child(7n + 3) { rotate: 3deg; }
+.tag-cloud li:nth-child(6n + 5) { rotate: 1.5deg; }
+.tag-cloud li:nth-child(7n + 1) { margin-inline: .7em; }
+.tag-cloud li:nth-child(4n + 2) { margin-inline-end: 1.3em; }
 .tag-cloud a { color: color-mix(in srgb, var(--color202) calc((var(--weight) - 1) * 12.5%), var(--color202grey)); }
 .tag-count { font-size: .75rem; font-weight: 400; color: var(--color202grey); }
 .tag-cloud [data-weight="2"] { --weight: 2; }
