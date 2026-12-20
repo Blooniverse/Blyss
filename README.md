@@ -37,7 +37,8 @@ Blyss is a lean, local-first static site generator (SSG) for Markdown++. Ships w
 - **Composable**: Markdown components as plug-ins – engine-decoupled & transferable between websites.
 - **Configurable**: Via blyss.config.js and component Markdown.
 - **Multilingual**: EN/DE are defaults — they can be extended.
-- **AI optimisation (AIO) & SEO**: Semantic graph in the Resource Description Framework (RDF), as JSON-LD, plus a classic sitemap.xml and RSS feeds of the posts and the docs.
+- **AI optimisation (AIO) & SEO**: Semantic graph in the Resource Description Framework (RDF), as JSON-LD, plus a classic sitemap.xml.
+- **RSS feeds**: Really Simple Syndication (RSS) feeds of the posts of each language and of the docs of each book — automatically.
 > [!IMPORTANT]
 > - **Local-first**: Full control for devs & authors. Ideal for Git-based workflows.
 > - **Cybersecurity**:
