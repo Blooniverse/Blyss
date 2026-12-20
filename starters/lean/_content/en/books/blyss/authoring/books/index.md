@@ -14,7 +14,7 @@ This section is `_content/en/books/blyss/authoring/books/`, a section within the
 
 ## Several books
 
-A website can have more than one book, such as a user guide beside its developer documentation. Each directory of `_content/<language>/books/` is a book, and its name is the start of the book's URLs: the docs in `_content/en/books/guide/` are published below `/en/books/guide/`. A name consists of lower-case Latin letters, digits and hyphens.
+A website can have more than one book, such as a user guide beside its developer documentation. Each directory of `_content/<language>/books/` is a book, and its name is the start of the book's URLs: the docs in `_content/en/books/guide/` are published below `/en/books/guide/`. A name consists of lower-case Latin letters, digits and hyphens. The starter has two books: this documentation and the [Demo Book](/en/books/demo/), in `_content/<language>/books/demo/`, which you can replace or delete.
 
 `books` in `blyss.config.js` orders the books, in the menu of the books and for `blyss new doc`: those it names come first, in its order, and the others follow by name:
 

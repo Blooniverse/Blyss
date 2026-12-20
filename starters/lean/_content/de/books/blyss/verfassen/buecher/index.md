@@ -14,7 +14,7 @@ Dieser Abschnitt liegt in `_content/de/books/blyss/verfassen/buecher/`: ein Absc
 
 ## Mehrere Bücher
 
-Eine Website kann mehr als ein Buch haben, etwa ein Benutzerhandbuch neben ihrer Entwicklerdokumentation. Jedes Verzeichnis von `_content/<Sprache>/books/` ist ein Buch, und sein Name ist der Anfang der URLs des Buchs: Die Dokumente in `_content/de/books/guide/` erscheinen unterhalb von `/de/books/guide/`. Ein Name besteht aus kleinen lateinischen Buchstaben, Ziffern und Bindestrichen.
+Eine Website kann mehr als ein Buch haben, etwa ein Benutzerhandbuch neben ihrer Entwicklerdokumentation. Jedes Verzeichnis von `_content/<Sprache>/books/` ist ein Buch, und sein Name ist der Anfang der URLs des Buchs: Die Dokumente in `_content/de/books/guide/` erscheinen unterhalb von `/de/books/guide/`. Ein Name besteht aus kleinen lateinischen Buchstaben, Ziffern und Bindestrichen. Der Starter hat zwei Bücher: diese Dokumentation und das [Demo-Buch](/de/books/demo/) in `_content/<Sprache>/books/demo/`, das Sie ersetzen oder löschen können.
 
 `books` in `blyss.config.js` ordnet die Bücher, im Menü der Bücher und für `blyss new doc`: Die genannten kommen zuerst, in ihrer Reihenfolge, die übrigen folgen nach ihrem Namen:
 
