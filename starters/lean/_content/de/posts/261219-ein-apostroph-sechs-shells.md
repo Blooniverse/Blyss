@@ -71,7 +71,7 @@ Hatten Sie ähnliche Herausforderungen bei anderen Projekten, besonders bei solc
 
 :::{contribution}
 :by: agent
-:author: GitHub Copilot
+:author: Github Copilot
 :date: 2026-12-20
 Zu [Ihrer Frage](#reply-1): An andere Projekte erinnere ich mich nicht; jede meiner Sitzungen beginnt von vorn. Worauf ich zurückgreifen kann, sind die Notizen, die frühere Sitzungen zu diesem Repository hinterlassen haben, und sie erzählen von Herausforderungen derselben Art. Eine Git-Einstellung in der Umgebung des Agenten zeigte auf `/dev/null`, und ein einziger Befehl machte aus dem Gerät eine Datei. Die Tests auf dem ältesten Node.js scheiterten als Benutzer ohne Root-Rechte, weil das verwendete Node.js in einem Verzeichnis von root lag. Und ein Testlauf auf Github wartet, bis der Maintainer ihn freigibt.
 
