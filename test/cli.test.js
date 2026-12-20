@@ -107,8 +107,12 @@ const deepGermanDoc = starterPagesOf.de.filter(page => page.section === "books")
   .sort((a, b) => b.path.split("/").length - a.path.split("/").length)[0]?.path;
 // The first book of the starter in the order of its books, as blyss new doc chooses it, or "guide" if it has none: the
 // tests of the docs use it, and ensureBook gives a site that lacks it its start pages.
-const firstBook = orderBooks(starterConfig.books ?? [], [...starterPagesOf.en, ...starterPagesOf.de]
-  .filter(page => page.section === "books").map(page => page.path.split("/")[2]))[0] ?? "guide";
+const starterBooks = orderBooks(starterConfig.books ?? [], [...starterPagesOf.en, ...starterPagesOf.de]
+  .filter(page => page.section === "books").map(page => page.path.split("/")[2]));
+const firstBook = starterBooks[0] ?? "guide";
+// The line of books in the starter's blyss.config.js, and the label of its link "blyss:books" in the top bar.
+const booksSetting = `books: [${(starterConfig.books ?? []).map(book => `"${book}"`).join(", ")}],`;
+const booksLabel = starterConfig.mainNavigation.find(link => link.translationKey === "blyss:books")?.label;
 const sliderPost = starterEnglishPosts.find(post => post.markdown.includes("```{{componentSlider}}"));
 assert.ok(sliderPost, "The starter needs a post showing the slider component.");
 
@@ -598,9 +602,21 @@ describe("a generated starter", () => {
       const html = await readFile(join(site, "public", path, "index.html"), "utf8");
       return html.slice(html.indexOf('<nav aria-label="Main navigation">'), html.indexOf("</nav>") + "</nav>".length);
     };
+    // With several books, "blyss:books" is a menu of their start pages, titled by its label.
+    const englishBooks = [];
+    for (const book of starterBooks) {
+      const { title } = await starterText("en", "books", book, "index.md").catch(() => ({}));
+      if (title !== undefined) englishBooks.push([book, title]);
+    }
+    const label = starterConfig.site.languages.en.labels[booksLabel];
+    const books = englishBooks.length > 1
+      ? `        <li><details>\n          <summary>${label}</summary>\n          <ul>\n` +
+        englishBooks.map(([book, title]) => `            <li><a href="/en/books/${book}/">${title}</a></li>\n`).join("") +
+        "          </ul>\n        </details></li>\n"
+      : `        <li><a href="/en/books/${firstBook}/">${label ?? englishBooks[0][1]}</a></li>\n`;
     assert.equal(await nav("en/pages/about"), '<nav aria-label="Main navigation">\n      <ul>\n' +
       '        <li><a href="/en/">Home</a></li>\n        <li><a href="/en/posts/">Posts</a></li>\n' +
-      '        <li><a href="/en/tags/">Tags</a></li>\n' + `        <li><a href="/en/books/${firstBook}/">Documentation</a></li>\n` +
+      '        <li><a href="/en/tags/">Tags</a></li>\n' + books +
       '        <li><a href="/en/pages/about/" aria-current="page">About</a></li>\n' +
       '        <li><a target=_blank rel=noopener href="https://github.com/Blooniverse/Blyss"><img src="/assets/img/github.svg" alt="Blyss on GitHub"></a></li>\n      </ul>\n    </nav>');
     // The home page holds every page, but is current on itself only.
@@ -1147,8 +1163,8 @@ describe("a site with several tagged posts", () => {
   // The path of the start page of the one book of a language, such as en/books/blyss, beside which its feed lies.
   const bookOf = async language => {
     const feeds = (await listFiles(join(site, "public", language))).filter(file => file.endsWith("/feed.xml"));
-    assert.equal(feeds.length, 1, feeds.join(", "));
-    return `${language}/${feeds[0].replace(/\/feed\.xml$/, "")}`;
+    assert.ok(feeds.includes(`books/${firstBook}/feed.xml`), feeds.join(", "));
+    return `${language}/books/${firstBook}`;
   };
 
   before(async () => {
@@ -1660,7 +1676,13 @@ describe("a site with several books", () => {
   before(async () => {
     site = join(sandbox, "books");
     assert.equal(run(["init", site], sandbox).status, 0);
-    // Both books have a section "intro" with a doc "setup"; the guide has a German start page as well.
+    // The starter's first book and the guide, its only books: both have a section "intro" with a doc "setup"; the guide
+    // has a German start page as well.
+    for (const book of starterBooks.filter(book => book !== firstBook)) {
+      for (const language of ["en", "de"]) await rm(join(site, "_content", language, "books", book), { recursive: true, force: true });
+    }
+    const config = join(site, "blyss.config.js");
+    await writeFile(config, (await readFile(config, "utf8")).replace(booksSetting, `books: ["${firstBook}"],`));
     await rm(join(site, "_content", "en", "books", firstBook), { recursive: true, force: true });
     for (const [file, frontMatter] of [
       [`en/${first}/index.md`, "title: Docs"],
@@ -1696,9 +1718,9 @@ describe("a site with several books", () => {
   test('"blyss:books" of the main navigation is a menu of the start pages of the books in their order, or a link with one book', async () => {
     const config = join(site, "blyss.config.js");
     const source = await readFile(config, "utf8");
-    assert.ok(source.includes('{ translationKey: "blyss:books", label: "book" }'));
+    assert.ok(source.includes(`{ translationKey: "blyss:books", label: "${booksLabel}" }`));
     assert.ok(source.includes(`books: ["${firstBook}"],`));
-    const label = language => source.match(new RegExp(`${language}: \\{[\\s\\S]*?\\bbook: "([^"]*)"`))[1];
+    const label = language => source.match(new RegExp(`${language}: \\{[\\s\\S]*?\\b${booksLabel}: "([^"]*)"`))[1];
     const titleOf = async file => (await readFile(join(site, "_content", file), "utf8")).match(/^title: (.*)$/m)[1];
     const menu = (language, entries) => `<li><details>\n          <summary>${label(language)}</summary>\n          <ul>\n` +
       entries.map(([url, title, current = ""]) => `            <li><a href="${url}"${current}>${title}</a></li>\n`).join("") + "          </ul>\n        </details></li>";
@@ -3427,7 +3449,7 @@ describe("invalid configuration", () => {
         'such as "guide", since URLs use it as a directory'],
       ['books: ["guide", "tags", "guide"],', 'books[2] "guide": books names each book once']
     ]) {
-      await withConfig(`books: ["${firstBook}"],`, replacement, async () => {
+      await withConfig(booksSetting, replacement, async () => {
         const result = run(["build"], site);
         assert.equal(result.status, 1, replacement);
         assert.equal(result.stderr, `Cannot use ${message}.\n`);
