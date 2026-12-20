@@ -95,6 +95,7 @@ body[data-kind="home"] article > h3::after {
 
 main { max-width: var(--column); overflow-wrap: break-word; } /* a long word, such as a path in code, breaks rather than widen the page */
 :is(p, ul, ol, pre, blockquote, table, figure, .admonition) { margin-bottom: .6em; }
+hr { margin: 1.5em 0; border: 0; border-top: 1px solid var(--table-line); }
 :is(ul, ol) { --list-indent: 1.2em; padding-left: var(--list-indent); }
 /* Task lists, as on GitHub: an item that starts with a checkbox shows it in place of its marker, as large as the
    text and as far from it as the marker of another item. */

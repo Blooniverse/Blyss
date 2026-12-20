@@ -226,6 +226,9 @@
 
 ### Fixes
 
+- **Starter lines**: a thematic break, `---` in Markdown, has room above
+  and below it in the starter's stylesheet, as a soft line in its palette,
+  instead of touching the heading that follows it.
 - **Output written into during a build**: a build no longer fails with
   `ENOTEMPTY` when another program adds a file to `public/` while the build
   deletes it, as Finder does with `.DS_Store` through the mount of a
