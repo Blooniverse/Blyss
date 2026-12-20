@@ -90,10 +90,23 @@ CI tests the newest Node.js 24 and 26. To test the oldest supported version: `N=
 
 - Document a change that users notice in the starter's book, `starters/lean/_content/en/books/blyss/` and `de/books/blyss/`, in both languages alike, and in `README.md` where it covers the subject.
 - Add an entry to `CHANGELOG.md`, in the section of the unreleased version: `- **Topic**: what changed`. It goes under `### Breaking changes`, `### New features`, `### Changes` or `### Fixes`; these headings keep this order, so add a missing one in its place.
+- Leave `version` in `package.json`, the date of a version in `CHANGELOG.md` and the releases to the maintainer: `cd-prod-publish-npm.yml` publishes a GitHub release to npm.
+
+## Writing
+
+These rules apply to every text in this repository, the starter's content included.
+
+- Write English in British spelling, with -ise: colour, licence as the noun, organise.
 - Write no word in mixed case, brands included: "Github", "Powershell", "Javascript". Only a technical or scientific term whose meaning depends on its case keeps it, such as `translationKey`, pH or mRNA.
 - Keep an official spelling where changing it could create ambiguity, a factual error or technical confusion, as in a command, a file name or an identifier.
 - Set a technical or scientific term in italics where a text first defines it, and nowhere else; brands and names stay upright, and code stays in backticks.
-- Leave `version` in `package.json`, the date of a version in `CHANGELOG.md` and the releases to the maintainer: `cd-prod-publish-npm.yml` publishes a GitHub release to npm.
+- Name each concept by one term in each language, such as doc and Dokument, and keep the pairs in `starters/lean/_authoring/glossary.md`.
+- Use straight quotation marks in both languages: "…" for a quotation, '…' only within one, and ' as the apostrophe.
+- In German, address all readers with pair forms, such as Leserinnen und Leser, or neutral ones, such as Besuchende; no gender star, colon or capital I.
+- Write English headings in sentence case.
+- Never translate code: commands, options, keys, paths and identifiers stay as they are; translate only the texts of examples.
+- Let a link's text name its target, never "here" or "hier", and link a page in its own language.
+- Spell out an abbreviation where a text first uses it, unless every reader knows it, such as HTML or URL.
 
 ## Release posts
 
