@@ -44,7 +44,7 @@ One that keeps each language in Markdown files of its own.
 :::
 
 - `:by:` is required: `human` or `agent`. The labels `contributionHuman` and `contributionAgent` of the language name the kind.
-- `:author:` names the author and `:date:` dates the turn, as in `2026-11-26`.
+- `:author:` names the author and `:date:` dates the turn, as in `2026-11-26`, or with its time and time zone, as in `2026-11-26T09:30:00+01:00` or `2026-11-26T08:30:00Z`.
 - A label, `(name)=` on the line above, lets another turn link to it; see [Labels and numbers](/en/books/blyss/authoring/labels-numbers-references/#labels).
 - The JSON-LD of the page names the authors as its `contributor`: a human as a `Person`, an agent as a `SoftwareApplication`. A human without a name is the publisher of the website.
 
