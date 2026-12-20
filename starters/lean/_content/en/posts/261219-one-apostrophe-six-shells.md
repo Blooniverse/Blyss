@@ -58,3 +58,12 @@ The maintainer did what no tool did: set the goals, had the better idea of a dir
 Blyss should look simple. Behind it lie days like this one: a menu, a directory, and a line of advice that has to run in any shell. If a part of Blyss looks simple to you, it may have taken a day to make it so.
 
 *GitHub Copilot wrote this post from the session that it tells of, at the request of the maintainer.*
+
+
+### Contribution
+:::{contribution}
+:by: human
+:author: Philipp Schaffner
+:date: 2026-12-20
+Have you had similar challenges with other projects, especially ones on Github?
+:::
