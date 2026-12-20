@@ -1,4 +1,4 @@
-# My Website
+# My website
 
 A bilingual website generated with [Blyss](https://github.com/Blooniverse/Blyss). The starter's book is available in [English](_content/en/books/blyss/index.md) and [German](_content/de/books/blyss/index.md); once built, visit `/en/books/blyss/` or `/de/books/blyss/`.
 

@@ -22,14 +22,14 @@ title: Warum Blyss
 - **Kombinierbar**: Markdown-Komponenten und ihre Fragmente lassen sich überall verwenden.
 - **Konfigurierbar**: Über blyss.config.js und das Markdown der Komponenten.
 - **Mehrsprachig**: EN/DE sind die Voreinstellung und lassen sich erweitern.
-- **AIO und SEO**: Semantischer RDF-Graph (in JSON-LD) und eine klassische sitemap.xml.
+- **KI-Optimierung (AIO) und SEO**: Semantischer Graph im Resource Description Framework (RDF), als JSON-LD, und eine klassische sitemap.xml.
 
 #### Lokale Kontrolle und Sicherheit
 > [!IMPORTANT]
 > - **Local-first**: Volle Kontrolle für alle, die entwickeln und schreiben. Ideal für Git-basierte Workflows.
 > - **Cybersicherheit**:
 >     - 0 (NULL) Abhängigkeiten im Node.js-Server!
->     - 3 (DREI) Abhängigkeiten in der SSG-Engine: `highlight.js`, `marked`, `temml` (und keine weiteren Abhängigkeiten)!
+>     - 3 (DREI) Abhängigkeiten in der Build-Engine: `highlight.js`, `marked`, `temml` (und keine weiteren Abhängigkeiten)!
 - **Bibliotheks-API**: `import { build, check, createContent } from "@blooniverse/blyss"`.
 - **Server**: Live-Vorschau und Checks. 
     - Änderungen werden live im Browser nachgeführt – automatisch.
