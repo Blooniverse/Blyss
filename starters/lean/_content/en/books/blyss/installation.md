@@ -27,7 +27,7 @@ Open `http://localhost:3000`. To add Blyss to an existing website instead, run `
 - It refuses any other non-empty directory and never overwrites existing files.
 - If copying fails, it removes only what it created.
 - It names the package after the directory and depends on the running Blyss version.
-- It does not install dependencies, initialize Git, build, serve or use the network.
+- It does not install dependencies, initialise Git, build, serve or use the network.
 - `--starter <name>` copies another starter bundled with Blyss; today that is only `lean`, the default. `--starter <path>`, such as `./my-site`, copies a directory of your own that has a `blyss.config.js`, such as a website with [a theme of your own](/en/books/blyss/templates/#your-own-theme). Its `.git/`, `node_modules/`, `public/` and links stay behind; without a `package.json` file, it gets that of the lean starter. The new website must lie outside it.
 
 ## Commands
@@ -47,7 +47,7 @@ Run these commands from the website root, where `blyss.config.js` lives: they ca
 The commands take these arguments:
 
 - `blyss new <page|post|doc> "<title>"` creates a [draft](/en/books/blyss/authoring/pages-and-posts/#drafts) in the default language, with a front matter that the build accepts, and never replaces a file. `--lang <key>` chooses another language, `--slug <slug>` another file name and `--key <translationKey>` makes it the translation of a page in another language; without it, a translationKey that another file has already is refused. `--book <name>` puts a doc into one of the other [books](/en/books/blyss/authoring/books/#several-books), or with `--slug index` starts a new book by its start page; without it, a doc goes into the first. Posts are named after their date, as in `261126-a-title.md`.
-- `blyss check` builds everything, the drafts included, without writing: it reports every broken file at once, then the pages that lack a `translationKey` or a translation, each `#` heading in the text of a page, post or doc, since the templates already show its title as its heading, and the [options of MyST](/en/books/blyss/authoring/markdown-spice/) that Blyss ignores. `--json` prints the report for a script or an AI agent. It ends with the exit code 1 if a build would fail.
+- `blyss check` builds everything, the drafts included, without writing: it reports every broken file at once, then the pages that lack a `translationKey` or a translation, each `#` heading in the text of a page, post or doc, since the templates already show its title as its heading, and the [options of Myst](/en/books/blyss/authoring/markdown-spice/) that Blyss ignores. `--json` prints the report for a script or an AI agent. It ends with the exit code 1 if a build would fail.
 - `blyss build --drafts` builds the [drafts](/en/books/blyss/authoring/pages-and-posts/#drafts) as well, which every other build leaves out.
 - `blyss --help` lists the commands and `blyss --version` shows the version of Blyss.
 - `blyss serve --hostbind <address> --port <number>` serves on another address or port.
@@ -85,7 +85,7 @@ services:
       - "127.0.0.1:3000:3000"
 ```
 
-On macOS and Windows, a container of Docker or Podman runs in a virtual machine, which shares the folder of the website with the host. A change that an editor on the host saves there reaches the files of the container, but the container's system does not tell `blyss serve --watch` of it: the website is not rebuilt. `BLYSS_POLL=1`, or `--poll` on the command line, makes the server look at the files every half second instead. Any value but an empty one, `0` or `false` turns polling on.
+On Macos and Windows, a container of Docker or Podman runs in a virtual machine, which shares the folder of the website with the host. A change that an editor on the host saves there reaches the files of the container, but the container's system does not tell `blyss serve --watch` of it: the website is not rebuilt. `BLYSS_POLL=1`, or `--poll` on the command line, makes the server look at the files every half second instead. Any value but an empty one, `0` or `false` turns polling on.
 
 ## Website structure
 
@@ -100,6 +100,6 @@ A website consists of:
 
 A website without `components/` or `static/` has no components or no such files.
 
-Blyss ignores the files that operating systems write into the folders they show: `.DS_Store` and `._<name>` of macOS, `Thumbs.db` and `desktop.ini` of Windows. It neither publishes them nor rebuilds the website when they change.
+Blyss ignores the files that operating systems write into the folders they show: `.DS_Store` and `._<name>` of Macos, `Thumbs.db` and `desktop.ini` of Windows. It neither publishes them nor rebuilds the website when they change.
 
 Every build deletes and recreates `public/`: edit the sources, not `public/`. Blyss refuses to build into the website root or a directory containing or inside a source directory. The bundled starter stays unchanged when `init` copies it; the new website is yours to edit.

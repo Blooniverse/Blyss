@@ -7,11 +7,11 @@ translationKey: blyss-components
 
 ## Aufbau und Verwendung
 
-Eine Komponente liegt in `components/<name>/`; ihr Name beginnt mit einem lateinischen Buchstaben und enthält nur lateinische Buchstaben und Ziffern. Zu ihr gehören:
+Eine *Komponente* liegt in `components/<name>/`; ihr Name beginnt mit einem lateinischen Buchstaben und enthält nur lateinische Buchstaben und Ziffern. Zu ihr gehören:
 
 - `<name>.html`: die Vorlage, als einzige Datei benötigt.
 - `<name>.data.js`: optional; sie prüft Einstellungen und bereitet Werte vor.
-- Weitere Dateien wie CSS und Browser-JavaScript: Sie werden unter `/components/<name>/` veröffentlicht; die Vorlage bindet sie selbst ein.
+- Weitere Dateien wie CSS und Browser-Javascript: Sie werden unter `/components/<name>/` veröffentlicht; die Vorlage bindet sie selbst ein.
 - `_content/<Sprache>/components/<name>.md`: optional die sprachabhängigen Texte.
 - `components.<name>` in `blyss.config.js`: die Standardeinstellungen, die ein Block für ein einzelnes Vorkommen überschreibt.
 
@@ -76,7 +76,7 @@ const html = withBasePath(withExternalLinks(renderDocument(markdown, "this text"
 - `withBasePath(html, basePath)` ergänzt URLs, die mit `/` beginnen, um den Pfad einer Website unterhalb eines Pfads.
 - Ein Text, der sich nicht lesen lässt, wirft einen Fehler mit der Meldung des Builds.
 
-Der Renderer umfasst rund 1 MB JavaScript; ein Skript sollte ihn erst laden, wenn es ihn braucht. Er wird unter der Lizenz von Blyss, der GPL-3.0, veröffentlicht, zusammen mit den Lizenzen von marked, Temml und highlight.js. Ohne eine solche Komponente veröffentlicht eine Website ihn nicht. Die Live-Demo auf den Startseiten des Starters verwendet ihn: Entfernen Sie `{{componentLiveDemo}}` aus `pages/index.md`, um auf sie zu verzichten.
+Der Renderer umfasst rund 1 MB Javascript; ein Skript sollte ihn erst laden, wenn es ihn braucht. Er wird unter der Lizenz von Blyss, der GPL-3.0, veröffentlicht, zusammen mit den Lizenzen von marked, Temml und highlight.js. Ohne eine solche Komponente veröffentlicht eine Website ihn nicht. Die Live-Demo auf den Startseiten des Starters verwendet ihn: Entfernen Sie `{{componentLiveDemo}}` aus `pages/index.md`, um auf sie zu verzichten.
 
 ## Komponenten in Hero und Overlay
 
@@ -132,7 +132,7 @@ heightOverall: 12rem
 ```
 ````
 
-Der Text, der in der Galerie einem Bild in seinem Listenpunkt folgt, hier „Ankunft im Morgengrauen“, ist der Text dieses Bildes: Die Galerie zeigt ihn unter ihrem Bildstreifen, solange das Bild in der Mitte steht, und unter dem vergrößerten Bild.
+Der Text, der in der Galerie einem Bild in seinem Listenpunkt folgt, hier "Ankunft im Morgengrauen", ist der Text dieses Bildes: Die Galerie zeigt ihn unter ihrem Bildstreifen, solange das Bild in der Mitte steht, und unter dem vergrößerten Bild.
 
 Für einen Block gilt:
 
@@ -161,7 +161,7 @@ Beispiele stehen unter [Markdown-Würze](/de/books/blyss/verfassen/markdown-wuer
 - Ein Komponenten-Datenskript kann solche Sprachen mit `export const languages = ["mermaid"];` anmelden; jede Sprache darf nur einer Komponente gehören.
 - Für diese Komponenten sind `source` und `content` Code statt Markdown, und `texts` ist leer.
 
-Der Browser lädt die Bibliothek erst, wenn das Diagramm nahe am Fenster ist oder sein Overlay geöffnet wird. Bis dahin, ohne JavaScript oder bei einem Fehler bleibt der Code sichtbar; die Fehlermeldung und bei Flussdiagrammen `yes` und `no` stehen in den jeweiligen Komponententexten. Die Standardbibliotheken kommen von jsDelivr und übermitteln dabei die IP-Adresse der Besuchenden. Um dies zu vermeiden, kopieren Sie die Dateien nach `static/assets/` und setzen die URLs in `blyss.config.js` auf lokale Pfade:
+Der Browser lädt die Bibliothek erst, wenn das Diagramm nahe am Fenster ist oder sein Overlay geöffnet wird. Bis dahin, ohne Javascript oder bei einem Fehler bleibt der Code sichtbar; die Fehlermeldung und bei Flussdiagrammen `yes` und `no` stehen in den jeweiligen Komponententexten. Die Standardbibliotheken kommen von Jsdelivr und übermitteln dabei die IP-Adresse der Besuchenden. Um dies zu vermeiden, kopieren Sie die Dateien nach `static/assets/` und setzen die URLs in `blyss.config.js` auf lokale Pfade:
 
 | Einstellung | Datei und Quelle | Beispiel-URL |
 | --- | --- | --- |

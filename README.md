@@ -2,13 +2,13 @@
 ## SMALL SOURCE. BIG EXPRESSION.
 [![Last commit on main](https://img.shields.io/github/last-commit/Blooniverse/Blyss/main)](https://github.com/Blooniverse/Blyss/commits/main/)
 [![Build & test](https://github.com/Blooniverse/Blyss/actions/workflows/ci-dev-build-test.yml/badge.svg?branch=main&event=push)](https://github.com/Blooniverse/Blyss/actions/workflows/ci-dev-build-test.yml)
-[![CodeQL](https://github.com/Blooniverse/Blyss/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/Blooniverse/Blyss/actions/workflows/github-code-scanning/codeql)
+[![Codeql](https://github.com/Blooniverse/Blyss/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/Blooniverse/Blyss/actions/workflows/github-code-scanning/codeql)
 [![npm](https://img.shields.io/npm/v/@blooniverse/blyss)](https://www.npmjs.com/package/@blooniverse/blyss)
 
-Blyss is a lean, local-first SSG (static site generator) for Markdown++. Ships with a dependency-free Node.js server.
+Blyss is a lean, local-first static site generator (SSG) for Markdown++. Ships with a dependency-free Node.js server.
 
 ↪︎ Multilingual sites with Markdown++ — featuring rich charts & diagrams, LaTeX maths, automatic references.
-- Technical & scientific: [MyST](https://mystmd.org/) directives and more!  
+- Technical & scientific: [Myst](https://mystmd.org/) directives and more!  
 
 ↪︎ Secure local control.
 - Creative: Authors co-design the visuals.
@@ -18,10 +18,10 @@ Blyss is a lean, local-first SSG (static site generator) for Markdown++. Ships w
 
 ## Features
 
-- **Markdown++**: AI & KMS ready for the knowledge management era.
+- **Markdown++**: Ready for AI and for knowledge management systems (KMS).
     - **Data visualisation**: Extensive charting — via [Flowchart.js](https://flowchart.js.org/), [Mermaid](https://mermaid.js.org/), even [Vega-Lite](https://vega.github.io/vega-lite/).
     - **Formulae**: LaTeX in Markdown to MathML in HTML — via [Temml.org](https://temml.org/).
-    - **Callouts & figures**: Admonitions, images and figures as [MyST](https://mystmd.org/) directives, plus GitHub alerts.
+    - **Callouts & figures**: Admonitions, images and figures as [Myst](https://mystmd.org/) directives, plus Github alerts.
     - **Labels, numbers & references**: Numbered figures and formulae, and references that fill in their own text.
     - **Code highlighting**: Supports nearly 200 languages — via [Highlight.js](https://highlightjs.org/).
     - **Task lists**: `- [x]` and `- [ ]` as checkboxes.
@@ -37,12 +37,12 @@ Blyss is a lean, local-first SSG (static site generator) for Markdown++. Ships w
 - **Composable**: Markdown components as plug-ins – engine-decoupled & transferable between websites.
 - **Configurable**: Via blyss.config.js and component Markdown.
 - **Multilingual**: EN/DE are defaults — they can be extended.
-- **AIO & SEO**: Semantic RDF graph (in JSON-LD), plus a classic sitemap.xml and RSS feeds of the posts and the docs.
+- **AI optimisation (AIO) & SEO**: Semantic graph in the Resource Description Framework (RDF), as JSON-LD, plus a classic sitemap.xml and RSS feeds of the posts and the docs.
 > [!IMPORTANT]
 > - **Local-first**: Full control for devs & authors. Ideal for Git-based workflows.
 > - **Cybersecurity**:
 >     - 0 (ZERO) dependencies in the Node.js server!
->     - 3 (THREE) dependencies in the SSG engine: `highlight.js`, `marked`, `temml` (nor any further dependencies)!
+>     - 3 (THREE) dependencies in the build engine: `highlight.js`, `marked`, `temml` (nor any further dependencies)!
 - **Library API**: `import { build, check, createContent } from "@blooniverse/blyss"`.
 - **Server**: Live preview & checks: 
     - Rebuild and reload on changes – automatically.
@@ -101,7 +101,7 @@ Don't fork or clone this repository to build a website: it holds the engine, its
 
 To add Blyss to an existing website instead, that website must already contain the files of a Blyss website, as `blyss init` creates them. Next to its `package.json`, it has:
 
-- `blyss.config.js`, the settings – incl. the web host's configuration (eg Azure SWA);
+- `blyss.config.js`, the settings – incl. the web host's configuration, eg for Azure Static Web Apps (Azure SWA);
 - `_content/`, the pages, posts, docs and texts;
 - `templates/` and `components/`, the layout;
 - `static/`, the images, stylesheets and other files copied unchanged.
@@ -139,8 +139,8 @@ npx blyss --version                         # show the Blyss version
 ```
 
 The `npm` scripts shown are included in the starter.
-- For `new`, use `page`, `post` or `doc`; `--book`, `--lang`, `--slug` and `--key` customize the draft.
-- With `serve`, `--drafts` and `--poll` require `--watch`. `BLYSS_POLL=1` turns polling on as well: in a container on macOS or Windows, the changes that the host makes to the files tell no watcher.
+- For `new`, use `page`, `post` or `doc`; `--book`, `--lang`, `--slug` and `--key` customise the draft.
+- With `serve`, `--drafts` and `--poll` require `--watch`. `BLYSS_POLL=1` turns polling on as well: in a container on Macos or Windows, the changes that the host makes to the files tell no watcher.
 - See [installation and commands](starters/lean/_content/en/books/blyss/installation.md) for details.
 
 
@@ -171,6 +171,6 @@ npm start       # preview public/ locally at http://localhost:3000 - via `blyss 
 > In a built starter, visit `/en/books/blyss/` or `/de/books/blyss/`.
 
 
-## License
+## Licence
 
-Blyss and its starter are licensed under the [GNU General Public License v3.0](LICENSE). The starter also ships the stylesheet and the font of [Temml](https://temml.org/) under the [MIT License](starters/lean/static/assets/temml/LICENSE.txt). Its GitHub mark, `static/assets/img/github.svg`, is from [Primer Octicons](https://github.com/primer/octicons), under the MIT License that the file includes.
+Blyss and its starter are licensed under the [GNU General Public License v3.0](LICENSE). The starter also ships the stylesheet and the font of [Temml](https://temml.org/) under the [MIT License](starters/lean/static/assets/temml/LICENSE.txt). Its Github mark, `static/assets/img/github.svg`, is from [Primer Octicons](https://github.com/primer/octicons), under the MIT License that the file includes.

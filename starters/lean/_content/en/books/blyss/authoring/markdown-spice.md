@@ -11,7 +11,7 @@ Beyond plain Markdown, Blyss renders formulae, diagrams, callouts and figures as
 
 ## Formulae
 
-A formula is LaTeX between dollar signs. Within a text, one dollar sign stands on each side, as in $e^{i\pi} + 1 = 0$. A formula on lines of its own stands between two dollar signs on each side:
+A *formula* is LaTeX between dollar signs. Within a text, one dollar sign stands on each side, as in $e^{i\pi} + 1 = 0$. A formula on lines of its own stands between two dollar signs on each side:
 
 $$
 x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
@@ -21,7 +21,7 @@ Blyss turns each formula into MathML during the build, which browsers show witho
 
 No space follows the first dollar sign of a formula, none precedes its second one, and no digit follows that one, so prices such as $5 and $10 stay text. Write `\$` for any other dollar sign that starts no formula. Dollar signs in code remain text; a formula ends before a code span and is not rendered in an image description. Inline `$$…$$` is also supported. [Temml](https://temml.org/docs/en/supported.html) lists supported LaTeX.
 
-As in [MyST](https://mystmd.org/guide/math), a formula needs no dollar signs, which suits a text about prices:
+As in [Myst](https://mystmd.org/guide/math), a formula needs no dollar signs, which suits a text about prices:
 
 - Within a text, `{math}` precedes the LaTeX in backticks: `` {math}`a^2 + b^2 = c^2` `` gives {math}`a^2 + b^2 = c^2`.
 - On lines of its own, a formula is the body of a `{math}` [directive](#directives):
@@ -44,7 +44,7 @@ Formulas also work in component texts, fragments and the cards of the regions. T
 
 ## Diagrams
 
-A fenced code block in the language of a diagram component shows that diagram instead of its code. The browser draws it once it comes near the window, with a library that it loads then; until that moment, and without JavaScript, the code is shown.
+A fenced code block in the language of a diagram component shows that diagram instead of its code. The browser draws it once it comes near the window, with a library that it loads then; until that moment, and without Javascript, the code is shown.
 
 
 ### Mermaid
@@ -165,7 +165,7 @@ The language `vega-lite` shows a [Vega-Lite](https://vega.github.io/vega-lite/) 
 
 ## Callouts
 
-A callout sets a note or a warning apart from the text around it. As in [MyST](https://mystmd.org/guide/admonitions), it is a [directive](#directives) with the name of its kind:
+A *callout* sets a note or a warning apart from the text around it. As in [Myst](https://mystmd.org/guide/admonitions), it is a [directive](#directives) with the name of its kind:
 
 ````markdown
 ```{note}
@@ -214,7 +214,7 @@ A callout has three further forms:
 
 - **Dropdown**: the class `dropdown` makes a callout one that opens at a click on its title. The option `open` shows it open from the start.
 - **`{admonition}`**: a callout without a kind of its own. It has the title that it is given, or none, and the colour of the kind that one of its classes names.
-- **Alerts**: as on GitHub, a quotation that starts with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` is a callout of that kind. Each of its lines starts with `>`.
+- **Alerts**: as on Github, a quotation that starts with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` is a callout of that kind. Each of its lines starts with `>`.
 
 ````markdown
 :::{admonition} Why is `public/` not in Git?
@@ -240,7 +240,7 @@ A callout is a `div` with the classes `admonition` and its kind, and its title a
 
 ## Images and figures
 
-`![description](url)` shows an image within a text. As in [MyST](https://mystmd.org/guide/figures), two [directives](#directives) show an image on lines of its own, each with the URL of the image after its name:
+`![description](url)` shows an image within a text. As in [Myst](https://mystmd.org/guide/figures), two [directives](#directives) show an image on lines of its own, each with the URL of the image after its name:
 
 - `{image}` shows the image alone.
 - `{figure}` shows it with a caption, the body of the directive.
@@ -294,13 +294,13 @@ Two images of the gallery.
 
 ## Directives
 
-Callouts, `{image}`, `{figure}` and `{math}` are directives of [MyST](https://mystmd.org/guide/syntax-overview), and, with Blyss's own [`{contribution}`](/en/books/blyss/authoring/agentic-co-authoring/#turns-of-humans-and-agents), the only ones that Blyss reads. They share one form:
+Callouts, `{image}`, `{figure}` and `{math}` are directives of [Myst](https://mystmd.org/guide/syntax-overview), and, with Blyss's own [`{contribution}`](/en/books/blyss/authoring/agentic-co-authoring/#turns-of-humans-and-agents), the only ones that Blyss reads. They share one form:
 
-- **Name**: the opening fence names the directive in braces. The text after the name is its argument, such as a title or a URL.
-- **Fences**: a directive stands between two lines of at least three backticks or of at least three colons, which mean the same. Colons suit a body of Markdown, such as that of a callout: another tool, such as GitHub, then shows the body as text rather than as code. Backticks suit a formula.
+- **Name**: the opening fence names the directive in braces. The text after the name is its *argument*, such as a title or a URL.
+- **Fences**: a directive stands between two lines of at least three backticks or of at least three colons, which mean the same. Colons suit a body of Markdown, such as that of a callout: another tool, such as Github, then shows the body as text rather than as code. Backticks suit a formula.
 - **Nesting**: the closing fence is at least as long as the opening one. A directive therefore holds a directive or a code block with a shorter fence, or with the other kind of fence.
 - **Options**: they follow the opening fence at once, as lines of `:key: value` or, as in the block of a component, as lines of `key: value` between two lines of `---`. A line of text that starts like an option follows an empty line.
-- **Strictness**: an option that MyST knows but Blyss does not use, such as the `icon` of a callout or the `height` of an image, changes nothing; the build and `blyss check` warn of it, so that texts written for MyST build as they are. Any other option, such as a misspelt one, stops the build with a message that names the file. So do an image without a URL and a `width` or an `align` that is not valid.
+- **Strictness**: an option that Myst knows but Blyss does not use, such as the `icon` of a callout or the `height` of an image, changes nothing; the build and `blyss check` warn of it, so that texts written for Myst build as they are. Any other option, such as a misspelt one, stops the build with a message that names the file. So do an image without a URL and a `width` or an `align` that is not valid.
 - **Other names**: a fence with any other name in braces stays what it is in Markdown, a code block between backticks and text between colons.
 
 Directives work in every Markdown text, also within a list, a quotation or another directive. Within a directive, as within a list, a diagram or the [block of a component](/en/books/blyss/components/#blocks), which double braces name, remains code.
@@ -325,7 +325,7 @@ The starter's `static/assets/css/main.css` colours the `hljs-…` classes; prese
 
 ## Task lists
 
-A list item that starts with `[ ]` or `[x]` shows a checkbox, as on GitHub and in editors such as MarkText:
+A list item that starts with `[ ]` or `[x]` shows a checkbox, as on Github and in editors such as Marktext:
 
 ```markdown
 - [x] Write the text
