@@ -128,6 +128,10 @@
 
 ### Changes
 
+- **Starter links**: the links of the top bar, of the footer, of the tag
+  cloud and of the list pages, but the titles of the post cards, are no
+  longer underlined; while hovered, they show their dotted underline barely,
+  almost transparent, on the list pages a little more visibly.
 - **Tag cloud**: the tag index, `/<language>/tags/`, is a tag cloud across
   the whole width of the page: each tag keeps its post count and is the
   larger the more posts it has, by its `data-weight` from 1 to 9 on a

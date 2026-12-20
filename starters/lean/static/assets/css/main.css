@@ -272,6 +272,14 @@ nav a:hover > img { opacity: .7; }
   box-shadow: 0 1px 0 var(--card-border);
 }
 .site-bar ul { margin: 0; }
+/* The links of the top bar, of the footer and of the tag cloud show their dotted underline only while hovered, and
+   then barely. */
+:is(.site-bar, body > footer, .tag-cloud) a { text-decoration-color: transparent; }
+:is(.site-bar, body > footer, .tag-cloud) a:hover { text-decoration-color: hsla(202, 100%, 25%, .2); }
+/* So do those of the list pages but the titles of the post cards, a little more visibly; :where() lets the tag cloud
+   keep its fainter underline. */
+:where(body[data-kind="list"] main) a:where(:not(.post-card h2 a)) { text-decoration-color: transparent; }
+:where(body[data-kind="list"] main) a:where(:not(.post-card h2 a)):hover { text-decoration-color: hsla(202, 100%, 25%, .4); }
 .logo { flex: none; text-decoration: none; }
 .logo img { display: block; width: auto; height: 1.5rem; }
 .site-bar search { margin-left: auto; }
@@ -411,7 +419,6 @@ body[data-kind="list"] main:has(.tag-cloud) { max-width: none; }
 .tag-cloud li:nth-child(3n + 1) { top: -.15em; }
 .tag-cloud li:nth-child(4n + 2) { top: .15em; }
 .tag-cloud a { color: color-mix(in srgb, var(--color202) calc((var(--weight) - 1) * 12.5%), var(--color202grey)); }
-.tag-cloud a:not(:hover) { text-decoration: none; }
 .tag-count { font-size: .75rem; font-weight: 400; color: var(--color202grey); }
 .tag-cloud [data-weight="2"] { --weight: 2; }
 .tag-cloud [data-weight="3"] { --weight: 3; }
