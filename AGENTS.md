@@ -94,7 +94,7 @@ CI tests the newest Node.js 24 and 26. To test the oldest supported version: `N=
 
 ## Writing
 
-These rules apply to every text in this repository, the starter's content included.
+These rules apply to the texts of `README.md`, `AGENTS.md` and the starter, `starters/lean/`; `CHANGELOG.md` keeps its past entries as they were written. Where they say nothing, follow the [Google developer documentation style guide](https://developers.google.com/style) and, for German, the [Microsoft German style guide](https://learn.microsoft.com/globalization/reference/microsoft-style-guides).
 
 - Write English in British spelling, with -ise: colour, licence as the noun, organise.
 - Write no word in mixed case, brands included: "Github", "Powershell", "Javascript". Only a technical or scientific term whose meaning depends on its case keeps it, such as `translationKey`, pH or mRNA.
@@ -107,12 +107,13 @@ These rules apply to every text in this repository, the starter's content includ
 - Never translate code: commands, options, keys, paths and identifiers stay as they are; translate only the texts of examples.
 - Let a link's text name its target, never "here" or "hier", and link a page in its own language.
 - Spell out an abbreviation where a text first uses it, unless every reader knows it, such as HTML or URL.
+- Check a text with [Vale](https://vale.sh/): `vale sync` once, then `vale README.md AGENTS.md starters/lean`. `.vale.ini` and the style in `.github/styles/Blyss/` check most of these rules; `ci-dev-lint-prose.yml` annotates the lines that a pull request adds. Vale cannot judge a term, a gender form without a star, a translated piece of code or a link into the other language, and it skips the texts inside a fenced directive such as `{contribution}`, in the settings of a component and in `blyss.config.js`: check those yourself.
 
 ## Release posts
 
 Each version of Blyss gets a post in the starter, and the posts on all versions stay in `_content/`: `blyss init` copies them into every new website. When the maintainer asks for the post on a version, as the steps of a release in `cd-prod-publish-npm.yml` have them do:
 
-- Take its content from the version's section of `CHANGELOG.md` and the docs that it concerns, nothing else. Open with what the version brings its users, explain each breaking change with the steps to update, and sum up the rest. Link those docs in the starter's book, `CHANGELOG.md` on GitHub and the release, `https://github.com/Blooniverse/Blyss/releases/tag/v<version>`.
+- Take its content from the version's section of `CHANGELOG.md` and the docs that it concerns, nothing else. Open with what the version brings its users, explain each breaking change with the steps to update, and sum up the rest. Link those docs in the starter's book, `CHANGELOG.md` on Github and the release, `https://github.com/Blooniverse/Blyss/releases/tag/v<version>`.
 - Write it in each language of the starter, each text for its readers, as `starters/lean/_authoring/style-guide.md` asks. Give it a title that names the version and what it brings most, and in every language the slug `blyss-release-v<version>` with hyphens for the dots: `node bin/blyss.js new post --slug blyss-release-v1-0-1 "<title>"`, adding `--lang <language> --key <its translationKey>` for each further language. Then remove `draft: true`, so that the post ships with the version.
 - Date it with the date of the version in `CHANGELOG.md`, or today while it has none: in `datePublished`, and at the start of the names of its files and of its `translationKey`. `blyss new` dates it today: if the version's date differs, change all three in every language.
 - Keep the posts on the versions before, `*-blyss-release-v*.md`, in every language: never remove one.

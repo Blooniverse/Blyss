@@ -1,0 +1,45 @@
+extends: substitution
+message: "Write British '%s' rather than '%s'."
+link: https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md#writing
+level: warning
+ignorecase: true
+exceptions:
+  - GNU General Public License
+  - MIT License
+  - capsize
+  - prize
+  - prizes
+  - resize
+  - resized
+  - resizes
+  - resizing
+  - seize
+  - seized
+  - seizes
+swap:
+  '(\w{2,})iz(e|es|ed|ing|ation|ations|er|ers)': $1is$2
+  '(ana|cata|paraly)lyz(e|es|ed|ing)': $1lys$2
+  behavior: behaviour
+  behaviors: behaviours
+  canceled: cancelled
+  canceling: cancelling
+  center: centre
+  centered: centred
+  color: colour
+  colors: colours
+  defense: defence
+  favor: favour
+  favorite: favourite
+  flavor: flavour
+  gray: grey
+  honor: honour
+  humor: humour
+  labeled: labelled
+  labeling: labelling
+  '(?:(?:GNU General Public|MIT) )?license': licence
+  licenses: licences
+  modeled: modelled
+  modeling: modelling
+  neighbor: neighbour
+  traveled: travelled
+  traveling: travelling

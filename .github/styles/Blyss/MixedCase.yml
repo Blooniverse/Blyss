@@ -1,0 +1,16 @@
+extends: existence
+message: "Write '%s' without mixed case, unless its meaning depends on its case."
+link: https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md#writing
+level: warning
+ignorecase: false
+tokens:
+  - '\b[A-Za-z]*[a-z][A-Z][A-Za-z]*\b'
+exceptions:
+  - LaTeX
+  - MathML
+  - reStructuredText
+  - TeX
+  - translationKey
+  - pH
+  - mRNA
+  - npm

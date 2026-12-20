@@ -1,0 +1,9 @@
+extends: existence
+message: "Let the link text name its target instead of '%s'."
+link: https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md#writing
+ignorecase: true
+nonword: true
+level: warning
+scope: raw
+tokens:
+  - '(?<=\[\s*)(?:hier|klicken sie hier|mehr|weiterlesen|diese seite)[.!]?(?=\s*\][(\[])'
