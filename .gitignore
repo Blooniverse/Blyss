@@ -1,3 +1,7 @@
 node_modules/
 public/
 .DS_Store
+
+# Vale downloads the Google style with vale sync; only the Blyss style is kept
+.github/styles/*
+!.github/styles/Blyss/

@@ -39,14 +39,14 @@ scripts/local-testing-package.sh [path/to/website]   # pack Blyss, then build we
 - Keep this repository engine-only: website content, static assets, templates and components belong in `starters/lean/`; the root `blyss.config.js` only previews the starter.
 - Keep authored content, static assets, source code, templates, and generated output separate; only a component in `components/<name>/` keeps its template, stylesheet and script together, while its texts stay in `_content/`.
 - Keep every component configurable per instance: a block in the Markdown of a page, post or doc gives a component a text and settings of its own, without a change to the component or to `blyss.config.js`.
-- Trust the authors: their HTML passes through unsanitized. Code that reads it handles valid HTML and common mistakes; HTML malformed on purpose is out of scope.
+- Trust the authors: their HTML passes through unsanitised. Code that reads it handles valid HTML and common mistakes; HTML malformed on purpose is out of scope.
 - Treat `public/` as disposable generated output.
 
 ### Languages
 
 - Preserve English and German language support.
 - Keep the engine open to any number of languages: take them, their order and the default language from `blyss.config.js`, never from hard-coded language keys.
-- Preserve clean localized URLs.
+- Preserve clean localised URLs.
 - Preserve translation relationships through `translationKey`.
 
 ### Output and server
@@ -74,7 +74,7 @@ scripts/local-testing-package.sh [path/to/website]   # pack Blyss, then build we
 
 For every code change (apart from small edits, for instance an SVG file revision or a README update):
 
-1. Run `node --check` on all JavaScript files, including the browser scripts of `starters/lean/`: `git ls-files -z --cached --others --exclude-standard '*.js' | xargs -0 -n1 node --check` (`--others` adds the new files that git does not track yet).
+1. Run `node --check` on all Javascript files, including the browser scripts of `starters/lean/`: `git ls-files -z --cached --others --exclude-standard '*.js' | xargs -0 -n1 node --check` (`--others` adds the new files that git does not track yet).
 
 2. Run `npm test` – it builds `starters/lean/` into `public/`, then its tests check the JSON-LD and its `@graph`, the English and German routes, the root 302 redirect, the 404 of a missing route, the order of recent posts by `datePublished`, that no template placeholders remain, and that `public/sitemap.xml` lists every page but the 404 pages.
 
@@ -90,11 +90,11 @@ CI tests the newest Node.js 24 and 26. To test the oldest supported version: `N=
 
 - Document a change that users notice in the starter's book, `starters/lean/_content/en/books/blyss/` and `de/books/blyss/`, in both languages alike, and in `README.md` where it covers the subject.
 - Add an entry to `CHANGELOG.md`, in the section of the unreleased version: `- **Topic**: what changed`. It goes under `### Breaking changes`, `### New features`, `### Changes` or `### Fixes`; these headings keep this order, so add a missing one in its place.
-- Leave `version` in `package.json`, the date of a version in `CHANGELOG.md` and the releases to the maintainer: `cd-prod-publish-npm.yml` publishes a GitHub release to npm.
+- Leave `version` in `package.json`, the date of a version in `CHANGELOG.md` and the releases to the maintainer: `cd-prod-publish-npm.yml` publishes a Github release to npm.
 
 ## Writing
 
-These rules apply to every text in this repository, the starter's content included.
+These rules apply to the texts of `README.md`, `AGENTS.md` and the starter, `starters/lean/`; `CHANGELOG.md` keeps its past entries as they were written. Where they say nothing, follow the [Google developer documentation style guide](https://developers.google.com/style) and, for German, the [Microsoft German style guide](https://learn.microsoft.com/globalization/reference/microsoft-style-guides).
 
 - Write English in British spelling, with -ise: colour, licence as the noun, organise.
 - Write no word in mixed case, brands included: "Github", "Powershell", "Javascript". Only a technical or scientific term whose meaning depends on its case keeps it, such as `translationKey`, pH or mRNA.
@@ -106,13 +106,15 @@ These rules apply to every text in this repository, the starter's content includ
 - Write English headings in sentence case.
 - Never translate code: commands, options, keys, paths and identifiers stay as they are; translate only the texts of examples.
 - Let a link's text name its target, never "here" or "hier", and link a page in its own language.
-- Spell out an abbreviation where a text first uses it, unless every reader knows it, such as HTML or URL.
+- Spell out an abbreviation where a text first uses it, followed by the abbreviation in parentheses, which later mentions use: "Azure Static Web Apps (Azure SWA)". An abbreviation that every reader knows, such as HTML or URL, needs neither.
+- Keep punctuation simple: write "eg" and "ie" without full stops and without a comma after them, never `e.g.` or `i.e.,`.
+- Check a text with [Vale](https://vale.sh/): `vale sync` once, then `vale README.md AGENTS.md starters/lean`. `.vale.ini` and the style in `.github/styles/Blyss/` check most of these rules; `ci-dev-lint-prose.yml` annotates the lines that a pull request adds. Vale cannot judge a term, a gender form without a star, a translated piece of code or a link into the other language, it checks that a paragraph spells out an abbreviation, not that it does so before the first use, and it skips the texts inside a fenced directive such as `{contribution}`, in the settings of a component and in `blyss.config.js`: check those yourself.
 
 ## Release posts
 
 Each version of Blyss gets a post in the starter, and the posts on all versions stay in `_content/`: `blyss init` copies them into every new website. When the maintainer asks for the post on a version, as the steps of a release in `cd-prod-publish-npm.yml` have them do:
 
-- Take its content from the version's section of `CHANGELOG.md` and the docs that it concerns, nothing else. Open with what the version brings its users, explain each breaking change with the steps to update, and sum up the rest. Link those docs in the starter's book, `CHANGELOG.md` on GitHub and the release, `https://github.com/Blooniverse/Blyss/releases/tag/v<version>`.
+- Take its content from the version's section of `CHANGELOG.md` and the docs that it concerns, nothing else. Open with what the version brings its users, explain each breaking change with the steps to update, and sum up the rest. Link those docs in the starter's book, `CHANGELOG.md` on Github and the release, `https://github.com/Blooniverse/Blyss/releases/tag/v<version>`.
 - Write it in each language of the starter, each text for its readers, as `starters/lean/_authoring/style-guide.md` asks. Give it a title that names the version and what it brings most, and in every language the slug `blyss-release-v<version>` with hyphens for the dots: `node bin/blyss.js new post --slug blyss-release-v1-0-1 "<title>"`, adding `--lang <language> --key <its translationKey>` for each further language. Then remove `draft: true`, so that the post ships with the version.
 - Date it with the date of the version in `CHANGELOG.md`, or today while it has none: in `datePublished`, and at the start of the names of its files and of its `translationKey`. `blyss new` dates it today: if the version's date differs, change all three in every language.
 - Keep the posts on the versions before, `*-blyss-release-v*.md`, in every language: never remove one.

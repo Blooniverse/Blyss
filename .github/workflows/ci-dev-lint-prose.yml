@@ -1,0 +1,30 @@
+# Checks the texts of a pull request against the rules in AGENTS.md, section Writing, with Vale and .vale.ini.
+# It annotates the lines that the pull request adds and never fails: it is not a required check.
+
+name: CI > Prose lint
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [ "main" ]
+    types: [ "opened", "synchronize", "reopened" ]
+    paths:
+      - "**.md"
+      - ".vale.ini"
+      - ".github/styles/Blyss/**"
+      - ".github/workflows/ci-dev-lint-prose.yml"
+
+jobs:
+  vale:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: vale-cli/vale-action@v3
+      with:
+        version: 3.32.0
+        files: README.md,AGENTS.md,starters/lean
+        separator: ","
+        filter_mode: added
+        fail_on_error: false

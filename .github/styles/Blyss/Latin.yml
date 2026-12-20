@@ -1,0 +1,9 @@
+extends: substitution
+message: "Write '%s' rather than '%s'."
+link: https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md#writing
+level: warning
+ignorecase: true
+nonword: true
+swap:
+  '\be\.\s?g\.,?(?!\w)|\beg,(?!\w)': eg
+  '\bi\.\s?e\.,?(?!\w)|\bie,(?!\w)': ie

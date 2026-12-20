@@ -6,8 +6,8 @@ result: Ergebnis
 reset: Zurücksetzen
 loading: Die Vorschau wird geladen …
 unavailable: Die Vorschau ist nicht verfügbar. Setzen Sie ein Beispiel zurück, um sein Ergebnis zu sehen.
-failed: Die Vorschau zeigt noch die vorige Fassung: Etwas im Text ist noch nicht fertig.
-diagramFailed: Die Vorschau zeigt noch die vorige Fassung: Etwas im Diagramm ist noch nicht fertig.
+failed: "Die Vorschau zeigt noch die vorige Fassung: Etwas im Text ist noch nicht fertig."
+diagramFailed: "Die Vorschau zeigt noch die vorige Fassung: Etwas im Diagramm ist noch nicht fertig."
 diagramUnavailable: Das Diagramm lässt sich gerade nicht zeichnen und bleibt deshalb Code.
 ---
 

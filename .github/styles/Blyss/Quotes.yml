@@ -1,0 +1,7 @@
+extends: existence
+message: "Use straight quotation marks and apostrophes instead of '%s'."
+link: https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md#writing
+level: warning
+nonword: true
+tokens:
+  - '[“”„‘’‚«»‹›]'

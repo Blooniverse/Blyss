@@ -1,0 +1,102 @@
+extends: conditional
+message: "Spell out '%s' where the text first uses it, followed by it in parentheses, as in 'Azure Static Web Apps (Azure SWA)', unless every reader knows it."
+link: https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md#writing
+level: warning
+ignorecase: false
+scope: [paragraph, list, table.cell]
+first: '\b([A-Z]{3,5})\b'
+second: '(?:\b\p{L}[\p{L}-]*\s+)+\((?:\p{L}+\s+)*([A-Z]{3,5})\)'
+exceptions:
+  - "NULL"
+  - AGENTS
+  - API
+  - ASCII
+  - ASP
+  - AWS
+  - BIG
+  - BLYSS
+  - CAUTION
+  - CDN
+  - CHANGELOG
+  - CLI
+  - CMS
+  - CNAME
+  - CPU
+  - CSS
+  - CSV
+  - DACH
+  - DE
+  - DEBUG
+  - DNS
+  - DOM
+  - DPI
+  - DREI
+  - EN
+  - ESM
+  - FAQ
+  - GCC
+  - GDB
+  - GET
+  - GNU
+  - GPL
+  - GPU
+  - GTK
+  - GUI
+  - HTML
+  - HTTP
+  - HTTPS
+  - IDE
+  - IMPORTANT
+  - ISO
+  - JAR
+  - JPEG
+  - JSON
+  - JSX
+  - KI
+  - LESS
+  - LICENSE
+  - LLDB
+  - MIT
+  - NET
+  - NOTE
+  - NVDA
+  - OSS
+  - PATH
+  - PDF
+  - PHP
+  - PNG
+  - POSIX
+  - POST
+  - RAM
+  - README
+  - REPL
+  - RFC
+  - RSA
+  - RSS
+  - SCM
+  - SCSS
+  - SDK
+  - SEO
+  - SMALL
+  - SQL
+  - SSH
+  - SSL
+  - SVG
+  - TBD
+  - TCP
+  - THREE
+  - TIP
+  - TLS
+  - TODO
+  - URI
+  - URL
+  - USB
+  - UTF
+  - W3C
+  - WARNING
+  - WOFF
+  - XML
+  - XSS
+  - YAML
+  - ZERO
+  - ZIP

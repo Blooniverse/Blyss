@@ -1,0 +1,12 @@
+extends: existence
+message: "Write a pair form or a neutral form instead of '%s'."
+link: https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md#writing
+level: warning
+ignorecase: false
+nonword: true
+exceptions:
+  - LinkedIn
+scope: text
+tokens:
+  - '\b\p{L}+(?:\*|:|_|/-?)in(?:nen)?\b'
+  - '\b\p{L}*\p{Ll}In(?:nen)?\b'

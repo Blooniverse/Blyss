@@ -1,0 +1,35 @@
+extends: substitution
+message: "Write British '%s' rather than '%s'."
+link: https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md#writing
+level: warning
+ignorecase: true
+exceptions:
+  - Belize
+  - 'priz(?:e|es|ed|ing)'
+  - 'seiz(?:e|es|ed|ing)'
+swap:
+  '(\w{2,})(?<![^a]s|a)iz(e|es|ed|ing|ation|ations|er|ers)': $1is$2
+  '(ana|cata|para)lyz(e|es|ed|ing)': $1lys$2
+  behavior: behaviour
+  behaviors: behaviours
+  canceled: cancelled
+  canceling: cancelling
+  center: centre
+  centered: centred
+  color: colour
+  colors: colours
+  defense: defence
+  favor: favour
+  favorite: favourite
+  flavor: flavour
+  gray: grey
+  honor: honour
+  humor: humour
+  labeled: labelled
+  labeling: labelling
+  '(a|an|the|its|this|that|your|their|our|each|any|no|whose) license(s?)': $1 licence$2
+  modeled: modelled
+  modeling: modelling
+  neighbor: neighbour
+  traveled: travelled
+  traveling: travelling
