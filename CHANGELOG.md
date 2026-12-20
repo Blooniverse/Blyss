@@ -136,7 +136,7 @@
   editorial rules of `AGENTS.md`: British spelling, brands without mixed
   case, such as Github and Myst, straight quotation marks, German pair or
   neutral forms in place of the masculine for everyone, abbreviations
-  spelt out where first used, and the terms of the Blyss book in italics
+  spelt out where first used, with the abbreviation in parentheses, and the terms of the Blyss book in italics
   where a doc first defines them.
 - **Starter links**: the links of the top bar, of the footer, of the tag
   cloud and of the list pages, but the titles of the post cards, are no

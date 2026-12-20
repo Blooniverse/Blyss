@@ -101,7 +101,7 @@ Don't fork or clone this repository to build a website: it holds the engine, its
 
 To add Blyss to an existing website instead, that website must already contain the files of a Blyss website, as `blyss init` creates them. Next to its `package.json`, it has:
 
-- `blyss.config.js`, the settings – incl. the web host's configuration (for example, Azure Static Web Apps);
+- `blyss.config.js`, the settings – incl. the web host's configuration, eg for Azure Static Web Apps (Azure SWA);
 - `_content/`, the pages, posts, docs and texts;
 - `templates/` and `components/`, the layout;
 - `static/`, the images, stylesheets and other files copied unchanged.
