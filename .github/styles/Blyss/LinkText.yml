@@ -4,6 +4,6 @@ link: https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md#writing
 ignorecase: true
 nonword: true
 level: warning
-scope: raw
+scope: link
 tokens:
-  - '(?<=\[\s*)(?:hier|klicken sie hier|mehr|weiterlesen|diese seite)[.!]?(?=\s*\][(\[])'
+  - '^\s*(?:hier|klicken sie hier|mehr|weiterlesen|diese seite)[.!]?\s*$'

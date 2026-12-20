@@ -4,21 +4,14 @@ link: https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md#writing
 level: warning
 ignorecase: true
 exceptions:
-  - GNU General Public License
-  - MIT License
-  - capsize
   - prize
   - prizes
-  - resize
-  - resized
-  - resizes
-  - resizing
   - seize
   - seized
   - seizes
 swap:
-  '(\w{2,})iz(e|es|ed|ing|ation|ations|er|ers)': $1is$2
-  '(ana|cata|paraly)lyz(e|es|ed|ing)': $1lys$2
+  '(\w{2,})(?<![^a]s|a)iz(e|es|ed|ing|ation|ations|er|ers)': $1is$2
+  '(ana|cata|para)lyz(e|es|ed|ing)': $1lys$2
   behavior: behaviour
   behaviors: behaviours
   canceled: cancelled
@@ -36,8 +29,7 @@ swap:
   humor: humour
   labeled: labelled
   labeling: labelling
-  '(?:(?:GNU General Public|MIT) )?license': licence
-  licenses: licences
+  '(a|an|the|its|this|that|your|their|our|each|any|no|whose) license(s?)': $1 licence$2
   modeled: modelled
   modeling: modelling
   neighbor: neighbour

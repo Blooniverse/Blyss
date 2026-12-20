@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
-    - uses: errata-ai/vale-action@v3
+    - uses: vale-cli/vale-action@v3
       with:
         version: 3.32.0
         files: README.md,AGENTS.md,starters/lean
