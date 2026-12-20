@@ -1,4 +1,4 @@
-import { cp, lstat, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
+import { cp, lstat, mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { basename, extname, join, relative, sep } from "node:path";
 import { loadConfig } from "../config.js";
 import { BlyssError, BlyssErrors } from "../errors.js";
@@ -12,7 +12,7 @@ import { createListRecords, parseTags, postsKey, tagKey, tagsKey, trailOf } from
 import { renderFragments } from "./fragments.js";
 import { readFrontMatter } from "./front-matter.js";
 import { languagesOf } from "./languages.js";
-import { isSystemFile, resolvePaths } from "./paths.js";
+import { deletedOutputOf, isSystemFile, resolvePaths } from "./paths.js";
 import { renderRecord } from "./render.js";
 import { assertSite, basePathOf, booksOf, isBookName, layoutOf, orderBooks } from "./settings.js";
 import { arrangeRegions } from "./regions.js";
@@ -336,7 +336,17 @@ export async function build(projectDir, configPath = './blyss.config.js', { draf
     throw error;
   });
 
-  await rm(publicDirectory, { recursive: true, force: true });
+  // Another program may add a file to the output while it is deleted, as Finder does with .DS_Store through the
+  // mount of a container. The output is therefore moved aside at once, and deleted there; rm tries again meanwhile.
+  const remove = path => rm(path, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 }).catch(error => {
+    if (error.code !== 'ENOTEMPTY') throw error;
+    throw new BlyssError(`${relative(projectDir, path) || '.'} could not be deleted: another program keeps writing into ` +
+      `${relative(projectDir, error.path) || '.'}. Stop it, or let it write elsewhere, and build again.`);
+  });
+  const deleted = deletedOutputOf(publicDirectory);
+  await remove(deleted);
+  // An output that cannot be moved is deleted where it is, as before.
+  await rename(publicDirectory, deleted).then(() => remove(deleted), error => error.code === 'ENOENT' || remove(publicDirectory));
   await mkdir(publicDirectory, { recursive: true });
   if (hasStatic) await cp(staticDirectory, publicDirectory, { recursive: true, force: true, filter: file => !isSystemFile(file) });
   await components.publish(publicDirectory);
