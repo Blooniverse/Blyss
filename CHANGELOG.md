@@ -117,10 +117,10 @@
   index and the pages of each tag; without it, they keep `page.html`. The
   starter's `list.html` puts the list directly into `<main>`, without an
   `<article>` around it, since a list is no article of its own. With
-  `alignOther: "centerLeft"`, the starter centers the heading of a list over
-  the cards beside the index, and that of the tag index in the same place.
-  To give a website the template, copy the starter's `templates/list.html` and the
-  rules of its `static/assets/css/main.css` on
+  `alignOther: "centerLeft"`, the heading of a list lies where that of any
+  other page does, at the start of the text column. To give a website the
+  template, copy the starter's `templates/list.html` and the rules of its
+  `static/assets/css/main.css` on
   `:is(article, body[data-kind="list"] main) > header` and on
   `body[data-kind="list"][data-align="centerLeft"] main > header`.
 - **Lists in JSON-LD**: the `CollectionPage` of the archive, of the tag
