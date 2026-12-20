@@ -18,7 +18,7 @@ Dokumente haben das [Front Matter der Seiten](/de/books/blyss/verfassen/seiten-u
 - `translationKey` verknüpft seine Übersetzungen, wie auf jeder Seite.
 - `draft: true` lässt das Dokument beim Build aus, wie eine Seite oder einen Beitrag; siehe [Entwürfe](/de/books/blyss/verfassen/seiten-und-beitraege/#entwürfe).
 
-Der Button **Markdown kopieren** des Starters kopiert den geschriebenen Text eines Dokuments und stellt dessen `title`, falls vorhanden, als Markdown-Überschrift voran. Front Matter und Navigation lässt er aus. Platzhalter für Komponenten bleiben wie geschrieben erhalten und werden nicht durch ihren dargestellten Inhalt ersetzt. Der kopierte Text ist Teil der veröffentlichten Seite und für ihre Besucher zugänglich. Das Kopieren benötigt HTTPS oder localhost und die Erlaubnis für die Zwischenablage.
+Der Button **Markdown kopieren** des Starters kopiert den geschriebenen Text eines Dokuments und stellt dessen `title`, falls vorhanden, als Markdown-Überschrift voran. Front Matter und Navigation lässt er aus. Platzhalter für Komponenten bleiben wie geschrieben erhalten und werden nicht durch ihren dargestellten Inhalt ersetzt. Der kopierte Text ist Teil der veröffentlichten Seite und für ihre Besucherinnen und Besucher zugänglich. Das Kopieren benötigt HTTPS oder localhost und die Erlaubnis für die Zwischenablage.
 
 ## Einen Abschnitt hinzufügen
 

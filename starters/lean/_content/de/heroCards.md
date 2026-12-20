@@ -26,7 +26,7 @@ title: Warum Blyss
 
 #### Lokale Kontrolle und Sicherheit
 > [!IMPORTANT]
-> - **Local-first**: Volle Kontrolle für Entwickler und Autoren. Ideal für Git-basierte Workflows.
+> - **Local-first**: Volle Kontrolle für alle, die entwickeln und schreiben. Ideal für Git-basierte Workflows.
 > - **Cybersicherheit**:
 >     - 0 (NULL) Abhängigkeiten im Node.js-Server!
 >     - 3 (DREI) Abhängigkeiten in der SSG-Engine: `highlight.js`, `marked`, `temml` (und keine weiteren Abhängigkeiten)!
