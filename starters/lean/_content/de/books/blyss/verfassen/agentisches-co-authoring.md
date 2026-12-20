@@ -44,7 +44,7 @@ Einer, der jede Sprache in eigenen Markdown-Dateien hält.
 :::
 
 - `:by:` ist Pflicht: `human` oder `agent`. Die Bezeichnungen `contributionHuman` und `contributionAgent` der Sprache benennen die Art.
-- `:author:` nennt den Autor, und `:date:` datiert den Wechsel, etwa `2026-11-26`.
+- `:author:` nennt den Autor, und `:date:` datiert den Wechsel, etwa `2026-11-26`, oder mit Uhrzeit und Zeitzone, etwa `2026-11-26T09:30:00+01:00` oder `2026-11-26T08:30:00Z`.
 - Ein Label, `(name)=` in der Zeile darüber, lässt einen anderen Wechsel darauf verlinken; siehe [Labels und Nummern](/de/books/blyss/verfassen/labels-nummern-referenzen/#labels).
 - Das JSON-LD der Seite nennt die Autoren als ihre `contributor`: einen Menschen als `Person`, einen Agenten als `SoftwareApplication`. Ein Mensch ohne Namen ist der Herausgeber der Website.
 
