@@ -1,7 +1,7 @@
 ---
 title: Every language first
 description: A website in several languages, each with its own texts, its own URLs and its own place in the language switcher.
-order: 4
+order: 6
 translationKey: demo-languages
 ---
 

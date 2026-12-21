@@ -1,7 +1,7 @@
 ---
 title: Hervorgehobener Code
 description: Code in Farbe, in fast jeder Programmiersprache, hervorgehoben beim Erstellen der Website.
-order: 8
+order: 4
 translationKey: demo-rich-texts-code
 ---
 

@@ -11,9 +11,9 @@ Dieses Buch ist selbst eine Vorführung: Eine Website kann mehrere Bücher haben
 ## Kapitel
 
 1. [Leicht geschrieben](/de/books/demo/schreiben/): Seiten, Beiträge, Bücher, Entwürfe und eine Live-Vorschau, vom ersten Wort bis zum fertigen Text.
-2. [Reichhaltige Texte](/de/books/demo/reichhaltige-texte/): Hinweisboxen, Abbildungen, Formeln, Fußnoten und Querverweise, die sich selbst nummerieren.
+2. [Reichhaltige Texte](/de/books/demo/reichhaltige-texte/): Aufgabenlisten, Hinweisboxen, Code, Formeln, Abbildungen, Fußnoten und Querverweise, die sich selbst nummerieren.
 3. [Komponenten](/de/books/demo/komponenten/): Galerien, Schieberegler, Diagramme und ein Markdown-Editor zum Ausprobieren, eingefügt mit einem Block.
-4. [Jede Sprache zuerst](/de/books/demo/sprachen/): eine Website, deren Sprachen gleichberechtigt sind, Seite für Seite verknüpft.
-5. [Agentisches Co-Authoring](/de/books/demo/agentisches-co-authoring/): mit einem KI-Agenten im Wechsel schreiben, jeder Wechsel mit Namen und Datum.
-6. [Aussehen](/de/books/demo/aussehen/): das schlanke Theme, sein Layout, der Hero, das Overlay und ein Theme ganz nach Ihrem Geschmack.
+4. [Agentisches Co-Authoring](/de/books/demo/agentisches-co-authoring/): mit einem KI-Agenten im Wechsel schreiben, jeder Wechsel mit Namen und Datum.
+5. [Aussehen](/de/books/demo/aussehen/): das schlanke Theme, sein Layout, der Hero, das Overlay und ein Theme ganz nach Ihrem Geschmack.
+6. [Jede Sprache zuerst](/de/books/demo/sprachen/): eine Website, deren Sprachen gleichberechtigt sind, Seite für Seite verknüpft.
 7. [Ihre Leserschaft erreichen](/de/books/demo/reichweite/): Suchmaschinen, Feeds und jeder Host, mit Datenschutz von Anfang an.

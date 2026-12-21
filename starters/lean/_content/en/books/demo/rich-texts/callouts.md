@@ -1,7 +1,7 @@
 ---
 title: Callouts
 description: Notes, tips and warnings that stand apart from the text, in ten kinds and four colours.
-order: 1
+order: 2
 translationKey: demo-rich-texts-callouts
 ---
 

@@ -63,4 +63,4 @@ jobs:
 ## Learn more
 
 - [Commands](/en/books/blyss/installation/#commands), including `blyss check` and its `--json` report
-- [The workflow in turns](/en/books/blyss/authoring/agentic-co-authoring/#the-workflow-in-turns) in the Documentation
+- [The workflow in turns](/en/books/blyss/agentic-co-authoring/#the-workflow-in-turns) in the Documentation

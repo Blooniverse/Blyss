@@ -27,7 +27,7 @@ Then open `http://localhost:3000`. [Installation and commands](/en/books/blyss/i
 - **Books**: [books](/en/books/blyss/authoring/books/) gather docs, with a navigation, a table of contents and a pager.
 - **Markdown and more**: LaTeX formulas, which the build turns into MathML, footnotes, highlighted code, and callouts, figures, labels and references as in Myst. See [Markdown and more](/en/books/blyss/markdown-and-more/).
 - **Components**: a [component](/en/books/blyss/components/) brings its template, stylesheet and script, and a block in the Markdown gives each of its occurrences a text and settings of its own. That is how the starter shows diagrams of Mermaid, flowchart.js and Vega-Lite, and a live demo of Markdown on its home pages.
-- **Co-authoring with AI agents**: the directive `{contribution}` shows who wrote each turn of a text, and `AGENTS.md` tells an agent how to work on the website. See [Agentic co-authoring](/en/books/blyss/authoring/agentic-co-authoring/).
+- **Co-authoring with AI agents**: the directive `{contribution}` shows who wrote each turn of a text, and `AGENTS.md` tells an agent how to work on the website. See [Agentic co-authoring](/en/books/blyss/agentic-co-authoring/).
 - **Hosting**: the build writes plain files into `public/`, also for a website below a path, such as a project site on Github Pages, and the starter brings a configuration for Azure Static Web Apps. See [Deployment and SEO](/en/books/blyss/deployment/).
 
 ## From Blyss 0.9

@@ -1,7 +1,7 @@
 ---
 title: Veröffentlichung
 description: SEO, Datenschutz und statisches Hosting einschließlich Azure vorbereiten.
-order: 6
+order: 7
 translationKey: blyss-deployment
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Configuration and languages
 description: Configure the website and add languages.
-order: 2
+order: 5
 translationKey: blyss-configuration
 ---
 

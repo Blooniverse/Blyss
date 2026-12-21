@@ -1,7 +1,7 @@
 ---
 title: Footnotes
 description: Asides, sources and details below the text, numbered for you and linked both ways.
-order: 5
+order: 7
 translationKey: demo-rich-texts-footnotes
 ---
 

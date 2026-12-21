@@ -58,4 +58,4 @@ Schreibe einen ersten Entwurf in drei Sätzen und sage, wo du unsicher bist.
 
 ## Mehr erfahren
 
-- [Der Ablauf in Wechseln](/de/books/blyss/verfassen/agentisches-co-authoring/#der-ablauf-in-wechseln), der `AGENTS.md` und `_authoring/` vorstellt
+- [Der Ablauf in Wechseln](/de/books/blyss/agentisches-co-authoring/#der-ablauf-in-wechseln), der `AGENTS.md` und `_authoring/` vorstellt

@@ -1,7 +1,7 @@
 ---
 title: Formeln
 description: Mathematik in LaTeX geschrieben und als MathML gesetzt, das Browser ohne Skript anzeigen.
-order: 4
+order: 5
 translationKey: demo-rich-texts-formulae
 ---
 

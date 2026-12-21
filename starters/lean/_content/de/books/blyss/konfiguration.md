@@ -1,7 +1,7 @@
 ---
 title: Konfiguration und Sprachen
 description: Website, Sprachen, Verzeichnisse und Darstellung konfigurieren.
-order: 2
+order: 5
 translationKey: blyss-configuration
 ---
 

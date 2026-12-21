@@ -1,7 +1,7 @@
 ---
 title: Formulae
 description: Mathematics written in LaTeX and typeset as MathML, which browsers show without a script.
-order: 4
+order: 5
 translationKey: demo-rich-texts-formulae
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Jede Sprache zuerst
 description: Eine Website in mehreren Sprachen, jede mit eigenen Texten, eigenen URLs und eigenem Platz im Sprachwechsler.
-order: 4
+order: 6
 translationKey: demo-languages
 ---
 

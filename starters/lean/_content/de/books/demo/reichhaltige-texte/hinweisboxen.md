@@ -1,7 +1,7 @@
 ---
 title: Hinweisboxen
 description: Anmerkungen, Tipps und Warnungen, die sich vom Text abheben, in zehn Arten und vier Farben.
-order: 1
+order: 2
 translationKey: demo-rich-texts-callouts
 ---
 

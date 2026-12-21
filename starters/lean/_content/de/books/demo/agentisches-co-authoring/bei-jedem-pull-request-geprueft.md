@@ -63,4 +63,4 @@ jobs:
 ## Mehr erfahren
 
 - [Befehle](/de/books/blyss/installation/#befehle), darunter `blyss check` und sein Bericht mit `--json`
-- [Der Ablauf in Wechseln](/de/books/blyss/verfassen/agentisches-co-authoring/#der-ablauf-in-wechseln) in der Dokumentation
+- [Der Ablauf in Wechseln](/de/books/blyss/agentisches-co-authoring/#der-ablauf-in-wechseln) in der Dokumentation

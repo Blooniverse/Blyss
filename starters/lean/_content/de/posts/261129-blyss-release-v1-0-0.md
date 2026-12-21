@@ -27,7 +27,7 @@ npm start
 - **Bücher**: [Bücher](/de/books/blyss/verfassen/buecher/) fassen Dokumente zusammen, mit Navigation, Inhaltsverzeichnis und Pager.
 - **Markdown und mehr**: LaTeX-Formeln, die der Build in MathML umsetzt, Fußnoten, hervorgehobener Code sowie Hinweisboxen, Abbildungen, Labels und Referenzen wie in Myst. Mehr dazu in [Markdown und mehr](/de/books/blyss/markdown-und-mehr/).
 - **Komponenten**: Eine [Komponente](/de/books/blyss/komponenten/) bringt ihre Vorlage, ihr Stylesheet und ihr Skript mit, und ein Block im Markdown gibt jedem ihrer Vorkommen einen eigenen Text und eigene Einstellungen. So zeigt der Starter Diagramme von Mermaid, flowchart.js und Vega-Lite und auf seinen Startseiten eine Live-Demo von Markdown.
-- **Co-Authoring mit KI-Agenten**: Die Direktive `{contribution}` zeigt bei jedem Wechsel von Mensch und Agent, wer was geschrieben hat, und `AGENTS.md` sagt einem Agenten, wie er an der Website arbeitet. Mehr dazu in [Agentisches Co-Authoring](/de/books/blyss/verfassen/agentisches-co-authoring/).
+- **Co-Authoring mit KI-Agenten**: Die Direktive `{contribution}` zeigt bei jedem Wechsel von Mensch und Agent, wer was geschrieben hat, und `AGENTS.md` sagt einem Agenten, wie er an der Website arbeitet. Mehr dazu in [Agentisches Co-Authoring](/de/books/blyss/agentisches-co-authoring/).
 - **Hosting**: Der Build schreibt einfache Dateien nach `public/`, auch für eine Website unterhalb eines Pfads, etwa als Projektseite auf Github Pages, und der Starter bringt eine Konfiguration für Azure Static Web Apps mit. Mehr dazu in [Veröffentlichung](/de/books/blyss/bereitstellung/).
 
 ## Von Blyss 0.9

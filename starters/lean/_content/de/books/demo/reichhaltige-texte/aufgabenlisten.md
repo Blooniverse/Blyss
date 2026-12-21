@@ -1,7 +1,7 @@
 ---
 title: Aufgabenlisten
 description: Checklisten mit echten Kontrollkästchen, für Pläne, Packlisten und den Fortschritt eines Projekts.
-order: 7
+order: 1
 translationKey: demo-rich-texts-task-lists
 ---
 

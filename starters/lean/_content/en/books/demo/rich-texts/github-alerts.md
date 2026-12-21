@@ -1,7 +1,7 @@
 ---
 title: Github alerts
 description: Callouts written as on Github, so the same Markdown looks right on your website and in a repository.
-order: 2
+order: 3
 translationKey: demo-rich-texts-alerts
 ---
 

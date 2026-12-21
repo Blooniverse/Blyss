@@ -1,7 +1,7 @@
 ---
 title: Komponenten
 description: Komponenten entwickeln, individuelle Blöcke verwenden sowie Diagrammbibliotheken selbst hosten.
-order: 4
+order: 3
 translationKey: blyss-components
 ---
 

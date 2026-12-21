@@ -1,7 +1,7 @@
 ---
 title: Labels und Verweise
 description: Benennen Sie eine Abbildung, eine Formel oder eine Hinweisbox einmal, und jeder Verweis zeigt die richtige Nummer oder den Titel.
-order: 6
+order: 8
 translationKey: demo-rich-texts-references
 ---
 

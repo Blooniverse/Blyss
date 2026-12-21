@@ -93,7 +93,7 @@ Markdown-Dateien direkt in `_content/<Sprache>/`, etwa `heroCards.md`, sind *Fra
 - Fehlt die Datei in einer Sprache, sind ihre Platzhalter dort leer.
 - Die Fragmente `heroCards.md` und `overlayCards.md` enthalten zugleich die Karten von [Hero und Overlay](/de/books/blyss/vorlagen/#hero-und-overlay). `hero.md` und `overlay.md` daneben sind keine Fragmente: Sie zeigen die [Komponenten](/de/books/blyss/komponenten/#komponenten-in-hero-und-overlay) dieser Bereiche.
 
-Ein Absatz, der nur aus dem Namen einer Komponente in doppelten geschweiften Klammern besteht, zeigt sie an; ein [Block](/de/books/blyss/komponenten/#blöcke-pro-verwendung) gibt einer einzelnen Verwendung eigene Texte und Einstellungen. Formeln, Diagramme, Hinweisboxen, Abbildungen, hervorgehobenen Code, Aufgabenlisten und Fußnoten zeigt [Markdown-Würze](/de/books/blyss/verfassen/markdown-wuerze/).
+Ein Absatz, der nur aus dem Namen einer Komponente in doppelten geschweiften Klammern besteht, zeigt sie an; ein [Block](/de/books/blyss/komponenten/#blöcke-pro-verwendung) gibt einer einzelnen Verwendung eigene Texte und Einstellungen. Aufgabenlisten, Hinweisboxen, hervorgehobenen Code, Formeln, Abbildungen, Diagramme und Fußnoten zeigt [Markdown-Würze](/de/books/blyss/verfassen/markdown-wuerze/).
 
 ## Fehlerseite
 
