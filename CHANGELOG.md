@@ -250,6 +250,12 @@
   its `version`, its date in this changelog and its post. `AGENTS.md`, the
   pull request template and the steps of a release in
   `cd-prod-publish-npm.yml` name it.
+- **Dependencies**: Blyss needs marked 18.4.2 and highlight.js 11.13.0, or
+  a later release of the same major version, and Temml 0.14.1. They fix
+  cases of Markdown, highlighted code and formulas, and highlight.js now
+  colours the options of shell commands, such as `--lang`. Temml's
+  stylesheet and font are unchanged, so websites keep their copies in
+  `static/assets/temml/`.
 
 ### Fixes
 
