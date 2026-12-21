@@ -7,7 +7,7 @@ translationKey: blyss-navigation
 
 ## Navigation
 
-Die Navigation listet zuerst die Startseite der Dokumentation auf, dann ihre Dokumente und Abschnitte, jeden Abschnitt mit seinen eigenen Dokumenten und Abschnitten, geordnet nach `order` und Titel. Sie hebt das aktuelle Dokument hervor. Die Links unter jedem Dokument führen zum vorherigen und zum nächsten Dokument der Navigation.
+Die Navigation listet zuerst die Startseite der Dokumentation auf, dann ihre Dokumente und Abschnitte, jeden Abschnitt mit seinen eigenen Dokumenten und Abschnitten, geordnet nach `order` und Titel. Sie hebt das aktuelle Dokument hervor. Auf breiten Bildschirmen, wo sie neben dem Dokument für sich scrollt, hält `static/assets/js/book-navigation.js` des Starters das aktuelle Dokument im Blick: Jedes Dokument öffnet die Navigation dort, wo das Dokument davor im selben Buch sie verlassen hat, und scrollt sie nur so weit wie nötig. Die Links unter jedem Dokument führen zum vorherigen und zum nächsten Dokument der Navigation.
 
 ## Überschriften
 
