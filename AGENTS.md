@@ -86,6 +86,19 @@ A change to one of these guarantees comes with a test that checks it, rather tha
 
 CI tests the newest Node.js 24 and 26. To test the oldest supported version: `N=$(npx -y node@24.0.0 -p process.execPath); "$N" bin/blyss.js build && "$N" --test test/*.test.js`.
 
+## Dependencies
+
+Blyss depends on marked, Temml and highlight.js, none of which has dependencies of its own, as `README.md` and the starter promise. A change to the version of one in `package.json` requires an assessment of its compatibility with Blyss, which the pull request reports:
+
+- **Release notes**: read those of every version after the current one, up to the new one, and name each change that concerns Blyss, breaking changes and deprecations first.
+- **Node.js**: the `engines` of the new version allow Node.js 24.0.0 and every later version.
+- **Dependencies of its own**: `npm ls --all` lists the three and nothing below them.
+- **Licence**: it stays compatible with the GNU General Public License v3.0 of Blyss; `src/build/browser.js` publishes it beside the library's copy for the browser.
+- **Output**: build the starter with the current versions in a worktree outside the repository, so that its build cannot use the repository's `node_modules/`: `git worktree add --detach ../blyss-main origin/main`, then `npm ci && npm run build` in it. Build the starter with the new versions in the repository and compare the two with `diff -r -x libraries ../blyss-main/public public`, which leaves out the copies of the libraries for the browser, as they always differ. Explain each remaining difference, then remove the worktree: `git worktree remove ../blyss-main`.
+- **Tests**: run them as under [Validation](#validation), also on Node.js 24.0.0, and run `npm audit`.
+- **Temml**: it stays pinned to an exact version, as the starter ships its stylesheet and font. Copy `Temml-Local.css` and `Temml.woff2` from `node_modules/temml/dist/`, and `node_modules/temml/LICENSE` as `LICENSE.txt`, into `starters/lean/static/assets/temml/`. If one of them changes, the changelog tells websites to replace their copies.
+- **Changelog and docs**: the entry in `CHANGELOG.md` says what users notice and whether websites need to act. Update a doc that names the version, such as "Developing Blyss" in the starter's book, in both languages.
+
 ## Docs and changelog
 
 - Document a change that users notice in the starter's book, `starters/lean/_content/en/books/blyss/` and `de/books/blyss/`, in both languages alike, and in `README.md` where it covers the subject.

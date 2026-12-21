@@ -18,6 +18,7 @@ See [AGENTS.md](https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md).
 - [ ] `node --check` passes on all JavaScript files, including the starter's browser scripts
 - [ ] `npm test` passes, run as a user other than root
 - [ ] A changed guarantee has a test that checks it
+- [ ] A changed version of a dependency in `package.json` comes with an assessment of its compatibility, as `AGENTS.md` asks
 - [ ] Changes that users notice are documented in the book, EN and DE alike, and in `README.md` where it covers the subject
 - [ ] `CHANGELOG.md` has an entry under the unreleased version
 - [ ] `starters/lean/AGENTS.md` is updated if a command, front-matter field, directive or `blyss check` report changed

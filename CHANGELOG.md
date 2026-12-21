@@ -226,6 +226,11 @@
   to the starter's `AGENTS.md` for the content of a website. It says that
   Blyss trusts its authors, so that a review finding that needs input
   malformed on purpose is answered as won't-fix.
+- **Compatibility of dependencies**: `AGENTS.md` requires an assessment of
+  compatibility with each change to the version of a dependency in
+  `package.json`: its release notes, the versions of Node.js that it
+  supports, its own dependencies, its licence, the output of the starter
+  and the tests. The pull request reports it, and its template asks for it.
 - **Release posts**: each version of Blyss gets a post in the starter, in
   every language, and the posts on all earlier versions stay; the first is
   on 1.0.0. `AGENTS.md` tells an agent how to write it from the version's
