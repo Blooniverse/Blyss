@@ -80,14 +80,13 @@ jobs:
               .catch(error => error.code === "ENOENT" ? [] : Promise.reject(error));
             const posts = files.filter(file => file.endsWith(ending) && !isSystemFile(file))
               .map(file => join(directory, file));
-            const drafts = [];
-            for (const post of posts) {
-              if (parseFrontMatter(await readFile(post, "utf8")).metadata.draft === "true") drafts.push(post);
-            }
             if (!posts.length) {
               problems.push(`${directory} lacks the post on ${version}, *${ending}: see "Release posts" in AGENTS.md.`);
-            } else if (drafts.length === posts.length) {
-              problems.push(...drafts.map(draft => `${draft} is a draft: remove its line draft: true.`));
+            }
+            for (const post of posts) {
+              if (parseFrontMatter(await readFile(post, "utf8")).metadata.draft === "true") {
+                problems.push(`${post} is a draft: remove its line draft: true.`);
+              }
             }
           }
           for (const problem of problems) console.error(`::error::${problem}`);
