@@ -1,6 +1,6 @@
 ---
 title: Reichhaltige Texte
-description: Hinweisboxen, Abbildungen, Formeln, Fußnoten, Verweise, Aufgabenlisten und hervorgehobener Code, alles in schlichtem Markdown.
+description: Aufgabenlisten, Hinweisboxen, hervorgehobener Code, Formeln, Abbildungen, Fußnoten und Verweise, alles in schlichtem Markdown.
 order: 2
 translationKey: demo-rich-texts
 ---
@@ -13,11 +13,11 @@ Jedes Dokument zeigt die Funktion zuerst in Aktion, dann das Markdown dahinter, 
 
 ## Dokumente
 
-1. [Hinweisboxen](/de/books/demo/reichhaltige-texte/hinweisboxen/): Anmerkungen, Tipps und Warnungen, die ins Auge fallen.
-2. [Github-Alerts](/de/books/demo/reichhaltige-texte/github-alerts/): Hinweisboxen in der Schreibweise von Github, die auch dort richtig aussehen.
-3. [Bilder und Abbildungen](/de/books/demo/reichhaltige-texte/bilder-und-abbildungen/): Bilder mit Bildunterschrift, Größe und Nummer.
-4. [Formeln](/de/books/demo/reichhaltige-texte/formeln/): Mathematik, im Browser gesetzt, ohne Skript.
-5. [Fußnoten](/de/books/demo/reichhaltige-texte/fussnoten/): Randbemerkungen, die den Lesefluss nicht stören.
-6. [Labels und Verweise](/de/books/demo/reichhaltige-texte/labels-und-verweise/): Verweise, die immer die richtige Nummer zeigen.
-7. [Aufgabenlisten](/de/books/demo/reichhaltige-texte/aufgabenlisten/): Checklisten mit echten Kontrollkästchen.
-8. [Hervorgehobener Code](/de/books/demo/reichhaltige-texte/hervorgehobener-code/): Code in Farbe, in fast jeder Sprache.
+1. [Aufgabenlisten](/de/books/demo/reichhaltige-texte/aufgabenlisten/): Checklisten mit echten Kontrollkästchen.
+2. [Hinweisboxen](/de/books/demo/reichhaltige-texte/hinweisboxen/): Anmerkungen, Tipps und Warnungen, die ins Auge fallen.
+3. [Github-Alerts](/de/books/demo/reichhaltige-texte/github-alerts/): Hinweisboxen in der Schreibweise von Github, die auch dort richtig aussehen.
+4. [Hervorgehobener Code](/de/books/demo/reichhaltige-texte/hervorgehobener-code/): Code in Farbe, in fast jeder Sprache.
+5. [Formeln](/de/books/demo/reichhaltige-texte/formeln/): Mathematik, im Browser gesetzt, ohne Skript.
+6. [Bilder und Abbildungen](/de/books/demo/reichhaltige-texte/bilder-und-abbildungen/): Bilder mit Bildunterschrift, Größe und Nummer.
+7. [Fußnoten](/de/books/demo/reichhaltige-texte/fussnoten/): Randbemerkungen, die den Lesefluss nicht stören.
+8. [Labels und Verweise](/de/books/demo/reichhaltige-texte/labels-und-verweise/): Verweise, die immer die richtige Nummer zeigen.

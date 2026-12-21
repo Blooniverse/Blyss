@@ -137,9 +137,14 @@
   Demo Book shows authors and users what Blyss can do: each aspect and each
   component has a doc of its own, with a live demonstration, its code, a
   short how-to and a link to the documentation, in seven chapters on
-  writing, rich texts, components, languages, agentic co-authoring, the
-  look and the reach of a website. Its images are in
+  writing, rich texts, components, agentic co-authoring, the look,
+  languages and the reach of a website. Its images are in
   `static/assets/img/demo/`. Replace or delete the book in your website.
+  Both books follow nearly the same order: in the Blyss book, "Agentic
+  co-authoring" is a chapter of its own after "Authoring", at
+  `/<language>/books/blyss/agentic-co-authoring/`, components come before
+  templates and configuration, and "Markdown spice" starts with task lists,
+  callouts and code.
 - **Starter texts**: the starter's texts and the README follow the
   editorial rules of `AGENTS.md`: British spelling, brands without mixed
   case, such as Github and Myst, straight quotation marks, German pair or

@@ -1,7 +1,7 @@
 ---
 title: Bilder und Abbildungen
 description: Bilder mit Bildunterschrift, Größe und Ausrichtung, automatisch nummeriert und nebeneinander gezeigt.
-order: 3
+order: 6
 translationKey: demo-rich-texts-figures
 ---
 

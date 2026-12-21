@@ -1,7 +1,7 @@
 ---
 title: Components
 description: Use, configure and develop reusable components.
-order: 4
+order: 3
 translationKey: blyss-components
 ---
 

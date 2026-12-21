@@ -1,7 +1,7 @@
 ---
 title: Templates and the lean theme
 description: Customise templates, layout, regions and fonts.
-order: 3
+order: 4
 translationKey: blyss-templates
 ---
 

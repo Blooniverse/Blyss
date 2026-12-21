@@ -1,7 +1,7 @@
 ---
 title: Look and feel
 description: The lean theme, its layout, the navigation, the hero, the overlay, the cards and a theme of your own.
-order: 6
+order: 5
 translationKey: demo-look
 ---
 

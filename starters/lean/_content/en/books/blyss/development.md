@@ -1,7 +1,7 @@
 ---
 title: Developing Blyss
 description: Work on the engine and bundled starter.
-order: 7
+order: 8
 translationKey: blyss-development
 ---
 

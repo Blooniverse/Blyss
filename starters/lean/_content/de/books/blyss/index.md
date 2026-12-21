@@ -9,15 +9,16 @@ Blyss ist ein schlanker Static-Site-Generator: Er macht aus Markdown eine mehrsp
 ## Kapitel
 
 1. [Markdown und mehr](/de/books/blyss/markdown-und-mehr/): die Syntax von Markdown, und was Blyss ihr hinzufügt.
-2. [Verfassen](/de/books/blyss/verfassen/): Dokumente, Seiten und Beiträge, ihre Übersetzungen, Markdown über reinen Text hinaus und Co-Authoring mit KI-Agenten.
-3. [Konfiguration und Sprachen](/de/books/blyss/konfiguration/): die Einstellungen in `blyss.config.js`, darunter die Sprachen.
-4. [Vorlagen und Gestaltung](/de/books/blyss/vorlagen/): das HTML um die Inhalte, das Layout, der Hero und das Overlay.
-5. [Komponenten](/de/books/blyss/komponenten/): wiederverwendbare Elemente wie der Slider, die Galerie und die Diagramme.
-6. [Installation und Einstieg](/de/books/blyss/installation/): eine Website anlegen, erstellen und lokal ansehen.
-7. [Veröffentlichung](/de/books/blyss/bereitstellung/): was vor der Veröffentlichung zu ersetzen ist und wie die Website gehostet wird.
-8. [Blyss entwickeln](/de/books/blyss/entwicklung/): an der Engine und an ihrem Starter arbeiten.
+2. [Verfassen](/de/books/blyss/verfassen/): Dokumente, Seiten und Beiträge, ihre Übersetzungen, Markdown über reinen Text hinaus, Labels und Verweise.
+3. [Agentisches Co-Authoring](/de/books/blyss/agentisches-co-authoring/): die Wechsel eines Textes, den ein Mensch und ein KI-Agent gemeinsam schreiben, und der Ablauf dahinter.
+4. [Komponenten](/de/books/blyss/komponenten/): wiederverwendbare Elemente wie der Slider, die Galerie und die Diagramme.
+5. [Vorlagen und Gestaltung](/de/books/blyss/vorlagen/): das HTML um die Inhalte, das Layout, der Hero und das Overlay.
+6. [Konfiguration und Sprachen](/de/books/blyss/konfiguration/): die Einstellungen in `blyss.config.js`, darunter die Sprachen.
+7. [Installation und Einstieg](/de/books/blyss/installation/): eine Website anlegen, erstellen und lokal ansehen.
+8. [Veröffentlichung](/de/books/blyss/bereitstellung/): was vor der Veröffentlichung zu ersetzen ist und wie die Website gehostet wird.
+9. [Blyss entwickeln](/de/books/blyss/entwicklung/): an der Engine und an ihrem Starter arbeiten.
 
-Die Kapitel 1 und 2 richten sich an die Autorinnen und Autoren einer Website, die Kapitel 3 bis 7 an alle, die sie gestalten, installieren und veröffentlichen, und Kapitel 8 an alle, die an Blyss mitarbeiten.
+Die Kapitel 1 bis 3 richten sich an die Autorinnen und Autoren einer Website, die Kapitel 4 bis 8 an alle, die sie gestalten, installieren und veröffentlichen, und Kapitel 9 an alle, die an Blyss mitarbeiten.
 
 ## Über diese Dokumentation
 

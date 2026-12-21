@@ -1,7 +1,7 @@
 ---
 title: Installation and commands
 description: Create, build and serve a Blyss website.
-order: 5
+order: 6
 translationKey: blyss-installation
 ---
 

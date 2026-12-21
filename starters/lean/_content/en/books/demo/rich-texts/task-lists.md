@@ -1,7 +1,7 @@
 ---
 title: Task lists
 description: Checklists with real checkboxes, for plans, packing lists and the progress of a project.
-order: 7
+order: 1
 translationKey: demo-rich-texts-task-lists
 ---
 

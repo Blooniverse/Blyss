@@ -11,9 +11,9 @@ This book is itself a demonstration: a website can hold several books, which the
 ## Chapters
 
 1. [Write with ease](/en/books/demo/writing/): pages, posts, books, drafts and a live preview, from the first word to the finished text.
-2. [Rich texts](/en/books/demo/rich-texts/): callouts, figures, formulae, footnotes and cross-references that number themselves.
+2. [Rich texts](/en/books/demo/rich-texts/): task lists, callouts, code, formulae, figures, footnotes and cross-references that number themselves.
 3. [Components](/en/books/demo/components/): galleries, sliders, diagrams, charts and a live Markdown editor, placed with one block.
-4. [Every language first](/en/books/demo/languages/): a website whose languages are equals, linked page by page.
-5. [Agentic co-authoring](/en/books/demo/agentic-co-authoring/): write with an AI agent in turns, each signed and dated.
-6. [Look and feel](/en/books/demo/look-and-feel/): the lean theme, its layout, the hero, the overlay and a theme of your own.
+4. [Agentic co-authoring](/en/books/demo/agentic-co-authoring/): write with an AI agent in turns, each signed and dated.
+5. [Look and feel](/en/books/demo/look-and-feel/): the lean theme, its layout, the hero, the overlay and a theme of your own.
+6. [Every language first](/en/books/demo/languages/): a website whose languages are equals, linked page by page.
 7. [Reach your readers](/en/books/demo/reach/): search engines, feeds and any host, with privacy built in.

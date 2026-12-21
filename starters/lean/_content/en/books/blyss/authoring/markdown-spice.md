@@ -1,11 +1,120 @@
 ---
 title: Markdown spice
-description: How to author formulae, diagrams, callouts and figures as well as highlighted code and footnotes in Markdown.
+description: How to author task lists, callouts and highlighted code as well as formulae, figures, diagrams and footnotes in Markdown.
 order: 4
 translationKey: blyss-markdown-spice
 ---
 
-Beyond plain Markdown, Blyss renders formulae, diagrams, callouts and figures as well as highlighted code and footnotes.
+Beyond plain Markdown, Blyss renders task lists, callouts and highlighted code as well as formulae, figures, diagrams and footnotes.
+
+
+
+## Task lists
+
+A list item that starts with `[ ]` or `[x]` shows a checkbox, as on Github and in editors such as Marktext:
+
+```markdown
+- [x] Write the text
+- [ ] Add a figure
+- [ ] Publish
+```
+
+- [x] Write the text
+- [ ] Add a figure
+- [ ] Publish
+
+A checkbox shows what the Markdown says; a reader cannot tick it.
+
+
+
+## Callouts
+
+A *callout* sets a note or a warning apart from the text around it. As in [Myst](https://mystmd.org/guide/admonitions), it is a [directive](#directives) with the name of its kind:
+
+````markdown
+```{note}
+Build the website before you serve it.
+```
+````
+
+```{note}
+Build the website before you serve it.
+```
+
+The ten kinds share four colours:
+
+- `note` and `important` inform.
+- `hint`, `seealso` and `tip` advise.
+- `attention`, `caution` and `warning` caution.
+- `danger` and `error` warn of harm.
+
+A callout takes its title from the first of these that it has:
+
+1. The text after its kind, which can hold Markdown.
+2. Its first block, if that is a heading or a paragraph that is bold as a whole.
+3. The label of its kind in the language of the page, such as `note: "Note"` in `blyss.config.js`.
+
+A callout without lines of its own shows the text after its kind as its text. Between colons, a callout holds a code block without a longer fence:
+
+````markdown
+:::{warning} `public/` is rebuilt
+Every build deletes and recreates this directory:
+
+```bash
+npm run build
+```
+:::
+````
+
+:::{warning} `public/` is rebuilt
+Every build deletes and recreates this directory:
+
+```bash
+npm run build
+```
+:::
+
+A callout has three further forms:
+
+- **Dropdown**: the class `dropdown` makes a callout one that opens at a click on its title. The option `open` shows it open from the start.
+- **`{admonition}`**: a callout without a kind of its own. It has the title that it is given, or none, and the colour of the kind that one of its classes names.
+- **Alerts**: as on Github, a quotation that starts with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` is a callout of that kind. Each of its lines starts with `>`.
+
+````markdown
+:::{admonition} Why is `public/` not in Git?
+:class: dropdown tip
+It is generated output: every build recreates it.
+:::
+
+> [!IMPORTANT]
+> Replace the placeholder values before you publish.
+````
+
+:::{admonition} Why is `public/` not in Git?
+:class: dropdown tip
+It is generated output: every build recreates it.
+:::
+
+> [!IMPORTANT]
+> Replace the placeholder values before you publish.
+
+A callout is a `div` with the classes `admonition` and its kind, and its title a paragraph with the class `admonition-title`; a dropdown is a `details` with its title as its `summary`. The starter's `static/assets/css/main.css` styles them, and any further class of the option `class` is yours to style. The starter styles one such class itself, `commands`, which makes a dropdown a code block of commands, as on the home page: its title, a command in code such as `` `npx …` ``, stands alone until a click shows the code block of the others below it. The option `label` names a callout; see [Labels and numbers](/en/books/blyss/authoring/labels-numbers-references/#labels).
+
+
+
+## Code
+
+A fenced code block that names its language is highlighted during the build:
+
+```js
+// Greets by name.
+const greet = name => `Hello, ${name}!`;
+console.log(greet("Blyss"));
+```
+
+A block without a language, or in one that the highlighter does not know, stays plain.
+
+The starter's `static/assets/css/main.css` colours the `hljs-…` classes; preserve a contrast of at least 4.5:1 against the code background when changing them.
 
 
 
@@ -39,6 +148,60 @@ As in [Myst](https://mystmd.org/guide/math), a formula needs no dollar signs, wh
 A formula on lines of its own can have a label and a number; see [Labels and numbers](/en/books/blyss/authoring/labels-numbers-references/#formulae).
 
 Formulas also work in component texts, fragments and the cards of the regions. The starter's local Temml assets must match the installed version; see [Templates and the lean theme](/en/books/blyss/templates/#top-bar-and-fonts).
+
+
+
+## Images and figures
+
+`![description](url)` shows an image within a text. As in [Myst](https://mystmd.org/guide/figures), two [directives](#directives) show an image on lines of its own, each with the URL of the image after its name:
+
+- `{image}` shows the image alone.
+- `{figure}` shows it with a caption, the body of the directive.
+
+````markdown
+```{figure} /assets/img/gallery/lighthouse.svg
+:alt: A lighthouse in front of an orange sky
+:width: 30%
+:align: center
+
+A lighthouse from the **gallery** of the starter.
+```
+````
+
+```{figure} /assets/img/gallery/lighthouse.svg
+:alt: A lighthouse in front of an orange sky
+:width: 30%
+:align: center
+
+A lighthouse from the **gallery** of the starter.
+```
+
+Both have these options:
+
+- `alt`: the description of the image for readers who cannot see it.
+- `width`: a number with a unit of CSS, such as `30%` of the width of the text or `300px`; a number alone counts in pixels. The starter's stylesheet keeps an image within the width of the text.
+- `align`: `left`, `center` or `right`. Without it, the image stands like the text around it.
+- `label`, and `enumerated` for a figure: they name and number it; see [Labels and numbers](/en/books/blyss/authoring/labels-numbers-references/#figures).
+
+An aligned image has the class `align-left`, `align-center` or `align-right` on its paragraph or on its `figure`, by which the stylesheet places it.
+
+A figure without a URL shows the images of its body side by side, each with a letter and its description below it. The rest of its body is the caption of them all:
+
+````markdown
+:::{figure}
+![A sun rising over blue hills](/assets/img/gallery/sunrise.svg)
+![Waves in three shades of blue](/assets/img/gallery/waves.svg)
+
+Two images of the gallery.
+:::
+````
+
+:::{figure}
+![A sun rising over blue hills](/assets/img/gallery/sunrise.svg)
+![Waves in three shades of blue](/assets/img/gallery/waves.svg)
+
+Two images of the gallery.
+:::
 
 
 
@@ -163,138 +326,9 @@ The language `vega-lite` shows a [Vega-Lite](https://vega.github.io/vega-lite/) 
 
 
 
-## Callouts
-
-A *callout* sets a note or a warning apart from the text around it. As in [Myst](https://mystmd.org/guide/admonitions), it is a [directive](#directives) with the name of its kind:
-
-````markdown
-```{note}
-Build the website before you serve it.
-```
-````
-
-```{note}
-Build the website before you serve it.
-```
-
-The ten kinds share four colours:
-
-- `note` and `important` inform.
-- `hint`, `seealso` and `tip` advise.
-- `attention`, `caution` and `warning` caution.
-- `danger` and `error` warn of harm.
-
-A callout takes its title from the first of these that it has:
-
-1. The text after its kind, which can hold Markdown.
-2. Its first block, if that is a heading or a paragraph that is bold as a whole.
-3. The label of its kind in the language of the page, such as `note: "Note"` in `blyss.config.js`.
-
-A callout without lines of its own shows the text after its kind as its text. Between colons, a callout holds a code block without a longer fence:
-
-````markdown
-:::{warning} `public/` is rebuilt
-Every build deletes and recreates this directory:
-
-```bash
-npm run build
-```
-:::
-````
-
-:::{warning} `public/` is rebuilt
-Every build deletes and recreates this directory:
-
-```bash
-npm run build
-```
-:::
-
-A callout has three further forms:
-
-- **Dropdown**: the class `dropdown` makes a callout one that opens at a click on its title. The option `open` shows it open from the start.
-- **`{admonition}`**: a callout without a kind of its own. It has the title that it is given, or none, and the colour of the kind that one of its classes names.
-- **Alerts**: as on Github, a quotation that starts with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` is a callout of that kind. Each of its lines starts with `>`.
-
-````markdown
-:::{admonition} Why is `public/` not in Git?
-:class: dropdown tip
-It is generated output: every build recreates it.
-:::
-
-> [!IMPORTANT]
-> Replace the placeholder values before you publish.
-````
-
-:::{admonition} Why is `public/` not in Git?
-:class: dropdown tip
-It is generated output: every build recreates it.
-:::
-
-> [!IMPORTANT]
-> Replace the placeholder values before you publish.
-
-A callout is a `div` with the classes `admonition` and its kind, and its title a paragraph with the class `admonition-title`; a dropdown is a `details` with its title as its `summary`. The starter's `static/assets/css/main.css` styles them, and any further class of the option `class` is yours to style. The starter styles one such class itself, `commands`, which makes a dropdown a code block of commands, as on the home page: its title, a command in code such as `` `npx …` ``, stands alone until a click shows the code block of the others below it. The option `label` names a callout; see [Labels and numbers](/en/books/blyss/authoring/labels-numbers-references/#labels).
-
-
-
-## Images and figures
-
-`![description](url)` shows an image within a text. As in [Myst](https://mystmd.org/guide/figures), two [directives](#directives) show an image on lines of its own, each with the URL of the image after its name:
-
-- `{image}` shows the image alone.
-- `{figure}` shows it with a caption, the body of the directive.
-
-````markdown
-```{figure} /assets/img/gallery/lighthouse.svg
-:alt: A lighthouse in front of an orange sky
-:width: 30%
-:align: center
-
-A lighthouse from the **gallery** of the starter.
-```
-````
-
-```{figure} /assets/img/gallery/lighthouse.svg
-:alt: A lighthouse in front of an orange sky
-:width: 30%
-:align: center
-
-A lighthouse from the **gallery** of the starter.
-```
-
-Both have these options:
-
-- `alt`: the description of the image for readers who cannot see it.
-- `width`: a number with a unit of CSS, such as `30%` of the width of the text or `300px`; a number alone counts in pixels. The starter's stylesheet keeps an image within the width of the text.
-- `align`: `left`, `center` or `right`. Without it, the image stands like the text around it.
-- `label`, and `enumerated` for a figure: they name and number it; see [Labels and numbers](/en/books/blyss/authoring/labels-numbers-references/#figures).
-
-An aligned image has the class `align-left`, `align-center` or `align-right` on its paragraph or on its `figure`, by which the stylesheet places it.
-
-A figure without a URL shows the images of its body side by side, each with a letter and its description below it. The rest of its body is the caption of them all:
-
-````markdown
-:::{figure}
-![A sun rising over blue hills](/assets/img/gallery/sunrise.svg)
-![Waves in three shades of blue](/assets/img/gallery/waves.svg)
-
-Two images of the gallery.
-:::
-````
-
-:::{figure}
-![A sun rising over blue hills](/assets/img/gallery/sunrise.svg)
-![Waves in three shades of blue](/assets/img/gallery/waves.svg)
-
-Two images of the gallery.
-:::
-
-
-
 ## Directives
 
-Callouts, `{image}`, `{figure}` and `{math}` are directives of [Myst](https://mystmd.org/guide/syntax-overview), and, with Blyss's own [`{contribution}`](/en/books/blyss/authoring/agentic-co-authoring/#turns-of-humans-and-agents), the only ones that Blyss reads. They share one form:
+Callouts, `{image}`, `{figure}` and `{math}` are directives of [Myst](https://mystmd.org/guide/syntax-overview), and, with Blyss's own [`{contribution}`](/en/books/blyss/agentic-co-authoring/#turns-of-humans-and-agents), the only ones that Blyss reads. They share one form:
 
 - **Name**: the opening fence names the directive in braces. The text after the name is its *argument*, such as a title or a URL.
 - **Fences**: a directive stands between two lines of at least three backticks or of at least three colons, which mean the same. Colons suit a body of Markdown, such as that of a callout: another tool, such as Github, then shows the body as text rather than as code. Backticks suit a formula.
@@ -304,40 +338,6 @@ Callouts, `{image}`, `{figure}` and `{math}` are directives of [Myst](https://my
 - **Other names**: a fence with any other name in braces stays what it is in Markdown, a code block between backticks and text between colons.
 
 Directives work in every Markdown text, also within a list, a quotation or another directive. Within a directive, as within a list, a diagram or the [block of a component](/en/books/blyss/components/#blocks), which double braces name, remains code.
-
-
-
-## Code
-
-A fenced code block that names its language is highlighted during the build:
-
-```js
-// Greets by name.
-const greet = name => `Hello, ${name}!`;
-console.log(greet("Blyss"));
-```
-
-A block without a language, or in one that the highlighter does not know, stays plain.
-
-The starter's `static/assets/css/main.css` colours the `hljs-…` classes; preserve a contrast of at least 4.5:1 against the code background when changing them.
-
-
-
-## Task lists
-
-A list item that starts with `[ ]` or `[x]` shows a checkbox, as on Github and in editors such as Marktext:
-
-```markdown
-- [x] Write the text
-- [ ] Add a figure
-- [ ] Publish
-```
-
-- [x] Write the text
-- [ ] Add a figure
-- [ ] Publish
-
-A checkbox shows what the Markdown says; a reader cannot tick it.
 
 
 

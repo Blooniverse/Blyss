@@ -1,7 +1,7 @@
 ---
 title: Github-Alerts
 description: Hinweisboxen in der Schreibweise von Github, damit dasselbe Markdown auf Ihrer Website und in einem Repository gut aussieht.
-order: 2
+order: 3
 translationKey: demo-rich-texts-alerts
 ---
 

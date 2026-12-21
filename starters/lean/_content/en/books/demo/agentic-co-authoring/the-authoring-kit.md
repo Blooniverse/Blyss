@@ -58,4 +58,4 @@ Write a first draft of three sentences and say what you are unsure about.
 
 ## Learn more
 
-- [The workflow in turns](/en/books/blyss/authoring/agentic-co-authoring/#the-workflow-in-turns), which introduces `AGENTS.md` and `_authoring/`
+- [The workflow in turns](/en/books/blyss/agentic-co-authoring/#the-workflow-in-turns), which introduces `AGENTS.md` and `_authoring/`

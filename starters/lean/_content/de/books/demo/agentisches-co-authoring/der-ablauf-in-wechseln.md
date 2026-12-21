@@ -62,5 +62,5 @@ flowchart LR
 
 ## Mehr erfahren
 
-- [Der Ablauf in Wechseln](/de/books/blyss/verfassen/agentisches-co-authoring/#der-ablauf-in-wechseln) in der Dokumentation
+- [Der Ablauf in Wechseln](/de/books/blyss/agentisches-co-authoring/#der-ablauf-in-wechseln) in der Dokumentation
 - [Entwürfe](/de/books/blyss/verfassen/seiten-und-beitraege/#entwürfe), die nicht auf die veröffentlichte Website gelangen

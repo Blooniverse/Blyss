@@ -1,7 +1,7 @@
 ---
 title: Code highlighting
 description: Code in colour, in almost any programming language, highlighted while the website is built.
-order: 8
+order: 4
 translationKey: demo-rich-texts-code
 ---
 

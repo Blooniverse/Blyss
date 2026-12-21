@@ -76,5 +76,5 @@ Thanks, that's a good start. The subsidies get a post of their own.
 
 ## Learn more
 
-- [Turns of humans and agents](/en/books/blyss/authoring/agentic-co-authoring/#turns-of-humans-and-agents) in the Documentation
+- [Turns of humans and agents](/en/books/blyss/agentic-co-authoring/#turns-of-humans-and-agents) in the Documentation
 - [Labels](/en/books/blyss/authoring/labels-numbers-references/#labels), to link to a turn

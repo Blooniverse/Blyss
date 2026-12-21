@@ -1,7 +1,7 @@
 ---
 title: Agentisches Co-Authoring
 description: Wie ein Mensch und ein KI-Agent einen Text gemeinsam schreiben, in Wechseln, die die Seite zuschreibt und datiert.
-order: 5
+order: 2
 translationKey: blyss-agentic-co-authoring
 ---
 

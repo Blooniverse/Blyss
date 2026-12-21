@@ -76,5 +76,5 @@ Danke, ein guter Anfang. Die Förderprogramme bekommen einen eigenen Beitrag.
 
 ## Mehr erfahren
 
-- [Wechsel von Mensch und Agent](/de/books/blyss/verfassen/agentisches-co-authoring/#wechsel-von-mensch-und-agent) in der Dokumentation
+- [Wechsel von Mensch und Agent](/de/books/blyss/agentisches-co-authoring/#wechsel-von-mensch-und-agent) in der Dokumentation
 - [Labels](/de/books/blyss/verfassen/labels-nummern-referenzen/#labels), um auf einen Wechsel zu verlinken

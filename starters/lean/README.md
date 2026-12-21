@@ -13,7 +13,7 @@ npm run check   # check everything, the drafts included, without writing
 npx blyss new post "A title"   # create a draft
 ```
 
-Writing with an AI agent: see [`AGENTS.md`](AGENTS.md), [`_authoring/`](_authoring/README.md) and [the TD's agentic co-authoring](_content/en/books/blyss/authoring/agentic-co-authoring.md).
+Writing with an AI agent: see [`AGENTS.md`](AGENTS.md), [`_authoring/`](_authoring/README.md) and [the TD's agentic co-authoring](_content/en/books/blyss/agentic-co-authoring.md).
 
 See [installation and commands](_content/en/books/blyss/installation.md) and [authoring](_content/en/books/blyss/authoring/index.md). `public/` is disposable: each build recreates it.
 

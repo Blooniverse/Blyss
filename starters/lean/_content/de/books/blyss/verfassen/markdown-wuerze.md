@@ -1,11 +1,120 @@
 ---
 title: Markdown-Würze
-description: Wie Sie Formeln, Diagramme, Hinweisboxen und Abbildungen sowie hervorgehobenen Code und Fußnoten in Markdown schreiben.
+description: Wie Sie Aufgabenlisten, Hinweisboxen und hervorgehobenen Code sowie Formeln, Abbildungen, Diagramme und Fußnoten in Markdown schreiben.
 order: 4
 translationKey: blyss-markdown-spice
 ---
 
-Über reines Markdown hinaus rendert Blyss Formeln, Diagramme, Hinweisboxen und Abbildungen sowie hervorgehobenen Code und Fußnoten.
+Über reines Markdown hinaus rendert Blyss Aufgabenlisten, Hinweisboxen und hervorgehobenen Code sowie Formeln, Abbildungen, Diagramme und Fußnoten.
+
+
+
+## Aufgabenlisten
+
+Ein Listenpunkt, der mit `[ ]` oder `[x]` beginnt, zeigt ein Kontrollkästchen, wie auf Github und in Editoren wie Marktext:
+
+```markdown
+- [x] Text schreiben
+- [ ] Abbildung ergänzen
+- [ ] Veröffentlichen
+```
+
+- [x] Text schreiben
+- [ ] Abbildung ergänzen
+- [ ] Veröffentlichen
+
+Ein Kontrollkästchen zeigt, was im Markdown steht; Lesende können es nicht ankreuzen.
+
+
+
+## Hinweisboxen
+
+Eine *Hinweisbox* hebt eine Anmerkung oder eine Warnung vom umgebenden Text ab. Wie in [Myst](https://mystmd.org/guide/admonitions) ist sie eine [Direktive](#direktiven) mit dem Namen ihrer Art:
+
+````markdown
+```{note}
+Erstellen Sie die Website, bevor Sie sie ausliefern.
+```
+````
+
+```{note}
+Erstellen Sie die Website, bevor Sie sie ausliefern.
+```
+
+Die zehn Arten teilen sich vier Farben:
+
+- `note` und `important` informieren.
+- `hint`, `seealso` und `tip` raten.
+- `attention`, `caution` und `warning` mahnen zur Vorsicht.
+- `danger` und `error` warnen vor Schaden.
+
+Ihren Titel nimmt eine Hinweisbox aus dem ersten davon, das sie hat:
+
+1. Der Text hinter ihrer Art, der Markdown enthalten kann.
+2. Ihr erster Block, falls er eine Überschrift oder ein vollständig fett gesetzter Absatz ist.
+3. Das Label ihrer Art in der Sprache der Seite, etwa `note: "Anmerkung"` in `blyss.config.js`.
+
+Eine Hinweisbox ohne eigene Zeilen zeigt den Text hinter ihrer Art als ihren Text. Zwischen Doppelpunkten enthält eine Hinweisbox einen Codeblock ohne längere Begrenzung:
+
+````markdown
+:::{warning} `public/` wird neu erstellt
+Jeder Build löscht dieses Verzeichnis und legt es neu an:
+
+```bash
+npm run build
+```
+:::
+````
+
+:::{warning} `public/` wird neu erstellt
+Jeder Build löscht dieses Verzeichnis und legt es neu an:
+
+```bash
+npm run build
+```
+:::
+
+Eine Hinweisbox hat drei weitere Formen:
+
+- **Aufklappbar**: Die Klasse `dropdown` macht eine Hinweisbox aufklappbar; ein Klick auf ihren Titel öffnet sie. Die Option `open` zeigt sie von Anfang an geöffnet.
+- **`{admonition}`**: eine Hinweisbox ohne eigene Art. Sie hat den Titel, den sie erhält, oder keinen, und die Farbe der Art, die eine ihrer Klassen nennt.
+- **Alerts**: Wie auf Github ist ein Zitat, das mit `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` oder `[!CAUTION]` beginnt, eine Hinweisbox dieser Art. Jede seiner Zeilen beginnt mit `>`.
+
+````markdown
+:::{admonition} Warum liegt `public/` nicht in Git?
+:class: dropdown tip
+Es ist generierte Ausgabe: Jeder Build legt es neu an.
+:::
+
+> [!IMPORTANT]
+> Ersetzen Sie die Platzhalterwerte, bevor Sie veröffentlichen.
+````
+
+:::{admonition} Warum liegt `public/` nicht in Git?
+:class: dropdown tip
+Es ist generierte Ausgabe: Jeder Build legt es neu an.
+:::
+
+> [!IMPORTANT]
+> Ersetzen Sie die Platzhalterwerte, bevor Sie veröffentlichen.
+
+Eine Hinweisbox ist ein `div` mit den Klassen `admonition` und ihrer Art, ihr Titel ein Absatz mit der Klasse `admonition-title`; eine aufklappbare ist ein `details` mit ihrem Titel als `summary`. `static/assets/css/main.css` gestaltet sie im Starter, und jede weitere Klasse der Option `class` können Sie selbst gestalten. Eine solche Klasse gestaltet der Starter selbst, `commands`: Sie macht eine aufklappbare Hinweisbox zu einem Codeblock aus Befehlen, wie auf der Startseite. Ihr Titel, ein Befehl als Code wie `` `npx …` ``, steht allein, bis ein Klick den Codeblock mit den übrigen darunter zeigt. Die Option `label` benennt eine Hinweisbox; siehe [Labels und Nummern](/de/books/blyss/verfassen/labels-nummern-referenzen/#labels).
+
+
+
+## Code
+
+Ein mit drei Backticks eingefasster Codeblock, der seine Sprache nennt, wird beim Erstellen hervorgehoben:
+
+```js
+// Grüßt mit Namen.
+const greet = name => `Hallo, ${name}!`;
+console.log(greet("Blyss"));
+```
+
+Ein Block ohne Sprache oder in einer, die der Hervorheber nicht kennt, bleibt schlicht.
+
+`static/assets/css/main.css` färbt im Starter die `hljs-…`-Klassen. Erhalten Sie beim Ändern der Farben einen Kontrast von mindestens 4,5:1 zum Codehintergrund.
 
 
 
@@ -39,6 +148,60 @@ Wie in [Myst](https://mystmd.org/guide/math) kommt eine Formel auch ohne Dollarz
 Eine Formel auf eigenen Zeilen kann ein Label und eine Nummer haben; siehe [Labels und Nummern](/de/books/blyss/verfassen/labels-nummern-referenzen/#formeln).
 
 Formeln funktionieren auch in Komponententexten, Fragmenten und den Karten der Bereiche. Die lokalen Temml-Dateien des Starters müssen zur installierten Version passen; siehe [Gestaltung und Schriften](/de/books/blyss/vorlagen/#gestaltung-und-schriften).
+
+
+
+## Bilder und Abbildungen
+
+`![Beschreibung](URL)` zeigt ein Bild im Text. Wie in [Myst](https://mystmd.org/guide/figures) zeigen zwei [Direktiven](#direktiven) ein Bild auf eigenen Zeilen, jeweils mit der URL des Bildes hinter ihrem Namen:
+
+- `{image}` zeigt das Bild allein.
+- `{figure}` zeigt es mit einer Bildunterschrift, dem Inhalt der Direktive.
+
+````markdown
+```{figure} /assets/img/gallery/lighthouse.svg
+:alt: Ein Leuchtturm vor einem orangefarbenen Himmel
+:width: 30%
+:align: center
+
+Ein Leuchtturm aus der **Galerie** des Starters.
+```
+````
+
+```{figure} /assets/img/gallery/lighthouse.svg
+:alt: Ein Leuchtturm vor einem orangefarbenen Himmel
+:width: 30%
+:align: center
+
+Ein Leuchtturm aus der **Galerie** des Starters.
+```
+
+Beide haben diese Optionen:
+
+- `alt`: die Beschreibung des Bildes für alle, die es nicht sehen können.
+- `width`: eine Zahl mit einer CSS-Einheit, etwa `30%` der Textbreite oder `300px`; eine Zahl allein zählt in Pixeln. Das Stylesheet des Starters hält ein Bild innerhalb der Textbreite.
+- `align`: `left`, `center` oder `right`. Ohne diese Option steht das Bild wie der Text um es herum.
+- `label` und, für eine Abbildung, `enumerated`: Sie benennen und nummerieren sie; siehe [Labels und Nummern](/de/books/blyss/verfassen/labels-nummern-referenzen/#abbildungen).
+
+Ein ausgerichtetes Bild trägt die Klasse `align-left`, `align-center` oder `align-right` an seinem Absatz oder an seinem `figure`, nach der das Stylesheet es platziert.
+
+Eine Abbildung ohne URL zeigt die Bilder ihres Inhalts nebeneinander, jedes mit einem Buchstaben und seiner Beschreibung darunter. Der Rest ihres Inhalts ist die gemeinsame Bildunterschrift:
+
+````markdown
+:::{figure}
+![Eine Sonne geht über blauen Hügeln auf](/assets/img/gallery/sunrise.svg)
+![Wellen in drei Blautönen](/assets/img/gallery/waves.svg)
+
+Zwei Bilder der Galerie.
+:::
+````
+
+:::{figure}
+![Eine Sonne geht über blauen Hügeln auf](/assets/img/gallery/sunrise.svg)
+![Wellen in drei Blautönen](/assets/img/gallery/waves.svg)
+
+Zwei Bilder der Galerie.
+:::
 
 
 
@@ -164,138 +327,9 @@ In diesem interaktiven Beispiel zum Wetter in Seattle wird eine CSV-Datei gelade
 
 
 
-## Hinweisboxen
-
-Eine *Hinweisbox* hebt eine Anmerkung oder eine Warnung vom umgebenden Text ab. Wie in [Myst](https://mystmd.org/guide/admonitions) ist sie eine [Direktive](#direktiven) mit dem Namen ihrer Art:
-
-````markdown
-```{note}
-Erstellen Sie die Website, bevor Sie sie ausliefern.
-```
-````
-
-```{note}
-Erstellen Sie die Website, bevor Sie sie ausliefern.
-```
-
-Die zehn Arten teilen sich vier Farben:
-
-- `note` und `important` informieren.
-- `hint`, `seealso` und `tip` raten.
-- `attention`, `caution` und `warning` mahnen zur Vorsicht.
-- `danger` und `error` warnen vor Schaden.
-
-Ihren Titel nimmt eine Hinweisbox aus dem ersten davon, das sie hat:
-
-1. Der Text hinter ihrer Art, der Markdown enthalten kann.
-2. Ihr erster Block, falls er eine Überschrift oder ein vollständig fett gesetzter Absatz ist.
-3. Das Label ihrer Art in der Sprache der Seite, etwa `note: "Anmerkung"` in `blyss.config.js`.
-
-Eine Hinweisbox ohne eigene Zeilen zeigt den Text hinter ihrer Art als ihren Text. Zwischen Doppelpunkten enthält eine Hinweisbox einen Codeblock ohne längere Begrenzung:
-
-````markdown
-:::{warning} `public/` wird neu erstellt
-Jeder Build löscht dieses Verzeichnis und legt es neu an:
-
-```bash
-npm run build
-```
-:::
-````
-
-:::{warning} `public/` wird neu erstellt
-Jeder Build löscht dieses Verzeichnis und legt es neu an:
-
-```bash
-npm run build
-```
-:::
-
-Eine Hinweisbox hat drei weitere Formen:
-
-- **Aufklappbar**: Die Klasse `dropdown` macht eine Hinweisbox aufklappbar; ein Klick auf ihren Titel öffnet sie. Die Option `open` zeigt sie von Anfang an geöffnet.
-- **`{admonition}`**: eine Hinweisbox ohne eigene Art. Sie hat den Titel, den sie erhält, oder keinen, und die Farbe der Art, die eine ihrer Klassen nennt.
-- **Alerts**: Wie auf Github ist ein Zitat, das mit `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` oder `[!CAUTION]` beginnt, eine Hinweisbox dieser Art. Jede seiner Zeilen beginnt mit `>`.
-
-````markdown
-:::{admonition} Warum liegt `public/` nicht in Git?
-:class: dropdown tip
-Es ist generierte Ausgabe: Jeder Build legt es neu an.
-:::
-
-> [!IMPORTANT]
-> Ersetzen Sie die Platzhalterwerte, bevor Sie veröffentlichen.
-````
-
-:::{admonition} Warum liegt `public/` nicht in Git?
-:class: dropdown tip
-Es ist generierte Ausgabe: Jeder Build legt es neu an.
-:::
-
-> [!IMPORTANT]
-> Ersetzen Sie die Platzhalterwerte, bevor Sie veröffentlichen.
-
-Eine Hinweisbox ist ein `div` mit den Klassen `admonition` und ihrer Art, ihr Titel ein Absatz mit der Klasse `admonition-title`; eine aufklappbare ist ein `details` mit ihrem Titel als `summary`. `static/assets/css/main.css` gestaltet sie im Starter, und jede weitere Klasse der Option `class` können Sie selbst gestalten. Eine solche Klasse gestaltet der Starter selbst, `commands`: Sie macht eine aufklappbare Hinweisbox zu einem Codeblock aus Befehlen, wie auf der Startseite. Ihr Titel, ein Befehl als Code wie `` `npx …` ``, steht allein, bis ein Klick den Codeblock mit den übrigen darunter zeigt. Die Option `label` benennt eine Hinweisbox; siehe [Labels und Nummern](/de/books/blyss/verfassen/labels-nummern-referenzen/#labels).
-
-
-
-## Bilder und Abbildungen
-
-`![Beschreibung](URL)` zeigt ein Bild im Text. Wie in [Myst](https://mystmd.org/guide/figures) zeigen zwei [Direktiven](#direktiven) ein Bild auf eigenen Zeilen, jeweils mit der URL des Bildes hinter ihrem Namen:
-
-- `{image}` zeigt das Bild allein.
-- `{figure}` zeigt es mit einer Bildunterschrift, dem Inhalt der Direktive.
-
-````markdown
-```{figure} /assets/img/gallery/lighthouse.svg
-:alt: Ein Leuchtturm vor einem orangefarbenen Himmel
-:width: 30%
-:align: center
-
-Ein Leuchtturm aus der **Galerie** des Starters.
-```
-````
-
-```{figure} /assets/img/gallery/lighthouse.svg
-:alt: Ein Leuchtturm vor einem orangefarbenen Himmel
-:width: 30%
-:align: center
-
-Ein Leuchtturm aus der **Galerie** des Starters.
-```
-
-Beide haben diese Optionen:
-
-- `alt`: die Beschreibung des Bildes für alle, die es nicht sehen können.
-- `width`: eine Zahl mit einer CSS-Einheit, etwa `30%` der Textbreite oder `300px`; eine Zahl allein zählt in Pixeln. Das Stylesheet des Starters hält ein Bild innerhalb der Textbreite.
-- `align`: `left`, `center` oder `right`. Ohne diese Option steht das Bild wie der Text um es herum.
-- `label` und, für eine Abbildung, `enumerated`: Sie benennen und nummerieren sie; siehe [Labels und Nummern](/de/books/blyss/verfassen/labels-nummern-referenzen/#abbildungen).
-
-Ein ausgerichtetes Bild trägt die Klasse `align-left`, `align-center` oder `align-right` an seinem Absatz oder an seinem `figure`, nach der das Stylesheet es platziert.
-
-Eine Abbildung ohne URL zeigt die Bilder ihres Inhalts nebeneinander, jedes mit einem Buchstaben und seiner Beschreibung darunter. Der Rest ihres Inhalts ist die gemeinsame Bildunterschrift:
-
-````markdown
-:::{figure}
-![Eine Sonne geht über blauen Hügeln auf](/assets/img/gallery/sunrise.svg)
-![Wellen in drei Blautönen](/assets/img/gallery/waves.svg)
-
-Zwei Bilder der Galerie.
-:::
-````
-
-:::{figure}
-![Eine Sonne geht über blauen Hügeln auf](/assets/img/gallery/sunrise.svg)
-![Wellen in drei Blautönen](/assets/img/gallery/waves.svg)
-
-Zwei Bilder der Galerie.
-:::
-
-
-
 ## Direktiven
 
-Hinweisboxen, `{image}`, `{figure}` und `{math}` sind Direktiven von [Myst](https://mystmd.org/guide/syntax-overview), und mit Blyss' eigenem [`{contribution}`](/de/books/blyss/verfassen/agentisches-co-authoring/#wechsel-von-mensch-und-agent) die einzigen, die Blyss liest. Sie haben dieselbe Form:
+Hinweisboxen, `{image}`, `{figure}` und `{math}` sind Direktiven von [Myst](https://mystmd.org/guide/syntax-overview), und mit Blyss' eigenem [`{contribution}`](/de/books/blyss/agentisches-co-authoring/#wechsel-von-mensch-und-agent) die einzigen, die Blyss liest. Sie haben dieselbe Form:
 
 - **Name**: Die öffnende Zeile nennt die Direktive in geschweiften Klammern. Der Text hinter dem Namen ist ihr *Argument*, etwa ein Titel oder eine URL.
 - **Begrenzung**: Eine Direktive steht zwischen zwei Zeilen aus mindestens drei Backticks oder aus mindestens drei Doppelpunkten; beides bedeutet dasselbe. Doppelpunkte eignen sich für einen Inhalt aus Markdown, etwa den einer Hinweisbox: Andere Werkzeuge wie Github zeigen ihn dann als Text statt als Code. Backticks eignen sich für eine Formel.
@@ -305,40 +339,6 @@ Hinweisboxen, `{image}`, `{figure}` und `{math}` sind Direktiven von [Myst](http
 - **Andere Namen**: Eine Begrenzung mit einem anderen Namen in geschweiften Klammern bleibt, was sie in Markdown ist: ein Codeblock zwischen Backticks und Text zwischen Doppelpunkten.
 
 Direktiven funktionieren in jedem Markdown-Text, auch in einer Liste, einem Zitat oder einer anderen Direktive. In einer Direktive bleibt, wie in einer Liste, ein Diagramm oder der [Block einer Komponente](/de/books/blyss/komponenten/#blöcke-pro-verwendung), den doppelte geschweifte Klammern benennen, Code.
-
-
-
-## Code
-
-Ein mit drei Backticks eingefasster Codeblock, der seine Sprache nennt, wird beim Erstellen hervorgehoben:
-
-```js
-// Grüßt mit Namen.
-const greet = name => `Hallo, ${name}!`;
-console.log(greet("Blyss"));
-```
-
-Ein Block ohne Sprache oder in einer, die der Hervorheber nicht kennt, bleibt schlicht.
-
-`static/assets/css/main.css` färbt im Starter die `hljs-…`-Klassen. Erhalten Sie beim Ändern der Farben einen Kontrast von mindestens 4,5:1 zum Codehintergrund.
-
-
-
-## Aufgabenlisten
-
-Ein Listenpunkt, der mit `[ ]` oder `[x]` beginnt, zeigt ein Kontrollkästchen, wie auf Github und in Editoren wie Marktext:
-
-```markdown
-- [x] Text schreiben
-- [ ] Abbildung ergänzen
-- [ ] Veröffentlichen
-```
-
-- [x] Text schreiben
-- [ ] Abbildung ergänzen
-- [ ] Veröffentlichen
-
-Ein Kontrollkästchen zeigt, was im Markdown steht; Lesende können es nicht ankreuzen.
 
 
 
