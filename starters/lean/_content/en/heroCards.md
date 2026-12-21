@@ -19,8 +19,8 @@ title: Why Blyss
     - `draft: true` in Frontmatter.
     - In-browser content editing via: [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/).
 - **AI co-authoring**: Human and agent turns as attributed, dated `{contribution}` blocks.
-- **Themeable**: Blyss comes with a lean starter.
 - **Composable**: Markdown components and their fragments can be used anywhere.
+- **Themeable**: Blyss comes with a lean starter.
 - **Configurable**: Via blyss.config.js and component Markdown.
 - **Multilingual**: EN/DE are defaults — they can be extended.
 - **AIO & SEO**: Semantic RDF (Resource Description Framework) graph as JSON-LD, plus a classic sitemap.xml.
