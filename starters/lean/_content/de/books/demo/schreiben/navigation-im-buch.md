@@ -13,7 +13,7 @@ Sehen Sie sich in diesem Dokument um: Alles, was Ihnen hier den Weg weist, hat B
 
 ### Die Navigation am Rand
 
-Auf einem breiten Bildschirm bleibt die Navigation beim Scrollen neben dem Text stehen, auf einem schmalen steht sie darüber. Sie führt die Startseite des Buchs, dann seine Kapitel und Dokumente, und hebt das Dokument hervor, das Sie gerade lesen.
+Auf einem breiten Bildschirm bleibt die Navigation beim Scrollen neben dem Text stehen, auf einem schmalen steht sie darüber. Sie führt die Startseite des Buchs, dann seine Kapitel und Dokumente, und hebt das Dokument hervor, das Sie gerade lesen. Wie lang das Buch auch ist, die Navigation behält dieses Dokument im Blick: Sie öffnet sich dort, wo Sie sie verlassen haben, und Sie müssen nie wieder nach unten scrollen, um Ihre Stelle zu finden.
 
 ### Auf dieser Seite
 

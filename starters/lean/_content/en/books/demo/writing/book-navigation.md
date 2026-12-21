@@ -13,7 +13,7 @@ Look around this doc: everything that helps you find your way here was made by B
 
 ### The side navigation
 
-On a wide screen, the navigation stays beside the text while you scroll; on a narrow one, it sits above it. It lists the start page of the book, then its chapters and docs, and highlights the doc you are reading.
+On a wide screen, the navigation stays beside the text while you scroll; on a narrow one, it sits above it. It lists the start page of the book, then its chapters and docs, and highlights the doc you are reading. However long the book, the navigation keeps that doc in view: it opens where you left it and never makes you scroll back down to find your place.
 
 ### On this page
 

@@ -236,6 +236,14 @@
 
 ### Fixes
 
+- **Book navigation**: on wide screens, where the navigation of a book
+  scrolls on its own beside the doc, each doc no longer opens it at its
+  top. The starter's `static/assets/js/book-navigation.js` opens it where
+  the doc before in the same book left it, and scrolls it only as far as
+  needed to show the current doc. To update a website, copy the script into
+  its `static/assets/js/` and add
+  `<script src="/assets/js/book-navigation.js" defer></script>` to its
+  `templates/book.html`.
 - **Starter lines**: a thematic break, `---` in Markdown, has room above
   and below it in the starter's stylesheet, as a soft line in its palette,
   instead of touching the heading that follows it.
