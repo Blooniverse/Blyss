@@ -238,6 +238,11 @@
   its npm publishing use v7 of `actions/checkout` and `actions/setup-node`,
   which run on Node.js 24: GitHub warns that v4 targets Node.js 20, which
   is deprecated.
+- **Publishing to npm**: the one-time setup in `cd-prod-publish-npm.yml`
+  follows the first release through the workflow step by step. npm lets a
+  new trusted publisher expire unless its first publish succeeds within 2
+  days: it is added when the GitHub release is the last step left, and
+  tokens are disallowed once npmjs.com shows the version with provenance.
 
 ### Fixes
 

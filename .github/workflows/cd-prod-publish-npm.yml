@@ -1,12 +1,18 @@
 # Publishes @blooniverse/blyss to npm through trusted publishing (OIDC): no npm-token is stored, and npm adds provenance.
 # For more information see: https://docs.npmjs.com/trusted-publishers
 #
-# One-time setup, after the first version has been published by hand:
-#   1. On npmjs.com, in the package's settings under "Trusted Publisher", choose GitHub Actions with
-#      organization "Blooniverse", repository "Blyss", workflow "cd-prod-publish-npm.yml", environment "NPM",
-#      and allow `npm publish`.
-#   2. In the repository's settings, create the environment "NPM" with yourself as required reviewer.
-#   3. On npmjs.com, set the package's publishing access to "Require two-factor authentication and disallow tokens".
+# One-time setup, after the first version has been published by hand, with the first release through this workflow:
+#   1. In the repository's settings, create the environment "NPM" with yourself as required reviewer, and allow only
+#      tags that match v* to deploy to it.
+#   2. Only once steps 1 and 2 of "Releasing" below are merged into main, so that the GitHub release is the last step
+#      left: on npmjs.com, in the package's settings under "Trusted Publisher", choose GitHub Actions with organization
+#      "Blooniverse", repository "Blyss", workflow "cd-prod-publish-npm.yml", environment "NPM", and allow
+#      `npm publish`. Within 2 days, this workflow must publish through it once; otherwise it expires and can only be
+#      deleted: then add it again and publish within 2 days.
+#   3. Log out of npm on your computer, so that `npm whoami` fails: from now on, only this workflow publishes.
+#   4. Within those 2 days, release with steps 3 and 4 of "Releasing".
+#   5. Once npmjs.com shows the version with provenance, set the package's publishing access to "Require two-factor
+#      authentication and disallow tokens", and revoke any npm token that is left from publishing by hand.
 #
 # Releasing (maintainer only):
 #   1. Set `version` in package.json and date its section in CHANGELOG.md.
