@@ -243,6 +243,11 @@
   new trusted publisher expire unless its first publish succeeds within 2
   days: it is added when the GitHub release is the last step left, and
   tokens are disallowed once npmjs.com shows the version with provenance.
+- **Release branches**: a branch `release/<version>`, such as
+  `release/2.0.0`, holds what a version needs before its GitHub release:
+  its `version`, its date in this changelog and its post. `AGENTS.md`, the
+  pull request template and the steps of a release in
+  `cd-prod-publish-npm.yml` name it.
 
 ### Fixes
 

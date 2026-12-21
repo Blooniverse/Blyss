@@ -15,8 +15,9 @@
 #      authentication and disallow tokens", and revoke any npm token that is left from publishing by hand.
 #
 # Releasing (maintainer only):
-#   1. Set `version` in package.json and date its section in CHANGELOG.md.
-#   2. Have an agent write the starter's post on the version, as AGENTS.md describes under "Release posts", and merge it.
+#   1. On a branch release/<version>, set `version` in package.json and date its section in CHANGELOG.md.
+#   2. Have an agent add the starter's post on the version to that branch, as AGENTS.md describes under "Release posts",
+#      then merge the branch.
 #   3. Publish a GitHub release whose tag is that version with a leading "v", such as v1.0.1.
 #   4. Approve the deployment of the "NPM" environment; the workflow tests, then publishes.
 
