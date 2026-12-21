@@ -231,6 +231,8 @@
   on 1.0.0. `AGENTS.md` tells an agent how to write it from the version's
   section of this changelog, and the steps of a release in
   `cd-prod-publish-npm.yml` have it written before the release is published.
+  The workflow publishes nothing while a language lacks the post on the
+  version or has it as a draft.
 - **Tests**: the tests of the starter expect a further page of its archive
   and of each tag for every `pagination.pageSize` of their posts, so that
   they hold as the starter's posts add up.

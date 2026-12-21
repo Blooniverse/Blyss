@@ -19,7 +19,7 @@
 #   2. Have an agent add the starter's post on the version to that branch, as AGENTS.md describes under "Release posts",
 #      then merge the branch.
 #   3. Publish a GitHub release whose tag is that version with a leading "v", such as v1.0.1.
-#   4. Approve the deployment of the "NPM" environment; the workflow tests, then publishes.
+#   4. Approve the deployment of the "NPM" environment; the workflow checks the tag and the post, tests, then publishes.
 
 name: CD > NPM publish workflow
 
@@ -54,7 +54,7 @@ jobs:
         node-version: 24.x
         registry-url: "https://registry.npmjs.org"
         package-manager-cache: false
-    - name: Check the tag and the npm version
+    - name: Check the tag, the release post and the npm version
       env:
         TAG: ${{ github.event.release.tag_name }}
       run: |
@@ -63,6 +63,35 @@ jobs:
           echo "::error::The tag $TAG does not match v$version in package.json."
           exit 1
         fi
+        # Every language of the starter needs its post on the version, which AGENTS.md describes under "Release posts",
+        # and not as a draft; blyss.config.js names the languages and the directory of the content, as for the build.
+        node --input-type=module -e '
+          import { readdir, readFile } from "node:fs/promises";
+          import { join } from "node:path";
+          import config from "./blyss.config.js";
+          import { parseFrontMatter } from "./src/build/front-matter.js";
+          import { isSystemFile } from "./src/build/paths.js";
+          const version = process.argv[1];
+          const ending = `-blyss-release-v${version.replaceAll(".", "-")}.md`;
+          const problems = [];
+          for (const language of Object.keys(config.site.languages)) {
+            const directory = join(config.directories.content, language, "posts");
+            const files = await readdir(directory, { recursive: true })
+              .catch(error => error.code === "ENOENT" ? [] : Promise.reject(error));
+            const posts = files.filter(file => file.endsWith(ending) && !isSystemFile(file))
+              .map(file => join(directory, file));
+            const drafts = [];
+            for (const post of posts) {
+              if (parseFrontMatter(await readFile(post, "utf8")).metadata.draft === "true") drafts.push(post);
+            }
+            if (!posts.length) {
+              problems.push(`${directory} lacks the post on ${version}, *${ending}: see "Release posts" in AGENTS.md.`);
+            } else if (drafts.length === posts.length) {
+              problems.push(...drafts.map(draft => `${draft} is a draft: remove its line draft: true.`));
+            }
+          }
+          for (const problem of problems) console.error(`::error::${problem}`);
+          if (problems.length) process.exit(1);' "$version"
         # Trusted publishing needs npm 11.5.1 or newer.
         node -e '
           const [major, minor, patch] = process.argv[1].split(".").map(Number);
