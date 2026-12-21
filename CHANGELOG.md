@@ -231,6 +231,10 @@
   `package.json`: its release notes, the versions of Node.js that it
   supports, its own dependencies, its licence, the output of the starter
   and the tests. The pull request reports it, and its template asks for it.
+- **Validation of Markdown**: a change only to Markdown needs Vale where the
+  writing rules apply, `npm test` only if the build reads it, and a review
+  by a code-review sub-agent only if it adds or changes commands or
+  procedures. The pull request template says which checks a change needs.
 - **Release posts**: each version of Blyss gets a post in the starter, in
   every language, and the posts on all earlier versions stay; the first is
   on 1.0.0. `AGENTS.md` tells an agent how to write it from the version's

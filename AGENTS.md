@@ -82,6 +82,12 @@ For every code change (apart from small edits, for instance an SVG file revision
 
 4. Before pushing a non-trivial change, have a code-review sub-agent (where available) review the diff, and fix what it finds. Test a generated file that another program reads, such as `.htaccess`, against that program, for instance in Docker.
 
+A change only to Markdown needs only these checks:
+
+- Vale, for the texts that [Writing](#writing) covers.
+- Steps 2 and 3, if the build reads the Markdown, as it reads `starters/lean/_content/`.
+- Step 4, if the change adds or changes commands or procedures, such as the assessment under [Dependencies](#dependencies). Review it again only if a fix rewrites one.
+
 A change to one of these guarantees comes with a test that checks it, rather than a step here. Tests take their expectations from the files in `starters/lean/_content/` and check the structure, never the starter's prose or the number of its components.
 
 CI tests the newest Node.js 24 and 26. To test the oldest supported version: `N=$(npx -y node@24.0.0 -p process.execPath); "$N" bin/blyss.js build && "$N" --test test/*.test.js`.
