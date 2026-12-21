@@ -235,6 +235,10 @@
   writing rules apply, `npm test` only if the build reads it, and a review
   by a code-review sub-agent only if it adds or changes commands or
   procedures. The pull request template says which checks a change needs.
+- **Abbreviations in compact lists**: `AGENTS.md` lets a compact list, such
+  as the features in the README, use abbreviations without spelling them
+  out, so that its items stay short. Vale no longer checks the
+  abbreviations in lists.
 - **Release posts**: each version of Blyss gets a post in the starter, in
   every language, and the posts on all earlier versions stay; the first is
   on 1.0.0. `AGENTS.md` tells an agent how to write it from the version's
