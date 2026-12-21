@@ -1,18 +1,25 @@
 # Publishes @blooniverse/blyss to npm through trusted publishing (OIDC): no npm-token is stored, and npm adds provenance.
 # For more information see: https://docs.npmjs.com/trusted-publishers
 #
-# One-time setup, after the first version has been published by hand:
-#   1. On npmjs.com, in the package's settings under "Trusted Publisher", choose GitHub Actions with
-#      organization "Blooniverse", repository "Blyss", workflow "cd-prod-publish-npm.yml", environment "NPM",
-#      and allow `npm publish`.
-#   2. In the repository's settings, create the environment "NPM" with yourself as required reviewer.
-#   3. On npmjs.com, set the package's publishing access to "Require two-factor authentication and disallow tokens".
+# One-time setup, after the first version has been published by hand, with the first release through this workflow:
+#   1. In the repository's settings, create the environment "NPM" with yourself as required reviewer, and allow only
+#      tags that match v* to deploy to it.
+#   2. Only once steps 1 and 2 of "Releasing" below are merged into main, so that the GitHub release is the last step
+#      left: on npmjs.com, in the package's settings under "Trusted Publisher", choose GitHub Actions with organization
+#      "Blooniverse", repository "Blyss", workflow "cd-prod-publish-npm.yml", environment "NPM", and allow
+#      `npm publish`. Within 2 days, this workflow must publish through it once; otherwise it expires and can only be
+#      deleted: then add it again and publish within 2 days.
+#   3. Log out of npm on your computer, so that `npm whoami` fails: from now on, only this workflow publishes.
+#   4. Within those 2 days, release with steps 3 and 4 of "Releasing".
+#   5. Once npmjs.com shows the version with provenance, set the package's publishing access to "Require two-factor
+#      authentication and disallow tokens", and revoke any npm token that is left from publishing by hand.
 #
 # Releasing (maintainer only):
-#   1. Set `version` in package.json and date its section in CHANGELOG.md.
-#   2. Have an agent write the starter's post on the version, as AGENTS.md describes under "Release posts", and merge it.
+#   1. On a branch release/<version>, set `version` in package.json and date its section in CHANGELOG.md.
+#   2. Have an agent add the starter's post on the version to that branch, as AGENTS.md describes under "Release posts",
+#      then merge the branch.
 #   3. Publish a GitHub release whose tag is that version with a leading "v", such as v1.0.1.
-#   4. Approve the deployment of the "NPM" environment; the workflow tests, then publishes.
+#   4. Approve the deployment of the "NPM" environment; the workflow checks the tag and the post, tests, then publishes.
 
 name: CD > NPM publish workflow
 
@@ -47,7 +54,7 @@ jobs:
         node-version: 24.x
         registry-url: "https://registry.npmjs.org"
         package-manager-cache: false
-    - name: Check the tag and the npm version
+    - name: Check the tag, the release post and the npm version
       env:
         TAG: ${{ github.event.release.tag_name }}
       run: |
@@ -56,6 +63,34 @@ jobs:
           echo "::error::The tag $TAG does not match v$version in package.json."
           exit 1
         fi
+        # Every language of the starter needs its post on the version, which AGENTS.md describes under "Release posts",
+        # and not as a draft; blyss.config.js names the languages and the directory of the content, as for the build.
+        node --input-type=module -e '
+          import { readdir, readFile } from "node:fs/promises";
+          import { join } from "node:path";
+          import config from "./blyss.config.js";
+          import { parseFrontMatter } from "./src/build/front-matter.js";
+          import { isSystemFile } from "./src/build/paths.js";
+          const version = process.argv[1];
+          const ending = `-blyss-release-v${version.replaceAll(".", "-")}.md`;
+          const problems = [];
+          for (const language of Object.keys(config.site.languages)) {
+            const directory = join(config.directories.content, language, "posts");
+            const files = await readdir(directory, { recursive: true })
+              .catch(error => error.code === "ENOENT" ? [] : Promise.reject(error));
+            const posts = files.filter(file => file.endsWith(ending) && !isSystemFile(file))
+              .map(file => join(directory, file));
+            if (!posts.length) {
+              problems.push(`${directory} lacks the post on ${version}, *${ending}: see "Release posts" in AGENTS.md.`);
+            }
+            for (const post of posts) {
+              if (parseFrontMatter(await readFile(post, "utf8")).metadata.draft === "true") {
+                problems.push(`${post} is a draft: remove its line draft: true.`);
+              }
+            }
+          }
+          for (const problem of problems) console.error(`::error::${problem}`);
+          if (problems.length) process.exit(1);' "$version"
         # Trusted publishing needs npm 11.5.1 or newer.
         node -e '
           const [major, minor, patch] = process.argv[1].split(".").map(Number);

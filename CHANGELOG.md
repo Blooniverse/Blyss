@@ -231,6 +231,8 @@
   on 1.0.0. `AGENTS.md` tells an agent how to write it from the version's
   section of this changelog, and the steps of a release in
   `cd-prod-publish-npm.yml` have it written before the release is published.
+  The workflow publishes nothing while a language lacks the post on the
+  version or has it as a draft.
 - **Tests**: the tests of the starter expect a further page of its archive
   and of each tag for every `pagination.pageSize` of their posts, so that
   they hold as the starter's posts add up.
@@ -238,6 +240,16 @@
   its npm publishing use v7 of `actions/checkout` and `actions/setup-node`,
   which run on Node.js 24: GitHub warns that v4 targets Node.js 20, which
   is deprecated.
+- **Publishing to npm**: the one-time setup in `cd-prod-publish-npm.yml`
+  follows the first release through the workflow step by step. npm lets a
+  new trusted publisher expire unless its first publish succeeds within 2
+  days: it is added when the GitHub release is the last step left, and
+  tokens are disallowed once npmjs.com shows the version with provenance.
+- **Release branches**: a branch `release/<version>`, such as
+  `release/2.0.0`, holds what a version needs before its GitHub release:
+  its `version`, its date in this changelog and its post. `AGENTS.md`, the
+  pull request template and the steps of a release in
+  `cd-prod-publish-npm.yml` name it.
 
 ### Fixes
 

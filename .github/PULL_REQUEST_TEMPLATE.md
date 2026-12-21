@@ -1,6 +1,6 @@
 <!--
 Title: say what the PR does, e.g. "Add blyss init --starter and document own themes".
-Branch: feat/…, fix/…, docs/… or test/…
+Branch: feat/…, fix/…, docs/…, test/… or release/…
 -->
 
 ## What and why

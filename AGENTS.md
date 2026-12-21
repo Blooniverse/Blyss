@@ -114,15 +114,16 @@ These rules apply to the texts of `README.md`, `AGENTS.md` and the starter, `sta
 
 Each version of Blyss gets a post in the starter, and the posts on all versions stay in `_content/`: `blyss init` copies them into every new website. When the maintainer asks for the post on a version, as the steps of a release in `cd-prod-publish-npm.yml` have them do:
 
-- Take its content from the version's section of `CHANGELOG.md` and the docs that it concerns, nothing else. Open with what the version brings its users, explain each breaking change with the steps to update, and sum up the rest. Link those docs in the starter's book, `CHANGELOG.md` on Github and the release, `https://github.com/Blooniverse/Blyss/releases/tag/v<version>`.
-- Write it in each language of the starter, each text for its readers, as `starters/lean/_authoring/style-guide.md` asks. Give it a title that names the version and what it brings most, and in every language the slug `blyss-release-v<version>` with hyphens for the dots: `node bin/blyss.js new post --slug blyss-release-v1-0-1 "<title>"`, adding `--lang <language> --key <its translationKey>` for each further language. Then remove `draft: true`, so that the post ships with the version.
+- Work on the version's release branch, `release/<version>`, whose `CHANGELOG.md` holds the version's section and date: check it out, or create it from `main` if it doesn't exist yet.
+- Take the post's content from the version's section of `CHANGELOG.md` and the docs that it concerns, nothing else. Open with what the version brings its users, explain each breaking change with the steps to update, and sum up the rest. Link those docs in the starter's book, `CHANGELOG.md` on Github and the release, `https://github.com/Blooniverse/Blyss/releases/tag/v<version>`.
+- Write it in each language of the starter, each text for its readers, as `starters/lean/_authoring/style-guide.md` asks. Give it a title that names the version and what it brings most, and in every language the slug `blyss-release-v<version>` with hyphens for the dots: `node bin/blyss.js new post --slug blyss-release-v1-0-1 "<title>"`, adding `--lang <language> --key <its translationKey>` for each further language. Then remove `draft: true`, so that the post ships with the version: `cd-prod-publish-npm.yml` publishes nothing while a language lacks the post or has it as a draft.
 - Date it with the date of the version in `CHANGELOG.md`, or today while it has none: in `datePublished`, and at the start of the names of its files and of its `translationKey`. `blyss new` dates it today: if the version's date differs, change all three in every language.
 - Keep the posts on the versions before, `*-blyss-release-v*.md`, in every language: never remove one.
-- Run `node bin/blyss.js check --json` and `npm test`, and open a pull request.
+- Run `node bin/blyss.js check --json` and `npm test`, commit the post to the release branch, and open a pull request for it if it has none.
 
 ## Pull requests and CI
 
-- Name a branch after its kind: `feat/…`, `fix/…`, `docs/…` or `test/…`. The title of a pull request says what it does, such as "Add blyss init --starter and document own themes".
+- Name a branch after its kind: `feat/…`, `fix/…`, `docs/…`, `test/…` or `release/…`. A release branch, such as `release/2.0.0`, holds what a version needs before its Github release: its `version` in `package.json`, its date in `CHANGELOG.md` and its post. The title of a pull request says what it does, such as "Add blyss init --starter and document own themes".
 - `ci-dev-build-test.yml` runs `npm ci`, the build and `npm test` on Node.js 24.x and 26.x. `main` takes changes only through pull requests whose checks `build (24.x)` and `build (26.x)` pass on a branch that is up to date with `main`.
 - Never add `paths` or `paths-ignore` to its `pull_request` trigger, nor end a pull request with a `[skip ci]` commit: the required checks would stay pending and block the merge.
 - Name a workflow `<ci|cd>-<env>-<action>-<target>.yml`. The badge in `README.md` reads the push runs of `ci-dev-build-test.yml`: renaming the workflow or removing its push trigger needs the badge changed.
