@@ -24,7 +24,7 @@ Blyss is a lean, local-first static site generator (SSG) for Markdown++. Ships w
     - **Code highlighting**: Supports nearly 200 languages — via [Highlight.js](https://highlightjs.org/).
     - **Callouts & figures**: Admonitions, images and figures as [Myst](https://mystmd.org/) directives, plus Github alerts.
     - **Task lists**: `- [x]` and `- [ ]` as checkboxes.
-    - **Labels, numbers & references**: Numbered figures and formulae, and references that fill in their own text.
+    - **Labels, numbers & references**: Numbered figures & formulae, plus refs that fill in their own text.
     - **Footnotes**: `[^footnote]`
     - **Compatibility**: [Marktext.me](https://marktext.me), [Obsidian.md](https://obsidian.md), etc.
 - **Authoring with 3 content types**: book doc, page, post.
