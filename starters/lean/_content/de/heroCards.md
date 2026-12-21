@@ -7,8 +7,8 @@ title: Warum Blyss
 - **Formeln**: LaTeX in Markdown wird zu MathML in HTML – mit [Temml.org](https://temml.org/).
 - **Syntaxhervorhebung**: Unterstützt fast 200 Sprachen – mit [Highlight.js](https://highlightjs.org/).
 - **Hinweise und Abbildungen**: Hinweise, Bilder und Abbildungen als [Myst](https://mystmd.org/)-Direktiven sowie Github Alerts.
-- **Labels, Nummern und Referenzen**: Nummerierte Abbildungen und Formeln sowie Referenzen, die ihren Text selbst ergänzen.
 - **Aufgabenlisten**: `- [x]` und `- [ ]` als Checkboxen.
+- **Labels, Nummern und Referenzen**: Nummerierte Abbildungen und Formeln sowie Referenzen, die ihren Text selbst ergänzen.
 - **Fußnoten**: `[^footnote]`
 - **Kompatibilität**: [Marktext.me](https://marktext.me), [Obsidian.md](https://obsidian.md) usw.
 
