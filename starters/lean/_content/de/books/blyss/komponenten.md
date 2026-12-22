@@ -77,7 +77,15 @@ Ungültige Einstellungen stoppen den Build.
 
 ### Markdown im Browser
 
-Eine Komponente, deren Skript Markdown im Browser liest, fordert den Renderer von Blyss in ihrer Datendatei an:
+Normalerweise wandelt Blyss Markdown einmal in HTML um, wenn es die Website erstellt: Besuchende erhalten fertige Seiten. Einige Komponenten müssen das später erledigen, im Browser der Besuchenden, weil das Markdown erst dort entsteht. Die Live-Demo ist eine davon: Sie zeigt das Ergebnis eines Textes, während Besuchende ihn tippen. Für eine solche Komponente veröffentlicht Blyss seinen *Renderer*, den Teil von Blyss, der Markdown in HTML umwandelt. So sieht ein Text im Browser genau so aus wie derselbe Text auf einer Seite.
+
+Für Autorinnen und Autoren heißt das:
+
+- Sie müssen nichts tun: Die Live-Demo funktioniert, wie sie ist.
+- Der Renderer umfasst rund 1 MB Javascript. Browser laden ihn nur auf einer Seite mit einer solchen Komponente und erst, wenn die Komponente ihn braucht.
+- Eine Website ohne eine solche Komponente veröffentlicht den Renderer nicht. Die Startseiten des Starters zeigen die Live-Demo: Entfernen Sie `{{componentLiveDemo}}` in jeder Sprache aus `pages/index.md`, um auf ihn zu verzichten.
+
+Wer eine Komponente entwickelt, fordert den Renderer mit einer Zeile in der Datendatei der Komponente an:
 
 ```js
 export const renderer = true;
@@ -95,7 +103,7 @@ const html = withBasePath(withExternalLinks(renderDocument(markdown, "this text"
 - `withBasePath(html, basePath)` ergänzt URLs, die mit `/` beginnen, um den Pfad einer Website unterhalb eines Pfads.
 - Ein Text, der sich nicht lesen lässt, wirft einen Fehler mit der Meldung des Builds.
 
-Der Renderer umfasst rund 1 MB Javascript; ein Skript sollte ihn erst laden, wenn es ihn braucht. Er wird unter der Lizenz von Blyss, der GPL-3.0, veröffentlicht, zusammen mit den Lizenzen von marked, Temml und highlight.js. Ohne eine solche Komponente veröffentlicht eine Website ihn nicht. Die Live-Demo auf den Startseiten des Starters verwendet ihn: Entfernen Sie `{{componentLiveDemo}}` aus `pages/index.md`, um auf sie zu verzichten.
+Importieren Sie den Renderer erst, wenn das Skript ihn braucht, wie die Live-Demo es tut, da er groß ist. Er wird unter der Lizenz von Blyss, der GPL-3.0, veröffentlicht, zusammen mit den Lizenzen von marked, Temml und highlight.js.
 
 ## Komponenten in Hero und Overlay
 
