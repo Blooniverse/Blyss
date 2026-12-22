@@ -14,7 +14,7 @@ import { escapeHtml, withExternalLinks } from "../src/build/html.js";
 import { parseTags } from "../src/build/lists.js";
 import { isSystemFile } from "../src/build/paths.js";
 import { orderBooks } from "../src/build/settings.js";
-import { fileFor, listenAddress } from "../src/server/server.js";
+import { fileFor, listenAddress, rangeOf } from "../src/server/server.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const cli = join(root, "bin", "blyss.js");
@@ -858,6 +858,42 @@ describe("blyss serve", () => {
       });
       assert.ok(answer.startsWith("HTTP/1.1 302 "), answer);
       assert.match(answer, /\r\nLocation: \/en\/\r\n/);
+    });
+    assert.equal(stderr, "");
+  });
+
+  test("reads one range of bytes from the header Range, and leaves several and malformed ones to the whole file", () => {
+    for (const [header, range] of [
+      ["bytes=0-99", { start: 0, end: 99 }], ["bytes=100-", { start: 100, end: 999 }], ["bytes=-100", { start: 900, end: 999 }],
+      ["bytes=900-2000", { start: 900, end: 999 }], ["bytes=-2000", { start: 0, end: 999 }],
+      [undefined, undefined], ["bytes=-", undefined], ["bytes=0-1,5-9", undefined], ["items=0-9", undefined], ["bytes=9-0", undefined],
+      ["bytes=1000-", null], ["bytes=-0", null]
+    ]) {
+      assert.deepEqual(rangeOf(header, 1000), range, header);
+    }
+  });
+
+  test("sends a video with its content type, and the part of it that a range asks for", { timeout: 15_000 }, async () => {
+    const path = "/assets/media/demo/dawn.mp4";
+    const file = await readFile(join(site, "public", path));
+    const stderr = await whileServing(site, async base => {
+      const whole = await fetch(base + path);
+      assert.equal(whole.status, 200);
+      assert.equal(whole.headers.get("content-type"), "video/mp4");
+      assert.equal(whole.headers.get("accept-ranges"), "bytes");
+      assert.ok(Buffer.from(await whole.arrayBuffer()).equals(file));
+      const part = await fetch(base + path, { headers: { Range: "bytes=10-19" } });
+      assert.equal(part.status, 206);
+      assert.equal(part.headers.get("content-range"), `bytes 10-19/${file.length}`);
+      assert.ok(Buffer.from(await part.arrayBuffer()).equals(file.subarray(10, 20)));
+      const beyond = await fetch(base + path, { headers: { Range: `bytes=${file.length}-` } });
+      assert.equal(beyond.status, 416);
+      assert.equal(beyond.headers.get("content-range"), `bytes */${file.length}`);
+      assert.equal(await beyond.text(), "");
+      // A missing file is no range of the page that answers it.
+      const missing = await fetch(`${base}/missing.mp4`, { headers: { Range: "bytes=0-9" } });
+      assert.equal(missing.status, 404);
+      assert.ok((await missing.text()).length > 10);
     });
     assert.equal(stderr, "");
   });
