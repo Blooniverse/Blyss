@@ -101,11 +101,11 @@ npm start                                    # serve public/ on localhost:3000
 
 ## Installation
 
-A new website is best started with `blyss init` (see Quick start above), which creates all of its files.
+A new website is best started with `blyss init` (see Quick start above).
 
-Don't fork or clone this repository to build a website: it holds the engine, its tests and its CI, with the starter only as an example. Your edits to the starter would conflict with every update of Blyss, whereas a website created by `blyss init` updates with `npm update`. Fork Blyss only to work on the engine (see Development below).
+Don't fork or clone this repository to build a website: it holds the engine, its tests and its CI, with the starter only as an example.
 
-To add Blyss to an existing website instead, that website must already contain the files of a Blyss website, as `blyss init` creates them. Next to its `package.json`, it has:
+To add Blyss to an existing website instead, that website must already contain the files of a Blyss-website (`blyss init`). Next to its `package.json`, it has:
 
 - `blyss.config.js`, the settings – incl. the web host's configuration, eg for Azure Static Web Apps (Azure SWA);
 - `_content/`, the pages, posts, docs and texts;
