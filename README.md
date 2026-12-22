@@ -15,7 +15,7 @@ It ships with a versatile and dependency-free Node.js server.
 - Multimedia player (video, audio, graphics, texts in one single playlist) for visual storytelling.
 
 **↪︎ Securely local:**
-- Full local-first control for devs & authors.
+- Full local-first control for developers & authors.
 
 ![Blyss illustrative overview: local Markdown becomes charts, diagrams and mathematical notation.](starters/lean/static/assets/img/blyss-showcase-github.svg)
 
