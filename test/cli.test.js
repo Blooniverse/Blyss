@@ -1238,7 +1238,7 @@ describe("a site with several tagged posts", () => {
       newest: ['title: </script><script>alert(1)</script>\ndatePublished: 2026-12-31\ntags:\n  - Static Sites\n  - "Über Blyss"' +
         "\nauthor:\n  - Example Publisher\n  - Ada Lovelace", "Text."],
       older: ["title: Older\ndescription: Notes on <static> sites & more.\ndatePublished: 2026-06-30\ntags: [blyss, static sites]\n" +
-        "author: [Ada Lovelace, \"Grace <Hopper>, & Co\"]", "Text."]
+        "author: [Ada Lovelace, \"Grace <Hopper>, & \\\"Co\\\"\", 'O''Connor, Jane']", "Text."]
     };
     for (const [slug, [frontMatter, body]] of Object.entries(posts)) {
       await writeFile(join(site, "_content", "en", "posts", `${slug}.md`), `---\n${frontMatter}\n---\n\n${body}\n`);
@@ -1511,17 +1511,18 @@ describe("a site with several tagged posts", () => {
   test("names the authors of a post on its page, in its JSON-LD and in its feed", async () => {
     const graphOf = async path => JSON.parse((await page(path)).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
     const authorOf = async path => (await graphOf(path)).find(node => node["@type"] === "BlogPosting").author;
-    assert.deepEqual(await authorOf("en/posts/older"), [{ "@type": "Person", name: "Ada Lovelace" }, { "@type": "Person", name: "Grace <Hopper>, & Co" }]);
+    assert.deepEqual(await authorOf("en/posts/older"), [{ "@type": "Person", name: "Ada Lovelace" }, { "@type": "Person", name: "Grace <Hopper>, & \"Co\"" },
+      { "@type": "Person", name: "O'Connor, Jane" }]);
     assert.deepEqual(await authorOf("en/posts/newest"), [{ "@id": "https://example.com/#publisher" }, { "@type": "Person", name: "Ada Lovelace" }]);
     // A text is a single name, even with a comma, and so is an item of a list in quotes.
     assert.deepEqual(await authorOf("de/posts/dollar"), { "@type": "Person", name: "Doe, Jane" });
-    assert.ok((await page("en/posts/older")).includes('<p>Written by <span class="author">Ada Lovelace and Grace &lt;Hopper&gt;, &amp; Co</span></p>'));
+    assert.ok((await page("en/posts/older")).includes('<p>Written by <span class="author">Ada Lovelace, Grace &lt;Hopper&gt;, &amp; &quot;Co&quot;, and O&#39;Connor, Jane</span></p>'));
     assert.ok((await page("de/posts/dollar")).includes('<p>Verfasst von <span class="author">Doe, Jane</span></p>'));
     assert.doesNotMatch(await page("en/posts/oldest"), /class="author"/);
     const feed = await readFile(join(site, "public", "en", "feed.xml"), "utf8");
     assert.ok(feed.includes('xmlns:dc="http://purl.org/dc/elements/1.1/"'));
     const item = feed.slice(feed.indexOf("<link>https://example.com/en/posts/older/</link>"));
-    assert.ok(item.slice(0, item.indexOf("</item>")).includes("<dc:creator>Ada Lovelace</dc:creator>\n      <dc:creator>Grace &lt;Hopper&gt;, &amp; Co</dc:creator>"));
+    assert.ok(item.slice(0, item.indexOf("</item>")).includes("<dc:creator>Ada Lovelace</dc:creator>\n      <dc:creator>Grace &lt;Hopper&gt;, &amp; &quot;Co&quot;</dc:creator>\n      <dc:creator>O&apos;Connor, Jane</dc:creator>"));
   });
 
   test("leads from the archive to each post and its further pages, and from the tags to the page of each tag", async () => {

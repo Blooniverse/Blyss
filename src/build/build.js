@@ -10,7 +10,7 @@ import { hostingFiles, hostingOf } from "./hosting.js";
 import { withBasePath, withExternalLinks } from "./html.js";
 import { createListRecords, parseTags, postsKey, tagKey, tagsKey, trailOf } from "./lists.js";
 import { renderFragments } from "./fragments.js";
-import { readFrontMatter } from "./front-matter.js";
+import { readFrontMatter, unquote } from "./front-matter.js";
 import { languagesOf } from "./languages.js";
 import { deletedOutputOf, isSystemFile, resolvePaths } from "./paths.js";
 import { renderRecord } from "./render.js";
@@ -60,14 +60,15 @@ function assertTexts(file, metadata, fields) {
 // so a text is a single name. Without an author, the publisher of the website wrote the post (see json-ld.js).
 function parseAuthors(file, value) {
   if (value === undefined || value === "") return [];
-  // The items of "[…]" are separated by the commas outside quotes, as in [Ada Lovelace, "Doe, Jane"].
-  const items = list => [...list.matchAll(/\s*("(?:[^"\\]|\\.)*"|'(?:[^']|'')*'|[^,]*?)\s*(?:,|$)/g)].map(match => match[1]);
+  // The items of "[…]" are separated by the commas outside quotes, as in [Ada Lovelace, "Doe, Jane"], and an item in
+  // quotes is read as a value of the front matter is: the other values are read already.
+  const items = list => [...list.matchAll(/\s*("(?:[^"\\]|\\.)*"|'(?:[^']|'')*'|[^,]*?)\s*(?:,|$)/g)].map(match => unquote(match[1]));
   const names = Array.isArray(value) ? value : /^\[(.*)\]$/.test(value) ? items(value.slice(1, -1)) : [value];
   if (!names.every(name => typeof name === "string")) {
     throw new BlyssError(`Cannot build ${file}: each of its authors is a name, but one of them is a field or a list.\n` +
       'Put a name with a colon in quotes, as in - "Ada: the first programmer".');
   }
-  const authors = [...new Set(names.map(name => name.trim().replace(/^(["'])(.*)\1$/, "$2").trim()).filter(Boolean))];
+  const authors = [...new Set(names.map(name => name.trim()).filter(Boolean))];
   if (!authors.length) throw new BlyssError(`Cannot build ${file}: its author names nobody.\nWrite a name, as in "author: Ada Lovelace", or remove the field.`);
   return authors;
 }
