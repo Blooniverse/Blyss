@@ -67,7 +67,9 @@ steps:
 
 Rate the curry before you cook it.
 ```
+````
 
+````markdown
 ```{{componentSlider}}
 ---
 title: The tea

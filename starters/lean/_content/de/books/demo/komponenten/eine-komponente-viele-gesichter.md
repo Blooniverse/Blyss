@@ -67,7 +67,9 @@ steps:
 
 Bewerten Sie das Curry, bevor Sie es kochen.
 ```
+````
 
+````markdown
 ```{{componentSlider}}
 ---
 title: Der Tee
