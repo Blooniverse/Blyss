@@ -1,0 +1,22 @@
+---
+title: Videoplayer
+labelPlay: Abspielen
+labelPause: Pausieren
+labelPrevious: Vorheriges Element
+labelNext: Nächstes Element
+labelSeek: Position
+labelMute: Stummschalten
+labelUnmute: Ton einschalten
+labelVolume: Lautstärke
+labelLive: Live
+labelUnplayable: Dieses Element lässt sich hier nicht abspielen.
+labelOpen: Player öffnen
+labelClose: Player schließen
+labelSubtitles: Untertitel
+labelFullscreen: Vollbild
+labelConsent: Dieses Video liegt bei {host}. Sein Player sendet Ihre IP-Adresse an {host}, das auch Cookies setzen kann.
+labelLoad: Laden und abspielen
+---
+
+- [Morgengrauen](/assets/media/demo/dawn.mp4) ![Ein See im Morgengrauen unter einem pfirsichfarbenen Himmel](/assets/img/demo/components/dawn.svg) Der Himmel wird von Orange zu Blau [Deutsch](/assets/media/demo/dawn.de.vtt)
+- [Abenddämmerung](/assets/media/demo/dusk.mp4) ![Der See in der Abenddämmerung unter einem violetten Himmel](/assets/img/demo/components/dusk.svg) Violettes Licht über dunklem Wasser

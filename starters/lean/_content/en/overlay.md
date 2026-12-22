@@ -149,3 +149,43 @@ renderer: svg
 }
 ```
 -->
+
+<!--
+```{{componentVideoPlayer}}
+---
+regionPosition: above
+mode: modal
+width: 48rem
+aspectRatio: 21/9
+repeat: all
+autoplayNext: true
+---
+```
+-->
+
+<!--
+```{{componentAudioPlayer}}
+---
+regionPosition: above
+mode: inline
+width: 24rem
+repeat: one
+autoplayNext: false
+---
+```
+-->
+
+<!--
+```{{componentMediaPlayer}}
+---
+regionPosition: above
+mode: inline
+height: 16rem
+aspectRatio: 16/9
+repeat: all
+shuffle: true
+imageDuration: 3s
+textDuration: 5s
+---
+```
+-->

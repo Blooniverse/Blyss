@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="/components/shared/mediaPlayer.css">
+<script type="module" src="/components/componentVideoPlayer/componentVideoPlayer.js"></script>
+<component-video-player class="component media-player" role="group" aria-labelledby="{{id}}-title" data-mode="{{mode}}" data-label-open="{{labelOpen}}" data-label-close="{{labelClose}}" data-repeat="{{repeat}}" data-autoplay-next="{{autoplayNext}}" data-library-hls="{{libraryHls}}" data-library-dash="{{libraryDash}}" data-label-live="{{labelLive}}" data-label-unplayable="{{labelUnplayable}}" data-label-consent="{{labelConsent}}" data-label-load="{{labelLoad}}" style="--aspect-ratio: {{aspectRatio}};{{size}}">
+  <h3 id="{{id}}-title">{{title}}</h3>
+{{intro}}
+  <div class="screen"></div>
+  <p class="notice" role="alert" hidden></p>
+  <div class="now" aria-live="polite"></div>
+  <div class="controls">
+    <button type="button" data-action="previous" aria-label="{{labelPrevious}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm3.5 7L18 5v14z"/></svg></button>
+    <button type="button" data-action="play" aria-label="{{labelPlay}}" data-label-play="{{labelPlay}}" data-label-pause="{{labelPause}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5v14l11-7z"/><path class="pause" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+    <button type="button" data-action="next" aria-label="{{labelNext}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM6 5l8.5 7L6 19z"/></svg></button>
+    <input type="range" data-action="seek" aria-label="{{labelSeek}}" min="0" max="1000" step="1" value="0">
+    <span class="time">0:00 / 0:00</span>
+    <button type="button" data-action="mute" aria-label="{{labelMute}}" data-label-mute="{{labelMute}}" data-label-unmute="{{labelUnmute}}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="sound" d="M14 7.5a5 5 0 0 1 0 9v-2a3 3 0 0 0 0-5zM14 3.5a9 9 0 0 1 0 17v-2a7 7 0 0 0 0-13z"/><path class="silence" d="m15 9.4 1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z"/></svg></button>
+    <input type="range" data-action="volume" aria-label="{{labelVolume}}" min="0" max="1" step="0.05" value="1">
+    <button type="button" data-action="subtitles" aria-label="{{labelSubtitles}}" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zm2 2v10h14V7zm2 3h4v1.5H8.5v1.5h2.5V14H7zm6 0h4v1.5h-2.5v1.5H17V14h-4z"/></svg></button>
+    <button type="button" data-action="fullscreen" aria-label="{{labelFullscreen}}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></button>
+  </div>
+{{playlist}}
+</component-video-player>

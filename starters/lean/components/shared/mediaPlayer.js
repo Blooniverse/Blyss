@@ -1,0 +1,704 @@
+// The core of the video, the audio and the media player: a custom element that plays the items of its playlist one
+// after another, with the controls that its template has. Each control is a button or a range with data-action,
+// and the core uses those that it finds, so that each player has the controls of its own:
+// - play, previous and next: previous starts the item anew after its first seconds;
+// - seek and the time, mute and volume, speed, subtitles, fullscreen and picture-in-picture;
+// - shuffle, repeat (off, all, one) and playlist, which shows and hides the playlist.
+// Files play in the browser's own <video> or <audio> element, HLS streams there too where the browser plays them
+// itself and with hls.js elsewhere, DASH streams with dash.js: the browser loads these libraries from the URLs of
+// data-library-hls and data-library-dash once an item needs one. A video on Youtube or on Vimeo plays in their
+// player, which the page loads only after a visitor has agreed to it with a click, for each of the two on a page.
+// Images and texts show for the milliseconds of data-image-duration and data-text-duration, like a video of that
+// length. A player that starts pauses the others on the page.
+
+const players = new Set();
+const agreed = new Set(); // the hosts that a visitor has agreed to load on this page
+const loaded = new Map(); // the libraries and the scripts by URL, each loaded once
+const hosts = { youtube: "Youtube", vimeo: "Vimeo" };
+
+// Loads a module, such as hls.js, once.
+function library(url) {
+  if (!loaded.has(url)) loaded.set(url, import(url));
+  return loaded.get(url);
+}
+
+// Loads a classic script, such as the API of Youtube's player, once; ready resolves with what it defines.
+function script(url, ready) {
+  if (!loaded.has(url)) {
+    loaded.set(url, new Promise((resolve, reject) => {
+      const element = Object.assign(document.createElement("script"), { src: url, async: true });
+      element.addEventListener("load", () => ready(resolve), { once: true });
+      element.addEventListener("error", reject, { once: true });
+      document.head.append(element);
+    }));
+  }
+  return loaded.get(url);
+}
+
+const youTube = () => script("https://www.youtube.com/iframe_api", resolve => {
+  if (window.YT?.Player) return resolve(window.YT);
+  const before = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = () => {
+    before?.();
+    resolve(window.YT);
+  };
+});
+const vimeo = () => script("https://player.vimeo.com/api/player.js", resolve => resolve(window.Vimeo));
+
+// A time in seconds as m:ss or h:mm:ss.
+function clock(seconds) {
+  const whole = Math.max(0, Math.floor(seconds || 0));
+  const [hours, minutes, rest] = [Math.floor(whole / 3600), Math.floor(whole / 60) % 60, whole % 60];
+  const two = number => String(number).padStart(2, "0");
+  return hours ? `${hours}:${two(minutes)}:${two(rest)}` : `${minutes}:${two(rest)}`;
+}
+
+// A button with an icon, the path of an SVG, and a label for those who do not see it.
+function button(className, label, path) {
+  const element = Object.assign(document.createElement("button"), { type: "button", className });
+  element.setAttribute("aria-label", label);
+  element.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+  return element;
+}
+
+// A source of an item that the player's own <video> or <audio> element plays: a file or a stream. A stream, whose
+// library may come from another website, and a file on another website are loaded only once a visitor plays them.
+class Native {
+  constructor(player, media, item, stream) {
+    Object.assign(this, { player, media, item, stream });
+  }
+
+  load() {
+    const { media, item } = this;
+    this.src = item.querySelector(".title").href;
+    for (const link of item.querySelectorAll(".track")) {
+      media.append(Object.assign(document.createElement("track"),
+        { kind: "subtitles", src: link.href, label: link.textContent, srclang: document.documentElement.lang }));
+    }
+    const poster = item.querySelector(".poster");
+    if (poster && "poster" in media) media.poster = poster.currentSrc || poster.src;
+    this.deferred = Boolean(this.stream) || new URL(this.src).origin !== location.origin;
+    if (!this.deferred) this.attach();
+  }
+
+  // Gives the element its source, through hls.js or dash.js where the browser does not play the stream itself: a
+  // promise then, which the libraries resolve.
+  attach() {
+    const { media, src, player } = this;
+    if (this.stream === "hls" && !media.canPlayType("application/vnd.apple.mpegurl")) {
+      return library(player.dataset.libraryHls).then(({ default: Hls }) => {
+        if (this.gone) return;
+        if (!Hls.isSupported()) throw new Error("HLS");
+        this.engine = new Hls();
+        this.engine.on(Hls.Events.ERROR, (event, data) => data.fatal && player.failed());
+        this.engine.loadSource(src);
+        this.engine.attachMedia(media);
+      });
+    }
+    if (this.stream === "dash") {
+      return library(player.dataset.libraryDash).then(({ MediaPlayer }) => {
+        if (this.gone) return;
+        this.engine = MediaPlayer().create();
+        this.engine.initialize(media, src, false);
+        this.engine.on("error", () => player.failed());
+      });
+    }
+    media.src = src;
+  }
+
+  // wanted keeps a pause while a library for a stream loads, before the stream can play or pause itself.
+  play() {
+    this.wanted = true;
+    if (!this.deferred) return this.media.play();
+    this.deferred = false;
+    const attached = this.attach();
+    return attached ? attached.then(() => !this.gone && this.wanted && this.media.play(), () => this.player.failed()) : this.media.play();
+  }
+
+  pause() {
+    this.wanted = false;
+    this.media.pause();
+  }
+
+  get paused() {
+    return this.media.paused;
+  }
+
+  get time() {
+    return this.media.currentTime;
+  }
+
+  get duration() {
+    return this.media.duration;
+  }
+
+  seek(time) {
+    this.media.currentTime = time;
+  }
+
+  set volume(volume) {
+    this.media.volume = volume;
+  }
+
+  set muted(muted) {
+    this.media.muted = muted;
+  }
+
+  set rate(rate) {
+    this.media.playbackRate = rate;
+  }
+
+  get tracks() {
+    return this.media.textTracks ?? [];
+  }
+
+  destroy() {
+    this.gone = true;
+    (this.engine?.destroy ?? this.engine?.reset)?.call(this.engine);
+    const { media } = this;
+    media.pause();
+    media.querySelectorAll("track").forEach(track => track.remove());
+    media.removeAttribute("src");
+    media.removeAttribute("poster");
+    media.load();
+  }
+}
+
+// An image or a text, shown for a time as a video of that length would be.
+class Timed {
+  constructor(player, screen, item, duration) {
+    Object.assign(this, { player, screen, item, length: duration / 1000, elapsed: 0, speed: 1, paused: true });
+  }
+
+  load() {
+    const image = this.item.querySelector(".poster");
+    const shown = image ? Object.assign(document.createElement("img"), { src: image.src, alt: image.alt })
+      : Object.assign(document.createElement("div"), { className: "text", innerHTML: this.item.querySelector(".text").innerHTML });
+    this.shown = shown;
+    this.screen.append(shown);
+  }
+
+  play() {
+    if (this.elapsed >= this.length) this.elapsed = 0;
+    this.paused = false;
+    this.since = performance.now();
+    this.timer = setInterval(() => this.tick(), 200);
+    this.player.changed("play");
+    return Promise.resolve();
+  }
+
+  pause() {
+    if (this.paused) return;
+    this.elapsed = this.time;
+    this.paused = true;
+    clearInterval(this.timer);
+    this.player.changed("pause");
+  }
+
+  tick() {
+    this.player.changed("timeupdate");
+    if (this.time < this.length) return;
+    this.pause();
+    this.elapsed = this.length;
+    this.player.ended();
+  }
+
+  get time() {
+    return Math.min(this.length, this.paused ? this.elapsed : this.elapsed + (performance.now() - this.since) / 1000 * this.speed);
+  }
+
+  get duration() {
+    return this.length;
+  }
+
+  seek(time) {
+    this.elapsed = time;
+    this.since = performance.now();
+    this.player.changed("timeupdate");
+  }
+
+  set rate(rate) {
+    this.elapsed = this.time;
+    this.since = performance.now();
+    this.speed = rate;
+  }
+
+  destroy() {
+    clearInterval(this.timer);
+    this.shown?.remove();
+  }
+}
+
+// A video on Youtube or on Vimeo in their player, which tells its time when asked: the core asks while it plays. Until
+// the player is ready, or if it never gets so, it ignores the controls.
+class Embedded {
+  constructor(player, screen, item) {
+    Object.assign(this, { player, screen, item, kind: item.dataset.kind, id: item.dataset.id, paused: true, time: 0, duration: 0 });
+  }
+
+  async load() {
+    const target = this.screen.appendChild(document.createElement("div"));
+    target.className = "embed";
+    this.shown = target;
+    if (this.kind === "youtube") {
+      const YT = await youTube();
+      await new Promise(resolve => {
+        this.api = new YT.Player(target.appendChild(document.createElement("div")), {
+          host: "https://www.youtube-nocookie.com", videoId: this.id, width: "100%", height: "100%",
+          playerVars: { playsinline: 1, rel: 0 },
+          events: {
+            onReady: resolve,
+            onStateChange: ({ data }) => {
+              if (data === YT.PlayerState.PLAYING) this.state(false);
+              else if (data === YT.PlayerState.PAUSED) this.state(true);
+              else if (data === YT.PlayerState.ENDED) this.over();
+            },
+            onError: () => this.player.failed()
+          }
+        });
+      });
+    } else {
+      const Vimeo = await vimeo();
+      const [id, hash] = this.id.split("/");
+      const options = hash ? { url: `https://vimeo.com/${id}/${hash}` } : { id: Number(id) };
+      this.api = new Vimeo.Player(target, { ...options, dnt: true, responsive: false, width: 640 });
+      this.api.on("play", () => this.state(false));
+      this.api.on("pause", () => this.state(true));
+      this.api.on("ended", () => this.over());
+      this.api.on("timeupdate", ({ seconds, duration }) => Object.assign(this, { time: seconds, duration }));
+      this.api.on("error", () => this.player.failed());
+      await this.api.ready();
+    }
+    this.ready = true;
+  }
+
+  state(paused) {
+    this.paused = paused;
+    clearInterval(this.timer);
+    if (!paused) this.timer = setInterval(() => this.ask(), 250);
+    this.player.changed(paused ? "pause" : "play");
+  }
+
+  over() {
+    this.state(true);
+    this.player.ended();
+  }
+
+  async ask() {
+    if (!this.ready) return;
+    if (this.kind === "youtube") Object.assign(this, { time: this.api.getCurrentTime(), duration: this.api.getDuration() });
+    this.player.changed("timeupdate");
+  }
+
+  play() {
+    if (!this.ready) return Promise.resolve();
+    return this.kind === "youtube" ? Promise.resolve(this.api.playVideo()) : this.api.play();
+  }
+
+  pause() {
+    if (!this.ready) return;
+    if (this.kind === "youtube") this.api.pauseVideo();
+    else this.api.pause().catch(() => {});
+  }
+
+  seek(time) {
+    if (!this.ready) return;
+    this.time = time;
+    if (this.kind === "youtube") this.api.seekTo(time, true);
+    else this.api.setCurrentTime(time).catch(() => {});
+  }
+
+  set volume(volume) {
+    if (!this.ready) return;
+    if (this.kind === "youtube") this.api.setVolume(volume * 100);
+    else this.api.setVolume(volume).catch(() => {});
+  }
+
+  set muted(muted) {
+    if (!this.ready) return;
+    if (this.kind === "youtube") this.api[muted ? "mute" : "unMute"]();
+    else this.api.setMuted(muted).catch(() => {});
+  }
+
+  set rate(rate) {
+    if (!this.ready) return;
+    if (this.kind === "youtube") this.api.setPlaybackRate(rate);
+    else this.api.setPlaybackRate(rate).catch(() => {});
+  }
+
+  destroy() {
+    clearInterval(this.timer);
+    this.api?.destroy?.();
+    this.shown?.remove();
+  }
+}
+
+export class MediaPlayer extends HTMLElement {
+  static element = "video"; // the element that plays files: video or audio
+
+  #items = [];
+  #order = []; // the indexes of the items in the order of playing
+  #index = -1;
+  #source;
+  #loading = 0; // counts the items that have started to load, so that a late one gives way
+  #media;
+  #screen;
+  #notice;
+  #now;
+  #controls = {};
+  #consent; // the question whether to load the player of Youtube or of Vimeo
+  #dialog; // the overlay of a player in the mode modal
+  #stage; // what of the overlay shows full screen, as a <dialog> itself cannot
+  #state = { volume: 1, muted: false, rate: 1, subtitles: false };
+
+  connectedCallback() {
+    if (this.#media) return;
+    this.#items = [...this.querySelectorAll(":scope > .playlist > li")];
+    this.#screen = this.querySelector(".screen");
+    this.#notice = this.querySelector(".notice");
+    this.#now = this.querySelector(".now");
+    this.#media = document.createElement(this.constructor.element);
+    this.#media.preload = "metadata";
+    this.#media.playsInline = true;
+    (this.#screen ?? this).append(this.#media);
+    if (!this.#items.length) return;
+    for (const control of this.querySelectorAll("[data-action]")) this.#controls[control.dataset.action] = control;
+    if (this.dataset.mode === "modal") this.#modal();
+    this.#wire();
+    this.#order = this.#items.map((item, index) => index);
+    if (this.dataset.shuffle === "true") this.#shuffle(true);
+    this.#repeat(this.dataset.repeat);
+    players.add(this);
+    this.#select(this.#order[0], false);
+  }
+
+  disconnectedCallback() {
+    players.delete(this);
+  }
+
+  // In the mode modal, the player plays in an overlay, a <dialog>, that a button in its place in the page opens: the
+  // button shows the first poster or image of the playlist, if it has one. Closing the overlay pauses the player.
+  #modal() {
+    const dialog = this.#dialog = Object.assign(document.createElement("dialog"), { className: "modal" });
+    const poster = this.querySelector(".playlist .poster");
+    const title = this.querySelector(":scope > h3");
+    if (title?.textContent.trim()) dialog.setAttribute("aria-labelledby", title.id);
+    else dialog.setAttribute("aria-label", this.dataset.labelOpen);
+    const close = button("close", this.dataset.labelClose, "M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z");
+    close.addEventListener("click", () => dialog.close());
+    const stage = this.#stage = Object.assign(document.createElement("div"), { className: "stage" });
+    stage.append(close, ...this.querySelectorAll(":scope > :is(.screen, .notice, .now, .controls, .playlist)"));
+    dialog.append(stage);
+    const launch = button("launch", this.dataset.labelOpen, "M8 5v14l11-7z");
+    launch.setAttribute("aria-haspopup", "dialog");
+    launch.append(Object.assign(document.createElement("span"), { className: "label", textContent: this.dataset.labelOpen }));
+    if (poster) launch.prepend(Object.assign(poster.cloneNode(), { alt: "", loading: "lazy" }));
+    launch.addEventListener("click", () => {
+      dialog.showModal();
+      if (!this.#playing) this.play();
+    });
+    dialog.addEventListener("close", () => {
+      if (document.fullscreenElement === stage) document.exitFullscreen().catch(() => {});
+      this.pause();
+    });
+    this.append(launch, dialog);
+  }
+
+  #wire() {
+    const { play, previous, next, seek, mute, volume, speed, subtitles, fullscreen, pictureInPicture, shuffle, repeat, playlist } = this.#controls;
+    play?.addEventListener("click", () => (this.#playing ? this.pause() : this.play()));
+    previous?.addEventListener("click", () => this.previous());
+    next?.addEventListener("click", () => this.next());
+    seek?.addEventListener("input", () => {
+      const { duration } = this.#source ?? {};
+      if (Number.isFinite(duration)) this.#source.seek(seek.value / 1000 * duration);
+    });
+    mute?.addEventListener("click", () => this.#set({ muted: !this.#state.muted }));
+    volume?.addEventListener("input", () => this.#set({ volume: Number(volume.value), muted: false }));
+    speed?.addEventListener("change", () => this.#set({ rate: Number(speed.value) }));
+    subtitles?.addEventListener("click", () => this.#set({ subtitles: !this.#state.subtitles }));
+    fullscreen?.addEventListener("click", () => this.#fullscreen());
+    pictureInPicture?.addEventListener("click", () => (document.pictureInPictureElement
+      ? document.exitPictureInPicture() : this.#media.requestPictureInPicture()).catch(() => {}));
+    shuffle?.addEventListener("click", () => this.#shuffle(shuffle.getAttribute("aria-pressed") !== "true"));
+    repeat?.addEventListener("click", () => this.#repeat({ off: "all", all: "one", one: "off" }[this.dataset.repeat]));
+    playlist?.addEventListener("click", () => {
+      const list = this.querySelector(".playlist");
+      list.hidden = !list.hidden;
+      playlist.setAttribute("aria-pressed", String(!list.hidden));
+    });
+    this.querySelector(".playlist").addEventListener("click", event => {
+      const title = event.target.closest(".title");
+      if (!title) return;
+      event.preventDefault();
+      this.#select(this.#items.indexOf(title.closest("li")), true);
+    });
+    for (const type of ["play", "pause", "timeupdate", "durationchange", "loadedmetadata", "ended", "error", "volumechange"]) {
+      this.#media.addEventListener(type, () => {
+        if (!(this.#source instanceof Native)) return;
+        if (type === "ended") this.ended();
+        else if (type === "error") this.#media.currentSrc && this.failed(); // not the error of a source that has gone
+        else this.changed(type);
+      });
+    }
+    document.addEventListener("fullscreenchange", () => this.#show());
+    // In an overlay, keys act only while it is open: the launch button sits outside the dialog
+    if (this.dataset.keys === "true") (this.#dialog ?? this).addEventListener("keydown", event => this.#key(event));
+  }
+
+  get #playing() {
+    return this.#source && !this.#source.paused;
+  }
+
+  // Shows an item, index in the playlist, and plays it if start is true.
+  async #select(index, start) {
+    const item = this.#items[index];
+    const loading = ++this.#loading;
+    this.#source?.destroy();
+    this.#consent?.remove();
+    this.#consent = undefined;
+    this.#index = index;
+    this.#items.forEach(other => other === item ? other.setAttribute("aria-current", "true") : other.removeAttribute("aria-current"));
+    this.#notice && (this.#notice.hidden = true);
+    if (this.#now) {
+      this.#now.replaceChildren(Object.assign(document.createElement("strong"), { innerHTML: item.querySelector(".title").innerHTML }));
+      const caption = item.querySelector(".caption");
+      if (caption) this.#now.append(caption.cloneNode(true));
+    }
+    const { kind } = item.dataset;
+    this.toggleAttribute("data-native", !["image", "text", "youtube", "vimeo"].includes(kind));
+    this.dataset.kind = kind;
+    if (kind in hosts && !agreed.has(kind)) {
+      this.#source = undefined;
+      this.#show();
+      this.#ask(kind, start);
+      return;
+    }
+    const source = kind === "image" || kind === "text"
+      ? new Timed(this, this.#screen, item, Number(this.dataset[`${kind}Duration`]))
+      : kind in hosts ? new Embedded(this, this.#screen, item)
+        : new Native(this, this.#media, item, ["hls", "dash"].includes(kind) && kind);
+    this.#source = source;
+    this.#show();
+    try {
+      await source.load();
+    } catch {
+      if (loading === this.#loading) this.failed();
+      return;
+    }
+    if (loading !== this.#loading) return;
+    this.#set({});
+    if (start) this.play();
+    this.#show();
+  }
+
+  // Asks a visitor whether to load the player of Youtube or of Vimeo, and loads it on a click, as for every video of
+  // that host on the page from then on.
+  #ask(kind, start) {
+    const poster = this.#items[this.#index].querySelector(".poster");
+    const notice = this.#screen.appendChild(document.createElement("div"));
+    notice.className = "consent";
+    if (poster) notice.style.backgroundImage = `url("${CSS.escape(poster.currentSrc || poster.src)}")`;
+    const text = Object.assign(document.createElement("p"), { textContent: this.dataset.labelConsent.replaceAll("{host}", hosts[kind]) });
+    const button = Object.assign(document.createElement("button"), { type: "button", textContent: this.dataset.labelLoad });
+    button.addEventListener("click", () => {
+      agreed.add(kind);
+      for (const player of players) player.#agreed(kind, player === this);
+    });
+    notice.append(text, button);
+    this.#consent = notice;
+    if (start) button.focus({ preventScroll: true });
+  }
+
+  #agreed(kind, start) {
+    if (!this.#consent || this.#items[this.#index].dataset.kind !== kind) return;
+    this.#consent.remove();
+    this.#consent = undefined;
+    this.#select(this.#index, start);
+  }
+
+  play() {
+    if (!this.#source) {
+      this.#consent?.querySelector("button").focus();
+      return;
+    }
+    for (const player of players) if (player !== this) player.pause();
+    this.#source.play()?.catch?.(() => this.#show());
+  }
+
+  pause() {
+    this.#source?.pause();
+  }
+
+  // The item before or after the current one in the order of playing, if there is one; repeat "all" goes round.
+  #step(step) {
+    const position = this.#order.indexOf(this.#index) + step;
+    if (position >= 0 && position < this.#order.length) return this.#order[position];
+    return this.dataset.repeat === "all" ? this.#order.at(position % this.#order.length) : undefined;
+  }
+
+  previous() {
+    if (this.#source?.time > 3 || this.#step(-1) === undefined) this.#source?.seek(0);
+    else this.#select(this.#step(-1), this.#playing);
+  }
+
+  next() {
+    const next = this.#step(1);
+    if (next !== undefined) this.#select(next, this.#playing);
+  }
+
+  // Called by a source once its item has ended.
+  ended() {
+    if (this.dataset.repeat === "one") {
+      this.#source.seek(0);
+      this.play();
+    } else if (this.dataset.autoplayNext === "true" && this.#step(1) !== undefined) {
+      this.#select(this.#step(1), true);
+    }
+    this.#show();
+  }
+
+  // Called by a source that cannot play its item.
+  failed() {
+    if (!this.#notice) return;
+    this.#notice.textContent = this.dataset.labelUnplayable;
+    this.#notice.hidden = false;
+    this.#show();
+  }
+
+  // Called by a source whose state has changed: type is that of the event of a <video> element.
+  changed(type) {
+    if (type === "play") {
+      for (const player of players) if (player !== this) player.pause();
+      this.#session();
+    }
+    this.#show();
+  }
+
+  #set(change) {
+    Object.assign(this.#state, change);
+    const source = this.#source;
+    if (!source) return this.#show();
+    const { volume, muted, rate, subtitles } = this.#state;
+    Object.assign(source, { volume, muted, rate });
+    [...source.tracks ?? []].forEach((track, index) => (track.mode = subtitles && index === 0 ? "showing" : "hidden"));
+    this.#show();
+  }
+
+  #shuffle(on) {
+    const rest = this.#items.map((item, index) => index).filter(index => index !== this.#index);
+    if (on) {
+      for (let i = rest.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [rest[i], rest[j]] = [rest[j], rest[i]];
+      }
+      this.#order = this.#index < 0 ? rest : [this.#index, ...rest];
+    } else this.#order = this.#items.map((item, index) => index);
+    this.#controls.shuffle?.setAttribute("aria-pressed", String(on));
+  }
+
+  #repeat(mode = "off") {
+    this.dataset.repeat = mode;
+    const { repeat } = this.#controls;
+    if (!repeat) return;
+    repeat.dataset.mode = mode;
+    repeat.setAttribute("aria-pressed", String(mode !== "off"));
+    repeat.setAttribute("aria-label", repeat.dataset[`label${mode[0].toUpperCase()}${mode.slice(1)}`]);
+  }
+
+  #fullscreen() {
+    const target = this.#stage ?? this;
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (target.requestFullscreen) target.requestFullscreen().catch(() => {});
+    else this.#media.webkitEnterFullscreen?.();
+  }
+
+  // Keys while the focus is in the player, unless in a control that takes them itself: space and k play and pause,
+  // the arrows to the left and right go back and forward five seconds, those up and down turn the volume, m mutes,
+  // f is fullscreen, c the subtitles, n and p the next and the previous item.
+  #key(event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest("input, select, textarea, .consent")) return;
+    const onButton = event.target.closest("button, a");
+    const source = this.#source;
+    const actions = {
+      " ": () => (this.#playing ? this.pause() : this.play()),
+      k: () => (this.#playing ? this.pause() : this.play()),
+      ArrowLeft: () => source?.seek(Math.max(0, source.time - 5)),
+      ArrowRight: () => source && Number.isFinite(source.duration) && source.seek(Math.min(source.duration, source.time + 5)),
+      ArrowUp: () => this.#set({ volume: Math.min(1, this.#state.volume + .1), muted: false }),
+      ArrowDown: () => this.#set({ volume: Math.max(0, this.#state.volume - .1) }),
+      m: () => this.#set({ muted: !this.#state.muted }),
+      f: () => this.#fullscreen(),
+      c: () => this.#controls.subtitles && !this.#controls.subtitles.hidden && this.#set({ subtitles: !this.#state.subtitles }),
+      n: () => this.next(),
+      p: () => this.previous()
+    };
+    const action = actions[event.key.length === 1 ? event.key.toLowerCase() : event.key];
+    if (!action || (onButton && [" ", "Enter"].includes(event.key))) return;
+    event.preventDefault();
+    action();
+  }
+
+  // Lets the system's media keys and its lock screen control the player that plays.
+  #session() {
+    if (!("mediaSession" in navigator)) return;
+    const item = this.#items[this.#index];
+    const poster = item.querySelector(".poster");
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: item.querySelector(".title").textContent, album: this.querySelector("h3")?.textContent ?? "",
+      artwork: poster ? [{ src: poster.currentSrc || poster.src }] : []
+    });
+    const handlers = {
+      play: () => this.play(), pause: () => this.pause(), previoustrack: () => this.previous(), nexttrack: () => this.next(),
+      seekto: ({ seekTime }) => this.#source?.seek(seekTime)
+    };
+    for (const [action, handler] of Object.entries(handlers)) {
+      try {
+        navigator.mediaSession.setActionHandler(action, handler);
+      } catch {
+        // The browser does not know this action.
+      }
+    }
+  }
+
+  // Brings the controls up to date with the player.
+  #show() {
+    const { play, previous, next, seek, mute, volume, speed, subtitles, fullscreen, pictureInPicture } = this.#controls;
+    const source = this.#source;
+    const playing = Boolean(this.#playing);
+    this.toggleAttribute("data-playing", playing);
+    if (play) play.setAttribute("aria-label", playing ? play.dataset.labelPause : play.dataset.labelPlay);
+    if (previous) previous.disabled = this.#step(-1) === undefined && !(source?.time > 0);
+    if (next) next.disabled = this.#step(1) === undefined;
+    const { time = 0, duration = 0 } = source ?? {};
+    const live = duration === Infinity;
+    if (seek) {
+      seek.disabled = !source || live || !duration;
+      if (!seek.matches(":active")) seek.value = duration && !live ? Math.round(time / duration * 1000) : 0;
+      seek.setAttribute("aria-valuetext", live ? this.dataset.labelLive : `${clock(time)} / ${clock(duration)}`);
+    }
+    const shownTime = this.querySelector(".time");
+    if (shownTime) shownTime.textContent = live ? this.dataset.labelLive : `${clock(time)} / ${clock(duration)}`;
+    const native = source instanceof Native;
+    const silent = this.#state.muted || this.#state.volume === 0;
+    if (mute) {
+      mute.setAttribute("aria-pressed", String(silent));
+      mute.setAttribute("aria-label", silent ? mute.dataset.labelUnmute : mute.dataset.labelMute);
+      mute.disabled = source instanceof Timed;
+    }
+    if (volume) {
+      volume.value = this.#state.muted ? 0 : this.#state.volume;
+      volume.disabled = source instanceof Timed;
+    }
+    if (speed) speed.value = String(this.#state.rate);
+    if (subtitles) {
+      subtitles.hidden = !native || !source.tracks.length;
+      subtitles.setAttribute("aria-pressed", String(this.#state.subtitles));
+    }
+    if (fullscreen) fullscreen.setAttribute("aria-pressed", String(document.fullscreenElement === (this.#stage ?? this)));
+    if (pictureInPicture) {
+      pictureInPicture.hidden = !document.pictureInPictureEnabled || !native || this.#media.tagName !== "VIDEO" ||
+        !this.#media.videoWidth;
+    }
+  }
+}
