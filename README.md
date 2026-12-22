@@ -5,7 +5,8 @@
 [![Codeql](https://github.com/Blooniverse/Blyss/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/Blooniverse/Blyss/actions/workflows/github-code-scanning/codeql)
 [![npm](https://img.shields.io/npm/v/@blooniverse/blyss)](https://www.npmjs.com/package/@blooniverse/blyss)
 
-Blyss is a lean, local-first static site generator (SSG) for Markdown++. Ships with a dependency-free Node.js server.
+Blyss is a lean, multilingual, local-first static site generator (SSG) for Markdown++.
+Ships with a dependency-free Node.js server.
 
 ↪︎ Multilingual sites with Markdown++ — featuring rich charts & diagrams, LaTeX maths, automatic references.
 - Technical & scientific: [Myst](https://mystmd.org/) directives and more!  
