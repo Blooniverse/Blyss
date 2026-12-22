@@ -22,6 +22,11 @@ labelRepeatAll: "Wiederholen: alle"
 labelRepeatOne: "Wiederholen: dieses Element"
 labelPictureInPicture: Bild im Bild
 labelPlaylist: Wiedergabeliste
+labelVideo: Video
+labelAudio: Audio
+labelStream: Stream
+labelImage: Bild
+labelText: Text
 ---
 
 - [Morgengrauen](/assets/media/demo/dawn.mp4) ![Ein See im Morgengrauen unter einem pfirsichfarbenen Himmel](/assets/img/demo/components/dawn.svg) Der Himmel wird von Orange zu Blau [Deutsch](/assets/media/demo/dawn.de.vtt)

@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { escapeHtml } from "../src/build/html.js";
 import { playlistOf } from "../starters/lean/components/_shared/media.js";
+import mediaPlayer from "../starters/lean/components/componentMediaPlayer/componentMediaPlayer.data.js";
+import videoPlayer from "../starters/lean/components/componentVideoPlayer/componentVideoPlayer.data.js";
 
 const options = {
   kinds: ["video", "hls", "dash", "youtube", "vimeo", "image", "text"], fallback: "video", component: "componentMediaPlayer",
@@ -35,4 +38,17 @@ test("takes the language of subtitles from the name of their file", () => {
   assert.match(html, /<a class="track" href="\/subs\/video.de.vtt" hreflang="de">Deutsch<\/a>/);
   assert.match(html, /<a class="track" href="\/subs\/video.pt-BR.vtt\?v=2" hreflang="pt-BR">Português<\/a>/);
   assert.match(html, /<a class="track" href="\/subs\/video.vtt">Default<\/a>/);
+});
+
+test("names the type of each item before its title in the media player's playlist, in the labels of its text", () => {
+  const content = '<ul>\n<li><a href="/dawn.mp4">Dawn</a></li>\n<li><a href="/live.m3u8">Live</a></li>\n' +
+    '<li><img src="/noon.jpg" alt="Noon"></li>\n<li>Evening</li>\n</ul>';
+  const values = { settings: {}, content, escapeHtml, refuse: options.refuse };
+  const frontMatter = { labelVideo: "Film", labelStream: "Strom", labelImage: "Bild", labelText: "Text & Ton" };
+  const { playlist } = mediaPlayer({ ...values, frontMatter });
+  for (const [kind, type] of [["video", "Film"], ["hls", "Strom"], ["image", "Bild"], ["text", "Text &amp; Ton"]]) {
+    assert.match(playlist, new RegExp(`<li data-kind="${kind}"><span class="type">${type}</span> <(?:a|button) [^>]*class="title"`));
+  }
+  assert.doesNotMatch(videoPlayer({ ...values, content: '<ul>\n<li><a href="/dawn.mp4">Dawn</a></li>\n</ul>', frontMatter }).playlist,
+    /class="type"/);
 });

@@ -92,25 +92,35 @@
 .media-player .playlist li[aria-current]::marker { color: var(--color202); }
 .media-player .playlist button.title { padding: 0; border: 0; background: none; color: var(--color202); text-align: start; text-decoration: underline; }
 .media-player:defined .playlist :is(.caption, .text, .track) { display: none; }
-.media-player:not(:defined) .playlist :is(button.title, .poster) { display: none; }
+.media-player:not(:defined) .playlist :is(button.title, .poster, .type) { display: none; }
 .media-player .playlist .poster { display: none; }
 .media-player .playlist .caption p { margin: .25rem 0; }
 .media-player .playlist .track { display: block; font-size: .85em; }
 
-/* The media player shows its playlist with thumbnails of the posters and the images. */
-component-media-player:defined .playlist { display: grid; gap: .25rem; padding: 0; list-style: none; }
+/* The media player shows its playlist in smaller letters, with thumbnails of the posters and the images, and the type
+   of each item before its title. Its items share the columns of the list, so that their titles line up. */
+component-media-player:defined .playlist {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: .25rem .75rem;
+  padding: 0;
+  font-size: .7em;
+  list-style: none;
+}
 component-media-player:defined .playlist li {
   display: grid;
-  grid-template-columns: 4rem 1fr;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: .75rem;
+  column-gap: .75rem; /* also where a browser lacks subgrid */
   margin: 0;
   padding: .25rem;
   border-radius: var(--radius);
 }
 component-media-player:defined .playlist li[aria-current] { background: var(--tint); }
-component-media-player:defined .playlist .title { grid-column: 2; grid-row: 1; justify-self: start; }
-component-media-player:defined .playlist .poster { display: block; grid-column: 1; grid-row: 1; width: 100%; aspect-ratio: var(--aspect-ratio, 16/9); object-fit: cover; border-radius: 4px; }
+component-media-player:defined .playlist .type { grid-column: 2; grid-row: 1; color: var(--color202grey); }
+component-media-player:defined .playlist .title { grid-column: 3; grid-row: 1; justify-self: start; }
+component-media-player:defined .playlist .poster { display: block; grid-column: 1; grid-row: 1; width: 4rem; aspect-ratio: var(--aspect-ratio, 16/9); object-fit: cover; border-radius: 4px; }
 /* Its seek bar takes a row of its own, above the buttons. */
 component-media-player.media-player [data-action="seek"] { flex-basis: 100%; order: -1; }
 component-media-player:focus { outline: none; }

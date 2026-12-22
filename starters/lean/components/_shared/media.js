@@ -172,8 +172,8 @@ function entryOf(item, fallback, refuse) {
 
 // The playlist as the HTML of the player, which plays the kinds that kinds names and files of fallback's kind, those
 // of unknown kind among them. An item of another kind is refused with refuse, as is a link to Youtube or Vimeo
-// without the id of a video.
-export function playlistOf(content, { kinds, fallback, refuse, component }) {
+// without the id of a video. types, if given, names the type of each kind in HTML, which precedes the item's title.
+export function playlistOf(content, { kinds, fallback, refuse, component, types = {} }) {
   const { intro, items } = itemsOf(content);
   const list = items.map(item => {
     const entry = entryOf(item, fallback, refuse);
@@ -184,9 +184,10 @@ export function playlistOf(content, { kinds, fallback, refuse, component }) {
         `which ${what} is not; componentMediaPlayer plays every kind`);
     }
     const { kind, id, href, title, text, extra } = entry;
+    const type = types[kind] ? `<span class="type">${types[kind]}</span> ` : "";
     return kind === "text"
-      ? `<li data-kind="text"><button type="button" class="title">${title}</button><div class="text">${text}</div></li>`
-      : `<li data-kind="${kind}"${id ? ` data-id="${id}"` : ""}><a class="title" href="${href}">${title}</a>${extra}</li>`;
+      ? `<li data-kind="text">${type}<button type="button" class="title">${title}</button><div class="text">${text}</div></li>`
+      : `<li data-kind="${kind}"${id ? ` data-id="${id}"` : ""}>${type}<a class="title" href="${href}">${title}</a>${extra}</li>`;
   });
   return {
     intro: intro.trim() ? `<div class="intro">${intro.trim()}</div>` : "",
