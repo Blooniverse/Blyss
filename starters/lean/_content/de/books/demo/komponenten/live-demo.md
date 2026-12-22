@@ -1,7 +1,7 @@
 ---
 title: Live-Demo
 description: Lassen Sie Besuchende Markdown direkt in der Seite bearbeiten und sofort sehen, was Blyss daraus macht, mit Beispielen Ihrer Wahl.
-order: 4
+order: 9
 translationKey: demo-components-live-demo
 ---
 

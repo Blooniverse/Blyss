@@ -12,15 +12,15 @@ Der Starter enthält diese Komponenten. Jedes Dokument des [Demo-Buchs](/de/book
 | Komponente | Was sie zeigt | Demo |
 | --- | --- | --- |
 | `componentMediaPlayer` | Videos, Klänge, Bilder und Texte in einer Wiedergabeliste; siehe [Player](#player) | [Medienplayer](/de/books/demo/komponenten/medienplayer/) |
+| `componentVideoPlayer` | eine Liste von Videos | [Videoplayer](/de/books/demo/komponenten/videoplayer/) |
+| `componentAudioPlayer` | einen kompakten Player für Klänge | [Audioplayer](/de/books/demo/komponenten/audioplayer/) |
 | `componentGallery` | einen Bildstreifen mit Bildunterschriften, den Besuchende durchblättern und vergrößern | [Galerie](/de/books/demo/komponenten/galerie/) |
 | `componentSlider` | einen Wertebereich mit markierten Stufen, etwa den Phasen eines Projekts | [Schieberegler](/de/books/demo/komponenten/schieberegler/) |
-| `componentLiveDemo` | Markdown, das Besuchende neben seinem Ergebnis bearbeiten; siehe [Markdown im Browser](#markdown-im-browser) | [Live-Demo](/de/books/demo/komponenten/live-demo/) |
 | `componentMermaid` | Mermaid-Diagramme; siehe [Diagramme und eigenes Hosting](#diagramme-und-eigenes-hosting) | [Mermaid-Diagramme](/de/books/demo/komponenten/mermaid-diagramme/) |
 | `componentFlowchart` | Flussdiagramme, gezeichnet von flowchart.js | [Flussdiagramme](/de/books/demo/komponenten/flussdiagramme/) |
 | `componentVegaLite` | Vega-Lite-Diagramme | [Vega-Lite-Diagramme](/de/books/demo/komponenten/vega-lite-diagramme/) |
+| `componentLiveDemo` | Markdown, das Besuchende neben seinem Ergebnis bearbeiten; siehe [Markdown im Browser](#markdown-im-browser) | [Live-Demo](/de/books/demo/komponenten/live-demo/) |
 | `componentFlower` | eine experimentelle Blume, die bei jedem Klick ein Blütenblatt verliert | [Blume](/de/books/demo/komponenten/blume/) |
-| `componentVideoPlayer` | eine Liste von Videos | [Videoplayer](/de/books/demo/komponenten/videoplayer/) |
-| `componentAudioPlayer` | einen kompakten Player für Klänge | [Audioplayer](/de/books/demo/komponenten/audioplayer/) |
 
 ## Aufbau und Verwendung
 

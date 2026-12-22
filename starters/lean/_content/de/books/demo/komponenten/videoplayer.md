@@ -1,7 +1,7 @@
 ---
 title: Videoplayer
 description: Spielen Sie eine Liste von Videos ab, von Ihrer Website, von anderen Websites, aus Streams, von Youtube und Vimeo, in einem Player.
-order: 10
+order: 2
 translationKey: demo-components-video-player
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Mermaid diagrams
 description: Draw flowcharts, pie charts and timelines from a few lines of text, with Mermaid, and give each diagram a title.
-order: 5
+order: 6
 translationKey: demo-components-mermaid
 ---
 

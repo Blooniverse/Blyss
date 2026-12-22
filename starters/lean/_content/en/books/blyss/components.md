@@ -12,15 +12,15 @@ The starter includes these components. Each doc of the [Demo Book](/en/books/dem
 | Component | What it shows | Demo |
 | --- | --- | --- |
 | `componentMediaPlayer` | videos, sounds, images and texts in one playlist; see [Players](#players) | [Media player](/en/books/demo/components/media-player/) |
+| `componentVideoPlayer` | a list of videos | [Video player](/en/books/demo/components/video-player/) |
+| `componentAudioPlayer` | a compact player for sounds | [Audio player](/en/books/demo/components/audio-player/) |
 | `componentGallery` | a strip of images with their captions, which visitors browse and enlarge | [Gallery](/en/books/demo/components/gallery/) |
 | `componentSlider` | a range with marked steps, such as the stages of a project | [Slider](/en/books/demo/components/slider/) |
-| `componentLiveDemo` | Markdown that visitors edit beside its result; see [Markdown in the browser](#markdown-in-the-browser) | [Live demo](/en/books/demo/components/live-demo/) |
 | `componentMermaid` | Mermaid diagrams; see [Diagrams and code blocks](#diagrams-and-code-blocks) | [Mermaid diagrams](/en/books/demo/components/mermaid-diagrams/) |
 | `componentFlowchart` | flowcharts drawn by flowchart.js | [Flowcharts](/en/books/demo/components/flowcharts/) |
 | `componentVegaLite` | Vega-Lite charts | [Vega-Lite charts](/en/books/demo/components/vega-lite-charts/) |
+| `componentLiveDemo` | Markdown that visitors edit beside its result; see [Markdown in the browser](#markdown-in-the-browser) | [Live demo](/en/books/demo/components/live-demo/) |
 | `componentFlower` | an experimental flower that loses a petal at each click | [Flower](/en/books/demo/components/flower/) |
-| `componentVideoPlayer` | a list of videos | [Video player](/en/books/demo/components/video-player/) |
-| `componentAudioPlayer` | a compact player for sounds | [Audio player](/en/books/demo/components/audio-player/) |
 
 ## Files and usage
 

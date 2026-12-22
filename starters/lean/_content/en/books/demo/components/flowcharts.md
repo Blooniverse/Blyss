@@ -1,7 +1,7 @@
 ---
 title: Flowcharts
 description: Draw decisions and steps as a classic flowchart, from a short list of boxes and arrows, with flowchart.js.
-order: 6
+order: 7
 translationKey: demo-components-flowcharts
 ---
 

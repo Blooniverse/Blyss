@@ -1,7 +1,7 @@
 ---
 title: Vega-Lite charts
 description: Turn your own figures into bar, line and other charts with Vega-Lite, as wide as the text and with a title.
-order: 7
+order: 8
 translationKey: demo-components-vega-lite
 ---
 
