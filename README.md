@@ -20,7 +20,7 @@ Blyss is a lean, local-first static site generator (SSG) for Markdown++. Ships w
 
 - **Markdown++**: Ready for AI and for knowledge management systems (KMS).
     - **Data visualisation**: Extensive charting — via [Flowchart.js](https://flowchart.js.org/), [Mermaid](https://mermaid.js.org/), even [Vega-Lite](https://vega.github.io/vega-lite/).
-    - **Multimedia player**: Video, audio, graphics & texts in 1 playlist — local & remote files, streams, Youtube. Multimodal.
+    - **Multimedia player**: Video, audio, graphics & texts in 1 playlist — local & remote files, streams, Youtube.
     - **Formulae**: LaTeX in Markdown to MathML in HTML — via [Temml.org](https://temml.org/).
     - **Code highlighting**: Supports nearly 200 languages — via [Highlight.js](https://highlightjs.org/).
     - **Callouts & figures**: Admonitions, images and figures as [Myst](https://mystmd.org/) directives, plus Github alerts.
