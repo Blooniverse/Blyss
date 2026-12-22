@@ -16,19 +16,27 @@ const agreed = new Set(); // the hosts that a visitor has agreed to load on this
 const loaded = new Map(); // the libraries and the scripts by URL, each loaded once
 const hosts = { youtube: "Youtube", vimeo: "Vimeo" };
 
-// Loads a module, such as hls.js, once.
+// Loads a module, such as hls.js, once; one that failed to load loads anew the next time.
 function library(url) {
-  if (!loaded.has(url)) loaded.set(url, import(url));
+  if (!loaded.has(url)) loaded.set(url, import(url).catch(error => {
+    loaded.delete(url);
+    throw error;
+  }));
   return loaded.get(url);
 }
 
-// Loads a classic script, such as the API of Youtube's player, once; ready resolves with what it defines.
+// Loads a classic script, such as the API of Youtube's player, once; ready resolves with what it defines. One that
+// failed to load loads anew the next time.
 function script(url, ready) {
   if (!loaded.has(url)) {
     loaded.set(url, new Promise((resolve, reject) => {
       const element = Object.assign(document.createElement("script"), { src: url, async: true });
       element.addEventListener("load", () => ready(resolve), { once: true });
-      element.addEventListener("error", reject, { once: true });
+      element.addEventListener("error", error => {
+        loaded.delete(url);
+        element.remove();
+        reject(error);
+      }, { once: true });
       document.head.append(element);
     }));
   }
@@ -71,7 +79,10 @@ class Native {
   load() {
     const { media, item } = this;
     this.src = item.querySelector(".title").href;
-    for (const link of item.querySelectorAll(".track")) {
+    const tracks = [...item.querySelectorAll(".track")];
+    // Subtitles from another website load only with CORS, for which the element asks then, for its media too.
+    if (tracks.some(link => new URL(link.href).origin !== location.origin)) media.crossOrigin = "anonymous";
+    for (const link of tracks) {
       media.append(Object.assign(document.createElement("track"),
         { kind: "subtitles", src: link.href, label: link.textContent, srclang: document.documentElement.lang }));
     }
@@ -106,22 +117,39 @@ class Native {
     media.src = src;
   }
 
-  // wanted keeps a pause while a library for a stream loads, before the stream can play or pause itself.
+  // wanted keeps a pause while a library for a stream loads, before the stream can play or pause itself; until then,
+  // the source counts as playing if it is wanted, and a second play waits for the same library.
   play() {
     this.wanted = true;
+    if (this.attaching) {
+      this.player.changed("play");
+      return this.attaching;
+    }
     if (!this.deferred) return this.media.play();
     this.deferred = false;
     const attached = this.attach();
-    return attached ? attached.then(() => !this.gone && this.wanted && this.media.play(), () => this.player.failed()) : this.media.play();
+    if (!attached) return this.media.play();
+    this.attaching = attached.then(() => {
+      this.attaching = undefined;
+      if (this.gone) return;
+      if (this.wanted) return this.media.play();
+      this.player.changed("pause");
+    }, () => {
+      this.attaching = undefined;
+      if (!this.gone) this.player.failed();
+    });
+    this.player.changed("play");
+    return this.attaching;
   }
 
   pause() {
     this.wanted = false;
     this.media.pause();
+    if (this.attaching) this.player.changed("pause");
   }
 
   get paused() {
-    return this.media.paused;
+    return this.attaching ? !this.wanted : this.media.paused;
   }
 
   get time() {
@@ -145,6 +173,8 @@ class Native {
   }
 
   set rate(rate) {
+    // The default rate too, which a new source restores
+    this.media.defaultPlaybackRate = rate;
     this.media.playbackRate = rate;
   }
 
@@ -160,6 +190,7 @@ class Native {
     media.querySelectorAll("track").forEach(track => track.remove());
     media.removeAttribute("src");
     media.removeAttribute("poster");
+    media.removeAttribute("crossorigin");
     media.load();
   }
 }
@@ -171,14 +202,18 @@ class Timed {
   }
 
   load() {
-    const image = this.item.querySelector(".poster");
-    const shown = image ? Object.assign(document.createElement("img"), { src: image.src, alt: image.alt })
-      : Object.assign(document.createElement("div"), { className: "text", innerHTML: this.item.querySelector(".text").innerHTML });
+    const { item } = this;
+    // An image shows what its title links to, its poster being the image itself or a picture of it.
+    const shown = item.dataset.kind === "image"
+      ? Object.assign(document.createElement("img"), { src: item.querySelector(".title").href, alt: item.querySelector(".poster")?.alt || item.querySelector(".title").textContent })
+      : Object.assign(document.createElement("div"), { className: "text", innerHTML: item.querySelector(".text").innerHTML });
     this.shown = shown;
     this.screen.append(shown);
   }
 
   play() {
+    this.wanted = true;
+    if (!this.paused) return Promise.resolve();
     if (this.elapsed >= this.length) this.elapsed = 0;
     this.paused = false;
     this.since = performance.now();
@@ -188,6 +223,7 @@ class Timed {
   }
 
   pause() {
+    this.wanted = false;
     if (this.paused) return;
     this.elapsed = this.time;
     this.paused = true;
@@ -230,7 +266,8 @@ class Timed {
 }
 
 // A video on Youtube or on Vimeo in their player, which tells its time when asked: the core asks while it plays. Until
-// the player is ready, or if it never gets so, it ignores the controls.
+// the player is ready, or if it never gets so, it ignores the controls, but keeps whether it is to play then. One
+// that has gone while the script of their player loaded creates no player.
 class Embedded {
   constructor(player, screen, item) {
     Object.assign(this, { player, screen, item, kind: item.dataset.kind, id: item.dataset.id, paused: true, time: 0, duration: 0 });
@@ -242,6 +279,7 @@ class Embedded {
     this.shown = target;
     if (this.kind === "youtube") {
       const YT = await youTube();
+      if (this.gone) return;
       await new Promise(resolve => {
         this.api = new YT.Player(target.appendChild(document.createElement("div")), {
           host: "https://www.youtube-nocookie.com", videoId: this.id, width: "100%", height: "100%",
@@ -253,12 +291,13 @@ class Embedded {
               else if (data === YT.PlayerState.PAUSED) this.state(true);
               else if (data === YT.PlayerState.ENDED) this.over();
             },
-            onError: () => this.player.failed()
+            onError: () => !this.gone && this.player.failed()
           }
         });
       });
     } else {
       const Vimeo = await vimeo();
+      if (this.gone) return;
       const [id, hash] = this.id.split("/");
       const options = hash ? { url: `https://vimeo.com/${id}/${hash}` } : { id: Number(id) };
       this.api = new Vimeo.Player(target, { ...options, dnt: true, responsive: false, width: 640 });
@@ -266,7 +305,7 @@ class Embedded {
       this.api.on("pause", () => this.state(true));
       this.api.on("ended", () => this.over());
       this.api.on("timeupdate", ({ seconds, duration }) => Object.assign(this, { time: seconds, duration }));
-      this.api.on("error", () => this.player.failed());
+      this.api.on("error", () => !this.gone && this.player.failed());
       await this.api.ready();
     }
     this.ready = true;
@@ -291,11 +330,13 @@ class Embedded {
   }
 
   play() {
+    this.wanted = true;
     if (!this.ready) return Promise.resolve();
     return this.kind === "youtube" ? Promise.resolve(this.api.playVideo()) : this.api.play();
   }
 
   pause() {
+    this.wanted = false;
     if (!this.ready) return;
     if (this.kind === "youtube") this.api.pauseVideo();
     else this.api.pause().catch(() => {});
@@ -327,8 +368,9 @@ class Embedded {
   }
 
   destroy() {
+    this.gone = true;
     clearInterval(this.timer);
-    this.api?.destroy?.();
+    Promise.resolve(this.api?.destroy?.()).catch(() => {});
     this.shown?.remove();
   }
 }
@@ -479,6 +521,7 @@ export class MediaPlayer extends HTMLElement {
       : kind in hosts ? new Embedded(this, this.#screen, item)
         : new Native(this, this.#media, item, ["hls", "dash"].includes(kind) && kind);
     this.#source = source;
+    source.wanted = start; // a pause while the item loads, as by closing an overlay, clears it
     this.#show();
     try {
       await source.load();
@@ -488,7 +531,7 @@ export class MediaPlayer extends HTMLElement {
     }
     if (loading !== this.#loading) return;
     this.#set({});
-    if (start) this.play();
+    if (source.wanted) this.play();
     this.#show();
   }
 

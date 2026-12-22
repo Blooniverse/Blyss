@@ -24,6 +24,7 @@
   overflow: auto;
   padding: 1.5rem 2rem;
   background: var(--card);
+  color: #222; /* also in fullscreen, whose text is white */
   font-size: 1.15em;
 }
 .media-player .screen > .text > :first-child { margin-top: 0; }

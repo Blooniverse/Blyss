@@ -42,6 +42,17 @@ function vimeoOf(link) {
   return id ? (hash ? `${id}/${hash}` : id) : "";
 }
 
+// Whether a URL leads to Youtube or Vimeo, whose images, such as their pictures of a video, would reach them before
+// a visitor agrees to load their player.
+const providers = /(?:^|\.)(?:youtube\.com|youtube-nocookie\.com|youtu\.be|ytimg\.com|ggpht\.com|vimeo\.com|vimeocdn\.com)$/;
+function isProvider(href) {
+  try {
+    return providers.test(new URL(unescape(href), "https://localhost/").hostname);
+  } catch {
+    return false;
+  }
+}
+
 // The kind of what a link leads to, with the id of a video on Youtube or Vimeo; a file of unknown kind is played as
 // fallback says, "video" or "audio".
 export function kindOf(href, fallback = "video") {
@@ -116,6 +127,12 @@ function entryOf(item, fallback, refuse) {
     });
   const poster = entry.image ?? /<img [^>]*>/.exec(after)?.[0];
   if (poster && !entry.image) after = after.replace(poster, "");
+  for (const image of [poster && attribute(poster, "src"), entry.kind === "image" && entry.href]) {
+    if (image && isProvider(image)) {
+      throw refuse("playlist", unescape(image), "an image from elsewhere than Youtube or Vimeo, which the page would " +
+        "contact before a visitor agrees to load their player: a copy on your website, for instance");
+    }
+  }
   after = after.replace(/<p>\s*<\/p>/g, "").trim();
   entry.extra = [poster ? poster.replace(/^<img /, '<img class="poster" loading="lazy" ') : "", ...tracks,
     after ? `<div class="caption">${after}</div>` : ""].join("");
