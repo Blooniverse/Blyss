@@ -1,7 +1,7 @@
 ---
 title: Gallery
 description: Show a series of images as a strip that visitors browse, enlarge and read the captions of.
-order: 1
+order: 2
 translationKey: demo-components-gallery
 ---
 

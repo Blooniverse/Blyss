@@ -1,0 +1,53 @@
+---
+title: Media player
+description: Mix videos, sounds, images and texts in one playlist, with shuffle, repeat, speed, subtitles and full screen.
+order: 1
+translationKey: demo-components-media-player
+---
+
+Tell a story with every kind of media: the media player plays videos and sounds and shows images and texts, each for a time, in one playlist. Its controls go further than those of the video player: shuffle, repeat, speed, subtitles, picture in picture, full screen and keys.
+
+## See it
+
+```{{componentMediaPlayer}}
+---
+title: Noon at the lake
+imageDuration: 4s
+---
+
+- [Dawn](/assets/media/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) The sky turns from orange to blue [English](/assets/media/demo/dawn.en.vtt) [German](/assets/media/demo/dawn.de.vtt)
+- ![The lake at noon below a bright blue sky](/assets/img/demo/components/noon.svg) Noon: the sun at its highest
+- [Chimes](/assets/media/demo/chimes.mp3) Three bells at noon
+- **Evening falls.** The media player shows a text like this one for a while, then plays the next item.
+- [Dusk](/assets/media/demo/dusk.mp4) ![The lake at dusk below a violet sky](/assets/img/demo/components/dusk.svg) Violet light over dark water
+```
+
+Click into the player and use its keys: space plays and pauses, the arrows seek and change the volume, F is full screen, C switches the subtitles from English to German and off, N and P the next and the previous item.
+
+## The code
+
+````markdown
+```{{componentMediaPlayer}}
+---
+title: Noon at the lake
+imageDuration: 4s
+---
+
+- [Dawn](/assets/media/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) The sky turns from orange to blue [English](/assets/media/demo/dawn.en.vtt) [German](/assets/media/demo/dawn.de.vtt)
+- ![The lake at noon below a bright blue sky](/assets/img/demo/components/noon.svg) Noon: the sun at its highest
+- [Chimes](/assets/media/demo/chimes.mp3) Three bells at noon
+- **Evening falls.** The media player shows a text like this one for a while, then plays the next item.
+- [Dusk](/assets/media/demo/dusk.mp4) ![The lake at dusk below a violet sky](/assets/img/demo/components/dusk.svg) Violet light over dark water
+```
+````
+
+## How to
+
+- Write one list item per item: a link to a video, a sound, a stream or a video on Youtube or Vimeo; an image; or a text.
+- Link a Webvtt file per language as subtitles, the name of each ending in its language, such as `dawn.de.vtt`.
+- Set `imageDuration` and `textDuration` for the time an image and a text show, such as `4s`.
+- Set `shuffle: true` for a random order and `repeat` for the start; visitors change both with the buttons.
+
+## Learn more
+
+- [Players in the Documentation](/en/books/blyss/components/#players)

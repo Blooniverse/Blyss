@@ -1,0 +1,82 @@
+---
+title: Video player
+description: Play a list of videos from your website, from other websites, from streams, Youtube and Vimeo in one player.
+order: 10
+translationKey: demo-components-video-player
+---
+
+Show your videos one after another in one simple player: it plays files from your website or from elsewhere, streams in HTTP Live Streaming (HLS) and Dynamic Adaptive Streaming over HTTP (DASH), and videos on Youtube and Vimeo. Visitors play, pause, skip and pick an item from the playlist below.
+
+## See it
+
+A day at the lake in two clips. The first one has subtitles: switch them on with the button next to the volume.
+
+```{{componentVideoPlayer}}
+---
+title: From dawn to dusk
+---
+
+- [Dawn](/assets/media/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) The sky turns from orange to blue [English](/assets/media/demo/dawn.en.vtt)
+- [Dusk](/assets/media/demo/dusk.mp4) ![The lake at dusk below a violet sky](/assets/img/demo/components/dusk.svg) Violet light over dark water
+- [Big Buck Bunny on Youtube](https://www.youtube.com/watch?v=aqz-KE-bpKQ) The open film of the Blender Foundation
+```
+
+The video on Youtube plays only once you agree to load Youtube's player: until then, the page sends nothing to Youtube.
+
+### In an overlay
+
+With `mode: modal`, the player waits behind a button with the first poster and opens in an overlay, here 40rem wide with a screen 18rem high:
+
+```{{componentVideoPlayer}}
+---
+title: The lake in an overlay
+mode: modal
+width: 40rem
+height: 18rem
+---
+
+- [Dawn](/assets/media/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) The sky turns from orange to blue
+- [Dusk](/assets/media/demo/dusk.mp4) ![The lake at dusk below a violet sky](/assets/img/demo/components/dusk.svg) Violet light over dark water
+```
+
+## The code
+
+````markdown
+```{{componentVideoPlayer}}
+---
+title: From dawn to dusk
+---
+
+- [Dawn](/assets/media/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) The sky turns from orange to blue [English](/assets/media/demo/dawn.en.vtt)
+- [Dusk](/assets/media/demo/dusk.mp4) ![The lake at dusk below a violet sky](/assets/img/demo/components/dusk.svg) Violet light over dark water
+- [Big Buck Bunny on Youtube](https://www.youtube.com/watch?v=aqz-KE-bpKQ) The open film of the Blender Foundation
+```
+````
+
+And the player in the overlay:
+
+````markdown
+```{{componentVideoPlayer}}
+---
+title: The lake in an overlay
+mode: modal
+width: 40rem
+height: 18rem
+---
+
+- [Dawn](/assets/media/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) The sky turns from orange to blue
+- [Dusk](/assets/media/demo/dusk.mp4) ![The lake at dusk below a violet sky](/assets/img/demo/components/dusk.svg) Violet light over dark water
+```
+````
+
+## How to
+
+- Put your videos in `static/`, for instance in `static/assets/media/`, and link them from `/assets/media/…`, or link a video on another website.
+- Write one list item per video: a link with its title, then, if you like, an image as its poster, a link to a Webvtt file (`.vtt`) as its subtitles and a caption.
+- Link a stream, `.m3u8` or `.mpd`, or a video on Youtube or Vimeo in the same way.
+- Set `repeat`, `autoplayNext` or `aspectRatio` in the block, and leave the rest to `components.componentVideoPlayer` in `blyss.config.js`.
+- Set `mode: modal` to open the player in an overlay. `width` and `height` size the player in the page and the overlay alike, such as `width: 40rem` and `height: 18rem`; without them, the player fills its place in the page and the overlay suits the window.
+
+## Learn more
+
+- [Players in the Documentation](/en/books/blyss/components/#players)

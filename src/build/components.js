@@ -1,4 +1,4 @@
-import { cp, readdir, readFile } from "node:fs/promises";
+import { cp, readdir, readFile, stat } from "node:fs/promises";
 import { basename, join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import { BlyssError } from "../errors.js";
@@ -90,6 +90,10 @@ const isPublished = file => !/^[._]/.test(basename(file)) && !isSystemFile(file)
 // component finds the modules that read Markdown, to read in the browser what a visitor writes there.
 // Every other file of the directory, such as a stylesheet or a script, is published at /components/<name>/, unless
 // its name or that of one of its directories starts with a dot or an underscore (see isPublished above).
+// The directory components/shared/ is no component: it needs no template, and its files are published at
+// /components/shared/ in the same way, for the scripts and the stylesheets that several components load.
+const sharedDirectory = "shared";
+
 export async function loadComponents(projectDir, config, directory, texts) {
   const location = relative(projectDir, directory);
   const entries = await readdir(directory, { withFileTypes: true }).catch(error => {
@@ -99,10 +103,19 @@ export async function loadComponents(projectDir, config, directory, texts) {
   const components = new Map();
   const languages = new Map(); // the component that shows the code blocks of each language
   let inBrowser = false; // whether a component asks for the renderer of Blyss in the browser
+  let shared; // the path of components/shared/, if the website has it
   // Sorted names make the build independent of the file system. A directory whose name starts with a dot or an
   // underscore is no component: it can hold what the data files of several components import.
   for (const name of entries.filter(entry => entry.isDirectory() && isPublished(entry.name)).map(entry => entry.name).sort()) {
     const path = join(directory, name);
+    if (name === sharedDirectory) {
+      if (await stat(join(path, `${name}.html`)).then(() => true, () => false)) {
+        throw new BlyssError(`Cannot build ${join(location, name)}: it holds the files that several components share, so it is ` +
+          `no component and its template, ${name}.html, is not used. Give the component another name.`);
+      }
+      shared = path;
+      continue;
+    }
     if (!/^[a-zA-Z][a-zA-Z0-9]*$/.test(name)) {
       throw new BlyssError(`Cannot build ${join(location, name)}: templates use its name as a placeholder, so it must start with a ` +
         "Latin letter and contain only Latin letters and digits, such as componentSlider.");
@@ -137,7 +150,9 @@ export async function loadComponents(projectDir, config, directory, texts) {
   }
 
   // What is wrong with the name of a component, if anything.
-  const unknown = name => (components.has(name) ? "" : former(name) || `there is no component "${name}" in ${location}/`);
+  const unknown = name => (components.has(name) ? "" : former(name) || (name === sharedDirectory
+    ? `${location}/${name}/ holds the files that several components share and is no component`
+    : `there is no component "${name}" in ${location}/`));
 
   const settings = config.components ?? {};
   const basePath = basePathOf(config);
@@ -218,6 +233,7 @@ export async function loadComponents(projectDir, config, directory, texts) {
           await cp(join(path, file), join(publicDirectory, "components", name, file), { recursive: true, filter: isPublished });
         }
       }
+      if (shared) await cp(shared, join(publicDirectory, "components", sharedDirectory), { recursive: true, filter: isPublished });
       if (renderer) await publishRenderer(renderer, publicDirectory);
     }
   };

@@ -1,7 +1,7 @@
 ---
 title: Flussdiagramme
 description: Zeichnen Sie Entscheidungen und Schritte als klassisches Flussdiagramm, aus einer kurzen Liste von Kästen und Pfeilen, mit flowchart.js.
-order: 5
+order: 6
 translationKey: demo-components-flowcharts
 ---
 

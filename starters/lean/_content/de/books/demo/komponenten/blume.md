@@ -1,7 +1,7 @@
 ---
 title: Blume
 description: Eine experimentelle, verspielte Komponente, die bei jedem Klick ein Blütenblatt fallen lässt und dessen Text zeigt.
-order: 8
+order: 9
 translationKey: demo-components-flower
 ---
 

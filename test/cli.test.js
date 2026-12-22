@@ -14,7 +14,7 @@ import { escapeHtml, withExternalLinks } from "../src/build/html.js";
 import { parseTags } from "../src/build/lists.js";
 import { isSystemFile } from "../src/build/paths.js";
 import { orderBooks } from "../src/build/settings.js";
-import { fileFor, listenAddress } from "../src/server/server.js";
+import { fileFor, listenAddress, rangeOf } from "../src/server/server.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const cli = join(root, "bin", "blyss.js");
@@ -858,6 +858,49 @@ describe("blyss serve", () => {
       });
       assert.ok(answer.startsWith("HTTP/1.1 302 "), answer);
       assert.match(answer, /\r\nLocation: \/en\/\r\n/);
+    });
+    assert.equal(stderr, "");
+  });
+
+  test("reads one range of bytes from the header Range, and leaves several and malformed ones to the whole file", () => {
+    for (const [header, range] of [
+      ["bytes=0-99", { start: 0, end: 99 }], ["bytes=100-", { start: 100, end: 999 }], ["bytes=-100", { start: 900, end: 999 }],
+      ["bytes=900-2000", { start: 900, end: 999 }], ["bytes=-2000", { start: 0, end: 999 }],
+      [undefined, undefined], ["bytes=-", undefined], ["bytes=0-1,5-9", undefined], ["items=0-9", undefined], ["bytes=9-0", undefined],
+      ["bytes=1000-", null], ["bytes=-0", null]
+    ]) {
+      assert.deepEqual(rangeOf(header, 1000), range, header);
+    }
+  });
+
+  test("sends a video with its content type, and the part of it that a range asks for", { timeout: 15_000 }, async () => {
+    const path = "/assets/media/demo/dawn.mp4";
+    const file = await readFile(join(site, "public", path));
+    const stderr = await whileServing(site, async base => {
+      const whole = await fetch(base + path);
+      assert.equal(whole.status, 200);
+      assert.equal(whole.headers.get("content-type"), "video/mp4");
+      assert.equal(whole.headers.get("accept-ranges"), "bytes");
+      assert.ok(Buffer.from(await whole.arrayBuffer()).equals(file));
+      const part = await fetch(base + path, { headers: { Range: "bytes=10-19" } });
+      assert.equal(part.status, 206);
+      assert.equal(part.headers.get("content-range"), `bytes 10-19/${file.length}`);
+      assert.ok(Buffer.from(await part.arrayBuffer()).equals(file.subarray(10, 20)));
+      const beyond = await fetch(base + path, { headers: { Range: `bytes=${file.length}-` } });
+      assert.equal(beyond.status, 416);
+      assert.equal(beyond.headers.get("content-range"), `bytes */${file.length}`);
+      assert.equal(await beyond.text(), "");
+      // A HEAD describes the whole file, as does a GET with If-Range, whose validator the server does not check.
+      const head = await fetch(base + path, { method: "HEAD", headers: { Range: "bytes=10-19" } });
+      assert.equal(head.status, 200);
+      assert.equal(head.headers.get("content-length"), String(file.length));
+      const ifRange = await fetch(base + path, { headers: { Range: "bytes=10-19", "If-Range": '"stale"' } });
+      assert.equal(ifRange.status, 200);
+      assert.equal((await ifRange.arrayBuffer()).byteLength, file.length);
+      // A missing file is no range of the page that answers it.
+      const missing = await fetch(`${base}/missing.mp4`, { headers: { Range: "bytes=0-9" } });
+      assert.equal(missing.status, 404);
+      assert.ok((await missing.text()).length > 10);
     });
     assert.equal(stderr, "");
   });
@@ -2607,8 +2650,12 @@ describe("a site with a component of its own", () => {
     // and, in a directory that is no component, a module that the data file imports.
     await writeFile(join(component, "_notes.md"), "Notes.\n");
     await writeFile(join(component, "img", ".DS_Store"), "");
-    await mkdir(join(site, "components", "_shared"));
+    await mkdir(join(site, "components", "_shared"), { recursive: true });
     await writeFile(join(site, "components", "_shared", "list.js"), 'export const list = items => items.join(" & ");\n');
+    // components/shared/ is no component either: the build publishes the browser files that several components share.
+    await mkdir(join(site, "components", "shared"), { recursive: true });
+    await writeFile(join(site, "components", "shared", "notices.js"), "export const shown = true;\n");
+    await writeFile(join(site, "components", "shared", "_notes.md"), "Notes.\n");
     await writeFile(join(component, "notice.data.js"), `import { list } from "../_shared/list.js";
 export default ({ settings, languageKey, escapeHtml, refuse }) => {
   if (!Array.isArray(settings.hours)) throw refuse("hours", settings.hours, "a list of hours");
@@ -2652,8 +2699,11 @@ export default ({ settings, languageKey, escapeHtml, refuse }) => {
 
   test("publishes its files but its template, its data file and what has a name that starts with a dot or an underscore", async () => {
     // Beside the components of the starter, whose names start with "component", and the renderer that one of them asks for.
-    assert.deepEqual((await listFiles(join(site, "public", "components"))).filter(file => !/^(?:component|blyss-renderer\/)/.test(file)),
-      ["notice/img/icon.svg", "notice/notice.css"]);
+    // Beside them, those that the starter's components share.
+    const starterShared = (await listStarterFiles(join(starter, "components", "shared"))).map(file => `shared/${file}`);
+    assert.deepEqual((await listFiles(join(site, "public", "components")))
+      .filter(file => !/^(?:component|blyss-renderer\/)/.test(file) && !starterShared.includes(file)),
+    ["notice/img/icon.svg", "notice/notice.css", "shared/notices.js"]);
   });
 
   test("gives a fenced code block that names it a text and settings of its own", async () => {
@@ -2708,7 +2758,9 @@ export default ({ settings, languageKey, escapeHtml, refuse }) => {
         'sets hours to "|", which starts a text of several lines in YAML, but a field is a single line.\n' +
         'Write the text on the line of the field, or "|" in quotes if it is the text itself.\n'],
       [join(site, blocks), source, "```{{missing}}", "{{noticeOverlay}}\n\n```{{missing}}",
-        `Cannot build ${blocks}: noticeOverlay was a variant of notice, and components have no variants any more.\nWrite notice instead: a block gives it a text and settings of its own, also in hero.md and overlay.md.\n`]
+        `Cannot build ${blocks}: noticeOverlay was a variant of notice, and components have no variants any more.\nWrite notice instead: a block gives it a text and settings of its own, also in hero.md and overlay.md.\n`],
+      [configFile, config, "\n    notice: {", "\n    shared: {},\n    notice: {",
+        "Cannot use components.shared: components/shared/ holds the files that several components share and is no component.\n"]
     ]) {
       assert.ok(original.includes(search), search);
       await writeFile(file, original.replace(search, replacement));
@@ -2720,6 +2772,20 @@ export default ({ settings, languageKey, escapeHtml, refuse }) => {
       } finally {
         await writeFile(file, original);
       }
+    }
+  });
+
+  test("refuses a component named shared, whose name the files that components share have", async () => {
+    const template = join(site, "components", "shared", "shared.html");
+    await writeFile(template, "<p>Shared</p>\n");
+    try {
+      const result = run(["build"], site);
+      assert.equal(result.status, 1);
+      assert.equal(result.stderr, `Cannot build ${join("components", "shared")}: it holds the files that several components share, ` +
+        "so it is no component and its template, shared.html, is not used. Give the component another name.\n");
+      assert.ok((await stat(join(site, "public", "en", "index.html"))).isFile());
+    } finally {
+      await rm(template);
     }
   });
 });

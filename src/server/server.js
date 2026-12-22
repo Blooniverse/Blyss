@@ -19,24 +19,46 @@ export function fileFor(publicDirectory, pathname, path = nodePath) {
   return within(publicDirectory, filePath, path) ? filePath : undefined;
 }
 
+// The bytes that the header Range asks for, as browsers ask for a part of a video or a sound to seek in it: one range,
+// such as bytes=100-199, bytes=100- or bytes=-100 for the last 100. undefined for no range or for several, which the
+// whole file answers, and null for a range beyond the end of the file.
+export function rangeOf(header, size) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(header?.trim() ?? "");
+  if (!match || match[1] === "" && match[2] === "") return undefined;
+  const [start, end] = match[1] === ""
+    ? [Math.max(size - Number(match[2]), 0), size - 1]
+    : [Number(match[1]), Math.min(match[2] === "" ? size - 1 : Number(match[2]), size - 1)];
+  if (match[1] !== "" && match[2] !== "" && Number(match[2]) < start) return undefined;
+  return start < size && start <= end ? { start, end } : null;
+}
+
 // The file is opened before the response starts: one that is missing, that cannot be read or that a build has just
-// deleted fails here, where the caller can still answer 404, and not in the middle of the response.
-async function sendFile(response, status, filePath) {
+// deleted fails here, where the caller can still answer 404, and not in the middle of the response. A file that is
+// found answers a request for a range of its bytes with that range alone.
+async function sendFile(response, status, filePath, rangeHeader) {
   const file = await open(filePath);
+  let range;
   try {
     const info = await file.stat();
     if (!info.isFile()) throw new Error("Requested path is not a file.");
-    response.writeHead(status, {
-      "Content-Type": contentTypeFor(extname(filePath)),
-      "Content-Length": info.size,
-      "X-Content-Type-Options": "nosniff"
-    });
+    range = status === 200 ? rangeOf(rangeHeader, info.size) : undefined;
+    const headers = { "Content-Type": contentTypeFor(extname(filePath)), "X-Content-Type-Options": "nosniff" };
+    if (status === 200) headers["Accept-Ranges"] = "bytes";
+    if (range === null) {
+      response.writeHead(416, { ...headers, "Content-Range": `bytes */${info.size}`, "Content-Length": 0 });
+      await file.close();
+      response.end();
+      return;
+    }
+    response.writeHead(range ? 206 : status, range
+      ? { ...headers, "Content-Range": `bytes ${range.start}-${range.end}/${info.size}`, "Content-Length": range.end - range.start + 1 }
+      : { ...headers, "Content-Length": info.size });
   } catch (error) {
     await file.close();
     throw error;
   }
   // The stream closes the file; if reading fails or the visitor leaves, the response ends without an error.
-  pipeline(file.createReadStream(), response, () => {});
+  pipeline(file.createReadStream(range ?? {}), response, () => {});
 }
 
 // While the server watches the sources, each page that it sends listens to it for the builds (see serve below): it
@@ -121,8 +143,8 @@ export function serve(projectDir, config, options = {}) {
   const listeners = new Set();
   let lastBuild = { ok: true };
   const tell = (response, { ok, message }) => response.write(ok ? "event: built\ndata: {}\n\n" : `event: failed\ndata: ${JSON.stringify(message)}\n\n`);
-  const send = (response, status, filePath) =>
-    (watching && extname(filePath) === ".html" ? sendPage(response, status, filePath) : sendFile(response, status, filePath));
+  const send = (response, status, filePath, range) =>
+    (watching && extname(filePath) === ".html" ? sendPage(response, status, filePath) : sendFile(response, status, filePath, range));
   // A website that was never built has no output directory: the server says so, in the terminal and in the browser.
   const unbuilt = publicName => `There is no ${publicName}/ yet. Build the website first: npm run build`;
   const isBuilt = publicDirectory => stat(publicDirectory).then(info => info.isDirectory(), () => false);
@@ -173,7 +195,9 @@ export function serve(projectDir, config, options = {}) {
         response.end();
         return;
       }
-      await send(response, 200, filePath);
+      // Only a GET gets a range; a HEAD, and a GET with If-Range, whose validator the server does not check, get
+      // the whole file.
+      await send(response, 200, filePath, request.method === "GET" && !request.headers["if-range"] ? request.headers.range : undefined);
     } catch {
       // Like static hosts, answer every missing file with the generated 404.html, if there is one.
       await send(response, 404, join(publicDirectory, "404.html")).catch(async () => {
