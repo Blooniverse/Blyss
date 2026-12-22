@@ -6,7 +6,6 @@ labelPrevious: Previous item
 labelNext: Next item
 labelSeek: Position
 labelMute: Mute
-labelUnmute: Unmute
 labelVolume: Volume
 labelLive: Live
 labelUnplayable: This item cannot be played here.

@@ -15,14 +15,14 @@ title: Noon at the lake
 imageDuration: 4s
 ---
 
-- [Dawn](/assets/media/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) The sky turns from orange to blue [English](/assets/media/demo/dawn.en.vtt)
+- [Dawn](/assets/media/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) The sky turns from orange to blue [English](/assets/media/demo/dawn.en.vtt) [German](/assets/media/demo/dawn.de.vtt)
 - ![The lake at noon below a bright blue sky](/assets/img/demo/components/noon.svg) Noon: the sun at its highest
 - [Chimes](/assets/media/demo/chimes.mp3) Three bells at noon
 - **Evening falls.** The media player shows a text like this one for a while, then plays the next item.
 - [Dusk](/assets/media/demo/dusk.mp4) ![The lake at dusk below a violet sky](/assets/img/demo/components/dusk.svg) Violet light over dark water
 ```
 
-Click into the player and use its keys: space plays and pauses, the arrows seek and change the volume, F is full screen, C the subtitles, N and P the next and the previous item.
+Click into the player and use its keys: space plays and pauses, the arrows seek and change the volume, F is full screen, C switches the subtitles from English to German and off, N and P the next and the previous item.
 
 ## The code
 
@@ -33,7 +33,7 @@ title: Noon at the lake
 imageDuration: 4s
 ---
 
-- [Dawn](/assets/media/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) The sky turns from orange to blue [English](/assets/media/demo/dawn.en.vtt)
+- [Dawn](/assets/media/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) The sky turns from orange to blue [English](/assets/media/demo/dawn.en.vtt) [German](/assets/media/demo/dawn.de.vtt)
 - ![The lake at noon below a bright blue sky](/assets/img/demo/components/noon.svg) Noon: the sun at its highest
 - [Chimes](/assets/media/demo/chimes.mp3) Three bells at noon
 - **Evening falls.** The media player shows a text like this one for a while, then plays the next item.
@@ -43,7 +43,8 @@ imageDuration: 4s
 
 ## How to
 
-- Write one list item per item: a link to a video, a sound, a stream or a video on YouTube or Vimeo; an image; or a text.
+- Write one list item per item: a link to a video, a sound, a stream or a video on Youtube or Vimeo; an image; or a text.
+- Link a Webvtt file per language as subtitles, the name of each ending in its language, such as `dawn.de.vtt`.
 - Set `imageDuration` and `textDuration` for the time an image and a text show, such as `4s`.
 - Set `shuffle: true` for a random order and `repeat` for the start; visitors change both with the buttons.
 

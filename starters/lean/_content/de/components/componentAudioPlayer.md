@@ -6,7 +6,6 @@ labelPrevious: Vorheriges Element
 labelNext: Nächstes Element
 labelSeek: Position
 labelMute: Stummschalten
-labelUnmute: Ton einschalten
 labelVolume: Lautstärke
 labelLive: Live
 labelUnplayable: Dieses Element lässt sich hier nicht abspielen.

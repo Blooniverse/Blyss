@@ -176,11 +176,11 @@ Der Starter enthält drei Player, die eine Wiedergabeliste Element für Element 
 Die [Demo](/de/books/demo/komponenten/medienplayer/) zeigt jeden von ihnen. Der Block eines Players enthält seine Wiedergabeliste: die erste Liste seines Textes, ein Element pro Zeile. Der Text vor der Liste leitet den Player ein.
 
 - Ein Link spielt sein Ziel ab, sein Text ist der Titel des Elements: eine Video- oder Audiodatei, ein Stream in HTTP Live Streaming (HLS) oder Dynamic Adaptive Streaming over HTTP (DASH), deren Dateien auf `.m3u8` und `.mpd` enden, oder ein Video auf Youtube oder Vimeo.
-- Nach dem Link ist ein Bild das Vorschaubild des Elements, ein Link auf eine Webvtt-Datei (`.vtt`) seine Untertitel, mit dem Linktext als Namen, und der Rest seine Bildunterschrift. Untertitel von einer anderen Website brauchen deren Erlaubnis für Cross-Origin Resource Sharing (CORS), dann auch das Video.
+- Nach dem Link ist ein Bild das Vorschaubild des Elements, ein Link auf eine Webvtt-Datei (`.vtt`) seine Untertitel, mit dem Linktext als Namen, und der Rest seine Bildunterschrift. Der Name der Datei kann die Sprache der Untertitel angeben, wie `dawn.de.vtt`; sonst sind sie in der Sprache der Seite. Hat ein Element Untertitel in mehreren Sprachen, schaltet die Schaltfläche für Untertitel von einer zur nächsten. Untertitel von einer anderen Website brauchen deren Erlaubnis für Cross-Origin Resource Sharing (CORS), dann auch das Video.
 - Im Medienplayer zeigt ein Bild sich selbst, sein Alternativtext ist sein Titel, und ein Element ohne Link und Bild ist ein Text, der sich selbst zeigt.
 
 ```markdown
-- [Morgengrauen](/assets/media/dawn.mp4) ![Ein See im Morgengrauen](/assets/img/dawn.jpg) Der Himmel wird blau [Deutsch](/assets/media/dawn.de.vtt)
+- [Morgengrauen](/assets/media/dawn.mp4) ![Ein See im Morgengrauen](/assets/img/dawn.jpg) Der Himmel wird blau [Deutsch](/assets/media/dawn.de.vtt) [Englisch](/assets/media/dawn.en.vtt)
 - [Ein Livestream](https://example.com/live/index.m3u8)
 - [Ein Video auf Youtube](https://www.youtube.com/watch?v=aqz-KE-bpKQ)
 ```

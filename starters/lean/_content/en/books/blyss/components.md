@@ -179,11 +179,11 @@ The starter includes three players, which play a playlist, item after item:
 The [demo](/en/books/demo/components/media-player/) shows each of them. A player's block holds its playlist: the first list of its text, one item per line. The text before the list introduces the player.
 
 - A link plays its target, and its text is the item's title: a video or an audio file, a stream in HTTP Live Streaming (HLS) or Dynamic Adaptive Streaming over HTTP (DASH), whose files end in `.m3u8` and `.mpd`, or a video on Youtube or Vimeo.
-- After the link, an image is the item's poster, a link to a Webvtt file (`.vtt`) its subtitles, with the link's text as their name, and the rest its caption. Subtitles from another website need its permission for cross-origin resource sharing (CORS), as does the video then.
+- After the link, an image is the item's poster, a link to a Webvtt file (`.vtt`) its subtitles, with the link's text as their name, and the rest its caption. The name of the file can give the language of the subtitles, as `dawn.de.vtt` does; otherwise they are in the page's language. With subtitles in several languages, the subtitles button switches from one to the next. Subtitles from another website need its permission for cross-origin resource sharing (CORS), as does the video then.
 - In the media player, an image shows itself, its alt text being its title, and an item without a link or an image is a text that shows itself.
 
 ```markdown
-- [Dawn](/assets/media/dawn.mp4) ![A lake at dawn](/assets/img/dawn.jpg) The sky turns blue [English](/assets/media/dawn.en.vtt)
+- [Dawn](/assets/media/dawn.mp4) ![A lake at dawn](/assets/img/dawn.jpg) The sky turns blue [English](/assets/media/dawn.en.vtt) [German](/assets/media/dawn.de.vtt)
 - [A live stream](https://example.com/live/index.m3u8)
 - [A video on Youtube](https://www.youtube.com/watch?v=aqz-KE-bpKQ)
 ```

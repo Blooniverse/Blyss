@@ -73,19 +73,17 @@ function button(className, label, path) {
 // library may come from another website, and a file on another website are loaded only once a visitor plays them.
 class Native {
   constructor(player, media, item, stream) {
-    Object.assign(this, { player, media, item, stream });
+    // tracks are the item's subtitles, and showing is the index of those that show, or -1.
+    Object.assign(this, { player, media, item, stream, tracks: [], showing: -1 });
   }
 
   load() {
     const { media, item } = this;
     this.src = item.querySelector(".title").href;
-    const tracks = [...item.querySelectorAll(".track")];
+    this.tracks = [...item.querySelectorAll(".track")].map(link =>
+      ({ src: link.href, label: link.textContent, language: link.hreflang || document.documentElement.lang }));
     // Subtitles from another website load only with CORS, for which the element asks then, for its media too.
-    if (tracks.some(link => new URL(link.href).origin !== location.origin)) media.crossOrigin = "anonymous";
-    for (const link of tracks) {
-      media.append(Object.assign(document.createElement("track"),
-        { kind: "subtitles", src: link.href, label: link.textContent, srclang: document.documentElement.lang }));
-    }
+    if (this.tracks.some(({ src }) => new URL(src).origin !== location.origin)) media.crossOrigin = "anonymous";
     const poster = item.querySelector(".poster");
     if (poster && "poster" in media) media.poster = poster.currentSrc || poster.src;
     this.deferred = Boolean(this.stream) || new URL(this.src).origin !== location.origin;
@@ -178,8 +176,22 @@ class Native {
     this.media.playbackRate = rate;
   }
 
-  get tracks() {
-    return this.media.textTracks ?? [];
+  // Shows the subtitles that a visitor has chosen, as the player's #set describes them: in another item, the first
+  // in their language, or else its first. Only the subtitles that show get a <track> element, as Chromium and Webkit
+  // turn on a track that a script has left disabled while another one shows, and a hidden track loads its file.
+  set subtitles(chosen) {
+    const { tracks, media } = this;
+    const index = !chosen || !tracks.length ? -1
+      : tracks[chosen.index]?.language === chosen.language ? chosen.index
+        : Math.max(0, tracks.findIndex(({ language }) => language === chosen.language));
+    if (index === this.showing) return;
+    this.showing = index;
+    media.querySelector("track")?.remove();
+    if (index < 0) return;
+    const { src, label, language } = tracks[index];
+    const track = Object.assign(document.createElement("track"), { kind: "subtitles", src, label, srclang: language });
+    media.append(track);
+    track.track.mode = "showing";
   }
 
   destroy() {
@@ -265,12 +277,13 @@ class Timed {
   }
 }
 
-// A video on Youtube or on Vimeo in their player, which tells its time when asked: the core asks while it plays. Until
-// the player is ready, or if it never gets so, it ignores the controls, but keeps whether it is to play then. One
+// A video on Youtube or on Vimeo in their player. Vimeo's player tells its time whenever it changes, Youtube's only
+// when asked: the core asks while it plays. Until the player is ready, or if it never gets so, it ignores the
+// controls, but keeps whether it is to play then; until it tells whether it plays, it counts as playing if so. One
 // that has gone while the script of their player loaded creates no player.
 class Embedded {
   constructor(player, screen, item) {
-    Object.assign(this, { player, screen, item, kind: item.dataset.kind, id: item.dataset.id, paused: true, time: 0, duration: 0 });
+    Object.assign(this, { player, screen, item, kind: item.dataset.kind, id: item.dataset.id, time: 0, duration: 0 });
   }
 
   async load() {
@@ -291,6 +304,7 @@ class Embedded {
               else if (data === YT.PlayerState.PAUSED) this.state(true);
               else if (data === YT.PlayerState.ENDED) this.over();
             },
+            onAutoplayBlocked: () => !this.gone && this.state(true),
             onError: () => !this.gone && this.player.failed()
           }
         });
@@ -304,17 +318,24 @@ class Embedded {
       this.api.on("play", () => this.state(false));
       this.api.on("pause", () => this.state(true));
       this.api.on("ended", () => this.over());
-      this.api.on("timeupdate", ({ seconds, duration }) => Object.assign(this, { time: seconds, duration }));
+      this.api.on("timeupdate", ({ seconds, duration }) => {
+        Object.assign(this, { time: seconds, duration });
+        this.player.changed("timeupdate");
+      });
       this.api.on("error", () => !this.gone && this.player.failed());
       await this.api.ready();
     }
     this.ready = true;
   }
 
+  get paused() {
+    return this.still ?? !this.wanted;
+  }
+
   state(paused) {
-    this.paused = paused;
+    this.still = paused;
     clearInterval(this.timer);
-    if (!paused) this.timer = setInterval(() => this.ask(), 250);
+    if (!paused && this.kind === "youtube") this.timer = setInterval(() => this.ask(), 250);
     this.player.changed(paused ? "pause" : "play");
   }
 
@@ -323,20 +344,24 @@ class Embedded {
     this.player.ended();
   }
 
-  async ask() {
+  ask() {
     if (!this.ready) return;
-    if (this.kind === "youtube") Object.assign(this, { time: this.api.getCurrentTime(), duration: this.api.getDuration() });
+    Object.assign(this, { time: this.api.getCurrentTime(), duration: this.api.getDuration() });
     this.player.changed("timeupdate");
   }
 
   play() {
     this.wanted = true;
+    this.player.changed("play");
     if (!this.ready) return Promise.resolve();
-    return this.kind === "youtube" ? Promise.resolve(this.api.playVideo()) : this.api.play();
+    // A play that the browser refuses, as before a visitor has clicked into the page, leaves the player paused:
+    // Youtube's reports it with onAutoplayBlocked, Vimeo's rejects the promise.
+    return this.kind === "youtube" ? Promise.resolve(this.api.playVideo()) : this.api.play().catch(() => this.state(true));
   }
 
   pause() {
     this.wanted = false;
+    this.player.changed("pause");
     if (!this.ready) return;
     if (this.kind === "youtube") this.api.pauseVideo();
     else this.api.pause().catch(() => {});
@@ -347,6 +372,7 @@ class Embedded {
     this.time = time;
     if (this.kind === "youtube") this.api.seekTo(time, true);
     else this.api.setCurrentTime(time).catch(() => {});
+    this.player.changed("timeupdate");
   }
 
   set volume(volume) {
@@ -458,12 +484,18 @@ export class MediaPlayer extends HTMLElement {
     mute?.addEventListener("click", () => this.#set({ muted: !this.#state.muted }));
     volume?.addEventListener("input", () => this.#set({ volume: Number(volume.value), muted: false }));
     speed?.addEventListener("change", () => this.#set({ rate: Number(speed.value) }));
-    subtitles?.addEventListener("click", () => this.#set({ subtitles: !this.#state.subtitles }));
+    subtitles?.addEventListener("click", () => this.#nextSubtitles());
     fullscreen?.addEventListener("click", () => this.#fullscreen());
     pictureInPicture?.addEventListener("click", () => (document.pictureInPictureElement
       ? document.exitPictureInPicture() : this.#media.requestPictureInPicture()).catch(() => {}));
-    shuffle?.addEventListener("click", () => this.#shuffle(shuffle.getAttribute("aria-pressed") !== "true"));
-    repeat?.addEventListener("click", () => this.#repeat({ off: "all", all: "one", one: "off" }[this.dataset.repeat]));
+    shuffle?.addEventListener("click", () => {
+      this.#shuffle(shuffle.getAttribute("aria-pressed") !== "true");
+      this.#show();
+    });
+    repeat?.addEventListener("click", () => {
+      this.#repeat({ off: "all", all: "one", one: "off" }[this.dataset.repeat]);
+      this.#show();
+    });
     playlist?.addEventListener("click", () => {
       const list = this.querySelector(".playlist");
       list.hidden = !list.hidden;
@@ -489,7 +521,7 @@ export class MediaPlayer extends HTMLElement {
   }
 
   get #playing() {
-    return this.#source && !this.#source.paused;
+    return this.#source && !this.#source.unplayable && !this.#source.paused;
   }
 
   // Shows an item, index in the playlist, and plays it if start is true.
@@ -560,9 +592,15 @@ export class MediaPlayer extends HTMLElement {
     this.#select(this.#index, start);
   }
 
+  // Plays the item, or loads it anew if it could not play, as after a library or the script of a player that failed
+  // to load.
   play() {
     if (!this.#source) {
       this.#consent?.querySelector("button").focus();
+      return;
+    }
+    if (this.#source.unplayable) {
+      this.#select(this.#index, true);
       return;
     }
     for (const player of players) if (player !== this) player.pause();
@@ -601,11 +639,16 @@ export class MediaPlayer extends HTMLElement {
     this.#show();
   }
 
-  // Called by a source that cannot play its item.
+  // Called by a source that cannot play its item: it pauses, and counts as paused until a visitor plays it anew.
   failed() {
-    if (!this.#notice) return;
-    this.#notice.textContent = this.dataset.labelUnplayable;
-    this.#notice.hidden = false;
+    if (this.#source) {
+      this.#source.unplayable = true;
+      this.#source.pause();
+    }
+    if (this.#notice) {
+      this.#notice.textContent = this.dataset.labelUnplayable;
+      this.#notice.hidden = false;
+    }
     this.#show();
   }
 
@@ -618,14 +661,23 @@ export class MediaPlayer extends HTMLElement {
     this.#show();
   }
 
+  // subtitles is false or the subtitles that a visitor has chosen, their index and their language.
   #set(change) {
     Object.assign(this.#state, change);
     const source = this.#source;
     if (!source) return this.#show();
     const { volume, muted, rate, subtitles } = this.#state;
     Object.assign(source, { volume, muted, rate });
-    [...source.tracks ?? []].forEach((track, index) => (track.mode = subtitles && index === 0 ? "showing" : "hidden"));
+    if (source instanceof Native) source.subtitles = subtitles;
     this.#show();
+  }
+
+  // Shows the item's next subtitles, from none to its first, and none after its last.
+  #nextSubtitles() {
+    if (!(this.#source instanceof Native)) return;
+    const { tracks, showing } = this.#source;
+    const index = showing + 1;
+    this.#set({ subtitles: index < tracks.length && { index, language: tracks[index].language } });
   }
 
   #shuffle(on) {
@@ -672,7 +724,7 @@ export class MediaPlayer extends HTMLElement {
       ArrowDown: () => this.#set({ volume: Math.max(0, this.#state.volume - .1) }),
       m: () => this.#set({ muted: !this.#state.muted }),
       f: () => this.#fullscreen(),
-      c: () => this.#controls.subtitles && !this.#controls.subtitles.hidden && this.#set({ subtitles: !this.#state.subtitles }),
+      c: () => this.#controls.subtitles && !this.#controls.subtitles.hidden && this.#nextSubtitles(),
       n: () => this.next(),
       p: () => this.previous()
     };
@@ -726,7 +778,6 @@ export class MediaPlayer extends HTMLElement {
     const silent = this.#state.muted || this.#state.volume === 0;
     if (mute) {
       mute.setAttribute("aria-pressed", String(silent));
-      mute.setAttribute("aria-label", silent ? mute.dataset.labelUnmute : mute.dataset.labelMute);
       mute.disabled = source instanceof Timed;
     }
     if (volume) {
@@ -735,8 +786,13 @@ export class MediaPlayer extends HTMLElement {
     }
     if (speed) speed.value = String(this.#state.rate);
     if (subtitles) {
-      subtitles.hidden = !native || !source.tracks.length;
-      subtitles.setAttribute("aria-pressed", String(this.#state.subtitles));
+      const tracks = native ? source.tracks : [];
+      const shown = native ? tracks[source.showing] : undefined;
+      subtitles.hidden = !tracks.length;
+      subtitles.setAttribute("aria-pressed", String(Boolean(shown)));
+      // Of subtitles in several languages, the label names those that show.
+      subtitles.setAttribute("aria-label", shown && tracks.length > 1
+        ? `${subtitles.dataset.label}: ${shown.label || shown.language}` : subtitles.dataset.label);
     }
     if (fullscreen) fullscreen.setAttribute("aria-pressed", String(document.fullscreenElement === (this.#stage ?? this)));
     if (pictureInPicture) {
