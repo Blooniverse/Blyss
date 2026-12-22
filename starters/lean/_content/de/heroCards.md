@@ -4,7 +4,7 @@ title: Warum Blyss
 
 #### Markdown++
 - **Datenvisualisierung**: Umfangreiche Diagramme – mit [Flowchart.js](https://flowchart.js.org/), [Mermaid](https://mermaid.js.org/) und sogar [Vega-Lite](https://vega.github.io/vega-lite/).
-- **Multimedia-Player**: Videos, Klänge, Bilder und Texte in einer Wiedergabeliste, dazu Video- und Audioplayer – lokale und entfernte Dateien, HLS- und DASH-Streams, Youtube und Vimeo nach Zustimmung, in der Seite oder in einem Overlay.
+- **Multimedia-Player**: Video, Audio, Graphiken und Texte in einer Playlist – lokale und entfernte Dateien, HLS- und DASH-Streams, Youtube und Vimeo. Auf der Seite oder in einem Overlay.
 - **Formeln**: LaTeX in Markdown wird zu MathML in HTML – mit [Temml.org](https://temml.org/).
 - **Syntaxhervorhebung**: Unterstützt fast 200 Sprachen – mit [Highlight.js](https://highlightjs.org/).
 - **Hinweise und Abbildungen**: Hinweise, Bilder und Abbildungen als [Myst](https://mystmd.org/)-Direktiven sowie Github Alerts.
