@@ -40,6 +40,8 @@ function renderItem(record) {
     `      <guid isPermaLink="true">${escapeXml(record.canonicalUrl)}</guid>`
   ];
   if (description) lines.push(`      ${describe(description)}`);
+  // The author of RSS is an email address; dc:creator names a person, as WordPress has it.
+  for (const name of record.authors ?? []) lines.push(`      <dc:creator>${escapeXml(name)}</dc:creator>`);
   if (dateOf(record)) lines.push(`      <pubDate>${escapeXml(rssDate(dateOf(record)))}</pubDate>`);
   for (const tag of record.tags ?? []) lines.push(`      <category>${escapeXml(tag.name)}</category>`);
   return `    <item>\n${lines.join("\n")}\n    </item>`;
@@ -53,7 +55,7 @@ function renderFeed({ title, link, self, languageConfig, items }) {
     `    <language>${escapeXml(languageConfig.locale)}</language>`,
     `    <atom:link href="${escapeXml(self)}" rel="self" type="application/rss+xml"/>`
   ];
-  return '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n' +
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">\n  <channel>\n' +
     `${[...lines, ...items.map(renderItem)].join("\n")}\n  </channel>\n</rss>\n`;
 }
 

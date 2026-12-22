@@ -24,6 +24,7 @@ Content templates can use these placeholders:
 - `{{title}}` and `{{description}}`: the title and the description of the page.
 - `{{slogan}}`: its `slogan`, or its description if it has none; `home.html` shows it below the title.
 - `{{dateBlock}}`: its `datePublished`, if it has one.
+- `{{author}}`: the authors of a post, if it names them in `author`.
 - `{{tags}}`: the tags of a post.
 - `{{content}}`: its text; in `list.html`, the list that Blyss generates.
 - `{{basePath}}`: the path of a website [below a path](/en/books/blyss/deployment/#below-a-path), and empty otherwise.

@@ -71,7 +71,11 @@ To publish a draft, remove the field or set it to `false`. Any other value stops
 
 ## Posts and lists
 
-Posts may have tags as `tags: [Blyss, Markdown]`, a comma-separated value or a YAML block list. Blyss lists the posts by itself:
+Posts may have tags as `tags: [Blyss, Markdown]`, a comma-separated value or a YAML block list.
+
+A post may name its authors in `author`: one name, as in `author: Ada Lovelace`, or several, as in `author: [Ada Lovelace, Grace Hopper]` or a YAML block list. A name may contain a comma, as in `author: "Doe, Jane"`, since only a list names several. The post shows them below its date, after the label `writtenBy`, its JSON-LD names each as a `Person` and its RSS feeds as `dc:creator`. Without `author`, the publisher of the website is the author; a name that equals `site.publisher.name` is the publisher too.
+
+Blyss lists the posts by itself:
 
 - It generates `/<language>/posts/`, `/<language>/tags/` and `/<language>/tags/<tag>/`; do not create content at those URLs.
 - Tag URLs use ASCII slugs, and matching slugs link across languages.

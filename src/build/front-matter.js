@@ -9,7 +9,7 @@ import { BlyssError } from "../errors.js";
 // [1, 2] or {"a": 1}. An empty line holds nothing, and neither does a comment, a line that starts with #.
 
 // A value in quotes is the text between them, as in YAML: title: "Blyss: an introduction".
-function unquote(value) {
+export function unquote(value) {
   const double = /^"((?:[^"\\]|\\.)*)"$/.exec(value);
   if (double) return double[1].replace(/\\(["\\])/g, "$1");
   const single = /^'((?:[^']|'')*)'$/.exec(value);

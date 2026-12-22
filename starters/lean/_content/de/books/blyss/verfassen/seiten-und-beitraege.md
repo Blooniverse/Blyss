@@ -69,7 +69,11 @@ Um einen Entwurf zu veröffentlichen, entfernen Sie das Feld oder setzen es auf 
 
 ## Beiträge und Listen
 
-Beiträge können Tags als `tags: [Blyss, Markdown]`, `tags: Blyss, Markdown` oder YAML-Liste erhalten. Blyss listet die Beiträge von selbst auf:
+Beiträge können Tags als `tags: [Blyss, Markdown]`, `tags: Blyss, Markdown` oder YAML-Liste erhalten.
+
+Ein Beitrag kann in `author` nennen, wer ihn verfasst hat: einen Namen wie in `author: Ada Lovelace` oder mehrere wie in `author: [Ada Lovelace, Grace Hopper]` oder als YAML-Liste. Ein Name darf ein Komma enthalten, wie in `author: "Doe, Jane"`, da nur eine Liste mehrere Namen nennt. Der Beitrag zeigt sie unter seinem Datum nach dem Label `writtenBy`, sein JSON-LD nennt jeden als `Person` und seine RSS-Feeds als `dc:creator`. Ohne `author` hat der Publisher der Website den Beitrag verfasst; ein Name, der `site.publisher.name` entspricht, ist ebenfalls der Publisher.
+
+Blyss listet die Beiträge von selbst auf:
 
 - Es erzeugt pro Sprache das Archiv `/de/posts/`, den Index `/de/tags/` und Seiten wie `/de/tags/markdown/`. Belegen Sie diese URLs nicht mit eigenen Inhalten: Kollisionen mit anderen Dateien oder generierten Seiten stoppen den Build.
 - Tags erhalten ASCII-Slugs: `Über Blyss` wird `/de/tags/uber-blyss/`.
