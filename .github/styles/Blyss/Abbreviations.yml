@@ -3,7 +3,8 @@ message: "Spell out '%s' where the text first uses it, followed by it in parenth
 link: https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md#writing
 level: warning
 ignorecase: false
-scope: [paragraph, list, table.cell]
+# No lists: AGENTS.md lets a compact list use abbreviations without spelling them out, and Vale cannot tell it from other lists.
+scope: [paragraph, table.cell]
 first: '\b([A-Z]{3,5})\b'
 second: '(?:\b\p{L}[\p{L}-]*\s+)+\((?:\p{L}+\s+)*([A-Z]{3,5})\)'
 exceptions:
