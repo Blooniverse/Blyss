@@ -1,7 +1,7 @@
 ---
 title: Galerie
 description: Zeigen Sie eine Bildserie als Streifen, den Besuchende durchblättern, vergrößern und dessen Bildtexte sie lesen.
-order: 2
+order: 4
 translationKey: demo-components-gallery
 ---
 

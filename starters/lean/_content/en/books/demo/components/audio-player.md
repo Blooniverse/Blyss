@@ -1,7 +1,7 @@
 ---
 title: Audio player
 description: Play a list of sounds, music or podcast episodes in a compact player.
-order: 11
+order: 3
 translationKey: demo-components-audio-player
 ---
 

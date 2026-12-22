@@ -1,7 +1,7 @@
 ---
 title: Slider
 description: Let visitors slide through a range of values, with steps that you name, such as the stages of a project.
-order: 3
+order: 5
 translationKey: demo-components-slider
 ---
 

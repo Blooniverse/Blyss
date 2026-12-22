@@ -1,7 +1,7 @@
 ---
 title: Audioplayer
 description: Spielen Sie eine Liste von Klängen, Musik oder Podcastfolgen in einem kompakten Player ab.
-order: 11
+order: 3
 translationKey: demo-components-audio-player
 ---
 

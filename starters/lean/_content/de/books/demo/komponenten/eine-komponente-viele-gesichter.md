@@ -1,7 +1,7 @@
 ---
 title: Eine Komponente, viele Gesichter
 description: Verwenden Sie dieselbe Komponente mehrmals auf einer Seite, jede mit eigenen Texten und Einstellungen, und dazu im Hero und im Overlay.
-order: 8
+order: 11
 translationKey: demo-components-many-faces
 ---
 
@@ -67,7 +67,9 @@ steps:
 
 Bewerten Sie das Curry, bevor Sie es kochen.
 ```
+````
 
+````markdown
 ```{{componentSlider}}
 ---
 title: Der Tee

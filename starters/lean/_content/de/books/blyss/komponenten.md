@@ -12,15 +12,15 @@ Der Starter enthält diese Komponenten. Jedes Dokument des [Demo-Buchs](/de/book
 | Komponente | Was sie zeigt | Demo |
 | --- | --- | --- |
 | `componentMediaPlayer` | Videos, Klänge, Bilder und Texte in einer Wiedergabeliste; siehe [Player](#player) | [Medienplayer](/de/books/demo/komponenten/medienplayer/) |
+| `componentVideoPlayer` | eine Liste von Videos | [Videoplayer](/de/books/demo/komponenten/videoplayer/) |
+| `componentAudioPlayer` | einen kompakten Player für Klänge | [Audioplayer](/de/books/demo/komponenten/audioplayer/) |
 | `componentGallery` | einen Bildstreifen mit Bildunterschriften, den Besuchende durchblättern und vergrößern | [Galerie](/de/books/demo/komponenten/galerie/) |
 | `componentSlider` | einen Wertebereich mit markierten Stufen, etwa den Phasen eines Projekts | [Schieberegler](/de/books/demo/komponenten/schieberegler/) |
-| `componentLiveDemo` | Markdown, das Besuchende neben seinem Ergebnis bearbeiten; siehe [Markdown im Browser](#markdown-im-browser) | [Live-Demo](/de/books/demo/komponenten/live-demo/) |
 | `componentMermaid` | Mermaid-Diagramme; siehe [Diagramme und eigenes Hosting](#diagramme-und-eigenes-hosting) | [Mermaid-Diagramme](/de/books/demo/komponenten/mermaid-diagramme/) |
 | `componentFlowchart` | Flussdiagramme, gezeichnet von flowchart.js | [Flussdiagramme](/de/books/demo/komponenten/flussdiagramme/) |
 | `componentVegaLite` | Vega-Lite-Diagramme | [Vega-Lite-Diagramme](/de/books/demo/komponenten/vega-lite-diagramme/) |
+| `componentLiveDemo` | Markdown, das Besuchende neben seinem Ergebnis bearbeiten; siehe [Markdown im Browser](#markdown-im-browser) | [Live-Demo](/de/books/demo/komponenten/live-demo/) |
 | `componentFlower` | eine experimentelle Blume, die bei jedem Klick ein Blütenblatt verliert | [Blume](/de/books/demo/komponenten/blume/) |
-| `componentVideoPlayer` | eine Liste von Videos | [Videoplayer](/de/books/demo/komponenten/videoplayer/) |
-| `componentAudioPlayer` | einen kompakten Player für Klänge | [Audioplayer](/de/books/demo/komponenten/audioplayer/) |
 
 ## Aufbau und Verwendung
 
@@ -77,7 +77,15 @@ Ungültige Einstellungen stoppen den Build.
 
 ### Markdown im Browser
 
-Eine Komponente, deren Skript Markdown im Browser liest, fordert den Renderer von Blyss in ihrer Datendatei an:
+Normalerweise wandelt Blyss Markdown einmal in HTML um, wenn es die Website erstellt: Besuchende erhalten fertige Seiten. Einige Komponenten müssen das später erledigen, im Browser der Besuchenden, weil das Markdown erst dort entsteht. Die Live-Demo ist eine davon: Sie zeigt das Ergebnis eines Textes, während Besuchende ihn tippen. Für eine solche Komponente veröffentlicht Blyss seinen *Renderer*, den Teil von Blyss, der Markdown in HTML umwandelt. So sieht ein Text im Browser genau so aus wie derselbe Text auf einer Seite.
+
+Für Autorinnen und Autoren heißt das:
+
+- Sie müssen nichts tun: Die Live-Demo funktioniert, wie sie ist.
+- Der Renderer umfasst rund 1 MB Javascript. Browser laden ihn nur auf einer Seite mit einer solchen Komponente und erst, wenn die Komponente ihn braucht.
+- Eine Website ohne eine solche Komponente veröffentlicht den Renderer nicht. Die Startseiten des Starters zeigen die Live-Demo: Entfernen Sie `{{componentLiveDemo}}` in jeder Sprache aus `pages/index.md`, um auf ihn zu verzichten.
+
+Wer eine Komponente entwickelt, fordert den Renderer mit einer Zeile in der Datendatei der Komponente an:
 
 ```js
 export const renderer = true;
@@ -95,7 +103,7 @@ const html = withBasePath(withExternalLinks(renderDocument(markdown, "this text"
 - `withBasePath(html, basePath)` ergänzt URLs, die mit `/` beginnen, um den Pfad einer Website unterhalb eines Pfads.
 - Ein Text, der sich nicht lesen lässt, wirft einen Fehler mit der Meldung des Builds.
 
-Der Renderer umfasst rund 1 MB Javascript; ein Skript sollte ihn erst laden, wenn es ihn braucht. Er wird unter der Lizenz von Blyss, der GPL-3.0, veröffentlicht, zusammen mit den Lizenzen von marked, Temml und highlight.js. Ohne eine solche Komponente veröffentlicht eine Website ihn nicht. Die Live-Demo auf den Startseiten des Starters verwendet ihn: Entfernen Sie `{{componentLiveDemo}}` aus `pages/index.md`, um auf sie zu verzichten.
+Importieren Sie den Renderer erst, wenn das Skript ihn braucht, wie die Live-Demo es tut, da er groß ist. Er wird unter der Lizenz von Blyss, der GPL-3.0, veröffentlicht, zusammen mit den Lizenzen von marked, Temml und highlight.js.
 
 ## Komponenten in Hero und Overlay
 

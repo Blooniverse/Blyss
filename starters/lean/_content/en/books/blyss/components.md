@@ -12,15 +12,15 @@ The starter includes these components. Each doc of the [Demo Book](/en/books/dem
 | Component | What it shows | Demo |
 | --- | --- | --- |
 | `componentMediaPlayer` | videos, sounds, images and texts in one playlist; see [Players](#players) | [Media player](/en/books/demo/components/media-player/) |
+| `componentVideoPlayer` | a list of videos | [Video player](/en/books/demo/components/video-player/) |
+| `componentAudioPlayer` | a compact player for sounds | [Audio player](/en/books/demo/components/audio-player/) |
 | `componentGallery` | a strip of images with their captions, which visitors browse and enlarge | [Gallery](/en/books/demo/components/gallery/) |
 | `componentSlider` | a range with marked steps, such as the stages of a project | [Slider](/en/books/demo/components/slider/) |
-| `componentLiveDemo` | Markdown that visitors edit beside its result; see [Markdown in the browser](#markdown-in-the-browser) | [Live demo](/en/books/demo/components/live-demo/) |
 | `componentMermaid` | Mermaid diagrams; see [Diagrams and code blocks](#diagrams-and-code-blocks) | [Mermaid diagrams](/en/books/demo/components/mermaid-diagrams/) |
 | `componentFlowchart` | flowcharts drawn by flowchart.js | [Flowcharts](/en/books/demo/components/flowcharts/) |
 | `componentVegaLite` | Vega-Lite charts | [Vega-Lite charts](/en/books/demo/components/vega-lite-charts/) |
+| `componentLiveDemo` | Markdown that visitors edit beside its result; see [Markdown in the browser](#markdown-in-the-browser) | [Live demo](/en/books/demo/components/live-demo/) |
 | `componentFlower` | an experimental flower that loses a petal at each click | [Flower](/en/books/demo/components/flower/) |
-| `componentVideoPlayer` | a list of videos | [Video player](/en/books/demo/components/video-player/) |
-| `componentAudioPlayer` | a compact player for sounds | [Audio player](/en/books/demo/components/audio-player/) |
 
 ## Files and usage
 
@@ -148,7 +148,15 @@ The data file receives block overrides in the same way as ordinary settings and 
 
 ### Markdown in the browser
 
-A component whose script reads Markdown in the browser asks for Blyss's renderer in its data file:
+Blyss normally turns Markdown into HTML once, when it builds the website: visitors receive finished pages. A few components have to do this later, in the visitor's browser, because the Markdown only exists there. The live demo is one: it shows the result of a text while a visitor types it. For such a component, Blyss publishes its *renderer*, the part of Blyss that turns Markdown into HTML, so that a text in the browser looks exactly like the same text on a page.
+
+For authors, this means:
+
+- You need to do nothing: the live demo works as it is.
+- The renderer is about 1 MB of Javascript. Browsers load it only on a page with such a component, and only when the component needs it.
+- A website without such a component does not publish the renderer. The starter's home pages show the live demo: remove `{{componentLiveDemo}}` from `pages/index.md` in each language to do without it.
+
+For the developer of a component, one line in the component's data file asks for the renderer:
 
 ```js
 export const renderer = true;
@@ -166,7 +174,7 @@ const html = withBasePath(withExternalLinks(renderDocument(markdown, "this text"
 - `withBasePath(html, basePath)` gives root-relative URLs the path of a website below a path.
 - A text that cannot be read throws an error with the message of the build.
 
-The renderer is about 1 MB of Javascript, which a script should load only when it needs it. It is published under Blyss's licence, the GPL-3.0, beside the licences of marked, Temml and highlight.js. Without such a component, a website does not publish it. The live demo on the starter's home pages uses it: remove `{{componentLiveDemo}}` from `pages/index.md` to do without it.
+Import the renderer only when the script needs it, as the live demo does, since it is large. It is published under Blyss's licence, the GPL-3.0, beside the licences of marked, Temml and highlight.js.
 
 ## Players
 

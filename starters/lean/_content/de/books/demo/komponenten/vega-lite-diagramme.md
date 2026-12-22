@@ -1,7 +1,7 @@
 ---
 title: Vega-Lite-Diagramme
 description: Machen Sie aus Ihren eigenen Zahlen Balken-, Linien- und andere Diagramme mit Vega-Lite, so breit wie der Text und mit Titel.
-order: 7
+order: 8
 translationKey: demo-components-vega-lite
 ---
 

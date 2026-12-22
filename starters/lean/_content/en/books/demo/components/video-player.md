@@ -1,7 +1,7 @@
 ---
 title: Video player
 description: Play a list of videos from your website, from other websites, from streams, Youtube and Vimeo in one player.
-order: 10
+order: 2
 translationKey: demo-components-video-player
 ---
 

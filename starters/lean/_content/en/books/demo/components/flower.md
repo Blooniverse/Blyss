@@ -1,7 +1,7 @@
 ---
 title: Flower
 description: An experimental, playful component that drops a petal at each click and reveals the text that the petal held.
-order: 9
+order: 10
 translationKey: demo-components-flower
 ---
 
