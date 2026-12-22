@@ -6,13 +6,14 @@
 [![npm](https://img.shields.io/npm/v/@blooniverse/blyss)](https://www.npmjs.com/package/@blooniverse/blyss)
 
 Blyss is a lean, multilingual, local-first static site generator (SSG) for Markdown++.
-Ships with a dependency-free Node.js server.
+It ships with a versatile and dependency-free Node.js server.
 
-↪︎ Multilingual sites with Markdown++ — featuring rich charts & diagrams, LaTeX maths, automatic references.
-- Technical & scientific: [Myst](https://mystmd.org/) directives and more!  
-
-↪︎ Secure local control.
-- Creative: Authors co-design the visuals.
+**↪︎ Scientific:**
+- Rich texts, charts & diagrams, LaTeX maths, automatic references. [MyST](https://mystmd.org/) directives and more.
+**↪︎ Creative:**
+- Multimedia player (video, audio, graphics, texts in one single playlist) for visual storytelling.
+**↪︎ Securely local:**
+- Full local-first control for devs & authors.
 
 ![Blyss illustrative overview: local Markdown becomes charts, diagrams and mathematical notation.](starters/lean/static/assets/img/blyss-showcase-github.svg)
 
