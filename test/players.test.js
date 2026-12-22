@@ -13,10 +13,26 @@ test("refuses an image from Youtube or Vimeo, which the page would load before a
     '<a href="https://www.youtube.com/watch?v=aqz-KE-bpKQ">Video</a> <img src="https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg" alt="">',
     '<a href="https://vimeo.com/76979871">Video</a> <img src="https://i.vimeocdn.com/video/1.jpg" alt="">',
     '<img src="https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg" alt="A picture">',
-    '<a href="https://img.youtube.com/vi/aqz-KE-bpKQ/0.jpg">A picture</a>'
+    '<a href="https://img.youtube.com/vi/aqz-KE-bpKQ/0.jpg">A picture</a>',
+    '<a href="https://www.youtube.com/watch?v=aqz-KE-bpKQ"><img src="https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg" alt="Video"></a>',
+    '<a href="/video.mp4">Video</a> <img src="/poster.jpg" alt=""> A caption <img src="https://i.ytimg.com/vi/aqz-KE-bpKQ/0.jpg" alt="">',
+    '<a href="/video.mp4">Video</a> <img src="/poster.jpg" srcset="/poster.jpg 1x, https://i.ytimg.com/vi/aqz-KE-bpKQ/0.jpg 2x" alt="">',
+    'A text <img src="https://i.vimeocdn.com/video/1.jpg" alt="">',
+    "<img src='https://i.ytimg.com/vi/aqz-KE-bpKQ/0.jpg' alt='A picture'>",
+    '<a href="/video.mp4">Video</a> <IMG SRC=https://i.ytimg.com/vi/aqz-KE-bpKQ/0.jpg>',
+    '<a href="/video.mp4">Video</a> <img alt="Dawn > dusk" src="https://i.ytimg.com/vi/aqz-KE-bpKQ/0.jpg">'
   ]) {
     assert.throws(() => playlist(item), /^Error: playlist: https:\/\/[^ ]+ is not an image from elsewhere than Youtube or Vimeo/, item);
   }
   assert.match(playlist('<a href="https://www.youtube.com/watch?v=aqz-KE-bpKQ">Video</a> <img src="/assets/img/video.jpg" alt="">'),
     /<img class="poster" loading="lazy" src="\/assets\/img\/video.jpg"/);
+  assert.match(playlist("<a href=\"/video.mp4\">Video</a> <IMG SRC='/poster.jpg' ALT=''>"), /<img class="poster" loading="lazy" SRC='\/poster.jpg'/);
+});
+
+test("takes the language of subtitles from the name of their file", () => {
+  const html = playlist('<a href="/video.mp4">Video</a> <a href="/subs/video.de.vtt">Deutsch</a> ' +
+    '<a href="/subs/video.pt-BR.vtt?v=2">Português</a> <a href="/subs/video.vtt">Default</a>');
+  assert.match(html, /<a class="track" href="\/subs\/video.de.vtt" hreflang="de">Deutsch<\/a>/);
+  assert.match(html, /<a class="track" href="\/subs\/video.pt-BR.vtt\?v=2" hreflang="pt-BR">Português<\/a>/);
+  assert.match(html, /<a class="track" href="\/subs\/video.vtt">Default<\/a>/);
 });

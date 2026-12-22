@@ -7,8 +7,9 @@
 // - an image shows itself, with its alt text as the title, and a text without a link or an image shows itself: in
 //   the media player alone, each for a time;
 // - in what follows the link, an image is the poster of the item and a link to a Webvtt file (.vtt) its subtitles,
-//   with the link's text as their name; the rest is the caption of the item, below the player while it plays.
-// Without the script, the playlist is a list of links to the media.
+//   with the link's text as their name and the name of the file their language, if it ends in one, as dawn.de.vtt
+//   does; the rest is the caption of the item, below the player while it plays.
+// No image of an item may come from Youtube or Vimeo. Without the script, the playlist is a list of links to the media.
 
 const extensions = {
   video: ["mp4", "m4v", "webm", "ogv", "mov"],
@@ -25,7 +26,20 @@ const length = /^\d*\.?\d+(?:px|rem|em|vw|vh|vmin|vmax|%)$/;
 
 const unescape = text => text.replace(/&(?:amp|quot|#39|lt|gt);/g, entity =>
   ({ "&amp;": "&", "&quot;": '"', "&#39;": "'", "&lt;": "<", "&gt;": ">" })[entity]);
-const attribute = (tag, name) => new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1] ?? "";
+
+// A tag of HTML that the author may have written: its name in any case, and a > in the quotes of its attributes.
+const tagOf = names => `<(?:${names})(?=[\\s/>])(?:[^>"']|"[^"]*"|'[^']*')*>`;
+const imageTag = new RegExp(tagOf("img"), "i");
+const firstImageTag = new RegExp(`^\\s*(${tagOf("img")})`, "i");
+const imageTags = new RegExp(tagOf("img|source"), "gi");
+
+// The value of an attribute of a tag, its name in any case: in double quotes, in single quotes or without quotes.
+function attribute(tag, name) {
+  for (const [, key, double, single, bare] of tag.matchAll(/\s([^\s"'>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) {
+    if (key.toLowerCase() === name) return double ?? single ?? bare ?? "";
+  }
+  return "";
+}
 
 // The id of a video on Youtube, from the forms of its links: youtu.be/<id>, /watch?v=<id>, /embed/<id>, /shorts/<id>
 // and /live/<id>.
@@ -50,6 +64,19 @@ function isProvider(href) {
     return providers.test(new URL(unescape(href), "https://localhost/").hostname);
   } catch {
     return false;
+  }
+}
+
+// The URLs of the images in html, which the page loads with it: those of src and of each candidate of srcset.
+const imagesOf = html => [...html.matchAll(imageTags)].flatMap(([tag]) =>
+  [attribute(tag, "src"), ...attribute(tag, "srcset").split(",").map(candidate => candidate.trim().split(/\s+/)[0])]);
+
+// The language of subtitles from the name of their file, such as de in dawn.de.vtt.
+function languageOf(href) {
+  try {
+    return /\.([a-z]{2,3}(?:-[a-z\d]{2,8})*)\.vtt$/i.exec(new URL(unescape(href), "https://localhost/").pathname)?.[1] ?? "";
+  } catch {
+    return "";
   }
 }
 
@@ -104,8 +131,7 @@ function entryOf(item, fallback, refuse) {
   // The first paragraph of an item holds its link or its image, followed by what describes it.
   const [, first = item, rest = ""] = /^\s*<p>([\s\S]*?)<\/p>([\s\S]*)$/.exec(item) ?? [];
   const link = /^\s*<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/.exec(first);
-  const image = link ? undefined : /^\s*(<img [^>]*>)/.exec(first);
-  if (!link && !image) return { kind: "text", title: plain(item), text: item };
+  const image = link ? undefined : firstImageTag.exec(first);
   let entry;
   if (link) {
     const { kind, id } = kindOf(link[1], fallback);
@@ -115,26 +141,31 @@ function entryOf(item, fallback, refuse) {
         : 'a link to a video on Vimeo, such as "https://vimeo.com/76979871"');
     }
     entry = { kind, id, href: link[1], title: link[2] || link[1] };
-  } else {
+  } else if (image) {
     entry = { kind: "image", href: attribute(image[1], "src"), title: attribute(image[1], "alt") || attribute(image[1], "src"), image: image[1] };
-  }
-  // A link to a Webvtt file is a track of subtitles, and an image the poster of the item.
-  const tracks = [];
-  let after = `${first.slice((link ?? image)[0].length)}${rest}`.replace(/<a href="([^"]*\.vtt(?:[?#][^"]*)?)"[^>]*>([\s\S]*?)<\/a>/gi,
-    (whole, href, label) => {
-      tracks.push(`<a class="track" href="${href}">${label}</a>`);
-      return "";
-    });
-  const poster = entry.image ?? /<img [^>]*>/.exec(after)?.[0];
-  if (poster && !entry.image) after = after.replace(poster, "");
-  for (const image of [poster && attribute(poster, "src"), entry.kind === "image" && entry.href]) {
-    if (image && isProvider(image)) {
-      throw refuse("playlist", unescape(image), "an image from elsewhere than Youtube or Vimeo, which the page would " +
+  } else entry = { kind: "text", title: plain(item), text: item };
+  // The page loads every image of the item with the playlist, in its title, its poster or its caption, and shows the
+  // image that an item links to once it plays.
+  for (const url of [...imagesOf(item), entry.kind === "image" && entry.href]) {
+    if (url && isProvider(url)) {
+      throw refuse("playlist", unescape(url), "an image from elsewhere than Youtube or Vimeo, which the page would " +
         "contact before a visitor agrees to load their player: a copy on your website, for instance");
     }
   }
+  if (entry.kind === "text") return entry;
+  // A link to a Webvtt file is a track of subtitles, in the language that the name of its file may give, and an image
+  // the poster of the item.
+  const tracks = [];
+  let after = `${first.slice((link ?? image)[0].length)}${rest}`.replace(/<a href="([^"]*\.vtt(?:[?#][^"]*)?)"[^>]*>([\s\S]*?)<\/a>/gi,
+    (whole, href, label) => {
+      const language = languageOf(href);
+      tracks.push(`<a class="track" href="${href}"${language ? ` hreflang="${language}"` : ""}>${label}</a>`);
+      return "";
+    });
+  const poster = entry.image ?? imageTag.exec(after)?.[0];
+  if (poster && !entry.image) after = after.replace(poster, "");
   after = after.replace(/<p>\s*<\/p>/g, "").trim();
-  entry.extra = [poster ? poster.replace(/^<img /, '<img class="poster" loading="lazy" ') : "", ...tracks,
+  entry.extra = [poster ? poster.replace(/^<img/i, '<img class="poster" loading="lazy"') : "", ...tracks,
     after ? `<div class="caption">${after}</div>` : ""].join("");
   return entry;
 }
