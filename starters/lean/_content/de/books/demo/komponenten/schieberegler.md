@@ -1,7 +1,7 @@
 ---
 title: Schieberegler
 description: Lassen Sie Besuchende durch einen Wertebereich gleiten, mit Schritten, die Sie benennen, etwa den Phasen eines Projekts.
-order: 2
+order: 3
 translationKey: demo-components-slider
 ---
 

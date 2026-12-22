@@ -5,6 +5,23 @@ order: 3
 translationKey: blyss-components
 ---
 
+## Komponenten des Starters
+
+Der Starter enthält diese Komponenten. Jedes Dokument des [Demo-Buchs](/de/books/demo/komponenten/) zeigt eine von ihnen in Aktion, mit ihrem Code.
+
+| Komponente | Was sie zeigt | Demo |
+| --- | --- | --- |
+| `componentMediaPlayer` | Videos, Klänge, Bilder und Texte in einer Wiedergabeliste; siehe [Player](#player) | [Medienplayer](/de/books/demo/komponenten/medienplayer/) |
+| `componentGallery` | einen Bildstreifen mit Bildunterschriften, den Besuchende durchblättern und vergrößern | [Galerie](/de/books/demo/komponenten/galerie/) |
+| `componentSlider` | einen Wertebereich mit markierten Stufen, etwa den Phasen eines Projekts | [Schieberegler](/de/books/demo/komponenten/schieberegler/) |
+| `componentLiveDemo` | Markdown, das Besuchende neben seinem Ergebnis bearbeiten; siehe [Markdown im Browser](#markdown-im-browser) | [Live-Demo](/de/books/demo/komponenten/live-demo/) |
+| `componentMermaid` | Mermaid-Diagramme; siehe [Diagramme und eigenes Hosting](#diagramme-und-eigenes-hosting) | [Mermaid-Diagramme](/de/books/demo/komponenten/mermaid-diagramme/) |
+| `componentFlowchart` | Flussdiagramme, gezeichnet von flowchart.js | [Flussdiagramme](/de/books/demo/komponenten/flussdiagramme/) |
+| `componentVegaLite` | Vega-Lite-Diagramme | [Vega-Lite-Diagramme](/de/books/demo/komponenten/vega-lite-diagramme/) |
+| `componentFlower` | eine experimentelle Blume, die bei jedem Klick ein Blütenblatt verliert | [Blume](/de/books/demo/komponenten/blume/) |
+| `componentVideoPlayer` | eine Liste von Videos | [Videoplayer](/de/books/demo/komponenten/videoplayer/) |
+| `componentAudioPlayer` | einen kompakten Player für Klänge | [Audioplayer](/de/books/demo/komponenten/audioplayer/) |
+
 ## Aufbau und Verwendung
 
 Eine *Komponente* liegt in `components/<name>/`; ihr Name beginnt mit einem lateinischen Buchstaben und enthält nur lateinische Buchstaben und Ziffern. Zu ihr gehören:
@@ -16,6 +33,8 @@ Eine *Komponente* liegt in `components/<name>/`; ihr Name beginnt mit einem late
 - `components.<name>` in `blyss.config.js`: die Standardeinstellungen, die ein Block für ein einzelnes Vorkommen überschreibt.
 
 Ein Name, der mit `.` oder `_` beginnt, bleibt außen vor: Eine solche Datei oder ein solches Verzeichnis einer Komponente wird nicht veröffentlicht, wo immer es im Verzeichnis der Komponente liegt, und ein solches Verzeichnis in `components/` ist keine Komponente. Verwenden Sie diese Namen für alles, was der Browser nicht braucht: ein Modul, das eine Datendatei importiert, etwa `_helpers.js` neben ihr oder in `components/_shared/` für mehrere Komponenten, oder Notizen wie `_README.md`.
+
+Auch `components/shared/` ist keine Komponente: Es enthält die Browserdateien, die sich mehrere Komponenten teilen, etwa das Skript und das Stylesheet der Player. Der Build veröffentlicht es unter `/components/shared/`, ohne Namen, die mit `.` oder `_` beginnen, und eine Vorlage bindet seine Dateien ein wie ihre eigenen. Eine eigene Komponente kann nicht `shared` heißen.
 
 Eine Komponente verwenden Sie so:
 
@@ -146,6 +165,48 @@ Für einen Block gilt:
 
 Doppelte geschweifte Klammern benennen eine Komponente der Website; einfache, wie in `{note}`, benennen eine [Direktive](/de/books/blyss/verfassen/markdown-wuerze/#direktiven), die Blyss selbst rendert.
 
+## Player
+
+Der Starter enthält drei Player, die eine Wiedergabeliste Element für Element abspielen:
+
+- `componentVideoPlayer`: Videos aus Dateien, Streams, von Youtube und Vimeo.
+- `componentAudioPlayer`: Audiodateien und Streams.
+- `componentMediaPlayer`: all dies, dazu Bilder und Texte, mit Schaltflächen für zufällige Reihenfolge, Wiederholung, Geschwindigkeit und Bild im Bild.
+
+Die [Demo](/de/books/demo/komponenten/medienplayer/) zeigt jeden von ihnen. Der Block eines Players enthält seine Wiedergabeliste: die erste Liste seines Textes, ein Element pro Zeile. Der Text vor der Liste leitet den Player ein.
+
+- Ein Link spielt sein Ziel ab, sein Text ist der Titel des Elements: eine Video- oder Audiodatei, ein Stream in HTTP Live Streaming (HLS) oder Dynamic Adaptive Streaming over HTTP (DASH), deren Dateien auf `.m3u8` und `.mpd` enden, oder ein Video auf Youtube oder Vimeo.
+- Nach dem Link ist ein Bild das Vorschaubild des Elements, ein Link auf eine Webvtt-Datei (`.vtt`) seine Untertitel, mit dem Linktext als Namen, und der Rest seine Bildunterschrift.
+- Im Medienplayer zeigt ein Bild sich selbst, sein Alternativtext ist sein Titel, und ein Element ohne Link und Bild ist ein Text, der sich selbst zeigt.
+
+```markdown
+- [Morgengrauen](/assets/media/dawn.mp4) ![Ein See im Morgengrauen](/assets/img/dawn.jpg) Der Himmel wird blau [Deutsch](/assets/media/dawn.de.vtt)
+- [Ein Livestream](https://example.com/live/index.m3u8)
+- [Ein Video auf Youtube](https://www.youtube.com/watch?v=aqz-KE-bpKQ)
+```
+
+Ein Player lehnt ein Element ab, das er nicht abspielen kann, wie der Audioplayer ein Video auf Youtube, und hält den Build an. Ohne Javascript bleibt die Wiedergabeliste eine Liste von Links. Eine Datei einer anderen Website oder einen Stream lädt ein Player erst, wenn Besuchende ihn abspielen.
+
+Diese Einstellungen gelten im Block für einen Player und in `blyss.config.js` für alle:
+
+| Einstellung | Werte |
+| --- | --- |
+| `mode` | `inline`, der Standard, zeigt den Player in der Seite; `modal` zeigt an seiner Stelle eine Schaltfläche, mit dem ersten Vorschaubild, falls ein Element eines hat, die den Player in einem Overlay öffnet |
+| `width` | `auto`, der Standard, oder eine CSS-Länge wie `40rem` oder `80%`: die Breite des Players in der Seite oder seines Overlays |
+| `height` | `auto`, der Standard, oder eine CSS-Länge ohne `%`: die Höhe des Bildschirms in der Seite und im Overlay; nicht für den Audioplayer |
+| `aspectRatio` | Breite und Höhe des Bildschirms, etwa `16/9`, solange `height` `auto` ist; nicht für den Audioplayer |
+| `repeat` | `off`, `all`, um die Wiedergabeliste nach ihrem letzten Element neu zu beginnen, oder `one`, um jedes Element zu wiederholen |
+| `autoplayNext` | ob das nächste Element spielt, sobald eines endet |
+| `shuffle` | ob der Medienplayer seine Elemente in zufälliger Reihenfolge spielt |
+| `imageDuration`, `textDuration` | wie lange der Medienplayer ein Bild oder einen Text zeigt, etwa `6s` |
+| `libraryHls`, `libraryDash` | die URLs von hls.js und dash.js |
+
+Mit `width: auto` füllt ein Player seinen Platz in der Seite, und sein Overlay passt sich dem Fenster an. Besuchende schließen das Overlay mit seiner Schaltfläche oder Esc, was den Player anhält. Liegt der Fokus im Medienplayer, spielt die Leertaste oder `k` ab und hält an, die Pfeiltasten nach links und rechts springen fünf Sekunden zurück und vor, die nach oben und unten ändern die Lautstärke, `m` schaltet stumm, `f` zeigt Vollbild, `c` die Untertitel, und `n` und `p` springen zum nächsten und vorigen Element.
+
+Ein Video auf Youtube oder Vimeo zeigt statt seines Players einen Hinweis: Die Seite sendet nichts an Youtube oder Vimeo, bis Besuchende dem Laden zustimmen. Der Player von Youtube kommt von `youtube-nocookie.com`. Die Texte jedes Players, darunter seine Beschriftungen und dieser Hinweis, stehen in `_content/<Sprache>/components/`.
+
+Die meisten Browser spielen diese Streams nur mit hls.js und dash.js ab, die ein Player lädt, wenn ein Stream spielt. Sie kommen standardmäßig von Jsdelivr; wie Sie sie selbst hosten, steht unter [Diagramme und eigenes Hosting](#diagramme-und-eigenes-hosting).
+
 ## Diagramme und eigenes Hosting
 
 Drei Starterkomponenten zeigen freistehende Codeblöcke ihrer Sprachen:
@@ -170,5 +231,7 @@ Der Browser lädt die Bibliothek erst, wenn das Diagramm nahe am Fenster ist ode
 | `componentFlowchart.libraryFlowchart` | `release/flowchart.min.js` aus [flowchart.js v1.18.1](https://github.com/adrai/flowchart.js/tree/v1.18.1/release) | `/assets/flowchart/flowchart.min.js` |
 | `componentVegaLite.libraryVega` | `build/vega.min.js` aus npm `vega@6.4.0` | `/assets/vega/vega.min.js` |
 | `componentVegaLite.libraryVegaLite` | `build/vega-lite.min.js` aus npm `vega-lite@6.5.0` | `/assets/vega/vega-lite.min.js` |
+| `libraryHls` der Player | `dist/hls.min.mjs` aus npm `hls.js@1.7.5` | `/assets/hls/hls.min.mjs` |
+| `libraryDash` der Player | `dist/modern/esm/dash.mediaplayer.min.js` aus npm `dashjs@5.3.0` | `/assets/dash/dash.mediaplayer.min.js` |
 
 `npm pack mermaid@12.3.0` lädt das Paket als Archiv, ohne es zu installieren. Entpacken Sie es und kopieren Sie auch die Mermaid-Chunks in der gleichen relativen Verzeichnisstruktur. Halten Sie beim Aktualisieren Vega und Vega-Lite beziehungsweise Raphaël und flowchart.js aufeinander abgestimmt. Bibliotheks-URLs müssen mit `https://` oder für lokale Dateien mit `/` beginnen. Bei einer Website unterhalb eines Pfads setzen die Komponenten diesen Pfad vor eine URL, die mit `/` beginnt.

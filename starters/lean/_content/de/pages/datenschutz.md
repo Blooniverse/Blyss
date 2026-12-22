@@ -22,4 +22,5 @@ Die Seiten sind einfache Dateien, die der Server so ausliefert, wie sie sind. Ih
 - **Hosting**: Der Server, der diese Seiten ausliefert, kann wie jeder Webserver Ihre IP-Adresse, die Seite und die Zeit der Anfrage protokollieren.
 - **Schriften**: Der Starter lädt seine Schriften von Google Fonts, das Ihre IP-Adresse erhält. Eine Kopie der Schriften in `static/` vermeidet das.
 - **Diagramme und Charts**: Eine Seite mit einem Mermaid-Diagramm, einem Flussdiagramm, einem Vega-Lite-Chart oder der Live-Demo lädt deren Bibliotheken von Jsdelivr, es sei denn, die Website hält eigene Kopien in `static/`.
+- **Medien**: Ein Player, der ein Video, einen Klang oder einen Stream einer anderen Website abspielt, lädt ihn erst dann von dort, wenn Sie ihn abspielen, und die Bibliothek eines Streams von Jsdelivr, es sei denn, die Website hält eine eigene Kopie in `static/`. Ein Video auf Youtube oder Vimeo lädt deren Player, der Ihre IP-Adresse erhält und Cookies setzen kann, erst, wenn Sie zustimmen.
 - **Links**: Ein Link zu einer anderen Website führt zu deren eigener Datenschutzerklärung.

@@ -128,6 +128,23 @@
   which lists the posts that the page shows, newest first and numbered
   across the pages of the list, or the tags in alphabetical order, each with
   its URL.
+- **Players**: the starter has a video, an audio and a media player,
+  `componentVideoPlayer`, `componentAudioPlayer` and `componentMediaPlayer`.
+  Each plays the list of its block: files of the website or of others, HLS
+  and DASH streams, through hls.js and dash.js from Jsdelivr, and, in the
+  video and the media player, videos on Youtube and Vimeo once a visitor
+  agrees to load their player. The media player shows images and texts too.
+  `mode: modal` opens a player in an overlay, and `width` and `height` size
+  it in the page or in the overlay. Copy the players' directories in
+  `components/`, their texts in `_content/<language>/components/` and their
+  settings in `blyss.config.js` to use them in your website.
+- **Shared browser files of components**: the build publishes
+  `components/shared/` under `/components/shared/`, for the scripts and the
+  stylesheets that several components share, as the players do. It is no
+  component: a component named `shared` stops the build; rename it.
+- **Media in `blyss serve`**: the server sends audio, video, stream and
+  WebVTT files with their content types, and answers a request for a range
+  of a file with that range, so that a browser can seek in a video.
 
 ### Changes
 

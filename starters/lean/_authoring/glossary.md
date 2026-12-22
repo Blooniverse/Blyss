@@ -19,6 +19,10 @@ The terms of the website in each of its languages. Add a column for each further
 | formula | Formel | LaTeX in `$…$` or `$$…$$` |
 | reference | Verweis | `{ref}`, `{numref}`, `{eq}` |
 | component | Komponente | A directory in `components/` |
+| player | Player | The video, the audio and the media player, `componentVideoPlayer` and the others |
+| playlist | Wiedergabeliste | The list of what a player plays, in its block |
+| item | Element | One entry of a playlist |
+| subtitles | Untertitel | A Webvtt file (`.vtt`) with the spoken text of an item |
 | card | Karte | A card of `heroCards.md` or `overlayCards.md` |
 | language switcher | Sprachwechsler | The language menu of the top bar |
 | live preview | Live-Vorschau | `npm run dev` |
