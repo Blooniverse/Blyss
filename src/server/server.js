@@ -195,7 +195,9 @@ export function serve(projectDir, config, options = {}) {
         response.end();
         return;
       }
-      await send(response, 200, filePath, request.headers.range);
+      // Only a GET gets a range; a HEAD, and a GET with If-Range, whose validator the server does not check, get
+      // the whole file.
+      await send(response, 200, filePath, request.method === "GET" && !request.headers["if-range"] ? request.headers.range : undefined);
     } catch {
       // Like static hosts, answer every missing file with the generated 404.html, if there is one.
       await send(response, 404, join(publicDirectory, "404.html")).catch(async () => {

@@ -890,6 +890,13 @@ describe("blyss serve", () => {
       assert.equal(beyond.status, 416);
       assert.equal(beyond.headers.get("content-range"), `bytes */${file.length}`);
       assert.equal(await beyond.text(), "");
+      // A HEAD describes the whole file, as does a GET with If-Range, whose validator the server does not check.
+      const head = await fetch(base + path, { method: "HEAD", headers: { Range: "bytes=10-19" } });
+      assert.equal(head.status, 200);
+      assert.equal(head.headers.get("content-length"), String(file.length));
+      const ifRange = await fetch(base + path, { headers: { Range: "bytes=10-19", "If-Range": '"stale"' } });
+      assert.equal(ifRange.status, 200);
+      assert.equal((await ifRange.arrayBuffer()).byteLength, file.length);
       // A missing file is no range of the page that answers it.
       const missing = await fetch(`${base}/missing.mp4`, { headers: { Range: "bytes=0-9" } });
       assert.equal(missing.status, 404);
