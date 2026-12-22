@@ -15,10 +15,10 @@ This website has these feeds in English, each a plain file that any feed reader 
 - [The feed of this Demo Book](/en/books/demo/feed.xml), at `/en/books/demo/feed.xml`.
 - [The feed of the Documentation](/en/books/blyss/feed.xml), at `/en/books/blyss/feed.xml`.
 
-The German pages have feeds of their own, such as `/de/feed.xml`. A feed lists the newest items first, each with its title, its link, its `description`, its date and, for a post, its tags. The start of the feed of this book:
+The German pages have feeds of their own, such as `/de/feed.xml`. A feed lists the newest items first, each with its title, its link, its `description`, its date and, for a post, its authors and its tags. The start of the feed of this book:
 
 ```xml
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>My Website – Demo Book</title>
     <link>https://example.com/en/books/demo/</link>

@@ -30,6 +30,16 @@
 
 ### New features
 
+- **Post authors**: `author` in the front matter of a post names who wrote
+  it: one name, as in `author: Ada Lovelace`, or a list, as in
+  `author: [Ada Lovelace, Grace Hopper]`. The post's JSON-LD names each as
+  a `Person` in place of the publisher, its RSS feeds as `dc:creator`, and
+  the new placeholder `{{author}}` of `post.html` shows them after the new
+  label `writtenBy`, "Written by" unless translated. To show them, add
+  `{{author}}` to `templates/post.html`, as the starter has it below
+  `{{dateBlock}}`, and `writtenBy` to the labels of each language, such as
+  `writtenBy: "Verfasst von"`.
+
 - **RSS feeds**: the build writes an RSS 2.0 feed of the posts of each language,
   `/<language>/feed.xml`, and one of the docs of each book, `feed.xml` at the URL of
   its start page, such as `/<language>/books/blyss/feed.xml`, newest first by `datePublished`.

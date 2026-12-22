@@ -145,6 +145,13 @@ function renderTags(record) {
   return `    <p>${escapeHtml(record.languageConfig.labels.tags)}: ${links.join(", ")}</p>`;
 }
 
+// The authors of a post, as the language lists them, such as "Ada and Grace".
+function renderAuthors(record) {
+  if (!record.authors?.length) return "";
+  const names = new Intl.ListFormat(record.languageConfig.locale, { type: "conjunction" }).format(record.authors);
+  return `    <p>${escapeHtml(record.languageConfig.labels.writtenBy)} <span class="author">${escapeHtml(names)}</span></p>`;
+}
+
 // file names the record's Markdown file in errors, and templateFile the file of a template, such as
 // templates/document.html for "document"; components holds a function for each component of the website, which
 // renders it in the language of the record, and resolves to it for a block of the record's Markdown; languages
@@ -189,7 +196,8 @@ export async function renderRecord({ record, file, templates, templateFile = nam
     ) : {}),
     bookToc: isBook ? renderToc(body.headings, record.languageConfig.labels.onThisPage) : "",
     bookMarkdownBase64: isBook ? Buffer.from(copyTitle + record.markdown, "utf8").toString("base64") : "",
-    title: escapeHtml(title), description: escapeHtml(description), slogan: escapeHtml(slogan), dateBlock, tags: renderTags(record),
+    title: escapeHtml(title), description: escapeHtml(description), slogan: escapeHtml(slogan), dateBlock, author: renderAuthors(record),
+    tags: renderTags(record),
     basePath: escapeHtml(basePath),
     content: body.html
   }, templateFile(inner));

@@ -55,6 +55,23 @@ function assertTexts(file, metadata, fields) {
     "Write the text on the line of the field.");
 }
 
+// The authors of a post: author names one, as in "author: Ada Lovelace", or a list names several, as in
+// "author: [Ada Lovelace, Grace Hopper]" or items that start with "- ". A name may hold a comma, as in "Doe, Jane",
+// so a text is a single name. Without an author, the publisher of the website wrote the post (see json-ld.js).
+function parseAuthors(file, value) {
+  if (value === undefined || value === "") return [];
+  // The items of "[…]" are separated by the commas outside quotes, as in [Ada Lovelace, "Doe, Jane"].
+  const items = list => [...list.matchAll(/\s*("(?:[^"\\]|\\.)*"|'(?:[^']|'')*'|[^,]*?)\s*(?:,|$)/g)].map(match => match[1]);
+  const names = Array.isArray(value) ? value : /^\[(.*)\]$/.test(value) ? items(value.slice(1, -1)) : [value];
+  if (!names.every(name => typeof name === "string")) {
+    throw new BlyssError(`Cannot build ${file}: each of its authors is a name, but one of them is a field or a list.\n` +
+      'Put a name with a colon in quotes, as in - "Ada: the first programmer".');
+  }
+  const authors = [...new Set(names.map(name => name.trim().replace(/^(["'])(.*)\1$/, "$2").trim()).filter(Boolean))];
+  if (!authors.length) throw new BlyssError(`Cannot build ${file}: its author names nobody.\nWrite a name, as in "author: Ada Lovelace", or remove the field.`);
+  return authors;
+}
+
 function assertDates(file, metadata) {
   for (const field of ["datePublished", "dateModified"]) {
     const date = metadata[field];
@@ -167,6 +184,7 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
     assertTexts(file, metadata, ["title", "description", "slogan", "slug", "translationKey"]);
     assertDates(file, metadata);
     const tags = type === 'post' ? parseTags(metadata.tags, languageKey, file) : [];
+    const authors = type === 'post' ? parseAuthors(file, metadata.author) : [];
     // pages/404.md becomes /<language>/404.html, the file name static hosts expect for "not found" pages.
     if (type === 'page' && !nested.length && filename === '404') {
       return { sourceFile, languageKey, languageConfig, type, metadata, markdown, tags, draft, notFound: true, ...locate([languageKey], '404.html') };
@@ -187,7 +205,7 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
     if (type !== 'post' && filename === 'index') urlParts.pop();
     if (type === 'page' && !nested.length && filename === 'index') urlParts.pop();
     return { sourceFile, languageKey, languageConfig, type, ...(book ? { book } : {}),
-      metadata, markdown, tags, draft, ...locate(urlParts) };
+      metadata, markdown, tags, authors, draft, ...locate(urlParts) };
   });
 }
 

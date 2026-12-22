@@ -89,11 +89,13 @@ export function createJsonLd({ site, record, contributions = [], trail = [] }) {
       }))
     });
   }
-  // Posts and docs are articles: they have a headline, an author, who is the publisher of the website, and dates, and
-  // they are the main entity of their page.
+  // Posts and docs are articles: they have a headline, an author and dates, and they are the main entity of their
+  // page. The author is the publisher of the website, unless a post names its own authors: each is a person, or the
+  // publisher if it bears the publisher's name.
   if (record.type === "post" || record.type === "book") {
     page.headline = page.name;
-    page.author = { "@id": publisherId };
+    const authors = (record.authors ?? []).map(name => name === site.publisher.name ? { "@id": publisherId } : { "@type": "Person", name });
+    page.author = authors.length > 1 ? authors : authors[0] ?? { "@id": publisherId };
     if (record.metadata.datePublished) page.datePublished = record.metadata.datePublished;
     if (record.metadata.dateModified) page.dateModified = record.metadata.dateModified;
     if (record.tags?.length) page.keywords = record.tags.map(tag => tag.name);
