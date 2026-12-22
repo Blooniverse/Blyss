@@ -248,6 +248,42 @@ export default {
       opacityFallen: "20%", // what remains visible of a fallen petal: a percentage from 1% to 100%
       fontSizeText: "60%" // the size of the texts of the petals: a percentage of the default text size
     },
+    // The players play the items of the list of their text one after another: video and audio files, in static/ or
+    // on other websites, HLS streams (.m3u8) and DASH streams (.mpd), and videos on Youtube and Vimeo, whose player
+    // the page loads only once a visitor has agreed to it with a click. The media player also shows images and texts,
+    // each for a time. The browser loads hls.js or dash.js from these URLs when a playlist holds such a stream, from
+    // jsDelivr by default, as the libraries of the diagrams below.
+    componentVideoPlayer: {
+      mode: "inline", // or "modal": a button in the page opens the player in an overlay
+      width: "auto", // of the player or its overlay, such as "40rem" or "80%"; "auto" fills its place in the page
+      height: "auto", // the height of the screen, such as "20rem"; "auto" follows aspectRatio
+      aspectRatio: "16/9", // the width and the height of the screen
+      repeat: "off", // or "all", which starts the playlist anew after its last item, or "one", which repeats each item
+      autoplayNext: true, // whether the next item plays once one has ended
+      libraryHls: "https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.mjs", // or your copy, such as "/assets/hls/hls.min.mjs"
+      libraryDash: "https://cdn.jsdelivr.net/npm/dashjs@5.3.0/dist/modern/esm/dash.mediaplayer.min.js" // or your copy
+    },
+    componentAudioPlayer: {
+      mode: "inline",
+      width: "auto",
+      repeat: "off",
+      autoplayNext: true,
+      libraryHls: "https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.mjs",
+      libraryDash: "https://cdn.jsdelivr.net/npm/dashjs@5.3.0/dist/modern/esm/dash.mediaplayer.min.js"
+    },
+    componentMediaPlayer: {
+      mode: "inline",
+      width: "auto",
+      height: "auto",
+      aspectRatio: "16/9",
+      repeat: "off", // the repeat button changes it while the media player plays
+      autoplayNext: true,
+      shuffle: false, // whether the items play in a random order, which the shuffle button changes
+      imageDuration: "6s", // the time an image shows
+      textDuration: "10s", // the time a text shows
+      libraryHls: "https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.mjs",
+      libraryDash: "https://cdn.jsdelivr.net/npm/dashjs@5.3.0/dist/modern/esm/dash.mediaplayer.min.js"
+    },
     // The diagrams show the fenced code blocks in their languages: mermaid, flowchart or flow, and vega-lite. The
     // browser draws them with the libraries below, which it loads from these URLs when a page shows such a diagram.
     // By default they come from the content delivery network jsDelivr; _content/en/books/blyss/components.md tells how to

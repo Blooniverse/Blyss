@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { escapeHtml } from "../src/build/html.js";
+import { playlistOf } from "../starters/lean/components/_shared/media.js";
+import mediaPlayer from "../starters/lean/components/componentMediaPlayer/componentMediaPlayer.data.js";
+import videoPlayer from "../starters/lean/components/componentVideoPlayer/componentVideoPlayer.data.js";
+
+const options = {
+  kinds: ["video", "hls", "dash", "youtube", "vimeo", "image", "text"], fallback: "video", component: "componentMediaPlayer",
+  refuse: (setting, value, requirement) => new Error(`${setting}: ${value} is not ${requirement}`)
+};
+const playlist = item => playlistOf(`<ul>\n<li>${item}</li>\n</ul>`, options).playlist;
+
+test("refuses an image from Youtube or Vimeo, which the page would load before a visitor agrees to their player", () => {
+  for (const item of [
+    '<a href="https://www.youtube.com/watch?v=aqz-KE-bpKQ">Video</a> <img src="https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg" alt="">',
+    '<a href="https://vimeo.com/76979871">Video</a> <img src="https://i.vimeocdn.com/video/1.jpg" alt="">',
+    '<img src="https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg" alt="A picture">',
+    '<a href="https://img.youtube.com/vi/aqz-KE-bpKQ/0.jpg">A picture</a>',
+    '<a href="https://www.youtube.com/watch?v=aqz-KE-bpKQ"><img src="https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg" alt="Video"></a>',
+    '<a href="/video.mp4">Video</a> <img src="/poster.jpg" alt=""> A caption <img src="https://i.ytimg.com/vi/aqz-KE-bpKQ/0.jpg" alt="">',
+    '<a href="/video.mp4">Video</a> <img src="/poster.jpg" srcset="/poster.jpg 1x, https://i.ytimg.com/vi/aqz-KE-bpKQ/0.jpg 2x" alt="">',
+    'A text <img src="https://i.vimeocdn.com/video/1.jpg" alt="">',
+    "<img src='https://i.ytimg.com/vi/aqz-KE-bpKQ/0.jpg' alt='A picture'>",
+    '<a href="/video.mp4">Video</a> <IMG SRC=https://i.ytimg.com/vi/aqz-KE-bpKQ/0.jpg>',
+    '<a href="/video.mp4">Video</a> <img alt="Dawn > dusk" src="https://i.ytimg.com/vi/aqz-KE-bpKQ/0.jpg">'
+  ]) {
+    assert.throws(() => playlist(item), /^Error: playlist: https:\/\/[^ ]+ is not an image from elsewhere than Youtube or Vimeo/, item);
+  }
+  assert.match(playlist('<a href="https://www.youtube.com/watch?v=aqz-KE-bpKQ">Video</a> <img src="/assets/img/video.jpg" alt="">'),
+    /<img class="poster" loading="lazy" src="\/assets\/img\/video.jpg"/);
+  assert.match(playlist("<a href=\"/video.mp4\">Video</a> <IMG SRC='/poster.jpg' ALT=''>"), /<img class="poster" loading="lazy" SRC='\/poster.jpg'/);
+});
+
+test("takes the language of subtitles from the name of their file", () => {
+  const html = playlist('<a href="/video.mp4">Video</a> <a href="/subs/video.de.vtt">Deutsch</a> ' +
+    '<a href="/subs/video.pt-BR.vtt?v=2">Português</a> <a href="/subs/video.vtt">Default</a>');
+  assert.match(html, /<a class="track" href="\/subs\/video.de.vtt" hreflang="de">Deutsch<\/a>/);
+  assert.match(html, /<a class="track" href="\/subs\/video.pt-BR.vtt\?v=2" hreflang="pt-BR">Português<\/a>/);
+  assert.match(html, /<a class="track" href="\/subs\/video.vtt">Default<\/a>/);
+});
+
+test("names the type of each item before its title in the media player's playlist, in the labels of its text", () => {
+  const content = '<ul>\n<li><a href="/dawn.mp4">Dawn</a></li>\n<li><a href="/live.m3u8">Live</a></li>\n' +
+    '<li><img src="/noon.jpg" alt="Noon"></li>\n<li>Evening</li>\n</ul>';
+  const values = { settings: {}, content, escapeHtml, refuse: options.refuse };
+  const frontMatter = { labelVideo: "Film", labelStream: "Strom", labelImage: "Bild", labelText: "Text & Ton" };
+  const { playlist } = mediaPlayer({ ...values, frontMatter });
+  for (const [kind, type] of [["video", "Film"], ["hls", "Strom"], ["image", "Bild"], ["text", "Text &amp; Ton"]]) {
+    assert.match(playlist, new RegExp(`<li data-kind="${kind}"><span class="type">${type}</span> <(?:a|button) [^>]*class="title"`));
+  }
+  assert.doesNotMatch(videoPlayer({ ...values, content: '<ul>\n<li><a href="/dawn.mp4">Dawn</a></li>\n</ul>', frontMatter }).playlist,
+    /class="type"/);
+});

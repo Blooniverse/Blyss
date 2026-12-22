@@ -1,0 +1,222 @@
+/* The video, the audio and the media player (see mediaPlayer.js): a screen, as the video and the media player have
+   it, the title and the caption of the item that plays, a row of controls and the playlist. Until the script runs,
+   or without it, the playlist is a list of links to the media, with their captions. It uses the colours of
+   main.css. */
+.media-player { display: block; box-sizing: border-box; width: var(--player-width, auto); max-width: 100%; }
+.media-player[data-mode="modal"] { width: auto; }
+.media-player h3:empty { display: none; }
+.media-player [hidden] { display: none !important; }
+.media-player:not(:defined) :is(.screen, .notice, .now, .controls) { display: none; }
+
+.media-player .screen {
+  position: relative;
+  height: var(--player-height, auto);
+  aspect-ratio: var(--screen-ratio, var(--aspect-ratio, 16/9));
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #000;
+}
+.media-player .screen > :is(video, img, .text, .embed, .consent) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.media-player .screen > :is(video, img) { object-fit: contain; }
+.media-player:not([data-native]) .screen > video { display: none; }
+.media-player .screen > .text {
+  box-sizing: border-box;
+  overflow: auto;
+  padding: 1.5rem 2rem;
+  background: var(--card);
+  color: #222; /* also in fullscreen, whose text is white */
+  font-size: 1.15em;
+}
+.media-player .screen > .text > :first-child { margin-top: 0; }
+.media-player .embed iframe { width: 100%; height: 100%; border: 0; }
+.media-player .consent {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: 1.5rem;
+  background: #000 center / cover no-repeat;
+  color: #fff;
+  text-align: center;
+}
+.media-player .consent p { max-width: 40ch; margin: 0; padding: .5rem .75rem; border-radius: var(--radius); background: rgb(0 0 0 / .7); }
+.media-player .consent button, .media-player .playlist button.title { font: inherit; cursor: pointer; }
+.media-player .consent button { padding: .4rem 1rem; border: 0; border-radius: var(--radius); background: var(--color202); color: #fff; }
+
+.media-player .notice { margin: .5rem 0 0; color: #b00020; }
+.media-player .now { margin: .5rem 0 0; font-size: .9em; }
+.media-player .now:empty { display: none; }
+.media-player .now .caption, .media-player .now .caption p { display: inline; margin: 0; }
+.media-player .now .caption::before { content: " – "; }
+
+.media-player .controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+  margin-top: .25rem;
+}
+.media-player .controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color202);
+  cursor: pointer;
+}
+.media-player .controls button:hover:not(:disabled) { background: var(--tint); }
+.media-player .controls button:disabled { opacity: .35; cursor: default; }
+.media-player .controls button[aria-pressed="true"]:not([data-action="mute"], [data-action="fullscreen"]) { background: var(--tint); }
+.media-player .controls svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
+.media-player .controls [data-action="play"] { width: 2.75rem; height: 2.75rem; background: var(--color202); color: #fff; }
+.media-player .controls [data-action="play"]:hover:not(:disabled) { background: var(--color202black); }
+.media-player[data-playing] .play, .media-player:not([data-playing]) .pause { display: none; }
+.media-player [aria-pressed="true"] > svg > .sound, .media-player [aria-pressed="false"] > svg > .silence { display: none; }
+.media-player [data-action="repeat"]:not([data-mode="one"]) .one { display: none; }
+.media-player [data-action="seek"] { flex: 1 1 8rem; min-width: 6rem; accent-color: var(--color202); }
+.media-player [data-action="volume"] { width: 5rem; accent-color: var(--color202); }
+.media-player .time { min-width: 6.5em; font-size: .85em; font-variant-numeric: tabular-nums; text-align: center; }
+.media-player select { font: inherit; font-size: .85em; }
+.media-player .gap { flex: 1 0 0; }
+
+.media-player .playlist { margin: .5rem 0 0; padding-left: 1.75rem; }
+.media-player .playlist li { margin: .15rem 0; }
+.media-player .playlist li[aria-current] { font-weight: 600; }
+.media-player .playlist li[aria-current]::marker { color: var(--color202); }
+.media-player .playlist button.title { padding: 0; border: 0; background: none; color: var(--color202); text-align: start; text-decoration: underline; }
+.media-player:defined .playlist :is(.caption, .text, .track) { display: none; }
+.media-player:not(:defined) .playlist :is(button.title, .poster, .type) { display: none; }
+.media-player .playlist .poster { display: none; }
+.media-player .playlist .caption p { margin: .25rem 0; }
+.media-player .playlist .track { display: block; font-size: .85em; }
+
+/* The media player shows its playlist in smaller letters, with thumbnails of the posters and the images, and the type
+   of each item before its title. Its items share the columns of the list, so that their titles line up. */
+component-media-player:defined .playlist {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: .25rem .75rem;
+  padding: 0;
+  font-size: .7em;
+  list-style: none;
+}
+component-media-player:defined .playlist li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  column-gap: .75rem; /* also where a browser lacks subgrid */
+  margin: 0;
+  padding: .25rem;
+  border-radius: var(--radius);
+}
+component-media-player:defined .playlist li[aria-current] { background: var(--tint); }
+component-media-player:defined .playlist .type { grid-column: 2; grid-row: 1; color: var(--color202grey); }
+component-media-player:defined .playlist .title { grid-column: 3; grid-row: 1; justify-self: start; }
+component-media-player:defined .playlist .poster { display: block; grid-column: 1; grid-row: 1; width: 4rem; aspect-ratio: var(--aspect-ratio, 16/9); object-fit: cover; border-radius: 4px; }
+/* Its seek bar takes a row of its own, above the buttons. */
+component-media-player.media-player [data-action="seek"] { flex-basis: 100%; order: -1; }
+component-media-player:focus { outline: none; }
+
+/* In the mode modal, a button opens the player in an overlay: a card with the first poster of the playlist, or a
+   round button without one. The overlay is as wide as width asks, and its screen as high as height asks, as far as
+   the window allows. */
+.media-player .launch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .4rem 1.1rem .4rem .4rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color202);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.media-player .launch svg { width: 2rem; height: 2rem; fill: currentColor; }
+.media-player .launch:has(img) {
+  display: block;
+  width: min(100%, 32rem);
+  aspect-ratio: var(--aspect-ratio, 16/9);
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #000;
+}
+.media-player .launch img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.media-player .launch:has(img) svg {
+  position: absolute;
+  inset: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: auto;
+  padding: .75rem;
+  border-radius: 50%;
+  background: var(--color202);
+}
+.media-player .launch:has(img) .label {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.5rem .75rem .5rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / .7));
+  text-align: start;
+}
+.media-player .launch:is(:hover, :focus-visible) svg { background: var(--color202black); }
+.media-player .launch:not(:has(img)):is(:hover, :focus-visible) { background: var(--color202black); }
+.media-player > .modal {
+  box-sizing: border-box;
+  width: var(--player-width, 64rem);
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 2.75rem 1rem 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: #fff;
+  color: inherit;
+}
+component-audio-player.media-player > .modal { width: var(--player-width, 32rem); }
+.media-player > .modal::backdrop { background: rgb(0 0 0 / .75); }
+.media-player > .modal .screen { max-height: calc(100dvh - 12rem); }
+.media-player > .modal .close {
+  position: absolute;
+  top: .25rem;
+  right: .25rem;
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color202);
+  cursor: pointer;
+}
+.media-player > .modal .close:hover { background: var(--tint); }
+.media-player > .modal .close svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
+
+/* Fullscreen gives the screen all the room that the controls leave: the player's, or that of its overlay. */
+:is(.media-player, .media-player > .modal > .stage):fullscreen {
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  padding: 1rem;
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+}
+:is(.media-player, .media-player > .modal > .stage):fullscreen .screen { flex: 1; height: auto; max-height: none; aspect-ratio: auto; }
+:is(.media-player, .media-player > .modal > .stage):fullscreen :is(h3, .intro, .playlist, .launch, .close) { display: none; }
+:is(.media-player, .media-player > .modal > .stage):fullscreen .controls button:not([data-action="play"]) { color: #fff; }

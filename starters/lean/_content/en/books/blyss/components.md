@@ -5,6 +5,23 @@ order: 3
 translationKey: blyss-components
 ---
 
+## Components of the starter
+
+The starter includes these components. Each doc of the [Demo Book](/en/books/demo/components/) shows one of them at work, with its code.
+
+| Component | What it shows | Demo |
+| --- | --- | --- |
+| `componentMediaPlayer` | videos, sounds, images and texts in one playlist; see [Players](#players) | [Media player](/en/books/demo/components/media-player/) |
+| `componentGallery` | a strip of images with their captions, which visitors browse and enlarge | [Gallery](/en/books/demo/components/gallery/) |
+| `componentSlider` | a range with marked steps, such as the stages of a project | [Slider](/en/books/demo/components/slider/) |
+| `componentLiveDemo` | Markdown that visitors edit beside its result; see [Markdown in the browser](#markdown-in-the-browser) | [Live demo](/en/books/demo/components/live-demo/) |
+| `componentMermaid` | Mermaid diagrams; see [Diagrams and code blocks](#diagrams-and-code-blocks) | [Mermaid diagrams](/en/books/demo/components/mermaid-diagrams/) |
+| `componentFlowchart` | flowcharts drawn by flowchart.js | [Flowcharts](/en/books/demo/components/flowcharts/) |
+| `componentVegaLite` | Vega-Lite charts | [Vega-Lite charts](/en/books/demo/components/vega-lite-charts/) |
+| `componentFlower` | an experimental flower that loses a petal at each click | [Flower](/en/books/demo/components/flower/) |
+| `componentVideoPlayer` | a list of videos | [Video player](/en/books/demo/components/video-player/) |
+| `componentAudioPlayer` | a compact player for sounds | [Audio player](/en/books/demo/components/audio-player/) |
+
 ## Files and usage
 
 A *component* is a directory `components/<name>/`, named with Latin letters and digits starting with a letter. It holds:
@@ -15,6 +32,8 @@ A *component* is a directory `components/<name>/`, named with Latin letters and 
 
 A name that starts with `.` or `_` is left out: such a file or directory of a component is not published, wherever it lies in the component's directory, and such a directory in `components/` is no component. Use these names for what the browser does not need: a module that a data file imports, as `_helpers.js` beside it or in `components/_shared/` for several components, or notes such as `_README.md`.
 
+`components/shared/` is no component either: it holds the browser files that several components share, such as the script and the stylesheet of the players. The build publishes it under `/components/shared/`, leaving out names that start with `.` or `_`, and a template links to its files as to its own. A component of your own cannot be named `shared`.
+
 A component gets its values and is shown as follows:
 
 - `_content/<language>/components/<name>.md` supplies localised front matter and Markdown.
@@ -23,7 +42,7 @@ A component gets its values and is shown as follows:
 - A paragraph containing only that placeholder in a page, post or doc displays the component; a block gives one occurrence its own values.
 - Components can appear several times on one page.
 
-The starter includes slider, gallery and flower components. Their localised default texts are in `_content/<language>/components/`; `blyss.config.js` explains their settings. Gallery images are in `static/assets/img/gallery/`. Each occurrence is an independent custom element.
+The starter's components keep their localised default texts in `_content/<language>/components/`; `blyss.config.js` explains their settings. Gallery images are in `static/assets/img/gallery/`. Each occurrence is an independent custom element.
 
 ## Components of the hero and the overlay
 
@@ -149,6 +168,48 @@ const html = withBasePath(withExternalLinks(renderDocument(markdown, "this text"
 
 The renderer is about 1 MB of Javascript, which a script should load only when it needs it. It is published under Blyss's licence, the GPL-3.0, beside the licences of marked, Temml and highlight.js. Without such a component, a website does not publish it. The live demo on the starter's home pages uses it: remove `{{componentLiveDemo}}` from `pages/index.md` to do without it.
 
+## Players
+
+The starter includes three players, which play a playlist, item after item:
+
+- `componentVideoPlayer`: videos, from files, streams, Youtube and Vimeo.
+- `componentAudioPlayer`: audio files and streams.
+- `componentMediaPlayer`: all of these, images and texts, with buttons to shuffle, repeat, change the speed and show a video in picture in picture.
+
+The [demo](/en/books/demo/components/media-player/) shows each of them. A player's block holds its playlist: the first list of its text, one item per line. The text before the list introduces the player.
+
+- A link plays its target, and its text is the item's title: a video or an audio file, a stream in HTTP Live Streaming (HLS) or Dynamic Adaptive Streaming over HTTP (DASH), whose files end in `.m3u8` and `.mpd`, or a video on Youtube or Vimeo.
+- After the link, an image is the item's poster, a link to a Webvtt file (`.vtt`) its subtitles, with the link's text as their name, and the rest its caption. The name of the file can give the language of the subtitles, as `dawn.de.vtt` does; otherwise they are in the page's language. With subtitles in several languages, the subtitles button switches from one to the next. Subtitles from another website need its permission for cross-origin resource sharing (CORS), as does the video then.
+- In the media player, an image shows itself, its alt text being its title, and an item without a link or an image is a text that shows itself. The media player's playlist names the type of each item before its title: video, audio, stream for HLS and DASH, image or text.
+
+```markdown
+- [Dawn](/assets/media/dawn.mp4) ![A lake at dawn](/assets/img/dawn.jpg) The sky turns blue [English](/assets/media/dawn.en.vtt) [German](/assets/media/dawn.de.vtt)
+- [A live stream](https://example.com/live/index.m3u8)
+- [A video on Youtube](https://www.youtube.com/watch?v=aqz-KE-bpKQ)
+```
+
+A player refuses an item it cannot play, as the audio player refuses a video on Youtube, and stops the build. Without Javascript, the playlist remains a list of links. A player loads a file from another website or a stream only when a visitor plays it.
+
+These settings apply to one player in its block and to all of them in `blyss.config.js`:
+
+| Setting | Values |
+| --- | --- |
+| `mode` | `inline`, the default, shows the player in the page; `modal` shows a button in its place, with the first poster if an item has one, which opens the player in an overlay |
+| `width` | `auto`, the default, or a CSS length, such as `40rem` or `80%`: the width of the player in the page, or of its overlay |
+| `height` | `auto`, the default, or a CSS length without `%`: the height of the screen in the page and in the overlay; not for the audio player |
+| `aspectRatio` | the width and the height of the screen, such as `16/9`, while `height` is `auto`; not for the audio player |
+| `repeat` | `off`, `all` to start the playlist anew after its last item, or `one` to repeat each item |
+| `autoplayNext` | whether the next item plays once one has ended |
+| `shuffle` | whether the media player plays its items in random order |
+| `imageDuration`, `textDuration` | how long the media player shows an image or a text, such as `6s` |
+| `libraryHls`, `libraryDash` | the URLs of hls.js and dash.js |
+
+With `width: auto`, a player fills its place in the page and its overlay suits the window. Visitors close the overlay with its button or Esc, which pauses the player. While the focus is in the media player, space or `k` plays and pauses, the left and right arrow keys go back and forward five seconds, the up and down arrow keys change the volume, and `m` mutes, `f` shows full screen, `c` the subtitles, and `n` and `p` skip to the next and the previous item.
+
+A video on Youtube or Vimeo shows a notice instead of its player: the page sends nothing to Youtube or Vimeo until a visitor agrees to load it. An image from Youtube or Vimeo, such as their picture of a video, stops the build: use a copy on your website as its poster. Youtube's player comes from `youtube-nocookie.com`. Each player's texts, its labels and this notice among them, are in `_content/<language>/components/`.
+
+Most browsers play these streams only with hls.js and dash.js, which a player loads when a stream plays. They come from Jsdelivr by default: see [Host diagram libraries yourself](#host-diagram-libraries-yourself) to host them yourself.
+
 ## Diagrams and code blocks
 
 The starter includes three diagram components, each for the fenced code blocks of its languages:
@@ -179,5 +240,7 @@ By default the libraries come from Jsdelivr, exposing the visitor's IP address t
 | `componentFlowchart.libraryFlowchart` | [flowchart.js v1.18.1](https://github.com/adrai/flowchart.js/tree/v1.18.1/release): `release/flowchart.min.js` |
 | `componentVegaLite.libraryVega` | npm `vega@6.4.0`: `build/vega.min.js` |
 | `componentVegaLite.libraryVegaLite` | npm `vega-lite@6.5.0`: `build/vega-lite.min.js` |
+| `libraryHls` of the players | npm `hls.js@1.7.5`: `dist/hls.min.mjs` |
+| `libraryDash` of the players | npm `dashjs@5.3.0`: `dist/modern/esm/dash.mediaplayer.min.js` |
 
 `npm pack mermaid@12.3.0` downloads an archive without installing it. Keep the paired Vega/Vega-Lite and Raphaël/flowchart.js versions compatible when updating. Library URLs must start with `https://` or `/`. On a website below a path, the components put that path before a URL that starts with `/`.

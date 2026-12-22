@@ -1,7 +1,7 @@
 ---
 title: Mermaid-Diagramme
 description: Zeichnen Sie Flussdiagramme, Tortendiagramme und Zeitleisten aus wenigen Zeilen Text, mit Mermaid und auf Wunsch mit Titel.
-order: 4
+order: 5
 translationKey: demo-components-mermaid
 ---
 
