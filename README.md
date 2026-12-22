@@ -22,7 +22,7 @@ It ships with a versatile and dependency-free Node.js server.
 
 ## Features
 
-- **Markdown++**: Ready for AI and for knowledge management systems (KMS).
+- **Markdown++**: Ready for AI and for knowledge management systems.
     - **Data visualisation**: Extensive charting — via [Flowchart.js](https://flowchart.js.org/), [Mermaid](https://mermaid.js.org/), even [Vega-Lite](https://vega.github.io/vega-lite/).
     - **Multimedia player**: Video, audio, graphics & texts in 1 playlist — local & remote files, streams, Youtube.
     - **Formulae**: LaTeX in Markdown to MathML in HTML — via [Temml.org](https://temml.org/).
