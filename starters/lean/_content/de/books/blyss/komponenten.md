@@ -176,7 +176,7 @@ Der Starter enthält drei Player, die eine Wiedergabeliste Element für Element 
 Die [Demo](/de/books/demo/komponenten/medienplayer/) zeigt jeden von ihnen. Der Block eines Players enthält seine Wiedergabeliste: die erste Liste seines Textes, ein Element pro Zeile. Der Text vor der Liste leitet den Player ein.
 
 - Ein Link spielt sein Ziel ab, sein Text ist der Titel des Elements: eine Video- oder Audiodatei, ein Stream in HTTP Live Streaming (HLS) oder Dynamic Adaptive Streaming over HTTP (DASH), deren Dateien auf `.m3u8` und `.mpd` enden, oder ein Video auf Youtube oder Vimeo.
-- Nach dem Link ist ein Bild das Vorschaubild des Elements, ein Link auf eine Webvtt-Datei (`.vtt`) seine Untertitel, mit dem Linktext als Namen, und der Rest seine Bildunterschrift.
+- Nach dem Link ist ein Bild das Vorschaubild des Elements, ein Link auf eine Webvtt-Datei (`.vtt`) seine Untertitel, mit dem Linktext als Namen, und der Rest seine Bildunterschrift. Untertitel von einer anderen Website brauchen deren Erlaubnis für Cross-Origin Resource Sharing (CORS), dann auch das Video.
 - Im Medienplayer zeigt ein Bild sich selbst, sein Alternativtext ist sein Titel, und ein Element ohne Link und Bild ist ein Text, der sich selbst zeigt.
 
 ```markdown
@@ -203,7 +203,7 @@ Diese Einstellungen gelten im Block für einen Player und in `blyss.config.js` f
 
 Mit `width: auto` füllt ein Player seinen Platz in der Seite, und sein Overlay passt sich dem Fenster an. Besuchende schließen das Overlay mit seiner Schaltfläche oder Esc, was den Player anhält. Liegt der Fokus im Medienplayer, spielt die Leertaste oder `k` ab und hält an, die Pfeiltasten nach links und rechts springen fünf Sekunden zurück und vor, die nach oben und unten ändern die Lautstärke, `m` schaltet stumm, `f` zeigt Vollbild, `c` die Untertitel, und `n` und `p` springen zum nächsten und vorigen Element.
 
-Ein Video auf Youtube oder Vimeo zeigt statt seines Players einen Hinweis: Die Seite sendet nichts an Youtube oder Vimeo, bis Besuchende dem Laden zustimmen. Der Player von Youtube kommt von `youtube-nocookie.com`. Die Texte jedes Players, darunter seine Beschriftungen und dieser Hinweis, stehen in `_content/<Sprache>/components/`.
+Ein Video auf Youtube oder Vimeo zeigt statt seines Players einen Hinweis: Die Seite sendet nichts an Youtube oder Vimeo, bis Besuchende dem Laden zustimmen. Ein Bild von Youtube oder Vimeo, etwa deren Bild eines Videos, stoppt den Build: Nehmen Sie eine Kopie auf Ihrer Website als Vorschaubild. Der Player von Youtube kommt von `youtube-nocookie.com`. Die Texte jedes Players, darunter seine Beschriftungen und dieser Hinweis, stehen in `_content/<Sprache>/components/`.
 
 Die meisten Browser spielen diese Streams nur mit hls.js und dash.js ab, die ein Player lädt, wenn ein Stream spielt. Sie kommen standardmäßig von Jsdelivr; wie Sie sie selbst hosten, steht unter [Diagramme und eigenes Hosting](#diagramme-und-eigenes-hosting).
 

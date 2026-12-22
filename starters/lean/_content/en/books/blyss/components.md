@@ -179,7 +179,7 @@ The starter includes three players, which play a playlist, item after item:
 The [demo](/en/books/demo/components/media-player/) shows each of them. A player's block holds its playlist: the first list of its text, one item per line. The text before the list introduces the player.
 
 - A link plays its target, and its text is the item's title: a video or an audio file, a stream in HTTP Live Streaming (HLS) or Dynamic Adaptive Streaming over HTTP (DASH), whose files end in `.m3u8` and `.mpd`, or a video on Youtube or Vimeo.
-- After the link, an image is the item's poster, a link to a Webvtt file (`.vtt`) its subtitles, with the link's text as their name, and the rest its caption.
+- After the link, an image is the item's poster, a link to a Webvtt file (`.vtt`) its subtitles, with the link's text as their name, and the rest its caption. Subtitles from another website need its permission for cross-origin resource sharing (CORS), as does the video then.
 - In the media player, an image shows itself, its alt text being its title, and an item without a link or an image is a text that shows itself.
 
 ```markdown
@@ -206,7 +206,7 @@ These settings apply to one player in its block and to all of them in `blyss.con
 
 With `width: auto`, a player fills its place in the page and its overlay suits the window. Visitors close the overlay with its button or Esc, which pauses the player. While the focus is in the media player, space or `k` plays and pauses, the left and right arrow keys go back and forward five seconds, the up and down arrow keys change the volume, and `m` mutes, `f` shows full screen, `c` the subtitles, and `n` and `p` skip to the next and the previous item.
 
-A video on Youtube or Vimeo shows a notice instead of its player: the page sends nothing to Youtube or Vimeo until a visitor agrees to load it. Youtube's player comes from `youtube-nocookie.com`. Each player's texts, its labels and this notice among them, are in `_content/<language>/components/`.
+A video on Youtube or Vimeo shows a notice instead of its player: the page sends nothing to Youtube or Vimeo until a visitor agrees to load it. An image from Youtube or Vimeo, such as their picture of a video, stops the build: use a copy on your website as its poster. Youtube's player comes from `youtube-nocookie.com`. Each player's texts, its labels and this notice among them, are in `_content/<language>/components/`.
 
 Most browsers play these streams only with hls.js and dash.js, which a player loads when a stream plays. They come from Jsdelivr by default: see [Host diagram libraries yourself](#host-diagram-libraries-yourself) to host them yourself.
 

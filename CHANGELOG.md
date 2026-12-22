@@ -27,6 +27,9 @@
   that `hosting` makes the build write takes no such rule: add it to the
   configuration of the server, or remove the host from `hosting` and keep a
   file of your own in `static/`.
+- **Components**: `components/shared/` holds the browser files that several
+  components share and is no component: a component named `shared` stops
+  the build. Rename it.
 
 ### New features
 
@@ -135,15 +138,17 @@
   video and the media player, videos on Youtube and Vimeo once a visitor
   agrees to load their player. The media player shows images and texts too.
   `mode: modal` opens a player in an overlay, and `width` and `height` size
-  it in the page or in the overlay. Copy the players' directories in
-  `components/`, their texts in `_content/<language>/components/` and their
-  settings in `blyss.config.js` to use them in your website.
+  it in the page or in the overlay. To use them in your website, copy the
+  players' directories in `components/` with `components/_shared/media.js`
+  and `components/shared/`, their texts in
+  `_content/<language>/components/` and their settings in `blyss.config.js`,
+  and give them media of your own or copy the demo's from
+  `static/assets/media/demo/` and `static/assets/img/demo/components/`.
 - **Shared browser files of components**: the build publishes
   `components/shared/` under `/components/shared/`, for the scripts and the
-  stylesheets that several components share, as the players do. It is no
-  component: a component named `shared` stops the build; rename it.
+  stylesheets that several components share, as the players do.
 - **Media in `blyss serve`**: the server sends audio, video, stream and
-  WebVTT files with their content types, and answers a request for a range
+  Webvtt files with their content types, and answers a request for a range
   of a file with that range, so that a browser can seek in a video.
 
 ### Changes
