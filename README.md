@@ -9,7 +9,7 @@ Blyss is a lean, multilingual, local-first static site generator (SSG) for Markd
 It ships with a versatile and dependency-free Node.js server.
 
 **↪︎ Scientific:**
-- Rich texts, charts & diagrams, LaTeX maths, automatic references. [MyST](https://mystmd.org/) directives and more.
+- Rich texts, charts & diagrams, LaTeX maths, MyST directives, automatic references and more.
 
 **↪︎ Creative:**
 - Multimedia player (video, audio, graphics, texts in one single playlist) for visual storytelling.
