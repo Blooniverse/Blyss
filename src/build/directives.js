@@ -5,8 +5,8 @@ import { escapeHtml } from "./html.js";
 import { listOf } from "./settings.js";
 
 // Blyss reads the directives of MyST (https://mystmd.org) for callouts, which MyST calls admonitions, for images,
-// for figures and for formulas. A directive is a block between two fences, lines of at least three backticks or of
-// at least three colons:
+// for figures, for formulas, and for grids and cards. A directive is a block between two fences, lines of at least
+// three backticks or of at least three colons:
 //
 //   ```{figure} /assets/img/harbour.jpg          :::{note} A title
 //   :alt: Boats at a quay                        The text of the callout.
@@ -34,7 +34,14 @@ const myst = {
   image: ["class", "height", "h", "w", "title", "enumerated", "numbered", "enumerator", "number"],
   figure: ["class", "figclass", "height", "h", "w", "figwidth", "kind", "placeholder", "no-subfigures", "no-subfig",
     "no-subfigure", "remove-input", "remove-output", "enumerator", "number"],
-  math: ["class", "enumerator", "number", "typst"]
+  math: ["class", "enumerator", "number", "typst"],
+  // and those of Sphinx Design (https://sphinx-design.readthedocs.io), whose grids and cards MyST takes up
+  grid: ["class", "label", "name", "enumerated", "numbered", "enumerator", "number", "gutter", "margin", "padding", "outline",
+    "reverse", "class-container", "class-row"],
+  "grid-item": ["class", "label", "name", "columns", "margin", "padding", "child-direction", "child-align", "outline"],
+  card: ["class", "label", "name", "enumerated", "numbered", "enumerator", "number", "columns", "margin", "padding", "class-item",
+    "width", "text-align", "img-top", "img-bottom", "img-background", "img-alt", "link-type", "link-alt", "link-new-tab", "shadow",
+    "class-card", "class-header", "class-body", "class-title", "class-footer", "class-img-top", "class-img-bottom"]
 };
 const ignored = new Map();
 
@@ -250,8 +257,59 @@ function contribution(directive, lexer) {
   return { type: "contribution", by, author: author?.trim(), date, word, label: labelOf(directive).label, tokens: blocksOf(lexer, body) };
 }
 
+// A grid lays out the blocks of its text in columns: cards, {card} or {grid-item-card}, and {grid-item}s, each of
+// which holds any text. Its numbers say how many columns, from the narrowest grid to the widest, such as 1 1 2 3; a
+// width without a number of its own takes the one before it, and a grid without numbers has 1 column, then 2. The
+// widths are those of the grid itself, not of the window (see the stylesheet of the website), so that a grid fits a
+// text column and a wider region alike.
+const widths = ["xs", "sm", "md", "lg"];
+
+function grid(directive, lexer) {
+  const { argument, body, file } = directive;
+  assertOptions(directive, [], myst.grid);
+  const numbers = argument ? argument.split(/\s+/) : ["1", "2"];
+  if (numbers.length > widths.length || !numbers.every(number => /^(?:[1-9]|1[0-2])$/.test(number))) {
+    throw refuse(directive, "the columns", argument, 'up to four whole numbers from 1 to 12, such as "1 1 2 3"');
+  }
+  if (!body) throw new BlyssError(`Cannot build ${file}: its {grid} directive has nothing to lay out: write its cards between its fences.`);
+  return { type: "grid", columns: widths.map((width, at) => numbers[Math.min(at, numbers.length - 1)]), tokens: blocksOf(lexer, body) };
+}
+
+function gridItem(directive, lexer) {
+  const { argument, body, file } = directive;
+  assertOptions(directive, [], myst["grid-item"]);
+  if (argument) {
+    throw new BlyssError(`Cannot build ${file}: its {grid-item} directive has ${JSON.stringify(argument)} after its name, ` +
+      "but its text stands on the lines below it.");
+  }
+  return { type: "gridItem", tokens: blocksOf(lexer, body) };
+}
+
+// A card is a box with a title, the text after its name, and a text. As in MyST, its title is no heading, so that it
+// stays out of the headings of a doc. header and footer add a line above and below it, and url, also link, makes the
+// whole card a link: its title is the text of the link, which covers the card (see the stylesheet of the website).
+function card(directive, lexer) {
+  const { name, argument, options, body, file } = directive;
+  assertOptions(directive, ["header", "footer", "url", "link"], myst.card);
+  const { header, footer } = options;
+  const url = options.url ?? options.link;
+  if (!argument && !body) throw new BlyssError(`Cannot build ${file}: its {${name}} directive has neither a title nor a text.`);
+  if (url !== undefined && !url.trim()) throw refuse(directive, "url", url, 'a URL, such as "/en/about/" or "https://example.org"');
+  if (url !== undefined && !argument) {
+    throw new BlyssError(`Cannot build ${file}: its {${name}} directive has a URL but no title, which is the text of its link: ` +
+      `write the title after {${name}}.`);
+  }
+  const part = (type, text) => (text ? [{ type, raw: text, url: type === "cardTitle" ? url?.trim() : undefined, tokens: lexer.inline(text) }] : []);
+  return {
+    type: "card",
+    linked: url !== undefined,
+    tokens: [...part("cardHeader", header), ...part("cardTitle", argument), ...blocksOf(lexer, body), ...part("cardFooter", footer)]
+  };
+}
+
 const handlers = {
-  ...Object.fromEntries(["admonition", ...kinds].map(kind => [kind, admonition])), image: picture, figure: picture, math, contribution
+  ...Object.fromEntries(["admonition", ...kinds].map(kind => [kind, admonition])), image: picture, figure: picture, math, contribution,
+  grid, "grid-item": gridItem, card, "grid-item-card": card
 };
 
 const named = `[ \\t]*\\{[ \\t]*(${Object.keys(handlers).join("|")})[ \\t]*\\}`;
@@ -333,6 +391,28 @@ const renderers = {
     const when = date ? ` <time datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>` : "";
     return `<section class="contribution contribution-${by}"${idOf(label)}>\n<p class="contribution-meta">${who}${when}</p>\n` +
       `${this.parser.parse(token.tokens)}</section>\n`;
+  },
+  // The grid is a container of its own, whose width its columns follow; its custom properties give their numbers.
+  grid({ columns, tokens }) {
+    const numbers = columns.map((number, at) => `--columns-${widths[at]}: ${number}`).join("; ");
+    return `<div class="grid-container">\n<div class="grid" style="${numbers}">\n${this.parser.parse(tokens)}</div>\n</div>\n`;
+  },
+  gridItem({ tokens }) {
+    return `<div class="grid-item">\n${this.parser.parse(tokens)}</div>\n`;
+  },
+  card({ linked, tokens }) {
+    return `<div class="${linked ? "card card-link" : "card"}">\n${this.parser.parse(tokens)}</div>\n`;
+  },
+  cardHeader({ tokens }) {
+    return `<div class="card-header">${this.parser.parseInline(tokens)}</div>\n`;
+  },
+  // A link holds no further link, so that the title of a card that is one shows those of its own as text.
+  cardTitle({ url, tokens }) {
+    const title = url === undefined ? tokens : [{ type: "link", raw: "", href: url, title: null, text: "", tokens: plain(tokens) }];
+    return `<p class="card-title">${this.parser.parseInline(title)}</p>\n`;
+  },
+  cardFooter({ tokens }) {
+    return `<div class="card-footer">${this.parser.parseInline(tokens)}</div>\n`;
   },
   // A block with a label that is no heading, callout, figure or formula, which have ids of their own, stands
   // within an element with that id, which the tokens around it open and close: its own token stays where a page

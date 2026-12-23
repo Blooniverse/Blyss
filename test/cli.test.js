@@ -3019,7 +3019,12 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     `${fence}{r}\nplot(x)\n${fence}`,
     ":::{tab-set}\nTabs.\n:::",
     `${fence}{{componentMermaid}}\ngraph TD\n${fence}`,
-    `::::{note}\n${fence}mermaid\ngraph LR\n${fence}\n::::`
+    `::::{note}\n${fence}mermaid\ngraph LR\n${fence}\n::::`,
+    // Grids of cards: a card with a header and a footer, one that is a link, and an alert in a card of a grid within
+    // a grid.
+    "::::{grid} 1 1 2 3\n:::{card} A *title*\n:header: Above\n:footer: **Below**\nA text.\n:::\n" +
+      ":::{grid-item-card} Github [docs](/docs/)\n:link: https://github.com/Blooniverse/Blyss\nWith [a link](/inner/).\n:::\n::::",
+    "::::::{grid}\n:::::{grid-item}\n::::{grid} 2\n:::{card}\n> [!TIP]\n> In a card.\n:::\n::::\n:::::\n::::::"
   ].join("\n\n")}\n`;
   // Labels and numbers, the images of a figure, callouts that open, a callout without a kind of its own, and the
   // alerts of GitHub.
@@ -3077,8 +3082,10 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     await writeFile(join(site, labelled), labels);
     await writeFile(join(site, "_content", "de", "pages", "labels.md"),
       "---\ntitle: Labels\n---\n\n:::{figure} /assets/img/logo.svg\n:label: logo\nDas Logo.\n:::\n\n> [!TIP]\n> Ein Rat.\n\nSiehe [](#logo).\n");
-    // In a doc, a heading with a label has it as its id, which the heading below it leaves alone.
-    await writeFile(join(site, "_content", "en", "books", firstBook, "labelled.md"), "---\ntitle: Labelled\norder: 9\n---\n\n(setup)=\n## Setup\n\n## Setup\n");
+    // In a doc, a heading with a label has it as its id, which the heading below it leaves alone; the title of a card
+    // is no heading.
+    await writeFile(join(site, "_content", "en", "books", firstBook, "labelled.md"),
+      "---\ntitle: Labelled\norder: 9\n---\n\n(setup)=\n## Setup\n\n## Setup\n\n::::{grid}\n:::{card} Not a heading\nText.\n:::\n::::\n");
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
   });
@@ -3105,6 +3112,22 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     assert.ok(html.includes(`<p>A paragraph.</p>\n${callout("hint", "Hint", "<p>Below a paragraph.</p>\n")}`));
     assert.ok(html.includes(`<li><p>Item</p>\n${callout("tip", "Tip", "<p>In a list.</p>\n")}</li>`));
     assert.ok(html.includes(`<blockquote>\n${callout("tip", "Tip", "<p>Quoted.</p>\n")}</blockquote>`));
+  });
+
+  test("lays out cards and grid items in the columns of a grid, also a grid within a grid, and makes a card with a URL a link", async () => {
+    const html = await page("en/pages/directives/index.html");
+    const grid = (columns, cells) => `<div class="grid-container">\n<div class="grid" style="${columns.map((number, at) =>
+      `--columns-${["xs", "sm", "md", "lg"][at]}: ${number}`).join("; ")}">\n${cells}</div>\n</div>\n`;
+    assert.ok(html.includes(grid([1, 1, 2, 3],
+      '<div class="card">\n<div class="card-header">Above</div>\n<p class="card-title">A <em>title</em></p>\n<p>A text.</p>\n' +
+      '<div class="card-footer"><strong>Below</strong></div>\n</div>\n<div class="card card-link">\n' +
+      '<p class="card-title"><a target=_blank rel=noopener href="https://github.com/Blooniverse/Blyss">Github docs</a></p>\n' +
+      '<p>With <a href="/inner/">a link</a>.</p>\n</div>\n')));
+    assert.ok(html.includes(grid([1, 2, 2, 2],
+      `<div class="grid-item">\n${grid([2, 2, 2, 2], `<div class="card">\n${callout("tip", "Tip", "<p>In a card.</p>\n")}</div>\n`)}</div>\n`)));
+    const doc = await page(`en/books/${firstBook}/labelled/index.html`);
+    assert.ok(doc.includes('<p class="card-title">Not a heading</p>'));
+    assert.ok(!doc.includes(">Not a heading</a>"));
   });
 
   test("shows an image and a figure with their description, width and alignment, and the body of a figure as its caption", async () => {
@@ -3259,12 +3282,13 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
   test("ignores an option that MyST gives a directive but Blyss does not use, and warns of it once for each file, directive and option", async () => {
     const html = await page("en/pages/directives/index.html");
     const myst = [["A note.", ":icon: false\nA note."], ["**Bold title**", ":icon: false\n**Bold title**"],
-      [":alt: A & B", ":alt: A & B\n:height: 2em\n:class: small"], ["align: center\n---", "align: center\nclass:\n  - small\n---"], ["{math}\n\\frac{1}{2}", "{math}\n:typst: 1/2\n\\frac{1}{2}"]]
+      [":alt: A & B", ":alt: A & B\n:height: 2em\n:class: small"], ["align: center\n---", "align: center\nclass:\n  - small\n---"], ["{math}\n\\frac{1}{2}", "{math}\n:typst: 1/2\n\\frac{1}{2}"],
+      ["{grid} 1 1 2 3", "{grid} 1 1 2 3\n:gutter: 2"], [":link: https", ":shadow: md\n:link: https"]]
       .reduce((text, [search, replacement]) => {
         assert.ok(text.includes(search), search);
         return text.replace(search, replacement);
       }, source);
-    const warnings = [["note", "icon"], ["image", "height"], ["image", "class"], ["figure", "class"], ["math", "typst"]]
+    const warnings = [["note", "icon"], ["image", "height"], ["image", "class"], ["figure", "class"], ["math", "typst"], ["grid", "gutter"], ["grid-item-card", "shadow"]]
       .map(([name, option]) => `Its {${name}} directive has the MyST option "${option}", which Blyss ignores.`);
     await writeFile(join(site, file), myst);
     try {
@@ -3280,7 +3304,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     }
   });
 
-  test("refuses an option that it does not know, a value that an option cannot have and a directive that lacks its image or its formula, and keeps the previous output", async () => {
+  test("refuses an option that it does not know, a value that an option cannot have and a directive that lacks its image, its formula or the title of its link, and keeps the previous output", async () => {
     const options = "; a line of text that starts like an option follows an empty line\\.\\n$";
     for (const [search, replacement, message] of [
       ["A note.", ":icon: false\n:iconn: false\nA note.", 'its \\{note\\} directive has the option "iconn", which Blyss does not know\\.\\n' +
@@ -3299,7 +3323,13 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
       ["{math}\n\\frac{1}{2}\n", "{math}\n", "its \\{math\\} directive has no formula\\.\\n$"],
       // A formula without dollar signs is refused without the advice on dollar signs.
       ["\\frac{3}{4}", "\\frac{3", "its formula :::\\{math\\} \\\\frac\\{3 ::: is not valid LaTeX\\.\\n.+\\n$"],
-      ["{math}`a*b*c`", "{math}`\\frac{`", "its formula \\{math\\}`\\\\frac\\{` is not valid LaTeX\\.\\n.+\\n$"]
+      ["{math}`a*b*c`", "{math}`\\frac{`", "its formula \\{math\\}`\\\\frac\\{` is not valid LaTeX\\.\\n.+\\n$"],
+      ["{grid} 1 1 2 3", "{grid} 1 1 2 3 4", 'its \\{grid\\} directive cannot use the columns "1 1 2 3 4", which must be up to four whole numbers ' +
+        'from 1 to 12, such as "1 1 2 3"\\.\\n$'],
+      [":link: https", ":linc: https", 'its \\{grid-item-card\\} directive has the option "linc", which Blyss does not know\\.\\n' +
+        `A \\{grid-item-card\\} directive can have "header", "footer", "url" and "link"${options}`],
+      ["{grid-item-card} Github [docs](/docs/)", "{grid-item-card}", "its \\{grid-item-card\\} directive has a URL but no title, " +
+        "which is the text of its link: write the title after \\{grid-item-card\\}\\.\\n$"]
     ]) {
       assert.ok(source.includes(search), search);
       await writeFile(join(site, file), source.replace(search, replacement));

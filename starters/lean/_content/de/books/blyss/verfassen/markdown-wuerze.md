@@ -1,11 +1,11 @@
 ---
 title: Markdown-Würze
-description: Wie Sie Aufgabenlisten, Hinweisboxen und hervorgehobenen Code sowie Formeln, Abbildungen, Diagramme und Fußnoten in Markdown schreiben.
+description: Wie Sie Aufgabenlisten, Hinweisboxen und hervorgehobenen Code sowie Formeln, Abbildungen, Karten, Diagramme und Fußnoten in Markdown schreiben.
 order: 4
 translationKey: blyss-markdown-spice
 ---
 
-Über reines Markdown hinaus rendert Blyss Aufgabenlisten, Hinweisboxen und hervorgehobenen Code sowie Formeln, Abbildungen, Diagramme und Fußnoten.
+Über reines Markdown hinaus rendert Blyss Aufgabenlisten, Hinweisboxen und hervorgehobenen Code sowie Formeln, Abbildungen, Karten, Diagramme und Fußnoten.
 
 
 
@@ -205,6 +205,56 @@ Zwei Bilder der Galerie.
 
 
 
+## Raster und Karten
+
+Wie in [Myst](https://mystmd.org/guide/dropdowns-cards-and-tabs#grids) ordnen zwei [Direktiven](#direktiven) einen Text in Kästen und Spalten an:
+
+- `{grid}` setzt die Blöcke in seinem Inhalt in Spalten. Sein Argument gibt ihre Zahl an, vom schmalsten Raster bis zum breitesten, als bis zu vier ganze Zahlen von 1 bis 12, etwa `1 1 2 3`. Eine fehlende Zahl wiederholt die vorige; ohne sie hat ein Raster eine Spalte und zwei, sobald es breit genug ist. Die Spalten folgen der Breite des Rasters, nicht der des Fensters, sodass ein Raster in den Text einer Seite ebenso passt wie in die volle Breite des Heros.
+- `{card}` ist ein Kasten mit einem Titel, seinem Argument, und einem Text, seinem Inhalt. Der Titel ist keine Überschrift und erscheint daher in keiner Liste "Auf dieser Seite".
+
+````markdown
+::::{grid} 1 1 3
+:::{card} Schreiben
+Schlichtes Markdown, ein Verzeichnis pro Sprache.
+:::
+
+:::{card} Prüfen
+:footer: `blyss check`
+Jede Datei, bevor sie online geht.
+:::
+
+:::{card} Veröffentlichen
+:link: /de/books/blyss/bereitstellung/
+Statische Dateien für jeden Webserver.
+:::
+::::
+````
+
+::::{grid} 1 1 3
+:::{card} Schreiben
+Schlichtes Markdown, ein Verzeichnis pro Sprache.
+:::
+
+:::{card} Prüfen
+:footer: `blyss check`
+Jede Datei, bevor sie online geht.
+:::
+
+:::{card} Veröffentlichen
+:link: /de/books/blyss/bereitstellung/
+Statische Dateien für jeden Webserver.
+:::
+::::
+
+Eine Karte hat diese Optionen:
+
+- `header` und `footer`: eine Zeile über dem Titel und eine unter dem Text.
+- `url` oder, wie in Sphinx Design, `link`: Sie machen die ganze Karte zu einem Link auf diese URL, mit dem Titel als Linktext. Eine Karte mit URL braucht deshalb einen Titel, und Links in diesem Titel erscheinen als Text.
+
+Die Begrenzung eines Rasters ist länger als die seiner Karten, damit es sie enthält. `{grid-item}` enthält alles andere in einer Spalte, etwa ein Bild oder ein Raster mit einer noch längeren Begrenzung, und `{grid-item-card}` ist ein anderer Name für `{card}`.
+
+
+
 ## Diagramme
 
 Ein Codeblock in der Sprache einer Diagramm-Komponente zeigt statt seines Codes das Diagramm. Der Browser zeichnet es, sobald es in die Nähe des Fensters kommt, mit einer Bibliothek, die er dann lädt; bis dahin und ohne Javascript ist der Code zu sehen.
@@ -329,13 +379,13 @@ In diesem interaktiven Beispiel zum Wetter in Seattle wird eine CSV-Datei gelade
 
 ## Direktiven
 
-Hinweisboxen, `{image}`, `{figure}` und `{math}` sind Direktiven von [Myst](https://mystmd.org/guide/syntax-overview), und mit Blyss' eigenem [`{contribution}`](/de/books/blyss/agentisches-co-authoring/#wechsel-von-mensch-und-agent) die einzigen, die Blyss liest. Sie haben dieselbe Form:
+Hinweisboxen, `{image}`, `{figure}`, `{math}` sowie die [Raster und Karten](#raster-und-karten) sind Direktiven von [Myst](https://mystmd.org/guide/syntax-overview), und mit Blyss' eigenem [`{contribution}`](/de/books/blyss/agentisches-co-authoring/#wechsel-von-mensch-und-agent) die einzigen, die Blyss liest. Sie haben dieselbe Form:
 
 - **Name**: Die öffnende Zeile nennt die Direktive in geschweiften Klammern. Der Text hinter dem Namen ist ihr *Argument*, etwa ein Titel oder eine URL.
 - **Begrenzung**: Eine Direktive steht zwischen zwei Zeilen aus mindestens drei Backticks oder aus mindestens drei Doppelpunkten; beides bedeutet dasselbe. Doppelpunkte eignen sich für einen Inhalt aus Markdown, etwa den einer Hinweisbox: Andere Werkzeuge wie Github zeigen ihn dann als Text statt als Code. Backticks eignen sich für eine Formel.
 - **Verschachtelung**: Die schließende Zeile ist mindestens so lang wie die öffnende. Eine Direktive enthält deshalb eine Direktive oder einen Codeblock mit kürzerer Begrenzung oder mit der anderen Art von Begrenzung.
 - **Optionen**: Sie folgen unmittelbar auf die öffnende Zeile, als Zeilen der Form `:key: value` oder, wie im Block einer Komponente, als Zeilen der Form `key: value` zwischen zwei Zeilen aus `---`. Eine Textzeile, die wie eine Option beginnt, folgt auf eine Leerzeile.
-- **Strenge**: Eine Option, die Myst kennt, Blyss aber nicht nutzt, etwa `icon` einer Hinweisbox oder `height` eines Bildes, ändert nichts; der Build und `blyss check` warnen davor, damit für Myst geschriebene Texte unverändert bauen. Jede andere Option, etwa eine falsch geschriebene, stoppt den Build mit einer Meldung, die die Datei nennt. Dasselbe gilt für ein Bild ohne URL und für ein ungültiges `width` oder `align`.
+- **Strenge**: Eine Option, die Myst kennt, Blyss aber nicht nutzt, etwa `icon` einer Hinweisbox oder `height` eines Bildes, ändert nichts; der Build und `blyss check` warnen davor, damit für Myst geschriebene Texte unverändert bauen. Jede andere Option, etwa eine falsch geschriebene, stoppt den Build mit einer Meldung, die die Datei nennt. Dasselbe gilt für ein Bild ohne URL, für ein ungültiges `width` oder `align`, für ungültige Spalten eines Rasters und für eine Karte mit URL, aber ohne Titel.
 - **Andere Namen**: Eine Begrenzung mit einem anderen Namen in geschweiften Klammern bleibt, was sie in Markdown ist: ein Codeblock zwischen Backticks und Text zwischen Doppelpunkten.
 
 Direktiven funktionieren in jedem Markdown-Text, auch in einer Liste, einem Zitat oder einer anderen Direktive. In einer Direktive bleibt, wie in einer Liste, ein Diagramm oder der [Block einer Komponente](/de/books/blyss/komponenten/#blöcke-pro-verwendung), den doppelte geschweifte Klammern benennen, Code.

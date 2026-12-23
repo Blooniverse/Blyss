@@ -81,6 +81,11 @@
   commands as a code block.
 - **Polling**: `blyss serve --watch --poll`, or `BLYSS_POLL=1`, rebuilds in
   a container whose host saves changes that no watcher in it is told of.
+- **Grids and cards**: the Myst directives `{grid}` and `{card}` lay out
+  boxes with a title and a text in columns, as in `::::{grid} 1 1 3` around
+  `:::{card} Title` blocks; the numbers follow the width of the grid, and
+  `:link:` makes a whole card a link. To style them, copy the starter's
+  rules from `.grid-container` to `.card-link` of `main.css`.
 
 ### Changes
 
