@@ -24,7 +24,7 @@ Die Inhaltsvorlagen kennen diese Platzhalter:
 - `{{title}}` und `{{description}}`: Titel und Beschreibung der Seite.
 - `{{slogan}}`: ihr `slogan` oder, ohne ihn, ihre Beschreibung; `home.html` zeigt ihn unter dem Titel.
 - `{{dateBlock}}`: ihr `datePublished`, falls vorhanden.
-- `{{author}}`: die Namen in `author` eines Beitrags, falls vorhanden.
+- `{{author}}`: die Namen in `author` eines Beitrags, falls vorhanden, als `<p class="author">`; das Stylesheet des Starters setzt sie neben das Datum.
 - `{{tags}}`: die Schlagwörter eines Beitrags.
 - `{{content}}`: ihr Text; in `list.html` die Liste, die Blyss erzeugt.
 - `{{basePath}}`: der Pfad einer Website [unterhalb eines Pfads](/de/books/blyss/bereitstellung/#unterhalb-eines-pfads), sonst leer.

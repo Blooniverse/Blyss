@@ -1516,8 +1516,8 @@ describe("a site with several tagged posts", () => {
     assert.deepEqual(await authorOf("en/posts/newest"), [{ "@id": "https://example.com/#publisher" }, { "@type": "Person", name: "Ada Lovelace" }]);
     // A text is a single name, even with a comma, and so is an item of a list in quotes.
     assert.deepEqual(await authorOf("de/posts/dollar"), { "@type": "Person", name: "Doe, Jane" });
-    assert.ok((await page("en/posts/older")).includes('<p>Written by <span class="author">Ada Lovelace, Grace &lt;Hopper&gt;, &amp; &quot;Co&quot;, and O&#39;Connor, Jane</span></p>'));
-    assert.ok((await page("de/posts/dollar")).includes('<p>Verfasst von <span class="author">Doe, Jane</span></p>'));
+    assert.ok((await page("en/posts/older")).includes('<p class="author">Ada Lovelace, Grace &lt;Hopper&gt;, &amp; &quot;Co&quot;, and O&#39;Connor, Jane</p>'));
+    assert.ok((await page("de/posts/dollar")).includes('<p class="author">Doe, Jane</p>'));
     assert.doesNotMatch(await page("en/posts/oldest"), /class="author"/);
     const feed = await readFile(join(site, "public", "en", "feed.xml"), "utf8");
     assert.ok(feed.includes('xmlns:dc="http://purl.org/dc/elements/1.1/"'));

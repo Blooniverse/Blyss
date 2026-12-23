@@ -46,7 +46,6 @@ export default {
           posts: "Posts",
           tags: "Tags",
           tag: "Tag",
-          writtenBy: "Written by", // before the authors of a post
           page: "Page",
           pagination: "Pagination",
           newerPosts: "Newer posts",
@@ -99,7 +98,6 @@ export default {
           posts: "Beiträge",
           tags: "Schlagwörter",
           tag: "Schlagwort",
-          writtenBy: "Verfasst von",
           page: "Seite",
           pagination: "Seitennavigation",
           newerPosts: "Neuere Beiträge",

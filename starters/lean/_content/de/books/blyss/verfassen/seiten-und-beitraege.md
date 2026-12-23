@@ -71,7 +71,7 @@ Um einen Entwurf zu veröffentlichen, entfernen Sie das Feld oder setzen es auf 
 
 Beiträge können Tags als `tags: [Blyss, Markdown]`, `tags: Blyss, Markdown` oder YAML-Liste erhalten.
 
-Ein Beitrag kann in `author` nennen, wer ihn verfasst hat: einen Namen wie in `author: Ada Lovelace` oder mehrere wie in `author: [Ada Lovelace, Grace Hopper]` oder als YAML-Liste. Ein Name darf ein Komma enthalten, wie in `author: "Doe, Jane"`, da nur eine Liste mehrere Namen nennt. Der Beitrag zeigt sie unter seinem Datum nach dem Label `writtenBy`, sein JSON-LD nennt jeden als `Person` und seine RSS-Feeds als `dc:creator`. Ohne `author` hat der Publisher der Website den Beitrag verfasst; ein Name, der `site.publisher.name` entspricht, ist ebenfalls der Publisher.
+Ein Beitrag kann in `author` nennen, wer ihn verfasst hat: einen Namen wie in `author: Ada Lovelace` oder mehrere wie in `author: [Ada Lovelace, Grace Hopper]` oder als YAML-Liste. Ein Name darf ein Komma enthalten, wie in `author: "Doe, Jane"`, da nur eine Liste mehrere Namen nennt. Der Beitrag zeigt sie neben seinem Datum, wie in `2026-12-19 | Ada Lovelace`, sein JSON-LD nennt jeden als `Person` und seine RSS-Feeds als `dc:creator`. Ohne `author` hat der Publisher der Website den Beitrag verfasst; ein Name, der `site.publisher.name` entspricht, ist ebenfalls der Publisher.
 
 Blyss listet die Beiträge von selbst auf:
 

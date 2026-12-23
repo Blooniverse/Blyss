@@ -9,7 +9,6 @@ const defaultLabels = {
   posts: "Posts",
   tags: "Tags",
   tag: "Tag",
-  writtenBy: "Written by", // before the authors of a post
   page: "Page",
   pagination: "Pagination",
   newerPosts: "Newer posts",

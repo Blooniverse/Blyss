@@ -149,7 +149,7 @@ function renderTags(record) {
 function renderAuthors(record) {
   if (!record.authors?.length) return "";
   const names = new Intl.ListFormat(record.languageConfig.locale, { type: "conjunction" }).format(record.authors);
-  return `    <p>${escapeHtml(record.languageConfig.labels.writtenBy)} <span class="author">${escapeHtml(names)}</span></p>`;
+  return `    <p class="author">${escapeHtml(names)}</p>`;
 }
 
 // file names the record's Markdown file in errors, and templateFile the file of a template, such as

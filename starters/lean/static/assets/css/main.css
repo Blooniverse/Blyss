@@ -171,7 +171,11 @@ table { display: block; width: max-content; max-width: 100%; overflow-x: auto; b
 tr:nth-child(even) { background: var(--table-shade); }
 time { color: var(--color202grey); }
 :is(article, body[data-kind="list"] main) > header { margin-bottom: 1rem; }
-article > header p { margin: 0; font-size: .9rem; }
+/* body[data-kind] outweighs the class in :is(p, …, .admonition) above, so the lines below the title stay tight. */
+body[data-kind] article > header p { margin: 0; font-size: .9rem; }
+/* The date and the authors of a post share a line: 2026-12-19 | Ada Lovelace. */
+article > header p:has(> time):has(+ .author), article > header p:has(> time) + .author { display: inline-block; }
+article > header p:has(> time) + .author::before { content: "| "; content: "| " / ""; color: var(--color202grey); }
 .copy-markdown { margin-top: .75rem; font-size: .8rem; }
 .copy-markdown button { padding: .3em .65em; border: 1px solid var(--color202); border-radius: 4px; color: var(--color202); background: white; font: inherit; cursor: pointer; }
 .copy-markdown button:disabled { opacity: .65; cursor: not-allowed; }
