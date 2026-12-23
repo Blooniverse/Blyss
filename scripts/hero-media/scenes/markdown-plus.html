@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zxx">
+<meta charset="utf-8">
+<title>Scene: Markdown++</title>
+<style>body { margin: 0; }</style>
+<script type="module">
+// One web page in a browser, rich with what Blyss makes of Markdown: a diagram, a chart, a formula, a code block, a
+// callout and a media player. An image, still.
+import { LIT, add, backdrop, bar, blyssGradient, circle, colour, label, linearGradient, radialGradient, rect, shadowFilter, stage, windowDots } from "./kit.js";
+
+const TILE = { width: 288, height: 162, gap: 24 }; // a tile has the 16:9 of a video
+const PAD = 40;
+const FRAME = { x: 144, y: 60, width: 3 * TILE.width + 2 * TILE.gap + 2 * PAD, height: 600 };
+const BAR = 56;
+const LEFT = FRAME.x + PAD;
+const HEAD = FRAME.y + BAR;
+const DIVIDER = HEAD + 60;
+const TILES_TOP = FRAME.y + FRAME.height - PAD - 2 * TILE.height - TILE.gap;
+
+const { svg, defs } = stage();
+backdrop(svg, defs);
+shadowFilter(defs, "shadow", { y: 22, blur: 26, opacity: .3 });
+blyssGradient(defs, "logo", [LEFT, HEAD + 16, 28, 28], LIT);
+linearGradient(defs, "area", [[0, colour.amber, .45], [1, colour.amber, 0]], { x1: 0, y1: 0, x2: 0, y2: 1 });
+radialGradient(defs, "screen", [[0, "#1d4660"], [1, colour.navy]], { cx: .5, cy: .42, r: .7 });
+
+const roundedTop = ({ x, y, width }, height, radius) =>
+  `M${x} ${y + height}V${y + radius}a${radius} ${radius} 0 0 1 ${radius} -${radius}h${width - 2 * radius}a${radius} ${radius} 0 0 1 ${radius} ${radius}V${y + height}z`;
+
+// The browser and the head of the page.
+rect(svg, FRAME.x, FRAME.y, FRAME.width, FRAME.height, 24, colour.white, { filter: "url(#shadow)" });
+add(svg, "path", { d: roundedTop(FRAME, BAR, 24), fill: colour.paper });
+windowDots(svg, FRAME.x + 32, FRAME.y + BAR / 2, 8, 26);
+bar(svg, FRAME.x + 124, FRAME.y + 12, 400, 32, colour.white, { stroke: colour.edge, "stroke-width": 2 });
+bar(svg, FRAME.x + 146, FRAME.y + 23, 160, 10, colour.line);
+
+rect(svg, LEFT, HEAD + 16, 28, 28, 9, "url(#logo)");
+bar(svg, LEFT + 42, HEAD + 24, 88, 12, colour.deepBlue);
+let pillX = FRAME.x + FRAME.width - PAD;
+[64, 58, 76].forEach((width, index) => {
+  pillX -= width;
+  bar(svg, pillX, HEAD + 19, width, 22, index === 2 ? colour.deepBlue : colour.edge);
+  pillX -= 12;
+});
+rect(svg, FRAME.x, DIVIDER, FRAME.width, 2, 0, colour.edge);
+bar(svg, LEFT, DIVIDER + 20, 400, 28, colour.deepBlue);
+bar(svg, LEFT, DIVIDER + 60, 264, 12, colour.lineStrong);
+
+const tile = (column, row) => ({ x: LEFT + column * (TILE.width + TILE.gap), y: TILES_TOP + row * (TILE.height + TILE.gap) });
+const MIDDLE = TILE.height / 2;
+
+// A diagram: one node that leads to two.
+{
+  const { x, y } = tile(0, 0);
+  rect(svg, x, y, TILE.width, TILE.height, 16, colour.paper);
+  const node = (nx, cy, fill, stroke, line) => {
+    rect(svg, nx, cy - 23, 84, 46, 12, fill, stroke ? { stroke, "stroke-width": 3 } : {});
+    bar(svg, nx + 20, cy - 4, 44, 8, line);
+  };
+  const arrows = add(svg, "g", { fill: "none", stroke: colour.deepBlue, "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round" });
+  const [fromX, toX, elbow, radius] = [x + 104, x + 172, x + 132, 12];
+  for (const direction of [-1, 1]) {
+    const toY = y + MIDDLE + direction * 40;
+    const sweep = direction < 0 ? [1, 0] : [0, 1];
+    add(arrows, "path", {
+      d: `M${fromX} ${y + MIDDLE}H${elbow - radius}a${radius} ${radius} 0 0 ${sweep[0]} ${radius} ${direction * radius}` +
+        `V${toY - direction * radius}a${radius} ${radius} 0 0 ${sweep[1]} ${radius} ${direction * radius}H${toX - 8}`,
+    });
+    add(svg, "path", { d: `M${toX} ${toY}l-12-8v16z`, fill: colour.deepBlue, stroke: colour.deepBlue, "stroke-width": 3, "stroke-linejoin": "round" });
+  }
+  node(x + 20, y + MIDDLE, colour.deepBlue, null, colour.lightBlue);
+  node(x + 184, y + MIDDLE - 40, "#dcf7f1", colour.teal, "#3aa892");
+  node(x + 184, y + MIDDLE + 40, "#feeae3", colour.peach, "#d9826a");
+}
+
+// A chart: an area under a line, with its newest point marked.
+{
+  const { x, y } = tile(1, 0);
+  rect(svg, x, y, TILE.width, TILE.height, 16, colour.paper);
+  const base = y + TILE.height - 28;
+  for (const level of [0, 1, 2]) rect(svg, x + 24, base - level * 44, TILE.width - 48, 2, 0, colour.edge);
+  const values = [.26, .5, .38, .72, .6, .94];
+  const points = values.map((value, index) => [x + 32 + index * 44.8, base + 1 - value * 100]);
+  // A Catmull-Rom spline through the points, as cubic Béziers.
+  let line = `M${points[0].join(" ")}`;
+  for (let index = 0; index < points.length - 1; index++) {
+    const [p0, p1, p2, p3] = [points[index - 1] ?? points[index], points[index], points[index + 1], points[index + 2] ?? points[index + 1]];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    line += `C${[...c1, ...c2, ...p2].map(Math.round).join(" ")}`;
+  }
+  add(svg, "path", { d: `${line}V${base}H${points[0][0]}z`, fill: "url(#area)" });
+  add(svg, "path", { d: line, fill: "none", stroke: colour.amber, "stroke-width": 6, "stroke-linecap": "round" });
+  const last = points.at(-1);
+  circle(svg, last[0], last[1], 10, colour.amber, { stroke: colour.white, "stroke-width": 4 });
+}
+
+// A formula: Euler's identity.
+{
+  const { x, y } = tile(2, 0);
+  rect(svg, x, y, TILE.width, TILE.height, 16, "#f2eefe");
+  const baseline = y + MIDDLE + 22;
+  const maths = (text, centre, size, style = null, lift = 0) =>
+    label(svg, text, { x: x + centre, y: baseline - lift, size, font: "math", style, anchor: "middle", fill: colour.deepBlue });
+  maths("e", 44, 64, "italic");
+  maths("iπ", 74, 34, "italic", 30);
+  maths("+", 120, 54);
+  maths("1", 160, 60);
+  maths("=", 200, 54);
+  maths("0", 243, 60);
+}
+
+// A code block, with its syntax in colour.
+{
+  const { x, y } = tile(0, 1);
+  rect(svg, x, y, TILE.width, TILE.height, 16, colour.ink);
+  const lines = [
+    [0, [[colour.lavender, 50], [colour.lightBlue, 88]]],
+    [1, [[colour.teal, 60], ["#e3eef5", 68]]],
+    [1, [[colour.peach, 42], [colour.amber, 80]]],
+    [2, [[colour.lightBlue, 72]]],
+    [0, [[colour.lavender, 28]]],
+  ];
+  lines.forEach(([depth, tokens], index) => {
+    const lineY = y + 31 + index * 25;
+    label(svg, String(index + 1), { x: x + 34, y: lineY + 6, size: 18, anchor: "end", fill: colour.inkMuted });
+    let tokenX = x + 52 + depth * 24;
+    for (const [fill, width] of tokens) {
+      bar(svg, tokenX, lineY - 6, width, 12, fill);
+      tokenX += width + 10;
+    }
+  });
+}
+
+// A callout: a note with a coloured border and an icon.
+{
+  const { x, y } = tile(1, 1);
+  add(add(defs, "clipPath", { id: "callout" }), "rect", { x, y, width: TILE.width, height: TILE.height, rx: 16 });
+  const callout = add(svg, "g", { "clip-path": "url(#callout)" });
+  rect(callout, x, y, TILE.width, TILE.height, 0, "#fef5e2");
+  rect(callout, x, y, 8, TILE.height, 0, colour.amber);
+  circle(svg, x + 48, y + 44, 20, colour.amber);
+  rect(svg, x + 45, y + 31, 6, 17, 3, colour.white);
+  circle(svg, x + 48, y + 55, 3.5, colour.white);
+  bar(svg, x + 82, y + 37, 132, 14, "#8a5a00");
+  [224, 236, 160].forEach((width, index) => bar(svg, x + 30, y + 82 + index * 23, width, 11, "#e9c98c"));
+}
+
+// A media player: a 16:9 picture, a play button and the progress.
+{
+  const { x, y } = tile(2, 1);
+  rect(svg, x, y, TILE.width, TILE.height, 16, "url(#screen)");
+  const [cx, cy] = [x + TILE.width / 2, y + 70];
+  circle(svg, cx, cy, 30, colour.white);
+  add(svg, "path", { d: `M${cx - 8} ${cy - 15}v30l25-15z`, fill: colour.deepBlue, stroke: colour.deepBlue, "stroke-width": 4, "stroke-linejoin": "round" });
+  bar(svg, x + 24, y + 128, TILE.width - 48, 8, colour.white, { opacity: .3 });
+  bar(svg, x + 24, y + 128, 104, 8, colour.amber);
+  circle(svg, x + 128, y + 132, 9, colour.white);
+}
+
+window.render = () => {};
+window.timing = { still: 0 };
+</script>
