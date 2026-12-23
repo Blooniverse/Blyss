@@ -272,6 +272,7 @@ export default {
       shuffle: false, // whether the items play in a random order, which the shuffle button changes
       imageDuration: "6s", // the time an image shows
       textDuration: "10s", // the time a text shows
+      textStyle: "plain", // or "statement": a text centred, in letters that grow with the screen, on the theme's gradient
       libraryHls: "https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.mjs",
       libraryDash: "https://cdn.jsdelivr.net/npm/dashjs@5.3.0/dist/modern/esm/dash.mediaplayer.min.js"
     },

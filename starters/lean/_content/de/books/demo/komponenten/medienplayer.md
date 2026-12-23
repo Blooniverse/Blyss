@@ -47,6 +47,7 @@ imageDuration: 4s
 - Verlinken Sie pro Sprache eine Webvtt-Datei als Untertitel, deren Name auf ihre Sprache endet, etwa `dawn.de.vtt`.
 - Setzen Sie mit `imageDuration` und `textDuration` die Zeit, die ein Bild und ein Text zu sehen sind, etwa `4s`.
 - Setzen Sie `shuffle: true` für eine zufällige Reihenfolge und `repeat` für den Anfang; Besuchende ändern beides mit den Schaltflächen.
+- Setzen Sie `textStyle: statement`, um die Texte als Aussagen zu zeigen: zentriert, in Buchstaben, die mit dem Bildschirm wachsen, auf dem Farbverlauf des Themes.
 
 ## Mehr erfahren
 

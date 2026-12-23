@@ -47,6 +47,7 @@ imageDuration: 4s
 - Link a Webvtt file per language as subtitles, the name of each ending in its language, such as `dawn.de.vtt`.
 - Set `imageDuration` and `textDuration` for the time an image and a text show, such as `4s`.
 - Set `shuffle: true` for a random order and `repeat` for the start; visitors change both with the buttons.
+- Set `textStyle: statement` to show the texts as statements: centred, in letters that grow with the screen, on the theme's gradient.
 
 ## Learn more
 

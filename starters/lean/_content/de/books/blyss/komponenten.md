@@ -211,6 +211,7 @@ Diese Einstellungen gelten im Block für einen Player und in `blyss.config.js` f
 | `autoplayNext` | ob das nächste Element spielt, sobald eines endet |
 | `shuffle` | ob der Medienplayer seine Elemente in zufälliger Reihenfolge spielt |
 | `imageDuration`, `textDuration` | wie lange der Medienplayer ein Bild oder einen Text zeigt, etwa `6s` |
+| `textStyle` | `plain`, der Standard, oder `statement`: Der Medienplayer zeigt einen Text zentriert, in Buchstaben, die mit dem Bildschirm wachsen, auf dem Farbverlauf des Themes |
 | `libraryHls`, `libraryDash` | die URLs von hls.js und dash.js |
 
 Mit `width: auto` füllt ein Player seinen Platz in der Seite, und sein Overlay passt sich dem Fenster an. Besuchende schließen das Overlay mit seiner Schaltfläche oder Esc, was den Player anhält. Liegt der Fokus im Medienplayer, spielt die Leertaste oder `k` ab und hält an, die Pfeiltasten nach links und rechts springen fünf Sekunden zurück und vor, die nach oben und unten ändern die Lautstärke, `m` schaltet stumm, `f` zeigt Vollbild, `c` die Untertitel, und `n` und `p` springen zum nächsten und vorigen Element.

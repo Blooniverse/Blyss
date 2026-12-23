@@ -52,3 +52,10 @@ test("names the type of each item before its title in the media player's playlis
   assert.doesNotMatch(videoPlayer({ ...values, content: '<ul>\n<li><a href="/dawn.mp4">Dawn</a></li>\n</ul>', frontMatter }).playlist,
     /class="type"/);
 });
+
+test("shows the media player's texts plain or as statements, and refuses any other text style", () => {
+  const values = { settings: {}, content: "<ul>\n<li>A text</li>\n</ul>", frontMatter: {}, escapeHtml, refuse: options.refuse };
+  assert.equal(mediaPlayer(values).textStyle, "plain");
+  assert.equal(mediaPlayer({ ...values, settings: { textStyle: "statement" } }).textStyle, "statement");
+  assert.throws(() => mediaPlayer({ ...values, settings: { textStyle: "bold" } }), /^Error: textStyle: bold is not "plain" or "statement"$/);
+});

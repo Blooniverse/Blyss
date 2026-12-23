@@ -211,6 +211,7 @@ These settings apply to one player in its block and to all of them in `blyss.con
 | `autoplayNext` | whether the next item plays once one has ended |
 | `shuffle` | whether the media player plays its items in random order |
 | `imageDuration`, `textDuration` | how long the media player shows an image or a text, such as `6s` |
+| `textStyle` | `plain`, the default, or `statement`: the media player shows a text centred, in letters that grow with the screen, on the theme's gradient |
 | `libraryHls`, `libraryDash` | the URLs of hls.js and dash.js |
 
 With `width: auto`, a player fills its place in the page and its overlay suits the window. Visitors close the overlay with its button or Esc, which pauses the player. While the focus is in the media player, space or `k` plays and pauses, the left and right arrow keys go back and forward five seconds, the up and down arrow keys change the volume, and `m` mutes, `f` shows full screen, `c` the subtitles, and `n` and `p` skip to the next and the previous item.

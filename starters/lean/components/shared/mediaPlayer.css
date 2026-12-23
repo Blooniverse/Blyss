@@ -98,13 +98,15 @@
 .media-player .playlist .track { display: block; font-size: .85em; }
 
 /* The media player shows its playlist in smaller letters, with thumbnails of the posters and the images, and the type
-   of each item before its title. Its items share the columns of the list, so that their titles line up. */
+   of each item before its title. Its items share the columns of the list, so that their titles line up, at their
+   start also in centred text. */
 component-media-player:defined .playlist {
   display: grid;
   grid-template-columns: auto auto 1fr;
   gap: .25rem .75rem;
   padding: 0;
   font-size: .7em;
+  text-align: start;
   list-style: none;
 }
 component-media-player:defined .playlist li {
@@ -124,6 +126,24 @@ component-media-player:defined .playlist .poster { display: block; grid-column: 
 /* Its seek bar takes a row of its own, above the buttons. */
 component-media-player.media-player [data-action="seek"] { flex-basis: 100%; order: -1; }
 component-media-player:focus { outline: none; }
+
+/* textStyle "statement" shows a text centred, in letters that grow with the screen, on the gradient of the theme:
+   amber to light blue, with a contrast of at least 6 to 1 for the text and its bold parts. */
+component-media-player[data-text-style="statement"] .screen { container-type: size; }
+component-media-player[data-text-style="statement"] .screen > .text {
+  align-content: center;
+  align-content: safe center; /* a text taller than the screen starts at its top, where a browser can */
+  padding: 5cqb 8cqi;
+  background: linear-gradient(15deg, hsla(40, 90%, 84%, 1), hsla(202, 80%, 86%, 1));
+  color: hsla(202, 50%, 10%, 1);
+  font-size: clamp(.9rem, min(3.6cqi, 6.6cqb), 3rem);
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+component-media-player[data-text-style="statement"] .screen > .text strong { color: var(--color202); }
+component-media-player[data-text-style="statement"] .screen > .text > * { margin-block: 0 .4em; }
+component-media-player[data-text-style="statement"] .screen > .text > :last-child { margin-bottom: 0; }
 
 /* In the mode modal, a button opens the player in an overlay: a card with the first poster of the playlist, or a
    round button without one. The overlay is as wide as width asks, and its screen as high as height asks, as far as
