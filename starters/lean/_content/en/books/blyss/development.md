@@ -20,16 +20,16 @@ With Node.js 24 or newer:
 ```bash
 npm ci
 npm run build
-npm start
+npm run start
 npm run dev
-npm test
+npm run test
 ```
 
 - `npm ci` installs the engine's dependencies, as `package-lock.json` names them, and creates no website.
 - `npm run build` renders the starter into `public/`, which Git ignores.
-- `npm start` serves this output, on port 3000 by default.
+- `npm run start` serves this output, on port 3000 by default.
 - `npm run dev` builds with the drafts, serves the output and rebuilds and reloads on each change.
-- `npm test` builds it anew, then runs the tests.
+- `npm run test` builds it anew, then runs the tests.
 
 `public/` is generated: never edit it by hand.
 

@@ -284,7 +284,7 @@ describe("blyss init <new-directory>", () => {
 
   test("prints the destination and next steps", () => {
     assert.equal(result.stdout, `Created a lean Blyss website in ${site}.\n\nNext steps:\n` +
-      `  cd ${join("new", "site")}\n  npm install\n  npm run build\n  npm start\n`);
+      `  cd ${join("new", "site")}\n  npm install\n  npm run build\n  npm run start\n`);
   });
 
   test("greets a terminal with a banner above that message", { skip: noTerminal && "needs script of util-linux" }, async () => {
@@ -331,7 +331,7 @@ describe("blyss init", () => {
     const result = run(["init"], site);
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stdout, `Created a lean Blyss website in ${site}.\n\nNext steps:\n` +
-      "  npm install\n  npm run build\n  npm start\n");
+      "  npm install\n  npm run build\n  npm run start\n");
     assert.deepEqual(await listFiles(site), await starterFiles());
   });
 

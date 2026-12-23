@@ -63,7 +63,7 @@ Der Build lässt einen Entwurf aus, als gäbe es seine Datei nicht. Ein Entwurf:
 
 Einen Entwurf, den Blyss auslässt, prüft es auch nicht: Ein Fehler in seinem Front Matter, etwa ein Datum, das noch keines ist, zeigt sich erst, wenn der Entwurf erstellt wird.
 
-`npm run build:drafts` erstellt die Website mit ihren Entwürfen, zum Ansehen mit `npm start`. Der Build kennzeichnet jeden Entwurf, den er erstellt, und nennt jeden, den er auslässt. Führen Sie vor dem Veröffentlichen von `public/` wieder `npm run build` aus.
+`npm run build:drafts` erstellt die Website mit ihren Entwürfen, zum Ansehen mit `npm run start`. Der Build kennzeichnet jeden Entwurf, den er erstellt, und nennt jeden, den er auslässt. Führen Sie vor dem Veröffentlichen von `public/` wieder `npm run build` aus.
 
 Um einen Entwurf zu veröffentlichen, entfernen Sie das Feld oder setzen es auf `false`. Jeder andere Wert stoppt den Build, damit keine Seite erscheint, die ihre Autorin oder ihr Autor für einen Entwurf hält. Nur Seiten, Beiträge und Dokumente können Entwürfe sein, nicht Fragmente oder die Texte der Komponenten.
 

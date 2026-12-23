@@ -7,7 +7,7 @@ A bilingual website generated with [Blyss](https://github.com/Blooniverse/Blyss)
 ```bash
 npm install     # install Blyss
 npm run build   # generate public/
-npm start       # serve http://localhost:3000
+npm run start   # serve http://localhost:3000
 npm run dev     # serve with the drafts, rebuild and reload on each change
 npm run check   # check everything, the drafts included, without writing
 npx blyss new post "A title"   # create a draft

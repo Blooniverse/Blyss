@@ -14,7 +14,7 @@ npx @blooniverse/blyss@latest init meine-website
 cd meine-website
 npm install
 npm run build
-npm start
+npm run start
 ```
 
 Mit `@latest` lädt `npx` die neueste Version von Blyss, statt eine ältere auszuführen, die im aktuellen Projekt oder global installiert ist.
@@ -28,7 +28,7 @@ Mit `@latest` lädt `npx` die neueste Version von Blyss, statt eine ältere ausz
 - Scheitert das Kopieren, entfernt es nur, was es selbst angelegt hat.
 - Es installiert keine Pakete, initialisiert kein Git, erstellt oder startet die Website nicht und verwendet selbst kein Netzwerk. `npx` und `npm install` können hingegen Pakete herunterladen.
 - `--starter <name>` kopiert einen anderen mit Blyss gebündelten Starter; derzeit gibt es nur `lean`, den Standard. `--starter <pfad>`, etwa `./meine-website`, kopiert ein eigenes Verzeichnis mit einer `blyss.config.js`, etwa eine Website mit [eigenem Theme](/de/books/blyss/vorlagen/#eigenes-theme). Ihre Verzeichnisse `.git/`, `node_modules/` und `public/` und Verknüpfungen bleiben zurück; ohne `package.json` erhält sie die des Lean-Starters. Die neue Website muss außerhalb davon liegen.
-- Die erzeugte `package.json` trägt den Namen des Verzeichnisses, hängt von der ausgeführten Blyss-Version ab und bietet `npm run build`, `npm run build:drafts`, `npm run check`, `npm run dev` und `npm start`.
+- Die erzeugte `package.json` trägt den Namen des Verzeichnisses, hängt von der ausgeführten Blyss-Version ab und bietet `npm run build`, `npm run build:drafts`, `npm run check`, `npm run dev` und `npm run start`.
 
 ## Befehle
 
@@ -36,7 +36,7 @@ Mit `@latest` lädt `npx` die neueste Version von Blyss, statt eine ältere ausz
 npx @blooniverse/blyss@latest init [verzeichnis]  # den Starter kopieren
 npm run build                                     # blyss build: directories.public erzeugen
 npm run build:drafts                              # blyss build --drafts: mit den Entwürfen erzeugen
-npm start                                         # blyss serve: auf 127.0.0.1, Port 3000 ausliefern
+npm run start                                     # blyss serve: auf 127.0.0.1, Port 3000 ausliefern
 npm run dev                                       # blyss serve --watch --drafts: bei jeder Änderung neu erstellen und laden
 npm run check                                     # blyss check: alles prüfen, ohne zu schreiben
 npx blyss new post --lang de "Ein Titel"          # einen Entwurf anlegen: Seite, Beitrag oder Dokument

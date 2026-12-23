@@ -60,7 +60,7 @@ The build leaves a draft out, as if its file did not exist. A draft:
 
 Blyss does not check a draft that it leaves out: an error in its front matter, such as a date that is not one yet, shows only once the draft is built.
 
-`npm run build:drafts` builds the website with its drafts, for a look at them with `npm start`. The build marks each draft that it builds and names each one that it leaves out. Run `npm run build` again before you publish `public/`.
+`npm run build:drafts` builds the website with its drafts, for a look at them with `npm run start`. The build marks each draft that it builds and names each one that it leaves out. Run `npm run build` again before you publish `public/`.
 
 To publish a draft, remove the field or set it to `false`. Any other value stops the build, so that no page is published that its author takes for a draft. Only pages, posts and docs can be drafts, not fragments or the texts of components.
 

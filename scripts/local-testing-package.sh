@@ -67,12 +67,12 @@ trap 'rm -rf "$scratch"' EXIT
 printf 'Scratch directory: %s\n' "$scratch"
 
 # Build, test and pack Blyss.
-#   npm ci    installs exactly the dependency versions recorded in package-lock.json, after deleting node_modules/.
-#   npm test  builds the starter website and runs the test suite (see "scripts" in package.json).
-#   npm pack  writes the tarball and prints its file name.
+#   npm ci        installs exactly the dependency versions recorded in package-lock.json, after deleting node_modules/.
+#   npm run test  builds the starter website and runs the test suite (see "scripts" in package.json).
+#   npm pack      writes the tarball and prints its file name.
 cd "$repo"
 npm ci
-npm test
+npm run test
 tarball="$scratch/$(npm pack --silent --pack-destination "$scratch")"
 printf 'Package tarball: %s\n' "$tarball"
 
@@ -123,8 +123,8 @@ fi
 
 printf 'Blyss package tests passed.\n'
 
-# Root may read every file, so `npm test` skips its tests of unreadable files when run as root (as in some
+# Root may read every file, so `npm run test` skips its tests of unreadable files when run as root (as in some
 # containers). Normal users and the CI workflow run them.
 if [ "$(id -u)" -eq 0 ]; then
-  printf 'Note: running as root, so npm test skipped its tests of unreadable files; CI runs them.\n'
+  printf 'Note: running as root, so npm run test skipped its tests of unreadable files; CI runs them.\n'
 fi

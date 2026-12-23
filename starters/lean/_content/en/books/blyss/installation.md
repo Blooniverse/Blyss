@@ -14,7 +14,7 @@ npx @blooniverse/blyss@latest init my-site
 cd my-site
 npm install
 npm run build
-npm start
+npm run start
 ```
 
 `@latest` makes `npx` fetch the newest release of Blyss, rather than run an older one that is installed in the current project or globally.
@@ -28,7 +28,7 @@ Open `http://localhost:3000`. To add Blyss to an existing website instead, run `
 - If copying fails, it removes only what it created.
 - It does not install dependencies, initialise Git, build, serve or use the network. `npx` and `npm install` may download packages, however.
 - `--starter <name>` copies another starter bundled with Blyss; today that is only `lean`, the default. `--starter <path>`, such as `./my-site`, copies a directory of your own that has a `blyss.config.js`, such as a website with [a theme of your own](/en/books/blyss/templates/#your-own-theme). Its `.git/`, `node_modules/`, `public/` and links stay behind; without a `package.json` file, it gets that of the lean starter. The new website must lie outside it.
-- The `package.json` it writes names the package after the directory, depends on the running Blyss version and offers `npm run build`, `npm run build:drafts`, `npm run check`, `npm run dev` and `npm start`.
+- The `package.json` it writes names the package after the directory, depends on the running Blyss version and offers `npm run build`, `npm run build:drafts`, `npm run check`, `npm run dev` and `npm run start`.
 
 ## Commands
 
@@ -36,7 +36,7 @@ Open `http://localhost:3000`. To add Blyss to an existing website instead, run `
 npx @blooniverse/blyss@latest init [directory]  # copy the starter
 npm run build                                   # blyss build: generate directories.public
 npm run build:drafts                            # blyss build --drafts: generate it with the drafts
-npm start                                       # blyss serve: serve it on 127.0.0.1, port 3000
+npm run start                                   # blyss serve: serve it on 127.0.0.1, port 3000
 npm run dev                                     # blyss serve --watch --drafts: rebuild and reload on each change
 npm run check                                   # blyss check: check everything without writing
 npx blyss new post "A title"                    # create a draft: a page, a post or a doc

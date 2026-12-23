@@ -301,6 +301,9 @@
   colours the options of shell commands, such as `--lang`. Temml's
   stylesheet and font are unchanged, so websites keep their copies in
   `static/assets/temml/`.
+- **npm scripts**: `blyss init`, the starter and the docs write every npm
+  script with `run`, such as `npm run start` and `npm run test`. The short
+  forms `npm start` and `npm test` still work.
 
 ### Fixes
 
