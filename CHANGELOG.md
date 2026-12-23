@@ -44,6 +44,13 @@
   `static/assets/css/main.css` the rule
   `body[data-kind] article > header p`, in place of
   `article > header p`, and the two rules below it.
+- **Date of a change**: `{{dateBlock}}` shows the `dateModified` of a page
+  or post after its `datePublished`, unless they are the same, as in
+  `2026-11-10 (updated 2026-11-12)`. The new label `updated` names it,
+  "updated" unless translated: add it to the labels of each language, such
+  as `updated: "aktualisiert am"`. The starter's stylesheet sets the whole
+  line in the grey of the date with
+  `article > header p:has(> time)`.
 
 - **RSS feeds**: the build writes an RSS 2.0 feed of the posts of each language,
   `/<language>/feed.xml`, and one of the docs of each book, `feed.xml` at the URL of

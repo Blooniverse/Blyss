@@ -1234,17 +1234,17 @@ describe("a site with several tagged posts", () => {
         "---\ntitle: Style\ndatePublished: 2026-11-12\ntranslationKey: fixture-style\ntags: Blyss\n---\n\nText.\n");
     }
     const posts = {
-      oldest: ["title: Oldest\ndatePublished: 2025-12-31\ntags: Blyss", "Text."],
+      oldest: ["title: Oldest\ndatePublished: 2025-12-31\ndateModified: 2025-12-31\ntags: Blyss", "Text."],
       newest: ['title: </script><script>alert(1)</script>\ndatePublished: 2026-12-31\ntags:\n  - Static Sites\n  - "Über Blyss"' +
         "\nauthor:\n  - Example Publisher\n  - Ada Lovelace", "Text."],
-      older: ["title: Older\ndescription: Notes on <static> sites & more.\ndatePublished: 2026-06-30\ntags: [blyss, static sites]\n" +
+      older: ["title: Older\ndescription: Notes on <static> sites & more.\ndatePublished: 2026-06-30\ndateModified: 2026-07-02\ntags: [blyss, static sites]\n" +
         "author: [Ada Lovelace, \"Grace <Hopper>, & \\\"Co\\\"\", 'O''Connor, Jane']", "Text."]
     };
     for (const [slug, [frontMatter, body]] of Object.entries(posts)) {
       await writeFile(join(site, "_content", "en", "posts", `${slug}.md`), `---\n${frontMatter}\n---\n\n${body}\n`);
     }
     await writeFile(join(site, "_content", "de", "posts", "dollar.md"),
-      '---\ntitle: Dollar $& $$ $` $\' "$"\ndatePublished: 2026-12-01\nauthor: "Doe, Jane"\n---\n\nText.\n');
+      '---\ntitle: Dollar $& $$ $` $\' "$"\ndatePublished: 2026-12-01\ndateModified: 2026-12-05T09:30:00+01:00\nauthor: "Doe, Jane"\n---\n\nText.\n');
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
   });
@@ -1523,6 +1523,13 @@ describe("a site with several tagged posts", () => {
     assert.ok(feed.includes('xmlns:dc="http://purl.org/dc/elements/1.1/"'));
     const item = feed.slice(feed.indexOf("<link>https://example.com/en/posts/older/</link>"));
     assert.ok(item.slice(0, item.indexOf("</item>")).includes("<dc:creator>Ada Lovelace</dc:creator>\n      <dc:creator>Grace &lt;Hopper&gt;, &amp; &quot;Co&quot;</dc:creator>\n      <dc:creator>O&apos;Connor, Jane</dc:creator>"));
+  });
+
+  test("shows the date of a change to a post beside its date, unless they are the same", async () => {
+    assert.ok((await page("en/posts/older")).includes('<p><time datetime="2026-06-30">2026-06-30</time> (updated <time datetime="2026-07-02">2026-07-02</time>)</p>'));
+    assert.ok((await page("de/posts/dollar")).includes('<p><time datetime="2026-12-01">2026-12-01</time> (aktualisiert am ' +
+      '<time datetime="2026-12-05T09:30:00+01:00">2026-12-05T09:30:00+01:00</time>)</p>'));
+    assert.ok((await page("en/posts/oldest")).includes('<p><time datetime="2025-12-31">2025-12-31</time></p>'));
   });
 
   test("leads from the archive to each post and its further pages, and from the tags to the page of each tag", async () => {

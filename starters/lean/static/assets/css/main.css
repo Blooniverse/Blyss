@@ -173,6 +173,7 @@ time { color: var(--color202grey); }
 :is(article, body[data-kind="list"] main) > header { margin-bottom: 1rem; }
 /* body[data-kind] outweighs the class in :is(p, …, .admonition) above, so the lines below the title stay tight. */
 body[data-kind] article > header p { margin: 0; font-size: .9rem; }
+article > header p:has(> time) { color: var(--color202grey); }
 /* The date and the authors of a post share a line: 2026-12-19 | Ada Lovelace. */
 article > header p:has(> time):has(+ .author), article > header p:has(> time) + .author { display: inline-block; }
 article > header p:has(> time) + .author::before { content: "| "; content: "| " / ""; color: var(--color202grey); }

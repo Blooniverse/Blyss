@@ -16,6 +16,7 @@ const defaultLabels = {
   readMore: "Read more",
   allPosts: "All posts",
   undated: "Undated",
+  updated: "updated", // before the date of a change, as in "2026-11-10 (updated 2026-11-12)"
   loadingPosts: "Loading older posts…",
   book: "Book",
   onThisPage: "On this page",

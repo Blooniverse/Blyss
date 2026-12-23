@@ -25,7 +25,7 @@ The front matter follows these rules:
 - A field without a value holds what the lines below it hold: a list, whose items start with `- `, or a group of fields, indented deeper than the field. The [settings of a component](/en/books/blyss/components/#blocks) use this, and `tags` can be such a list.
 - A line that is neither a field nor an item of a list stops the build, and so does a field that stands twice; a line that starts with `#` is a comment.
 - A value may stand in quotes, as in `title: "Blyss: an introduction"`. In a list, quotes keep a text with a colon from being read as a field: `- "Blyss: an introduction"`.
-- `datePublished` and `dateModified` are dates such as `2026-11-10`, or with their time as in `2026-11-10T09:30:00+01:00`; any other value stops the build.
+- `datePublished` and `dateModified` are dates such as `2026-11-10`, or with their time as in `2026-11-10T09:30:00+01:00`; any other value stops the build. A post shows its `dateModified` after its `datePublished`, unless they are the same, as in `2026-11-10 (updated 2026-11-12)`; its JSON-LD names both, and the sitemap the `dateModified`.
 - `translationKey` links a page to its [translations](/en/books/blyss/authoring/translations/) in the other languages.
 
 Blyss publishes content by its directory in `_content/<language>/`:
