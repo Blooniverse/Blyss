@@ -4,8 +4,8 @@
 // The playlist is the first list of the text, one item each, and the text before it introduces the player:
 // - a link plays its target, the title of the item being the link's text: a video or an audio file, an HLS stream
 //   (.m3u8), a DASH stream (.mpd), or a video on Youtube or Vimeo;
-// - an image shows itself, with its alt text as the title, and a text without a link or an image shows itself: in
-//   the media player alone, each for a time;
+// - an image shows itself, with its alt text as the title, and a text without a link or an image shows itself, with
+//   its first words as the title, in at most 40 characters: in the media player alone, each for a time;
 // - in what follows the link, an image is the poster of the item and a link to a Webvtt file (.vtt) its subtitles,
 //   with the link's text as their name and the name of the file their language, if it ends in one, as dawn.de.vtt
 //   does; the rest is the caption of the item, below the player while it plays.
@@ -120,10 +120,18 @@ function itemsOf(html) {
   return { intro: listStart === undefined ? html : html.slice(0, listStart), items };
 }
 
-// A text without its tags, shortened to about length characters at a word.
+// A text without its tags, in at most length characters: a longer one ends after its last whole word that fits, with
+// " …", or within a word, with "…", where whole words would keep less than half of it, as before a long compound.
+// A character reference, such as &#39; for an apostrophe, counts as the one character it shows, and a cut never splits
+// it or a character such as an emoji.
 function plain(html, length = 80) {
   const text = html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-  return text.length <= length ? text : `${text.slice(0, length).replace(/\s+\S*$/, "")} …`;
+  const charactersOf = string => string.match(/&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);|[\s\S]/giu) ?? [];
+  const characters = charactersOf(text);
+  if (characters.length <= length) return text;
+  const start = characters.slice(0, length - 1).join("");
+  const words = start.replace(/\s+\S*$/, "");
+  return words !== start && charactersOf(words).length >= length / 2 ? `${words} …` : `${start}…`;
 }
 
 // What an item is, and the HTML that describes it: its poster, its subtitles and its caption.
@@ -143,7 +151,7 @@ function entryOf(item, fallback, refuse) {
     entry = { kind, id, href: link[1], title: link[2] || link[1] };
   } else if (image) {
     entry = { kind: "image", href: attribute(image[1], "src"), title: attribute(image[1], "alt") || attribute(image[1], "src"), image: image[1] };
-  } else entry = { kind: "text", title: plain(item), text: item };
+  } else entry = { kind: "text", title: plain(item, 40), text: item };
   // The page loads every image of the item with the playlist, in its title, its poster or its caption, and shows the
   // image that an item links to once it plays.
   for (const url of [...imagesOf(item), entry.kind === "image" && entry.href]) {

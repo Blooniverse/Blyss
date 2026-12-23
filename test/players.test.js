@@ -54,6 +54,23 @@ test("names the type of each item before its title in the media player's playlis
     /class="type"/);
 });
 
+test("titles a text of the media player with its first words, in at most 40 characters", () => {
+  const title = item => /<button type="button" class="title">([^<]*)<\/button>/.exec(playlist(item))[1];
+  for (const [text, expected] of [
+    ["Markdown in. Website out.", "Markdown in. Website out."],
+    ["<p><strong>Markdown</strong> in.\n   <em>Website</em> out.</p>", "Markdown in. Website out."],
+    ["Forty characters fit in the title as is.", "Forty characters fit in the title as is."],
+    ["Markdown in. Website out. Blyss builds fast websites.", "Markdown in. Website out. Blyss builds …"],
+    ["The quick brown fox jumps over the lazy dog and runs away.", "The quick brown fox jumps over the …"],
+    ["Ein Donaudampfschifffahrtsgesellschaftskapitän erzählt.", "Ein Donaudampfschifffahrtsgesellschafts…"],
+    ["It&#39;s a lovely day at the lake, isn&#39;t it?", "It&#39;s a lovely day at the lake, isn&#39;t it?"],
+    ["Donaudampfschifffahrtsgesellschafts&amp;Co&amp;Partner", "Donaudampfschifffahrtsgesellschafts&amp;Co&amp;…"],
+    ["🎉".repeat(45), `${"🎉".repeat(39)}…`]
+  ]) {
+    assert.equal(title(text), expected, text);
+  }
+});
+
 test("shows the media player's texts plain or as statements, and refuses any other text style", () => {
   const values = { settings: {}, content: "<ul>\n<li>A text</li>\n</ul>", frontMatter: {}, escapeHtml, refuse: options.refuse };
   assert.equal(mediaPlayer(values).textStyle, "plain");
