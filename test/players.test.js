@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { escapeHtml } from "../src/build/html.js";
 import { playlistOf } from "../starters/lean/components/_shared/media.js";
@@ -93,5 +94,18 @@ test("shows simple or full controls in every player, with the playlist shown or 
     for (const player of [videoPlayer, mediaPlayer]) {
       assert.throws(() => player({ ...values, settings: { [setting]: value } }), new RegExp(`^Error: ${setting}: ${value} is not ${requirement}$`));
     }
+  }
+});
+
+test("ends the controls with the settings and full screen, and the settings menu with picture in picture", () => {
+  const actions = html => [...html.matchAll(/data-action="(\w+)"/g)].map(([, action]) => action);
+  for (const player of ["Media", "Video", "Audio"]) {
+    const template = readFileSync(new URL(`../starters/lean/components/component${player}Player/component${player}Player.html`, import.meta.url),
+      "utf8");
+    const menu = /<div class="settings"[^>]*>([\s\S]*?)<\/div>/.exec(template)[1];
+    const row = actions(template.replace(menu, ""));
+    const audio = player === "Audio";
+    assert.deepEqual(row.slice(row.indexOf("settings")), audio ? ["settings"] : ["settings", "fullscreen"], player);
+    assert.deepEqual(actions(menu), audio ? ["repeat", "shuffle", "speed"] : ["subtitles", "repeat", "shuffle", "speed", "pictureInPicture"], player);
   }
 });

@@ -246,7 +246,7 @@ export default {
     // jsDelivr by default, as the libraries of the diagrams below.
     componentVideoPlayer: {
       mode: "inline", // or "modal": a button in the page opens the player in an overlay
-      controls: "simple", // or "full", which adds the buttons for the speed, shuffle, repeat, picture in picture and the playlist
+      controls: "simple", // or "full", which adds the speed, shuffle, repeat and picture in picture to the settings menu, and the playlist button
       showPlaylist: true, // or false: the playlist starts hidden, and the playlist button shows it, with simple controls too
       width: "auto", // of the player or its overlay, such as "40rem" or "80%"; "auto" fills its place in the page
       height: "auto", // the height of the screen, such as "20rem"; "auto" follows aspectRatio
@@ -259,7 +259,7 @@ export default {
     },
     componentAudioPlayer: {
       mode: "inline",
-      controls: "simple", // "full" adds the buttons for the speed, shuffle, repeat and the playlist
+      controls: "simple", // "full" adds the speed, shuffle and repeat to the settings menu, and the playlist button
       showPlaylist: true,
       width: "auto",
       repeat: "off",

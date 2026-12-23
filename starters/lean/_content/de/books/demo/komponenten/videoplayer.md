@@ -9,7 +9,7 @@ Zeigen Sie Ihre Videos nacheinander in einem einfachen Player: Er spielt Dateien
 
 ## So sieht es aus
 
-Ein Tag am See in zwei Clips. Der erste hat Untertitel: Schalten Sie sie mit der Schaltfläche neben der Lautstärke ein.
+Ein Tag am See in zwei Clips. Der erste hat Untertitel: Schalten Sie sie im Einstellungsmenü ein, das die Schaltfläche mit dem Zahnrad öffnet.
 
 ```{{componentVideoPlayer}}
 ---
@@ -78,7 +78,7 @@ controls: full
 - Verlinken Sie einen Stream, `.m3u8` oder `.mpd`, oder ein Video auf Youtube oder Vimeo auf dieselbe Weise.
 - Setzen Sie `repeat`, `autoplayNext` oder `aspectRatio` im Block; den Rest übernimmt `components.componentVideoPlayer` in `blyss.config.js`.
 - Setzen Sie `mode: modal`, um den Player in einem Overlay zu öffnen. `width` und `height` bemessen den Player in der Seite und im Overlay gleichermaßen, etwa `width: 40rem` und `height: 18rem`; ohne sie füllt der Player seinen Platz in der Seite, und das Overlay passt sich dem Fenster an.
-- Setzen Sie `controls: full`, um Schaltflächen für Geschwindigkeit, zufällige Reihenfolge, Wiederholung und Bild im Bild hinzuzufügen, und `showPlaylist: false`, um die Wiedergabeliste anfangs hinter ihrer Schaltfläche zu verbergen.
+- Setzen Sie `controls: full`, um dem Einstellungsmenü Geschwindigkeit, zufällige Reihenfolge, Wiederholung und Bild im Bild hinzuzufügen, und `showPlaylist: false`, um die Wiedergabeliste anfangs hinter ihrer Schaltfläche zu verbergen.
 
 ## Mehr erfahren
 

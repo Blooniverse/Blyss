@@ -17,6 +17,8 @@ labelRepeatOff: "Wiederholen: aus"
 labelRepeatAll: "Wiederholen: alle"
 labelRepeatOne: "Wiederholen: dieses Element"
 labelPlaylist: Wiedergabeliste
+labelSettings: Einstellungen
+labelMore: Weitere Bedienelemente
 ---
 
 - [Glockenspiel](/assets/media/demo/chimes.mp3) Drei Glocken nacheinander

@@ -199,7 +199,7 @@ The [demo](/en/books/demo/components/media-player/) shows each of them. A player
 
 A player refuses an item it cannot play, as the audio player refuses a video on Youtube, and stops the build. Without Javascript, the playlist remains a list of links. A player loads a file from another website or a stream only when a visitor plays it.
 
-Each player shows simple or full controls. Simple controls play and pause, skip to the next or the previous item, seek, mute and set the volume; in the video and the media player, they also show subtitles and full screen. Full controls add buttons for the speed, shuffle, repeat and picture in picture, and one that shows and hides the playlist.
+Each player shows simple or full controls, always in one row. Simple controls play and pause, skip to the next or the previous item, seek, mute and set the volume; in the video and the media player, they also show subtitles and full screen. Full controls add the speed, shuffle, repeat and picture in picture, and a button that shows and hides the playlist. The subtitles, repeat, shuffle, the speed and picture in picture sit in the settings menu, which the button with the gear opens at the right end of the row, before full screen; with simple controls, the gear shows only for an item with subtitles. Where the row is too narrow, as on a phone, the time, the sound and the playlist button fold behind a button with an arrow, which shows them in place of the other controls.
 
 These settings apply to one player in its block and to all of them in `blyss.config.js`:
 
