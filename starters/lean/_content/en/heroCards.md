@@ -33,7 +33,7 @@ title: Why Blyss
 > - **Cybersecurity**:
 >     - 0 (ZERO) dependencies in the Node.js server!
 >     - 3 (THREE) dependencies in the build engine: `highlight.js`, `marked`, `temml` (nor any further dependencies)!
-- **Library API**: `import { build, check, createContent } from "@blooniverse/blyss"`.
+- **Library API**: `import { build, check, createContent } from "blyss-ssg"`.
 - **Server**: Live preview & checks: 
     - Rebuild and reload on changes – automatically.
     - Content checks including drafts – with JSON reports for agents and scripts.

@@ -13,7 +13,7 @@
 #
 # Terms used below:
 #   npm           the package manager of Node.js; it installs packages into a folder named node_modules/.
-#   package       code published on npmjs.com, here @blooniverse/blyss.
+#   package       code published on npmjs.com, here blyss-ssg.
 #   tarball       the package as a single .tgz file: exactly what npm would upload to npmjs.com.
 #   package.json  a project's manifest: its name, version, dependencies and commands.
 #
@@ -74,6 +74,7 @@ cd "$repo"
 npm ci
 npm run test
 tarball="$scratch/$(npm pack --silent --pack-destination "$scratch")"
+name="$(node -p 'require("./package.json").name')"
 printf 'Package tarball: %s\n' "$tarball"
 
 # Installs the tarball into the website in the current folder, builds the website and checks the result.
@@ -91,14 +92,14 @@ printf 'Package tarball: %s\n' "$tarball"
 install_and_build() {
   npm install --no-save --package-lock=false "$tarball"
   npx --no-install blyss build
-  check test -f node_modules/@blooniverse/blyss/package.json
-  check test ! -L node_modules/@blooniverse/blyss
+  check test -f "node_modules/$name/package.json"
+  check test ! -L "node_modules/$name"
   check test ! -e public/index.html
 }
 
 # Test A: a throwaway website created by `blyss init`, the way a new user starts.
 #   npm exec --package=<tarball> -- blyss init site   runs `blyss init site` from the tarball without installing it,
-#                                                     like `npx @blooniverse/blyss init site` after publishing.
+#                                                     like `npx blyss-ssg init site` after publishing.
 cd "$scratch"
 npm exec --yes --package="$tarball" -- blyss init site
 cd site
@@ -111,12 +112,17 @@ printf 'Test A passed: throwaway website from blyss init.\n'
 
 # Test B: a copy of an existing website. tar copies it without node_modules/ (installed packages), public/ (the
 # generated website) and .git/ (its history), so that the real website stays exactly as it was.
+# A website made before Blyss 2.0.0 depends on @blooniverse/blyss, the former name of Blyss, whose command is named
+# blyss as well: npm would install both, and npx could run the former. So npm pkg delete removes it from the copy's
+# package.json, as moving to blyss-ssg does, and a check makes sure that it is not installed.
 if [ -n "$website" ]; then
   mkdir "$scratch/existing"
   (cd "$website" && tar -cf - --exclude=./node_modules --exclude=./public --exclude=./.git .) |
     (cd "$scratch/existing" && tar -xf -)
   cd "$scratch/existing"
+  [ ! -f package.json ] || npm pkg delete "dependencies.@blooniverse/blyss" "devDependencies.@blooniverse/blyss"
   install_and_build
+  check test ! -e node_modules/@blooniverse/blyss
   check test -n "$(find public -type f -print -quit)"
   printf 'Test B passed: copy of %s.\n' "$website"
 fi

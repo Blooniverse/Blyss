@@ -32,7 +32,7 @@ title: Warum Blyss
 > - **Cybersicherheit**:
 >     - 0 (NULL) Abhängigkeiten im Node.js-Server!
 >     - 3 (DREI) Abhängigkeiten in der Build-Engine: `highlight.js`, `marked`, `temml` (und keine weiteren Abhängigkeiten)!
-- **Bibliotheks-API**: `import { build, check, createContent } from "@blooniverse/blyss"`.
+- **Bibliotheks-API**: `import { build, check, createContent } from "blyss-ssg"`.
 - **Server**: Live-Vorschau und Checks. 
     - Änderungen werden live im Browser nachgeführt – automatisch.
     - Inhaltsprüfung (samt Entwürfen) – mit JSON-Berichten für Agenten und Skripte.

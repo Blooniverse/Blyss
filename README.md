@@ -3,7 +3,7 @@
 [![Last commit on main](https://img.shields.io/github/last-commit/Blooniverse/Blyss/main)](https://github.com/Blooniverse/Blyss/commits/main/)
 [![Build & test](https://github.com/Blooniverse/Blyss/actions/workflows/ci-dev-build-test.yml/badge.svg?branch=main&event=push)](https://github.com/Blooniverse/Blyss/actions/workflows/ci-dev-build-test.yml)
 [![Codeql](https://github.com/Blooniverse/Blyss/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/Blooniverse/Blyss/actions/workflows/github-code-scanning/codeql)
-[![npm](https://img.shields.io/npm/v/@blooniverse/blyss)](https://www.npmjs.com/package/@blooniverse/blyss)
+[![npm](https://img.shields.io/npm/v/blyss-ssg)](https://www.npmjs.com/package/blyss-ssg)
 
 Blyss is a lean, multilingual, local-first static site generator (SSG) for Markdown++.
 It ships with a versatile and dependency-free Node.js server.
@@ -49,7 +49,7 @@ It ships with a versatile and dependency-free Node.js server.
 > - **Cybersecurity**:
 >     - 0 (ZERO) dependencies in the Node.js server!
 >     - 3 (THREE) dependencies in the build engine: `highlight.js`, `marked`, `temml` (nor any further dependencies)!
-- **Library API**: `import { build, check, createContent } from "@blooniverse/blyss"`.
+- **Library API**: `import { build, check, createContent } from "blyss-ssg"`.
 - **Server**: Live preview & checks: 
     - Rebuild and reload on changes – automatically.
     - Content checks including drafts – with JSON reports for agents and scripts.
@@ -87,7 +87,7 @@ Website            │
 ## Quick start (from scratch)
 Requirements: Node.js 24 or newer and npm.
 ```bash
-npx @blooniverse/blyss@latest init my-site   # copy the bundled starter into my-site/
+npx blyss-ssg init my-site                   # copy the bundled starter into my-site/
 cd my-site
 npm install                                  # install Blyss into the new website
 npm run build                                # generate public/
@@ -96,7 +96,7 @@ npm run start                                # serve public/ on localhost:3000
 
 `blyss init` only copies files. Installing dependencies, building and serving are separate steps.
 
-`@latest` makes `npx` fetch the newest release, rather than run an older one that is installed in the current project or globally; the new website then depends on that version, as `^1.2.3` in its `package.json`.
+`npx` fetches the newest release, unless Blyss is installed in the current project or globally: it then runs that version, and `npx blyss-ssg@latest` fetches the newest. The new website depends on the version that created it, as `^1.2.3` in its `package.json`.
 
 
 ## Installation
@@ -115,13 +115,13 @@ To add Blyss to an existing website instead, that website must already contain t
 The command below adds none of these. It only installs the Blyss engine into `node_modules/` and lists it under `dependencies` in `package.json`:
 
 ```bash
-npm install @blooniverse/blyss
+npm install blyss-ssg
 ```
 
 Then add the scripts `"build": "blyss build"` and `"start": "blyss serve"` to `package.json` by hand, so that `npm run build` and `npm run start` work.
 
 > [!WARNING]
-> Run the commands either through `npm run` or `npx blyss` **inside** a website that has Blyss installed. Elsewhere, `npx blyss` runs `blyss`, an unrelated npm package; the full name `npx @blooniverse/blyss` always runs Blyss.
+> Run the commands either through `npm run` or `npx blyss` **inside** a website that has Blyss installed. Elsewhere, `npx blyss` runs `blyss`, an unrelated npm package; the package's name, `npx blyss-ssg`, always runs Blyss.
 
 
 ## Commands
@@ -129,8 +129,8 @@ Then add the scripts `"build": "blyss build"` and `"start": "blyss serve"` to `p
 These are examples, not a sequence to run. After creating and installing a website as in Quick start, run the `npx blyss` commands from its root:
 
 ```bash
-npx @blooniverse/blyss@latest init my-site  # copy the starter
-npx @blooniverse/blyss@latest init --starter ./site my-site  # copy a website of your own
+npx blyss-ssg init my-site                  # copy the starter
+npx blyss-ssg init --starter ./site my-site # copy a website of your own
 npx blyss new post --lang en "A title"      # create a draft page, post or doc
 npx blyss check                             # check content, incl. drafts; also: npm run check
 npx blyss check --json                      # report results as JSON

@@ -10,16 +10,16 @@ translationKey: blyss-installation
 Blyss requires Node.js 24 or newer. To create a website from the bundled lean starter:
 
 ```bash
-npx @blooniverse/blyss@latest init my-site
+npx blyss-ssg init my-site
 cd my-site
 npm install
 npm run build
 npm run start
 ```
 
-`@latest` makes `npx` fetch the newest release of Blyss, rather than run an older one that is installed in the current project or globally.
+`npx` fetches the newest release of Blyss, unless Blyss is installed in the current project or globally: it then runs that version, and `npx blyss-ssg@latest init my-site` fetches the newest.
 
-Open `http://localhost:3000`. To add Blyss to an existing website instead, run `npm install @blooniverse/blyss`.
+Open `http://localhost:3000`. To add Blyss to an existing website instead, run `npm install blyss-ssg`.
 
 `blyss init [directory]` copies the starter into a new or empty directory, or the current directory if omitted:
 
@@ -33,7 +33,7 @@ Open `http://localhost:3000`. To add Blyss to an existing website instead, run `
 ## Commands
 
 ```bash
-npx @blooniverse/blyss@latest init [directory]  # copy the starter
+npx blyss-ssg init [directory]                  # copy the starter
 npm run build                                   # blyss build: generate directories.public
 npm run build:drafts                            # blyss build --drafts: generate it with the drafts
 npm run start                                   # blyss serve: serve it on 127.0.0.1, port 3000
@@ -42,7 +42,7 @@ npm run check                                   # blyss check: check everything 
 npx blyss new post "A title"                    # create a draft: a page, a post or a doc
 ```
 
-Run these commands from the website root, where `blyss.config.js` lives: they call the Blyss that `npm install` put into the website. For `init`, write the full name `npx @blooniverse/blyss@latest`: outside such a website, `npx blyss` fetches an unrelated npm package named `blyss`.
+Run these commands from the website root, where `blyss.config.js` lives: they call the Blyss that `npm install` put into the website. For `init`, write the package's name, `npx blyss-ssg`: outside such a website, `npx blyss` fetches an unrelated npm package named `blyss`.
 
 The commands take these arguments:
 
