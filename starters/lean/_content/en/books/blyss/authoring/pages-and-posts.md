@@ -95,7 +95,7 @@ Markdown directly in `_content/<language>/`, such as `heroCards.md`, is a *fragm
 - Fragment names start with a Latin letter and contain only Latin letters and digits.
 - The fragments `heroCards.md` and `overlayCards.md` also hold the cards of the [hero and the overlay](/en/books/blyss/templates/#hero-and-overlay). `hero.md` and `overlay.md` beside them are no fragments: they show the [components](/en/books/blyss/components/#components-of-the-hero-and-the-overlay) of these regions.
 
-A paragraph consisting only of `{{<name>}}` displays a component. A fenced [component block](/en/books/blyss/components/#blocks) gives one occurrence its own text and settings. See [Markdown spice](/en/books/blyss/authoring/markdown-spice/) for task lists, callouts, highlighted code, formulae, figures, diagrams and footnotes.
+A paragraph consisting only of `{{<name>}}` displays a component, in pages, posts and docs as in fragments. A fenced [component block](/en/books/blyss/components/#blocks) gives one occurrence its own text and settings. In a fragment, a line `<!--` and the next line that ends in `-->` hide what stands between them, a component block included, whatever it holds: the arrows within the lines of a diagram do not end such a comment. A comment without such a line stops the build. See [Markdown spice](/en/books/blyss/authoring/markdown-spice/) for task lists, callouts, highlighted code, formulae, figures, diagrams and footnotes.
 
 ## Not-found page
 

@@ -1,33 +1,12 @@
 import { join, relative } from "node:path";
 import { BlyssError } from "../errors.js";
+import { withoutHidden } from "./fragments.js";
 import { lexMarkdown } from "./markdown.js";
 import { componentOf, escapeHtml, kinds } from "./render.js";
 import { listOf, refuse } from "./settings.js";
 import { isBlank, splitTexts } from "./texts.js";
 
 const isObject = value => typeof value === "object" && value !== null && !Array.isArray(value);
-
-// The Markdown of the components of a region without what its comments hide. Such a comment hides what stands
-// between a line of <!-- and the next line of -->, whatever that is: the arrows of a diagram, -->, do not end it, as
-// they end a comment of HTML. Within a fenced code block, these lines are the text of the block.
-function withoutHidden(markdown) {
-  const shown = [];
-  let hidden = false;
-  let closing; // the line that closes the fenced code block that is being read
-  for (const line of markdown.split("\n")) {
-    if (hidden) {
-      hidden = !/^-->[ \t]*$/.test(line);
-    } else if (!closing && /^<!--[ \t]*$/.test(line)) {
-      hidden = true;
-    } else {
-      shown.push(line);
-      const [, fence] = /^ {0,3}(`{3,}|~{3,})/.exec(line) ?? [];
-      if (closing?.test(line)) closing = undefined;
-      else if (!closing && fence) closing = new RegExp(`^ {0,3}${fence[0]}{${fence.length},}[ \\t]*$`);
-    }
-  }
-  return shown.join("\n");
-}
 
 // An object of switches, such as { page: true, post: false }: each key is on (true) or off (false). unknown tells
 // what is wrong with a key, if anything.
@@ -64,18 +43,18 @@ function showsCards(name, settings = {}, contentDirectory) {
 const places = { above: "{{components}}", below: "{{componentsBelow}}" };
 
 // The components of the regions by region and language. <region>.md shows them as a page does (see componentOf in
-// render.js), in its order, and holds nothing else; a comment around a component hides it (see withoutHidden above).
-// A block names its place with regionPosition in its front matter: "above" the cards of the region, as without that
-// field, or "below" them.
+// render.js), in its order, and holds nothing else; a comment around a component hides it (see withoutHidden in
+// fragments.js). A block names its place with regionPosition in its front matter: "above" the cards of the region,
+// as without that field, or "below" them.
 // The field is no setting of its component. The values of a block are prepared here, once for all the pages that
 // show the region. languages are those of site.languages, and components those of the website (see components.js).
 async function readComponents(projectDir, files, names, languages, components) {
   const placed = new Map();
-  for (const { sourceFile, languageKey, name: region, markdown } of files) {
+  for (const { sourceFile, languageKey, name: region, markdown, markdownLine } of files) {
     if (!names.includes(region)) continue;
     const file = relative(projectDir, sourceFile);
     const byPlace = { file, above: [], below: [] };
-    for (const token of lexMarkdown(withoutHidden(markdown), file, languages[languageKey].labels)) {
+    for (const token of lexMarkdown(withoutHidden(markdown, file, markdownLine), file, languages[languageKey].labels)) {
       if (isBlank(token)) continue;
       const { name, block, isCode } = componentOf(token, components.languages);
       if (!name) {

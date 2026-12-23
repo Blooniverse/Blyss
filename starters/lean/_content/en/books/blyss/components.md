@@ -39,7 +39,7 @@ A component gets its values and is shown as follows:
 - `_content/<language>/components/<name>.md` supplies localised front matter and Markdown.
 - `components.<name>` in `blyss.config.js` supplies the default settings, which a block overrides for one occurrence.
 - A template can use `{{<name>}}`; in code, the placeholder stays text.
-- A paragraph containing only that placeholder in a page, post or doc displays the component; a block gives one occurrence its own values.
+- A paragraph containing only that placeholder in a page, post, doc or [fragment](/en/books/blyss/authoring/pages-and-posts/#fragments-and-components) displays the component; a block gives one occurrence its own values.
 - Components can appear several times on one page.
 
 The starter's components keep their localised default texts in `_content/<language>/components/`; `blyss.config.js` explains their settings. Gallery images are in `static/assets/img/gallery/`. Each occurrence is an independent custom element.
@@ -53,7 +53,7 @@ The starter's components keep their localised default texts in `_content/<langua
 - The text of a component of a region stands in its block: `title` among the settings, and the text below the second `---`. A block without them shows the title and the text of `components/<name>.md`, like every other occurrence of the component.
 - The components appear in the order of the file, which holds nothing else.
 - `regionPosition: below` in the front matter of a block places it below the cards of the region; the default is `above`.
-- A line `<!--` above a component and a line `-->` below it hide it, whatever it holds: the arrows of a diagram do not end such a comment. The starter's files hold each of its components in this way, with its settings, and the slider and the flower with a text of their own.
+- A line `<!--` above a component and a line `-->` below it hide it, whatever it holds: the arrows within the lines of a diagram do not end such a comment, only a line that ends in `-->`, and a comment without one stops the build. The starter's files hold each of its components in this way, with its settings, and the slider and the flower with a text of their own.
 - Each language has its own files, so a region can differ between languages.
 
 For example, a slider below the cards of the English overlay, with a title and a text of its own:

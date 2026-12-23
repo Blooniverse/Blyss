@@ -9,7 +9,7 @@ import { assertFeedUrls, createFeeds } from "./feeds.js";
 import { hostingFiles, hostingOf } from "./hosting.js";
 import { withBasePath, withExternalLinks } from "./html.js";
 import { createListRecords, parseTags, postsKey, tagKey, tagsKey, trailOf } from "./lists.js";
-import { renderFragments } from "./fragments.js";
+import { readFragments } from "./fragments.js";
 import { readFrontMatter, unquote } from "./front-matter.js";
 import { languagesOf } from "./languages.js";
 import { deletedOutputOf, isSystemFile, resolvePaths } from "./paths.js";
@@ -135,14 +135,17 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
         `Add the language to site.languages, or move the file to the directory of one of its languages, such as ${example}.`);
     }
     const languageConfig = config.site.languages[languageKey];
-    const { metadata, markdown } = readFrontMatter(await readFile(sourceFile, "utf8"), file);
+    const source = await readFile(sourceFile, "utf8");
+    const { metadata, markdown } = readFrontMatter(source, file);
     const filename = basename(sourceFile, '.md');
     // Files directly in _content/<language>/, such as heroCards.md, are fragments for templates (see fragments.js).
     // hero.md and overlay.md are none: they show the components of the hero and of the overlay (see regions.js).
     if (parts.length === 2) {
       assertTexts(file, metadata, ["title"]);
       const type = ['hero', 'overlay'].includes(filename) ? 'region' : 'fragment';
-      return { sourceFile, languageKey, type, name: filename, metadata, markdown };
+      // The line of the file on which its Markdown starts, below its front matter, for the messages of fragments.js.
+      const markdownLine = source.split("\n").length - markdown.split("\n").length + 1;
+      return { sourceFile, languageKey, type, name: filename, metadata, markdown, markdownLine };
     }
     // Those directly in _content/<language>/components/ hold the texts of the components (see components.js).
     if (section === 'components') {
@@ -297,8 +300,8 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   // The files of the drafts that this build leaves out.
   const leftOut = discovered.filter(record => record.type === 'draft').map(record => relative(projectDir, record.sourceFile));
   const fragmentRecords = discovered.filter(record => record.type === 'fragment');
-  const fragments = renderFragments(projectDir, fragmentRecords, config.site.languages);
   const components = await loadComponents(projectDir, config, componentsDirectory, discovered.filter(record => record.type === 'component'));
+  const fragments = await readFragments(projectDir, fragmentRecords, config.site.languages, components);
   // The file of a template in messages, such as templates/document.html.
   const templateFile = name => join(relative(projectDir, templatesDirectory), `${name}.html`);
   const regionRecords = discovered.filter(record => record.type === 'region');
@@ -325,13 +328,15 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   // a template with a placeholder that it lacks, stops the build in time.
   const fileOf = record => record.sourceFile && relative(projectDir, record.sourceFile);
   const pages = await eachChecked(records, fileOf, async record => {
+    // The components of the page, of its fragments and of its regions count their ids together.
+    const placeholders = components.placeholders(record.languageKey, fileOf(record));
     const html = await renderRecord({
       record, file: fileOf(record), templates, templateFile, translationIndex, site: config.site, records: content, layout, regions, basePath,
       mainNavigation,
       feeds,
       bookStarts: books.starts(record.languageKey, config.books),
-      fragments: fragments.get(record.languageKey),
-      components: components.placeholders(record.languageKey, fileOf(record)),
+      fragments: fragments(record.languageKey, placeholders),
+      components: placeholders,
       languages: components.languages,
       former: components.former,
       book: books.placeholders(record),

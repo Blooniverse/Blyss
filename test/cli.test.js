@@ -2304,13 +2304,20 @@ describe("a site with its own hero cards and fragments", () => {
     await writeFile(join(site, "_content", "en", "heroCards.md"),
       `---\ntitle: Nine <cards>\n---\n\n<!-- Each #### heading starts a card. --> <!-- Nine of them. -->\n\n${cards.join("\n\n")}\n`);
     await writeFile(join(site, "_content", "en", "notice.md"), "---\ntitle: Notice\n---\n\nClosed on *Monday*.\n");
+    // A fragment shows components as a page does, hides what a comment hides as a region does, up to the next line
+    // that ends in -->, and keeps a name that is no component as written.
+    await writeFile(join(site, "_content", "en", "banner.md"), "---\ntitle: Banner\n---\n\nToday:\n\n" +
+      "```{{componentSlider}}\n---\nstart: 0\nend: 4\nsteps: []\n---\n```\n\n{{componentSlyder}}\n\n<!--\n```{{componentMermaid}}\nflowchart LR\n  a --> b\n```\n-->\n" +
+      "\n<!--\nA note -->\n\nAfter the note.\n");
+    await writeFile(join(site, "_content", "en", "pages", "sliders.md"), "---\ntitle: Sliders\n---\n\n{{componentSlider}}\n");
     await writeFile(join(site, "_content", "en", "footer.md"),
       "---\n---\n\nBefore the first.\n\n#### First\n\n##### Within\n\nText.\n\n#### Second\n\n- Item\n");
     await rm(join(site, "_content", "de", "footer.md"));
     const documentFile = join(site, "templates", "document.html");
     const template = await readFile(documentFile, "utf8");
     await writeFile(documentFile, template.replace('  <div class="page">',
-      '  <section class="notice"><h2>{{noticeTitle}}</h2>{{noticeContent}}</section>\n  <div class="page">'));
+      '  <section class="notice"><h2>{{noticeTitle}}</h2>{{noticeContent}}</section>\n' +
+      '  <section class="banner">{{bannerContent}}</section>\n  <div class="page">'));
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
   });
@@ -2331,12 +2338,45 @@ describe("a site with its own hero cards and fragments", () => {
     assert.equal(footer(await page("de/pages/about/index.html")), '<div class="footer-sections">\n\n    </div>\n  ');
   });
 
+  test("shows the components of a fragment, each with the next id of the page, a name that is no component as written, and nothing that a comment hides", async () => {
+    const html = await page("en/pages/sliders/index.html");
+    const banner = html.slice(html.indexOf('<section class="banner">'), html.indexOf('<div class="page">'));
+    assert.ok(banner.startsWith('<section class="banner"><p>Today:</p>\n<link rel="stylesheet" href="/components/componentSlider/'));
+    // The page shows the first slider, the banner the second and the overlay the third.
+    assert.ok(banner.includes('<input id="componentSlider-2-input" type="range" min="0" max="4" value="2">'));
+    assert.ok(html.includes('<input id="componentSlider-3-input" '));
+    assert.ok(banner.includes("<p>{{componentSlyder}}</p>"));
+    assert.doesNotMatch(banner, /flowchart|<!--|A note|<component-mermaid/);
+    assert.ok(banner.includes("<p>After the note.</p>"));
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(ids.length, new Set(ids).size);
+    assert.ok((await page("de/pages/about/index.html")).includes('<section class="banner"></section>'));
+  });
+
   test("gives templates each Markdown file directly in _content/<language>/ without publishing it", async () => {
     assert.ok((await page("en/posts/index.html")).includes(
       '<section class="notice"><h2>Notice</h2><p>Closed on <em>Monday</em>.</p>\n</section>'));
     assert.ok((await page("de/posts/index.html")).includes('<section class="notice"><h2></h2></section>'));
     for (const name of ["heroCards", "overlayCards", "notice", "footer"]) {
       await assert.rejects(stat(join(site, "public", "en", name)), { code: "ENOENT" });
+    }
+  });
+
+  test("stops at a comment without an end, with the line that opens it, and keeps the previous output", async () => {
+    const file = join("_content", "en", "notice.md");
+    const source = await readFile(join(site, file), "utf8");
+    const previous = await page("en/posts/index.html");
+    try {
+      await writeFile(join(site, file), "---\ntitle: Notice\n---\n\nClosed.\n\n<!--\nA note\n\nOpen again.\n");
+      const result = run(["build"], site);
+      assert.equal(result.status, 1);
+      const message = `Cannot build ${file}: the comment that opens on line 7 has no end, so it would hide the rest of the file.\n` +
+        "End it with a line -->.";
+      assert.equal(result.stderr, `${message}\n`);
+      assert.equal(await page("en/posts/index.html"), previous);
+      assert.deepEqual(JSON.parse(run(["check", "--json"], site).stdout).errors, [{ file, line: 7, message }]);
+    } finally {
+      await writeFile(join(site, file), source);
     }
   });
 });
@@ -3360,6 +3400,7 @@ describe("invalid content", () => {
   const overlay = join("_content", "en", "overlayCards.md");
   const former = join("_content", "en", "overlayTexts.md");
   const fragment = join("_content", "en", "my-hero.md");
+  const notice = join("_content", "en", "notice.md");
   const text = join("_content", "en", "components", "componentSlyderHero.md");
   const variant = join("_content", "en", "components", "componentSliderHero.md");
   const french = join("_content", "fr", "pages", "index.md");
@@ -3428,6 +3469,11 @@ describe("invalid content", () => {
       `Cannot build ${hero}: its cards use a ## heading.\nChange each ## heading to #### to start a card below the region's title.\n`],
     ["overlay cards in a file with their former name", former, "---\ntitle: Cards\n---\n\n#### Card\n\nText.\n",
       `Cannot build ${former}: the cards of the overlay are those of overlayCards.md now.\nRename the file to overlayCards.md.\n`],
+    ["a fragment that shows a former variant of a component", notice, "---\ntitle: Notice\n---\n\n{{componentSliderHero}}\n",
+      `Cannot build ${notice}: componentSliderHero was a variant of componentSlider, and components have no variants any more.\n` +
+      "Write componentSlider instead: a block gives it a text and settings of its own, also in hero.md and overlay.md.\n"],
+    ["a fragment that gives a component a setting that it refuses", notice, "---\ntitle: Notice\n---\n\n```{{componentFlower}}\n---\npetals: 2\n---\n```\n",
+      `Cannot build ${notice}: its {{componentFlower}} block cannot use petals 2, which must be a whole number from 3 to 24.\n`],
     ["a fragment whose name templates cannot use", fragment, "---\ntitle: Mine\n---\n",
       `Cannot build ${fragment}: templates use its name in placeholders, so it must start with a Latin letter and contain ` +
       "only Latin letters and digits, such as heroCards.md.\n"],

@@ -86,6 +86,9 @@
   `:::{card} Title` blocks; the numbers follow the width of the grid, and
   `:link:` makes a whole card a link. To style them, copy the starter's
   rules from `.grid-container` to `.card-link` of `main.css`.
+- **Components in fragments**: a fragment, such as `footer.md`, shows
+  components as a page does, and a line `<!--` and the next line that ends
+  in `-->` hide what stands between them, as in `hero.md`.
 
 ### Changes
 
@@ -136,7 +139,9 @@
   `.blyss.deleting/` to the `.gitignore` of an existing website.
 - **Comments in regions**: text between two HTML comments on one line stops
   the build instead of counting as a comment, and many comments on a line no
-  longer make it hang.
+  longer make it hang. A comment that a line `<!--` opens ends at the next
+  line that ends in `-->`, such as `note -->`, and one without an end stops
+  the build, rather than hiding the rest of the file.
 - **Suggested commands**: `blyss check` suggests `--slug index` or
   `--slug 404` where needed and quotes a `translationKey` for every shell;
   `blyss new doc` refuses a doc whose book lacks its start page in that
