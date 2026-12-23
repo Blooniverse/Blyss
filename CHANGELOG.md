@@ -1,361 +1,134 @@
 # Changelog
 
-## 1.0.1 — unreleased
+## 2.0.0 — unreleased
 
 ### Breaking changes
 
-- **Cards**: a `#` or `##` heading in `heroCards.md` or `overlayCards.md`
-  stops the build, as a `###` heading does, instead of becoming a heading
-  of the card before it; so does a `#`, `##` or `###` heading in a
-  quotation or a list of a card. Write `####` to start a card, or `#####` for a
-  heading within one.
-- **Books**: each book is a directory of `_content/<language>/books/`, its
-  docs published below `/<language>/books/<book>/`: those in
-  `_content/en/books/guide/` below `/en/books/guide/`. `books` in
-  `blyss.config.js` no longer names the books, only orders them, in the
-  menu of the books and for `blyss new doc`: those it names come first, in
-  its order, the others follow by name. A book may now be named `pages`,
-  `posts`, `tags` or `components`. `blyss new doc --book <name> --slug index
-  "<title>"` starts a book with its start page, whose `translationKey` is
-  the name of the book. The starter's book is `blyss`, at
-  `/<language>/books/blyss/`, its `translationKey`s `blyss` and `blyss-…`.
-  To update a website, move `_content/<language>/book/` to
-  `_content/<language>/books/book/` in each language, as the build tells, or
-  under another name; then update the links to its docs, and redirect the
-  old URLs at the host, as Apache does with
-  `RedirectMatch 301 "^/(en|de)/book/(.*)$" "/$1/books/book/$2"`. The file
-  that `hosting` makes the build write takes no such rule: add it to the
-  configuration of the server, or remove the host from `hosting` and keep a
-  file of your own in `static/`.
+- **Books**: each book is a directory of `_content/<language>/books/`,
+  published below `/<language>/books/<book>/`, and `books` in
+  `blyss.config.js` only orders them; the starter's book is `blyss`. To
+  update a website, move `_content/<language>/book/` to
+  `_content/<language>/books/book/` in each language, as the build tells,
+  update the links to its docs and redirect the old URLs at the host, as
+  Apache does with
+  `RedirectMatch 301 "^/(en|de)/book/(.*)$" "/$1/books/book/$2"`. The files
+  that `hosting` writes take no such rule: add it to the configuration of
+  the server, or remove the host from `hosting` and keep a file of your own
+  in `static/`.
+- **Cards**: a `#`, `##` or `###` heading in `heroCards.md` or
+  `overlayCards.md`, also in a quotation or a list of a card, stops the
+  build. Write `####` to start a card and `#####` for a heading within one.
 - **Components**: `components/shared/` holds the browser files that several
-  components share and is no component: a component named `shared` stops
-  the build. Rename it.
+  components share, so a component named `shared` stops the build. Rename
+  it.
 
 ### New features
 
-- **Post authors**: `author` in the front matter of a post names who wrote
-  it: one name, as in `author: Ada Lovelace`, or a list, as in
-  `author: [Ada Lovelace, Grace Hopper]`. The post's JSON-LD names each as
-  a `Person` in place of the publisher, its RSS feeds as `dc:creator`, and
-  the new placeholder `{{author}}` of `post.html` shows them as
-  `<p class="author">`. The starter puts them beside the date, as in
-  `2026-12-19 | Ada Lovelace`. To show them, add `{{author}}` to
-  `templates/post.html` below `{{dateBlock}}`, and copy from the starter's
-  `static/assets/css/main.css` the rule
-  `body[data-kind] article > header p`, in place of
+- **Menu of the books**: the link
+  `{ translationKey: "blyss:books", label: "book" }` of `mainNavigation` is
+  a dropdown of the books of a language, or a link with one book.
+  `blyss new doc --book <name> --slug index "<title>"` starts a book.
+- **Post authors**: `author` in the front matter of a post, one name or a
+  list, names who wrote it in its JSON-LD, its RSS feeds and `{{author}}`,
+  which the starter shows beside the date, as in
+  `2026-12-19 | Ada Lovelace`. To show it, add `{{author}}` to
+  `templates/post.html` below `{{dateBlock}}`, and copy the starter's rule
+  `body[data-kind] article > header p` of `main.css`, in place of
   `article > header p`, and the three rules below it.
-- **Date of a change**: `{{dateBlock}}` shows the `dateModified` of a page
-  or post after its `datePublished`, unless they are the same, as in
-  `2026-11-10 (updated 2026-11-12)`. The new label `updated` names it,
-  "updated" unless translated: add it to the labels of each language, such
-  as `updated: "aktualisiert am"`. The starter's stylesheet sets the whole
-  line in the grey of the date with
-  `article > header p:has(> time)`.
-
-- **RSS feeds**: the build writes an RSS 2.0 feed of the posts of each language,
-  `/<language>/feed.xml`, and one of the docs of each book, `feed.xml` at the URL of
-  its start page, such as `/<language>/books/blyss/feed.xml`, newest first by `datePublished`.
-  `feeds: { enabled, maxItems }` in `blyss.config.js` turns them off or sets
-  their length, 20 by default. `{{feedLinks}}` links each page to the feed of
-  the posts, and a doc to that of its book: add it to the `<head>` of your
-  `templates/document.html`, after `{{alternateLinks}}`, as the starter has it.
-- **Menu of the books**: the link `{ translationKey: "blyss:books", label: "book" }`
-  of `mainNavigation`, which the starter now has instead of its link to
-  `book`, is a dropdown menu of the start pages of the books of a language,
-  in the order of the books; with one book, it is a link to its start page.
-  The starter's `static/assets/js/menu.js` closes the menu at a click
-  elsewhere and at Escape.
-- **Polling**: `blyss serve --watch --poll`, or the environment variable
-  `BLYSS_POLL=1`, looks at the sources every half second instead of
-  waiting to be told of their changes. In a container of Docker or Podman
-  on macOS or Windows, a change that an editor on the host saves tells no
-  watcher in the container, so the website was not rebuilt.
-- **Footer**: `_content/<language>/footer.md` fills the starter's footer,
-  each `####` heading starting a column, from left to right. Every
-  fragment gives the templates `{{<name>Sections}}`, its text in sections,
-  each a `<div>` from one `####` heading to the next.
-  The starter's footer links its about page, its new privacy page, which
-  tells what Blyss does not collect, and blyss-ssg.dev, all from
-  `footer.md`.
-- **Links to other websites**: a link that leads away from `site.baseUrl`
-  opens in a new tab, with `target=_blank` and `rel=noopener`, on every
-  page: in the content, the templates, the navigation and the components,
-  and in the live demo. A link with a `target` of its own keeps it, and one
-  with a `rel` of its own gets `noopener` in it. The renderer for the
-  browser exports `withExternalLinks`, and the template of a component
-  gets `{{baseUrl}}`, the URL of the website.
-- **Icons in the main navigation**: a link of `mainNavigation` takes an
-  `icon`, the path of an image of the website, which it shows instead of its
-  text, its alternative text then. The starter links its GitHub repository
-  this way, with GitHub's mark, beside "About".
-- **Commands**: the starter's stylesheet shows a dropdown with the class
-  `commands` as a code block whose title, the first command, stands alone
-  until a click shows the others. The starter's home pages show the quick
-  start this way, from `init` to `npm start`.
-- **Slogan**: a page's `slogan` in its front matter fills `{{slogan}}`,
-  which is its description if it has none. The starter's `home.html` shows
-  it below the title, so that the home page's description can be a sentence
-  for search engines and link previews. The starter's home pages get a new
-  description and a new subheading.
-- **Files of the hosts**: the setting `hosting` in `blyss.config.js` lists
-  hosts, `"azureStaticWebApps"`, `"apache"`, `"netlify"` and
-  `"cloudflarePages"`, and the build writes their files into `public/`:
-  `staticwebapp.config.json`, `.htaccess` and `_redirects`. Each redirects `/`
-  to the default language with HTTP 302 and answers a missing route with
-  `/404.html`, and follows `site.defaultLanguage` and the path of
-  `site.baseUrl` by itself: below a path, `.htaccess` matches it, and the
-  others, whose hosts serve `public/` behind a proxy that adds the path,
-  redirect to it. A file or link of the same name in `static/` stops the
-  build. The starter lists `"azureStaticWebApps"` instead of keeping
-  `static/staticwebapp.config.json`. A website made with 1.0.0 keeps its
-  file in `static/` and works as before; to let the build write it, delete
-  the file and add `hosting: ["azureStaticWebApps"]`.
-
-- **Starters**: `blyss init --starter <name|path>` copies a starter bundled
-  with Blyss by its name, `lean` by default, or a directory of your own that
-  has a `blyss.config.js`, such as a website with its own theme, without its
-  `.git/`, `node_modules/`, `public/` and links. Without a `package.json`, it
-  gets that of the lean starter. The library's `init` takes the same as
-  `{ starter }`. The book explains how to adapt, replace or switch a theme.
-
-- **Deploy workflows**: `blyss init` gives every new website two disabled
-  workflows that build it with Node.js 24 or newer, as the book describes:
-  one uploads `public/` to Azure Static Web Apps, with a preview
-  environment for each same-repository pull request, built from its head
-  commit (forks are skipped).
-  Its build runs separately from deployment, which uploads only the static
-  artifact without building Azure Functions; the other copies it over SSH with
-  `rsync` to shared web hosting, and stops if `SRV_DEPLOY_PATH` is empty,
-  as `rsync --delete` would then empty the root directory of the server.
-  Their runs take turns, and a run deploys only while its commit is still
-  the newest of `main` or of its open pull request, so that a run that
-  starts late, or an older one that is re-run, can neither roll the website
-  back nor recreate the preview of a closed pull request.
-  They move from the repository's `.github/workflows/` into the starter's,
-  and their comments list what to set before removing `.disabled` from a
-  name.
-- **Template of the lists**: `templates/list.html`, optional like
-  `home.html` and `book.html`, renders the archive of the posts, the tag
-  index and the pages of each tag; without it, they keep `page.html`. The
-  starter's `list.html` puts the list directly into `<main>`, without an
-  `<article>` around it, since a list is no article of its own. With
-  `alignOther: "centerLeft"`, the heading of a list lies where that of any
-  other page does, at the start of the text column. To give a website the
-  template, copy the starter's `templates/list.html` and the rules of its
-  `static/assets/css/main.css` on
-  `:is(article, body[data-kind="list"] main) > header` and on
-  `body[data-kind="list"][data-align="centerLeft"] main > header`.
-- **Lists in JSON-LD**: the `CollectionPage` of the archive, of the tag
-  index and of the page of each tag has an `ItemList` as its `mainEntity`,
-  which lists the posts that the page shows, newest first and numbered
-  across the pages of the list, or the tags in alphabetical order, each with
-  its URL.
-- **Players**: the starter has a video, an audio and a media player,
-  `componentVideoPlayer`, `componentAudioPlayer` and `componentMediaPlayer`.
-  Each plays the list of its block: files of the website or of others, HLS
-  and DASH streams, through hls.js and dash.js from Jsdelivr, and, in the
-  video and the media player, videos on Youtube and Vimeo once a visitor
-  agrees to load their player. The media player shows images and texts too.
-  `mode: modal` opens a player in an overlay, and `width` and `height` size
-  it in the page or in the overlay. To use them in your website, copy the
-  players' directories in `components/` with `components/_shared/media.js`
-  and `components/shared/`, their texts in
-  `_content/<language>/components/` and their settings in `blyss.config.js`,
-  and give them media of your own or copy the demo's from
-  `static/assets/media/demo/` and `static/assets/img/demo/components/`.
-- **Shared browser files of components**: the build publishes
-  `components/shared/` under `/components/shared/`, for the scripts and the
-  stylesheets that several components share, as the players do.
-- **Media in `blyss serve`**: the server sends audio, video, stream and
-  Webvtt files with their content types, and answers a request for a range
-  of a file with that range, so that a browser can seek in a video.
+- **Date of a change**: `{{dateBlock}}` shows a `dateModified` that differs
+  from `datePublished` after it, as in `2026-11-10 (updated 2026-11-12)`,
+  with the new label `updated`: add it to the labels of each language.
+- **RSS feeds**: the build writes a feed of the posts of each language,
+  `/<language>/feed.xml`, and one of each book;
+  `feeds: { enabled, maxItems }` sets them. Add `{{feedLinks}}` to the
+  `<head>` of `templates/document.html`.
+- **Files of the hosts**: `hosting` in `blyss.config.js` makes the build
+  write the files of Azure Static Web Apps, Apache, Netlify and Cloudflare
+  Pages: the 302 redirect of `/` and the 404 page, also below a path. A file
+  of the same name in `static/` stops the build. A website made with 1.0.0
+  keeps its `static/staticwebapp.config.json`; to switch, delete it and add
+  `hosting: ["azureStaticWebApps"]`.
+- **Starters**: `blyss init --starter <name|path>` copies a bundled starter
+  or a website of your own; the library's `init` takes `{ starter }`.
+- **Deploy workflows**: new websites get two disabled workflows: one for
+  Azure Static Web Apps, with a preview for each pull request, one for
+  shared web hosting over SSH. A run deploys only the newest commit of its
+  branch.
+- **Players**: video, audio and media players play files, HLS and DASH
+  streams, and Youtube and Vimeo videos once a visitor agrees, in the page
+  or in an overlay. To use them, copy their directories,
+  `components/_shared/media.js`, `components/shared/`, their texts and their
+  settings from the starter. `blyss serve` sends media with their content
+  types and answers range requests, so that a browser can seek.
+- **Template of the lists**: the optional `templates/list.html` renders the
+  archive and the pages of the tags, whose JSON-LD now has an `ItemList`. To
+  use it, copy the starter's template and the rules of its `main.css` on the
+  headers of the lists.
+- **Links**: a link that leads away from `site.baseUrl` opens in a new tab,
+  with `rel=noopener`, also in components and the live demo; a link of
+  `mainNavigation` can show an `icon` in place of its text.
+- **Page parts**: a page's `slogan` fills `{{slogan}}`;
+  `_content/<language>/footer.md` fills `{{footerSections}}`, each `####`
+  heading a column: add it to the footer of `templates/document.html`, as
+  the starter has it; a dropdown with the class `commands` shows a list of
+  commands as a code block.
+- **Polling**: `blyss serve --watch --poll`, or `BLYSS_POLL=1`, rebuilds in
+  a container whose host saves changes that no watcher in it is told of.
 
 ### Changes
 
-- **Starter books**: the starter has a second book, the Demo Book in
-  `_content/<language>/books/demo/`, so that its top bar shows the menu of
-  the books, now titled by the new label `books` ("Books", "Bücher"). The
-  Demo Book shows authors and users what Blyss can do: each aspect and each
-  component has a doc of its own, with a live demonstration, its code, a
-  short how-to and a link to the documentation, in seven chapters on
-  writing, rich texts, components, agentic co-authoring, the look,
-  languages and the reach of a website. Its images are in
-  `static/assets/img/demo/`. Replace or delete the book in your website.
-  Both books follow nearly the same order: in the Blyss book, "Agentic
-  co-authoring" is a chapter of its own after "Authoring", at
-  `/<language>/books/blyss/agentic-co-authoring/`, components come before
-  templates and configuration, and "Markdown spice" starts with task lists,
-  callouts and code.
-- **Starter texts**: the starter's texts and the README follow the
-  editorial rules of `AGENTS.md`: British spelling, brands without mixed
-  case, such as Github and Myst, straight quotation marks, German pair or
-  neutral forms in place of the masculine for everyone, abbreviations
-  spelt out where first used, with the abbreviation in parentheses, and the terms of the Blyss book in italics
-  where a doc first defines them.
-- **Starter links**: the links of the top bar, of the footer, of the tag
-  cloud and of the list pages, but the titles of the post cards, are no
-  longer underlined; while hovered, they show their dotted underline barely,
-  almost transparent, on the list pages a little more visibly.
-- **Starter headings**: on pages, posts and list pages, a brush-like stroke
-  tinted from yellow to blue like the frame bends from below the logo down to
-  the first letter of the heading, behind it, fine at both ends. It shows only
-  where the heading stands away from the logo, so neither with
-  `alignOther: "left"` nor on a phone.
-- **Tag cloud**: the tag index, `/<language>/tags/`, is a tag cloud across
-  the whole width of the page: each tag keeps its post count and is the
-  larger the more posts it has, by its `data-weight` from 1 to 9 on a
-  logarithmic scale, which the starter's stylesheet turns into font sizes.
-  The starter draws it as a ragged cloud, tinted from yellow to blue like the
-  frame of the page, with its tags higher or lower, wider apart or slightly
-  tilted. To give a website the cloud, copy the `.tag-cloud` rules of the starter's
-  `static/assets/css/main.css` into its stylesheet.
-- **Archive and tag pages**: each page of a list shows its posts as cards, with
-  the date, the `description` as the teaser, the tags and a "Read more" link,
-  and beside them an index of every post of the list, folded by year, with
-  every year closed at first. The
-  starter's `static/assets/js/post-stream.js` adds the cards of the older pages
-  as one scrolls; the pager remains for readers without JavaScript. New
-  labels: `readMore`, `allPosts`, `undated` and `loadingPosts`, English by
-  default. To update a website, add the labels in each language, copy the
-  script, add it to `templates/document.html` as the starter does, and copy
-  the rules of `.post-card`, `.post-stream`, `.post-index` and `.post-list`
-  from the starter's `static/assets/css/main.css`.
-- **Banner**: at a terminal, `blyss init` and `blyss serve` (so also
-  `npm start` and `npm run dev`) greet with BLYSS in large letters and the
-  name and version of its npm package, in a frame, above their messages; a
-  pipe or a log gets the messages alone.
-- **Check**: `blyss check` warns of each `#` heading in the text of a page,
-  a post or a doc, whose title the templates already show as its heading.
-- **Starter**: a favicon, `static/assets/img/favicon.svg`, shows the
-  mark of the placeholder logo in the browser's tab; `document.html` links it.
-- **Starter**: in centered text, such as the home page, a code block is as
-  wide as its code and centered, as a table is; its lines still start at the
-  left. A code block in a component keeps its own layout.
-- **Starter**: the text font is Fira Sans Condensed instead of Titillium
-  Web. It sets text about as wide, and adds Greek, Cyrillic and Vietnamese
-  to the Latin script of Titillium Web, so that the browser no longer takes
-  their letters from another font. The text column is `75ch` instead of
-  `70ch`, as its zeros are narrower, so that it stays as wide. The logo
-  keeps its glyphs.
-- **Starter**: the footer is flat, tinted like the overlay and reaches
-  from frame to frame at the bottom of the page, also of a page shorter
-  than the window. It starts on the left whatever `layout.alignHome` and
-  `layout.alignOther` say, and is not sticky. Its last line lies behind the
-  bar of the closed overlay, through which its links stay clickable, and
-  the bar fades into the footer as the footer comes into view, leaving
-  only its button. A short, flat `footer.md`, a single paragraph or
-  sections of a `####` heading and one paragraph each, fills that line,
-  so that the whole footer lies behind the bar. The footer leaves the frame visible.
-- **Starter**: the about page invites authors, users and developers to
-  contribute, and links the repository on GitHub with its mark.
-- **Starter**: code is set in Fira Mono, also from Google Fonts, in place
-  of the monospaced font of each system, so that it looks the same
-  everywhere and matches Fira Sans Condensed. The system fonts remain its
-  fallback.
-- **Starter**: a post, "One apostrophe, six shells", tells of a day of work
-  on Blyss with an AI agent, and of the quotes that a suggested command
-  needs so that POSIX shells and PowerShell read it alike.
-- **Renderer**: in the browser, code in nginx is highlighted too, beside
-  the languages that highlight.js calls common.
-- **Docs**: the README, the book and the starter's home page create a
-  website with `npx @blooniverse/blyss@latest init`, so that `npx` fetches
-  the newest release instead of running an older one that is installed in
-  the current project or globally.
-- **Agents**: `AGENTS.md` at the root of the repository replaces
-  `.github/copilot-instructions.md`, so that every agent that reads it,
-  Copilot included, gets the instructions for working on Blyss. It points
-  to the starter's `AGENTS.md` for the content of a website. It says that
-  Blyss trusts its authors, so that a review finding that needs input
-  malformed on purpose is answered as won't-fix.
-- **Compatibility of dependencies**: `AGENTS.md` requires an assessment of
-  compatibility with each change to the version of a dependency in
-  `package.json`: its release notes, the versions of Node.js that it
-  supports, its own dependencies, its licence, the output of the starter
-  and the tests. The pull request reports it, and its template asks for it.
-- **Validation of Markdown**: a change only to Markdown needs Vale where the
-  writing rules apply, `npm test` only if the build reads it, and a review
-  by a code-review sub-agent only if it adds or changes commands or
-  procedures. The pull request template says which checks a change needs.
-- **Abbreviations in compact lists**: `AGENTS.md` lets a compact list, such
-  as the features in the README, use abbreviations without spelling them
-  out, so that its items stay short. Vale no longer checks the
-  abbreviations in lists.
-- **Release posts**: each version of Blyss gets a post in the starter, in
-  every language, and the posts on all earlier versions stay; the first is
-  on 1.0.0. `AGENTS.md` tells an agent how to write it from the version's
-  section of this changelog, and the steps of a release in
-  `cd-prod-publish-npm.yml` have it written before the release is published.
-  The workflow publishes nothing while a language lacks the post on the
-  version or has it as a draft.
-- **Tests**: the tests of the starter expect a further page of its archive
-  and of each tag for every `pagination.pageSize` of their posts, so that
-  they hold as the starter's posts add up.
-- **Workflows**: the starter's content check, the repository's tests and
-  its npm publishing use v7 of `actions/checkout` and `actions/setup-node`,
-  which run on Node.js 24: GitHub warns that v4 targets Node.js 20, which
-  is deprecated.
-- **Publishing to npm**: the one-time setup in `cd-prod-publish-npm.yml`
-  follows the first release through the workflow step by step. npm lets a
-  new trusted publisher expire unless its first publish succeeds within 2
-  days: it is added when the GitHub release is the last step left, and
-  tokens are disallowed once npmjs.com shows the version with provenance.
-- **Release branches**: a branch `release/<version>`, such as
-  `release/2.0.0`, holds what a version needs before its GitHub release:
-  its `version`, its date in this changelog and its post. `AGENTS.md`, the
-  pull request template and the steps of a release in
-  `cd-prod-publish-npm.yml` name it.
-- **Dependencies**: Blyss needs marked 18.4.2 and highlight.js 11.13.0, or
-  a later release of the same major version, and Temml 0.14.1. They fix
-  cases of Markdown, highlighted code and formulas, and highlight.js now
-  colours the options of shell commands, such as `--lang`. Temml's
-  stylesheet and font are unchanged, so websites keep their copies in
-  `static/assets/temml/`.
+- **Starter books**: a second book, the Demo Book, shows authors what Blyss
+  can do, each feature live with a short how-to; replace or delete it in
+  your website. The Blyss book is reordered, with "Agentic co-authoring" as
+  a chapter of its own, and the menu of the books takes the new label
+  `books`.
+- **Starter look**: Fira Sans Condensed and Fira Mono, a favicon, a flat
+  footer behind the bar of the overlay, a brush stroke behind headings,
+  quieter underlines of links, centred code blocks in centred text and
+  spaced thematic breaks.
+- **Archive and tags**: the lists show their posts as cards, beside an index
+  by year, and load older ones while scrolling; the tag index is a tag cloud
+  weighted by posts. To update a website, add the labels `readMore`,
+  `allPosts`, `undated` and `loadingPosts`, copy
+  `static/assets/js/post-stream.js` and link it in
+  `templates/document.html`, and copy the rules of `.post-card`,
+  `.post-stream`, `.post-index`, `.post-list` and `.tag-cloud` from the
+  starter's `main.css`.
+- **Starter texts**: they follow the writing rules of `AGENTS.md`; a privacy
+  page, an about page that invites contributions and the post "One
+  apostrophe, six shells" are new.
+- **Command line**: `blyss init` and `blyss serve` greet with a banner at a
+  terminal; `blyss check` warns of a `#` heading in a text; the docs create
+  a website with `npx @blooniverse/blyss@latest init`.
+- **Renderer**: in the browser, code in nginx is highlighted too.
+- **Dependencies**: marked 18.4.2 and highlight.js 11.13.0, or a later
+  release of the same major version, and Temml 0.14.1. Temml's stylesheet
+  and font are unchanged.
+- **npm scripts**: `blyss init`, the starter and the docs write every npm
+  script with `run`, such as `npm run start`; `npm start` still works.
+- **Repository**: `AGENTS.md` replaces `.github/copilot-instructions.md` and
+  sets the rules for writing, validation, dependencies and release posts;
+  release branches are named `release/<version>`; the workflows use v7 of
+  the Github actions.
 
 ### Fixes
 
-- **Book navigation**: on wide screens, where the navigation of a book
-  scrolls on its own beside the doc, each doc no longer opens it at its
-  top. The starter's `static/assets/js/book-navigation.js` opens it where
-  the doc before in the same book left it, and scrolls it only as far as
-  needed to show the current doc. To update a website, copy the script into
-  its `static/assets/js/` and add
-  `<script src="/assets/js/book-navigation.js" defer></script>` to its
+- **Book navigation**: it keeps its scroll position from doc to doc. To
+  update a website, copy `static/assets/js/book-navigation.js` and add
+  `<script src="/assets/js/book-navigation.js" defer></script>` to
   `templates/book.html`.
-- **Starter lines**: a thematic break, `---` in Markdown, has room above
-  and below it in the starter's stylesheet, as a soft line in its palette,
-  instead of touching the heading that follows it.
 - **Output written into during a build**: a build no longer fails with
-  `ENOTEMPTY` when another program adds a file to `public/` while the build
-  deletes it, as Finder does with `.DS_Store` through the mount of a
-  container under `blyss serve --watch --poll`. The build moves the previous
-  output aside, to `.blyss.deleting/` beside it, before deleting it. A
-  build that is interrupted meanwhile leaves it behind until the next one:
-  add `.blyss.deleting/` to the `.gitignore` of an existing website.
-  `blyss init --starter` does not copy it.
-- **Comments in regions**: text between two HTML comments on one line, such
-  as `<!-- a --> text <!-- b -->`, before the first card of
-  `heroCards.md` or `overlayCards.md`, or in `hero.md` or `overlay.md`,
-  stops the build instead of counting as a comment. A line of many
-  comments followed by text no longer makes the build hang.
-- **Missing translations**: for the home page, the page "not found" and the
-  start page of a book, the `blyss new` command that `blyss check` suggests
-  has `--slug index` or `--slug 404`, so that it creates `index.md` or
-  `404.md` instead of a file named after the title.
-- **Docs without a start page**: `blyss new doc` no longer creates a doc in a
-  language that lacks the start page of its book, which `blyss check` and
-  builds with drafts refused. It names the command that creates the start
-  page, with the `translationKey` of the start page in another language.
-- **Translation keys in commands**: the `blyss new` commands that
-  `blyss check` and `blyss new` suggest put a `translationKey` that a shell
-  would read otherwise in quotes that POSIX shells and PowerShell read alike,
-  as in `--key "what's-new"`, so that they run as suggested.
-- **Hello-world post**: the starter's post "Hello Blyss" names its own files
-  and URLs, such as `_content/en/posts/000000-init-hello-world.md` at
-  `/en/posts/000000-init-hello-world/`, instead of names that no file has.
-- **Changelog**: the section of 0.9.1 no longer says that it was published
-  on npm, where Blyss first appeared with 1.0.0, nor lists the directories
-  that 1.0.0 renamed.
-
+  `ENOTEMPTY` when another program writes into `public/` meanwhile. Add
+  `.blyss.deleting/` to the `.gitignore` of an existing website.
+- **Comments in regions**: text between two HTML comments on one line stops
+  the build instead of counting as a comment, and many comments on a line no
+  longer make it hang.
+- **Suggested commands**: `blyss check` suggests `--slug index` or
+  `--slug 404` where needed and quotes a `translationKey` for every shell;
+  `blyss new doc` refuses a doc whose book lacks its start page in that
+  language, and names the command that creates it.
+- **Starter**: the post "Hello Blyss" names its own files and URLs, and the
+  section of 0.9.1 in this changelog is corrected.
 ## 1.0.0 — 2026-11-29
 
 ### Breaking changes

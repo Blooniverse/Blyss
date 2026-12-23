@@ -135,7 +135,7 @@ async function removeCreated(created) {
 }
 
 function successMessage(cwd, destination, directory, starter) {
-  const steps = ["npm install", "npm run build", "npm start"];
+  const steps = ["npm install", "npm run build", "npm run start"];
   if (destination !== cwd) {
     const location = isAbsolute(directory) ? destination : relative(cwd, destination);
     steps.unshift(`cd ${/\s/.test(location) ? `"${location}"` : location}`);

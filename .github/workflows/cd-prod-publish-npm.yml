@@ -99,6 +99,6 @@ jobs:
             process.exit(1);
           }' "$(npm --version)"
     - run: npm ci
-    - run: npm test
+    - run: npm run test
     - name: Publish to npm
       run: npm publish

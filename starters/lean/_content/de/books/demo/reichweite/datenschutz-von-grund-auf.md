@@ -42,5 +42,5 @@ componentMermaid: {
 
 ## Mehr erfahren
 
-- [Diagramme und eigenes Hosting](/de/books/blyss/komponenten/#diagramme-und-eigenes-hosting)
+- [Diagrammbibliotheken selbst hosten](/de/books/blyss/komponenten/#diagrammbibliotheken-selbst-hosten)
 - [Gestaltung und Schriften](/de/books/blyss/vorlagen/#gestaltung-und-schriften)

@@ -16,7 +16,7 @@ Branch: feat/…, fix/…, docs/…, test/… or release/…
 See [AGENTS.md](https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md).
 
 - [ ] For a change to code: `node --check` passes on all JavaScript files, including the starter's browser scripts
-- [ ] For a change to code or to a file that the build reads: `npm test` passes, run as a user other than root
+- [ ] For a change to code or to a file that the build reads: `npm run test` passes, run as a user other than root
 - [ ] For a change to `README.md`, `AGENTS.md` or the starter's texts: Vale reports nothing on the changed lines
 - [ ] A changed guarantee has a test that checks it
 - [ ] A changed version of a dependency in `package.json` comes with an assessment of its compatibility, as `AGENTS.md` asks

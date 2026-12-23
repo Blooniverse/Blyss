@@ -16,7 +16,7 @@ npx @blooniverse/blyss@latest init my-site
 cd my-site
 npm install
 npm run build
-npm start
+npm run start
 ```
 
 Then open `http://localhost:3000`. [Installation and commands](/en/books/blyss/installation/) explains each step.

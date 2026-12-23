@@ -5,29 +5,44 @@ order: 8
 translationKey: blyss-development
 ---
 
+## Repository
+
 The Blyss repository contains:
 
 - `bin/` and `src/`: the engine.
-- `starters/lean/`: the bundled website starter.
+- `starters/lean/`: the bundled starter, which `blyss init` copies into new websites.
 - `test/`: the tests.
 
-Its root configuration previews the starter; it is not itself a website.
+The repository's `blyss.config.js` renders the starter as a preview; content, static files, templates and components belong in `starters/lean/`, not in the root of the repository.
+
+With Node.js 24 or newer:
 
 ```bash
-npm install     # install engine dependencies
-npm run build   # render the starter into public/
-npm start       # serve public/ on localhost:3000
-npm test        # build and run the test suite
+npm ci
+npm run build
+npm run start
+npm run dev
+npm run test
 ```
 
-Keep website content, assets, templates and components in the starter, from which `blyss init` copies them. `public/` is disposable.
+- `npm ci` installs the engine's dependencies, as `package-lock.json` names them, and creates no website.
+- `npm run build` renders the starter into `public/`, which Git ignores.
+- `npm run start` serves this output, on port 3000 by default.
+- `npm run dev` builds with the drafts, serves the output and rebuilds and reloads on each change.
+- `npm run test` builds it anew, then runs the tests.
 
-The engine reads Markdown in `src/build/markdown.js`, and the directives of Myst in `src/build/directives.js`. It has three dependencies:
+`public/` is generated: never edit it by hand.
 
-- `marked` for Markdown. It is tested with `marked` 18; versions before 16.3.0 lack a required hook.
-- `temml` for MathML. It is pinned to an exact version because the starter ships its stylesheet and font. When updating Temml, copy `Temml-Local.css` and `Temml.woff2` from `node_modules/temml/dist/` into `starters/lean/static/assets/temml/`; a test checks this.
+## Markdown dependencies
+
+`src/build/markdown.js` reads Markdown, and `src/build/directives.js` the directives of Myst. The engine has three dependencies:
+
+- `marked` for Markdown. It is tested with `marked` 18; versions before 16.3.0 lack the hooks that protect formulae from Markdown's emphasis.
+- `temml` for MathML. It is pinned to an exact version because the starter ships its stylesheet and font. When updating Temml, copy `Temml-Local.css` and `Temml.woff2` from `node_modules/temml/dist/`, and `node_modules/temml/LICENSE` as `LICENSE.txt`, into `starters/lean/static/assets/temml/`; a test checks that the stylesheet and the font match.
 - `highlight.js` for code.
 
 Only `src/build/libraries.js` names these dependencies. For a component that reads Markdown in the browser, `src/build/browser.js` publishes `markdown.js` and the modules that it imports as they are, with a `libraries.js` that names copies of the libraries. These modules must therefore use nothing that only Node.js has; a test checks their imports.
+
+Check a change to the engine with the starter in both languages. How to maintain a website that Blyss created is in [Installation](/en/books/blyss/installation/) and [Deployment](/en/books/blyss/deployment/).
 
 Blyss was initially developed with assistance from Microsoft 365 Copilot in August 2026 and is co-developed by Blooniverse and Github Copilot.
