@@ -9,7 +9,7 @@ Tell a story in pictures: the gallery lines up your images, brings one to the ce
 
 ## See it
 
-A day at the lake, from dawn to night. Use the arrows to move along, and click or touch the image in the centre to see it larger.
+A day at the lake, from dawn to night. Use the arrows or the arrow keys to move along, and click or touch the image in the centre to see it larger: the arrow keys move along there too.
 
 ```{{componentGallery}}
 ---

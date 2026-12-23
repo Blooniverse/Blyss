@@ -9,7 +9,7 @@ Erzählen Sie eine Geschichte in Bildern: Die Galerie reiht Ihre Bilder auf, hol
 
 ## So sieht es aus
 
-Ein Tag am See, vom Morgengrauen bis zur Nacht. Blättern Sie mit den Pfeilen weiter, und klicken oder tippen Sie auf das Bild in der Mitte, um es größer zu sehen.
+Ein Tag am See, vom Morgengrauen bis zur Nacht. Blättern Sie mit den Pfeilen oder den Pfeiltasten weiter, und klicken oder tippen Sie auf das Bild in der Mitte, um es größer zu sehen: Auch dort blättern die Pfeiltasten weiter.
 
 ```{{componentGallery}}
 ---

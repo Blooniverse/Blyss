@@ -111,6 +111,9 @@
   sets the rules for writing, validation, dependencies and release posts;
   release branches are named `release/<version>`; the workflows use v7 of
   the Github actions.
+- **Starter gallery**: the left and right arrow keys also browse the
+  expanded image, and the strip follows behind. To update a website, copy
+  `components/componentGallery/componentGallery.js`.
 
 ### Fixes
 
