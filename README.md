@@ -32,7 +32,7 @@ It ships with a versatile and dependency-free Node.js server.
     - **Labels, numbers & references**: Numbered figures & formulae, plus refs that fill in their own text.
     - **Footnotes**: `[^footnote]`
     - **Compatibility**: [Marktext.me](https://marktext.me), [Obsidian.md](https://obsidian.md), etc.
-- **Authoring with 3 content types**: book doc, page, post.
+- **Authoring with 3 content types**: doc, page, post.
     - Any number of books in `_content/<language>/books/`, each with its own navigation.
     - `draft: true` in Frontmatter.
     - In-browser content editing via: [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/).

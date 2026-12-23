@@ -15,7 +15,7 @@ title: Why Blyss
 - **Compatibility**: [Marktext.me](https://marktext.me), [Obsidian.md](https://obsidian.md), etc.
  
 #### Authoring
-- **3 content types**: book doc, page, post.
+- **3 content types**: doc, page, post.
     - Any number of books, each with its own navigation.
     - `draft: true` in Frontmatter.
     - In-browser content editing via: [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/).
