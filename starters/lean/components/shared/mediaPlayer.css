@@ -85,6 +85,11 @@
 .media-player .time { min-width: 6.5em; font-size: .85em; font-variant-numeric: tabular-nums; text-align: center; }
 .media-player select { font: inherit; font-size: .85em; }
 .media-player .gap { flex: 1 0 0; }
+/* Simple controls leave out the speed, shuffle, repeat and picture in picture, and the playlist button unless the
+   playlist starts hidden. Full controls give the seek bar a row of its own, above the buttons. */
+.media-player[data-controls="simple"] .controls > :is([data-action="speed"], .gap, [data-action="shuffle"], [data-action="repeat"], [data-action="pictureInPicture"]),
+.media-player[data-controls="simple"]:not([data-show-playlist="false"]) [data-action="playlist"] { display: none; }
+.media-player[data-controls="full"] [data-action="seek"] { flex-basis: 100%; order: -1; }
 
 .media-player .playlist { margin: .5rem 0 0; padding-left: 1.75rem; }
 .media-player .playlist li { margin: .15rem 0; }
@@ -123,8 +128,6 @@ component-media-player:defined .playlist li[aria-current] { background: var(--ti
 component-media-player:defined .playlist .type { grid-column: 2; grid-row: 1; color: var(--color202grey); }
 component-media-player:defined .playlist .title { grid-column: 3; grid-row: 1; justify-self: start; }
 component-media-player:defined .playlist .poster { display: block; grid-column: 1; grid-row: 1; width: 4rem; aspect-ratio: var(--aspect-ratio, 16/9); object-fit: cover; border-radius: 4px; }
-/* Its seek bar takes a row of its own, above the buttons. */
-component-media-player.media-player [data-action="seek"] { flex-basis: 100%; order: -1; }
 component-media-player:focus { outline: none; }
 
 /* textStyle "statement" shows a text centred, in letters that grow with the screen, on the gradient of the theme:

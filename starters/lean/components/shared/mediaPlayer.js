@@ -3,7 +3,9 @@
 // and the core uses those that it finds, so that each player has the controls of its own:
 // - play, previous and next: previous starts the item anew after its first seconds;
 // - seek and the time, mute and volume, speed, subtitles, fullscreen and picture-in-picture;
-// - shuffle, repeat (off, all, one) and playlist, which shows and hides the playlist.
+// - shuffle, repeat (off, all, one) and playlist, which shows and hides the playlist: hidden at the start where
+//   data-show-playlist is false.
+// With data-controls="simple", the stylesheet hides some of them (see mediaPlayer.css).
 // Files play in the browser's own <video> or <audio> element, HLS streams there too where the browser plays them
 // itself and with hls.js elsewhere, DASH streams with dash.js: the browser loads these libraries from the URLs of
 // data-library-hls and data-library-dash once an item needs one. A video on Youtube or on Vimeo plays in their
@@ -433,6 +435,7 @@ export class MediaPlayer extends HTMLElement {
     for (const control of this.querySelectorAll("[data-action]")) this.#controls[control.dataset.action] = control;
     if (this.dataset.mode === "modal") this.#modal();
     this.#wire();
+    if (this.dataset.showPlaylist === "false") this.#showPlaylist(false);
     this.#order = this.#items.map((item, index) => index);
     if (this.dataset.shuffle === "true") this.#shuffle(true);
     this.#repeat(this.dataset.repeat);
@@ -496,11 +499,7 @@ export class MediaPlayer extends HTMLElement {
       this.#repeat({ off: "all", all: "one", one: "off" }[this.dataset.repeat]);
       this.#show();
     });
-    playlist?.addEventListener("click", () => {
-      const list = this.querySelector(".playlist");
-      list.hidden = !list.hidden;
-      playlist.setAttribute("aria-pressed", String(!list.hidden));
-    });
+    playlist?.addEventListener("click", () => this.#showPlaylist(this.querySelector(".playlist").hidden));
     this.querySelector(".playlist").addEventListener("click", event => {
       const title = event.target.closest(".title");
       if (!title) return;
@@ -690,6 +689,11 @@ export class MediaPlayer extends HTMLElement {
       this.#order = this.#index < 0 ? rest : [this.#index, ...rest];
     } else this.#order = this.#items.map((item, index) => index);
     this.#controls.shuffle?.setAttribute("aria-pressed", String(on));
+  }
+
+  #showPlaylist(shown) {
+    this.querySelector(".playlist").hidden = !shown;
+    this.#controls.playlist?.setAttribute("aria-pressed", String(shown));
   }
 
   #repeat(mode = "off") {

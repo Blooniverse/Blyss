@@ -11,6 +11,12 @@ labelLive: Live
 labelUnplayable: Dieses Element lässt sich hier nicht abspielen.
 labelOpen: Player öffnen
 labelClose: Player schließen
+labelSpeed: Geschwindigkeit
+labelShuffle: Zufällige Reihenfolge
+labelRepeatOff: "Wiederholen: aus"
+labelRepeatAll: "Wiederholen: alle"
+labelRepeatOne: "Wiederholen: dieses Element"
+labelPlaylist: Wiedergabeliste
 ---
 
 - [Glockenspiel](/assets/media/demo/chimes.mp3) Drei Glocken nacheinander

@@ -76,8 +76,9 @@
   branch.
 - **Players**: video, audio and media players play files, HLS and DASH
   streams, and Youtube and Vimeo videos once a visitor agrees, in the page
-  or in an overlay; the media player also shows images and texts, plain or
-  as statements. To use them, copy their directories,
+  or in an overlay, with simple or full controls and their playlist shown
+  or hidden at the start; the media player also shows images and texts,
+  plain or as statements. To use them, copy their directories,
   `components/_shared/media.js`, `components/shared/`, their texts and their
   settings from the starter. `blyss serve` sends media with their content
   types and answers range requests, so that a browser can seek.

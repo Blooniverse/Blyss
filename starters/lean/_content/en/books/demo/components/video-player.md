@@ -25,7 +25,7 @@ The video on Youtube plays only once you agree to load Youtube's player: until t
 
 ### In an overlay
 
-With `mode: modal`, the player waits behind a button with the first poster and opens in an overlay, here 40rem wide with a screen 18rem high:
+With `mode: modal`, the player waits behind a button with the first poster and opens in an overlay, here 40rem wide with a screen 18rem high and with full controls:
 
 ```{{componentVideoPlayer}}
 ---
@@ -33,6 +33,7 @@ title: The lake in an overlay
 mode: modal
 width: 40rem
 height: 18rem
+controls: full
 ---
 
 - [Dawn](/assets/media/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) The sky turns from orange to blue
@@ -62,6 +63,7 @@ title: The lake in an overlay
 mode: modal
 width: 40rem
 height: 18rem
+controls: full
 ---
 
 - [Dawn](/assets/media/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) The sky turns from orange to blue
@@ -76,6 +78,7 @@ height: 18rem
 - Link a stream, `.m3u8` or `.mpd`, or a video on Youtube or Vimeo in the same way.
 - Set `repeat`, `autoplayNext` or `aspectRatio` in the block, and leave the rest to `components.componentVideoPlayer` in `blyss.config.js`.
 - Set `mode: modal` to open the player in an overlay. `width` and `height` size the player in the page and the overlay alike, such as `width: 40rem` and `height: 18rem`; without them, the player fills its place in the page and the overlay suits the window.
+- Set `controls: full` to add buttons for the speed, shuffle, repeat and picture in picture, and `showPlaylist: false` to hide the playlist behind its button at the start.
 
 ## Learn more
 

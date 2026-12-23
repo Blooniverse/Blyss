@@ -5,7 +5,7 @@ order: 1
 translationKey: demo-components-media-player
 ---
 
-Erzählen Sie eine Geschichte mit jeder Art von Medien: Der Medienplayer spielt Videos und Klänge ab und zeigt Bilder und Texte, jeweils eine Weile, in einer Wiedergabeliste. Seine Bedienelemente gehen weiter als die des Videoplayers: Zufallswiedergabe, Wiederholung, Tempo, Untertitel, Bild im Bild, Vollbild und Tasten.
+Erzählen Sie eine Geschichte mit jeder Art von Medien: Der Medienplayer spielt Videos und Klänge ab und zeigt Bilder und Texte, jeweils eine Weile, in einer Wiedergabeliste. Standardmäßig gehen seine Bedienelemente weiter als die des Videoplayers: Zufallswiedergabe, Wiederholung, Tempo, Untertitel, Bild im Bild, Vollbild und Tasten.
 
 ## So sieht es aus
 
@@ -48,6 +48,7 @@ imageDuration: 4s
 - Setzen Sie mit `imageDuration` und `textDuration` die Zeit, die ein Bild und ein Text zu sehen sind, etwa `4s`.
 - Setzen Sie `shuffle: true` für eine zufällige Reihenfolge und `repeat` für den Anfang; Besuchende ändern beides mit den Schaltflächen.
 - Setzen Sie `textStyle: statement`, um die Texte als Aussagen zu zeigen: zentriert, in Buchstaben, die mit dem Bildschirm wachsen, auf dem Farbverlauf des Themes.
+- Setzen Sie `controls: simple` für die Bedienelemente, die der Videoplayer standardmäßig zeigt, und `showPlaylist: false`, um die Wiedergabeliste anfangs hinter ihrer Schaltfläche zu verbergen.
 
 ## Mehr erfahren
 

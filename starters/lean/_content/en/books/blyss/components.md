@@ -183,7 +183,7 @@ The starter includes three players, which play a playlist, item after item:
 
 - `componentVideoPlayer`: videos, from files, streams, Youtube and Vimeo.
 - `componentAudioPlayer`: audio files and streams.
-- `componentMediaPlayer`: all of these, images and texts, with buttons to shuffle, repeat, change the speed and show a video in picture in picture.
+- `componentMediaPlayer`: all of these, images and texts.
 
 The [demo](/en/books/demo/components/media-player/) shows each of them. A player's block holds its playlist: the first list of its text, one item per line. The text before the list introduces the player.
 
@@ -199,17 +199,21 @@ The [demo](/en/books/demo/components/media-player/) shows each of them. A player
 
 A player refuses an item it cannot play, as the audio player refuses a video on Youtube, and stops the build. Without Javascript, the playlist remains a list of links. A player loads a file from another website or a stream only when a visitor plays it.
 
+Each player shows simple or full controls. Simple controls play and pause, skip to the next or the previous item, seek, mute and set the volume; in the video and the media player, they also show subtitles and full screen. Full controls add buttons for the speed, shuffle, repeat and picture in picture, and one that shows and hides the playlist.
+
 These settings apply to one player in its block and to all of them in `blyss.config.js`:
 
 | Setting | Values |
 | --- | --- |
 | `mode` | `inline`, the default, shows the player in the page; `modal` shows a button in its place, with the first poster if an item has one, which opens the player in an overlay |
+| `controls` | `simple`, the default of the video and the audio player, or `full`, that of the media player |
+| `showPlaylist` | whether the playlist shows at the start; with `false`, it starts hidden, and the playlist button shows it, with simple controls too |
 | `width` | `auto`, the default, or a CSS length, such as `40rem` or `80%`: the width of the player in the page, or of its overlay |
 | `height` | `auto`, the default, or a CSS length without `%`: the height of the screen in the page and in the overlay; not for the audio player |
 | `aspectRatio` | the width and the height of the screen, such as `16/9`, while `height` is `auto`; not for the audio player |
 | `repeat` | `off`, `all` to start the playlist anew after its last item, or `one` to repeat each item |
 | `autoplayNext` | whether the next item plays once one has ended |
-| `shuffle` | whether the media player plays its items in random order |
+| `shuffle` | whether a player plays its items in random order |
 | `imageDuration`, `textDuration` | how long the media player shows an image or a text, such as `6s` |
 | `textStyle` | `plain`, the default, or `statement`: the media player shows a text centred, in letters that grow with the screen, on the theme's gradient |
 | `libraryHls`, `libraryDash` | the URLs of hls.js and dash.js |

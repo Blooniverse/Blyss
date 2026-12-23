@@ -183,7 +183,7 @@ Der Starter enthält drei Player, die eine Wiedergabeliste Element für Element 
 
 - `componentVideoPlayer`: Videos aus Dateien, Streams, von Youtube und Vimeo.
 - `componentAudioPlayer`: Audiodateien und Streams.
-- `componentMediaPlayer`: all dies, dazu Bilder und Texte, mit Schaltflächen für zufällige Reihenfolge, Wiederholung, Geschwindigkeit und Bild im Bild.
+- `componentMediaPlayer`: all dies, dazu Bilder und Texte.
 
 Die [Demo](/de/books/demo/komponenten/medienplayer/) zeigt jeden von ihnen. Der Block eines Players enthält seine Wiedergabeliste: die erste Liste seines Textes, ein Element pro Zeile. Der Text vor der Liste leitet den Player ein.
 
@@ -199,17 +199,21 @@ Die [Demo](/de/books/demo/komponenten/medienplayer/) zeigt jeden von ihnen. Der 
 
 Ein Player lehnt ein Element ab, das er nicht abspielen kann, wie der Audioplayer ein Video auf Youtube, und hält den Build an. Ohne Javascript bleibt die Wiedergabeliste eine Liste von Links. Eine Datei einer anderen Website oder einen Stream lädt ein Player erst, wenn Besuchende ihn abspielen.
 
+Jeder Player zeigt einfache oder vollständige Bedienelemente. Einfache Bedienelemente spielen ab und halten an, springen zum nächsten oder vorigen Element, setzen die Position, schalten stumm und regeln die Lautstärke; im Video- und im Medienplayer zeigen sie auch Untertitel und Vollbild. Vollständige Bedienelemente fügen Schaltflächen für Geschwindigkeit, zufällige Reihenfolge, Wiederholung und Bild im Bild hinzu, dazu eine, die die Wiedergabeliste zeigt und verbirgt.
+
 Diese Einstellungen gelten im Block für einen Player und in `blyss.config.js` für alle:
 
 | Einstellung | Werte |
 | --- | --- |
 | `mode` | `inline`, der Standard, zeigt den Player in der Seite; `modal` zeigt an seiner Stelle eine Schaltfläche, mit dem ersten Vorschaubild, falls ein Element eines hat, die den Player in einem Overlay öffnet |
+| `controls` | `simple`, der Standard des Video- und des Audioplayers, oder `full`, der des Medienplayers |
+| `showPlaylist` | ob die Wiedergabeliste zu Beginn zu sehen ist; mit `false` ist sie anfangs verborgen, und die Schaltfläche der Wiedergabeliste zeigt sie, auch bei einfachen Bedienelementen |
 | `width` | `auto`, der Standard, oder eine CSS-Länge wie `40rem` oder `80%`: die Breite des Players in der Seite oder seines Overlays |
 | `height` | `auto`, der Standard, oder eine CSS-Länge ohne `%`: die Höhe des Bildschirms in der Seite und im Overlay; nicht für den Audioplayer |
 | `aspectRatio` | Breite und Höhe des Bildschirms, etwa `16/9`, solange `height` `auto` ist; nicht für den Audioplayer |
 | `repeat` | `off`, `all`, um die Wiedergabeliste nach ihrem letzten Element neu zu beginnen, oder `one`, um jedes Element zu wiederholen |
 | `autoplayNext` | ob das nächste Element spielt, sobald eines endet |
-| `shuffle` | ob der Medienplayer seine Elemente in zufälliger Reihenfolge spielt |
+| `shuffle` | ob ein Player seine Elemente in zufälliger Reihenfolge spielt |
 | `imageDuration`, `textDuration` | wie lange der Medienplayer ein Bild oder einen Text zeigt, etwa `6s` |
 | `textStyle` | `plain`, der Standard, oder `statement`: Der Medienplayer zeigt einen Text zentriert, in Buchstaben, die mit dem Bildschirm wachsen, auf dem Farbverlauf des Themes |
 | `libraryHls`, `libraryDash` | die URLs von hls.js und dash.js |

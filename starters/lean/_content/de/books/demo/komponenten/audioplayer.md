@@ -40,6 +40,7 @@ repeat: all
 - Legen Sie Ihre Audiodateien in `static/` ab, zum Beispiel in `static/assets/media/`, oder verlinken Sie sie auf einer anderen Website.
 - Schreiben Sie einen Listenpunkt pro Datei: einen Link mit ihrem Titel, dann ihren Bildtext.
 - Setzen Sie `repeat` auf `all`, um die Liste immer wieder abzuspielen, oder auf `one`, um jedes Element zu wiederholen; `autoplayNext: false` hält nach jedem Element an.
+- Setzen Sie `controls: full`, um Schaltflächen für Geschwindigkeit, zufällige Reihenfolge und Wiederholung hinzuzufügen, und `showPlaylist: false`, um die Wiedergabeliste anfangs hinter ihrer Schaltfläche zu verbergen.
 
 ## Mehr erfahren
 
