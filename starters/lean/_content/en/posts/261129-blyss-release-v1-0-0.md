@@ -2,6 +2,7 @@
 title: "Blyss 1.0.0: the first release on npm"
 description: Blyss 1.0.0 brings the multilingual static site generator to npm, with a bilingual starter, books, formulas, components and co-authoring with AI agents.
 datePublished: 2026-11-29
+author: Blyss SSG
 translationKey: 261129-blyss-release-v1-0-0
 tags: [Blyss]
 ---
