@@ -47,5 +47,5 @@ The page you requested does not exist. It may have been moved or deleted.
 
 ## Learn more
 
-- [Front matter and URLs, with the not-found page](/en/books/blyss/authoring/pages-and-posts/#front-matter-and-urls)
+- [Not-found page](/en/books/blyss/authoring/pages-and-posts/#not-found-page)
 - [Files of the hosts](/en/books/blyss/deployment/#files-of-the-hosts)

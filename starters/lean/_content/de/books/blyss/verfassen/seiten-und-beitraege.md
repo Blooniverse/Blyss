@@ -37,7 +37,7 @@ Blyss veröffentlicht Inhalte nach ihrem Verzeichnis:
 - Beiträge in `_content/de/posts/` erscheinen unter `/de/posts/<slug>/`.
 - [Dokumente](/de/books/blyss/verfassen/buecher/dokumente/) in `_content/de/books/<Buch>/` erscheinen unter `/de/books/<Buch>/`, etwa die dieses Buchs in `_content/de/books/blyss/` unter `/de/books/blyss/`.
 - `pages/index.md` wird zur Startseite `/de/`: Ihr Titel ist die Überschrift und ihr `slogan` die Zeile darunter, ohne Slogan ihre Beschreibung. Die Beschreibung bleibt, was Suchmaschinen und Linkvorschauen zeigen.
-- `pages/404.md` ist eine besondere [Fehlerseite](#fehlerseite).
+- `pages/404.md` ist eine besondere Seite, die [Fehlerseite](#fehlerseite).
 
 Der *Slug* ist der Name der Datei ohne `.md`: `posts/261110-init-hallo-welt.md` erscheint unter `/de/posts/261110-init-hallo-welt/`; benennen Sie die Dateien jeder Sprache deshalb in dieser Sprache. Das Front Matter braucht einen `slug` nur für einen anderen, etwa `slug: mein-erster-beitrag`. Ein Slug ist ein einzelner Teil der URL, ohne `/`, `\`, `?` oder `#`.
 
@@ -101,9 +101,9 @@ Ein Absatz, der nur aus dem Namen einer Komponente in doppelten geschweiften Kla
 
 ## Fehlerseite
 
-`_content/de/pages/404.md` ist die Fehlerseite ihrer Sprache:
+`_content/<Sprache>/pages/404.md` ist die Fehlerseite ihrer Sprache:
 
-- Sie wird unabhängig vom Slug als `/de/404.html` veröffentlicht.
-- Die Fehlerseite der Standardsprache erscheint zusätzlich als `/404.html`; der lokale Server liefert sie für unbekannte URLs mit Status 404.
+- Sie wird unabhängig von ihrem Slug als `/<Sprache>/404.html` veröffentlicht.
+- Die Fehlerseite der Standardsprache erscheint zusätzlich als `/404.html`; der lokale Server beantwortet unbekannte URLs mit ihr und dem Status 404.
 - Verwenden Sie dort absolute Links wie `/de/`, da die Fehlerseite unter beliebigen URLs erscheinen kann.
 - Fehlerseiten fehlen in der Sitemap, und die Startervorlage bittet Suchmaschinen, sie nicht zu indexieren.

@@ -23,12 +23,12 @@ Open `http://localhost:3000`. To add Blyss to an existing website instead, run `
 
 `blyss init [directory]` copies the starter into a new or empty directory, or the current directory if omitted:
 
-- A directory that holds nothing but `.git` counts as empty, so `git init` may come first.
-- It refuses any other non-empty directory and never overwrites existing files.
+- It creates a missing directory. A directory that holds nothing but `.git` counts as empty, so `git init` may come first.
+- It refuses any other non-empty directory and never overwrites existing files; it has no `--force`.
 - If copying fails, it removes only what it created.
-- It names the package after the directory and depends on the running Blyss version.
-- It does not install dependencies, initialise Git, build, serve or use the network.
+- It does not install dependencies, initialise Git, build, serve or use the network. `npx` and `npm install` may download packages, however.
 - `--starter <name>` copies another starter bundled with Blyss; today that is only `lean`, the default. `--starter <path>`, such as `./my-site`, copies a directory of your own that has a `blyss.config.js`, such as a website with [a theme of your own](/en/books/blyss/templates/#your-own-theme). Its `.git/`, `node_modules/`, `public/` and links stay behind; without a `package.json` file, it gets that of the lean starter. The new website must lie outside it.
+- The `package.json` it writes names the package after the directory, depends on the running Blyss version and offers `npm run build`, `npm run build:drafts`, `npm run check`, `npm run dev` and `npm start`.
 
 ## Commands
 
@@ -54,9 +54,9 @@ The commands take these arguments:
 - `blyss serve --watch` builds, then rebuilds on each change of the content, the templates, the components, the static files, `blyss.config.js` or a module that it or the data file of a component imports, and reloads the open pages. A failed build shows its message on the page. `--drafts` builds the drafts as well, and `--poll` looks for changes every half second instead of waiting to be told of them; see [the server in a container](#address-and-port-of-the-server). A changed configuration applies from the next build that succeeds, also to the directories that the server watches and serves; only the address and the port need the server to start anew.
 - Any other argument ends a command with a message.
 
-`build` and `serve` require `blyss.config.js`. `serve` does not build: for a website without `public/`, it says so and answers every request with "404 Not Found". The dependency-free server answers `GET` and `HEAD` requests:
+Without `blyss.config.js`, `build` and `serve` stop and recommend `init`. `serve` does not build: for a website without `public/`, it says so and answers every request with "404 Not Found". The dependency-free server answers `GET` and `HEAD` requests:
 
-- It redirects `/` to the configured default language.
+- It redirects `/` to the configured default language with HTTP 302.
 - It leads a directory that is requested without its final slash, such as `/en`, to `/en/`.
 - It returns the default-language 404 page for missing routes.
 
@@ -89,17 +89,17 @@ On Macos and Windows, a container of Docker or Podman runs in a virtual machine,
 
 ## Website structure
 
-A website consists of:
-
-- `_content/<language>/`: pages, posts, book docs, fragments and component texts.
-- `components/`: component templates and assets.
-- `templates/`: page templates.
-- `static/`: files copied unchanged to the output.
-- `blyss.config.js`: the configuration of the website; see [Configuration](/en/books/blyss/configuration/).
-- `public/`: the generated output, excluded from Git by the starter.
+| Path | Holds |
+| --- | --- |
+| `_content/<language>/` | Markdown of `pages/`, `posts/` and `books/`, the texts of the components and fragments |
+| `components/` | components, with their templates and, where needed, their scripts and stylesheets |
+| `templates/` | the HTML templates of the website |
+| `static/` | files copied unchanged, such as images, CSS and `robots.txt` |
+| `blyss.config.js` | the settings of the website |
+| `public/` | the generated output, excluded from Git by the starter: never edit it by hand |
 
 A website without `components/` or `static/` has no components or no such files.
 
 Blyss ignores the files that operating systems write into the folders they show: `.DS_Store` and `._<name>` of Macos, `Thumbs.db` and `desktop.ini` of Windows. It neither publishes them nor rebuilds the website when they change.
 
-Every build deletes and recreates `public/`: edit the sources, not `public/`. Blyss refuses to build into the website root or a directory containing or inside a source directory. The bundled starter stays unchanged when `init` copies it; the new website is yours to edit.
+Every build deletes and recreates `public/`: edit the sources, not `public/`. Blyss refuses to build into the website root or a directory containing or inside a source directory. The bundled starter stays unchanged when `init` copies it; the new website is yours to edit. Continue with the [configuration](/en/books/blyss/configuration/).

@@ -38,7 +38,7 @@ A component gets its values and is shown as follows:
 
 - `_content/<language>/components/<name>.md` supplies localised front matter and Markdown.
 - `components.<name>` in `blyss.config.js` supplies the default settings, which a block overrides for one occurrence.
-- A template can use `{{<name>}}`.
+- A template can use `{{<name>}}`; in code, the placeholder stays text.
 - A paragraph containing only that placeholder in a page, post or doc displays the component; a block gives one occurrence its own values.
 - Components can appear several times on one page.
 
@@ -106,6 +106,7 @@ Front matter and body are optional:
 - JSON values such as `5`, `true`, `"5"` and `[1, 2]` keep their types; other values are text.
 - A field without a value holds the list or the group of fields on the lines below it, like the `steps` of the slider above; see [front matter](/en/books/blyss/authoring/pages-and-posts/#front-matter-and-urls).
 - The block body replaces the component's body; without a body it keeps it.
+- An empty block shows the component as it is.
 - Invalid settings stop the build with the source file named.
 
 Blocks must stand alone: within a list, a quotation or a directive they remain code. Use a longer outer fence if the body contains fenced code. Double braces name a component of the website; single braces, as in `{note}`, name a [directive](/en/books/blyss/authoring/markdown-spice/#directives), which Blyss renders by itself.
@@ -121,7 +122,7 @@ Template placeholders are resolved in this order, with later values replacing ea
 5. Values returned by the data file.
 6. `{{id}}`, unique per occurrence, such as `componentSlider-1`.
 
-Labels, settings and front matter are HTML-escaped; data-file values are inserted as returned. A placeholder without a value is empty, as for a field that a text lacks.
+Labels, settings and front matter are HTML-escaped; data-file values are inserted as returned, so the data file escapes them where needed. A placeholder without a value is empty, as for a field that a text lacks.
 
 The optional data file exports a function, called for each language and block before the previous output is deleted:
 
@@ -239,16 +240,16 @@ A component can claim fenced-code languages by exporting `languages`, for exampl
 
 ### Host diagram libraries yourself
 
-By default the libraries come from Jsdelivr, exposing the visitor's IP address to it. Copy the following into `static/` and point the corresponding settings in `blyss.config.js` at their local `/assets/...` URLs:
+By default the libraries come from Jsdelivr, exposing the visitor's IP address to it. To avoid this, copy the following files into `static/assets/` and point the corresponding settings in `blyss.config.js` at their local `/assets/...` URLs:
 
-| Setting | Source files |
-| --- | --- |
-| `componentMermaid.library` and `componentLiveDemo.libraryMermaid` | npm `mermaid@12.3.0`: `dist/mermaid.esm.min.mjs` and `dist/chunks/mermaid.esm.min/`, keeping the `chunks/mermaid.esm.min/` path beside it |
-| `componentFlowchart.libraryRaphael` | npm `raphael@2.3.0`: `raphael.min.js` |
-| `componentFlowchart.libraryFlowchart` | [flowchart.js v1.18.1](https://github.com/adrai/flowchart.js/tree/v1.18.1/release): `release/flowchart.min.js` |
-| `componentVegaLite.libraryVega` | npm `vega@6.4.0`: `build/vega.min.js` |
-| `componentVegaLite.libraryVegaLite` | npm `vega-lite@6.5.0`: `build/vega-lite.min.js` |
-| `libraryHls` of the players | npm `hls.js@1.7.5`: `dist/hls.min.mjs` |
-| `libraryDash` of the players | npm `dashjs@5.3.0`: `dist/modern/esm/dash.mediaplayer.min.js` |
+| Setting | Source files | Example URL |
+| --- | --- | --- |
+| `componentMermaid.library` and `componentLiveDemo.libraryMermaid` | npm `mermaid@12.3.0`: `dist/mermaid.esm.min.mjs` and `dist/chunks/mermaid.esm.min/` | `/assets/mermaid/mermaid.esm.min.mjs` |
+| `componentFlowchart.libraryRaphael` | npm `raphael@2.3.0`: `raphael.min.js` | `/assets/flowchart/raphael.min.js` |
+| `componentFlowchart.libraryFlowchart` | [flowchart.js v1.18.1](https://github.com/adrai/flowchart.js/tree/v1.18.1/release): `release/flowchart.min.js` | `/assets/flowchart/flowchart.min.js` |
+| `componentVegaLite.libraryVega` | npm `vega@6.4.0`: `build/vega.min.js` | `/assets/vega/vega.min.js` |
+| `componentVegaLite.libraryVegaLite` | npm `vega-lite@6.5.0`: `build/vega-lite.min.js` | `/assets/vega/vega-lite.min.js` |
+| `libraryHls` of the players | npm `hls.js@1.7.5`: `dist/hls.min.mjs` | `/assets/hls/hls.min.mjs` |
+| `libraryDash` of the players | npm `dashjs@5.3.0`: `dist/modern/esm/dash.mediaplayer.min.js` | `/assets/dash/dash.mediaplayer.min.js` |
 
-`npm pack mermaid@12.3.0` downloads an archive without installing it. Keep the paired Vega/Vega-Lite and Raphaël/flowchart.js versions compatible when updating. Library URLs must start with `https://` or `/`. On a website below a path, the components put that path before a URL that starts with `/`.
+`npm pack mermaid@12.3.0` downloads an archive without installing it: unpack it, and copy the chunks of Mermaid with the same relative path. Keep the paired Vega/Vega-Lite and Raphaël/flowchart.js versions compatible when updating. Library URLs must start with `https://` or `/`. On a website below a path, the components put that path before a URL that starts with `/`.

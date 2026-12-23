@@ -55,7 +55,7 @@ rain(no)->go
 - Benennen Sie zuerst jeden Kasten: `name=>start:`, `operation:`, `condition:` oder `end:`, gefolgt von seinem Text.
 - Verbinden Sie dann die Kästen mit `->`; eine Bedingung verzweigt mit `(yes)` und `(no)`, die die Seite in ihrer Sprache beschriftet, hier mit "ja" und "nein".
 - Nennen Sie den Block `{{componentFlowchart}}`, um einen eigenen `title` oder eine eigene `lineWidth` zu setzen, wie oben.
-- flowchart.js kommt standardmäßig aus einem Content Delivery Network; Sie können die [Diagrammbibliotheken auch selbst hosten](/de/books/blyss/komponenten/#diagramme-und-eigenes-hosting).
+- flowchart.js kommt standardmäßig aus einem Content Delivery Network; Sie können die [Diagrammbibliotheken auch selbst hosten](/de/books/blyss/komponenten/#diagrammbibliotheken-selbst-hosten).
 
 ## Mehr erfahren
 

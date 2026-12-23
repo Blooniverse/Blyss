@@ -83,7 +83,7 @@ title: Sonnenstunden am See
 - `"width": "container"` macht das Diagramm so breit wie den Text.
 - Setzen Sie die Zahlen in `"data": { "values": [...] }`, oder verlinken Sie eine Datei mit `"data": { "url": "..." }`.
 - Nennen Sie den Block `{{componentVegaLite}}`, um dem Diagramm einen `title` darunter zu geben, wie oben.
-- Vega-Lite kommt standardmäßig aus einem Content Delivery Network; Sie können die [Diagrammbibliotheken auch selbst hosten](/de/books/blyss/komponenten/#diagramme-und-eigenes-hosting).
+- Vega-Lite kommt standardmäßig aus einem Content Delivery Network; Sie können die [Diagrammbibliotheken auch selbst hosten](/de/books/blyss/komponenten/#diagrammbibliotheken-selbst-hosten).
 
 ## Mehr erfahren
 
