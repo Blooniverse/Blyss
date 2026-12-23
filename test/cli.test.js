@@ -1611,7 +1611,8 @@ describe("a site with several tagged posts", () => {
 
   test("escapes JSON-LD so that content cannot close its script element", async () => {
     const html = await page("en/posts/newest");
-    assert.equal(html.match(/<\/script/gi).length, 4, "the scripts of the menus of the top bar, of the post stream and of the overlay's slider, and JSON-LD");
+    // Unescaped, the post's name would close the JSON-LD early and open a script of its own.
+    assert.equal(html.match(/<\/script/gi).length, html.match(/<script\b/gi).length, "each script element closes once, JSON-LD included");
     const jsonLd = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const post = jsonLd["@graph"].find(node => node["@type"] === "BlogPosting");
     assert.equal(post.name, "</script><script>alert(1)</script>");

@@ -9,7 +9,7 @@ The *overlay* keeps something useful one click away on every page, without takin
 
 ## See it
 
-Try it now: the button **Overlay** sits at the bottom right of this window. Click it, and a panel opens with a slider and the cards "Good to know". Close it with its button **Close**, with Escape or with a click outside.
+Try it now: the button **Overlay** sits at the bottom right of this window. Click it, and a panel opens with the media player "Blyss in under a minute", a slider and the cards "Good to know". Close it with its button **Close**, with Escape or with a click outside.
 
 ```{figure} /assets/img/demo/look/overlay.svg
 :alt: Two sketches of a page: on the left the closed overlay, a bar with a button at the bottom of the window; on the right the opened panel with a component and three cards
@@ -23,7 +23,7 @@ When you reach the end of a page, the bar fades into the footer and leaves only 
 
 ## The code
 
-The slider in the panel is a block in `_content/en/overlay.md`, with its own title and text:
+The slider below the media player is a block in `_content/en/overlay.md`, with its own title and text:
 
 ````markdown
 ```{{componentSlider}}

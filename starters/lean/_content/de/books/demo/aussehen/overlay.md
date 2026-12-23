@@ -9,7 +9,7 @@ Das *Overlay* hält auf jeder Seite etwas Nützliches einen Klick entfernt berei
 
 ## So sieht es aus
 
-Probieren Sie es gleich aus: Die Schaltfläche **Overlay** sitzt unten rechts in diesem Fenster. Klicken Sie darauf, und ein Panel öffnet sich mit einem Schieberegler und den Karten "Gut zu wissen". Schließen Sie es mit seiner Schaltfläche **Schließen**, mit Escape oder mit einem Klick daneben.
+Probieren Sie es gleich aus: Die Schaltfläche **Overlay** sitzt unten rechts in diesem Fenster. Klicken Sie darauf, und ein Panel öffnet sich mit dem Medienplayer "Blyss in unter einer Minute", einem Schieberegler und den Karten "Gut zu wissen". Schließen Sie es mit seiner Schaltfläche **Schließen**, mit Escape oder mit einem Klick daneben.
 
 ```{figure} /assets/img/demo/look/overlay.svg
 :alt: Zwei Skizzen einer Seite: links das geschlossene Overlay, eine Leiste mit Schaltfläche am unteren Fensterrand; rechts das geöffnete Panel mit einer Komponente und drei Karten
@@ -23,7 +23,7 @@ Am Ende einer Seite geht die Leiste in der Fußzeile auf und lässt nur ihre Sch
 
 ## Der Code
 
-Der Schieberegler im Panel ist ein Block in `_content/de/overlay.md`, mit eigenem Titel und eigenem Text:
+Der Schieberegler unter dem Medienplayer ist ein Block in `_content/de/overlay.md`, mit eigenem Titel und eigenem Text:
 
 ````markdown
 ```{{componentSlider}}
