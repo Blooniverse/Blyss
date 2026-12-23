@@ -1,6 +1,6 @@
 ---
 title: Komponenten
-description: Komponenten entwickeln, individuelle Blöcke verwenden sowie Diagrammbibliotheken selbst hosten.
+description: Wiederverwendbare Komponenten verwenden, einstellen und entwickeln.
 order: 3
 translationKey: blyss-components
 ---
@@ -16,7 +16,7 @@ Der Starter enthält diese Komponenten. Jedes Dokument des [Demo-Buchs](/de/book
 | `componentAudioPlayer` | einen kompakten Player für Klänge | [Audioplayer](/de/books/demo/komponenten/audioplayer/) |
 | `componentGallery` | einen Bildstreifen mit Bildunterschriften, den Besuchende durchblättern und vergrößern | [Galerie](/de/books/demo/komponenten/galerie/) |
 | `componentSlider` | einen Wertebereich mit markierten Stufen, etwa den Phasen eines Projekts | [Schieberegler](/de/books/demo/komponenten/schieberegler/) |
-| `componentMermaid` | Mermaid-Diagramme; siehe [Diagramme und eigenes Hosting](#diagramme-und-eigenes-hosting) | [Mermaid-Diagramme](/de/books/demo/komponenten/mermaid-diagramme/) |
+| `componentMermaid` | Mermaid-Diagramme; siehe [Diagramme und Codeblöcke](#diagramme-und-codeblöcke) | [Mermaid-Diagramme](/de/books/demo/komponenten/mermaid-diagramme/) |
 | `componentFlowchart` | Flussdiagramme, gezeichnet von flowchart.js | [Flussdiagramme](/de/books/demo/komponenten/flussdiagramme/) |
 | `componentVegaLite` | Vega-Lite-Diagramme | [Vega-Lite-Diagramme](/de/books/demo/komponenten/vega-lite-diagramme/) |
 | `componentLiveDemo` | Markdown, das Besuchende neben seinem Ergebnis bearbeiten; siehe [Markdown im Browser](#markdown-im-browser) | [Live-Demo](/de/books/demo/komponenten/live-demo/) |
@@ -26,84 +26,23 @@ Der Starter enthält diese Komponenten. Jedes Dokument des [Demo-Buchs](/de/book
 
 Eine *Komponente* liegt in `components/<name>/`; ihr Name beginnt mit einem lateinischen Buchstaben und enthält nur lateinische Buchstaben und Ziffern. Zu ihr gehören:
 
-- `<name>.html`: die Vorlage, als einzige Datei benötigt.
-- `<name>.data.js`: optional; sie prüft Einstellungen und bereitet Werte vor.
-- Weitere Dateien wie CSS und Browser-Javascript: Sie werden unter `/components/<name>/` veröffentlicht; die Vorlage bindet sie selbst ein.
-- `_content/<Sprache>/components/<name>.md`: optional die sprachabhängigen Texte.
-- `components.<name>` in `blyss.config.js`: die Standardeinstellungen, die ein Block für ein einzelnes Vorkommen überschreibt.
+- `<name>.html`: die Vorlage, als einzige Datei benötigt. Sie kann ihre eigene `<name>.css` und `<name>.js` einbinden.
+- `<name>.data.js`: optional; sie prüft Einstellungen und bereitet Werte für die Vorlage vor.
+- Weitere Dateien, die unter `/components/<name>/` veröffentlicht werden.
 
 Ein Name, der mit `.` oder `_` beginnt, bleibt außen vor: Eine solche Datei oder ein solches Verzeichnis einer Komponente wird nicht veröffentlicht, wo immer es im Verzeichnis der Komponente liegt, und ein solches Verzeichnis in `components/` ist keine Komponente. Verwenden Sie diese Namen für alles, was der Browser nicht braucht: ein Modul, das eine Datendatei importiert, etwa `_helpers.js` neben ihr oder in `components/_shared/` für mehrere Komponenten, oder Notizen wie `_README.md`.
 
 Auch `components/shared/` ist keine Komponente: Es enthält die Browserdateien, die sich mehrere Komponenten teilen, etwa das Skript und das Stylesheet der Player. Der Build veröffentlicht es unter `/components/shared/`, ohne Namen, die mit `.` oder `_` beginnen, und eine Vorlage bindet seine Dateien ein wie ihre eigenen. Eine eigene Komponente kann nicht `shared` heißen.
 
-Eine Komponente verwenden Sie so:
+Eine Komponente erhält ihre Werte und erscheint so:
 
-- Ein Absatz, der nur den Namen der Komponente in doppelten geschweiften Klammern enthält, fügt sie in eine Seite, einen Beitrag oder ein Dokument ein.
-- In Vorlagen funktioniert derselbe Platzhalter; in Code bleibt er Text.
-- Eine Komponente kann mehrfach vorkommen.
-- Für eine einzelne Verwendung mit eigenen Texten und Einstellungen verwenden Sie einen Block.
+- `_content/<Sprache>/components/<name>.md` liefert sprachabhängiges Front Matter und Markdown.
+- `components.<name>` in `blyss.config.js` liefert die Standardeinstellungen, die ein Block für ein einzelnes Vorkommen überschreibt.
+- Eine Vorlage kann `{{<name>}}` verwenden; in Code bleibt der Platzhalter Text.
+- Ein Absatz, der nur diesen Platzhalter enthält, zeigt die Komponente in einer Seite, einem Beitrag oder einem Dokument an; ein Block gibt einem Vorkommen eigene Werte.
+- Eine Komponente kann mehrfach auf einer Seite vorkommen.
 
-Die Vorlage erhält diese Werte; bei gleichen Namen ersetzen spätere Werte frühere in dieser Reihenfolge:
-
-1. `{{baseUrl}}`, die URL der Website, `site.baseUrl`, und `{{basePath}}`, den Pfad einer Website [unterhalb eines Pfads](/de/books/blyss/bereitstellung/#unterhalb-eines-pfads).
-2. Sprachlabels als `{{<key>Label}}`.
-3. Einfache Einstellungen.
-4. Front-Matter-Felder wie `{{title}}` und `{{content}}` für den gerenderten Text.
-5. Werte der Datendatei.
-6. `{{id}}`, das zuletzt Vorrang hat und pro Seite eindeutig ist, etwa `componentFlower-1`.
-
-Labels, Einstellungen und Front Matter werden HTML-escaped; Rückgabewerte der Datendatei werden unverändert eingesetzt und müssen bei Bedarf selbst escaped werden. Ein Platzhalter ohne Wert ist leer, etwa für ein Feld, das einem Text fehlt.
-
-```js
-export default function ({ settings, languageKey, escapeHtml, refuse }) {
-  const { columns = 2 } = settings;
-  if (!Number.isInteger(columns)) throw refuse("columns", columns, "a whole number");
-  return { columns, language: `<p>${escapeHtml(languageKey)}</p>` };
-}
-```
-
-Die Funktion wird für jede Sprache und jeden Block aufgerufen und erhält auch:
-
-- `content`: den Text als HTML.
-- `source`: den ursprünglichen Text.
-- `frontMatter`: die Felder des Front Matters.
-- `texts`: die durch `###` eingeleiteten Textabschnitte.
-- `basePath`: den Pfad einer Website unterhalb eines Pfads, für URLs, die die Datendatei schreibt.
-- `labels`: die Labels der Sprache.
-- `renderDocument`: eine Funktion, die das HTML eines Markdown-Texts liefert, gelesen wie der Text einer Seite, eines Beitrags oder eines Dokuments.
-- `refuse`: erzeugt eine aussagekräftige Fehlermeldung.
-
-Ungültige Einstellungen stoppen den Build.
-
-### Markdown im Browser
-
-Normalerweise wandelt Blyss Markdown einmal in HTML um, wenn es die Website erstellt: Besuchende erhalten fertige Seiten. Einige Komponenten müssen das später erledigen, im Browser der Besuchenden, weil das Markdown erst dort entsteht. Die Live-Demo ist eine davon: Sie zeigt das Ergebnis eines Textes, während Besuchende ihn tippen. Für eine solche Komponente veröffentlicht Blyss seinen *Renderer*, den Teil von Blyss, der Markdown in HTML umwandelt. So sieht ein Text im Browser genau so aus wie derselbe Text auf einer Seite.
-
-Für Autorinnen und Autoren heißt das:
-
-- Sie müssen nichts tun: Die Live-Demo funktioniert, wie sie ist.
-- Der Renderer umfasst rund 1 MB Javascript. Browser laden ihn nur auf einer Seite mit einer solchen Komponente und erst, wenn die Komponente ihn braucht.
-- Eine Website ohne eine solche Komponente veröffentlicht den Renderer nicht. Die Startseiten des Starters zeigen die Live-Demo: Entfernen Sie `{{componentLiveDemo}}` in jeder Sprache aus `pages/index.md`, um auf ihn zu verzichten.
-
-Wer eine Komponente entwickelt, fordert den Renderer mit einer Zeile in der Datendatei der Komponente an:
-
-```js
-export const renderer = true;
-```
-
-Der Build veröffentlicht dann die Module, mit denen er selbst Markdown liest, samt ihren Bibliotheken unter `/components/blyss-renderer/`. Ein Skript der Komponente importiert den Renderer von dort:
-
-```js
-const { renderDocument, withBasePath, withExternalLinks } = await import("../blyss-renderer/renderer.js");
-const html = withBasePath(withExternalLinks(renderDocument(markdown, "this text", labels), baseUrl), basePath);
-```
-
-- `renderDocument(markdown, name, labels)` liefert dasselbe HTML wie die gleichnamige Funktion der Datendatei. `name` benennt den Text in einer Fehlermeldung, `labels` sind die einer Sprache.
-- `withExternalLinks(html, baseUrl)` öffnet Links zu anderen Websites in einem neuen Tab, wie der Build es auf jeder Seite tut.
-- `withBasePath(html, basePath)` ergänzt URLs, die mit `/` beginnen, um den Pfad einer Website unterhalb eines Pfads.
-- Ein Text, der sich nicht lesen lässt, wirft einen Fehler mit der Meldung des Builds.
-
-Importieren Sie den Renderer erst, wenn das Skript ihn braucht, wie die Live-Demo es tut, da er groß ist. Er wird unter der Lizenz von Blyss, der GPL-3.0, veröffentlicht, zusammen mit den Lizenzen von marked, Temml und highlight.js.
+Die Komponenten des Starters halten ihre sprachabhängigen Standardtexte in `_content/<Sprache>/components/`; `blyss.config.js` erklärt ihre Einstellungen. Die Bilder der Galerie liegen in `static/assets/img/gallery/`. Jedes Vorkommen ist ein eigenständiges Custom Element.
 
 ## Komponenten in Hero und Overlay
 
@@ -164,14 +103,79 @@ Der Text, der in der Galerie einem Bild in seinem Listenpunkt folgt, hier "Ankun
 Für einen Block gilt:
 
 - Das optionale Front Matter ergänzt die Felder der Textdatei und ersetzt gleichnamige Felder; es überschreibt zugleich gleichnamige Einstellungen aus `blyss.config.js`.
-- JSON-Werte wie `5`, `true` oder `[1, 2]` werden entsprechend gelesen, andere als Text.
+- JSON-Werte wie `5`, `true`, `"5"` und `[1, 2]` behalten ihren Typ; andere Werte sind Text.
 - Ein Feld ohne Wert enthält die Liste oder die Gruppe von Feldern in den Zeilen darunter, wie die `steps` des Sliders oben; siehe [Front Matter](/de/books/blyss/verfassen/seiten-und-beitraege/#front-matter-und-urls).
 - Der Markdown-Text ersetzt den der Textdatei; fehlt er, bleibt dieser erhalten.
 - Ein leerer Block verwendet die Komponente unverändert.
-- Innerhalb einer Liste, eines Zitats oder einer Direktive bleibt der Block Code.
-- Für einen Block, der selbst einen Codeblock enthält, verwenden Sie außen mehr Backticks.
+- Ungültige Einstellungen stoppen den Build und nennen die Quelldatei.
 
-Doppelte geschweifte Klammern benennen eine Komponente der Website; einfache, wie in `{note}`, benennen eine [Direktive](/de/books/blyss/verfassen/markdown-wuerze/#direktiven), die Blyss selbst rendert.
+Blöcke müssen für sich stehen: Innerhalb einer Liste, eines Zitats oder einer Direktive bleiben sie Code. Für einen Block, der selbst einen Codeblock enthält, verwenden Sie außen mehr Backticks. Doppelte geschweifte Klammern benennen eine Komponente der Website; einfache, wie in `{note}`, benennen eine [Direktive](/de/books/blyss/verfassen/markdown-wuerze/#direktiven), die Blyss selbst rendert.
+
+## Vorlagen und Daten der Komponenten
+
+Die Platzhalter der Vorlage erhalten ihre Werte in dieser Reihenfolge; bei gleichen Namen ersetzen spätere Werte frühere:
+
+1. `{{baseUrl}}`, die URL der Website, `site.baseUrl`, und `{{basePath}}`, den Pfad einer Website [unterhalb eines Pfads](/de/books/blyss/bereitstellung/#unterhalb-eines-pfads).
+2. Sprachlabels als `{{<key>Label}}`.
+3. Einfache Einstellungen als `{{<einstellung>}}`.
+4. Front-Matter-Felder wie `{{title}}` und `{{content}}` für den gerenderten Text.
+5. Werte der Datendatei.
+6. `{{id}}`, eindeutig pro Vorkommen, etwa `componentSlider-1`.
+
+Labels, Einstellungen und Front Matter werden HTML-escaped; Rückgabewerte der Datendatei werden unverändert eingesetzt und müssen bei Bedarf selbst escaped werden. Ein Platzhalter ohne Wert ist leer, etwa für ein Feld, das einem Text fehlt.
+
+Die optionale Datendatei exportiert eine Funktion, die für jede Sprache und jeden Block aufgerufen wird, bevor die vorige Ausgabe gelöscht wird:
+
+```js
+export default function ({ settings, languageKey, content, texts, source, frontMatter, escapeHtml, refuse }) {
+  const { columns = 2 } = settings;
+  if (!Number.isInteger(columns)) throw refuse("columns", columns, "a whole number");
+  return { columns, language: `<p>${escapeHtml(languageKey)}</p>` };
+}
+```
+
+Die Funktion erhält unter anderem:
+
+- `content`: den Text als HTML.
+- `source`: den ursprünglichen Text.
+- `frontMatter`: die Felder des Front Matters.
+- `texts`: die durch `###` eingeleiteten Textabschnitte.
+- `basePath`: den Pfad einer Website unterhalb eines Pfads, für URLs, die die Datendatei schreibt.
+- `labels`: die Labels der Sprache.
+- `renderDocument`: eine Funktion, die das HTML eines Markdown-Texts liefert, gelesen wie der Text einer Seite, eines Beitrags oder eines Dokuments.
+- `refuse`: erzeugt einen Fehler zu einer Einstellung, der die Komponente nennt.
+
+Die Datendatei erhält die Überschreibungen eines Blocks wie gewöhnliche Einstellungen und Texte.
+
+### Markdown im Browser
+
+Normalerweise wandelt Blyss Markdown einmal in HTML um, wenn es die Website erstellt: Besuchende erhalten fertige Seiten. Einige Komponenten müssen das später erledigen, im Browser der Besuchenden, weil das Markdown erst dort entsteht. Die Live-Demo ist eine davon: Sie zeigt das Ergebnis eines Textes, während Besuchende ihn tippen. Für eine solche Komponente veröffentlicht Blyss seinen *Renderer*, den Teil von Blyss, der Markdown in HTML umwandelt. So sieht ein Text im Browser genau so aus wie derselbe Text auf einer Seite.
+
+Für Autorinnen und Autoren heißt das:
+
+- Sie müssen nichts tun: Die Live-Demo funktioniert, wie sie ist.
+- Der Renderer umfasst rund 1 MB Javascript. Browser laden ihn nur auf einer Seite mit einer solchen Komponente und erst, wenn die Komponente ihn braucht.
+- Eine Website ohne eine solche Komponente veröffentlicht den Renderer nicht. Die Startseiten des Starters zeigen die Live-Demo: Entfernen Sie `{{componentLiveDemo}}` in jeder Sprache aus `pages/index.md`, um auf ihn zu verzichten.
+
+Wer eine Komponente entwickelt, fordert den Renderer mit einer Zeile in der Datendatei der Komponente an:
+
+```js
+export const renderer = true;
+```
+
+Der Build veröffentlicht dann die Module, mit denen er selbst Markdown liest, samt ihren Bibliotheken unter `/components/blyss-renderer/`. Ein Skript der Komponente importiert den Renderer von dort:
+
+```js
+const { renderDocument, withBasePath, withExternalLinks } = await import("../blyss-renderer/renderer.js");
+const html = withBasePath(withExternalLinks(renderDocument(markdown, "this text", labels), baseUrl), basePath);
+```
+
+- `renderDocument(markdown, name, labels)` liefert dasselbe HTML wie die gleichnamige Funktion der Datendatei. `name` benennt den Text in einer Fehlermeldung, `labels` sind die einer Sprache.
+- `withExternalLinks(html, baseUrl)` öffnet Links zu anderen Websites in einem neuen Tab, wie der Build es auf jeder Seite tut.
+- `withBasePath(html, basePath)` ergänzt URLs, die mit `/` beginnen, um den Pfad einer Website unterhalb eines Pfads.
+- Ein Text, der sich nicht lesen lässt, wirft einen Fehler mit der Meldung des Builds.
+
+Importieren Sie den Renderer erst, wenn das Skript ihn braucht, wie die Live-Demo es tut, da er groß ist. Er wird unter der Lizenz von Blyss, der GPL-3.0, veröffentlicht, zusammen mit den Lizenzen von marked, Temml und highlight.js.
 
 ## Player
 
@@ -213,24 +217,30 @@ Mit `width: auto` füllt ein Player seinen Platz in der Seite, und sein Overlay 
 
 Ein Video auf Youtube oder Vimeo zeigt statt seines Players einen Hinweis: Die Seite sendet nichts an Youtube oder Vimeo, bis Besuchende dem Laden zustimmen. Ein Bild von Youtube oder Vimeo, etwa deren Bild eines Videos, stoppt den Build: Nehmen Sie eine Kopie auf Ihrer Website als Vorschaubild. Der Player von Youtube kommt von `youtube-nocookie.com`. Die Texte jedes Players, darunter seine Beschriftungen und dieser Hinweis, stehen in `_content/<Sprache>/components/`.
 
-Die meisten Browser spielen diese Streams nur mit hls.js und dash.js ab, die ein Player lädt, wenn ein Stream spielt. Sie kommen standardmäßig von Jsdelivr; wie Sie sie selbst hosten, steht unter [Diagramme und eigenes Hosting](#diagramme-und-eigenes-hosting).
+Die meisten Browser spielen diese Streams nur mit hls.js und dash.js ab, die ein Player lädt, wenn ein Stream spielt. Sie kommen standardmäßig von Jsdelivr; wie Sie sie selbst hosten, steht unter [Diagrammbibliotheken selbst hosten](#diagrammbibliotheken-selbst-hosten).
 
-## Diagramme und eigenes Hosting
+## Diagramme und Codeblöcke
 
-Drei Starterkomponenten zeigen freistehende Codeblöcke ihrer Sprachen:
+Der Starter enthält drei Diagrammkomponenten, jede für die freistehenden Codeblöcke ihrer Sprachen:
 
-- `componentMermaid`: `mermaid`.
-- `componentFlowchart`: `flowchart` oder `flow`.
-- `componentVegaLite`: `vega-lite`.
+- Mermaid: `mermaid`.
+- flowchart.js: `flowchart` oder `flow`.
+- Vega-Lite: `vega-lite`.
 
-Beispiele stehen unter [Markdown-Würze](/de/books/blyss/verfassen/markdown-wuerze/#diagramme). Für Diagramme gilt:
+Beispiele stehen unter [Markdown-Würze](/de/books/blyss/verfassen/markdown-wuerze/#diagramme). Der Browser lädt jede Bibliothek erst, wenn ein Diagramm nahe am Fenster ist oder sein Overlay geöffnet wird; ohne Javascript oder wenn das Zeichnen scheitert, bleibt der Code sichtbar. Die Fehlermeldung und bei Flussdiagrammen `yes` und `no` stehen in den sprachabhängigen Komponententexten.
 
-- Ein Komponentenblock kann für ein Diagramm `title` und Einstellungen im Front Matter und danach den Diagrammcode enthalten.
-- Vega-Lite-Code muss gültiges JSON sein.
-- Ein Komponenten-Datenskript kann solche Sprachen mit `export const languages = ["mermaid"];` anmelden; jede Sprache darf nur einer Komponente gehören.
-- Für diese Komponenten sind `source` und `content` Code statt Markdown, und `texts` ist leer.
+Die Einstellungen und Bibliotheks-URLs jedes Diagramms erklärt `blyss.config.js`. Ein Block namens `{{componentMermaid}}` etwa gibt einem Diagramm einen Titel und Einstellungen, gefolgt von seinem Code. Vega-Lite erwartet JSON und stoppt den Build, wenn es ungültig ist; `"width": "container"` macht ein Diagramm so breit wie den Text. Diagramme übernehmen die Schrift ihrer Umgebung; die Farbe der Flussdiagramme steht in `components/componentFlowchart/componentFlowchart.css`.
 
-Der Browser lädt die Bibliothek erst, wenn das Diagramm nahe am Fenster ist oder sein Overlay geöffnet wird. Bis dahin, ohne Javascript oder bei einem Fehler bleibt der Code sichtbar; die Fehlermeldung und bei Flussdiagrammen `yes` und `no` stehen in den jeweiligen Komponententexten. Die Standardbibliotheken kommen von Jsdelivr und übermitteln dabei die IP-Adresse der Besuchenden. Um dies zu vermeiden, kopieren Sie die Dateien nach `static/assets/` und setzen die URLs in `blyss.config.js` auf lokale Pfade:
+Eine Komponente kann Sprachen von Codeblöcken beanspruchen, indem ihre Datendatei `languages` exportiert, etwa `export const languages = ["mermaid"];`:
+
+- Der Code kommt unverändert als `source` und escaped als `{{content}}`; `texts` ist leer.
+- Der gewöhnliche Codeblock verwendet die Einstellungen und den Text der Komponente; ein benannter Block liefert Überschreibungen.
+- Eine Sprache kann nur einer Komponente gehören, und `languages` muss eine Liste von Wörtern sein.
+- Codeblöcke in Listen, Zitaten oder Direktiven bleiben Code.
+
+### Diagrammbibliotheken selbst hosten
+
+Standardmäßig kommen die Bibliotheken von Jsdelivr, das dabei die IP-Adresse der Besuchenden erfährt. Um dies zu vermeiden, kopieren Sie die folgenden Dateien nach `static/assets/` und setzen die passenden Einstellungen in `blyss.config.js` auf ihre lokalen `/assets/...`-URLs:
 
 | Einstellung | Datei und Quelle | Beispiel-URL |
 | --- | --- | --- |

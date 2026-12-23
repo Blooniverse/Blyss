@@ -14,7 +14,7 @@ translationKey: home
 cd my-site
 npm install
 npm run build
-npm start
+npm run start
 ```
 :::
 

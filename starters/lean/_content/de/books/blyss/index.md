@@ -4,7 +4,7 @@ description: Die Inhalte einer Blyss-Website verfassen, die Website konfiguriere
 translationKey: blyss
 ---
 
-Blyss ist ein schlanker Static-Site-Generator: Er macht aus Markdown eine mehrsprachige Website mit Seiten, Beiträgen und einem Buch wie diesem. Diese Dokumentation beginnt mit dem, was ihre Autorinnen und Autoren brauchen, und wendet sich dann der Gestaltung einer Website, ihrer Installation und ihrer Veröffentlichung zu.
+Blyss ist ein schlanker Static-Site-Generator: Er macht aus Markdown eine mehrsprachige Website mit Seiten, Beiträgen und einem Buch wie diesem. Diese Dokumentation ist sein Nachschlagewerk: Sie beschreibt jede Datei, jede Einstellung und jeden Befehl, für alle, die eine Website schreiben, gestalten, installieren und veröffentlichen, und für alle, die Blyss entwickeln. Für einen geführten Rundgang, jede Funktion live gezeigt und mit kurzer Anleitung, beginnen Autorinnen und Autoren besser mit dem [Demo-Buch](/de/books/demo/).
 
 ## Kapitel
 

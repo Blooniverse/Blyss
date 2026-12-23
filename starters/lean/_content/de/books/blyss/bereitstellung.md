@@ -32,7 +32,7 @@ Kontrollieren Sie URLs und strukturierte Daten nach dem Build.
 
 Komponenten liegen unter `/components/`.
 
-## Dateien der Hosts
+### Dateien der Hosts
 
 `hosting` in `blyss.config.js` nennt die Hosts, für die der Build eine Konfigurationsdatei schreibt. Jede Datei leitet `/` weiter und beantwortet unbekannte URLs wie oben beschrieben; sie folgt dabei von selbst `site.defaultLanguage` und dem Pfad von `site.baseUrl`:
 
@@ -58,7 +58,7 @@ error_page 404 /404.html;
 
 Firebase Hosting nimmt einen Eintrag `redirects` in seiner `firebase.json` und liefert `404.html` von selbst aus; AWS Amplify nimmt eine Weiterleitung in seiner Konsole, Amazon Cloudfront eine Cloudfront Function für `/`.
 
-## Unterhalb eines Pfads
+### Unterhalb eines Pfads
 
 Eine Website kann unterhalb eines Pfads ihrer Domain liegen, wie eine Github-Pages-Projektseite unter `https://user.github.io/repository/`. Setzen Sie `site.baseUrl` auf diese URL samt Pfad:
 
@@ -75,7 +75,7 @@ Inhalte, Vorlagen und Komponenten bleiben, wie sie sind: Schreiben Sie Links und
 - Die Diagramme des Starters ergänzen den Pfad ihrer Bibliotheken in `static/` selbst.
 - Für Apache laden Sie `public/` in das Verzeichnis des Pfads hoch; `.htaccess` prüft den Pfad. Azure Static Web Apps, Netlify und Cloudflare Pages liefern `public/` an der Wurzel einer eigenen Domain aus, hinter einem Proxy, der den Pfad ergänzt: Ihre Dateien prüfen `/` und `/404.html` ohne ihn und leiten den Browser auf den Pfad weiter.
 
-## Github Pages
+### Github Pages
 
 Github Pages zeigt `404.html` für unbekannte URLs, kann `/` aber nicht weiterleiten. Erstellen Sie die Website in Github Actions und ergänzen Sie eine Seite, die Besuchende zur Standardsprache schickt. Setzen Sie für eine Projektseite `site.baseUrl` wie für eine Website [unterhalb eines Pfads](#unterhalb-eines-pfads), und wählen Sie in den Einstellungen des Repositorys "Github Actions" als Quelle von Pages:
 
@@ -110,7 +110,7 @@ jobs:
         uses: actions/deploy-pages@v5
 ```
 
-## Azure Static Web Apps
+### Azure Static Web Apps
 
 Mit `"azureStaticWebApps"` in [`hosting`](#dateien-der-hosts) schreibt der Build `staticwebapp.config.json`, das die Weiterleitung zur Standardsprache und die 404-Antwort für [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/configuration) einrichtet. Ändern Sie bei einer neuen Standardsprache auch das Ziel im folgenden Workflow.
 
@@ -145,6 +145,6 @@ Verwenden Sie den Namen des von Azure für Ihre App angelegten Token-Secrets. `n
 
 Der Starter enthält einen auf diesem Beispiel basierenden Workflow als `.github/workflows/cd-prod-deploy-azure-swa.yml.disabled`, zusätzlich mit einer Vorschauumgebung für jeden Pull Request aus demselben Repository: Entfernen Sie `.disabled` aus seinem Namen, um ihn zu aktivieren, und löschen Sie einen Workflow, den Azure für die App eingecheckt hat. Er erstellt und deployed in getrennten Jobs, damit der Build nicht auf das Deployment-Token zugreifen kann; er deployed nur die statische Website, keine Azure Functions. Pull Requests aus Forks werden übersprungen, da ihnen Deployment-Secrets und Schreibrechte fehlen. Eine Vorschau zeigt den neuesten Commit ihres Pull Requests so, wie er gepusht wurde, nicht mit `main` zusammengeführt. Seine Läufe kommen nacheinander an die Reihe, und ein Lauf deployed nur, solange sein Commit noch der neueste von `main` oder seines offenen Pull Requests ist: Ein Lauf, den Github verspätet startet, oder ein älterer Lauf, den Sie erneut ausführen, deployed nichts, damit er die Website weder auf eine ältere Version zurücksetzt noch die Vorschau eines geschlossenen Pull Requests wiederherstellt. Um eine frühere Version wiederherzustellen, machen Sie die späteren Commits auf `main` rückgängig.
 
-## Shared Webhosting
+### Shared Webhosting
 
 Das meiste Shared Webhosting betreibt Apache: Ergänzen Sie `"apache"` in [`hosting`](#dateien-der-hosts), damit der Build `.htaccess` schreibt, und laden Sie den Inhalt von `public/` samt seinen versteckten Dateien hoch. Der Starter enthält einen Workflow, der die Website erstellt und `public/` per SSH mit rsync kopiert, als `.github/workflows/cd-prod-deploy-shared-hosting.yml.disabled`: Hinterlegen Sie die darin genannten Secrets im Repository, und entfernen Sie `.disabled` aus seinem Namen, um ihn zu aktivieren. Sein `rsync --delete` löscht die Dateien im Zielverzeichnis, die in `public/` fehlen; geben Sie der Website daher ein eigenes Verzeichnis. Wie beim Workflow für Azure kommen seine Läufe nacheinander an die Reihe, und er deployed nur den neuesten Commit von `main`.

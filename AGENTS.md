@@ -24,7 +24,7 @@ Blyss is a lean multilingual (bilingual by default) static site generator for No
 npm ci          # install the three dependencies
 npm run build   # build starters/lean/ into public/
 npm run dev     # build with the drafts, serve on http://localhost:3000, rebuild and reload on each change
-npm test        # build, then run test/*.test.js
+npm run test    # build, then run test/*.test.js
 scripts/local-testing-package.sh [path/to/website]   # pack Blyss, then build websites with the package
 ```
 
@@ -76,7 +76,7 @@ For every code change (apart from small edits, for instance an SVG file revision
 
 1. Run `node --check` on all Javascript files, including the browser scripts of `starters/lean/`: `git ls-files -z --cached --others --exclude-standard '*.js' | xargs -0 -n1 node --check` (`--others` adds the new files that git does not track yet).
 
-2. Run `npm test` – it builds `starters/lean/` into `public/`, then its tests check the JSON-LD and its `@graph`, the English and German routes, the root 302 redirect, the 404 of a missing route, the order of recent posts by `datePublished`, that no template placeholders remain, and that `public/sitemap.xml` lists every page but the 404 pages.
+2. Run `npm run test` – it builds `starters/lean/` into `public/`, then its tests check the JSON-LD and its `@graph`, the English and German routes, the root 302 redirect, the 404 of a missing route, the order of recent posts by `datePublished`, that no template placeholders remain, and that `public/sitemap.xml` lists every page but the 404 pages.
 
 3. Run it as a user other than root: as root, the tests that need an unreadable file skip. In a container that runs as root: `npm run build && setpriv --reuid=nobody --regid=nogroup --clear-groups node --test test/*.test.js`.
 
@@ -138,12 +138,12 @@ Each version of Blyss gets a post in the starter, and the posts on all versions 
 - Write it in each language of the starter, each text for its readers, as `starters/lean/_authoring/style-guide.md` asks. Give it a title that names the version and what it brings most, and in every language the slug `blyss-release-v<version>` with hyphens for the dots: `node bin/blyss.js new post --slug blyss-release-v1-0-1 "<title>"`, adding `--lang <language> --key <its translationKey>` for each further language. Then remove `draft: true`, so that the post ships with the version: `cd-prod-publish-npm.yml` publishes nothing while a language lacks the post or has it as a draft.
 - Date it with the date of the version in `CHANGELOG.md`, or today while it has none: in `datePublished`, and at the start of the names of its files and of its `translationKey`. `blyss new` dates it today: if the version's date differs, change all three in every language.
 - Keep the posts on the versions before, `*-blyss-release-v*.md`, in every language: never remove one.
-- Run `node bin/blyss.js check --json` and `npm test`, commit the post to the release branch, and open a pull request for it if it has none.
+- Run `node bin/blyss.js check --json` and `npm run test`, commit the post to the release branch, and open a pull request for it if it has none.
 
 ## Pull requests and CI
 
 - Name a branch after its kind: `feat/…`, `fix/…`, `docs/…`, `test/…` or `release/…`. A release branch, such as `release/2.0.0`, holds what a version needs before its Github release: its `version` in `package.json`, its date in `CHANGELOG.md` and its post. The title of a pull request says what it does, such as "Add blyss init --starter and document own themes".
-- `ci-dev-build-test.yml` runs `npm ci`, the build and `npm test` on Node.js 24.x and 26.x. `main` takes changes only through pull requests whose checks `build (24.x)` and `build (26.x)` pass on a branch that is up to date with `main`.
+- `ci-dev-build-test.yml` runs `npm ci`, the build and `npm run test` on Node.js 24.x and 26.x. `main` takes changes only through pull requests whose checks `build (24.x)` and `build (26.x)` pass on a branch that is up to date with `main`.
 - Never add `paths` or `paths-ignore` to its `pull_request` trigger, nor end a pull request with a `[skip ci]` commit: the required checks would stay pending and block the merge.
 - Name a workflow `<ci|cd>-<env>-<action>-<target>.yml`. The badge in `README.md` reads the push runs of `ci-dev-build-test.yml`: renaming the workflow or removing its push trigger needs the badge changed.
 - Copilot reviews every push to a pull request that is not a draft. Address or answer its comments before calling a pull request ready. Fix a bug that real content can meet, a broken guarantee or a regression. Answer a finding that needs input malformed on purpose as won't-fix, with the reason. Ask the maintainer before a fix that grows the change well beyond its purpose.

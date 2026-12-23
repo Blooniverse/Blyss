@@ -34,14 +34,9 @@ Blyss publishes content by its directory in `_content/<language>/`:
 - Posts in `posts/` are published at `/<language>/posts/<slug>/`.
 - [Docs](/en/books/blyss/authoring/books/docs/) in `books/<book>/` are published below `/<language>/books/<book>/`, such as those of this book in `books/blyss/` below `/<language>/books/blyss/`.
 - `pages/index.md` is the home page at `/<language>/`: its title is the heading, and its `slogan` the line below it, which is the description if the page has no slogan. The description stays what search engines and link previews show.
+- `pages/404.md` is a special page, the [not-found page](#not-found-page).
 
 The *slug* is the name of the file without `.md`: `posts/261110-hello-world.md` is published at `/<language>/posts/261110-hello-world/`, so name the files of each language in that language. The front matter needs a `slug` only for another one, as in `slug: my-first-post`. A slug is one part of a URL, without `/`, `\`, `?` or `#`.
-
-`pages/404.md` is the not-found page of its language:
-
-- It is published at `/<language>/404.html`; the default language's page is also `/404.html`.
-- Link from it with absolute paths such as `/en/`, since a host can show it at any missing URL.
-- It is not in the sitemap, and the starter's template asks search engines not to index it.
 
 Images and other files of a page lie in `static/`, as in `static/assets/img/`, and a page links to them from the root of the website, as in `![The harbour](/assets/img/harbour.jpg)`; a [figure](/en/books/blyss/authoring/markdown-spice/#images-and-figures) gives an image a caption, a width and an alignment. Blyss publishes only the Markdown files of `_content/`, not the other files beside them.
 
@@ -65,7 +60,7 @@ The build leaves a draft out, as if its file did not exist. A draft:
 
 Blyss does not check a draft that it leaves out: an error in its front matter, such as a date that is not one yet, shows only once the draft is built.
 
-`npm run build:drafts` builds the website with its drafts, for a look at them with `npm start`. The build marks each draft that it builds and names each one that it leaves out. Run `npm run build` again before you publish `public/`.
+`npm run build:drafts` builds the website with its drafts, for a look at them with `npm run start`. The build marks each draft that it builds and names each one that it leaves out. Run `npm run build` again before you publish `public/`.
 
 To publish a draft, remove the field or set it to `false`. Any other value stops the build, so that no page is published that its author takes for a draft. Only pages, posts and docs can be drafts, not fragments or the texts of components.
 
@@ -101,3 +96,12 @@ Markdown directly in `_content/<language>/`, such as `heroCards.md`, is a *fragm
 - The fragments `heroCards.md` and `overlayCards.md` also hold the cards of the [hero and the overlay](/en/books/blyss/templates/#hero-and-overlay). `hero.md` and `overlay.md` beside them are no fragments: they show the [components](/en/books/blyss/components/#components-of-the-hero-and-the-overlay) of these regions.
 
 A paragraph consisting only of `{{<name>}}` displays a component. A fenced [component block](/en/books/blyss/components/#blocks) gives one occurrence its own text and settings. See [Markdown spice](/en/books/blyss/authoring/markdown-spice/) for task lists, callouts, highlighted code, formulae, figures, diagrams and footnotes.
+
+## Not-found page
+
+`_content/<language>/pages/404.md` is the not-found page of its language:
+
+- It is published at `/<language>/404.html`, whatever its slug.
+- The default language's page is also published at `/404.html`; the local server answers unknown URLs with it and the status 404.
+- Link from it with absolute paths such as `/en/`, since a host can show it at any missing URL.
+- It is not in the sitemap, and the starter's template asks search engines not to index it.

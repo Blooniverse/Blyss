@@ -32,7 +32,7 @@ It ships with a versatile and dependency-free Node.js server.
     - **Labels, numbers & references**: Numbered figures & formulae, plus refs that fill in their own text.
     - **Footnotes**: `[^footnote]`
     - **Compatibility**: [Marktext.me](https://marktext.me), [Obsidian.md](https://obsidian.md), etc.
-- **Authoring with 3 content types**: book doc, page, post.
+- **Authoring with 3 content types**: doc, page, post.
     - Any number of books in `_content/<language>/books/`, each with its own navigation.
     - `draft: true` in Frontmatter.
     - In-browser content editing via: [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/).
@@ -91,7 +91,7 @@ npx @blooniverse/blyss@latest init my-site   # copy the bundled starter into my-
 cd my-site
 npm install                                  # install Blyss into the new website
 npm run build                                # generate public/
-npm start                                    # serve public/ on localhost:3000
+npm run start                                # serve public/ on localhost:3000
 ```
 
 `blyss init` only copies files. Installing dependencies, building and serving are separate steps.
@@ -118,7 +118,7 @@ The command below adds none of these. It only installs the Blyss engine into `no
 npm install @blooniverse/blyss
 ```
 
-Then add the scripts `"build": "blyss build"` and `"start": "blyss serve"` to `package.json` by hand, so that `npm run build` and `npm start` work.
+Then add the scripts `"build": "blyss build"` and `"start": "blyss serve"` to `package.json` by hand, so that `npm run build` and `npm run start` work.
 
 > [!WARNING]
 > Run the commands either through `npm run` or `npx blyss` **inside** a website that has Blyss installed. Elsewhere, `npx blyss` runs `blyss`, an unrelated npm package; the full name `npx @blooniverse/blyss` always runs Blyss.
@@ -136,7 +136,7 @@ npx blyss check                             # check content, incl. drafts; also:
 npx blyss check --json                      # report results as JSON
 npx blyss build                             # generate public/; also: npm run build
 npx blyss build --drafts                    # include drafts; also: npm run build:drafts
-npx blyss serve                             # serve public/; also: npm start
+npx blyss serve                             # serve public/; also: npm run start
 npx blyss serve --watch                     # rebuild and reload on changes
 npx blyss serve --watch --drafts            # include drafts; also: npm run dev
 npx blyss serve --watch --poll              # poll for changes, as in a container on macOS
@@ -159,10 +159,10 @@ git clone https://github.com/Blooniverse/Blyss.git
 cd Blyss
 npm clean-install
 npm run build   # render starters/lean/ into public/
-npm start       # preview public/ locally at http://localhost:3000 - via `blyss serve`
+npm run start   # preview public/ locally at http://localhost:3000 - via `blyss serve`
 ```
 
-- Run `npm test` to rebuild the starter and execute the test suite.
+- Run `npm run test` to rebuild the starter and execute the test suite.
 - Run the Bash script `scripts/local-testing-package.sh [path/to/website]` to pack Blyss and 
     1) *Test A*: Build a temporary website with that package – as users get it.
     2) *Test B (opt)*: Build a copy of an existing website with that package.

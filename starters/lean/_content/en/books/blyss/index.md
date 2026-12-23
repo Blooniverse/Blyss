@@ -4,7 +4,7 @@ description: Write the content of a Blyss website, and configure, design, instal
 translationKey: blyss
 ---
 
-Blyss is a lean static-site generator: it turns Markdown into a multilingual website with pages, posts and a book such as this one. This documentation starts with what its authors need, then turns to the design of a website, its installation and its publication.
+Blyss is a lean static-site generator: it turns Markdown into a multilingual website with pages, posts and a book such as this one. This documentation is its reference: it describes every file, setting and command, for those who write, design, install and publish a website, and for those who develop Blyss. For a guided tour instead, each feature shown live with a short how-to, authors start with the [Demo Book](/en/books/demo/).
 
 ## Chapters
 
