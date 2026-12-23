@@ -218,7 +218,7 @@ These settings apply to one player in its block and to all of them in `blyss.con
 | `textStyle` | `plain`, the default, or `statement`: the media player shows a text centred, in letters that grow with the screen, on the theme's gradient |
 | `libraryHls`, `libraryDash` | the URLs of hls.js and dash.js |
 
-With `width: auto`, a player fills its place in the page and its overlay suits the window. Visitors close the overlay with its button or Esc, which pauses the player. While the focus is in the media player, space or `k` plays and pauses, the left and right arrow keys go back and forward five seconds, the up and down arrow keys change the volume, and `m` mutes, `f` shows full screen, `c` the subtitles, and `n` and `p` skip to the next and the previous item.
+With `width: auto`, a player fills its place in the page and its overlay suits the window. Visitors close the overlay with its button or Esc, which pauses the player. Closing the overlay of the website pauses the players in it as well. While the focus is in the media player, space or `k` plays and pauses, the left and right arrow keys go back and forward five seconds, the up and down arrow keys change the volume, and `m` mutes, `f` shows full screen, `c` the subtitles, and `n` and `p` skip to the next and the previous item.
 
 A video on Youtube or Vimeo shows a notice instead of its player: the page sends nothing to Youtube or Vimeo until a visitor agrees to load it. An image from Youtube or Vimeo, such as their picture of a video, stops the build: use a copy on your website as its poster. Youtube's player comes from `youtube-nocookie.com`. Each player's texts, its labels and this notice among them, are in `_content/<language>/components/`.
 

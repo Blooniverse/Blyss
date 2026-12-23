@@ -434,6 +434,10 @@ export class MediaPlayer extends HTMLElement {
     if (!this.#items.length) return;
     for (const control of this.querySelectorAll("[data-action]")) this.#controls[control.dataset.action] = control;
     if (this.dataset.mode === "modal") this.#modal();
+    // Closing a popover around the player, such as the overlay of the website, pauses it, as closing its own does.
+    this.closest("[popover]")?.addEventListener("toggle", event => {
+      if (event.newState === "closed") this.pause();
+    });
     this.#wire();
     if (this.dataset.showPlaylist === "false") this.#showPlaylist(false);
     this.#order = this.#items.map((item, index) => index);
