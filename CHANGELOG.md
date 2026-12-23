@@ -43,7 +43,7 @@
   `templates/post.html` below `{{dateBlock}}`, and copy from the starter's
   `static/assets/css/main.css` the rule
   `body[data-kind] article > header p`, in place of
-  `article > header p`, and the two rules below it.
+  `article > header p`, and the three rules below it.
 - **Date of a change**: `{{dateBlock}}` shows the `dateModified` of a page
   or post after its `datePublished`, unless they are the same, as in
   `2026-11-10 (updated 2026-11-12)`. The new label `updated` names it,
