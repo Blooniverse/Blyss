@@ -1015,6 +1015,20 @@ describe("a page with quoted front matter", () => {
   });
 });
 
+describe("a post with only the date of a change", () => {
+  test("shows that date on its own, after the label of the change", async () => {
+    const site = join(sandbox, "modified-only");
+    assert.equal(run(["init", site], sandbox).status, 0);
+    await writeFile(join(site, "_content", "en", "posts", "modified.md"), "---\ntitle: Modified\ndateModified: 2026-11-12\ntranslationKey: modified\n---\n\nText.\n");
+    await writeFile(join(site, "_content", "de", "posts", "geaendert.md"), "---\ntitle: Geändert\ndateModified: 2026-11-12\ntranslationKey: modified\n---\n\nText.\n");
+    const result = run(["build"], site);
+    assert.equal(result.status, 0, result.stderr);
+    const html = async (...path) => readFile(join(site, "public", ...path, "index.html"), "utf8");
+    assert.ok((await html("en", "posts", "modified")).includes('<p>Updated <time datetime="2026-11-12">2026-11-12</time></p>'));
+    assert.ok((await html("de", "posts", "geaendert")).includes('<p>Aktualisiert am <time datetime="2026-11-12">2026-11-12</time></p>'));
+  });
+});
+
 describe("a website below a path", () => {
   let site;
   const page = (...path) => readFile(join(site, "public", ...path), "utf8");

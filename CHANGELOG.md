@@ -37,7 +37,8 @@
   `article > header p`, and the three rules below it.
 - **Date of a change**: `{{dateBlock}}` shows a `dateModified` that differs
   from `datePublished` after it, as in `2026-11-10 (updated 2026-11-12)`,
-  with the new label `updated`: add it to the labels of each language.
+  or alone, as in `Updated 2026-11-12`, with the new label `updated`: add
+  it to the labels of each language.
 - **RSS feeds**: the build writes a feed of the posts of each language,
   `/<language>/feed.xml`, and one of each book;
   `feeds: { enabled, maxItems }` sets them. Add `{{feedLinks}}` to the
