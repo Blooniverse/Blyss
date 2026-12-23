@@ -5,17 +5,17 @@ import { componentOf, escapeHtml } from "./render.js";
 import { isBlank } from "./texts.js";
 
 // Markdown without what its comments hide. Such a comment hides what stands between a line of <!-- and the next line
-// that ends in -->, whatever that is: the arrows within the lines of a diagram, -->, do not end it, as they end a
-// comment of HTML. Within a fenced code block, these lines are the text of the block. A comment without an end stops
-// the build, rather than hiding the rest of the file: file names the file in the message, and line is the line of the
-// file on which the Markdown starts.
+// that ends in --> or --!>, either of which ends a comment of HTML, whatever that is: the arrows within the lines of a
+// diagram, -->, do not end it, as they end a comment of HTML. Within a fenced code block, these lines are the text of
+// the block. A comment without an end stops the build, rather than hiding the rest of the file: file names the file in
+// the message, and line is the line of the file on which the Markdown starts.
 export function withoutHidden(markdown, file, line = 1) {
   const shown = [];
   let opened; // the line of the file that opens the comment that is being read
   let closing; // the line that closes the fenced code block that is being read
   for (const [index, text] of markdown.split("\n").entries()) {
     if (opened) {
-      if (/-->[ \t]*$/.test(text)) opened = undefined;
+      if (/--!?>[ \t]*$/.test(text)) opened = undefined;
     } else if (!closing && /^<!--[ \t]*$/.test(text)) {
       opened = line + index;
     } else {

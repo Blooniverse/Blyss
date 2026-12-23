@@ -2325,10 +2325,10 @@ describe("a site with its own fragments", () => {
     assert.equal(run(["init", site], sandbox).status, 0);
     await writeFile(join(site, "_content", "en", "notice.md"), "---\ntitle: Notice\n---\n\nClosed on *Monday*.\n");
     // A fragment shows components as a page does, hides what a comment hides as a region does, up to the next line
-    // that ends in -->, and keeps a name that is no component as written.
+    // that ends in --> or --!>, and keeps a name that is no component as written.
     await writeFile(join(site, "_content", "en", "banner.md"), "---\ntitle: Banner\n---\n\nToday:\n\n" +
       "```{{componentSlider}}\n---\nstart: 0\nend: 4\nsteps: []\n---\n```\n\n{{componentSlyder}}\n\n<!--\n```{{componentMermaid}}\nflowchart LR\n  a --> b\n```\n-->\n" +
-      "\n<!--\nA note -->\n\nAfter the note.\n");
+      "\n<!--\nA note -->\n\nAfter the note.\n\n<!--\nAnother note --!>\n\nAfter the other note.\n");
     await writeFile(join(site, "_content", "en", "pages", "sliders.md"), "---\ntitle: Sliders\n---\n\n{{componentSlider}}\n");
     await writeFile(join(site, "_content", "en", "footer.md"),
       "---\n---\n\nBefore the first.\n\n#### First\n\n##### Within\n\nText.\n\n#### Second\n\n- Item\n");
@@ -2357,8 +2357,8 @@ describe("a site with its own fragments", () => {
     assert.ok(banner.includes('<input id="componentSlider-2-input" type="range" min="0" max="4" value="2">'));
     assert.ok(html.includes('<input id="componentSlider-3-input" '));
     assert.ok(banner.includes("<p>{{componentSlyder}}</p>"));
-    assert.doesNotMatch(banner, /flowchart|<!--|A note|<component-mermaid/);
-    assert.ok(banner.includes("<p>After the note.</p>"));
+    assert.doesNotMatch(banner, /flowchart|<!--|A note|Another note|<component-mermaid/);
+    assert.ok(banner.includes("<p>After the note.</p>\n<p>After the other note.</p>"));
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
     assert.equal(ids.length, new Set(ids).size);
     assert.ok((await page("de/pages/about/index.html")).includes('<section class="banner"></section>'));
