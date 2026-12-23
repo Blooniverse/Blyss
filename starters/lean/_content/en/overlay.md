@@ -1,21 +1,20 @@
 <!--
-The components of the overlay, in the order of this file; templates/overlay.html shows them above or below the
-cards of overlayCards.md.
+The overlay: templates/overlay.html shows this file as it stands, in its order. It holds Markdown, as a page does:
+text, directives such as the {grid} of {card}s below, and components.
 
 A fenced code block shows the component that its first line names:
 - Its settings are the lines between its two ---, which blyss.config.js explains. A setting that is left out, like
-  the libraries of the diagrams, is that of components.<name> there. regionPosition places the component above or
-  below the cards.
+  the libraries of the diagrams, is that of components.<name> there.
 - Its text is the overlay's own: title among the settings, and the text below the second ---, as for the slider and
   the flower. A block without them, like that of the gallery, shows the title and the text of components/<name>.md
   beside this file. The text of a diagram is its code.
-- A comment like this one hides a component: remove the line above and the line below a block to show it.
+- A comment like this one hides what it holds, such as the components below: remove the line above and the line
+  below a block to show it.
 -->
 
 ```{{componentSlider}}
 ---
 title: Slider in the overlay
-regionPosition: above
 start: 1
 end: 10000
 steps:
@@ -34,10 +33,27 @@ steps:
 This title and this text are the overlay's own: they stand in the block of the slider in `_content/en/overlay.md`.
 ```
 
+### Good to know
+
+::::{grid} 1 1 2 3
+
+:::{card} On the pages you choose
+The overlay waits as a bar at the bottom of the window. `overlay.showOn` in `blyss.config.js` switches it on or off for each kind of page: pages, posts, docs, home pages, lists and "not found" pages.
+:::
+
+:::{card} Its own content
+`_content/en/overlay.md` holds all of it, in its order: the slider above, these cards and any other Markdown, and each component with its settings and its text. The hero of the home pages has a file of its own, `hero.md`.
+:::
+
+:::{card} Or a copy of the hero
+With `synchroniseHeroOverlay: true`, the overlay shows the content of `hero.md` instead of its own.
+:::
+
+::::
+
 <!--
 ```{{componentGallery}}
 ---
-regionPosition: above
 heightOverall: 8rem
 heightCenter: 140%
 heightExpanded: 70%
@@ -52,7 +68,6 @@ fontSizeText: 80%
 ```{{componentFlower}}
 ---
 title: Flower in the overlay
-regionPosition: above
 petals: 4
 colourSystem: triadic
 colourBaseHue: 202
@@ -84,7 +99,6 @@ A block without a text shows the text of `_content/en/components/componentFlower
 <!--
 ```{{componentLiveDemo}}
 ---
-regionPosition: above
 rows: 7
 themeMermaid: dark
 ---
@@ -94,7 +108,6 @@ themeMermaid: dark
 <!--
 ```{{componentMermaid}}
 ---
-regionPosition: above
 theme: neutral
 ---
 flowchart LR
@@ -108,7 +121,6 @@ flowchart LR
 <!--
 ```{{componentFlowchart}}
 ---
-regionPosition: above
 lineWidth: 2
 ---
 start=>start: Start
@@ -126,7 +138,6 @@ check(no)->fix->write
 <!--
 ```{{componentVegaLite}}
 ---
-regionPosition: above
 renderer: svg
 ---
 {
@@ -153,7 +164,6 @@ renderer: svg
 <!--
 ```{{componentVideoPlayer}}
 ---
-regionPosition: above
 mode: modal
 width: 48rem
 aspectRatio: 21/9
@@ -166,7 +176,6 @@ autoplayNext: true
 <!--
 ```{{componentAudioPlayer}}
 ---
-regionPosition: above
 mode: inline
 width: 24rem
 repeat: one
@@ -178,7 +187,6 @@ autoplayNext: false
 <!--
 ```{{componentMediaPlayer}}
 ---
-regionPosition: above
 mode: inline
 height: 16rem
 aspectRatio: 16/9

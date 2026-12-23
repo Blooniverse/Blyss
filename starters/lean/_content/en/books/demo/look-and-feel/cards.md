@@ -1,11 +1,11 @@
 ---
 title: Cards
-description: Short texts side by side in the hero and the overlay, each written as a section of one Markdown file.
+description: Short texts side by side in a page, a post, a doc, the hero or the overlay, written as a grid of cards.
 order: 6
 translationKey: demo-look-cards
 ---
 
-*Cards* present a few key points at a glance: short texts side by side under one heading, as many columns as the screen has room for. You write them as plain Markdown sections, and Blyss lays them out.
+*Cards* present a few key points at a glance: short texts side by side under one heading, as many columns as the screen has room for. You write them as a `{grid}` of `{card}`s in any Markdown, and Blyss lays them out.
 
 ## See it
 
@@ -21,33 +21,36 @@ Cards under their heading, each as long as its text.
 
 ## The code
 
-The cards of the overlay are `_content/en/overlayCards.md`. Its `title` is their heading, and each `####` heading starts a card:
+The cards of the overlay stand in `_content/en/overlay.md`, below a `###` heading. A `{grid}` holds them, its fence longer than theirs, and the argument of each `{card}` is its title:
 
 ```markdown
----
-title: Good to know
----
+### Good to know
 
-#### On the pages you choose
+::::{grid} 1 1 2 3
 
+:::{card} On the pages you choose
 The overlay waits as a bar at the bottom of the window. `overlay.showOn` in `blyss.config.js` switches it on or off for each kind of page: pages, posts, docs, home pages, lists and "not found" pages.
+:::
 
-#### Its own content
+:::{card} Its own content
+`_content/en/overlay.md` holds all of it, in its order: the slider above, these cards and any other Markdown, and each component with its settings and its text. The hero of the home pages has a file of its own, `hero.md`.
+:::
 
-These cards come from `_content/en/overlayCards.md`, and the components above them from `_content/en/overlay.md`, which gives each its settings and its text and can place it below the cards as well. The hero of the home pages has files of its own.
+:::{card} Or a copy of the hero
+With `synchroniseHeroOverlay: true`, the overlay shows the content of `hero.md` instead of its own.
+:::
 
-#### Or a copy of the hero
-
-With `synchroniseHeroOverlay: true`, the overlay shows the components and the cards of the hero instead of its own.
+::::
 ```
 
 ## How to
 
-1. Write the cards of the hero in `_content/<language>/heroCards.md` and those of the overlay in `overlayCards.md`.
-2. Start each card with a `####` heading; within a card, use `#####` and `######` headings, lists, links and callouts as you like.
-3. Avoid `#`, `##` and `###` headings in these files: the build stops and tells you where.
-4. Switch the cards on or off with `hero.cards` and `overlay.cards` in `blyss.config.js`.
+1. Write a `{grid}` with a `{card}` for each key point: in `_content/<language>/hero.md` or `overlay.md`, or in any page, post or doc.
+2. Give each card its title after `{card}`; within a card, use lists, links and callouts as you like.
+3. Choose the columns with the numbers after `{grid}`, from the narrowest grid to the widest, such as `1 1 2 3`.
+4. Make a whole card a link with `:link:`, and add a line above or below its text with `:header:` and `:footer:`.
 
 ## Learn more
 
-- [Hero and overlay, with the cards](/en/books/blyss/templates/#hero-and-overlay)
+- [Grids and cards](/en/books/blyss/authoring/markdown-spice/#grids-and-cards)
+- [Hero and overlay](/en/books/blyss/templates/#hero-and-overlay)

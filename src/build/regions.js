@@ -1,10 +1,8 @@
 import { join, relative } from "node:path";
 import { BlyssError } from "../errors.js";
-import { withoutHidden } from "./fragments.js";
-import { lexMarkdown } from "./markdown.js";
-import { componentOf, escapeHtml, kinds } from "./render.js";
+import { readText } from "./fragments.js";
+import { kinds } from "./render.js";
 import { listOf, refuse } from "./settings.js";
-import { isBlank, splitTexts } from "./texts.js";
 
 const isObject = value => typeof value === "object" && value !== null && !Array.isArray(value);
 
@@ -20,137 +18,79 @@ function switchesOf(setting, switches = {}, unknown) {
   return switches;
 }
 
-// Whether a region shows its cards. Its setting components used to switch its components on and off, which
-// <region>.md shows now, in the content of each language, and its setting cards used to be texts.
-function showsCards(name, settings = {}, contentDirectory) {
-  if (!isObject(settings)) throw refuse(name, settings, "an object, such as { cards: true }");
-  const { components, texts, cards = true } = settings;
-  if (components !== undefined) {
-    throw new BlyssError(`Cannot use ${name}.components: the ${name} shows the components of ` +
-      `${join(contentDirectory, "<language>", `${name}.md`)}, which this setting used to switch on and off.\n` +
-      "Remove the setting, and name each component that it switches on in that file.");
+// The settings of a region in blyss.config.js. Its file in each language holds all that it shows now, which its
+// settings components and cards, earlier texts, used to switch on and off.
+function assertSettings(name, settings = {}, contentDirectory) {
+  if (!isObject(settings)) throw refuse(name, settings, "an object of settings");
+  const file = join(contentDirectory, "<language>", `${name}.md`);
+  if (settings.components !== undefined) {
+    throw new BlyssError(`Cannot use ${name}.components: the ${name} shows the components of ${file}, which this setting ` +
+      "used to switch on and off.\nRemove the setting, and name each component that it switches on in that file.");
   }
-  if (texts !== undefined) {
-    throw new BlyssError(`Cannot use ${name}.texts: the setting is ${name}.cards now, which switches the cards of ` +
-      `${join(contentDirectory, "<language>", `${name}Cards.md`)} on and off.\nRename the setting to cards.`);
+  const cards = ["cards", "texts"].find(setting => settings[setting] !== undefined);
+  if (cards) {
+    throw new BlyssError(`Cannot use ${name}.${cards}: the ${name} shows the cards of ${file}, which this setting used ` +
+      "to switch on and off.\nRemove the setting.");
   }
-  if (typeof cards !== "boolean") throw refuse(`${name}.cards`, cards, "true (on) or false (off)");
-  return cards;
 }
 
-// The places of the components of a region, each with the placeholder that shows its components in the template of
-// the region.
-const places = { above: "{{components}}", below: "{{componentsBelow}}" };
-
-// The components of the regions by region and language. <region>.md shows them as a page does (see componentOf in
-// render.js), in its order, and holds nothing else; a comment around a component hides it (see withoutHidden in
-// fragments.js). A block names its place with regionPosition in its front matter: "above" the cards of the region,
-// as without that field, or "below" them.
-// The field is no setting of its component. The values of a block are prepared here, once for all the pages that
-// show the region. languages are those of site.languages, and components those of the website (see components.js).
-async function readComponents(projectDir, files, names, languages, components) {
-  const placed = new Map();
-  for (const { sourceFile, languageKey, name: region, markdown, markdownLine } of files) {
-    if (!names.includes(region)) continue;
-    const file = relative(projectDir, sourceFile);
-    const byPlace = { file, above: [], below: [] };
-    for (const token of lexMarkdown(withoutHidden(markdown, file, markdownLine), file, languages[languageKey].labels)) {
-      if (isBlank(token)) continue;
-      const { name, block, isCode } = componentOf(token, components.languages);
-      if (!name) {
-        throw new BlyssError(`Cannot build ${file}: it shows the components of the ${region}, but ` +
-          `${JSON.stringify(token.raw.trim().split("\n")[0])} shows none.\nShow a component with a paragraph that holds its name in ` +
-          `double curly braces alone, or with a fenced code block that has such a name as its language. The text of a component ` +
-          `belongs in its block, and the cards of the ${region} in ${region}Cards.md.`);
-      }
-      if (components.unknown(name)) throw new BlyssError(`Cannot build ${file}: ${components.unknown(name)}.`);
-      const own = block === undefined ? undefined : components.read(name, block, file, isCode);
-      const { regionPosition: place = "above" } = own?.metadata ?? {};
-      if (!Object.hasOwn(places, place)) {
-        throw new BlyssError(`Cannot build ${file}: its {{${name}}} block cannot use regionPosition ${JSON.stringify(place)}, ` +
-          'which must be "above" or "below".');
-      }
-      for (const fields of own ? [own.metadata, own.written] : []) delete fields.regionPosition;
-      byPlace[place].push({ name, values: own && await components.valuesOf(name, languageKey, own, file) });
-    }
-    placed.set(`${region}/${languageKey}`, byPlace);
-  }
-  return placed;
-}
-
-// The cards of the regions by region and language: the title of <region>Cards.md and its cards, each a <div>. The
-// file used to be <region>Texts.md, which would show nothing under that name. languages are those of site.languages.
-function readCards(projectDir, files, names, languages) {
-  const cards = new Map();
-  for (const { sourceFile, languageKey, name, metadata, markdown } of files) {
-    const file = relative(projectDir, sourceFile);
-    const former = names.find(region => name === `${region}Texts`);
-    if (former) {
-      throw new BlyssError(`Cannot build ${file}: the cards of the ${former} are those of ${former}Cards.md now.\n` +
-        `Rename the file to ${former}Cards.md.`);
-    }
-    const region = names.find(region => name === `${region}Cards`);
-    if (!region) continue;
-    const { texts, before, headings } = splitTexts(markdown, file, languages[languageKey].labels, 4);
-    // The region's title is the heading above the cards, so a heading of a card is never one of its level or above.
-    const above = headings.find(depth => depth < 4);
-    if (above) {
-      const hashes = "#".repeat(above);
-      throw new BlyssError(`Cannot build ${file}: its cards use a ${hashes} heading.\n` +
-        `Change each ${hashes} heading to #### to start a card below the region's title.`);
-    }
-    if (!before.every(isBlank)) {
-      throw new BlyssError(`Cannot build ${file}: each of its cards starts with a #### heading, ` +
-        "but there is content before the first one.");
-    }
-    cards.set(`${region}/${languageKey}`, { cardsTitle: escapeHtml(metadata.title), cards: texts.map(html => `<div>\n${html}</div>`).join("\n") });
-  }
-  return cards;
-}
+// The placeholders with which the template of a region used to show its parts: its components, above and below its
+// cards, and its cards with their title, earlier its texts. {{content}} shows all of it.
+const formerPlaceholders = ["components", "cardsTitle", "cards", "componentsBelow", "textsTitle", "texts"];
 
 // The hero and the overlay are the regions of a page: the hero belongs to the home pages and the overlay to the kinds
 // of pages that overlay.showOn does not switch off. Each region has
 // - a template, <region>.html, which {{<region>}} shows in document.html; without it, the website lacks the region;
-// - components, those that _content/<language>/<region>.md shows, in the order of that file: the template shows
-//   those above the cards with {{components}} and those below them with {{componentsBelow}};
-// - cards, the texts of _content/<language>/<region>Cards.md, which start at its #### headings and which
-//   <region>.cards switches on or off as a whole.
-// synchroniseHeroOverlay gives the overlay the components and the cards of the hero instead of its own. templateFile
-// names the file of a template in a message, files are those directly in the content of a language, and components
-// are those of the website (see components.js).
+// - a text in each language, _content/<language>/<region>.md, which the template shows with {{content}}: Markdown as
+//   in a page, with components, directives such as a {grid} of {card}s, and comments that hide what they hold (see
+//   readText in fragments.js). A language that lacks the file, or whose file shows nothing, lacks the region.
+// The cards of a region used to stand in <region>Cards.md, earlier <region>Texts.md. synchroniseHeroOverlay gives the
+// overlay the text of the hero instead of its own. templateFile names the file of a template in a message, files are
+// those directly in the content of a language, the regions and the fragments, and components are those of the
+// website (see components.js).
 export async function arrangeRegions(projectDir, config, templates, templateFile, files, components) {
   const { synchroniseHeroOverlay = false } = config;
   if (typeof synchroniseHeroOverlay !== "boolean") throw refuse("synchroniseHeroOverlay", synchroniseHeroOverlay, "true (on) or false (off)");
-  const withCards = Object.fromEntries(["hero", "overlay"].map(name => [name, showsCards(name, config[name], config.directories.content)]));
+  for (const name of ["hero", "overlay"]) assertSettings(name, config[name], config.directories.content);
   const showOn = switchesOf("overlay.showOn", config.overlay?.showOn, kind =>
     kinds.includes(kind) ? "" : `there is no kind of page "${kind}", only ${listOf(kinds, "and")}`);
   const regions = {
     hero: { source: "hero", showOn: { home: true } },
     overlay: { source: synchroniseHeroOverlay ? "hero" : "overlay", showOn: { ...Object.fromEntries(kinds.map(kind => [kind, true])), ...showOn } }
   };
-  const cards = readCards(projectDir, files, Object.keys(regions), config.site.languages);
-  const placed = await readComponents(projectDir, files, Object.keys(regions), config.site.languages, components);
-  // Without the placeholder of a place, the pages would lack the components that the file of a region shows there.
-  for (const [name, { source }] of Object.entries(regions)) {
-    for (const [key, { file, ...byPlace }] of placed) {
-      if (templates[name] === undefined || !key.startsWith(`${source}/`)) continue;
-      const place = Object.keys(places).find(place => byPlace[place].length && !templates[name].includes(places[place]));
-      if (place) {
-        throw Object.assign(new BlyssError(`Cannot build with ${templateFile(name)}: it lacks ${places[place]}, which shows the ` +
-          `components that ${file} places ${place} the cards.\nAdd the placeholder to the template.`), { file: templateFile(name) });
-      }
+  // A fragment or a component of the website may bear the name of a former placeholder, which then shows it.
+  const provided = new Set(files.filter(file => file.type === "fragment")
+    .flatMap(({ name }) => [`${name}Title`, `${name}Content`, `${name}Sections`]));
+  const isFormer = key => !provided.has(key) && components.unknown(key);
+  for (const name of Object.keys(regions)) {
+    const former = formerPlaceholders.filter(key => templates[name]?.includes(`{{${key}}}`) && isFormer(key)).map(key => `{{${key}}}`);
+    if (former.length) {
+      throw Object.assign(new BlyssError(`Cannot build with ${templateFile(name)}: it shows the ${name} in parts, with ` +
+        `${former.join(", ").replace(/, (?=[^,]*$)/, " and ")}, but ${name}.md holds all of the ${name} now.\n` +
+        `Replace ${former.length > 1 ? "them" : "it"} with one {{content}}, which shows that file.`), { file: templateFile(name) });
+    }
+  }
+  const texts = new Map();
+  for (const file of files) {
+    const region = Object.keys(regions).find(region => [`${region}Cards`, `${region}Texts`].includes(file.name));
+    if (region) {
+      throw new BlyssError(`Cannot build ${relative(projectDir, file.sourceFile)}: the ${region} shows only ${region}.md beside it, ` +
+        `which holds its cards now.\nMove the cards into ${region}.md: the title as a ### heading, then a {grid} with a {card} ` +
+        "for each #### heading. Then delete this file.");
+    }
+    if (file.type === "region") {
+      texts.set(`${file.name}/${file.languageKey}`, await readText(projectDir, file, config.site.languages, components, file.name));
     }
   }
 
   return {
     // The regions of a page of a kind in a language, by name: undefined unless the region has a template, belongs to
-    // that kind of page and has content, a component or a card.
+    // that kind of page and has content in that language.
     of(kind, languageKey) {
       return Object.fromEntries(Object.entries(regions).map(([name, { source, showOn }]) => {
-        const { above = [], below = [] } = placed.get(`${source}/${languageKey}`) ?? {};
-        const { cardsTitle = "", cards: html = "" } = (withCards[source] && cards.get(`${source}/${languageKey}`)) || {};
-        const shown = templates[name] !== undefined && showOn[kind] && (above.length || below.length || cardsTitle || html);
-        return [name, shown ? { template: templates[name], above, below, cardsTitle, cards: html } : undefined];
+        const text = texts.get(`${source}/${languageKey}`);
+        const shown = templates[name] !== undefined && showOn[kind] && text && !text.blank;
+        return [name, shown ? { template: templates[name], tokensFor: text.tokensFor } : undefined];
       }));
     }
   };

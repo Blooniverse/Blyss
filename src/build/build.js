@@ -138,8 +138,8 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
     const source = await readFile(sourceFile, "utf8");
     const { metadata, markdown } = readFrontMatter(source, file);
     const filename = basename(sourceFile, '.md');
-    // Files directly in _content/<language>/, such as heroCards.md, are fragments for templates (see fragments.js).
-    // hero.md and overlay.md are none: they show the components of the hero and of the overlay (see regions.js).
+    // Files directly in _content/<language>/, such as footer.md, are fragments for templates (see fragments.js).
+    // hero.md and overlay.md are none: they hold the hero and the overlay (see regions.js).
     if (parts.length === 2) {
       assertTexts(file, metadata, ["title"]);
       const type = ['hero', 'overlay'].includes(filename) ? 'region' : 'fragment';

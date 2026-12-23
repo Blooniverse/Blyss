@@ -51,18 +51,16 @@ The starter's components keep their localised default texts in `_content/<langua
 - Every component of the website can stand there, the diagrams and the live demo as well.
 - A paragraph `{{<name>}}` shows a component as it is; a [block](#blocks) gives it settings and a text of its own.
 - The text of a component of a region stands in its block: `title` among the settings, and the text below the second `---`. A block without them shows the title and the text of `components/<name>.md`, like every other occurrence of the component.
-- The components appear in the order of the file, which holds nothing else.
-- `regionPosition: below` in the front matter of a block places it below the cards of the region; the default is `above`.
+- The components appear where the file has them, among its text and its cards.
 - A line `<!--` above a component and a line `-->` below it hide it, whatever it holds: the arrows within the lines of a diagram do not end such a comment, only a line that ends in `-->`, and a comment without one stops the build. The starter's files hold each of its components in this way, with its settings, and the slider and the flower with a text of their own.
 - Each language has its own files, so a region can differ between languages.
 
-For example, a slider below the cards of the English overlay, with a title and a text of its own:
+For example, a slider at the end of the English overlay, with a title and a text of its own:
 
 ````markdown
 ```{{componentSlider}}
 ---
 title: Progress
-regionPosition: below
 start: 0
 end: 10
 steps:
@@ -76,11 +74,13 @@ How far along are you?
 
 A setting that a block leaves out is that of `components.componentSlider` in `blyss.config.js`; the starter's blocks leave the libraries of the diagrams to it. The description of a step is a text here, since the file belongs to one language; in `blyss.config.js` it is an object with a text for every language.
 
+Websites made with 1.0.0 placed a block above or below the cards of its region with `regionPosition`. The build stops at the setting: move the block to where the region should show it, and remove the setting.
+
 Earlier websites switched the components of a region on and off with `hero.components` and `overlay.components` and named them `<name>Hero` and `<name>Overlay`. The build stops at each of these and tells what to write instead:
 
 1. Name each component of a region in `hero.md` or `overlay.md`, in a block with the settings and the text of its former variant.
 2. Rename the settings and the texts that pages still show to `components.<name>` and `components/<name>.md`, and write `{{<name>}}` for `{{<name>Hero}}` and `{{<name>Overlay}}`.
-3. In region templates of your own, add `{{componentsBelow}}` below `{{cards}}`.
+3. In region templates of your own, show the file of the region with `{{content}}`, as [Hero and overlay](/en/books/blyss/templates/#hero-and-overlay) explains.
 
 ## Blocks
 

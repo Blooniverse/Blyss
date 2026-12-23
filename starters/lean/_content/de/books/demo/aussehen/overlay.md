@@ -29,7 +29,6 @@ Der Schieberegler im Panel ist ein Block in `_content/de/overlay.md`, mit eigene
 ```{{componentSlider}}
 ---
 title: Schieberegler im Overlay
-regionPosition: above
 start: 1
 end: 10000
 steps:
@@ -49,6 +48,8 @@ Dieser Titel und dieser Text gehören nur zum Overlay: Sie stehen im Block des S
 ```
 ````
 
+Darunter folgen in der Datei die [Karten](/de/books/demo/aussehen/karten/) "Gut zu wissen".
+
 `blyss.config.js` wählt die Seitentypen, die es zeigen:
 
 ```js
@@ -60,18 +61,16 @@ overlay: {
     home: false,
     list: true,
     "not-found": true
-  },
-  cards: true
+  }
 },
 synchroniseHeroOverlay: false,
 ```
 
 ## So geht's
 
-1. Tragen Sie die Komponenten des Overlays in `_content/<Sprache>/overlay.md` ein und seine Karten in `overlayCards.md`.
-2. Schalten Sie die Karten mit `overlay.cards` ein oder aus.
-3. Wählen Sie die Seitentypen in `overlay.showOn`: Seiten, Beiträge, Dokumente, Startseiten, Listen und Fehlerseiten.
-4. Setzen Sie `synchroniseHeroOverlay: true`, damit das Overlay stattdessen die Komponenten und Karten des Heros zeigt.
+1. Schreiben Sie das Overlay in `_content/<Sprache>/overlay.md`: Text, Karten und Komponenten, in der Reihenfolge, in der es sie zeigen soll.
+2. Wählen Sie die Seitentypen in `overlay.showOn`: Seiten, Beiträge, Dokumente, Startseiten, Listen und Fehlerseiten.
+3. Setzen Sie `synchroniseHeroOverlay: true`, damit das Overlay stattdessen den Inhalt des Heros zeigt.
 
 ## Mehr erfahren
 

@@ -78,32 +78,24 @@ Blyss hat kein eigenes Theme: Das Lean-Theme sind die Dateien, die `blyss init` 
 
 Im Starter schließt die Fußzeile, `footer.md`, jede Seite ab. Sie ist flach, beginnt links, was `alignHome` und `alignOther` auch sagen, und bleibt nicht haften. Sie endet in einem Streifen, so hoch wie die Leiste des Overlays, der am Ende der Seite hinter ihr liegt. Ein flaches `footer.md` füllt diesen Streifen: ein einziger Absatz ohne Überschrift oder Abschnitte aus je einer `####`-Überschrift und einem Absatz, wie die des Starters, jede Überschrift vor ihrem Absatz. Kurz ergeben sie eine Zeile, sodass die ganze Fußzeile hinter der Leiste liegt; länger brechen sie um, jeder Abschnitt in seiner Spalte. Eine längere ragt in der Tönung des Overlays über sie hinaus. Während die Fußzeile ins Bild kommt, geht die Leiste in ihr auf und lässt nur ihren Knopf zurück; die Links der Fußzeile bleiben durch die Leiste hindurch anklickbar.
 
-Ihren Inhalt bestimmen zwei Dateien je Sprache und die Schalter in `blyss.config.js`:
+`_content/<Sprache>/hero.md` und `overlay.md` enthalten alles, was die beiden Bereiche zeigen, in der Reihenfolge der Datei. Sie enthalten Markdown wie eine Seite: Text, [Direktiven](/de/books/blyss/verfassen/markdown-wuerze/#direktiven) wie ein [Raster aus Karten](/de/books/blyss/verfassen/markdown-wuerze/#raster-und-karten) und [Komponenten](/de/books/blyss/komponenten/#komponenten-in-hero-und-overlay). Dazu gilt:
 
-- `_content/<Sprache>/hero.md` und `overlay.md` zeigen die [Komponenten eines Bereichs](/de/books/blyss/komponenten/#komponenten-in-hero-und-overlay) in ihrer Reihenfolge, über oder unter seinen Karten.
-- `hero.cards` und `overlay.cards` schalten die jeweiligen Karten ein oder aus.
-- `overlay.showOn` gilt für Seitentypen, nicht für einzelne Seiten; ein nicht aufgeführter Seitentyp hat ein Overlay.
-- Mit `synchroniseHeroOverlay: true` übernimmt das Overlay Komponenten, Einstellungen und Karten des Heros; `overlay.showOn` und das Overlay-Layout gelten weiterhin.
-- Ohne Vorlage oder ohne Komponenten und Karten entfällt der jeweilige Bereich.
+- `overlay.showOn` in `blyss.config.js` gilt für Seitentypen, nicht für einzelne Seiten; ein nicht aufgeführter Seitentyp hat ein Overlay.
+- Mit `synchroniseHeroOverlay: true` zeigt das Overlay `hero.md` statt `overlay.md`; `overlay.showOn` und das Overlay-Layout gelten weiterhin.
+- Ohne Vorlage entfällt der jeweilige Bereich, ebenso in einer Sprache ohne seine Datei oder mit einer Datei, die nichts zeigt, etwa weil sie nur Kommentare enthält.
+- Die Überschriften eines Bereichs erhalten keine Anker und kommen so denen der Seite nie in die Quere.
 
-Die Vorlagen der Bereiche kennen diese Platzhalter:
+Die Vorlage eines Bereichs zeigt seine Datei mit `{{content}}` und kennt außerdem die Platzhalter von `document.html` außer `{{hero}}` und `{{overlay}}`.
 
-- `{{components}}`: die Komponenten über den Karten des Bereichs.
-- `{{componentsBelow}}`: die Komponenten darunter; fehlt einer Vorlage der Platzhalter einer Stelle, die eine Datei verwendet, stoppt der Build.
-- `{{cardsTitle}}` und `{{cards}}`: Überschrift und Karten des Bereichs.
-- Die Platzhalter von `document.html` außer `{{hero}}` und `{{overlay}}`.
+Die Dateien des Starters beginnen jeden Teil eines Bereichs mit einer `###`-Überschrift, die als Label erscheint, etwa "Warum Blyss" über dem Raster aus Karten des Heros. Die Raster eines Bereichs haben kleinere Schrift, und `centerExtra` in `alignHero` und `alignOverlay` hält die Texte ihrer Karten linksbündig.
 
-Die *Karten* der Bereiche sind die Texte aus `_content/<Sprache>/heroCards.md` und `overlayCards.md`:
+Mit 1.0.0 erstellte Websites hielten die *Karten* eines Bereichs in `_content/<Sprache>/heroCards.md` und `overlayCards.md`, schalteten sie mit `hero.cards` und `overlay.cards` und zeigten die Teile eines Bereichs mit `{{components}}`, `{{cardsTitle}}`, `{{cards}}` und `{{componentsBelow}}`. Frühere Websites nannten die Karten Texte. Der Build stoppt bei jedem dieser Namen und nennt, was stattdessen zu schreiben ist:
 
-- `title` ist ihre Überschrift.
-- Jede `####`-Überschrift beginnt eine Karte bis zur nächsten `####`-Überschrift. Bestehende Websites müssen dafür `###` in `####` ändern.
-- Eine Karte kann eigene `#####`- und `######`-Überschriften haben; eine `#`-, `##`- oder `###`-Überschrift stoppt den Build, auch in einem Zitat oder einer Liste.
-- Vor der ersten `####`-Überschrift sind nur Leerraum und HTML-Kommentare erlaubt.
-- Der Text einer Komponente gehört nicht hierher, sondern in ihren [Block](/de/books/blyss/komponenten/#komponenten-in-hero-und-overlay) in `hero.md` oder `overlay.md`.
-
-Frühere Websites nannten die Karten Texte. Der Build stoppt bei jedem der alten Namen und nennt den neuen: `heroTexts.md` und `overlayTexts.md`, `hero.texts` und `overlay.texts` sowie `{{textsTitle}}` und `{{texts}}` in den Vorlagen der Bereiche.
-
-Die Titel der Bereiche sind H3-Überschriften, die Überschriften ihrer Karten H4.
+1. Verschieben Sie die Karten nach `hero.md` oder `overlay.md`: den Titel der Datei als `###`-Überschrift, dann ein `{grid}` mit einer `{card}` für jede `####`-Überschrift, die zu ihrem Titel wird. Löschen Sie dann die Datei.
+2. Entfernen Sie den Abschnitt `hero` und `overlay.cards` aus `blyss.config.js`.
+3. Ersetzen Sie in eigenen Bereichsvorlagen die alten Platzhalter durch ein einziges `{{content}}`.
+4. Verschieben Sie jeden Block mit `regionPosition` an die Stelle, an der der Bereich ihn zeigen soll, und entfernen Sie die Einstellung.
+5. Übernehmen Sie die Regeln von `:where(.hero-panel, #overlay)` und der Ausrichtungen von Hero und Overlay aus der `main.css` des Starters, anstelle derer von `.region-cards`.
 
 Auf großen Bildschirmen gleitet der Hero beim Scrollen über die Seite. Er bleibt statisch:
 

@@ -51,18 +51,16 @@ Die Komponenten des Starters halten ihre sprachabhängigen Standardtexte in `_co
 - Jede Komponente der Website kann dort stehen, auch die Diagramme und die Live-Demo.
 - Ein Absatz `{{<name>}}` zeigt eine Komponente unverändert; ein [Block](#blöcke-pro-verwendung) gibt ihr eigene Einstellungen und einen eigenen Text.
 - Der Text einer Komponente eines Bereichs steht in ihrem Block: `title` unter den Einstellungen und der Text unter dem zweiten `---`. Ein Block ohne beides zeigt Titel und Text aus `components/<name>.md`, wie jede andere Verwendung der Komponente.
-- Die Komponenten erscheinen in der Reihenfolge der Datei, die nichts anderes enthält.
-- `regionPosition: below` im Front Matter eines Blocks stellt ihn unter die Karten des Bereichs; die Vorgabe ist `above`.
+- Die Komponenten erscheinen dort, wo die Datei sie nennt, zwischen ihrem Text und ihren Karten.
 - Eine Zeile `<!--` über einer Komponente und eine Zeile `-->` darunter blenden sie aus, was immer sie enthält: Die Pfeile innerhalb der Zeilen eines Diagramms beenden einen solchen Kommentar nicht, nur eine Zeile, die auf `-->` endet, und ein Kommentar ohne sie stoppt den Build. Die Dateien des Starters enthalten so jede seiner Komponenten mit ihren Einstellungen, den Slider und die Blume mit eigenem Text.
 - Jede Sprache hat eigene Dateien; ein Bereich kann sich also zwischen den Sprachen unterscheiden.
 
-Zum Beispiel ein Slider unter den Karten des deutschen Overlays, mit eigenem Titel und Text:
+Zum Beispiel ein Slider am Ende des deutschen Overlays, mit eigenem Titel und Text:
 
 ````markdown
 ```{{componentSlider}}
 ---
 title: Fortschritt
-regionPosition: below
 start: 0
 end: 10
 steps:
@@ -76,11 +74,13 @@ Wie weit sind Sie?
 
 Eine Einstellung, die ein Block auslässt, stammt aus `components.componentSlider` in `blyss.config.js`; die Blöcke des Starters überlassen ihr die Bibliotheken der Diagramme. Die Beschreibung eines Schritts ist hier ein Text, weil die Datei zu einer Sprache gehört; in `blyss.config.js` ist sie ein Objekt mit einem Text für jede Sprache.
 
+Mit 1.0.0 erstellte Websites stellten einen Block mit `regionPosition` über oder unter die Karten seines Bereichs. Der Build stoppt bei der Einstellung: Verschieben Sie den Block an die Stelle, an der der Bereich ihn zeigen soll, und entfernen Sie die Einstellung.
+
 Frühere Websites schalteten die Komponenten eines Bereichs mit `hero.components` und `overlay.components` ein und aus und nannten sie `<name>Hero` und `<name>Overlay`. Der Build stoppt bei jedem dieser Namen und nennt, was stattdessen zu schreiben ist:
 
 1. Nennen Sie jede Komponente eines Bereichs in `hero.md` oder `overlay.md`, in einem Block mit den Einstellungen und dem Text ihrer früheren Variante.
 2. Benennen Sie die Einstellungen und Texte, die Seiten weiterhin zeigen, in `components.<name>` und `components/<name>.md` um, und schreiben Sie `{{<name>}}` statt `{{<name>Hero}}` und `{{<name>Overlay}}`.
-3. Ergänzen Sie in eigenen Bereichsvorlagen `{{componentsBelow}}` unter `{{cards}}`.
+3. Zeigen Sie in eigenen Bereichsvorlagen die Datei des Bereichs mit `{{content}}`, wie [Hero und Overlay](/de/books/blyss/vorlagen/#hero-und-overlay) erklärt.
 
 ## Blöcke pro Verwendung
 

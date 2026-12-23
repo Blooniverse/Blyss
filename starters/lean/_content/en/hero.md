@@ -1,22 +1,65 @@
 <!--
-The components of the hero of the home pages, in the order of this file; templates/hero.html shows them above or
-below the cards of heroCards.md.
+The hero of the home pages: templates/hero.html shows this file as it stands, in its order. It holds Markdown, as a
+page does: text, directives such as the {grid} of {card}s below, and components.
 
 A fenced code block shows the component that its first line names:
 - Its settings are the lines between its two ---, which blyss.config.js explains. A setting that is left out, like
-  the libraries of the diagrams, is that of components.<name> there. regionPosition places the component above or
-  below the cards.
+  the libraries of the diagrams, is that of components.<name> there.
 - Its text is the hero's own: title among the settings, and the text below the second ---, as for the slider and
   the flower. A block without them, like that of the gallery, shows the title and the text of components/<name>.md
   beside this file. The text of a diagram is its code.
-- A comment like this one hides a component: remove the line above and the line below a block to show it.
+- A comment like this one hides what it holds, such as the components below: remove the line above and the line
+  below a block to show it.
 -->
+
+### Why Blyss
+
+::::{grid} 1 1 2 3
+
+:::{card} Markdown++
+- **Data visualisation**: Extensive charting — via [Flowchart.js](https://flowchart.js.org/), [Mermaid](https://mermaid.js.org/), even [Vega-Lite](https://vega.github.io/vega-lite/).
+- **Multimedia player**: Video, audio, graphics & texts in 1 playlist — local & remote files, HLS & DASH streams, Youtube & Vimeo. On page or in an overlay.
+- **Formulae**: LaTeX in Markdown to MathML in HTML — via [Temml.org](https://temml.org/).
+- **Code highlighting**: Supports nearly 200 languages — via [Highlight.js](https://highlightjs.org/).
+- **Callouts & figures**: Admonitions, images and figures as [Myst](https://mystmd.org/) directives, plus Github alerts.
+- **Task lists**: `- [x]` and `- [ ]` as checkboxes.
+- **Labels, numbers & references**: Numbered figures and formulae, and references that fill in their own text.
+- **Footnotes**: `[^footnote]`
+- **Compatibility**: [Marktext.me](https://marktext.me), [Obsidian.md](https://obsidian.md), etc.
+:::
+
+:::{card} Authoring
+- **3 content types**: doc, page, post.
+    - Any number of books, each with its own navigation.
+    - `draft: true` in Frontmatter.
+    - In-browser content editing via: [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/).
+- **AI co-authoring**: Human and agent turns as attributed, dated `{contribution}` blocks.
+- **Composable**: Markdown components and their fragments can be used anywhere.
+- **Themeable**: Blyss comes with a lean starter.
+- **Configurable**: Via blyss.config.js and component Markdown.
+- **Multilingual**: EN/DE are defaults — they can be extended.
+- **AIO & SEO**: Semantic RDF (Resource Description Framework) graph as JSON-LD, plus a classic sitemap.xml.
+- **RSS feeds**: RSS XML feeds of the posts of each language and of the docs of each book.
+:::
+
+:::{card} Local control & cybersecurity
+> [!IMPORTANT]
+> - **Local-first**: Full control for devs & authors. Ideal for Git-based workflows.
+> - **Cybersecurity**:
+>     - 0 (ZERO) dependencies in the Node.js server!
+>     - 3 (THREE) dependencies in the build engine: `highlight.js`, `marked`, `temml` (nor any further dependencies)!
+- **Library API**: `import { build, check, createContent } from "blyss-ssg"`.
+- **Server**: Live preview & checks:
+    - Rebuild and reload on changes – automatically.
+    - Content checks including drafts – with JSON reports for agents and scripts.
+:::
+
+::::
 
 <!--
 ```{{componentSlider}}
 ---
 title: Slider in the hero
-regionPosition: above
 start: 1
 end: 10000
 steps:
@@ -39,7 +82,6 @@ This title and this text are the hero's own: they stand in the block of the slid
 <!--
 ```{{componentGallery}}
 ---
-regionPosition: above
 heightOverall: 8rem
 heightCenter: 140%
 heightExpanded: 70%
@@ -54,7 +96,6 @@ fontSizeText: 80%
 ```{{componentFlower}}
 ---
 title: Flower in the hero
-regionPosition: above
 petals: 4
 colourSystem: triadic
 colourBaseHue: 202
@@ -86,7 +127,6 @@ A block without a text shows the text of `_content/en/components/componentFlower
 <!--
 ```{{componentLiveDemo}}
 ---
-regionPosition: above
 rows: 7
 themeMermaid: dark
 ---
@@ -96,7 +136,6 @@ themeMermaid: dark
 <!--
 ```{{componentMermaid}}
 ---
-regionPosition: above
 theme: neutral
 ---
 flowchart LR
@@ -110,7 +149,6 @@ flowchart LR
 <!--
 ```{{componentFlowchart}}
 ---
-regionPosition: above
 lineWidth: 2
 ---
 start=>start: Start
@@ -128,7 +166,6 @@ check(no)->fix->write
 <!--
 ```{{componentVegaLite}}
 ---
-regionPosition: above
 renderer: svg
 ---
 {
@@ -155,7 +192,6 @@ renderer: svg
 <!--
 ```{{componentVideoPlayer}}
 ---
-regionPosition: above
 mode: modal
 width: 48rem
 aspectRatio: 21/9
@@ -168,7 +204,6 @@ autoplayNext: true
 <!--
 ```{{componentAudioPlayer}}
 ---
-regionPosition: above
 mode: inline
 width: 24rem
 repeat: one
@@ -180,7 +215,6 @@ autoplayNext: false
 <!--
 ```{{componentMediaPlayer}}
 ---
-regionPosition: above
 mode: inline
 height: 16rem
 aspectRatio: 16/9

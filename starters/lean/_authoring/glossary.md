@@ -24,7 +24,9 @@ The terms of the website in each of its languages. Add a column for each further
 | playlist | Wiedergabeliste | The list of what a player plays, in its block |
 | item | Element | One entry of a playlist |
 | subtitles | Untertitel | A Webvtt file (`.vtt`) with the spoken text of an item |
-| card | Karte | `{card}`, also a card of `heroCards.md` or `overlayCards.md` |
+| card | Karte | `{card}`, a box with a title and a text, which a `{grid}` sets in columns |
 | grid | Raster | `{grid}`, which sets cards in columns |
+| fragment | Fragment | A Markdown file directly in `_content/<language>/`, such as `footer.md`, which a template shows |
+| region | Bereich | The hero or the overlay, whose file is `hero.md` or `overlay.md` |
 | language switcher | Sprachwechsler | The language menu of the top bar |
 | live preview | Live-Vorschau | `npm run dev` |

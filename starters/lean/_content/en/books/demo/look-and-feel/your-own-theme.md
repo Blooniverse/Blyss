@@ -22,12 +22,7 @@ Every page of this website is plain HTML from a template. This is the starter's 
 ```html
 <aside class="hero" aria-label="{{heroLabel}}">
   <div class="hero-panel">
-{{components}}
-    <h3>{{cardsTitle}}</h3>
-    <div class="region-cards">
-{{cards}}
-    </div>
-{{componentsBelow}}
+{{content}}
   </div>
 </aside>
 ```

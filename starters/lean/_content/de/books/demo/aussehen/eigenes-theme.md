@@ -22,12 +22,7 @@ Jede Seite dieser Website ist schlichtes HTML aus einer Vorlage. Das ist `templa
 ```html
 <aside class="hero" aria-label="{{heroLabel}}">
   <div class="hero-panel">
-{{components}}
-    <h3>{{cardsTitle}}</h3>
-    <div class="region-cards">
-{{cards}}
-    </div>
-{{componentsBelow}}
+{{content}}
   </div>
 </aside>
 ```

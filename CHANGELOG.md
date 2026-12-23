@@ -21,9 +21,22 @@
   that `hosting` writes take no such rule: add it to the configuration of
   the server, or remove the host from `hosting` and keep a file of your own
   in `static/`.
-- **Cards**: a `#`, `##` or `###` heading in `heroCards.md` or
-  `overlayCards.md`, also in a quotation or a list of a card, stops the
-  build. Write `####` to start a card and `#####` for a heading within one.
+- **Hero and overlay**: `_content/<language>/hero.md` and `overlay.md` hold
+  all that their region shows, in the order of the file: text, a `{grid}`
+  of `{card}`s and components, as in a page. `heroCards.md`,
+  `overlayCards.md`, `hero.cards`, `overlay.cards` and `regionPosition` are
+  gone, and the template of a region shows the file with `{{content}}`; the
+  build tells what to change. To update a website, move the cards of
+  `heroCards.md` into `hero.md`, their title as a `###` heading, then a
+  `{grid}` with a `{card}` for each `####` heading, delete the file, and do
+  the same for the overlay. Remove the section `hero` and `overlay.cards`
+  from `blyss.config.js`, move each block with `regionPosition` to its place
+  and remove the setting, and replace `{{components}}`, `{{cardsTitle}}`,
+  `{{cards}}` and `{{componentsBelow}}` in `templates/hero.html` and
+  `templates/overlay.html` with one `{{content}}`. Then copy the rules of
+  `:where(.hero-panel, #overlay)` and of the alignments of the hero and the
+  overlay from the starter's `main.css`, in place of those of
+  `.region-cards`.
 - **Components**: `components/shared/` holds the browser files that several
   components share, so a component named `shared` stops the build. Rename
   it.
@@ -137,11 +150,11 @@
 - **Output written into during a build**: a build no longer fails with
   `ENOTEMPTY` when another program writes into `public/` meanwhile. Add
   `.blyss.deleting/` to the `.gitignore` of an existing website.
-- **Comments in regions**: text between two HTML comments on one line stops
-  the build instead of counting as a comment, and many comments on a line no
-  longer make it hang. A comment that a line `<!--` opens ends at the next
-  line that ends in `-->`, such as `note -->`, and one without an end stops
-  the build, rather than hiding the rest of the file.
+- **Comments in regions**: text between two HTML comments on one line no
+  longer counts as a comment, and many comments on a line no longer make the
+  build hang. A comment that a line `<!--` opens ends at the next line that
+  ends in `-->`, such as `note -->`, and one without an end stops the build,
+  rather than hiding the rest of the file.
 - **Suggested commands**: `blyss check` suggests `--slug index` or
   `--slug 404` where needed and quotes a `translationKey` for every shell;
   `blyss new doc` refuses a doc whose book lacks its start page in that
