@@ -127,6 +127,11 @@ customElements.define("component-gallery", class extends HTMLElement {
     if (!this.#dialog) {
       this.#dialog = document.createElement("dialog");
       this.#dialog.innerHTML = '<img><p class="text" aria-live="polite"></p>';
+      this.#dialog.tabIndex = -1; // takes the focus from a link in a text that the arrow keys replace
+      // An image that the arrow keys reach may not have loaded yet in the strip, and so lacks its ratio until here.
+      this.#dialog.firstChild.addEventListener("load", ({ target }) => {
+        if (target.naturalWidth && target.naturalHeight) target.style.setProperty("--ratio", target.naturalWidth / target.naturalHeight);
+      });
       this.#dialog.addEventListener("click", () => this.#shrink());
       this.#dialog.addEventListener("keydown", event => {
         if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -150,6 +155,7 @@ customElements.define("component-gallery", class extends HTMLElement {
     expanded.src = image.currentSrc || image.src;
     expanded.alt = image.alt;
     expanded.style.setProperty("--ratio", image.naturalWidth / image.naturalHeight || image.offsetWidth / image.offsetHeight || 1.5);
+    if (this.#dialog.lastChild.contains(document.activeElement)) this.#dialog.focus();
     this.#caption(this.#dialog.lastChild, item);
   }
 
