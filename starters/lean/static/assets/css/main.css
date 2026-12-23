@@ -380,11 +380,11 @@ nav a:hover > img { opacity: .7; }
 }
 
 /* The footer is flat, starts on the left whatever the alignment of the page, and lies at the bottom of the page
-   (not of the window), from frame to frame, down to the bottom of the frame, which stays visible. The last of the page
-   and the hero grows, so that the footer reaches the bottom of a short page. It ends in a strip as tall as the part of
-   the collapsed overlay's bar above the frame, which lies behind the bar; a footer that is taller rises above it, in
-   the tint of the overlay. */
-:is(.page:not(:has(~ .hero)), .hero) { flex-grow: 1; }
+   (not of the window), from frame to frame, down to the bottom of the frame, which stays visible. The last of the
+   page, the hero and the content after it grows, so that the footer reaches the bottom of a short page. It ends in a
+   strip as tall as the part of the collapsed overlay's bar above the frame, which lies behind the bar; a footer that
+   is taller rises above it, in the tint of the overlay. */
+:is(.page:not(:has(~ .hero)), .hero:not(:has(~ .hero-after > :not(h3:empty))), .hero-after) { flex-grow: 1; }
 footer {
   --bar-button-room: 0px;
   --bar-strip: calc(var(--overlay-bar-height) - var(--frame));
@@ -567,6 +567,11 @@ body[data-kind="list"][data-align="centerLeft"] main > header { max-width: var(-
   border-radius: var(--radius);
   background: linear-gradient(var(--tint), var(--tint)), #fff;
 }
+/* The content after the hero, _content/<language>/heroAfter.md, has the alignment and the padding of the hero, but not
+   its tint. Without a title, its heading is hidden; in a language without the file, it holds nothing else, and all
+   of it is hidden. */
+.hero-after { margin-top: 1rem; padding: var(--hero-padding) 1rem; }
+.hero-after > h3:empty, .hero-after:not(:has(> :not(h3:empty))) { display: none; }
 
 /* The overlay (templates/overlay.html): a bar at the bottom of the window whose button opens it as a popover,
    closed by its own button, by Escape or by a click outside. Only the button and the opened overlay take clicks, so
@@ -614,43 +619,44 @@ body[data-kind="list"][data-align="centerLeft"] main > header { max-width: var(-
   box-shadow: 0 -12px 32px rgb(0 0 0 / .18);
 }
 .overlay-toggle[popovertargetaction="hide"] { position: sticky; top: 0; z-index: 1; display: block; margin: 0 0 .5rem auto; }
-/* The headings of the hero and overlay retain their label styling. */
-:where(.hero-panel, #overlay) h3 {
+/* The headings of the hero, of the content after it and of the overlay retain their label styling. */
+:where(.hero-panel, .hero-after, #overlay) h3 {
   display: inline-block;
   color: white;
   background-color: var(--color202black);
   margin-bottom: 0.3em; 
 }
-:where(.hero-panel, #overlay) h3 { margin-top: 0; font-size: 1.17em; letter-spacing: inherit; line-height: inherit; text-wrap: inherit; }
+:where(.hero-panel, .hero-after, #overlay) h3 { margin-top: 0; font-size: 1.17em; letter-spacing: inherit; line-height: inherit; text-wrap: inherit; }
 /* Each component brings its own styles from components/ and keeps its distance below itself. The last element of the
-   hero and of the overlay leaves the space below it to their padding. */
+   hero, of the content after it and of the overlay leaves the space below it to their padding. */
 .component { margin: 0 0 1rem; }
-.hero-panel > :last-child, #overlay > :last-child { margin-bottom: 0; }
-/* The grids of the hero and of the overlay have smaller type, and so their columns start at narrower widths. */
-:where(.hero-panel, #overlay) .grid-container { font-size: .8rem; }
+.hero-panel > :last-child, .hero-after > :last-child, #overlay > :last-child { margin-bottom: 0; }
+/* The grids of the hero, of the content after it and of the overlay have smaller type, and so their columns start at
+   narrower widths. */
+:where(.hero-panel, .hero-after, #overlay) .grid-container { font-size: .8rem; }
 
-/* layout.alignHero and layout.alignOverlay align the hero and the overlay: "center" centers all of it, "centerExtra"
-   all but its cards, which stay left-aligned with their titles, and "left" none of it. A component is centered
-   where the text around it is: in such a hero or overlay and in a centered page. */
-:is([data-align-hero="center"], [data-align-hero="centerExtra"]) .hero-panel,
+/* layout.alignHero aligns the hero and the content after it, and layout.alignOverlay the overlay: "center" centers
+   all of it, "centerExtra" all but its cards, which stay left-aligned with their titles, and "left" none of it. A
+   component is centered where the text around it is: in such a hero or overlay and in a centered page. */
+:is([data-align-hero="center"], [data-align-hero="centerExtra"]) :is(.hero-panel, .hero-after),
 :is([data-align-overlay="center"], [data-align-overlay="centerExtra"]) #overlay { text-align: center; }
-[data-align-hero="centerExtra"] .hero-panel .card,
+[data-align-hero="centerExtra"] :is(.hero-panel, .hero-after) .card,
 [data-align-overlay="centerExtra"] #overlay .card { text-align: start; }
 [data-align="center"] .page .component,
-:is([data-align-hero="center"], [data-align-hero="centerExtra"]) .hero-panel .component,
+:is([data-align-hero="center"], [data-align-hero="centerExtra"]) :is(.hero-panel, .hero-after) .component,
 :is([data-align-overlay="center"], [data-align-overlay="centerExtra"]) #overlay .component { margin-inline: auto; }
 /* In centered text, lists keep their markers next to their items, tables are centered too, and so is a code block,
    as wide as its code, outside a component, which lays out its own, and a dropdown of commands. */
-:is([data-align="center"] .page, [data-align-hero="center"] .hero-panel, [data-align-overlay="center"] #overlay,
-  [data-align-hero="centerExtra"] .hero-panel .component, [data-align-overlay="centerExtra"] #overlay .component) :is(ul, ol) {
+:is([data-align="center"] .page, [data-align-hero="center"] :is(.hero-panel, .hero-after), [data-align-overlay="center"] #overlay,
+  [data-align-hero="centerExtra"] :is(.hero-panel, .hero-after) .component, [data-align-overlay="centerExtra"] #overlay .component) :is(ul, ol) {
   --list-indent: 0em;
   list-style-position: inside;
 }
-:is([data-align="center"] .page, [data-align-hero="center"] .hero-panel, [data-align-overlay="center"] #overlay,
-  [data-align-hero="centerExtra"] .hero-panel .component, [data-align-overlay="centerExtra"] #overlay .component) table {
+:is([data-align="center"] .page, [data-align-hero="center"] :is(.hero-panel, .hero-after), [data-align-overlay="center"] #overlay,
+  [data-align-hero="centerExtra"] :is(.hero-panel, .hero-after) .component, [data-align-overlay="centerExtra"] #overlay .component) table {
   margin-inline: auto;
 }
-:is([data-align="center"] .page, [data-align-hero="center"] .hero-panel, [data-align-overlay="center"] #overlay) :is(pre:not(.component pre, .commands pre), .commands) {
+:is([data-align="center"] .page, [data-align-hero="center"] :is(.hero-panel, .hero-after), [data-align-overlay="center"] #overlay) :is(pre:not(.component pre, .commands pre), .commands) {
   width: max-content;
   max-width: 100%;
   margin-inline: auto;

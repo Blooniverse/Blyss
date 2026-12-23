@@ -114,13 +114,15 @@ A region template shows its file with `{{content}}`, and can use the document pl
 
 The starter's files open each part of a region with a `###` heading, which shows as a label, such as "Why Blyss" above the hero's grid of cards. The grids of a region have smaller type, and `centerExtra` in `alignHero` and `alignOverlay` keeps the texts of their cards left-aligned.
 
+The starter's `hero.html` ends with the *content after the hero*, a section below the hero that shows the fragment `_content/<language>/heroAfter.md`: its title as the heading, `{{heroAfterTitle}}`, and its content below it, `{{heroAfterContent}}`, with directives and components as in the hero. In the starter, it shows "Start now" with three cards that are links. It shows only with the hero, on the home pages; in a language without the file, `main.css` hides the section, and without a title, its heading. Once no language has the file, remove the section from `hero.html` too: the build stops at its placeholders. It takes the padding and the alignment of the hero, but not its tint.
+
 Websites made with 1.0.0 kept the *cards* of a region in `_content/<language>/heroCards.md` and `overlayCards.md`, switched them with `hero.cards` and `overlay.cards`, and showed the parts of a region with `{{components}}`, `{{cardsTitle}}`, `{{cards}}` and `{{componentsBelow}}`. Earlier websites called the cards texts. The build stops at each of these names and tells what to write instead:
 
 1. Move the cards into `hero.md` or `overlay.md`: the title of the file as a `###` heading, then a `{grid}` with a `{card}` for each `####` heading, which becomes its title. Then delete the file.
 2. Remove the section `hero` and `overlay.cards` from `blyss.config.js`.
 3. In region templates of your own, replace the old placeholders with one `{{content}}`.
 4. Move each block with `regionPosition` to where the region should show it, and remove the setting.
-5. Copy the rules of `:where(.hero-panel, #overlay)` and of the alignments of the hero and the overlay from the starter's `main.css`, in place of those of `.region-cards`.
+5. Copy the rules of `:where(.hero-panel, .hero-after, #overlay)` and of the alignments of the hero and the overlay from the starter's `main.css`, in place of those of `.region-cards`.
 
 On screens at least 1024 by 640 pixels, the hero can slide over and fade the page as it scrolls. It is static:
 

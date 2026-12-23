@@ -28,5 +28,6 @@ The terms of the website in each of its languages. Add a column for each further
 | grid | Raster | `{grid}`, which sets cards in columns |
 | fragment | Fragment | A Markdown file directly in `_content/<language>/`, such as `footer.md`, which a template shows |
 | region | Bereich | The hero or the overlay, whose file is `hero.md` or `overlay.md` |
+| content after the hero | Inhalt nach dem Hero | `heroAfter.md`, which the starter's `hero.html` shows below the hero |
 | language switcher | Sprachwechsler | The language menu of the top bar |
 | live preview | Live-Vorschau | `npm run dev` |

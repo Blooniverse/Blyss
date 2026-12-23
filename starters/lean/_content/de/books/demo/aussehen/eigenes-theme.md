@@ -17,7 +17,7 @@ Das Lean-Theme ist ein Ausgangspunkt, kein Korsett. Seine Vorlagen, Stylesheets 
 Ihr Text, Ihre Vorlage und Ihre Farben ergeben Ihre Seite.
 ```
 
-Jede Seite dieser Website ist schlichtes HTML aus einer Vorlage. Das ist `templates/hero.html` des Starters, die den [Hero](/de/books/demo/aussehen/hero/) einrahmt: Blyss füllt jeden Platzhalter in doppelten geschweiften Klammern.
+Jede Seite dieser Website ist schlichtes HTML aus einer Vorlage. Das ist `templates/hero.html` des Starters, die den [Hero](/de/books/demo/aussehen/hero/) und den Inhalt danach einrahmt: Blyss füllt jeden Platzhalter in doppelten geschweiften Klammern.
 
 ```html
 <aside class="hero" aria-label="{{heroLabel}}">
@@ -25,6 +25,10 @@ Jede Seite dieser Website ist schlichtes HTML aus einer Vorlage. Das ist `templa
 {{content}}
   </div>
 </aside>
+<section class="hero-after" aria-labelledby="hero-after-title">
+  <h3 id="hero-after-title">{{heroAfterTitle}}</h3>
+{{heroAfterContent}}
+</section>
 ```
 
 ## Der Code

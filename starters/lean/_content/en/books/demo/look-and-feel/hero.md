@@ -9,7 +9,7 @@ The *hero* is the showcase of your home page: below its text, it shows what you 
 
 ## See it
 
-The hero lives on the home page only. Open the [home page](/en/) and scroll down: the hero follows the text, with the three cards "Why Blyss".
+The hero lives on the home page only. Open the [home page](/en/) and scroll down: the hero follows the text, with the three cards "Why Blyss". Below it, "Start now" is the content after the hero.
 
 ```{figure} /assets/img/demo/look/hero.svg
 :alt: A sketch of a home page: the title and the text at the top, below them the hero in a tinted panel with its heading, a component and three cards
@@ -62,6 +62,7 @@ Until ten, every day.
 2. Add a component in a block; the starter's file holds all of them, hidden in comments, ready to show.
 3. Move a component above or below the cards by moving its block.
 4. Leave the file empty, or delete it, and the home page of that language has no hero at all.
+5. Write `_content/<language>/heroAfter.md` to show more below the hero, as "Start now" does: its title as the heading, then its text.
 
 ## Learn more
 

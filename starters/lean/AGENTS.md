@@ -7,7 +7,7 @@ This website is built with [Blyss](https://github.com/Blooniverse/Blyss), a stat
 | Path | Holds | You may |
 | --- | --- | --- |
 | `_content/<language>/pages/`, `posts/` and `books/<book>/` | Pages, posts and docs, one Markdown file each | Write |
-| `_content/<language>/*.md`, `components/` | The hero and the overlay, `hero.md` and `overlay.md`, in Markdown as a page; fragments of the templates, such as the footer, `footer.md`; and texts of components | Write if asked |
+| `_content/<language>/*.md`, `components/` | The hero and the overlay, `hero.md` and `overlay.md`, in Markdown as a page; fragments of the templates, such as the footer, `footer.md`, and the content after the hero, `heroAfter.md`; and texts of components | Write if asked |
 | `_authoring/` | Briefs, the style guide and the glossary; never published | Read; write briefs if asked |
 | `templates/`, `components/`, `static/`, `blyss.config.js` | The design and the settings | Change only if asked |
 | `public/` | The output of the last build | Never edit: each build replaces it |

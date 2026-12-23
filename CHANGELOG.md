@@ -34,8 +34,8 @@
   and remove the setting, and replace `{{components}}`, `{{cardsTitle}}`,
   `{{cards}}` and `{{componentsBelow}}` in `templates/hero.html` and
   `templates/overlay.html` with one `{{content}}`. Then copy the rules of
-  `:where(.hero-panel, #overlay)` and of the alignments of the hero and the
-  overlay from the starter's `main.css`, in place of those of
+  `:where(.hero-panel, .hero-after, #overlay)` and of the alignments of the
+  hero and the overlay from the starter's `main.css`, in place of those of
   `.region-cards`.
 - **Components**: `components/shared/` holds the browser files that several
   components share, so a component named `shared` stops the build. Rename
@@ -114,6 +114,13 @@
   footer behind the bar of the overlay, a brush stroke behind headings,
   quieter underlines of links, centred code blocks in centred text and
   spaced thematic breaks.
+- **Content after the hero**: the starter's `templates/hero.html` shows
+  `_content/<language>/heroAfter.md` below the hero: its title as a heading,
+  then three cards that link to the installation, Github and npm; a
+  language without the file shows nothing there. To add content after the
+  hero to a website, copy the `<section>` of `hero.html` and the rules that
+  name `.hero-after` in `main.css`, then write `heroAfter.md`, whose `title`
+  becomes the heading.
 - **Archive and tags**: the lists show their posts as cards, beside an index
   by year, and load older ones while scrolling; the tag index is a tag cloud
   weighted by posts. To update a website, add the labels `readMore`,

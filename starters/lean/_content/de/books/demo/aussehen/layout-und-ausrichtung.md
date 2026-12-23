@@ -42,7 +42,7 @@ layout: {
 
 - `margin` ist der Abstand zwischen dem farbigen Rahmen und dem Inhalt; `paddingHero` und `paddingOverlay` sind der Abstand über und unter dem Inhalt des Heros und des geöffneten Overlays. Jeder ist eine Länge in `px`, `rem`, `vw`, `vh`, `vmin` oder `vmax`.
 - `alignHome` richtet die Startseiten aus, `alignOther` alle übrigen Seiten, Beiträge, Dokumente, Listen und Fehlerseiten: `left`, `center` oder `centerLeft`.
-- `alignHero` und `alignOverlay` richten Hero und Overlay aus: `left`, `center` oder `centerExtra`, das alles außer den Karten zentriert.
+- `alignHero` und `alignOverlay` richten Hero und Overlay aus: `left`, `center` oder `centerExtra`, das alles außer den Karten zentriert. Im Starter übernimmt der Inhalt nach dem Hero `paddingHero` und `alignHero` ebenfalls.
 - Die Fußzeile beginnt immer links, wie auch immer die Seite ausgerichtet ist.
 
 ## Mehr erfahren

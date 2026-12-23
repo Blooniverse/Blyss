@@ -645,7 +645,7 @@ describe("a generated starter", () => {
     assert.ok(english.includes(`<header class="site-bar">`));
     assert.ok(english.includes(`<nav aria-label="Main navigation">`));
     assert.ok(english.includes(`</header><div class="page"><main><header><h1>${title}</h1><h2>${slogan || description}</h2></header><article>`));
-    assert.match(english, /<\/article><\/main><\/div><aside class="hero" aria-label="Highlights">.*<\/aside><footer>/s);
+    assert.match(english, /<\/article><\/main><\/div><aside class="hero" aria-label="Highlights">.*<\/aside><section class="hero-after" [^>]*>.*<\/section><footer>/s);
     const german = await readFile(join(site, "public", "de", "index.html"), "utf8");
     const [slider, hero] = await Promise.all([starterText("de", "components", "componentSlider.md"), starterCards("de", "hero")]);
     for (const label of [`<h3><label for="componentSlider-1-input">${slider.title}</label></h3>`, `<h3>${hero.title}</h3>`,
@@ -658,6 +658,21 @@ describe("a generated starter", () => {
     for (const [name, { title: heading }] of [["componentGallery", await starterText("de", "components", "componentGallery.md")],
       ["componentFlower", await starterBlock("de", "hero", "componentFlower")]]) {
       assert.ok(heading && switchedOn.includes(`<h3 id="${name}-1-title">${heading}</h3>`), name);
+    }
+  });
+
+  test("shows heroAfter.md after the hero of the home pages, its title as the heading, and on no other page", async () => {
+    for (const language of ["en", "de"]) {
+      const source = (await readFile(join(starter, "_content", language, "heroAfter.md"), "utf8")).replace(/^<!--\n[\s\S]*?\n-->$/gm, "");
+      const cards = [...source.matchAll(/^:{3}\{card\} (.+)$/gm)].map(match => escapeHtml(match[1]));
+      const html = (await readFile(join(site, "public", language, "index.html"), "utf8")).replace(/>\s+</g, "><");
+      const after = html.match(/<\/aside>(<section class="hero-after".*?<\/section>)<footer>/s)?.[1] ?? "";
+      assert.ok(after.startsWith('<section class="hero-after" aria-labelledby="hero-after-title">' +
+        `<h3 id="hero-after-title">${wordingOf(source).title}</h3>`), language);
+      assert.deepEqual([...after.matchAll(/<p class="card-title">(?:<a [^>]*>)?(.+?)(?:<\/a>)?<\/p>/g)].map(match => match[1]), cards, language);
+    }
+    for (const path of ["en/pages/about/index.html", "de/posts/index.html", `en/books/${firstBook}/index.html`, "en/404.html"]) {
+      assert.ok(!(await readFile(join(site, "public", path), "utf8")).includes('<section class="hero-after"'), path);
     }
   });
 

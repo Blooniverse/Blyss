@@ -9,7 +9,7 @@ Der *Hero* ist das Schaufenster Ihrer Startseite: Unter ihrem Text zeigt er, was
 
 ## So sieht es aus
 
-Der Hero gehört allein zur Startseite. Öffnen Sie die [Startseite](/de/) und scrollen Sie nach unten: Auf den Text folgt der Hero mit den drei Karten "Warum Blyss".
+Der Hero gehört allein zur Startseite. Öffnen Sie die [Startseite](/de/) und scrollen Sie nach unten: Auf den Text folgt der Hero mit den drei Karten "Warum Blyss". Darunter steht "Jetzt starten", der Inhalt nach dem Hero.
 
 ```{figure} /assets/img/demo/look/hero.svg
 :alt: Skizze einer Startseite: oben Titel und Text, darunter der Hero in einem getönten Feld mit Überschrift, einer Komponente und drei Karten
@@ -62,6 +62,7 @@ Bis zehn Uhr, jeden Tag.
 2. Fügen Sie eine Komponente als Block ein; die Datei des Starters enthält alle, in Kommentaren verborgen und bereit zum Einblenden.
 3. Verschieben Sie eine Komponente über oder unter die Karten, indem Sie ihren Block verschieben.
 4. Bleibt die Datei leer oder fehlt sie, hat die Startseite dieser Sprache keinen Hero.
+5. Schreiben Sie `_content/<Sprache>/heroAfter.md`, um unter dem Hero mehr zu zeigen, wie "Jetzt starten": seinen Titel als Überschrift, dann seinen Text.
 
 ## Mehr erfahren
 

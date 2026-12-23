@@ -89,13 +89,15 @@ Die Vorlage eines Bereichs zeigt seine Datei mit `{{content}}` und kennt außerd
 
 Die Dateien des Starters beginnen jeden Teil eines Bereichs mit einer `###`-Überschrift, die als Label erscheint, etwa "Warum Blyss" über dem Raster aus Karten des Heros. Die Raster eines Bereichs haben kleinere Schrift, und `centerExtra` in `alignHero` und `alignOverlay` hält die Texte ihrer Karten linksbündig.
 
+Die `hero.html` des Starters endet mit dem *Inhalt nach dem Hero*, einem Abschnitt unter dem Hero, der das Fragment `_content/<Sprache>/heroAfter.md` zeigt: seinen Titel als Überschrift, `{{heroAfterTitle}}`, und seinen Inhalt darunter, `{{heroAfterContent}}`, mit Direktiven und Komponenten wie im Hero. Im Starter zeigt er "Jetzt starten" mit drei Karten, die Links sind. Er erscheint nur mit dem Hero, auf den Startseiten; in einer Sprache ohne die Datei blendet `main.css` den Abschnitt aus, und ohne Titel seine Überschrift. Hat keine Sprache die Datei mehr, entfernen Sie den Abschnitt auch aus `hero.html`: Der Build stoppt bei seinen Platzhaltern. Er übernimmt Abstand und Ausrichtung des Heros, nicht aber dessen Tönung.
+
 Mit 1.0.0 erstellte Websites hielten die *Karten* eines Bereichs in `_content/<Sprache>/heroCards.md` und `overlayCards.md`, schalteten sie mit `hero.cards` und `overlay.cards` und zeigten die Teile eines Bereichs mit `{{components}}`, `{{cardsTitle}}`, `{{cards}}` und `{{componentsBelow}}`. Frühere Websites nannten die Karten Texte. Der Build stoppt bei jedem dieser Namen und nennt, was stattdessen zu schreiben ist:
 
 1. Verschieben Sie die Karten nach `hero.md` oder `overlay.md`: den Titel der Datei als `###`-Überschrift, dann ein `{grid}` mit einer `{card}` für jede `####`-Überschrift, die zu ihrem Titel wird. Löschen Sie dann die Datei.
 2. Entfernen Sie den Abschnitt `hero` und `overlay.cards` aus `blyss.config.js`.
 3. Ersetzen Sie in eigenen Bereichsvorlagen die alten Platzhalter durch ein einziges `{{content}}`.
 4. Verschieben Sie jeden Block mit `regionPosition` an die Stelle, an der der Bereich ihn zeigen soll, und entfernen Sie die Einstellung.
-5. Übernehmen Sie die Regeln von `:where(.hero-panel, #overlay)` und der Ausrichtungen von Hero und Overlay aus der `main.css` des Starters, anstelle derer von `.region-cards`.
+5. Übernehmen Sie die Regeln von `:where(.hero-panel, .hero-after, #overlay)` und der Ausrichtungen von Hero und Overlay aus der `main.css` des Starters, anstelle derer von `.region-cards`.
 
 Auf großen Bildschirmen gleitet der Hero beim Scrollen über die Seite. Er bleibt statisch:
 
