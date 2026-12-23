@@ -30,8 +30,15 @@
   `blyss new doc --book <name> --slug index "<title>"` starts a book.
 - **Post authors**: `author` in the front matter of a post, one name or a
   list, names who wrote it in its JSON-LD, its RSS feeds and `{{author}}`,
-  after the label `writtenBy`. To show it, add `{{author}}` to
-  `templates/post.html` and `writtenBy` to the labels of each language.
+  which the starter shows beside the date, as in
+  `2026-12-19 | Ada Lovelace`. To show it, add `{{author}}` to
+  `templates/post.html` below `{{dateBlock}}`, and copy the starter's rule
+  `body[data-kind] article > header p` of `main.css`, in place of
+  `article > header p`, and the three rules below it.
+- **Date of a change**: `{{dateBlock}}` shows a `dateModified` that differs
+  from `datePublished` after it, as in `2026-11-10 (updated 2026-11-12)`,
+  or alone, as in `Updated 2026-11-12`, with the new label `updated`: add
+  it to the labels of each language.
 - **RSS feeds**: the build writes a feed of the posts of each language,
   `/<language>/feed.xml`, and one of each book;
   `feeds: { enabled, maxItems }` sets them. Add `{{feedLinks}}` to the

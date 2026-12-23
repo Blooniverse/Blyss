@@ -46,7 +46,6 @@ export default {
           posts: "Posts",
           tags: "Tags",
           tag: "Tag",
-          writtenBy: "Written by", // before the authors of a post
           page: "Page",
           pagination: "Pagination",
           newerPosts: "Newer posts",
@@ -54,6 +53,7 @@ export default {
           readMore: "Read more", // the cards of the archive and the tag pages, down to loadingPosts
           allPosts: "All posts",
           undated: "Undated",
+          updated: "updated", // before the dateModified of a post, as in "2026-11-10 (updated 2026-11-12)"
           loadingPosts: "Loading older posts…",
           book: "Documentation",
           books: "Books", // the button of the menu of the books in the top bar
@@ -99,7 +99,6 @@ export default {
           posts: "Beiträge",
           tags: "Schlagwörter",
           tag: "Schlagwort",
-          writtenBy: "Verfasst von",
           page: "Seite",
           pagination: "Seitennavigation",
           newerPosts: "Neuere Beiträge",
@@ -107,6 +106,7 @@ export default {
           readMore: "Weiterlesen",
           allPosts: "Alle Beiträge",
           undated: "Ohne Datum",
+          updated: "aktualisiert am",
           loadingPosts: "Ältere Beiträge werden geladen …",
           book: "Dokumentation",
           books: "Bücher",

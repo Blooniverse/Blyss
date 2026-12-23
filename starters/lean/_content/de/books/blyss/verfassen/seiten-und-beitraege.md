@@ -28,7 +28,7 @@ Für das Front Matter gilt:
 - Ein Feld ohne Wert enthält, was die Zeilen darunter enthalten: eine Liste, deren Einträge mit `- ` beginnen, oder eine Gruppe von Feldern, tiefer eingerückt als das Feld. Die [Einstellungen einer Komponente](/de/books/blyss/komponenten/#blöcke-pro-verwendung) nutzen dies, und `tags` kann eine solche Liste sein.
 - Eine Zeile, die weder ein Feld noch ein Listeneintrag ist, stoppt den Build, ebenso ein Feld, das zweimal vorkommt; eine Zeile, die mit `#` beginnt, ist ein Kommentar.
 - Ein Wert darf in Anführungszeichen stehen, etwa `title: "Blyss: eine Einführung"`. In einer Liste verhindern sie, dass ein Text mit Doppelpunkt als Feld gelesen wird: `- "Blyss: eine Einführung"`.
-- `datePublished` und `dateModified` sind Daten wie `2026-11-10`, auch mit Uhrzeit wie `2026-11-10T09:30:00+01:00`; jeder andere Wert stoppt den Build.
+- `datePublished` und `dateModified` sind Daten wie `2026-11-10`, auch mit Uhrzeit wie `2026-11-10T09:30:00+01:00`; jeder andere Wert stoppt den Build. Ein Beitrag zeigt sein `dateModified` nach seinem `datePublished`, sofern es abweicht, wie in `2026-11-10 (aktualisiert am 2026-11-12)`, und ohne dieses allein, wie in `Aktualisiert am 2026-11-12`; das JSON-LD nennt beide, die Sitemap das `dateModified`.
 - `translationKey` verknüpft eine Seite mit ihren [Übersetzungen](/de/books/blyss/verfassen/uebersetzungen/) in den anderen Sprachen.
 
 Blyss veröffentlicht Inhalte nach ihrem Verzeichnis:
@@ -71,7 +71,7 @@ Um einen Entwurf zu veröffentlichen, entfernen Sie das Feld oder setzen es auf 
 
 Beiträge können Tags als `tags: [Blyss, Markdown]`, `tags: Blyss, Markdown` oder YAML-Liste erhalten.
 
-Ein Beitrag kann in `author` nennen, wer ihn verfasst hat: einen Namen wie in `author: Ada Lovelace` oder mehrere wie in `author: [Ada Lovelace, Grace Hopper]` oder als YAML-Liste. Ein Name darf ein Komma enthalten, wie in `author: "Doe, Jane"`, da nur eine Liste mehrere Namen nennt. Der Beitrag zeigt sie unter seinem Datum nach dem Label `writtenBy`, sein JSON-LD nennt jeden als `Person` und seine RSS-Feeds als `dc:creator`. Ohne `author` hat der Publisher der Website den Beitrag verfasst; ein Name, der `site.publisher.name` entspricht, ist ebenfalls der Publisher.
+Ein Beitrag kann in `author` nennen, wer ihn verfasst hat: einen Namen wie in `author: Ada Lovelace` oder mehrere wie in `author: [Ada Lovelace, Grace Hopper]` oder als YAML-Liste. Ein Name darf ein Komma enthalten, wie in `author: "Doe, Jane"`, da nur eine Liste mehrere Namen nennt. Der Beitrag zeigt sie neben seinem Datum, wie in `2026-12-19 | Ada Lovelace`, sein JSON-LD nennt jeden als `Person` und seine RSS-Feeds als `dc:creator`. Ohne `author` hat der Publisher der Website den Beitrag verfasst; ein Name, der `site.publisher.name` entspricht, ist ebenfalls der Publisher.
 
 Blyss listet die Beiträge von selbst auf:
 

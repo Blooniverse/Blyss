@@ -145,11 +145,22 @@ function renderTags(record) {
   return `    <p>${escapeHtml(record.languageConfig.labels.tags)}: ${links.join(", ")}</p>`;
 }
 
+// The date of a record, and that of its change after it, as in "2026-11-10 (updated 2026-11-12)"; a record with
+// only the date of a change shows it on its own, as in "Updated 2026-11-12".
+function renderDates(record) {
+  const { datePublished, dateModified } = record.metadata;
+  const { labels, locale } = record.languageConfig;
+  const time = date => `<time datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>`;
+  if (!dateModified || dateModified === datePublished) return time(datePublished);
+  if (!datePublished) return `${escapeHtml(labels.updated.charAt(0).toLocaleUpperCase(locale) + labels.updated.slice(1))} ${time(dateModified)}`;
+  return `${time(datePublished)} (${escapeHtml(labels.updated)} ${time(dateModified)})`;
+}
+
 // The authors of a post, as the language lists them, such as "Ada and Grace".
 function renderAuthors(record) {
   if (!record.authors?.length) return "";
   const names = new Intl.ListFormat(record.languageConfig.locale, { type: "conjunction" }).format(record.authors);
-  return `    <p>${escapeHtml(record.languageConfig.labels.writtenBy)} <span class="author">${escapeHtml(names)}</span></p>`;
+  return `    <p class="author">${escapeHtml(names)}</p>`;
 }
 
 // file names the record's Markdown file in errors, and templateFile the file of a template, such as
@@ -173,8 +184,7 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   const kind = kindOf(record);
   const home = kind === "home";
   const isBook = record.type === "book";
-  const dateBlock = metadata.datePublished
-    ? `    <p><time datetime="${escapeHtml(metadata.datePublished)}">${escapeHtml(metadata.datePublished)}</time></p>` : "";
+  const dateBlock = metadata.datePublished || metadata.dateModified ? `    <p>${renderDates(record)}</p>` : "";
   // Without a home.html, a book.html or a list.html template, home pages, docs and lists use page.html.
   const inner = (record.type === "post" && templates.post && "post") || (isBook && templates.book && "book") || (home && templates.home && "home") ||
     (kind === "list" && templates.list && "list") || "page";

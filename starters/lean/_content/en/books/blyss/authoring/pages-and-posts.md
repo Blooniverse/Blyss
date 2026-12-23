@@ -25,7 +25,7 @@ The front matter follows these rules:
 - A field without a value holds what the lines below it hold: a list, whose items start with `- `, or a group of fields, indented deeper than the field. The [settings of a component](/en/books/blyss/components/#blocks) use this, and `tags` can be such a list.
 - A line that is neither a field nor an item of a list stops the build, and so does a field that stands twice; a line that starts with `#` is a comment.
 - A value may stand in quotes, as in `title: "Blyss: an introduction"`. In a list, quotes keep a text with a colon from being read as a field: `- "Blyss: an introduction"`.
-- `datePublished` and `dateModified` are dates such as `2026-11-10`, or with their time as in `2026-11-10T09:30:00+01:00`; any other value stops the build.
+- `datePublished` and `dateModified` are dates such as `2026-11-10`, or with their time as in `2026-11-10T09:30:00+01:00`; any other value stops the build. A post shows its `dateModified` after its `datePublished`, unless they are the same, as in `2026-11-10 (updated 2026-11-12)`, and on its own without one, as in `Updated 2026-11-12`; its JSON-LD names both, and the sitemap the `dateModified`.
 - `translationKey` links a page to its [translations](/en/books/blyss/authoring/translations/) in the other languages.
 
 Blyss publishes content by its directory in `_content/<language>/`:
@@ -68,7 +68,7 @@ To publish a draft, remove the field or set it to `false`. Any other value stops
 
 Posts may have tags as `tags: [Blyss, Markdown]`, a comma-separated value or a YAML block list.
 
-A post may name its authors in `author`: one name, as in `author: Ada Lovelace`, or several, as in `author: [Ada Lovelace, Grace Hopper]` or a YAML block list. A name may contain a comma, as in `author: "Doe, Jane"`, since only a list names several. The post shows them below its date, after the label `writtenBy`, its JSON-LD names each as a `Person` and its RSS feeds as `dc:creator`. Without `author`, the publisher of the website is the author; a name that equals `site.publisher.name` is the publisher too.
+A post may name its authors in `author`: one name, as in `author: Ada Lovelace`, or several, as in `author: [Ada Lovelace, Grace Hopper]` or a YAML block list. A name may contain a comma, as in `author: "Doe, Jane"`, since only a list names several. The post shows them beside its date, as in `2026-12-19 | Ada Lovelace`, its JSON-LD names each as a `Person` and its RSS feeds as `dc:creator`. Without `author`, the publisher of the website is the author; a name that equals `site.publisher.name` is the publisher too.
 
 Blyss lists the posts by itself:
 
