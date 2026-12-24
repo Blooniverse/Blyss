@@ -552,7 +552,15 @@ export class MediaPlayer extends HTMLElement {
       this.#show();
     });
     playlist?.addEventListener("click", () => this.#showPlaylist(this.querySelector(".playlist").hidden));
-    more?.addEventListener("click", () => this.#fold(more.getAttribute("aria-expanded") === "true" ? "closed" : "open"));
+    more?.addEventListener("click", () => {
+      const open = more.getAttribute("aria-expanded") !== "true";
+      this.#fold(open ? "open" : "closed");
+      // The controls that open come before "more", where the next Tab would skip them: the focus goes to the first.
+      if (open && document.activeElement === more) {
+        [...more.parentElement.querySelectorAll(".more :is(button, input, select)")]
+          .find(control => !control.disabled && control.checkVisibility())?.focus();
+      }
+    });
     // The row folds or unfolds as its width changes, as when the window turns or the player goes full screen.
     if (more) new ResizeObserver(() => this.#fit()).observe(more.parentElement);
     this.querySelector(".playlist").addEventListener("click", event => {
@@ -791,7 +799,8 @@ export class MediaPlayer extends HTMLElement {
   }
 
   // Keeps the controls in one row: where they don't fit, those of .more fold, open or closed as before. A row out of
-  // sight, as in a closed overlay, has no width to measure.
+  // sight, as in a closed overlay, has no width to measure. The focus stays on "more", which measuring hides for a
+  // moment, or moves to it from a control that folds away.
   #fit() {
     const { more, play } = this.#controls;
     const row = more?.parentElement;
@@ -804,7 +813,7 @@ export class MediaPlayer extends HTMLElement {
       return;
     }
     this.#fold(state ?? "closed");
-    if (row.dataset.fold === "closed" && row.querySelector(".more")?.contains(focused)) more.focus();
+    if (focused === more || (row.dataset.fold === "closed" && row.querySelector(".more")?.contains(focused))) more.focus();
   }
 
   // Keys while the focus is in the player, unless in a control that takes them itself: space and k play and pause,
