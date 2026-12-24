@@ -247,8 +247,8 @@ details.admonition.commands { padding: .35em .6em; color: var(--color202grey); b
    type grows with the window, the steps are in em: the first number counts below 26em, the width of any phone held
    upright; the second from 26em; the third from 28em, about the width of a tablet held upright or of a doc beside
    its navigation; the fourth from 34em, where three columns stay readable. A card is a box with its title in bold;
-   the footers of a row of cards line up at their bottom. A card with a URL is a link as a whole: its title, the text
-   of the link, stretches over it, and the links within it stay above that. */
+   the footers of a row of cards line up at their bottom. A card with a URL is a link as a whole: its own title, the
+   text of the link, stretches over it, and the links within it stay above that. */
 .grid-container { container-type: inline-size; margin-bottom: 1rem; }
 .grid { display: grid; grid-template-columns: repeat(var(--columns-xs), minmax(0, 1fr)); gap: 1rem; }
 @container (min-width: 26em) { .grid { grid-template-columns: repeat(var(--columns-sm), minmax(0, 1fr)); } }
@@ -270,11 +270,11 @@ details.admonition.commands { padding: .35em .6em; color: var(--color202grey); b
 .card-footer { margin: auto -.75rem -.5rem; padding: .3rem .75rem; border-top: 1px solid var(--card-border); }
 .card-link { position: relative; transition: border-color .2s, box-shadow .2s; }
 .card-link:hover { border-color: var(--color202border); box-shadow: 0 2px 8px rgb(0 0 0 / .08); }
-.card-link .card-title a:not(:hover) { text-decoration: none; }
-.card-link .card-title a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
-.card-link .card-title a:focus-visible { outline: none; }
-.card-link .card-title a:focus-visible::after { outline: 2px solid var(--color202); outline-offset: 2px; }
-.card-link :is(a, button, summary, input, select, textarea, [tabindex]):not(.card-title > a) { position: relative; z-index: 1; }
+.card-link > .card-title > a:not(:hover) { text-decoration: none; }
+.card-link > .card-title > a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.card-link > .card-title > a:focus-visible { outline: none; }
+.card-link > .card-title > a:focus-visible::after { outline: 2px solid var(--color202); outline-offset: 2px; }
+.card-link :is(a, button, summary, input, select, textarea, [tabindex]):not(.card-link > .card-title > a) { position: relative; z-index: 1; }
 
 /* Images and figures, ```{image} and ```{figure}: their align sets one of these classes, without which they stand
    like the text around them. A figure shows its caption below its image, in smaller type. */

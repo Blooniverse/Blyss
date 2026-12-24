@@ -406,9 +406,11 @@ const renderers = {
   cardHeader({ tokens }) {
     return `<div class="card-header">${this.parser.parseInline(tokens)}</div>\n`;
   },
-  // A link holds no further link, so that the title of a card that is one shows those of its own as text.
+  // A link holds no further link, so that the title of a card that is one shows those of its own as text, and the
+  // references of its footnotes after it.
   cardTitle({ url, tokens }) {
-    const title = url === undefined ? tokens : [{ type: "link", raw: "", href: url, title: null, text: "", tokens: plain(tokens) }];
+    const title = url === undefined ? tokens
+      : [{ type: "link", raw: "", href: url, title: null, text: "", tokens: plain(tokens) }, ...notesOf(tokens)];
     return `<p class="card-title">${this.parser.parseInline(title)}</p>\n`;
   },
   cardFooter({ tokens }) {
@@ -512,6 +514,10 @@ function shownOf(target) {
 // The tokens of a name within a link, which holds neither a link nor the reference of a footnote.
 const plain = tokens => tokens.flatMap(token => (token.type === "link" ? plain(token.tokens) : token.type === "footnoteRef" ? []
   : Array.isArray(token.tokens) ? [{ ...token, tokens: plain(token.tokens) }] : [token]));
+
+// The references of the footnotes within tokens, in their order.
+const notesOf = tokens => tokens.flatMap(token => (token.type === "footnoteRef" ? [token]
+  : Array.isArray(token.tokens) ? notesOf(token.tokens) : []));
 
 // {number} and {name} in the text of a reference stand for the number and the name of its target, but not in code;
 // %s is the {number} of Sphinx.

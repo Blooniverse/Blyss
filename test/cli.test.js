@@ -3079,10 +3079,11 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     ":::{tab-set}\nTabs.\n:::",
     `${fence}{{componentMermaid}}\ngraph TD\n${fence}`,
     `::::{note}\n${fence}mermaid\ngraph LR\n${fence}\n::::`,
-    // Grids of cards: a card with a header and a footer, one that is a link, and an alert in a card of a grid within
-    // a grid.
+    // Grids of cards: a card with a header and a footer, one that is a link, with a footnote, and an alert in a card
+    // of a grid within a grid.
     "::::{grid} 1 1 2 3\n:::{card} A *title*\n:header: Above\n:footer: **Below**\nA text.\n:::\n" +
-      ":::{grid-item-card} Github [docs](/docs/)\n:link: https://github.com/Blooniverse/Blyss\nWith [a link](/inner/).\n:::\n::::",
+      ":::{grid-item-card} Github[^card] [docs](/docs/)\n:link: https://github.com/Blooniverse/Blyss\nWith [a link](/inner/).\n:::\n::::",
+    "[^card]: Card note.",
     "::::::{grid}\n:::::{grid-item}\n::::{grid} 2\n:::{card}\n> [!TIP]\n> In a card.\n:::\n::::\n:::::\n::::::"
   ].join("\n\n")}\n`;
   // Labels and numbers, the images of a figure, callouts that open, a callout without a kind of its own, and the
@@ -3173,15 +3174,17 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     assert.ok(html.includes(`<blockquote>\n${callout("tip", "Tip", "<p>Quoted.</p>\n")}</blockquote>`));
   });
 
-  test("lays out cards and grid items in the columns of a grid, also a grid within a grid, and makes a card with a URL a link", async () => {
+  test("lays out cards and grid items in the columns of a grid, also a grid within a grid, and makes a card with a URL a link, followed by the references of its footnotes", async () => {
     const html = await page("en/pages/directives/index.html");
     const grid = (columns, cells) => `<div class="grid-container">\n<div class="grid" style="${columns.map((number, at) =>
       `--columns-${["xs", "sm", "md", "lg"][at]}: ${number}`).join("; ")}">\n${cells}</div>\n</div>\n`;
     assert.ok(html.includes(grid([1, 1, 2, 3],
       '<div class="card">\n<div class="card-header">Above</div>\n<p class="card-title">A <em>title</em></p>\n<p>A text.</p>\n' +
       '<div class="card-footer"><strong>Below</strong></div>\n</div>\n<div class="card card-link">\n' +
-      '<p class="card-title"><a target=_blank rel=noopener href="https://github.com/Blooniverse/Blyss">Github docs</a></p>\n' +
+      '<p class="card-title"><a target=_blank rel=noopener href="https://github.com/Blooniverse/Blyss">Github docs</a>' +
+      '<sup class="footnote-ref"><a href="#fn:3" id="fnref:3" role="doc-noteref">3</a></sup></p>\n' +
       '<p>With <a href="/inner/">a link</a>.</p>\n</div>\n')));
+    assert.match(html, /<li id="fn:3">\n<p>Card note\.[^\n]*href="#fnref:3"/);
     assert.ok(html.includes(grid([1, 2, 2, 2],
       `<div class="grid-item">\n${grid([2, 2, 2, 2], `<div class="card">\n${callout("tip", "Tip", "<p>In a card.</p>\n")}</div>\n`)}</div>\n`)));
     const doc = await page(`en/books/${firstBook}/labelled/index.html`);
@@ -3387,7 +3390,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
         'from 1 to 12, such as "1 1 2 3"\\.\\n$'],
       [":link: https", ":linc: https", 'its \\{grid-item-card\\} directive has the option "linc", which Blyss does not know\\.\\n' +
         `A \\{grid-item-card\\} directive can have "header", "footer", "url" and "link"${options}`],
-      ["{grid-item-card} Github [docs](/docs/)", "{grid-item-card}", "its \\{grid-item-card\\} directive has a URL but no title, " +
+      ["{grid-item-card} Github[^card] [docs](/docs/)", "{grid-item-card}", "its \\{grid-item-card\\} directive has a URL but no title, " +
         "which is the text of its link: write the title after \\{grid-item-card\\}\\.\\n$"]
     ]) {
       assert.ok(source.includes(search), search);
