@@ -246,32 +246,41 @@ export default {
     // jsDelivr by default, as the libraries of the diagrams below.
     componentVideoPlayer: {
       mode: "inline", // or "modal": a button in the page opens the player in an overlay
+      controls: "simple", // or "full", which adds the buttons for the speed, shuffle, repeat, picture in picture and the playlist
+      showPlaylist: true, // or false: the playlist starts hidden, and the playlist button shows it, with simple controls too
       width: "auto", // of the player or its overlay, such as "40rem" or "80%"; "auto" fills its place in the page
       height: "auto", // the height of the screen, such as "20rem"; "auto" follows aspectRatio
       aspectRatio: "16/9", // the width and the height of the screen
       repeat: "off", // or "all", which starts the playlist anew after its last item, or "one", which repeats each item
+      shuffle: false, // whether the items play in a random order, which the shuffle button changes
       autoplayNext: true, // whether the next item plays once one has ended
       libraryHls: "https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.mjs", // or your copy, such as "/assets/hls/hls.min.mjs"
       libraryDash: "https://cdn.jsdelivr.net/npm/dashjs@5.3.0/dist/modern/esm/dash.mediaplayer.min.js" // or your copy
     },
     componentAudioPlayer: {
       mode: "inline",
+      controls: "simple", // "full" adds the buttons for the speed, shuffle, repeat and the playlist
+      showPlaylist: true,
       width: "auto",
       repeat: "off",
+      shuffle: false,
       autoplayNext: true,
       libraryHls: "https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.mjs",
       libraryDash: "https://cdn.jsdelivr.net/npm/dashjs@5.3.0/dist/modern/esm/dash.mediaplayer.min.js"
     },
     componentMediaPlayer: {
       mode: "inline",
+      controls: "full", // or "simple", which the video and the audio player show by default
+      showPlaylist: true,
       width: "auto",
       height: "auto",
       aspectRatio: "16/9",
       repeat: "off", // the repeat button changes it while the media player plays
+      shuffle: false,
       autoplayNext: true,
-      shuffle: false, // whether the items play in a random order, which the shuffle button changes
       imageDuration: "6s", // the time an image shows
       textDuration: "10s", // the time a text shows
+      textStyle: "plain", // or "statement": a text centred, in letters that grow with the screen, on the theme's gradient
       libraryHls: "https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.mjs",
       libraryDash: "https://cdn.jsdelivr.net/npm/dashjs@5.3.0/dist/modern/esm/dash.mediaplayer.min.js"
     },

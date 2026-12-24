@@ -12,6 +12,43 @@ A fenced code block shows the component that its first line names:
   below a block to show it.
 -->
 
+```{{componentMediaPlayer}}
+---
+title: Blyss in under a minute
+width: 70vh
+aspectRatio: 16/9
+controls: simple
+showPlaylist: false
+repeat: all
+shuffle: false
+imageDuration: 6s
+textDuration: 8s
+textStyle: statement
+---
+
+- **Markdown in. Website out.**
+
+  Blyss builds fast, bilingual static websites from plain Markdown – charts, formulae and media included, with only 3 dependencies.
+
+- [From Markdown to website](/assets/media/blyss/markdown-to-website.mp4) ![A web page with a heading, a bar chart, a formula and three cards, on the Blyss gradient](/assets/img/blyss/markdown-to-website.svg) Plain Markdown sweeps through the Blyss gradient and becomes a page
+
+- ![Markdown++: one page with a flowchart, a line chart, a formula, code, a callout and a video](/assets/img/blyss/markdown-plus.svg) All in plain Markdown
+
+- **Bilingual from the first page.**
+
+  **Found by search engines and AI:** a semantic graph in every page.
+
+  **Written with agents:** every turn attributed, every check as JSON.
+
+- [Write, preview, publish](/assets/media/blyss/write-preview-publish.mp4) ![An editor and a browser side by side, a globe above them and a check mark below](/assets/img/blyss/write-preview-publish.svg) What you type shows at once, in English and German; once checked, it goes online
+
+- ![Local control: Markdown files and a Git branch on a laptop, a shield with 0 and a package with 3](/assets/img/blyss/local-control.svg) 0 dependencies in the server, 3 in the build engine
+
+- **Small source. Big expression.**
+
+  Your next website starts with one command: `npx blyss-ssg init my-site`
+```
+
 ```{{componentSlider}}
 ---
 title: Slider in the overlay
@@ -180,20 +217,6 @@ mode: inline
 width: 24rem
 repeat: one
 autoplayNext: false
----
-```
--->
-
-<!--
-```{{componentMediaPlayer}}
----
-mode: inline
-height: 16rem
-aspectRatio: 16/9
-repeat: all
-shuffle: true
-imageDuration: 3s
-textDuration: 5s
 ---
 ```
 -->

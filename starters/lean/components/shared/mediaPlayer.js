@@ -3,7 +3,9 @@
 // and the core uses those that it finds, so that each player has the controls of its own:
 // - play, previous and next: previous starts the item anew after its first seconds;
 // - seek and the time, mute and volume, speed, subtitles, fullscreen and picture-in-picture;
-// - shuffle, repeat (off, all, one) and playlist, which shows and hides the playlist.
+// - shuffle, repeat (off, all, one) and playlist, which shows and hides the playlist: hidden at the start where
+//   data-show-playlist is false.
+// With data-controls="simple", the stylesheet hides some of them (see mediaPlayer.css).
 // Files play in the browser's own <video> or <audio> element, HLS streams there too where the browser plays them
 // itself and with hls.js elsewhere, DASH streams with dash.js: the browser loads these libraries from the URLs of
 // data-library-hls and data-library-dash once an item needs one. A video on Youtube or on Vimeo plays in their
@@ -59,6 +61,51 @@ function clock(seconds) {
   const [hours, minutes, rest] = [Math.floor(whole / 3600), Math.floor(whole / 60) % 60, whole % 60];
   const two = number => String(number).padStart(2, "0");
   return hours ? `${hours}:${two(minutes)}:${two(rest)}` : `${minutes}:${two(rest)}`;
+}
+
+// A formula in one line, in the linear notation of UnicodeMath: x^2, (a+b)/c and √(x+1), where its text alone, x2,
+// a+bc and x+1, would lose its meaning. A space ends a script, a fraction or a root, as in ∑_(i=1)^n i, unless a
+// bracket or a separator follows; an accent follows its base, as in x‾. A table, such as a matrix, gives its rows one
+// after another, separated by ";". What screen readers skip gives no words, but keeps its place among the parts.
+function linearOf(node) {
+  if (node.matches('[aria-hidden="true"], [hidden], mphantom')) return "";
+  const parts = [...node.children].map(linearOf);
+  const trimmed = parts.map(part => part.trim());
+  const [base = "", first = "", second = ""] = trimmed.map((part, index) =>
+    [...part].length < 2 || /^m(?:i|n|o|text)$/.test(node.children[index].localName) ? part : `(${part})`);
+  const script = (mark, part) => part && mark + part;
+  const joined = parts.join("").replace(/ (?=[)\]}⟩,;])/g, "");
+  const accent = node.children[1]?.localName === "mo";
+  switch (node.localName) {
+    case "mfrac": return `${base}${parseFloat(node.getAttribute("linethickness")) === 0 ? "¦" : "/"}${first} `;
+    case "msqrt": return `√${parts.length === 1 ? base : `(${joined.trim()})`} `;
+    case "mroot": return `√(${trimmed[1] ?? ""}&${trimmed[0] ?? ""}) `;
+    case "msup": return `${base}${script("^", first)} `;
+    case "msub": return `${base}${script("_", first)} `;
+    case "mover": return `${base}${accent ? first : script("^", first)} `;
+    case "munder": return `${base}${accent ? first : script("_", first)} `;
+    case "msubsup": case "munderover": return `${base}${script("_", first)}${script("^", second)} `;
+    case "semantics": return parts[0] ?? "";
+    case "mtable": return trimmed.join("; ");
+    case "mtr": return trimmed.join(" ");
+    default: return node.children.length ? joined : node.textContent;
+  }
+}
+
+// The words of a text in one line, as screen readers read them: an image by its alt text, a formula linear, without
+// what they skip, and with a space after each block, so that the paragraphs don't run together. The copy is inert: it
+// loads no image.
+function wordsOf(text) {
+  const template = document.createElement("template");
+  template.innerHTML = text.innerHTML;
+  const copy = template.content;
+  for (const formula of copy.querySelectorAll("math")) formula.replaceWith(linearOf(formula).trim());
+  for (const skipped of copy.querySelectorAll('[aria-hidden="true"], [hidden], script, style')) skipped.remove();
+  for (const image of copy.querySelectorAll("img")) image.replaceWith(` ${image.getAttribute("alt") ?? ""} `);
+  for (const block of copy.querySelectorAll("p, li, dt, dd, h1, h2, h3, h4, h5, h6, blockquote, pre, figcaption, td, th, div, br")) {
+    block.after(" ");
+  }
+  return copy.textContent.replace(/\s+/g, " ").trim();
 }
 
 // A button with an icon, the path of an SVG, and a label for those who do not see it.
@@ -432,7 +479,12 @@ export class MediaPlayer extends HTMLElement {
     if (!this.#items.length) return;
     for (const control of this.querySelectorAll("[data-action]")) this.#controls[control.dataset.action] = control;
     if (this.dataset.mode === "modal") this.#modal();
+    // Closing a popover around the player, such as the overlay of the website, pauses it, as closing its own does.
+    this.closest("[popover]")?.addEventListener("toggle", event => {
+      if (event.newState === "closed") this.pause();
+    });
     this.#wire();
+    if (this.dataset.showPlaylist === "false") this.#showPlaylist(false);
     this.#order = this.#items.map((item, index) => index);
     if (this.dataset.shuffle === "true") this.#shuffle(true);
     this.#repeat(this.dataset.repeat);
@@ -496,11 +548,7 @@ export class MediaPlayer extends HTMLElement {
       this.#repeat({ off: "all", all: "one", one: "off" }[this.dataset.repeat]);
       this.#show();
     });
-    playlist?.addEventListener("click", () => {
-      const list = this.querySelector(".playlist");
-      list.hidden = !list.hidden;
-      playlist.setAttribute("aria-pressed", String(!list.hidden));
-    });
+    playlist?.addEventListener("click", () => this.#showPlaylist(this.querySelector(".playlist").hidden));
     this.querySelector(".playlist").addEventListener("click", event => {
       const title = event.target.closest(".title");
       if (!title) return;
@@ -535,7 +583,14 @@ export class MediaPlayer extends HTMLElement {
     this.#items.forEach(other => other === item ? other.setAttribute("aria-current", "true") : other.removeAttribute("aria-current"));
     this.#notice && (this.#notice.hidden = true);
     if (this.#now) {
-      this.#now.replaceChildren(Object.assign(document.createElement("strong"), { innerHTML: item.querySelector(".title").innerHTML }));
+      const title = Object.assign(document.createElement("strong"), { innerHTML: item.querySelector(".title").innerHTML });
+      this.#now.replaceChildren(title);
+      // The title of a text holds only its first words, so screen readers announce the whole text instead.
+      const text = item.dataset.kind === "text" && item.querySelector(".text");
+      if (text) {
+        title.setAttribute("aria-hidden", "true");
+        this.#now.append(Object.assign(document.createElement("span"), { className: "spoken", textContent: wordsOf(text) }));
+      }
       const caption = item.querySelector(".caption");
       if (caption) this.#now.append(caption.cloneNode(true));
     }
@@ -692,6 +747,11 @@ export class MediaPlayer extends HTMLElement {
     this.#controls.shuffle?.setAttribute("aria-pressed", String(on));
   }
 
+  #showPlaylist(shown) {
+    this.querySelector(".playlist").hidden = !shown;
+    this.#controls.playlist?.setAttribute("aria-pressed", String(shown));
+  }
+
   #repeat(mode = "off") {
     this.dataset.repeat = mode;
     const { repeat } = this.#controls;
@@ -704,8 +764,15 @@ export class MediaPlayer extends HTMLElement {
   #fullscreen() {
     const target = this.#stage ?? this;
     if (document.fullscreenElement) document.exitFullscreen();
-    else if (target.requestFullscreen) target.requestFullscreen().catch(() => {});
-    else this.#media.webkitEnterFullscreen?.();
+    else if (target.requestFullscreen) {
+      // Full screen hides the intro, the playlist and its button, and the button that closes the overlay: the focus
+      // leaves them first, so that the keys still reach the player.
+      const { fullscreen, play } = this.#controls;
+      const focused = document.activeElement;
+      const hidden = this.contains(focused) && focused.closest(".intro, .playlist, .close, [data-action=playlist]");
+      if (hidden) (fullscreen ?? play)?.focus();
+      target.requestFullscreen().catch(() => {});
+    } else this.#media.webkitEnterFullscreen?.();
   }
 
   // Keys while the focus is in the player, unless in a control that takes them itself: space and k play and pause,

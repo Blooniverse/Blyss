@@ -5,7 +5,7 @@ order: 1
 translationKey: demo-components-media-player
 ---
 
-Tell a story with every kind of media: the media player plays videos and sounds and shows images and texts, each for a time, in one playlist. Its controls go further than those of the video player: shuffle, repeat, speed, subtitles, picture in picture, full screen and keys.
+Tell a story with every kind of media: the media player plays videos and sounds and shows images and texts, each for a time, in one playlist. By default, its controls go further than those of the video player: shuffle, repeat, speed, subtitles, picture in picture, full screen and keys.
 
 ## See it
 
@@ -47,6 +47,8 @@ imageDuration: 4s
 - Link a Webvtt file per language as subtitles, the name of each ending in its language, such as `dawn.de.vtt`.
 - Set `imageDuration` and `textDuration` for the time an image and a text show, such as `4s`.
 - Set `shuffle: true` for a random order and `repeat` for the start; visitors change both with the buttons.
+- Set `textStyle: statement` to show the texts as statements: centred, in letters that grow with the screen, on the theme's gradient.
+- Set `controls: simple` for the controls that the video player shows by default, and `showPlaylist: false` to hide the playlist behind its button at the start.
 
 ## Learn more
 

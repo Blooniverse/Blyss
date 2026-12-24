@@ -183,13 +183,13 @@ Der Starter enthält drei Player, die eine Wiedergabeliste Element für Element 
 
 - `componentVideoPlayer`: Videos aus Dateien, Streams, von Youtube und Vimeo.
 - `componentAudioPlayer`: Audiodateien und Streams.
-- `componentMediaPlayer`: all dies, dazu Bilder und Texte, mit Schaltflächen für zufällige Reihenfolge, Wiederholung, Geschwindigkeit und Bild im Bild.
+- `componentMediaPlayer`: all dies, dazu Bilder und Texte.
 
 Die [Demo](/de/books/demo/komponenten/medienplayer/) zeigt jeden von ihnen. Der Block eines Players enthält seine Wiedergabeliste: die erste Liste seines Textes, ein Element pro Zeile. Der Text vor der Liste leitet den Player ein.
 
 - Ein Link spielt sein Ziel ab, sein Text ist der Titel des Elements: eine Video- oder Audiodatei, ein Stream in HTTP Live Streaming (HLS) oder Dynamic Adaptive Streaming over HTTP (DASH), deren Dateien auf `.m3u8` und `.mpd` enden, oder ein Video auf Youtube oder Vimeo.
 - Nach dem Link ist ein Bild das Vorschaubild des Elements, ein Link auf eine Webvtt-Datei (`.vtt`) seine Untertitel, mit dem Linktext als Namen, und der Rest seine Bildunterschrift. Der Name der Datei kann die Sprache der Untertitel angeben, wie `dawn.de.vtt`; sonst sind sie in der Sprache der Seite. Hat ein Element Untertitel in mehreren Sprachen, schaltet die Schaltfläche für Untertitel von einer zur nächsten. Untertitel von einer anderen Website brauchen deren Erlaubnis für Cross-Origin Resource Sharing (CORS), dann auch das Video.
-- Im Medienplayer zeigt ein Bild sich selbst, sein Alternativtext ist sein Titel, und ein Element ohne Link und Bild ist ein Text, der sich selbst zeigt. Die Wiedergabeliste des Medienplayers nennt vor dem Titel jedes Elements dessen Typ: Video, Audio, Stream bei HLS und DASH, Bild oder Text.
+- Im Medienplayer zeigt ein Bild sich selbst, sein Alternativtext ist sein Titel, und ein Element ohne Link und Bild ist ein Text, der sich selbst zeigt. Ein Text darf mehrere Absätze haben: Rücken Sie jeden weiteren nach einer Leerzeile unter seinem Element ein. Die Wiedergabeliste des Medienplayers nennt vor dem Titel jedes Elements dessen Typ: Video, Audio, Stream bei HLS und DASH, Bild oder Text.
 
 ```markdown
 - [Morgengrauen](/assets/media/dawn.mp4) ![Ein See im Morgengrauen](/assets/img/dawn.jpg) Der Himmel wird blau [Deutsch](/assets/media/dawn.de.vtt) [Englisch](/assets/media/dawn.en.vtt)
@@ -199,21 +199,26 @@ Die [Demo](/de/books/demo/komponenten/medienplayer/) zeigt jeden von ihnen. Der 
 
 Ein Player lehnt ein Element ab, das er nicht abspielen kann, wie der Audioplayer ein Video auf Youtube, und hält den Build an. Ohne Javascript bleibt die Wiedergabeliste eine Liste von Links. Eine Datei einer anderen Website oder einen Stream lädt ein Player erst, wenn Besuchende ihn abspielen.
 
+Jeder Player zeigt einfache oder vollständige Bedienelemente. Einfache Bedienelemente spielen ab und halten an, springen zum nächsten oder vorigen Element, setzen die Position, schalten stumm und regeln die Lautstärke; im Video- und im Medienplayer zeigen sie auch Untertitel und Vollbild. Vollständige Bedienelemente fügen Schaltflächen für Geschwindigkeit, zufällige Reihenfolge, Wiederholung und Bild im Bild hinzu, dazu eine, die die Wiedergabeliste zeigt und verbirgt.
+
 Diese Einstellungen gelten im Block für einen Player und in `blyss.config.js` für alle:
 
 | Einstellung | Werte |
 | --- | --- |
 | `mode` | `inline`, der Standard, zeigt den Player in der Seite; `modal` zeigt an seiner Stelle eine Schaltfläche, mit dem ersten Vorschaubild, falls ein Element eines hat, die den Player in einem Overlay öffnet |
+| `controls` | `simple`, der Standard des Video- und des Audioplayers, oder `full`, der des Medienplayers |
+| `showPlaylist` | ob die Wiedergabeliste zu Beginn zu sehen ist; mit `false` ist sie anfangs verborgen, und die Schaltfläche der Wiedergabeliste zeigt sie, auch bei einfachen Bedienelementen |
 | `width` | `auto`, der Standard, oder eine CSS-Länge wie `40rem` oder `80%`: die Breite des Players in der Seite oder seines Overlays |
 | `height` | `auto`, der Standard, oder eine CSS-Länge ohne `%`: die Höhe des Bildschirms in der Seite und im Overlay; nicht für den Audioplayer |
 | `aspectRatio` | Breite und Höhe des Bildschirms, etwa `16/9`, solange `height` `auto` ist; nicht für den Audioplayer |
 | `repeat` | `off`, `all`, um die Wiedergabeliste nach ihrem letzten Element neu zu beginnen, oder `one`, um jedes Element zu wiederholen |
 | `autoplayNext` | ob das nächste Element spielt, sobald eines endet |
-| `shuffle` | ob der Medienplayer seine Elemente in zufälliger Reihenfolge spielt |
+| `shuffle` | ob ein Player seine Elemente in zufälliger Reihenfolge spielt |
 | `imageDuration`, `textDuration` | wie lange der Medienplayer ein Bild oder einen Text zeigt, etwa `6s` |
+| `textStyle` | `plain`, der Standard, oder `statement`: Der Medienplayer zeigt einen Text zentriert, in Buchstaben, die mit dem Bildschirm wachsen, auf dem Farbverlauf des Themes |
 | `libraryHls`, `libraryDash` | die URLs von hls.js und dash.js |
 
-Mit `width: auto` füllt ein Player seinen Platz in der Seite, und sein Overlay passt sich dem Fenster an. Besuchende schließen das Overlay mit seiner Schaltfläche oder Esc, was den Player anhält. Liegt der Fokus im Medienplayer, spielt die Leertaste oder `k` ab und hält an, die Pfeiltasten nach links und rechts springen fünf Sekunden zurück und vor, die nach oben und unten ändern die Lautstärke, `m` schaltet stumm, `f` zeigt Vollbild, `c` die Untertitel, und `n` und `p` springen zum nächsten und vorigen Element.
+Mit `width: auto` füllt ein Player seinen Platz in der Seite, und sein Overlay passt sich dem Fenster an. Besuchende schließen das Overlay mit seiner Schaltfläche oder Esc, was den Player anhält. Ebenso hält das Schließen des Overlays der Website die Player darin an. Liegt der Fokus im Medienplayer, spielt die Leertaste oder `k` ab und hält an, die Pfeiltasten nach links und rechts springen fünf Sekunden zurück und vor, die nach oben und unten ändern die Lautstärke, `m` schaltet stumm, `f` zeigt Vollbild, `c` die Untertitel, und `n` und `p` springen zum nächsten und vorigen Element.
 
 Ein Video auf Youtube oder Vimeo zeigt statt seines Players einen Hinweis: Die Seite sendet nichts an Youtube oder Vimeo, bis Besuchende dem Laden zustimmen. Ein Bild von Youtube oder Vimeo, etwa deren Bild eines Videos, stoppt den Build: Nehmen Sie eine Kopie auf Ihrer Website als Vorschaubild. Der Player von Youtube kommt von `youtube-nocookie.com`. Die Texte jedes Players, darunter seine Beschriftungen und dieser Hinweis, stehen in `_content/<Sprache>/components/`.
 

@@ -183,13 +183,13 @@ The starter includes three players, which play a playlist, item after item:
 
 - `componentVideoPlayer`: videos, from files, streams, Youtube and Vimeo.
 - `componentAudioPlayer`: audio files and streams.
-- `componentMediaPlayer`: all of these, images and texts, with buttons to shuffle, repeat, change the speed and show a video in picture in picture.
+- `componentMediaPlayer`: all of these, images and texts.
 
 The [demo](/en/books/demo/components/media-player/) shows each of them. A player's block holds its playlist: the first list of its text, one item per line. The text before the list introduces the player.
 
 - A link plays its target, and its text is the item's title: a video or an audio file, a stream in HTTP Live Streaming (HLS) or Dynamic Adaptive Streaming over HTTP (DASH), whose files end in `.m3u8` and `.mpd`, or a video on Youtube or Vimeo.
 - After the link, an image is the item's poster, a link to a Webvtt file (`.vtt`) its subtitles, with the link's text as their name, and the rest its caption. The name of the file can give the language of the subtitles, as `dawn.de.vtt` does; otherwise they are in the page's language. With subtitles in several languages, the subtitles button switches from one to the next. Subtitles from another website need its permission for cross-origin resource sharing (CORS), as does the video then.
-- In the media player, an image shows itself, its alt text being its title, and an item without a link or an image is a text that shows itself. The media player's playlist names the type of each item before its title: video, audio, stream for HLS and DASH, image or text.
+- In the media player, an image shows itself, its alt text being its title, and an item without a link or an image is a text that shows itself. A text may hold several paragraphs: indent each further one below its item, after a blank line. The media player's playlist names the type of each item before its title: video, audio, stream for HLS and DASH, image or text.
 
 ```markdown
 - [Dawn](/assets/media/dawn.mp4) ![A lake at dawn](/assets/img/dawn.jpg) The sky turns blue [English](/assets/media/dawn.en.vtt) [German](/assets/media/dawn.de.vtt)
@@ -199,21 +199,26 @@ The [demo](/en/books/demo/components/media-player/) shows each of them. A player
 
 A player refuses an item it cannot play, as the audio player refuses a video on Youtube, and stops the build. Without Javascript, the playlist remains a list of links. A player loads a file from another website or a stream only when a visitor plays it.
 
+Each player shows simple or full controls. Simple controls play and pause, skip to the next or the previous item, seek, mute and set the volume; in the video and the media player, they also show subtitles and full screen. Full controls add buttons for the speed, shuffle, repeat and picture in picture, and one that shows and hides the playlist.
+
 These settings apply to one player in its block and to all of them in `blyss.config.js`:
 
 | Setting | Values |
 | --- | --- |
 | `mode` | `inline`, the default, shows the player in the page; `modal` shows a button in its place, with the first poster if an item has one, which opens the player in an overlay |
+| `controls` | `simple`, the default of the video and the audio player, or `full`, that of the media player |
+| `showPlaylist` | whether the playlist shows at the start; with `false`, it starts hidden, and the playlist button shows it, with simple controls too |
 | `width` | `auto`, the default, or a CSS length, such as `40rem` or `80%`: the width of the player in the page, or of its overlay |
 | `height` | `auto`, the default, or a CSS length without `%`: the height of the screen in the page and in the overlay; not for the audio player |
 | `aspectRatio` | the width and the height of the screen, such as `16/9`, while `height` is `auto`; not for the audio player |
 | `repeat` | `off`, `all` to start the playlist anew after its last item, or `one` to repeat each item |
 | `autoplayNext` | whether the next item plays once one has ended |
-| `shuffle` | whether the media player plays its items in random order |
+| `shuffle` | whether a player plays its items in random order |
 | `imageDuration`, `textDuration` | how long the media player shows an image or a text, such as `6s` |
+| `textStyle` | `plain`, the default, or `statement`: the media player shows a text centred, in letters that grow with the screen, on the theme's gradient |
 | `libraryHls`, `libraryDash` | the URLs of hls.js and dash.js |
 
-With `width: auto`, a player fills its place in the page and its overlay suits the window. Visitors close the overlay with its button or Esc, which pauses the player. While the focus is in the media player, space or `k` plays and pauses, the left and right arrow keys go back and forward five seconds, the up and down arrow keys change the volume, and `m` mutes, `f` shows full screen, `c` the subtitles, and `n` and `p` skip to the next and the previous item.
+With `width: auto`, a player fills its place in the page and its overlay suits the window. Visitors close the overlay with its button or Esc, which pauses the player. Closing the overlay of the website pauses the players in it as well. While the focus is in the media player, space or `k` plays and pauses, the left and right arrow keys go back and forward five seconds, the up and down arrow keys change the volume, and `m` mutes, `f` shows full screen, `c` the subtitles, and `n` and `p` skip to the next and the previous item.
 
 A video on Youtube or Vimeo shows a notice instead of its player: the page sends nothing to Youtube or Vimeo until a visitor agrees to load it. An image from Youtube or Vimeo, such as their picture of a video, stops the build: use a copy on your website as its poster. Youtube's player comes from `youtube-nocookie.com`. Each player's texts, its labels and this notice among them, are in `_content/<language>/components/`.
 

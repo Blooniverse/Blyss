@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zxx">
+<meta charset="utf-8">
+<title>Scene: from Markdown to website</title>
+<style>body { margin: 0; }</style>
+<script type="module">
+// A Markdown source swept by the Blyss gradient turns into the website that it makes: a top bar, a heading, a chart, a
+// formula and three cards. 5 s, the last 0.6 s of them still.
+import { LIT, add, backdrop, bar, blyssGradient, circle, colour, ease, label, linearGradient, pose, rect, set, shadowFilter, show, stage, timeOf, tween, windowDots } from "./kit.js";
+
+const CARD = { x: 160, y: 76, width: 960, height: 568, radius: 24 };
+const HEADER = 76;
+const PAD = 56;
+const SWEEP = { start: 1.45, duration: 1.3, from: CARD.x - 260, to: CARD.x + CARD.width + 260 };
+const ANGLE = 15; // the front leans as the 15° of the gradient
+const TILT = Math.tan(ANGLE * Math.PI / 180);
+const MIDDLE = CARD.y + CARD.height / 2;
+
+const { svg, defs } = stage();
+backdrop(svg, defs);
+shadowFilter(defs, "shadow", { y: 22, blur: 26, opacity: .3 });
+blyssGradient(defs, "logo", [CARD.x + 36, CARD.y + 22, 32, 32], LIT);
+// The blade of the sweep: amber behind the front, light blue ahead of it, and a white light on it.
+linearGradient(defs, "blade", [[0, colour.amber, 0], [.3, colour.amber, .75], [.47, "#fde6b4"], [.5, colour.white], [.53, "#d8effc"], [.7, colour.lightBlue, .75], [1, colour.lightBlue, 0]]);
+const cardPath = `M${CARD.x + CARD.radius} ${CARD.y}h${CARD.width - 2 * CARD.radius}a${CARD.radius} ${CARD.radius} 0 0 1 ${CARD.radius} ${CARD.radius}v${CARD.height - 2 * CARD.radius}a${CARD.radius} ${CARD.radius} 0 0 1 -${CARD.radius} ${CARD.radius}h-${CARD.width - 2 * CARD.radius}a${CARD.radius} ${CARD.radius} 0 0 1 -${CARD.radius} -${CARD.radius}v-${CARD.height - 2 * CARD.radius}a${CARD.radius} ${CARD.radius} 0 0 1 ${CARD.radius} -${CARD.radius}z`;
+add(add(defs, "clipPath", { id: "card" }), "path", { d: cardPath });
+const wipe = add(add(defs, "clipPath", { id: "wipe" }), "path");
+const headerPath = () => `M${CARD.x} ${CARD.y + HEADER}v-${HEADER - CARD.radius}a${CARD.radius} ${CARD.radius} 0 0 1 ${CARD.radius} -${CARD.radius}h${CARD.width - 2 * CARD.radius}a${CARD.radius} ${CARD.radius} 0 0 1 ${CARD.radius} ${CARD.radius}v${HEADER - CARD.radius}z`;
+
+const card = add(svg, "g");
+add(card, "path", { d: cardPath, fill: colour.ink, filter: "url(#shadow)" });
+
+// The Markdown source, dark, as in an editor.
+const source = add(card, "g");
+add(source, "path", { d: headerPath(), fill: "#132631" });
+windowDots(source, CARD.x + 40, CARD.y + HEADER / 2, 8, 26);
+rect(source, CARD.x + 132, CARD.y + 20, 148, 36, 10, colour.inkRaised);
+bar(source, CARD.x + 150, CARD.y + 33, 50, 10, colour.inkMuted);
+label(source, ".md", { x: CARD.x + 208, y: CARD.y + 46, size: 24, weight: 700, fill: colour.lightBlue });
+
+const MONO = 34;
+const ADVANCE = MONO * .6;
+const TOP = CARD.y + HEADER + 44;
+const LINE = 50;
+const sourceLines = [];
+function sourceLine(index, draw) {
+  const group = add(source, "g");
+  const baseline = TOP + index * LINE + 36;
+  label(group, String(index + 1), { x: CARD.x + 70, y: baseline, size: 24, anchor: "end", fill: colour.inkMuted });
+  draw(group, CARD.x + 100, baseline);
+  sourceLines.push(group);
+}
+const glyphs = (group, text, x, baseline, fill) => label(group, text, { x, y: baseline, size: MONO, weight: 700, fill });
+const textBar = (group, x, baseline, width, fill, height = 12) => bar(group, x, baseline - 12 - height / 2, width, height, fill);
+sourceLine(0, (g, x, y) => { glyphs(g, "#", x, y, colour.amber); textBar(g, x + 2 * ADVANCE, y, 300, "#cde6f6", 18); });
+sourceLine(1, (g, x, y) => { textBar(g, x, y, 260, colour.inkLine); textBar(g, x + 276, y, 180, colour.inkLine); textBar(g, x + 472, y, 120, colour.inkLine); });
+sourceLine(2, (g, x, y) => { textBar(g, x, y, 200, colour.inkLine); textBar(g, x + 216, y, 210, colour.inkLine); });
+sourceLine(3, (g, x, y) => { glyphs(g, "```", x, y, colour.peach); textBar(g, x + 4 * ADVANCE, y, 90, "#7d5a52"); });
+sourceLine(4, (g, x, y) => glyphs(g, "2 4 3 6 5 7", x, y, "#e3eef5"));
+sourceLine(5, (g, x, y) => glyphs(g, "```", x, y, colour.peach));
+sourceLine(6, (g, x, y) => { glyphs(g, "$$", x, y, colour.lavender); glyphs(g, "Σ 1/n² = π²/6", x + 3 * ADVANCE, y, "#e6defd"); glyphs(g, "$$", x + 17 * ADVANCE, y, colour.lavender); });
+sourceLine(7, (g, x, y) => { glyphs(g, ":::", x, y, colour.teal); textBar(g, x + 4 * ADVANCE, y, 110, "#3c7f74"); });
+
+// The website, revealed behind the sweep.
+const page = add(card, "g", { "clip-path": "url(#wipe)" });
+add(page, "path", { d: cardPath, fill: colour.white });
+add(page, "path", { d: headerPath(), fill: colour.paper });
+const logo = rect(page, CARD.x + 36, CARD.y + 22, 32, 32, 10, "url(#logo)");
+const siteName = bar(page, CARD.x + 80, CARD.y + HEADER / 2 - 7, 92, 14, colour.deepBlue);
+const pills = [];
+let pillX = CARD.x + CARD.width - PAD;
+for (const width of [84, 64, 72].reverse()) {
+  pillX -= width;
+  pills.unshift(bar(page, pillX, CARD.y + HEADER / 2 - 12, width, 24, colour.edge));
+  pillX -= 14;
+}
+set(pills[0], { fill: colour.deepBlue });
+
+const content = CARD.x + PAD;
+const heading = bar(page, content, CARD.y + 116, 440, 36, colour.deepBlue);
+const subheading = bar(page, content, CARD.y + 170, 320, 14, colour.lineStrong);
+
+const PANEL = { y: CARD.y + 212, height: 176, width: (CARD.width - 2 * PAD - 24) / 2 };
+rect(page, content, PANEL.y, PANEL.width, PANEL.height, 16, colour.paper);
+rect(page, content + PANEL.width + 24, PANEL.y, PANEL.width, PANEL.height, 16, "#f2eefe");
+
+const BASE = PANEL.y + PANEL.height - 30;
+const chartBars = [2, 4, 3, 6, 5, 7].map((value, index) => {
+  const x = content + 38 + index * 60;
+  const height = value * 16;
+  return bar(page, x, BASE - height, 36, height, index === 5 ? colour.amber : colour.deepBlue, { rx: 8 });
+});
+rect(page, content + 26, BASE, PANEL.width - 52, 4, 2, colour.lineStrong);
+
+// Σ 1/n² = π²/6, set as display maths.
+const formula = add(page, "g");
+const fx = content + PANEL.width + 24 + 90;
+const fy = PANEL.y + PANEL.height / 2;
+const maths = (text, x, y, size, style = null, anchor = "middle") => label(formula, text, { x, y, size, font: "math", style, anchor, fill: colour.deepBlue });
+const formulaParts = [
+  [maths("Σ", fx + 28, fy + 30, 92)],
+  [maths("1", fx + 104, fy - 12, 46), rect(formula, fx + 80, fy - 2, 50, 4, 0, colour.deepBlue), maths("n", fx + 98, fy + 46, 46, "italic"), maths("2", fx + 120, fy + 26, 28)],
+  [maths("=", fx + 162, fy + 16, 52)],
+  [maths("π", fx + 206, fy - 12, 46, "italic"), maths("2", fx + 228, fy - 32, 28), rect(formula, fx + 190, fy - 2, 50, 4, 0, colour.deepBlue), maths("6", fx + 215, fy + 46, 46)],
+].map((parts) => {
+  const group = add(formula, "g");
+  for (const part of parts) group.append(part);
+  return group;
+});
+
+const CARDS = { y: PANEL.y + PANEL.height + 24, height: 108, width: (CARD.width - 2 * PAD - 48) / 3 };
+const cards = [colour.teal, colour.peach, colour.lavender].map((accent, index) => {
+  const x = content + index * (CARDS.width + 24);
+  const group = add(page, "g");
+  rect(group, x, CARDS.y, CARDS.width, CARDS.height, 16, colour.paper);
+  circle(group, x + 42, CARDS.y + 42, 18, accent);
+  bar(group, x + 76, CARDS.y + 30, 140, 14, colour.deepBlue);
+  bar(group, x + 76, CARDS.y + 54, 100, 10, colour.lineStrong);
+  bar(group, x + 24, CARDS.y + 80, CARDS.width - 64, 10, colour.line);
+  return group;
+});
+
+// The sweep: a blade of the gradient along the front between source and website, turned by the angle of the front.
+const sweep = add(card, "g", { "clip-path": "url(#card)" });
+const blade = add(sweep, "g");
+rect(blade, -110, -CARD.height, 220, 2 * CARD.height, 0, "url(#blade)");
+rect(blade, -1.5, -CARD.height, 3, 2 * CARD.height, 0, colour.white);
+
+// The front, at the middle of the card, and the time at which it passes a point.
+const frontAt = (t) => SWEEP.from + (SWEEP.to - SWEEP.from) * tween(t, SWEEP.start, SWEEP.duration);
+const passes = (x, y) => timeOf((x - (MIDDLE - y) * TILT - SWEEP.from) / (SWEEP.to - SWEEP.from), SWEEP.start, SWEEP.duration);
+
+function render(t) {
+  const rise = tween(t, 0, .7, ease.outExpo);
+  pose(card, { y: 36 * (1 - rise), opacity: tween(t, 0, .35, ease.outCubic) });
+  sourceLines.forEach((line, index) => {
+    const p = tween(t, .2 + index * .06, .5, ease.outCubic);
+    pose(line, { x: -18 * (1 - p), opacity: p });
+  });
+
+  const front = frontAt(t);
+  const shift = (CARD.height / 2 + 100) * TILT;
+  set(wipe, { d: `M0 ${CARD.y - 100}H${front + shift}L${front - shift} ${CARD.y + CARD.height + 100}H0z` });
+  set(blade, { transform: `translate(${front} ${MIDDLE}) rotate(${ANGLE})` });
+  show(blade, t > SWEEP.start && t < SWEEP.start + SWEEP.duration ? 1 : 0);
+  show(source, front > CARD.x + CARD.width + 60 ? 0 : 1);
+
+  const after = (x, y) => passes(x, y) + .05;
+  pose(logo, { scale: tween(t, after(CARD.x + 52, CARD.y + 38), .5, ease.outBackStrong), origin: [CARD.x + 52, CARD.y + 38] });
+  pose(siteName, { scaleX: tween(t, after(CARD.x + 80, CARD.y + 38) + .05, .55, ease.outExpo), origin: [CARD.x + 80, 0] });
+  pills.forEach((pill, index) => {
+    const x = Number(pill.getAttribute("x"));
+    const p = tween(t, after(x, CARD.y + 38) + index * .04, .5, ease.outCubic);
+    pose(pill, { x: 16 * (1 - p), opacity: p });
+  });
+  pose(heading, { scaleX: tween(t, after(content, CARD.y + 134), .8, ease.outExpo), origin: [content, 0] });
+  pose(subheading, { scaleX: tween(t, after(content, CARD.y + 177) + .08, .8, ease.outExpo), origin: [content, 0] });
+  chartBars.forEach((chartBar, index) => {
+    const x = Number(chartBar.getAttribute("x"));
+    pose(chartBar, { scaleY: tween(t, after(x, BASE - 40) + .1, .7, ease.outBack), origin: [0, BASE] });
+  });
+  formulaParts.forEach((part, index) => {
+    const p = tween(t, after(fx + index * 60, fy) + .12 + index * .05, .6, ease.outCubic);
+    pose(part, { y: 14 * (1 - p), opacity: p });
+  });
+  cards.forEach((group, index) => {
+    const start = 3.05 + index * .15;
+    pose(group, { y: 44 * (1 - tween(t, start, .8, ease.outBack)), opacity: tween(t, start, .35, ease.outCubic) });
+  });
+}
+
+window.render = render;
+window.timing = { duration: 5, still: 5 };
+render(0);
+</script>

@@ -195,21 +195,26 @@ export function playlistOf(content, { kinds, fallback, refuse, component, types 
   };
 }
 
-// The settings of every player: repeat, autoplayNext and the libraries for the streams, which the browser loads
-// from a URL that starts with https:// or, for a copy in static/, with /, below the path of a website that is
+// The settings of every player: its controls, "simple" or "full" (see ../shared/mediaPlayer.css), whether its
+// playlist shows at the start, shuffle, repeat, autoplayNext and the libraries for the streams, which the browser
+// loads from a URL that starts with https:// or, for a copy in static/, with /, below the path of a website that is
 // hosted below one.
 export function playerSettings(settings, { escapeHtml, refuse, basePath = "" }) {
-  const { repeat = "off", autoplayNext = true, libraryHls = "https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.mjs",
+  const { controls = "simple", showPlaylist = true, shuffle = false, repeat = "off", autoplayNext = true,
+    libraryHls = "https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.mjs",
     libraryDash = "https://cdn.jsdelivr.net/npm/dashjs@5.3.0/dist/modern/esm/dash.mediaplayer.min.js" } = settings;
+  if (!["simple", "full"].includes(controls)) throw refuse("controls", controls, '"simple" or "full"');
   if (!["off", "all", "one"].includes(repeat)) throw refuse("repeat", repeat, '"off", "all" or "one"');
-  if (typeof autoplayNext !== "boolean") throw refuse("autoplayNext", autoplayNext, "true or false");
+  for (const [name, value] of Object.entries({ showPlaylist, shuffle, autoplayNext })) {
+    if (typeof value !== "boolean") throw refuse(name, value, "true or false");
+  }
   for (const [name, value] of Object.entries({ libraryHls, libraryDash })) {
     if (typeof value !== "string" || !url.test(value)) {
       throw refuse(name, value, 'a URL that starts with https:// or with /, such as "/assets/hls/hls.min.mjs"');
     }
   }
   const located = library => escapeHtml(library.startsWith("/") ? basePath + library : library);
-  return { repeat, autoplayNext, libraryHls: located(libraryHls), libraryDash: located(libraryDash) };
+  return { controls, showPlaylist, shuffle, repeat, autoplayNext, libraryHls: located(libraryHls), libraryDash: located(libraryDash) };
 }
 
 // The proportions of a player's screen, such as "16/9", for its CSS.

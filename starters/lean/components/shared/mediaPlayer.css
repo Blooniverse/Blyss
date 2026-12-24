@@ -50,6 +50,16 @@
 .media-player .now:empty { display: none; }
 .media-player .now .caption, .media-player .now .caption p { display: inline; margin: 0; }
 .media-player .now .caption::before { content: " – "; }
+/* What screen readers announce of a text in place of its title, which shortens it: out of sight. */
+.media-player .now .spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .media-player .controls {
   display: flex;
@@ -85,6 +95,11 @@
 .media-player .time { min-width: 6.5em; font-size: .85em; font-variant-numeric: tabular-nums; text-align: center; }
 .media-player select { font: inherit; font-size: .85em; }
 .media-player .gap { flex: 1 0 0; }
+/* Simple controls leave out the speed, shuffle, repeat and picture in picture, and the playlist button unless the
+   playlist starts hidden. Full controls give the seek bar a row of its own, above the buttons. */
+.media-player[data-controls="simple"] .controls > :is([data-action="speed"], .gap, [data-action="shuffle"], [data-action="repeat"], [data-action="pictureInPicture"]),
+.media-player[data-controls="simple"]:not([data-show-playlist="false"]) [data-action="playlist"] { display: none; }
+.media-player[data-controls="full"] [data-action="seek"] { flex-basis: 100%; order: -1; }
 
 .media-player .playlist { margin: .5rem 0 0; padding-left: 1.75rem; }
 .media-player .playlist li { margin: .15rem 0; }
@@ -98,13 +113,15 @@
 .media-player .playlist .track { display: block; font-size: .85em; }
 
 /* The media player shows its playlist in smaller letters, with thumbnails of the posters and the images, and the type
-   of each item before its title. Its items share the columns of the list, so that their titles line up. */
+   of each item before its title. Its items share the columns of the list, so that their titles line up, at their
+   start also in centred text. */
 component-media-player:defined .playlist {
   display: grid;
   grid-template-columns: auto auto 1fr;
   gap: .25rem .75rem;
   padding: 0;
   font-size: .7em;
+  text-align: start;
   list-style: none;
 }
 component-media-player:defined .playlist li {
@@ -121,9 +138,25 @@ component-media-player:defined .playlist li[aria-current] { background: var(--ti
 component-media-player:defined .playlist .type { grid-column: 2; grid-row: 1; color: var(--color202grey); }
 component-media-player:defined .playlist .title { grid-column: 3; grid-row: 1; justify-self: start; }
 component-media-player:defined .playlist .poster { display: block; grid-column: 1; grid-row: 1; width: 4rem; aspect-ratio: var(--aspect-ratio, 16/9); object-fit: cover; border-radius: 4px; }
-/* Its seek bar takes a row of its own, above the buttons. */
-component-media-player.media-player [data-action="seek"] { flex-basis: 100%; order: -1; }
 component-media-player:focus { outline: none; }
+
+/* textStyle "statement" shows a text centred, in letters that grow with the screen, on the gradient of the theme:
+   amber to light blue, with a contrast of at least 6 to 1 for the text and its bold parts. */
+component-media-player[data-text-style="statement"] .screen { container-type: size; }
+component-media-player[data-text-style="statement"] .screen > .text {
+  align-content: center;
+  align-content: safe center; /* a text taller than the screen starts at its top, where a browser can */
+  padding: 5cqb 8cqi;
+  background: linear-gradient(15deg, hsla(40, 90%, 84%, 1), hsla(202, 80%, 86%, 1));
+  color: hsla(202, 50%, 10%, 1);
+  font-size: clamp(.9rem, min(3.6cqi, 6.6cqb), 3rem);
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+component-media-player[data-text-style="statement"] .screen > .text strong { color: var(--color202); }
+component-media-player[data-text-style="statement"] .screen > .text > * { margin-block: 0 .4em; }
+component-media-player[data-text-style="statement"] .screen > .text > :last-child { margin-bottom: 0; }
 
 /* In the mode modal, a button opens the player in an overlay: a card with the first poster of the playlist, or a
    round button without one. The overlay is as wide as width asks, and its screen as high as height asks, as far as
@@ -205,7 +238,8 @@ component-audio-player.media-player > .modal { width: var(--player-width, 32rem)
 .media-player > .modal .close:hover { background: var(--tint); }
 .media-player > .modal .close svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
 
-/* Fullscreen gives the screen all the room that the controls leave: the player's, or that of its overlay. */
+/* Fullscreen gives the screen all the room that the controls leave: the player's, or that of its overlay. The
+   playlist stays hidden there, and so does its button. */
 :is(.media-player, .media-player > .modal > .stage):fullscreen {
   display: flex;
   flex-direction: column;
@@ -218,5 +252,7 @@ component-audio-player.media-player > .modal { width: var(--player-width, 32rem)
   color: #fff;
 }
 :is(.media-player, .media-player > .modal > .stage):fullscreen .screen { flex: 1; height: auto; max-height: none; aspect-ratio: auto; }
-:is(.media-player, .media-player > .modal > .stage):fullscreen :is(h3, .intro, .playlist, .launch, .close) { display: none; }
+:is(.media-player, .media-player > .modal > .stage):fullscreen :is(h3, .intro, .playlist, .launch, .close, [data-action="playlist"]) {
+  display: none;
+}
 :is(.media-player, .media-player > .modal > .stage):fullscreen .controls button:not([data-action="play"]) { color: #fff; }

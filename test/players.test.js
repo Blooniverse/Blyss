@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { escapeHtml } from "../src/build/html.js";
 import { playlistOf } from "../starters/lean/components/_shared/media.js";
+import audioPlayer from "../starters/lean/components/componentAudioPlayer/componentAudioPlayer.data.js";
 import mediaPlayer from "../starters/lean/components/componentMediaPlayer/componentMediaPlayer.data.js";
 import videoPlayer from "../starters/lean/components/componentVideoPlayer/componentVideoPlayer.data.js";
 
@@ -51,4 +52,29 @@ test("names the type of each item before its title in the media player's playlis
   }
   assert.doesNotMatch(videoPlayer({ ...values, content: '<ul>\n<li><a href="/dawn.mp4">Dawn</a></li>\n</ul>', frontMatter }).playlist,
     /class="type"/);
+});
+
+test("shows the media player's texts plain or as statements, and refuses any other text style", () => {
+  const values = { settings: {}, content: "<ul>\n<li>A text</li>\n</ul>", frontMatter: {}, escapeHtml, refuse: options.refuse };
+  assert.equal(mediaPlayer(values).textStyle, "plain");
+  assert.equal(mediaPlayer({ ...values, settings: { textStyle: "statement" } }).textStyle, "statement");
+  assert.throws(() => mediaPlayer({ ...values, settings: { textStyle: "bold" } }), /^Error: textStyle: bold is not "plain" or "statement"$/);
+});
+
+test("shows simple or full controls in every player, with the playlist shown or hidden at the start", () => {
+  const values = { settings: {}, content: '<ul>\n<li><a href="/chimes.mp3">Chimes</a></li>\n</ul>', frontMatter: {}, escapeHtml,
+    refuse: options.refuse };
+  const controls = ({ controls, showPlaylist, shuffle }) => ({ controls, showPlaylist, shuffle });
+  assert.deepEqual(controls(videoPlayer(values)), { controls: "simple", showPlaylist: true, shuffle: false });
+  assert.deepEqual(controls(audioPlayer(values)), { controls: "simple", showPlaylist: true, shuffle: false });
+  assert.deepEqual(controls(mediaPlayer(values)), { controls: "full", showPlaylist: true, shuffle: false });
+  const settings = { controls: "full", showPlaylist: false, shuffle: true };
+  assert.deepEqual(controls(audioPlayer({ ...values, settings })), settings);
+  assert.deepEqual(controls(mediaPlayer({ ...values, settings: { ...settings, controls: "simple" } })), { ...settings, controls: "simple" });
+  for (const [setting, value, requirement] of [["controls", "minimal", '"simple" or "full"'], ["showPlaylist", "no", "true or false"],
+    ["shuffle", 1, "true or false"]]) {
+    for (const player of [videoPlayer, mediaPlayer]) {
+      assert.throws(() => player({ ...values, settings: { [setting]: value } }), new RegExp(`^Error: ${setting}: ${value} is not ${requirement}$`));
+    }
+  }
 });

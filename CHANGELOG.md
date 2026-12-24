@@ -76,7 +76,9 @@
   branch.
 - **Players**: video, audio and media players play files, HLS and DASH
   streams, and Youtube and Vimeo videos once a visitor agrees, in the page
-  or in an overlay. To use them, copy their directories,
+  or in an overlay, with simple or full controls and their playlist shown
+  or hidden at the start; the media player also shows images and texts,
+  plain or as statements. To use them, copy their directories,
   `components/_shared/media.js`, `components/shared/`, their texts and their
   settings from the starter. `blyss serve` sends media with their content
   types and answers range requests, so that a browser can seek.
@@ -122,6 +124,14 @@
   hero to a website, copy the `<section>` of `hero.html` and the rules that
   name `.hero-after` in `main.css`, then write `heroAfter.md`, whose `title`
   becomes the heading.
+- **Blyss in under a minute**: the starter's hero shows a media player
+  below the cards "Why Blyss", and every overlay opens with the same
+  player, each with simple controls and its playlist behind its button:
+  three texts as statements, two short videos and two images, in
+  `static/assets/media/blyss/` and `static/assets/img/blyss/`.
+  In a website, replace the blocks `{{componentMediaPlayer}}` in
+  `hero.md` and `overlay.md` with your own, or remove them and these
+  files. `scripts/hero-media/` in the repository renders the files anew.
 - **Archive and tags**: the lists show their posts as cards, beside an index
   by year, and load older ones while scrolling; the tag index is a tag cloud
   weighted by posts. To update a website, add the labels `readMore`,

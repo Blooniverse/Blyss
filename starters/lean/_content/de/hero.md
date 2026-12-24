@@ -56,6 +56,43 @@ Ein Codeblock zeigt die Komponente, die seine erste Zeile nennt:
 
 ::::
 
+```{{componentMediaPlayer}}
+---
+title: Blyss in unter einer Minute
+width: 39em
+aspectRatio: 16/9
+controls: simple
+showPlaylist: false
+repeat: all
+shuffle: false
+imageDuration: 6s
+textDuration: 8s
+textStyle: statement
+---
+
+- **Markdown rein. Website raus.**
+
+  Blyss macht aus schlichtem Markdown schnelle, zweisprachige statische Websites – Diagramme, Formeln und Medien inklusive, mit nur 3 Abhängigkeiten.
+
+- [Von Markdown zur Website](/assets/media/blyss/markdown-to-website.mp4) ![Eine Webseite mit Überschrift, Balkendiagramm, Formel und drei Karten auf dem Blyss-Verlauf](/assets/img/blyss/markdown-to-website.svg) Schlichtes Markdown fegt durch den Blyss-Verlauf und wird zur Seite
+
+- ![Markdown++: eine Seite mit Ablaufdiagramm, Liniendiagramm, Formel, Code, Hinweisbox und Video](/assets/img/blyss/markdown-plus.svg) Alles in schlichtem Markdown
+
+- **Zweisprachig ab der ersten Seite.**
+
+  **Gefunden von Suchmaschinen und KI:** ein semantischer Graph in jeder Seite.
+
+  **Mit Agenten verfasst:** jeder Wechsel zugeschrieben, jede Prüfung als JSON.
+
+- [Schreiben, ansehen, veröffentlichen](/assets/media/blyss/write-preview-publish.mp4) ![Ein Editor und ein Browser nebeneinander, darüber ein Globus und darunter ein Häkchen](/assets/img/blyss/write-preview-publish.svg) Was Sie tippen, erscheint sofort, auf Englisch und Deutsch; geprüft geht es online
+
+- ![Lokale Kontrolle: Markdown-Dateien und ein Git-Zweig auf einem Laptop, ein Schild mit 0 und ein Paket mit 3](/assets/img/blyss/local-control.svg) 0 Abhängigkeiten im Server, 3 in der Build-Engine
+
+- **Small source. Big expression.**
+
+  Ihre nächste Website beginnt mit einem Befehl: `npx blyss-ssg init meine-website`
+```
+
 <!--
 ```{{componentSlider}}
 ---
@@ -208,20 +245,6 @@ mode: inline
 width: 24rem
 repeat: one
 autoplayNext: false
----
-```
--->
-
-<!--
-```{{componentMediaPlayer}}
----
-mode: inline
-height: 16rem
-aspectRatio: 16/9
-repeat: all
-shuffle: true
-imageDuration: 3s
-textDuration: 5s
 ---
 ```
 -->

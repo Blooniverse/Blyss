@@ -25,7 +25,7 @@ Das Video auf Youtube spielt erst, wenn Sie zustimmen, den Player von Youtube zu
 
 ### In einem Overlay
 
-Mit `mode: modal` wartet der Player hinter einer Schaltfläche mit dem ersten Vorschaubild und öffnet sich in einem Overlay, hier 40rem breit mit einem 18rem hohen Bildschirm:
+Mit `mode: modal` wartet der Player hinter einer Schaltfläche mit dem ersten Vorschaubild und öffnet sich in einem Overlay, hier 40rem breit mit einem 18rem hohen Bildschirm und mit vollständigen Bedienelementen:
 
 ```{{componentVideoPlayer}}
 ---
@@ -33,6 +33,7 @@ title: Der See in einem Overlay
 mode: modal
 width: 40rem
 height: 18rem
+controls: full
 ---
 
 - [Morgengrauen](/assets/media/demo/dawn.mp4) ![Ein See im Morgengrauen unter einem pfirsichfarbenen Himmel](/assets/img/demo/components/dawn.svg) Der Himmel wird von Orange zu Blau
@@ -62,6 +63,7 @@ title: Der See in einem Overlay
 mode: modal
 width: 40rem
 height: 18rem
+controls: full
 ---
 
 - [Morgengrauen](/assets/media/demo/dawn.mp4) ![Ein See im Morgengrauen unter einem pfirsichfarbenen Himmel](/assets/img/demo/components/dawn.svg) Der Himmel wird von Orange zu Blau
@@ -76,6 +78,7 @@ height: 18rem
 - Verlinken Sie einen Stream, `.m3u8` oder `.mpd`, oder ein Video auf Youtube oder Vimeo auf dieselbe Weise.
 - Setzen Sie `repeat`, `autoplayNext` oder `aspectRatio` im Block; den Rest übernimmt `components.componentVideoPlayer` in `blyss.config.js`.
 - Setzen Sie `mode: modal`, um den Player in einem Overlay zu öffnen. `width` und `height` bemessen den Player in der Seite und im Overlay gleichermaßen, etwa `width: 40rem` und `height: 18rem`; ohne sie füllt der Player seinen Platz in der Seite, und das Overlay passt sich dem Fenster an.
+- Setzen Sie `controls: full`, um Schaltflächen für Geschwindigkeit, zufällige Reihenfolge, Wiederholung und Bild im Bild hinzuzufügen, und `showPlaylist: false`, um die Wiedergabeliste anfangs hinter ihrer Schaltfläche zu verbergen.
 
 ## Mehr erfahren
 
