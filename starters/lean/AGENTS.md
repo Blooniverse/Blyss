@@ -81,7 +81,7 @@ Blyss reads Github Flavored Markdown with a few additions; the starter's book do
 
 - Callouts: `:::{note}` … `:::`, also `tip`, `warning`, `important`, `caution` and the other kinds of Myst, or `> [!NOTE]`.
 - Images and figures: `:::{figure} /assets/img/name.jpg` with `:alt:` and a caption as the body. Files lie in `static/`, linked from `/`.
-- Grids and cards: `:::{card} Title` … `:::` blocks within `::::{grid} 1 1 3` … `::::`, whose numbers give the columns from the narrowest grid to the widest. `:link:` makes a whole card a link; `:header:` and `:footer:` add a line above and below.
+- Grids and cards: `:::{card} Title` … `:::` blocks within `::::{grid} 1 1 3` … `::::`, whose numbers give the columns from the narrowest grid to the widest. `:link:` makes a whole card a link to a URL, never to a label, so `:link-type:` can only be `url`; `:header:` and `:footer:` add a line above and below.
 - Formulas: `$…$` within a line, `$$…$$` on lines of their own.
 - Diagrams: code blocks in `mermaid`, `flowchart` or `vega-lite`.
 - Components: a paragraph of the component's name in double curly braces, or a code block with that as its language for a text and settings of its own.

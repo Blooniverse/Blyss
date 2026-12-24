@@ -250,6 +250,7 @@ A card has these options:
 
 - `header` and `footer`: a line above the title and one below the text.
 - `url`, or `link` as in Sphinx Design: it makes the whole card a link to that URL, with the title as the text of the link. A card with a URL therefore needs a title, and links in that title show as text.
+- `link-type` as in Sphinx Design, but only with its default, `url`: Blyss takes `link` for a URL, so any other type, such as `ref`, stops the build.
 
 The fence of a grid is longer than those of its cards, so that it holds them. `{grid-item}` holds anything else in a column, such as an image or a grid with a fence longer still, and `{grid-item-card}` is another name for `{card}`.
 

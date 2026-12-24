@@ -40,7 +40,7 @@ const myst = {
     "reverse", "class-container", "class-row"],
   "grid-item": ["class", "label", "name", "columns", "margin", "padding", "child-direction", "child-align", "outline"],
   card: ["class", "label", "name", "enumerated", "numbered", "enumerator", "number", "columns", "margin", "padding", "class-item",
-    "width", "text-align", "img-top", "img-bottom", "img-background", "img-alt", "link-type", "link-alt", "link-new-tab", "shadow",
+    "width", "text-align", "img-top", "img-bottom", "img-background", "img-alt", "link-alt", "link-new-tab", "shadow",
     "class-card", "class-header", "class-body", "class-title", "class-footer", "class-img-top", "class-img-bottom"]
 };
 const ignored = new Map();
@@ -288,10 +288,15 @@ function gridItem(directive, lexer) {
 // A card is a box with a title, the text after its name, and a text. As in MyST, its title is no heading, so that it
 // stays out of the headings of a doc. header and footer add a line above and below it, and url, also link, makes the
 // whole card a link: its title is the text of the link, which covers the card (see the stylesheet of the website).
+// That link is a URL, as link-type url, the default of Sphinx Design, says: with another link-type, such as ref or
+// doc, link names a label or a document, which Blyss would take for a URL, so the build stops.
 function card(directive, lexer) {
   const { name, argument, options, body, file } = directive;
-  assertOptions(directive, ["header", "footer", "url", "link"], myst.card);
-  const { header, footer } = options;
+  assertOptions(directive, ["header", "footer", "url", "link", "link-type"], myst.card);
+  const { header, footer, "link-type": linkType = "url" } = options;
+  if (linkType.trim().toLowerCase() !== "url") {
+    throw refuse(directive, "link-type", linkType, '"url", as Blyss takes link for the URL of the target, such as "/en/about/"');
+  }
   const url = options.url ?? options.link;
   if (!argument && !body) throw new BlyssError(`Cannot build ${file}: its {${name}} directive has neither a title nor a text.`);
   if (url !== undefined && !url.trim()) throw refuse(directive, "url", url, 'a URL, such as "/en/about/" or "https://example.org"');
@@ -538,8 +543,11 @@ function shownOf(target) {
   return { name, text: name };
 }
 
-// The tokens of a name within a link, which holds neither a link nor the reference of a footnote.
-const plain = tokens => tokens.flatMap(token => (token.type === "link" ? plain(token.tokens) : token.type === "footnoteRef" ? []
+// The tokens of a name within a link, which holds neither a link, in Markdown or in HTML, nor the reference of a
+// footnote: of a link in HTML, the tags <a …> and </a> go, and what stands between them stays.
+const anchorTag = /^<\/?a(?=[\s/>])/i;
+const plain = tokens => tokens.flatMap(token => (token.type === "link" ? plain(token.tokens)
+  : token.type === "footnoteRef" || (token.type === "html" && anchorTag.test(token.text)) ? []
   : Array.isArray(token.tokens) ? [{ ...token, tokens: plain(token.tokens) }] : [token]));
 
 // The references of the footnotes within tokens, in their order.

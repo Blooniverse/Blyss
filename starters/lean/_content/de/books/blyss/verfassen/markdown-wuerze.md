@@ -250,6 +250,7 @@ Eine Karte hat diese Optionen:
 
 - `header` und `footer`: eine Zeile über dem Titel und eine unter dem Text.
 - `url` oder, wie in Sphinx Design, `link`: Sie machen die ganze Karte zu einem Link auf diese URL, mit dem Titel als Linktext. Eine Karte mit URL braucht deshalb einen Titel, und Links in diesem Titel erscheinen als Text.
+- `link-type` wie in Sphinx Design, aber nur mit dem Standard `url`: Blyss nimmt `link` als URL, daher stoppt jeder andere Typ, etwa `ref`, den Build.
 
 Die Begrenzung eines Rasters ist länger als die seiner Karten, damit es sie enthält. `{grid-item}` enthält alles andere in einer Spalte, etwa ein Bild oder ein Raster mit einer noch längeren Begrenzung, und `{grid-item-card}` ist ein anderer Name für `{card}`.
 

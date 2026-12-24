@@ -97,8 +97,9 @@
 - **Grids and cards**: the Myst directives `{grid}` and `{card}` lay out
   boxes with a title and a text in columns, as in `::::{grid} 1 1 3` around
   `:::{card} Title` blocks; the numbers follow the width of the grid, and
-  `:link:` makes a whole card a link. To style them, copy the starter's
-  rules from `.grid-container` to `.card-link` of `main.css`.
+  `:link:` makes a whole card a link to a URL; a `:link-type:` other than
+  `url` stops the build. To style them, copy the starter's rules from
+  `.grid-container` to `.card-link` of `main.css`.
 - **Components in fragments**: a fragment, such as `footer.md`, shows
   components as a page does, and a line `<!--` and the next line that ends
   in `-->` hide what stands between them, as in `hero.md`.
@@ -164,6 +165,10 @@
   rather than hiding the rest of the file. The blocks around a comment stay
   apart, as in a page, so that two components with only a comment between
   them both show.
+- **Links without a text**: a link to a label shows the name of its element
+  without the links of HTML in it, such as the credit
+  `<a href="…">Jane</a>` in a caption, as it did without those of Markdown:
+  a link within a link is no valid HTML.
 - **Suggested commands**: `blyss check` suggests `--slug index` or
   `--slug 404` where needed and quotes a `translationKey` for every shell;
   `blyss new doc` refuses a doc whose book lacks its start page in that

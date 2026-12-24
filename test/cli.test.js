@@ -3124,7 +3124,9 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     "::::{grid} 1 1 2 3\n:::{card} A *title*\n:header: Above\n:footer: **Below**\nA text.\n:::\n" +
       ":::{grid-item-card} Github[^card] [docs](/docs/)\n:link: https://github.com/Blooniverse/Blyss\nWith [a link](/inner/).\n:::\n::::",
     "[^card]: Card note.",
-    "::::::{grid}\n:::::{grid-item}\n::::{grid} 2\n:::{card}\n> [!TIP]\n> In a card.\n:::\n::::\n:::::\n::::::"
+    "::::::{grid}\n:::::{grid-item}\n::::{grid} 2\n:::{card}\n> [!TIP]\n> In a card.\n:::\n::::\n:::::\n::::::",
+    // A card with a URL whose title holds a link of HTML, and the link-type of Sphinx Design that says so.
+    '::::{grid}\n:::{card} See <a href="/elsewhere/">this</a>\n:link: /here/\n:link-type: url\n:::\n::::'
   ].join("\n\n")}\n`;
   // Labels and numbers, the images of a figure, callouts that open, a callout without a kind of its own, and the
   // alerts of GitHub.
@@ -3214,7 +3216,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     assert.ok(html.includes(`<blockquote>\n${callout("tip", "Tip", "<p>Quoted.</p>\n")}</blockquote>`));
   });
 
-  test("lays out cards and grid items in the columns of a grid, also a grid within a grid, and makes a card with a URL a link, followed by the references of its footnotes", async () => {
+  test("lays out cards and grid items in the columns of a grid, also a grid within a grid, and makes a card with a URL a link, whose title holds no other link, followed by the references of its footnotes", async () => {
     const html = await page("en/pages/directives/index.html");
     const grid = (columns, cells) => `<div class="grid-container">\n<div class="grid" style="${columns.map((number, at) =>
       `--columns-${["xs", "sm", "md", "lg"][at]}: ${number}`).join("; ")}">\n${cells}</div>\n</div>\n`;
@@ -3227,6 +3229,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     assert.match(html, /<li id="fn:3">\n<p>Card note\.[^\n]*href="#fnref:3"/);
     assert.ok(html.includes(grid([1, 2, 2, 2],
       `<div class="grid-item">\n${grid([2, 2, 2, 2], `<div class="card">\n${callout("tip", "Tip", "<p>In a card.</p>\n")}</div>\n`)}</div>\n`)));
+    assert.ok(html.includes(grid([1, 2, 2, 2], '<div class="card card-link">\n<p class="card-title"><a href="/here/">See this</a></p>\n</div>\n')));
     const doc = await page(`en/books/${firstBook}/labelled/index.html`);
     assert.ok(doc.includes('<p class="card-title">Not a heading</p>'));
     assert.ok(!doc.includes(">Not a heading</a>"));
@@ -3429,7 +3432,9 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
       ["{grid} 1 1 2 3", "{grid} 1 1 2 3 4", 'its \\{grid\\} directive cannot use the columns "1 1 2 3 4", which must be up to four whole numbers ' +
         'from 1 to 12, such as "1 1 2 3"\\.\\n$'],
       [":link: https", ":linc: https", 'its \\{grid-item-card\\} directive has the option "linc", which Blyss does not know\\.\\n' +
-        `A \\{grid-item-card\\} directive can have "header", "footer", "url" and "link"${options}`],
+        `A \\{grid-item-card\\} directive can have "header", "footer", "url", "link" and "link-type"${options}`],
+      [":link-type: url", ":link-type: ref", 'its \\{card\\} directive cannot use link-type "ref", which must be "url", as Blyss takes ' +
+        'link for the URL of the target, such as "/en/about/"\\.\\n$'],
       ["{grid-item-card} Github[^card] [docs](/docs/)", "{grid-item-card}", "its \\{grid-item-card\\} directive has a URL but no title, " +
         "which is the text of its link: write the title after \\{grid-item-card\\}\\.\\n$"]
     ]) {
