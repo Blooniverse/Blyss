@@ -110,7 +110,7 @@ In the starter, the footer, `footer.md`, ends every page. It is flat, starts on 
 - Layout settings still apply separately when the regions are synchronised.
 - The headings of a region get no anchors, so they never clash with those of the page.
 
-A region template shows its file with `{{content}}`, and can use the document placeholders other than `{{hero}}` and `{{overlay}}`.
+A region template shows its file with `{{content}}`, and can use the document placeholders other than `{{hero}}` and `{{overlay}}`. A template without `{{content}}` stops the build if a page shows its region.
 
 The starter's files open each part of a region with a `###` heading, which shows as a label, such as "Why Blyss" above the hero's grid of cards. The grids of a region have smaller type, and `centerExtra` in `alignHero` and `alignOverlay` keeps the texts of their cards left-aligned.
 

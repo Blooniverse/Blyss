@@ -90,7 +90,7 @@ export async function arrangeRegions(projectDir, config, templates, templateFile
       return Object.fromEntries(Object.entries(regions).map(([name, { source, showOn }]) => {
         const text = texts.get(`${source}/${languageKey}`);
         const shown = templates[name] !== undefined && showOn[kind] && text && !text.blank;
-        return [name, shown ? { template: templates[name], tokensFor: text.tokensFor } : undefined];
+        return [name, shown ? { template: templates[name], tokensFor: text.tokensFor, source } : undefined];
       }));
     }
   };

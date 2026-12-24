@@ -242,10 +242,18 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   };
   // {{hero}} and {{overlay}} show the regions of the page, each rendered by its template, which has the placeholders
   // above, but with {{content}} for the text of the region (see regions.js), whose components count their ids with
-  // those of the page. A region that the page lacks is empty.
-  const regionValues = Object.entries(shown).map(([name, region]) => [name, region ? () => applyTemplate(region.template, {
-    ...values,
-    content: () => renderTokens(region.tokensFor(components))
-  }, templateFile(name)) : ""]);
+  // those of the page. A region that the page lacks is empty. A template without {{content}} would show nothing of
+  // the text: it stops the build, but only after applyTemplate, which names a misspelt {{content}} first.
+  const regionValues = Object.entries(shown).map(([name, region]) => [name, region ? () => {
+    const html = applyTemplate(region.template, {
+      ...values,
+      content: () => renderTokens(region.tokensFor(components))
+    }, templateFile(name));
+    if (!region.template.includes("{{content}}")) {
+      throw Object.assign(new BlyssError(`Cannot build with ${templateFile(name)}: it lacks {{content}}, so the ${name} would ` +
+        `show nothing of ${region.source}.md.\nAdd {{content}} where the ${name} should show that file.`), { file: templateFile(name) });
+    }
+    return html;
+  } : ""]);
   return applyTemplate(templates.document, { ...values, ...Object.fromEntries(regionValues) }, templateFile("document"));
 }

@@ -85,7 +85,7 @@ Im Starter schließt die Fußzeile, `footer.md`, jede Seite ab. Sie ist flach, b
 - Ohne Vorlage entfällt der jeweilige Bereich, ebenso in einer Sprache ohne seine Datei oder mit einer Datei, die nichts zeigt, etwa weil sie nur Kommentare enthält.
 - Die Überschriften eines Bereichs erhalten keine Anker und kommen so denen der Seite nie in die Quere.
 
-Die Vorlage eines Bereichs zeigt seine Datei mit `{{content}}` und kennt außerdem die Platzhalter von `document.html` außer `{{hero}}` und `{{overlay}}`.
+Die Vorlage eines Bereichs zeigt seine Datei mit `{{content}}` und kennt außerdem die Platzhalter von `document.html` außer `{{hero}}` und `{{overlay}}`. Eine Vorlage ohne `{{content}}` stoppt den Build, sobald eine Seite ihren Bereich zeigt.
 
 Die Dateien des Starters beginnen jeden Teil eines Bereichs mit einer `###`-Überschrift, die als Label erscheint, etwa "Warum Blyss" über dem Raster aus Karten des Heros. Die Raster eines Bereichs haben kleinere Schrift, und `centerExtra` in `alignHero` und `alignOverlay` hält die Texte ihrer Karten linksbündig.
 

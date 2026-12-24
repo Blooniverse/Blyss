@@ -2412,6 +2412,21 @@ describe("a site with its own fragments", () => {
       await writeFile(join(site, file), source);
     }
   });
+
+  test("checks a fragment that no template shows", async () => {
+    const file = join("_content", "en", "unused.md");
+    const previous = await page("en/posts/index.html");
+    try {
+      await writeFile(join(site, file), "---\ntitle: Unused\n---\n\n:::{figure}\nNo image.\n:::\n");
+      const result = run(["build"], site);
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, new RegExp(`^Cannot build ${file.replaceAll("\\", "\\\\")}: its \\{figure\\} directive lacks its image: `));
+      assert.equal(await page("en/posts/index.html"), previous);
+      assert.equal(run(["check"], site).status, 1);
+    } finally {
+      await rm(join(site, file));
+    }
+  });
 });
 
 describe("a site with its own layout and component settings", () => {
@@ -2722,6 +2737,9 @@ export default ({ languageKey }) => { appendFileSync(${JSON.stringify(calls)}, l
       await refused(parts("{{components}}, {{cardsTitle}}, {{cards}} and {{componentsBelow}}", "them"));
       await writeFile(template, written.replace("{{content}}", "{{texts}}"));
       await refused(parts("{{texts}}", "it"));
+      await writeFile(template, written.replace("{{content}}", ""));
+      await refused(`Cannot build with ${join("templates", "hero.html")}: it lacks {{content}}, so the hero would show nothing of hero.md.\n` +
+        "Add {{content}} where the hero should show that file.\n");
       // A fragment or a component of the website may bear the name of a former placeholder, which then shows it.
       await writeFile(cards, "---\ntitle: Cards of a fragment\n---\n");
       await mkdir(dirname(texts), { recursive: true });

@@ -100,6 +100,8 @@ export async function readText(projectDir, { sourceFile, languageKey, markdown, 
     }
     shown.set(index, { name, values: own && await components.valuesOf(name, languageKey, own, file) });
   }
+  // The rest renders once here, even if no page shows the file, so that what cannot show stops the build too.
+  renderTokens(tokens.map((token, index) => (shown.has(index) ? { type: "space", raw: "" } : token)));
   return {
     blank: tokens.every(isBlank),
     tokensFor: placeholders => tokens.map((token, index) => {
