@@ -60,6 +60,9 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+/* A text shows in full on the screen, so its title below would repeat it: it turns invisible but keeps its place, so
+   that the controls don't move and screen readers still announce the whole text. */
+.media-player[data-kind="text"] .now { opacity: 0; }
 
 .media-player .controls {
   display: flex;
