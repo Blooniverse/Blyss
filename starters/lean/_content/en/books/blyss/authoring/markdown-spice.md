@@ -1,11 +1,11 @@
 ---
 title: Markdown spice
-description: How to author task lists, callouts and highlighted code as well as formulae, figures, diagrams and footnotes in Markdown.
+description: How to author task lists, callouts and highlighted code as well as formulae, figures, cards, diagrams and footnotes in Markdown.
 order: 4
 translationKey: blyss-markdown-spice
 ---
 
-Beyond plain Markdown, Blyss renders task lists, callouts and highlighted code as well as formulae, figures, diagrams and footnotes.
+Beyond plain Markdown, Blyss renders task lists, callouts and highlighted code as well as formulae, figures, cards, diagrams and footnotes.
 
 
 
@@ -205,6 +205,57 @@ Two images of the gallery.
 
 
 
+## Grids and cards
+
+As in [Myst](https://mystmd.org/guide/dropdowns-cards-and-tabs#grids), two [directives](#directives) lay out a text in boxes and columns:
+
+- `{grid}` puts the blocks that it holds in columns. Its argument gives their number, from the narrowest grid to the widest, as up to four whole numbers from 1 to 12, such as `1 1 2 3`. A missing number repeats the one before it; without them, a grid has one column, and two once it is wide enough. The columns follow the width of the grid, not that of the window, so a grid fits the text of a page and the full width of the hero alike.
+- `{card}` is a box with a title, its argument, and a text, its body. The title is no heading, so it shows in no list "On this page".
+
+````markdown
+::::{grid} 1 1 3
+:::{card} Write
+Plain Markdown, one directory per language.
+:::
+
+:::{card} Check
+:footer: `blyss check`
+Every file, before it goes online.
+:::
+
+:::{card} Publish
+:link: /en/books/blyss/deployment/
+Static files for any web server.
+:::
+::::
+````
+
+::::{grid} 1 1 3
+:::{card} Write
+Plain Markdown, one directory per language.
+:::
+
+:::{card} Check
+:footer: `blyss check`
+Every file, before it goes online.
+:::
+
+:::{card} Publish
+:link: /en/books/blyss/deployment/
+Static files for any web server.
+:::
+::::
+
+A card has these options:
+
+- `header` and `footer`: a line above the title and one below the text.
+- `url`, or `link` as in Sphinx Design: it makes the whole card a link to that URL, with the title as the text of the link. A card with a URL therefore needs a title, and links in that title show as text.
+- `link-type` as in Sphinx Design, but only with its default, `url`: Blyss takes `link` for a URL, so any other type, such as `ref`, stops the build.
+
+The fence of a grid is longer than those of its cards, so that it holds them. `{grid-item}` holds anything else in a column, such as an image or a grid with a fence longer still, and `{grid-item-card}` is another name for `{card}`.
+
+
+
 ## Diagrams
 
 A fenced code block in the language of a diagram component shows that diagram instead of its code. The browser draws it once it comes near the window, with a library that it loads then; until that moment, and without Javascript, the code is shown.
@@ -328,13 +379,13 @@ The language `vega-lite` shows a [Vega-Lite](https://vega.github.io/vega-lite/) 
 
 ## Directives
 
-Callouts, `{image}`, `{figure}` and `{math}` are directives of [Myst](https://mystmd.org/guide/syntax-overview), and, with Blyss's own [`{contribution}`](/en/books/blyss/agentic-co-authoring/#turns-of-humans-and-agents), the only ones that Blyss reads. They share one form:
+Callouts, `{image}`, `{figure}`, `{math}` and the [grids and cards](#grids-and-cards) are directives of [Myst](https://mystmd.org/guide/syntax-overview), and, with Blyss's own [`{contribution}`](/en/books/blyss/agentic-co-authoring/#turns-of-humans-and-agents), the only ones that Blyss reads. They share one form:
 
 - **Name**: the opening fence names the directive in braces. The text after the name is its *argument*, such as a title or a URL.
 - **Fences**: a directive stands between two lines of at least three backticks or of at least three colons, which mean the same. Colons suit a body of Markdown, such as that of a callout: another tool, such as Github, then shows the body as text rather than as code. Backticks suit a formula.
 - **Nesting**: the closing fence is at least as long as the opening one. A directive therefore holds a directive or a code block with a shorter fence, or with the other kind of fence.
 - **Options**: they follow the opening fence at once, as lines of `:key: value` or, as in the block of a component, as lines of `key: value` between two lines of `---`. A line of text that starts like an option follows an empty line.
-- **Strictness**: an option that Myst knows but Blyss does not use, such as the `icon` of a callout or the `height` of an image, changes nothing; the build and `blyss check` warn of it, so that texts written for Myst build as they are. Any other option, such as a misspelt one, stops the build with a message that names the file. So do an image without a URL and a `width` or an `align` that is not valid.
+- **Strictness**: an option that Myst knows but Blyss does not use, such as the `icon` of a callout or the `height` of an image, changes nothing; the build and `blyss check` warn of it, so that texts written for Myst build as they are. Any other option, such as a misspelt one, stops the build with a message that names the file. So do an image without a URL, a `width`, an `align` or the columns of a grid that are not valid, and a card with a URL but no title.
 - **Other names**: a fence with any other name in braces stays what it is in Markdown, a code block between backticks and text between colons.
 
 Directives work in every Markdown text, also within a list, a quotation or another directive. Within a directive, as within a list, a diagram or the [block of a component](/en/books/blyss/components/#blocks), which double braces name, remains code.

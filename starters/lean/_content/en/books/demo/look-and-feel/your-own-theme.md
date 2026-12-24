@@ -17,19 +17,18 @@ The lean theme is a starting point, not a cage. Its templates, styles and compon
 Your text, your template and your colours make your page.
 ```
 
-Every page of this website is plain HTML from a template. This is the starter's `templates/hero.html`, which frames the [hero](/en/books/demo/look-and-feel/hero/): Blyss fills each placeholder in double braces.
+Every page of this website is plain HTML from a template. This is the starter's `templates/hero.html`, which frames the [hero](/en/books/demo/look-and-feel/hero/) and the content after it: Blyss fills each placeholder in double braces.
 
 ```html
 <aside class="hero" aria-label="{{heroLabel}}">
   <div class="hero-panel">
-{{components}}
-    <h3>{{cardsTitle}}</h3>
-    <div class="region-cards">
-{{cards}}
-    </div>
-{{componentsBelow}}
+{{content}}
   </div>
 </aside>
+<section class="hero-after" aria-labelledby="hero-after-title">
+  <h3 id="hero-after-title">{{heroAfterTitle}}</h3>
+{{heroAfterContent}}
+</section>
 ```
 
 ## The code

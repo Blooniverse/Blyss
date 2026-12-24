@@ -87,15 +87,15 @@ A paragraph that consists of `{{recentPosts}}` alone lists the three newest post
 
 ## Fragments and components
 
-Markdown directly in `_content/<language>/`, such as `heroCards.md`, is a *fragment*, not a page:
+Markdown directly in `_content/<language>/`, such as `footer.md`, is a *fragment*, not a page:
 
 - `templates/document.html` can display its front-matter title and body as `{{<name>Title}}` and `{{<name>Content}}`.
 - `{{<name>Sections}}` displays its body in sections, each a `<div>` from one `####` heading to the next; text before the first `####` heading is a section of its own. The starter shows `footer.md` this way, as the columns of the footer, from left to right.
 - In a language that lacks the file, they are empty.
 - Fragment names start with a Latin letter and contain only Latin letters and digits.
-- The fragments `heroCards.md` and `overlayCards.md` also hold the cards of the [hero and the overlay](/en/books/blyss/templates/#hero-and-overlay). `hero.md` and `overlay.md` beside them are no fragments: they show the [components](/en/books/blyss/components/#components-of-the-hero-and-the-overlay) of these regions.
+- `hero.md` and `overlay.md` beside them are no fragments: they hold all that the [hero and the overlay](/en/books/blyss/templates/#hero-and-overlay) show, which their templates show with `{{content}}`.
 
-A paragraph consisting only of `{{<name>}}` displays a component. A fenced [component block](/en/books/blyss/components/#blocks) gives one occurrence its own text and settings. See [Markdown spice](/en/books/blyss/authoring/markdown-spice/) for task lists, callouts, highlighted code, formulae, figures, diagrams and footnotes.
+A paragraph consisting only of `{{<name>}}` displays a component, in pages, posts and docs as in fragments. A fenced [component block](/en/books/blyss/components/#blocks) gives one occurrence its own text and settings. In a fragment, a line `<!--` and the next line that ends in `-->` hide what stands between them, a component block included, whatever it holds: the arrows within the lines of a diagram do not end such a comment. As in a page, the blocks above and below a comment stay apart. A comment without such a line stops the build. See [Markdown spice](/en/books/blyss/authoring/markdown-spice/) for task lists, callouts, highlighted code, formulae, figures, diagrams and footnotes.
 
 ## Not-found page
 

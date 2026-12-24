@@ -4,8 +4,8 @@
 // The playlist is the first list of the text, one item each, and the text before it introduces the player:
 // - a link plays its target, the title of the item being the link's text: a video or an audio file, an HLS stream
 //   (.m3u8), a DASH stream (.mpd), or a video on Youtube or Vimeo;
-// - an image shows itself, with its alt text as the title, and a text without a link or an image shows itself: in
-//   the media player alone, each for a time;
+// - an image shows itself, with its alt text as the title, and a text without a link or an image shows itself, with
+//   its first words as the title, in at most 40 characters: in the media player alone, each for a time;
 // - in what follows the link, an image is the poster of the item and a link to a Webvtt file (.vtt) its subtitles,
 //   with the link's text as their name and the name of the file their language, if it ends in one, as dawn.de.vtt
 //   does; the rest is the caption of the item, below the player while it plays.
@@ -120,10 +120,18 @@ function itemsOf(html) {
   return { intro: listStart === undefined ? html : html.slice(0, listStart), items };
 }
 
-// A text without its tags, shortened to about length characters at a word.
+// A text without its tags, in at most length characters: a longer one ends after its last whole word that fits, with
+// " …", or within a word, with "…", where whole words would keep less than half of it, as before a long compound.
+// A character reference, such as &#39; for an apostrophe, counts as the one character it shows, and a cut never splits
+// it or a character such as an emoji.
 function plain(html, length = 80) {
   const text = html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-  return text.length <= length ? text : `${text.slice(0, length).replace(/\s+\S*$/, "")} …`;
+  const charactersOf = string => string.match(/&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);|[\s\S]/giu) ?? [];
+  const characters = charactersOf(text);
+  if (characters.length <= length) return text;
+  const start = characters.slice(0, length - 1).join("");
+  const words = start.replace(/\s+\S*$/, "");
+  return words !== start && charactersOf(words).length >= length / 2 ? `${words} …` : `${start}…`;
 }
 
 // What an item is, and the HTML that describes it: its poster, its subtitles and its caption.
@@ -143,7 +151,7 @@ function entryOf(item, fallback, refuse) {
     entry = { kind, id, href: link[1], title: link[2] || link[1] };
   } else if (image) {
     entry = { kind: "image", href: attribute(image[1], "src"), title: attribute(image[1], "alt") || attribute(image[1], "src"), image: image[1] };
-  } else entry = { kind: "text", title: plain(item), text: item };
+  } else entry = { kind: "text", title: plain(item, 40), text: item };
   // The page loads every image of the item with the playlist, in its title, its poster or its caption, and shows the
   // image that an item links to once it plays.
   for (const url of [...imagesOf(item), entry.kind === "image" && entry.href]) {
@@ -195,21 +203,26 @@ export function playlistOf(content, { kinds, fallback, refuse, component, types 
   };
 }
 
-// The settings of every player: repeat, autoplayNext and the libraries for the streams, which the browser loads
-// from a URL that starts with https:// or, for a copy in static/, with /, below the path of a website that is
+// The settings of every player: its controls, "simple" or "full" (see ../shared/mediaPlayer.css), whether its
+// playlist shows at the start, shuffle, repeat, autoplayNext and the libraries for the streams, which the browser
+// loads from a URL that starts with https:// or, for a copy in static/, with /, below the path of a website that is
 // hosted below one.
 export function playerSettings(settings, { escapeHtml, refuse, basePath = "" }) {
-  const { repeat = "off", autoplayNext = true, libraryHls = "https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.mjs",
+  const { controls = "simple", showPlaylist = true, shuffle = false, repeat = "off", autoplayNext = true,
+    libraryHls = "https://cdn.jsdelivr.net/npm/hls.js@1.7.5/dist/hls.min.mjs",
     libraryDash = "https://cdn.jsdelivr.net/npm/dashjs@5.3.0/dist/modern/esm/dash.mediaplayer.min.js" } = settings;
+  if (!["simple", "full"].includes(controls)) throw refuse("controls", controls, '"simple" or "full"');
   if (!["off", "all", "one"].includes(repeat)) throw refuse("repeat", repeat, '"off", "all" or "one"');
-  if (typeof autoplayNext !== "boolean") throw refuse("autoplayNext", autoplayNext, "true or false");
+  for (const [name, value] of Object.entries({ showPlaylist, shuffle, autoplayNext })) {
+    if (typeof value !== "boolean") throw refuse(name, value, "true or false");
+  }
   for (const [name, value] of Object.entries({ libraryHls, libraryDash })) {
     if (typeof value !== "string" || !url.test(value)) {
       throw refuse(name, value, 'a URL that starts with https:// or with /, such as "/assets/hls/hls.min.mjs"');
     }
   }
   const located = library => escapeHtml(library.startsWith("/") ? basePath + library : library);
-  return { repeat, autoplayNext, libraryHls: located(libraryHls), libraryDash: located(libraryDash) };
+  return { controls, showPlaylist, shuffle, repeat, autoplayNext, libraryHls: located(libraryHls), libraryDash: located(libraryDash) };
 }
 
 // The proportions of a player's screen, such as "16/9", for its CSS.

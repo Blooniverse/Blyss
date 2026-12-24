@@ -68,7 +68,7 @@ Die Fußnoten von Github, ein Name in eckigen Klammern nach einem Zirkumflex, ge
 
 [Myst](https://mystmd.org/), kurz für Markedly Structured Text, bringt die Struktur wissenschaftlichen Schreibens nach Markdown. Es hat sie von reStructuredText und Sphinx übernommen, den Werkzeugen der Python-Dokumentation. Blyss liest drei seiner Ideen:
 
-- **Direktiven**: ein umzäunter Block, der eine Direktive in einfachen geschweiften Klammern nennt, mit Optionen unter dem öffnenden Zaun. Blyss kennt die Hinweisboxen, etwa `{note}` und `{warning}`, sowie `{image}`, `{figure}` und `{math}`. Ein Zaun aus Doppelpunkten enthält Markdown, das andere Werkzeuge als Text zeigen.
+- **Direktiven**: ein umzäunter Block, der eine Direktive in einfachen geschweiften Klammern nennt, mit Optionen unter dem öffnenden Zaun. Blyss kennt die Hinweisboxen, etwa `{note}` und `{warning}`, sowie `{image}`, `{figure}`, `{math}`, `{grid}` und `{card}`. Ein Zaun aus Doppelpunkten enthält Markdown, das andere Werkzeuge als Text zeigen.
 - **Rollen**: ein Wort in geschweiften Klammern vor einem Code-Abschnitt, etwa `{math}`, `{ref}`, `{eq}` und `{numref}`.
 - **Labels und Referenzen**: Eine Zeile `(label)=` über einem Block, oder die Option `label`, benennt ein Element. Ein Link ohne Text zu diesem Label, etwa `[](#fig-rings)`, zeigt seine Nummer oder seinen Namen.
 

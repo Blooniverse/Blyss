@@ -35,6 +35,20 @@ Hinweisboxen folgen **MyST**.
 ```
 ````
 
+### Karten
+
+```markdown
+::::{grid} 1 2
+:::{card} Schreiben
+Markdown mit **Extras**.
+:::
+:::{card} Veröffentlichen
+:footer: Ohne Datenbank
+Statische Dateien für jedes Hosting.
+:::
+::::
+```
+
 ### Code
 
 ````markdown

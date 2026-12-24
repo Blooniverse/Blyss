@@ -5,8 +5,8 @@ import { escapeHtml } from "./html.js";
 import { listOf } from "./settings.js";
 
 // Blyss reads the directives of MyST (https://mystmd.org) for callouts, which MyST calls admonitions, for images,
-// for figures and for formulas. A directive is a block between two fences, lines of at least three backticks or of
-// at least three colons:
+// for figures, for formulas, and for grids and cards. A directive is a block between two fences, lines of at least
+// three backticks or of at least three colons:
 //
 //   ```{figure} /assets/img/harbour.jpg          :::{note} A title
 //   :alt: Boats at a quay                        The text of the callout.
@@ -34,7 +34,14 @@ const myst = {
   image: ["class", "height", "h", "w", "title", "enumerated", "numbered", "enumerator", "number"],
   figure: ["class", "figclass", "height", "h", "w", "figwidth", "kind", "placeholder", "no-subfigures", "no-subfig",
     "no-subfigure", "remove-input", "remove-output", "enumerator", "number"],
-  math: ["class", "enumerator", "number", "typst"]
+  math: ["class", "enumerator", "number", "typst"],
+  // and those of Sphinx Design (https://sphinx-design.readthedocs.io), whose grids and cards MyST takes up
+  grid: ["class", "label", "name", "enumerated", "numbered", "enumerator", "number", "gutter", "margin", "padding", "outline",
+    "reverse", "class-container", "class-row"],
+  "grid-item": ["class", "label", "name", "columns", "margin", "padding", "child-direction", "child-align", "outline"],
+  card: ["class", "label", "name", "enumerated", "numbered", "enumerator", "number", "columns", "margin", "padding", "class-item",
+    "width", "text-align", "img-top", "img-bottom", "img-background", "img-alt", "link-alt", "link-new-tab", "shadow",
+    "class-card", "class-header", "class-body", "class-title", "class-footer", "class-img-top", "class-img-bottom"]
 };
 const ignored = new Map();
 
@@ -250,27 +257,110 @@ function contribution(directive, lexer) {
   return { type: "contribution", by, author: author?.trim(), date, word, label: labelOf(directive).label, tokens: blocksOf(lexer, body) };
 }
 
+// A grid lays out the blocks of its text in columns: cards, {card} or {grid-item-card}, and {grid-item}s, each of
+// which holds any text. Its numbers say how many columns, from the narrowest grid to the widest, such as 1 1 2 3; a
+// width without a number of its own takes the one before it, and a grid without numbers has 1 column, then 2. The
+// widths are those of the grid itself, not of the window (see the stylesheet of the website), so that a grid fits a
+// text column and a wider region alike.
+const widths = ["xs", "sm", "md", "lg"];
+
+function grid(directive, lexer) {
+  const { argument, body, file } = directive;
+  assertOptions(directive, [], myst.grid);
+  const numbers = argument ? argument.split(/\s+/) : ["1", "2"];
+  if (numbers.length > widths.length || !numbers.every(number => /^(?:[1-9]|1[0-2])$/.test(number))) {
+    throw refuse(directive, "the columns", argument, 'up to four whole numbers from 1 to 12, such as "1 1 2 3"');
+  }
+  if (!body) throw new BlyssError(`Cannot build ${file}: its {grid} directive has nothing to lay out: write its cards between its fences.`);
+  return { type: "grid", columns: widths.map((width, at) => numbers[Math.min(at, numbers.length - 1)]), tokens: blocksOf(lexer, body) };
+}
+
+function gridItem(directive, lexer) {
+  const { argument, body, file } = directive;
+  assertOptions(directive, [], myst["grid-item"]);
+  if (argument) {
+    throw new BlyssError(`Cannot build ${file}: its {grid-item} directive has ${JSON.stringify(argument)} after its name, ` +
+      "but its text stands on the lines below it.");
+  }
+  return { type: "gridItem", tokens: blocksOf(lexer, body) };
+}
+
+// A card is a box with a title, the text after its name, and a text. As in MyST, its title is no heading, so that it
+// stays out of the headings of a doc. header and footer add a line above and below it, and url, also link, makes the
+// whole card a link: its title is the text of the link, which covers the card (see the stylesheet of the website).
+// That link is a URL, as link-type url, the default of Sphinx Design, says: with another link-type, such as ref or
+// doc, link names a label or a document, which Blyss would take for a URL, so the build stops.
+function card(directive, lexer) {
+  const { name, argument, options, body, file } = directive;
+  assertOptions(directive, ["header", "footer", "url", "link", "link-type"], myst.card);
+  const { header, footer, "link-type": linkType = "url" } = options;
+  if (linkType.trim().toLowerCase() !== "url") {
+    throw refuse(directive, "link-type", linkType, '"url", as Blyss takes link for the URL of the target, such as "/en/about/"');
+  }
+  const url = options.url ?? options.link;
+  if (!argument && !body) throw new BlyssError(`Cannot build ${file}: its {${name}} directive has neither a title nor a text.`);
+  if (url !== undefined && !url.trim()) throw refuse(directive, "url", url, 'a URL, such as "/en/about/" or "https://example.org"');
+  if (url !== undefined && !argument) {
+    throw new BlyssError(`Cannot build ${file}: its {${name}} directive has a URL but no title, which is the text of its link: ` +
+      `write the title after {${name}}.`);
+  }
+  const part = (type, text) => (text ? [{ type, raw: text, url: type === "cardTitle" ? url?.trim() : undefined, tokens: lexer.inline(text) }] : []);
+  return {
+    type: "card",
+    linked: url !== undefined,
+    tokens: [...part("cardHeader", header), ...part("cardTitle", argument), ...blocksOf(lexer, body), ...part("cardFooter", footer)]
+  };
+}
+
 const handlers = {
-  ...Object.fromEntries(["admonition", ...kinds].map(kind => [kind, admonition])), image: picture, figure: picture, math, contribution
+  ...Object.fromEntries(["admonition", ...kinds].map(kind => [kind, admonition])), image: picture, figure: picture, math, contribution,
+  grid, "grid-item": gridItem, card, "grid-item-card": card
 };
 
 const named = `[ \\t]*\\{[ \\t]*(${Object.keys(handlers).join("|")})[ \\t]*\\}`;
 const opening = new RegExp(`^( {0,3})(\`{3,}|:{3,})${named}([^\\n]*)(?:\\n|$)`);
 const option = /^:([^:\s]+):[ \t]*(.*?)[ \t]*$/;
 
+// The line that opens a directive at the start of src, if any. As for a code block, the line of a fence of backticks
+// holds no further backtick.
+function openingOf(src) {
+  const match = opening.exec(src);
+  return match && !(match[2][0] === "`" && match[4].includes("`")) ? match : undefined;
+}
+
+// The fence of the directive that a line opens, such as ::: or ```, if it opens one (see withoutHidden in
+// fragments.js).
+export const directiveFence = line => openingOf(line)?.[2];
+
+// The line that withoutHidden in fragments.js writes in place of each line that a comment hides: an empty comment.
+export const hiddenLine = `<!---->`;
+
 // The options at the start of the content of a directive, and its body: the rest, without the blank lines around it.
+// Both pass over the lines that a comment hides (see hiddenLine), so that a comment that hides an option, or all that
+// a directive holds, leaves nothing of them.
 function partsOf(content, name, file) {
+  let lines = content.split("\n");
   let options = {};
-  let body = content;
-  if (content.startsWith("---\n")) {
-    ({ metadata: options, markdown: body } = readFrontMatter(content, file, `the options of its {${name}} directive`, "lack their"));
+  let start = 0;
+  while (lines[start] === hiddenLine) start++;
+  if (lines[start] === "---" && start < lines.length - 1) {
+    // In the options, such a line becomes #, a comment of YAML, so that each line keeps the number that errors name.
+    const end = lines.indexOf("---", start + 1);
+    const source = lines.slice(start).map((line, index) => (index < end - start && line === hiddenLine ? "#" : line)).join("\n");
+    let body;
+    ({ metadata: options, markdown: body } = readFrontMatter(source, file, `the options of its {${name}} directive`, "lack their"));
+    lines = body.split("\n");
   } else {
-    const lines = content.split("\n");
-    let count = 0;
-    for (let match; (match = option.exec(lines[count] ?? "")); count++) options[match[1]] = match[2];
-    body = lines.slice(count).join("\n");
+    for (; start < lines.length; start++) {
+      const match = option.exec(lines[start]);
+      if (match) options[match[1]] = match[2];
+      else if (lines[start] !== hiddenLine) break;
+    }
+    lines = lines.slice(start);
   }
-  return { options, body: body.replace(/^(?:[ \t]*\n)+/, "").trimEnd() };
+  const shows = line => line !== hiddenLine && !/^[ \t]*$/.test(line);
+  const first = lines.findIndex(shows);
+  return { options, body: first === -1 ? "" : lines.slice(first, lines.findLastIndex(shows) + 1).join("\n").trimEnd() };
 }
 
 const titled = html => `<p class="admonition-title">${html}</p>\n`;
@@ -333,6 +423,30 @@ const renderers = {
     const when = date ? ` <time datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>` : "";
     return `<section class="contribution contribution-${by}"${idOf(label)}>\n<p class="contribution-meta">${who}${when}</p>\n` +
       `${this.parser.parse(token.tokens)}</section>\n`;
+  },
+  // The grid is a container of its own, whose width its columns follow; its custom properties give their numbers.
+  grid({ columns, tokens }) {
+    const numbers = columns.map((number, at) => `--columns-${widths[at]}: ${number}`).join("; ");
+    return `<div class="grid-container">\n<div class="grid" style="${numbers}">\n${this.parser.parse(tokens)}</div>\n</div>\n`;
+  },
+  gridItem({ tokens }) {
+    return `<div class="grid-item">\n${this.parser.parse(tokens)}</div>\n`;
+  },
+  card({ linked, tokens }) {
+    return `<div class="${linked ? "card card-link" : "card"}">\n${this.parser.parse(tokens)}</div>\n`;
+  },
+  cardHeader({ tokens }) {
+    return `<div class="card-header">${this.parser.parseInline(tokens)}</div>\n`;
+  },
+  // A link holds no further link, so that the title of a card that is one shows those of its own as text, and the
+  // references of its footnotes after it.
+  cardTitle({ url, tokens }) {
+    const title = url === undefined ? tokens
+      : [{ type: "link", raw: "", href: url, title: null, text: "", tokens: plain(tokens) }, ...notesOf(tokens)];
+    return `<p class="card-title">${this.parser.parseInline(title)}</p>\n`;
+  },
+  cardFooter({ tokens }) {
+    return `<div class="card-footer">${this.parser.parseInline(tokens)}</div>\n`;
   },
   // A block with a label that is no heading, callout, figure or formula, which have ids of their own, stands
   // within an element with that id, which the tokens around it open and close: its own token stays where a page
@@ -429,9 +543,16 @@ function shownOf(target) {
   return { name, text: name };
 }
 
-// The tokens of a name within a link, which holds neither a link nor the reference of a footnote.
-const plain = tokens => tokens.flatMap(token => (token.type === "link" ? plain(token.tokens) : token.type === "footnoteRef" ? []
+// The tokens of a name within a link, which holds neither a link, in Markdown or in HTML, nor the reference of a
+// footnote: of a link in HTML, the tags <a …> and </a> go, and what stands between them stays.
+const anchorTag = /^<\/?a(?=[\s/>])/i;
+const plain = tokens => tokens.flatMap(token => (token.type === "link" ? plain(token.tokens)
+  : token.type === "footnoteRef" || (token.type === "html" && anchorTag.test(token.text)) ? []
   : Array.isArray(token.tokens) ? [{ ...token, tokens: plain(token.tokens) }] : [token]));
+
+// The references of the footnotes within tokens, in their order.
+const notesOf = tokens => tokens.flatMap(token => (token.type === "footnoteRef" ? [token]
+  : Array.isArray(token.tokens) ? notesOf(token.tokens) : []));
 
 // {number} and {name} in the text of a reference stand for the number and the name of its target, but not in code;
 // %s is the {number} of Sphinx.
@@ -514,11 +635,9 @@ export function directives(reading, interrupts) {
       // A fence of backticks ends a paragraph by itself.
       start: interrupts(` {0,3}:{3,}${named}`),
       tokenizer(src) {
-        const match = opening.exec(src);
+        const match = openingOf(src);
         if (!match) return undefined;
         const [line, indent, fence, name, argument] = match;
-        // As for a code block, the line of a fence of backticks holds no further backtick.
-        if (fence[0] === "`" && argument.includes("`")) return undefined;
         const below = src.slice(line.length);
         const closing = new RegExp(`^ {0,3}${fence[0]}{${fence.length},}[ \\t]*(?:\\n|$)`, "m").exec(below);
         // Like the lines of a code block, those of a directive lose the indentation of its opening fence.

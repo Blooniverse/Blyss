@@ -1,7 +1,11 @@
-# Publishes @blooniverse/blyss to npm through trusted publishing (OIDC): no npm-token is stored, and npm adds provenance.
+# Publishes blyss-ssg to npm through trusted publishing (OIDC): no npm-token is stored, and npm adds provenance.
 # For more information see: https://docs.npmjs.com/trusted-publishers
 #
-# One-time setup, after the first version has been published by hand, with the first release through this workflow:
+# One-time setup, once the package exists on npm, with the first release through this workflow. npm adds a trusted
+# publisher only to a package that exists, so for a new package, shortly before its first release, stage a placeholder
+# with npm 11.15.0 or newer and don't approve it: run `npm stage publish` in a folder that holds only a README and a
+# package.json with the package's name and a version that no release uses, such as 0.0.1: npm refuses to publish a
+# version that is staged. npm then publishes only its own stub, 0.0.0-stage, and keeps the placeholder private.
 #   1. In the repository's settings, create the environment "NPM" with yourself as required reviewer, and allow only
 #      tags that match v* to deploy to it.
 #   2. Only once steps 1 and 2 of "Releasing" below are merged into main, so that the GitHub release is the last step
@@ -11,8 +15,10 @@
 #      deleted: then add it again and publish within 2 days.
 #   3. Log out of npm on your computer, so that `npm whoami` fails: from now on, only this workflow publishes.
 #   4. Within those 2 days, release with steps 3 and 4 of "Releasing".
-#   5. Once npmjs.com shows the version with provenance, set the package's publishing access to "Require two-factor
-#      authentication and disallow tokens", and revoke any npm token that is left from publishing by hand.
+#   5. Once npmjs.com shows the version with provenance, reject a staged placeholder: log in to npm once more, find its
+#      stage-id with `npm stage list <package>`, run `npm stage reject <stage-id>` and log out again. Then set the
+#      package's publishing access to "Require two-factor authentication and disallow tokens", and revoke any npm token
+#      that is left from publishing or staging by hand.
 #
 # Releasing (maintainer only):
 #   1. On a branch release/<version>, set `version` in package.json and date its section in CHANGELOG.md.

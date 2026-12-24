@@ -11,7 +11,7 @@
     "start": "blyss serve"
   },
   "dependencies": {
-    "@blooniverse/blyss": "__BLYSS_VERSION__"
+    "blyss-ssg": "__BLYSS_VERSION__"
   },
   "engines": {
     "node": "__SUPPORTED_NODE_RANGE__"

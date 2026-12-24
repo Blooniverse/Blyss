@@ -7,7 +7,7 @@ translationKey: blyss-configuration
 
 ## Configuration
 
-The comments in `blyss.config.js` describe the starter's site, pagination, books, main navigation, layout, hero, overlay, components, directories, server and hosting settings, including their values and defaults. Beyond them:
+The comments in `blyss.config.js` describe the starter's site, pagination, books, main navigation, layout, overlay, components, directories, server and hosting settings, including their values and defaults. Beyond them:
 
 - Paths in `directories` are relative to the website root.
 - Each build moves the previous output aside, to `.blyss.deleting/` beside `directories.public`, and deletes it there: another program that writes into the output meanwhile, such as the Finder of Macos, does not stop the build. Keep no files of your own there: no directory of `directories` may lie in it or be named so.
@@ -61,7 +61,7 @@ For example, to add French:
 
 1. Add `fr` to `site.languages`, with its label, locale, description and translated labels.
 2. Add French descriptions to the steps of `components.componentSlider`.
-3. Create `_content/fr/` like `_content/en/`, including `pages/index.md`, `pages/about.md`, `pages/privacy.md`, `pages/404.md`, the `index.md` of each book, such as `books/blyss/index.md`, the region files `hero.md` and `overlay.md`, their cards `heroCards.md` and `overlayCards.md`, the component texts, and any posts and docs. Give [translations](/en/books/blyss/authoring/translations/) the same `translationKey`.
+3. Create `_content/fr/` like `_content/en/`, including `pages/index.md`, `pages/about.md`, `pages/privacy.md`, `pages/404.md`, the `index.md` of each book, such as `books/blyss/index.md`, the region files `hero.md` and `overlay.md`, the footer `footer.md`, the component texts, and any posts and docs. Give [translations](/en/books/blyss/authoring/translations/) the same `translationKey`.
 4. Build. The language switcher and alternate links connect translations.
 
 To remove a language, remove its content directory, configuration entry and slider-step descriptions; change the default if necessary. With one language, hide the switcher if desired.

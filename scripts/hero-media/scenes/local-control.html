@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zxx">
+<meta charset="utf-8">
+<title>Scene: local control</title>
+<style>body { margin: 0; }</style>
+<script type="module">
+// A website under the author's own control: a laptop holds its Markdown files and their Git history; beside it, a
+// shield with 0 and a package with 3, the dependencies of the server and of the engine. An image, still.
+import { add, backdrop, bar, circle, colour, label, linearGradient, radialGradient, rect, shadowFilter, stage } from "./kit.js";
+
+const LID = { x: 164, y: 112, width: 720, height: 448 };
+const BEZEL = 16;
+const SCREEN = { x: LID.x + BEZEL, y: LID.y + BEZEL, width: LID.width - 2 * BEZEL, height: LID.height - 2 * BEZEL };
+const BASE = { x: LID.x - 52, y: LID.y + LID.height, width: LID.width + 104, height: 28 };
+const SIDE = 1076; // the centre of the shield and the package
+
+const { svg, defs } = stage();
+backdrop(svg, defs);
+shadowFilter(defs, "shadow", { y: 22, blur: 26, opacity: .3 });
+radialGradient(defs, "screen", [[0, "#173444"], [1, "#0b1a23"]], { cx: .5, cy: .4, r: .75 });
+linearGradient(defs, "base", [[0, "#eef3f7"], [1, "#c3d0da"]], { x1: 0, y1: 0, x2: 0, y2: 1 });
+linearGradient(defs, "shield", [[0, "#0a6ea8"], [1, colour.deepBlue]], { x1: 0, y1: 0, x2: 0, y2: 1 });
+
+// The laptop casts one shadow, of its lid and base together.
+const laptop = add(svg, "g", { filter: "url(#shadow)" });
+rect(laptop, LID.x, LID.y, LID.width, LID.height, 28, colour.ink);
+add(laptop, "path", {
+  d: `M${BASE.x} ${BASE.y}h${BASE.width}v${BASE.height - 14}a14 14 0 0 1 -14 14h${-(BASE.width - 28)}a14 14 0 0 1 -14 -14z`,
+  fill: "url(#base)",
+});
+rect(svg, SCREEN.x, SCREEN.y, SCREEN.width, SCREEN.height, 14, "url(#screen)");
+rect(svg, BASE.x + BASE.width / 2 - 64, BASE.y, 128, 9, 4.5, "#b4c4cf");
+
+// The Markdown files, fanned out like cards in a hand.
+const DOC = { width: 136, height: 176, fold: 30 };
+const FAN = { x: SCREEN.x + 196, bottom: SCREEN.y + 296, pivot: 96 };
+[[-19, colour.teal], [0, colour.peach], [19, colour.amber]].forEach(([angle, accent]) => {
+  const doc = add(svg, "g", { transform: `rotate(${angle} ${FAN.x} ${FAN.bottom + FAN.pivot})` });
+  const [x, y, { width, height, fold }] = [FAN.x - DOC.width / 2, FAN.bottom - DOC.height, DOC];
+  add(doc, "path", {
+    d: `M${x + 12} ${y}h${width - 12 - fold}l${fold} ${fold}v${height - fold - 12}a12 12 0 0 1 -12 12h${-(width - 24)}a12 12 0 0 1 -12 -12v${-(height - 24)}a12 12 0 0 1 12 -12z`,
+    fill: colour.white,
+  });
+  add(doc, "path", { d: `M${x + width - fold} ${y}v${fold - 8}a8 8 0 0 0 8 8h${fold - 8}z`, fill: colour.line });
+  bar(doc, x + 16, y + 18, 60, 28, accent);
+  label(doc, ".md", { x: x + 46, y: y + 39, size: 20, weight: 700, anchor: "middle", fill: colour.ink });
+  for (const [index, width] of [96, 72, 88, 60].entries()) bar(doc, x + 18, y + 70 + index * 23, width, 10, colour.line);
+});
+
+// The Git history: a branch leaves the main line and merges back into it.
+const GIT = { x: SCREEN.x + 416, branch: SCREEN.x + 496, top: SCREEN.y + 70, step: 72 };
+const row = (index) => GIT.top + index * GIT.step;
+const lines = add(svg, "g", { fill: "none", "stroke-width": 8, "stroke-linecap": "round" });
+add(lines, "path", { d: `M${GIT.x} ${row(0)}V${row(4)}`, stroke: colour.lightBlue });
+add(lines, "path", {
+  d: `M${GIT.x} ${row(4)}C${GIT.x} ${row(3.5)} ${GIT.branch} ${row(3.6)} ${GIT.branch} ${row(3)}V${row(2)}` +
+    `C${GIT.branch} ${row(1.4)} ${GIT.x} ${row(1.5)} ${GIT.x} ${row(1)}`,
+  stroke: colour.amber,
+});
+const commit = (x, index, stroke, fill = "#0f222d") => circle(svg, x, row(index), 14, fill, { stroke, "stroke-width": 7 });
+for (const index of [1, 2, 3, 4]) commit(GIT.x, index, colour.lightBlue);
+for (const index of [2, 3]) commit(GIT.branch, index, colour.amber);
+commit(GIT.x, 0, colour.teal, colour.teal);
+[104, 64, 88, 76, 56].forEach((width, index) => bar(svg, GIT.branch + 48, row(index) - 6, width, 12, index === 0 ? "#5f8193" : colour.inkLine));
+
+// The shield with 0, above the package with 3.
+function shield(cx, top, width, height) {
+  const [half, r] = [width / 2, 22];
+  add(svg, "path", {
+    d: `M${cx - half + r} ${top}H${cx + half - r}Q${cx + half} ${top} ${cx + half} ${top + r}V${top + height * .46}` +
+      `C${cx + half} ${top + height * .76} ${cx + half * .42} ${top + height * .92} ${cx} ${top + height}` +
+      `C${cx - half * .42} ${top + height * .92} ${cx - half} ${top + height * .76} ${cx - half} ${top + height * .46}` +
+      `V${top + r}Q${cx - half} ${top} ${cx - half + r} ${top}z`,
+    fill: "url(#shield)", filter: "url(#shadow)",
+  });
+  label(svg, "0", { x: cx, y: top + height * .44 + 38, size: 108, font: "sans", weight: 700, anchor: "middle", fill: colour.white });
+}
+
+function box(cx, top, width, height) {
+  const lid = 40;
+  rect(svg, cx - width / 2, top + lid - 8, width, height - lid + 8, 18, colour.amber, { filter: "url(#shadow)" });
+  rect(svg, cx - width / 2 - 10, top, width + 20, lid, 12, "#e5a32c");
+  rect(svg, cx - 16, top, 32, lid, 0, "#fbd68a");
+  label(svg, "3", { x: cx, y: top + lid + (height - lid) / 2 + 38, size: 108, font: "sans", weight: 700, anchor: "middle", fill: colour.ink });
+}
+
+shield(SIDE, 160, 176, 208);
+box(SIDE, BASE.y + BASE.height - 156, 164, 156);
+
+window.render = () => {};
+window.timing = { still: 0 };
+</script>

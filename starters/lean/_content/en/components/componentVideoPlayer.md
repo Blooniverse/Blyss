@@ -15,6 +15,15 @@ labelSubtitles: Subtitles
 labelFullscreen: Full screen
 labelConsent: This video is on {host}. Its player sends your IP address to {host}, which may also set cookies.
 labelLoad: Load and play
+labelSpeed: Speed
+labelShuffle: Random order
+labelRepeatOff: "Repeat: off"
+labelRepeatAll: "Repeat: all"
+labelRepeatOne: "Repeat: this item"
+labelPictureInPicture: Picture in picture
+labelPlaylist: Playlist
+labelSettings: Settings
+labelMore: More controls
 ---
 
 - [Dawn](/assets/media/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) The sky turns from orange to blue [English](/assets/media/demo/dawn.en.vtt)

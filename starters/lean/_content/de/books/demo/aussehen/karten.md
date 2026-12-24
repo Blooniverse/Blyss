@@ -1,11 +1,11 @@
 ---
 title: Karten
-description: Kurze Texte nebeneinander in Hero und Overlay, jeder als Abschnitt einer einzigen Markdown-Datei geschrieben.
+description: Kurze Texte nebeneinander in einer Seite, einem Beitrag, einem Dokument, dem Hero oder dem Overlay, geschrieben als Raster aus Karten.
 order: 6
 translationKey: demo-look-cards
 ---
 
-*Karten* zeigen ein paar Kernpunkte auf einen Blick: kurze Texte nebeneinander unter einer gemeinsamen Überschrift, in so vielen Spalten, wie der Bildschirm Platz bietet. Sie schreiben sie als einfache Markdown-Abschnitte, Blyss ordnet sie an.
+*Karten* zeigen ein paar Kernpunkte auf einen Blick: kurze Texte nebeneinander unter einer gemeinsamen Überschrift, in so vielen Spalten, wie der Bildschirm Platz bietet. Sie schreiben sie als `{grid}` aus `{card}`-Blöcken in beliebigem Markdown, Blyss ordnet sie an.
 
 ## So sieht es aus
 
@@ -21,33 +21,36 @@ Karten unter ihrer Überschrift, jede so lang wie ihr Text.
 
 ## Der Code
 
-Die Karten des Overlays sind `_content/de/overlayCards.md`. Ihr `title` ist ihre Überschrift, und jede `####`-Überschrift beginnt eine Karte:
+Die Karten des Overlays stehen in `_content/de/overlay.md`, unter einer `###`-Überschrift. Ein `{grid}` enthält sie, seine Begrenzung länger als ihre, und das Argument jeder `{card}` ist ihr Titel:
 
 ```markdown
----
-title: Gut zu wissen
----
+### Gut zu wissen
 
-#### Auf den Seiten Ihrer Wahl
+::::{grid} 1 1 2 3
 
+:::{card} Auf den Seiten Ihrer Wahl
 Das Overlay wartet als Leiste am unteren Fensterrand. `overlay.showOn` in `blyss.config.js` schaltet es für jede Art von Seite ein oder aus: Seiten, Beiträge, Dokumente, Startseiten, Listen und "Nicht gefunden"-Seiten.
+:::
 
-#### Eigene Inhalte
+:::{card} Eigene Inhalte
+Die Datei `_content/de/overlay.md` enthält alles in ihrer Reihenfolge: den Schieberegler oben, diese Karten und jedes weitere Markdown, dazu jede Komponente mit ihren Einstellungen und ihrem Text. Der Hero der Startseiten hat eine eigene Datei, `hero.md`.
+:::
 
-Diese Karten stammen aus `_content/de/overlayCards.md`, die Komponenten darüber aus `_content/de/overlay.md`: Die Datei gibt jeder ihre Einstellungen und ihren Text und kann sie auch unter die Karten stellen. Der Hero der Startseiten hat eigene Dateien.
+:::{card} Oder eine Kopie des Heros
+Mit `synchroniseHeroOverlay: true` zeigt das Overlay den Inhalt von `hero.md` statt seines eigenen.
+:::
 
-#### Oder eine Kopie des Heros
-
-Mit `synchroniseHeroOverlay: true` zeigt das Overlay die Komponenten und die Karten des Heros statt seiner eigenen.
+::::
 ```
 
 ## So geht's
 
-1. Schreiben Sie die Karten des Heros in `_content/<Sprache>/heroCards.md` und die des Overlays in `overlayCards.md`.
-2. Beginnen Sie jede Karte mit einer `####`-Überschrift; innerhalb einer Karte sind `#####`- und `######`-Überschriften, Listen, Links und Hinweisboxen willkommen.
-3. Verzichten Sie in diesen Dateien auf `#`-, `##`- und `###`-Überschriften: Der Build hält an und sagt Ihnen, wo.
-4. Schalten Sie die Karten mit `hero.cards` und `overlay.cards` in `blyss.config.js` ein oder aus.
+1. Schreiben Sie ein `{grid}` mit einer `{card}` für jeden Kernpunkt: in `_content/<Sprache>/hero.md` oder `overlay.md` oder in einer beliebigen Seite, einem Beitrag oder einem Dokument.
+2. Geben Sie jeder Karte ihren Titel hinter `{card}`; innerhalb einer Karte sind Listen, Links und Hinweisboxen willkommen.
+3. Wählen Sie die Spalten mit den Zahlen hinter `{grid}`, vom schmalsten Raster bis zum breitesten, etwa `1 1 2 3`.
+4. Machen Sie eine ganze Karte mit `:link:` zum Link, und ergänzen Sie mit `:header:` und `:footer:` eine Zeile über oder unter ihrem Text.
 
 ## Mehr erfahren
 
-- [Hero und Overlay, mit den Karten](/de/books/blyss/vorlagen/#hero-und-overlay)
+- [Raster und Karten](/de/books/blyss/verfassen/markdown-wuerze/#raster-und-karten)
+- [Hero und Overlay](/de/books/blyss/vorlagen/#hero-und-overlay)
