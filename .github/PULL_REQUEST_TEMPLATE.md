@@ -1,6 +1,7 @@
 <!--
 Title: say what the PR does, e.g. "Add blyss init --starter and document own themes".
 Branch: feat/…, fix/…, docs/…, test/… or release/…
+Agent: open the description with the line that names you, as AGENTS.md asks.
 -->
 
 ## What and why

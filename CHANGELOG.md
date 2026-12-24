@@ -108,7 +108,8 @@
 - **npm scripts**: `blyss init`, the starter and the docs write every npm
   script with `run`, such as `npm run start`; `npm start` still works.
 - **Repository**: `AGENTS.md` replaces `.github/copilot-instructions.md` and
-  sets the rules for writing, validation, dependencies and release posts;
+  sets the rules for writing, validation, dependencies and release posts,
+  and asks agents to name themselves at the top of their texts on Github;
   release branches are named `release/<version>`; the workflows use v7 of
   the Github actions.
 - **Starter gallery**: the left and right arrow keys also browse the
