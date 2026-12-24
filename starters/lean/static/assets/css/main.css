@@ -631,9 +631,9 @@ body[data-kind="list"][data-align="centerLeft"] main > header { max-width: var(-
    hero, of the content after it and of the overlay leaves the space below it to their padding. */
 .component { margin: 0 0 1rem; }
 .hero-panel > :last-child, .hero-after > :last-child, #overlay > :last-child { margin-bottom: 0; }
-/* The grids of the hero, of the content after it and of the overlay have smaller type, and so their columns start at
-   narrower widths. */
-:where(.hero-panel, .hero-after, #overlay) .grid-container { font-size: .8rem; }
+/* The grids of the hero, of the content after it and of the overlay have smaller type, while the steps of their
+   columns stay in the type around them, as in a page: a phone held upright shows one column. */
+:where(.hero-panel, .hero-after, #overlay) .grid { font-size: .8rem; }
 
 /* layout.alignHero aligns the hero and the content after it, and layout.alignOverlay the overlay: "center" centers
    all of it, "centerExtra" all but its cards, which stay left-aligned with their titles, and "left" none of it. A
