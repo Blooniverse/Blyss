@@ -10,15 +10,14 @@ export { escapeHtml };
 
 // A value can be a function, which is called for each of its placeholders. file names a template of the website:
 // one of its placeholders that has no value, as a misspelt one, stops the build instead of leaving a gap in the
-// pages, with an error whose file is that template and not the page that was rendered with it; renamed tells the
-// name that such a placeholder has now, if it had another one. Without file, as for the template of a component,
-// whose values depend on its texts, such a placeholder is empty.
-export function applyTemplate(template, values, file, renamed = {}) {
+// pages, with an error whose file is that template and not the page that was rendered with it. Without file, as for
+// the template of a component, whose values depend on its texts, such a placeholder is empty.
+export function applyTemplate(template, values, file) {
   return template.replace(/{{([a-zA-Z][a-zA-Z0-9]*)}}/g, (placeholder, key) => {
     if (!Object.hasOwn(values, key)) {
       if (!file) return "";
       throw Object.assign(new BlyssError(`Cannot build with ${file}: there is no placeholder ${placeholder}.\n` +
-        (Object.hasOwn(renamed, key) ? `It is {{${renamed[key]}}} now: rename it.` : "Correct its name or remove it.")), { file });
+        "Correct its name or remove it."), { file });
     }
     const value = values[key];
     return (typeof value === "function" ? value() : value) ?? "";
@@ -53,12 +52,10 @@ export function renderRecentPosts(record, records) {
 
 const idsOf = html => [...html.matchAll(/\sid="([^"{}]+)"/g)].map(match => match[1]);
 
-// Like GitHub, gives each heading an id from its text, such as "getting-started", "getting-started-1" for the next of
-// that text and "section" for one without letters or digits; a heading with a label has that as its id. The ids of
-// the templates, such as "overlay", are taken, and so are the labels of the text and the ids of its HTML blocks
-// and components.
-function identifyHeadings(tokens, takenIds) {
-  for (const token of tokens) if (token.type === "html") idsOf(token.text).forEach(id => takenIds.add(id));
+// The headings of a doc, each with its depth, its text and its id: a heading with a label has that as its id, and any
+// other a marker in its place, \0<index>\0, as its id is known only once the whole page is rendered (see
+// identifyHeadings).
+function markHeadings(tokens) {
   const headings = [];
   for (const [index, token] of tokens.entries()) {
     if (token.type !== "heading") continue;
@@ -66,13 +63,31 @@ function identifyHeadings(tokens, takenIds) {
     // The numbers of footnotes are not part of the text of a heading.
     const text = html.replace(/<sup class="footnote-ref">.*?<\/sup>|<[^>]*>/g, "").trim();
     const slug = text.replace(/&#?\w+;/g, "").toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, "").replaceAll(" ", "-") || "section";
-    let id = token.label ?? slug;
-    for (let number = 1; token.label === undefined && takenIds.has(id); number++) id = `${slug}-${number}`;
-    takenIds.add(id);
+    const id = token.label ?? `\0${headings.length}\0`;
     tokens[index] = { type: "html", block: true, raw: token.raw, text: `<h${token.depth} id="${id}">${html}</h${token.depth}>\n` };
-    headings.push({ depth: token.depth, id, text });
+    headings.push({ depth: token.depth, id, slug: token.label === undefined ? slug : undefined, text });
   }
   return headings;
+}
+
+// Like GitHub, gives each heading of a doc without a label an id from its text, such as "getting-started",
+// "getting-started-1" for the next of that text and "section" for one without letters or digits, in place of its
+// marker in html, the whole page (see markHeadings). A page renders its text before its regions, its fragments and
+// its templates, so only then are all of its ids known, none of which a heading takes: those of its templates, such
+// as "overlay", of its labels, and of the HTML and the components of its text, its regions and its fragments.
+// takenIds holds those of the templates and the labels (see renderBody). A marker stands in the id of its heading
+// and in the link to it in the table of contents, and only there does it give way to the id.
+function identifyHeadings(html, headings, takenIds) {
+  if (!headings.length) return html;
+  const taken = new Set([...takenIds, ...idsOf(html).filter(id => !id.includes("\0"))]);
+  const ids = headings.map(({ id, slug }) => {
+    if (slug === undefined) return id;
+    let named = slug;
+    for (let number = 1; taken.has(named); number++) named = `${slug}-${number}`;
+    taken.add(named);
+    return named;
+  });
+  return html.replace(/(?<=\sid="|\shref="#)\0(\d+)\0(?=")/g, (marker, index) => ids[index] ?? marker);
 }
 
 // The table of contents of a doc links to its ## headings, each with the ### headings that follow it.
@@ -105,8 +120,8 @@ export function componentOf(token, languages) {
 // A paragraph that consists of {{recentPosts}} alone lists the newest posts of the page's language, and a block
 // that shows a component is replaced by it (see componentOf above). Other code and running text keep a placeholder
 // as it is written; former tells what to write instead of a name that no longer shows a component. takenIds are
-// the ids of the templates, which no label of the text can be. In a doc, the headings get ids (see
-// identifyHeadings), which are returned with the headings.
+// the ids of the templates, which no label of the text can be. In a doc, the headings are returned too, each with
+// its id or a marker in its place until the whole page is rendered (see markHeadings).
 async function renderBody(record, file, records, components, languages, former, takenIds, isBook) {
   if (record.type === "list") return { html: record.html, headings: [], contributions: [] };
   const { tokens, ids, contributions } = lexDocument(record.markdown, file, record.languageConfig.labels);
@@ -126,7 +141,7 @@ async function renderBody(record, file, records, components, languages, former, 
       throw new BlyssError(`Cannot build ${file}: ${former(name)}.`);
     }
   }
-  const headings = isBook ? identifyHeadings(tokens, takenIds) : [];
+  const headings = isBook ? markHeadings(tokens) : [];
   return { html: renderTokens(tokens), headings, contributions };
 }
 
@@ -213,7 +228,7 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   }, templateFile(inner));
   const pageTitle = title === site.name ? title : `${title} | ${site.name}`;
 
-  // The components and the fragments of the language, such as {{heroCardsTitle}}, cannot replace the labels or the
+  // The components and the fragments of the language, such as {{footerTitle}}, cannot replace the labels or the
   // placeholders below.
   const values = {
     ...components,
@@ -242,16 +257,20 @@ export async function renderRecord({ record, file, templates, templateFile = nam
     content
   };
   // {{hero}} and {{overlay}} show the regions of the page, each rendered by its template, which has the placeholders
-  // above and {{components}}, {{componentsBelow}}, {{cardsTitle}} and {{cards}}; the last two used to be
-  // {{textsTitle}} and {{texts}}. A region that the page lacks is empty. Each component of a region is shown with
-  // the values that the region has prepared for it, if any.
-  const show = ({ name, values: own }) => components[name](own);
-  const regionValues = Object.entries(shown).map(([name, region]) => [name, region ? () => applyTemplate(region.template, {
-    ...values,
-    components: () => region.above.map(show).join(""),
-    componentsBelow: () => region.below.map(show).join(""),
-    cardsTitle: region.cardsTitle,
-    cards: region.cards
-  }, templateFile(name), { textsTitle: "cardsTitle", texts: "cards" }) : ""]);
-  return applyTemplate(templates.document, { ...values, ...Object.fromEntries(regionValues) }, templateFile("document"));
+  // above, but with {{content}} for the text of the region (see regions.js), whose components count their ids with
+  // those of the page. A region that the page lacks is empty. A template without {{content}} would show nothing of
+  // the text: it stops the build, but only after applyTemplate, which names a misspelt {{content}} first.
+  const regionValues = Object.entries(shown).map(([name, region]) => [name, region ? () => {
+    const html = applyTemplate(region.template, {
+      ...values,
+      content: () => renderTokens(region.tokensFor(components))
+    }, templateFile(name));
+    if (!region.template.includes("{{content}}")) {
+      throw Object.assign(new BlyssError(`Cannot build with ${templateFile(name)}: it lacks {{content}}, so the ${name} would ` +
+        `show nothing of ${region.source}.md.\nAdd {{content}} where the ${name} should show that file.`), { file: templateFile(name) });
+    }
+    return html;
+  } : ""]);
+  const html = applyTemplate(templates.document, { ...values, ...Object.fromEntries(regionValues) }, templateFile("document"));
+  return identifyHeadings(html, body.headings, takenIds);
 }

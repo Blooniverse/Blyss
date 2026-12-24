@@ -1,6 +1,6 @@
 ---
 title: Der Hero
-description: Ein Schaufenster unter dem Inhalt der Startseite, mit Komponenten und Karten Ihrer Wahl.
+description: Ein Schaufenster unter dem Inhalt der Startseite, mit Text, Karten und Komponenten Ihrer Wahl.
 order: 4
 translationKey: demo-look-hero
 ---
@@ -9,7 +9,7 @@ Der *Hero* ist das Schaufenster Ihrer Startseite: Unter ihrem Text zeigt er, was
 
 ## So sieht es aus
 
-Der Hero gehört allein zur Startseite. Öffnen Sie die [Startseite](/de/) und scrollen Sie nach unten: Auf den Text folgt der Hero "Warum Blyss" mit drei Karten.
+Der Hero gehört allein zur Startseite. Öffnen Sie die [Startseite](/de/) und scrollen Sie nach unten: Auf den Text folgt der Hero mit den drei Karten "Warum Blyss". Darunter steht "Jetzt starten", der Inhalt nach dem Hero.
 
 ```{figure} /assets/img/demo/look/hero.svg
 :alt: Skizze einer Startseite: oben Titel und Text, darunter der Hero in einem getönten Feld mit Überschrift, einer Komponente und drei Karten
@@ -21,13 +21,12 @@ Die Startseite mit ihrem Hero unter dem Text.
 
 ## Der Code
 
-Der Hero hat in jeder Sprache zwei Dateien. `_content/de/hero.md` enthält seine Komponenten, jede in einem Block mit eigenen Einstellungen und eigenem Text, hier ein Schieberegler über den Karten:
+`_content/de/hero.md` enthält den ganzen Hero in seiner Reihenfolge: Markdown wie in einer Seite, mit Text, [Karten](/de/books/demo/aussehen/karten/) und Komponenten, jede Komponente in einem Block mit eigenen Einstellungen und eigenem Text. Hier ein Schieberegler über zwei Karten:
 
 ````markdown
 ```{{componentSlider}}
 ---
 title: Unser erstes Jahr
-regionPosition: above
 start: 1
 end: 12
 steps:
@@ -41,22 +40,29 @@ steps:
 
 Gehen Sie unsere ersten zwölf Monate durch.
 ```
+
+### Warum wir
+
+::::{grid} 1 1 2
+
+:::{card} Gleich nebenan
+Unser Laden ist um die Ecke.
+:::
+
+:::{card} Lange geöffnet
+Bis zehn Uhr, jeden Tag.
+:::
+
+::::
 ````
-
-`_content/de/heroCards.md` enthält seine [Karten](/de/books/demo/aussehen/karten/), und `blyss.config.js` schaltet sie ein:
-
-```js
-hero: {
-  cards: true
-},
-```
 
 ## So geht's
 
-1. Tragen Sie die Komponenten des Heros in `_content/<Sprache>/hero.md` ein, jede in einem Block; die Datei des Starters enthält alle, in Kommentaren verborgen und bereit zum Einblenden.
-2. Stellen Sie eine Komponente mit `regionPosition: below` unter die Karten.
-3. Schreiben Sie die Karten in `_content/<Sprache>/heroCards.md` und schalten Sie sie mit `hero.cards` ein oder aus.
-4. Bleibt beides leer, hat die Startseite keinen Hero.
+1. Schreiben Sie den Hero in `_content/<Sprache>/hero.md`: Text, Karten und Komponenten, in der Reihenfolge, in der er sie zeigen soll.
+2. Fügen Sie eine Komponente als Block ein; die Datei des Starters enthält alle, in Kommentaren verborgen und bereit zum Einblenden.
+3. Verschieben Sie eine Komponente über oder unter die Karten, indem Sie ihren Block verschieben.
+4. Bleibt die Datei leer oder fehlt sie, hat die Startseite dieser Sprache keinen Hero.
+5. Schreiben Sie `_content/<Sprache>/heroAfter.md`, um unter dem Hero mehr zu zeigen, wie "Jetzt starten": seinen Titel als Überschrift, dann seinen Text.
 
 ## Mehr erfahren
 

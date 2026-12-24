@@ -21,9 +21,22 @@
   that `hosting` writes take no such rule: add it to the configuration of
   the server, or remove the host from `hosting` and keep a file of your own
   in `static/`.
-- **Cards**: a `#`, `##` or `###` heading in `heroCards.md` or
-  `overlayCards.md`, also in a quotation or a list of a card, stops the
-  build. Write `####` to start a card and `#####` for a heading within one.
+- **Hero and overlay**: `_content/<language>/hero.md` and `overlay.md` hold
+  all that their region shows, in the order of the file: text, a `{grid}`
+  of `{card}`s and components, as in a page. `heroCards.md`,
+  `overlayCards.md`, `hero.cards`, `overlay.cards` and `regionPosition` are
+  gone, and the template of a region shows the file with `{{content}}`; the
+  build tells what to change. To update a website, move the cards of
+  `heroCards.md` into `hero.md`, their title as a `###` heading, then a
+  `{grid}` with a `{card}` for each `####` heading, delete the file, and do
+  the same for the overlay. Remove the section `hero` and `overlay.cards`
+  from `blyss.config.js`, move each block with `regionPosition` to its place
+  and remove the setting, and replace `{{components}}`, `{{cardsTitle}}`,
+  `{{cards}}` and `{{componentsBelow}}` in `templates/hero.html` and
+  `templates/overlay.html` with one `{{content}}`. Then copy the rules of
+  `:where(.hero-panel, .hero-after, #overlay)` and of the alignments of the
+  hero and the overlay from the starter's `main.css`, in place of those of
+  `.region-cards`.
 - **Components**: `components/shared/` holds the browser files that several
   components share, so a component named `shared` stops the build. Rename
   it.
@@ -81,6 +94,15 @@
   commands as a code block.
 - **Polling**: `blyss serve --watch --poll`, or `BLYSS_POLL=1`, rebuilds in
   a container whose host saves changes that no watcher in it is told of.
+- **Grids and cards**: the Myst directives `{grid}` and `{card}` lay out
+  boxes with a title and a text in columns, as in `::::{grid} 1 1 3` around
+  `:::{card} Title` blocks; the numbers follow the width of the grid, and
+  `:link:` makes a whole card a link to a URL; a `:link-type:` other than
+  `url` stops the build. To style them, copy the starter's rules from
+  `.grid-container` to `.card-link` of `main.css`.
+- **Components in fragments**: a fragment, such as `footer.md`, shows
+  components as a page does, and a line `<!--` and the next line that ends
+  in `-->` hide what stands between them, as in `hero.md`.
 
 ### Changes
 
@@ -93,6 +115,13 @@
   footer behind the bar of the overlay, a brush stroke behind headings,
   quieter underlines of links, centred code blocks in centred text and
   spaced thematic breaks.
+- **Content after the hero**: the starter's `templates/hero.html` shows
+  `_content/<language>/heroAfter.md` below the hero: its title as a heading,
+  then three cards that link to the installation, Github and npm; a
+  language without the file shows nothing there. To add content after the
+  hero to a website, copy the `<section>` of `hero.html` and the rules that
+  name `.hero-after` in `main.css`, then write `heroAfter.md`, whose `title`
+  becomes the heading.
 - **Archive and tags**: the lists show their posts as cards, beside an index
   by year, and load older ones while scrolling; the tag index is a tag cloud
   weighted by posts. To update a website, add the labels `readMore`,
@@ -129,9 +158,20 @@
 - **Output written into during a build**: a build no longer fails with
   `ENOTEMPTY` when another program writes into `public/` meanwhile. Add
   `.blyss.deleting/` to the `.gitignore` of an existing website.
-- **Comments in regions**: text between two HTML comments on one line stops
-  the build instead of counting as a comment, and many comments on a line no
-  longer make it hang.
+- **Comments in regions**: text between two HTML comments on one line no
+  longer counts as a comment, and many comments on a line no longer make the
+  build hang. A comment that a line `<!--` opens ends at the next line that
+  ends in `-->`, such as `note -->`, and one without an end stops the build,
+  rather than hiding the rest of the file. The blocks around a comment stay
+  apart, as in a page, so that two components with only a comment between
+  them both show.
+- **Links without a text**: a link to a label shows the name of its element
+  without the links of HTML in it, such as the credit
+  `<a href="…">Jane</a>` in a caption, as it did without those of Markdown:
+  a link within a link is no valid HTML.
+- **Heading ids**: a heading of a doc no longer takes the id of a component
+  that a template, a region or a fragment shows on its page, such as
+  `gallery-1`: the heading "Gallery 1" then gets `gallery-1-1`.
 - **Suggested commands**: `blyss check` suggests `--slug index` or
   `--slug 404` where needed and quotes a `translationKey` for every shell;
   `blyss new doc` refuses a doc whose book lacks its start page in that

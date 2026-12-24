@@ -14,6 +14,7 @@ The terms of the website in each of its languages. Add a column for each further
 | turn | Wechsel | One `{contribution}` of a human or an agent |
 | brief | Briefing | A task for an agent in `_authoring/briefs/` |
 | tag | Schlagwort | A `tags` entry of a post |
+| directive | Direktive | A block that names its kind in braces, such as `{figure}`, `{card}` or `{contribution}` |
 | callout | Hinweisbox | `{note}`, `{tip}` and the other kinds |
 | figure | Abbildung | `{figure}` |
 | formula | Formel | LaTeX in `$…$` or `$$…$$` |
@@ -23,6 +24,10 @@ The terms of the website in each of its languages. Add a column for each further
 | playlist | Wiedergabeliste | The list of what a player plays, in its block |
 | item | Element | One entry of a playlist |
 | subtitles | Untertitel | A Webvtt file (`.vtt`) with the spoken text of an item |
-| card | Karte | A card of `heroCards.md` or `overlayCards.md` |
+| card | Karte | `{card}`, a box with a title and a text, which a `{grid}` sets in columns |
+| grid | Raster | `{grid}`, which sets cards in columns |
+| fragment | Fragment | A Markdown file directly in `_content/<language>/`, such as `footer.md`, which a template shows |
+| region | Bereich | The hero or the overlay, whose file is `hero.md` or `overlay.md` |
+| content after the hero | Inhalt nach dem Hero | `heroAfter.md`, which the starter's `hero.html` shows below the hero |
 | language switcher | Sprachwechsler | The language menu of the top bar |
 | live preview | Live-Vorschau | `npm run dev` |

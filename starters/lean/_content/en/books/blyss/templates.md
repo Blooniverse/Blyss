@@ -103,28 +103,26 @@ Formulas use the local Temml stylesheet and font in `static/assets/temml/`, with
 
 In the starter, the footer, `footer.md`, ends every page. It is flat, starts on the left whatever `alignHome` and `alignOther` say, and is not sticky. It ends in a strip as tall as the overlay's bar, which lies behind it at the end of the page. A flat `footer.md` fills that strip: a single paragraph without a heading, or sections of a `####` heading and one paragraph each, such as the starter's, each heading before its paragraph. Short, they make one line, so that the whole footer lies behind the bar; longer, they wrap, each section in its column. A longer footer rises above it in the overlay's tint. While the footer comes into view, the bar fades into it and leaves only its button, and the links of the footer stay clickable through the bar.
 
-`_content/<language>/hero.md` and `overlay.md` show the [components of a region](/en/books/blyss/components/#components-of-the-hero-and-the-overlay), above or below its cards. The `hero`, `overlay` and `synchroniseHeroOverlay` comments in `blyss.config.js` explain the switches of the cards, the page kinds and the synchronisation. Beyond them:
+`_content/<language>/hero.md` and `overlay.md` hold all that the two regions show, in the order of the file. They hold Markdown as a page does: text, [directives](/en/books/blyss/authoring/markdown-spice/#directives) such as a [grid of cards](/en/books/blyss/authoring/markdown-spice/#grids-and-cards), and [components](/en/books/blyss/components/#components-of-the-hero-and-the-overlay). The `overlay` and `synchroniseHeroOverlay` comments in `blyss.config.js` explain the page kinds and the synchronisation. Beyond them:
 
-- A region without a component and without cards is omitted.
+- A region is omitted in a language that lacks its file, or whose file shows nothing, such as one that holds only comments.
 - `overlay.showOn` applies to page kinds, not individual pages; an unnamed kind is enabled.
 - Layout settings still apply separately when the regions are synchronised.
+- The headings of a region get no anchors, so they never clash with those of the page.
 
-Region templates can use these placeholders:
+A region template shows its file with `{{content}}`, and can use the document placeholders other than `{{hero}}` and `{{overlay}}`. A template without `{{content}}` stops the build if a page shows its region.
 
-- `{{components}}`: the components above the cards of the region.
-- `{{componentsBelow}}`: the components below them; a template without the placeholder of a place that a file uses stops the build.
-- `{{cardsTitle}}` and `{{cards}}`: the heading and the cards of the region.
-- The document placeholders other than the two region placeholders.
+The starter's files open each part of a region with a `###` heading, which shows as a label, such as "Why Blyss" above the hero's grid of cards. The grids of a region have smaller type, and `centerExtra` in `alignHero` and `alignOverlay` keeps the texts of their cards left-aligned.
 
-The *cards* of the regions are the texts of `_content/<language>/heroCards.md` and `overlayCards.md`:
+The starter's `hero.html` ends with the *content after the hero*, a section below the hero that shows the fragment `_content/<language>/heroAfter.md`: its title as the heading, `{{heroAfterTitle}}`, and its content below it, `{{heroAfterContent}}`, with directives and components as in the hero. In the starter, it shows "Start now" with three cards that are links. It shows only with the hero, on the home pages; in a language without the file, `main.css` hides the section, and without a title, its heading. Once no language has the file, remove the section from `hero.html` too: the build stops at its placeholders. It takes the padding and the alignment of the hero, but not its tint.
 
-- The file's title is the cards' heading.
-- Each `####` heading starts a card ending at the next `####` heading. Existing sites using `###` must change those headings to `####`.
-- A card can have `#####` and `######` headings of its own; a `#`, `##` or `###` heading stops the build, also in a quotation or a list.
-- Only whitespace and comments may precede the first heading.
-- The text of a component does not belong here but in its [block](/en/books/blyss/components/#components-of-the-hero-and-the-overlay) in `hero.md` or `overlay.md`.
+Websites made with 1.0.0 kept the *cards* of a region in `_content/<language>/heroCards.md` and `overlayCards.md`, switched them with `hero.cards` and `overlay.cards`, and showed the parts of a region with `{{components}}`, `{{cardsTitle}}`, `{{cards}}` and `{{componentsBelow}}`. Earlier websites called the cards texts. The build stops at each of these names and tells what to write instead:
 
-Earlier websites called the cards texts. The build stops at each of the old names and tells the new one: `heroTexts.md` and `overlayTexts.md`, `hero.texts` and `overlay.texts`, and `{{textsTitle}}` and `{{texts}}` in the region templates.
+1. Move the cards into `hero.md` or `overlay.md`: the title of the file as a `###` heading, then a `{grid}` with a `{card}` for each `####` heading, which becomes its title. Then delete the file.
+2. Remove the section `hero` and `overlay.cards` from `blyss.config.js`.
+3. In region templates of your own, replace the old placeholders with one `{{content}}`.
+4. Move each block with `regionPosition` to where the region should show it, and remove the setting.
+5. Copy the rules of `:where(.hero-panel, .hero-after, #overlay)` and of the alignments of the hero and the overlay from the starter's `main.css`, in place of those of `.region-cards`.
 
 On screens at least 1024 by 640 pixels, the hero can slide over and fade the page as it scrolls. It is static:
 
@@ -132,5 +130,3 @@ On screens at least 1024 by 640 pixels, the hero can slide over and fade the pag
 - on smaller screens;
 - with reduced motion;
 - without scroll-driven animation support.
-
-Region titles are H3s; the headings of their cards are H4s.

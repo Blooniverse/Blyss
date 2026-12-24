@@ -1,22 +1,20 @@
 <!--
-Die Komponenten des Overlays, in der Reihenfolge dieser Datei; templates/overlay.html zeigt sie über oder unter den
-Karten aus overlayCards.md.
+Das Overlay: templates/overlay.html zeigt diese Datei so, wie sie steht, in ihrer Reihenfolge. Sie enthält Markdown
+wie eine Seite: Text, Direktiven wie das {grid} aus {card}s unten und Komponenten.
 
 Ein Codeblock zeigt die Komponente, die seine erste Zeile nennt:
 - Ihre Einstellungen sind die Zeilen zwischen seinen beiden ---, die blyss.config.js erklärt. Fehlt eine
-  Einstellung, wie die Bibliotheken der Diagramme, gilt die von components.<name> dort. regionPosition stellt die
-  Komponente über die Karten (above) oder unter sie (below).
+  Einstellung, wie die Bibliotheken der Diagramme, gilt die von components.<name> dort.
 - Ihr Text gehört nur zum Overlay: title unter den Einstellungen und der Text unter dem zweiten ---, wie beim
   Schieberegler und bei der Blume. Ein Block ohne beides, wie der der Galerie, zeigt Titel und Text aus
   components/<name>.md neben dieser Datei. Der Text eines Diagramms ist sein Code.
-- Ein Kommentar wie dieser blendet eine Komponente aus: Entfernen Sie die Zeile über und die Zeile unter einem
-  Block, um ihn zu zeigen.
+- Ein Kommentar wie dieser blendet aus, was er enthält, etwa die Komponenten unten: Entfernen Sie die Zeile über
+  und die Zeile unter einem Block, um ihn zu zeigen.
 -->
 
 ```{{componentSlider}}
 ---
 title: Schieberegler im Overlay
-regionPosition: above
 start: 1
 end: 10000
 steps:
@@ -35,10 +33,27 @@ steps:
 Dieser Titel und dieser Text gehören nur zum Overlay: Sie stehen im Block des Schiebereglers in `_content/de/overlay.md`.
 ```
 
+### Gut zu wissen
+
+::::{grid} 1 1 2 3
+
+:::{card} Auf den Seiten Ihrer Wahl
+Das Overlay wartet als Leiste am unteren Fensterrand. `overlay.showOn` in `blyss.config.js` schaltet es für jede Art von Seite ein oder aus: Seiten, Beiträge, Dokumente, Startseiten, Listen und "Nicht gefunden"-Seiten.
+:::
+
+:::{card} Eigene Inhalte
+Die Datei `_content/de/overlay.md` enthält alles in ihrer Reihenfolge: den Schieberegler oben, diese Karten und jedes weitere Markdown, dazu jede Komponente mit ihren Einstellungen und ihrem Text. Der Hero der Startseiten hat eine eigene Datei, `hero.md`.
+:::
+
+:::{card} Oder eine Kopie des Heros
+Mit `synchroniseHeroOverlay: true` zeigt das Overlay den Inhalt von `hero.md` statt seines eigenen.
+:::
+
+::::
+
 <!--
 ```{{componentGallery}}
 ---
-regionPosition: above
 heightOverall: 8rem
 heightCenter: 140%
 heightExpanded: 70%
@@ -53,7 +68,6 @@ fontSizeText: 80%
 ```{{componentFlower}}
 ---
 title: Blume im Overlay
-regionPosition: above
 petals: 4
 colourSystem: triadic
 colourBaseHue: 202
@@ -85,7 +99,6 @@ Ein Block ohne Text zeigt den Text aus `_content/de/components/componentFlower.m
 <!--
 ```{{componentLiveDemo}}
 ---
-regionPosition: above
 rows: 7
 themeMermaid: dark
 ---
@@ -95,7 +108,6 @@ themeMermaid: dark
 <!--
 ```{{componentMermaid}}
 ---
-regionPosition: above
 theme: neutral
 ---
 flowchart LR
@@ -109,7 +121,6 @@ flowchart LR
 <!--
 ```{{componentFlowchart}}
 ---
-regionPosition: above
 lineWidth: 2
 ---
 start=>start: Start
@@ -127,7 +138,6 @@ check(no)->fix->write
 <!--
 ```{{componentVegaLite}}
 ---
-regionPosition: above
 renderer: svg
 ---
 {
@@ -154,7 +164,6 @@ renderer: svg
 <!--
 ```{{componentVideoPlayer}}
 ---
-regionPosition: above
 mode: modal
 width: 48rem
 aspectRatio: 21/9
@@ -167,7 +176,6 @@ autoplayNext: true
 <!--
 ```{{componentAudioPlayer}}
 ---
-regionPosition: above
 mode: inline
 width: 24rem
 repeat: one
@@ -179,7 +187,6 @@ autoplayNext: false
 <!--
 ```{{componentMediaPlayer}}
 ---
-regionPosition: above
 mode: inline
 height: 16rem
 aspectRatio: 16/9

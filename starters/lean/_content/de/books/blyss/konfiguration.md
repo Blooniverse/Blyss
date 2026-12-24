@@ -68,7 +68,7 @@ Zwei weitere Einstellungen betreffen die Sprachen:
 
 1. Ergänzen Sie etwa `fr` in `site.languages`, mit `label`, `locale`, `description` und allen übersetzten `labels`.
 2. Ergänzen Sie französische Beschreibungen in jedem Schritt von `components.componentSlider.steps`.
-3. Legen Sie `_content/fr/` nach dem Vorbild von `_content/en/` an: `pages/index.md`, `pages/about.md`, `pages/privacy.md`, `pages/404.md`, `hero.md`, `overlay.md`, `heroCards.md`, `overlayCards.md`, die benötigten Texte unter `components/`, die `index.md` jedes Buchs wie `books/blyss/index.md`, Dokumente und Beiträge. Gleiche `translationKey`-Werte verknüpfen Übersetzungen.
+3. Legen Sie `_content/fr/` nach dem Vorbild von `_content/en/` an: `pages/index.md`, `pages/about.md`, `pages/privacy.md`, `pages/404.md`, `hero.md`, `overlay.md`, `footer.md`, die benötigten Texte unter `components/`, die `index.md` jedes Buchs wie `books/blyss/index.md`, Dokumente und Beiträge. Gleiche `translationKey`-Werte verknüpfen Übersetzungen.
 4. Erstellen Sie die Website mit `npm run build` und prüfen Sie die Sprachlinks.
 
 Zum Entfernen einer Sprache löschen Sie ihren Eintrag, ihr Inhaltsverzeichnis und ihre Slider-Beschreibungen. Ändern Sie gegebenenfalls `defaultLanguage`; bei nur einer Sprache können Sie den Sprachwechsler ausblenden. Die Dateien der Hosts in [`hosting`](/de/books/blyss/bereitstellung/#dateien-der-hosts) folgen ihr von selbst; bei einer neuen Standardsprache passen Sie nur die Weiterleitung im Deployment-Workflow an.

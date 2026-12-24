@@ -27,7 +27,7 @@ It ships with a versatile and dependency-free Node.js server.
     - **Multimedia player**: Video, audio, graphics & texts in 1 playlist — local & remote files, streams, Youtube.
     - **Formulae**: LaTeX in Markdown to MathML in HTML — via [Temml.org](https://temml.org/).
     - **Code highlighting**: Supports nearly 200 languages — via [Highlight.js](https://highlightjs.org/).
-    - **Callouts & figures**: Admonitions, images and figures as [Myst](https://mystmd.org/) directives, plus Github alerts.
+    - **Callouts, figures & cards**: Admonitions, images, figures, grids and cards as [Myst](https://mystmd.org/) directives, plus Github alerts.
     - **Task lists**: `- [x]` and `- [ ]` as checkboxes.
     - **Labels, numbers & references**: Numbered figures & formulae, plus refs that fill in their own text.
     - **Footnotes**: `[^footnote]`

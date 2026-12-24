@@ -1,23 +1,65 @@
 <!--
-Die Komponenten des Heros der Startseiten, in der Reihenfolge dieser Datei; templates/hero.html zeigt sie über
-oder unter den Karten aus heroCards.md.
+Der Hero der Startseiten: templates/hero.html zeigt diese Datei so, wie sie steht, in ihrer Reihenfolge. Sie enthält
+Markdown wie eine Seite: Text, Direktiven wie das {grid} aus {card}s unten und Komponenten.
 
 Ein Codeblock zeigt die Komponente, die seine erste Zeile nennt:
 - Ihre Einstellungen sind die Zeilen zwischen seinen beiden ---, die blyss.config.js erklärt. Fehlt eine
-  Einstellung, wie die Bibliotheken der Diagramme, gilt die von components.<name> dort. regionPosition stellt die
-  Komponente über die Karten (above) oder unter sie (below).
+  Einstellung, wie die Bibliotheken der Diagramme, gilt die von components.<name> dort.
 - Ihr Text gehört nur zum Hero: title unter den Einstellungen und der Text unter dem zweiten ---, wie beim
   Schieberegler und bei der Blume. Ein Block ohne beides, wie der der Galerie, zeigt Titel und Text aus
   components/<name>.md neben dieser Datei. Der Text eines Diagramms ist sein Code.
-- Ein Kommentar wie dieser blendet eine Komponente aus: Entfernen Sie die Zeile über und die Zeile unter einem
-  Block, um ihn zu zeigen.
+- Ein Kommentar wie dieser blendet aus, was er enthält, etwa die Komponenten unten: Entfernen Sie die Zeile über
+  und die Zeile unter einem Block, um ihn zu zeigen.
 -->
+
+### Warum Blyss
+
+::::{grid} 1 1 2 3
+
+:::{card} Markdown++
+- **Datenvisualisierung**: Umfangreiche Diagramme – mit [Flowchart.js](https://flowchart.js.org/), [Mermaid](https://mermaid.js.org/) und sogar [Vega-Lite](https://vega.github.io/vega-lite/).
+- **Multimedia-Player**: Video, Audio, Graphiken und Texte in einer Playlist – lokale und entfernte Dateien, HLS- und DASH-Streams, Youtube und Vimeo. Auf der Seite oder in einem Overlay.
+- **Formeln**: LaTeX in Markdown wird zu MathML in HTML – mit [Temml.org](https://temml.org/).
+- **Syntaxhervorhebung**: Unterstützt fast 200 Sprachen – mit [Highlight.js](https://highlightjs.org/).
+- **Hinweise und Abbildungen**: Hinweise, Bilder und Abbildungen als [Myst](https://mystmd.org/)-Direktiven sowie Github Alerts.
+- **Aufgabenlisten**: `- [x]` und `- [ ]` als Checkboxen.
+- **Labels, Nummern und Referenzen**: Nummerierte Abbildungen und Formeln sowie Referenzen, die ihren Text selbst ergänzen.
+- **Fußnoten**: `[^footnote]`
+- **Kompatibilität**: [Marktext.me](https://marktext.me), [Obsidian.md](https://obsidian.md) usw.
+:::
+
+:::{card} Inhalte
+- **3 Inhaltstypen**: Dokument, Seite, Beitrag.
+    - Beliebig viele Bücher, jedes mit eigener Navigation.
+    - `draft: true` im Front Matter.
+    - Inhalte im Browser bearbeiten mit [Decap CMS](https://decapcms.org/) oder [Tina](https://tina.io/).
+- **KI-Co-Authoring**: Wechsel von Mensch und Agent als zugeschriebene, datierte `{contribution}`-Blöcke.
+- **Kombinierbar**: Markdown-Komponenten und ihre Fragmente lassen sich überall verwenden.
+- **Gestaltbar**: Blyss bringt einen schlanken Starter mit.
+- **Konfigurierbar**: Über blyss.config.js und das Markdown der Komponenten.
+- **Mehrsprachig**: EN/DE sind die Voreinstellung und lassen sich erweitern.
+- **AIO & SEO**: Semantischer RDF-Graph (Resource Description Framework) als JSON-LD, dazu eine klassische sitemap.xml.
+- **RSS-Feeds**: RSS-XML-Feeds der Beiträge jeder Sprache und der Dokumente jedes Buchs.
+:::
+
+:::{card} Lokale Kontrolle und Sicherheit
+> [!IMPORTANT]
+> - **Local-first**: Volle Kontrolle für alle, die entwickeln und schreiben. Ideal für Git-basierte Workflows.
+> - **Cybersicherheit**:
+>     - 0 (NULL) Abhängigkeiten im Node.js-Server!
+>     - 3 (DREI) Abhängigkeiten in der Build-Engine: `highlight.js`, `marked`, `temml` (und keine weiteren Abhängigkeiten)!
+- **Bibliotheks-API**: `import { build, check, createContent } from "blyss-ssg"`.
+- **Server**: Live-Vorschau und Checks.
+    - Änderungen werden live im Browser nachgeführt – automatisch.
+    - Inhaltsprüfung (samt Entwürfen) – mit JSON-Berichten für Agenten und Skripte.
+:::
+
+::::
 
 <!--
 ```{{componentSlider}}
 ---
 title: Schieberegler im Hero
-regionPosition: above
 start: 1
 end: 10000
 steps:
@@ -40,7 +82,6 @@ Dieser Titel und dieser Text gehören nur zum Hero: Sie stehen im Block des Schi
 <!--
 ```{{componentGallery}}
 ---
-regionPosition: above
 heightOverall: 8rem
 heightCenter: 140%
 heightExpanded: 70%
@@ -55,7 +96,6 @@ fontSizeText: 80%
 ```{{componentFlower}}
 ---
 title: Blume im Hero
-regionPosition: above
 petals: 4
 colourSystem: triadic
 colourBaseHue: 202
@@ -87,7 +127,6 @@ Ein Block ohne Text zeigt den Text aus `_content/de/components/componentFlower.m
 <!--
 ```{{componentLiveDemo}}
 ---
-regionPosition: above
 rows: 7
 themeMermaid: dark
 ---
@@ -97,7 +136,6 @@ themeMermaid: dark
 <!--
 ```{{componentMermaid}}
 ---
-regionPosition: above
 theme: neutral
 ---
 flowchart LR
@@ -111,7 +149,6 @@ flowchart LR
 <!--
 ```{{componentFlowchart}}
 ---
-regionPosition: above
 lineWidth: 2
 ---
 start=>start: Start
@@ -129,7 +166,6 @@ check(no)->fix->write
 <!--
 ```{{componentVegaLite}}
 ---
-regionPosition: above
 renderer: svg
 ---
 {
@@ -156,7 +192,6 @@ renderer: svg
 <!--
 ```{{componentVideoPlayer}}
 ---
-regionPosition: above
 mode: modal
 width: 48rem
 aspectRatio: 21/9
@@ -169,7 +204,6 @@ autoplayNext: true
 <!--
 ```{{componentAudioPlayer}}
 ---
-regionPosition: above
 mode: inline
 width: 24rem
 repeat: one
@@ -181,7 +215,6 @@ autoplayNext: false
 <!--
 ```{{componentMediaPlayer}}
 ---
-regionPosition: above
 mode: inline
 height: 16rem
 aspectRatio: 16/9

@@ -29,7 +29,6 @@ The slider in the panel is a block in `_content/en/overlay.md`, with its own tit
 ```{{componentSlider}}
 ---
 title: Slider in the overlay
-regionPosition: above
 start: 1
 end: 10000
 steps:
@@ -49,6 +48,8 @@ This title and this text are the overlay's own: they stand in the block of the s
 ```
 ````
 
+Below it, the file goes on with the [cards](/en/books/demo/look-and-feel/cards/) "Good to know".
+
 `blyss.config.js` chooses the kinds of pages that show it:
 
 ```js
@@ -60,18 +61,16 @@ overlay: {
     home: false,
     list: true,
     "not-found": true
-  },
-  cards: true
+  }
 },
 synchroniseHeroOverlay: false,
 ```
 
 ## How to
 
-1. Put the components of the overlay in `_content/<language>/overlay.md`, and its cards in `overlayCards.md`.
-2. Switch the cards on or off with `overlay.cards`.
-3. Choose the kinds of pages in `overlay.showOn`: pages, posts, docs, home pages, lists and not-found pages.
-4. Set `synchroniseHeroOverlay: true` to show the components and the cards of the hero in the overlay instead.
+1. Write the overlay in `_content/<language>/overlay.md`: text, cards and components, in the order it should show them.
+2. Choose the kinds of pages in `overlay.showOn`: pages, posts, docs, home pages, lists and not-found pages.
+3. Set `synchroniseHeroOverlay: true` to show the content of the hero in the overlay instead.
 
 ## Learn more
 

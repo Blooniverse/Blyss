@@ -7,7 +7,7 @@ This website is built with [Blyss](https://github.com/Blooniverse/Blyss), a stat
 | Path | Holds | You may |
 | --- | --- | --- |
 | `_content/<language>/pages/`, `posts/` and `books/<book>/` | Pages, posts and docs, one Markdown file each | Write |
-| `_content/<language>/*.md`, `components/` | Fragments of the templates, such as the footer, `footer.md`, and texts of components | Write if asked |
+| `_content/<language>/*.md`, `components/` | The hero and the overlay, `hero.md` and `overlay.md`, in Markdown as a page; fragments of the templates, such as the footer, `footer.md`, and the content after the hero, `heroAfter.md`; and texts of components | Write if asked |
 | `_authoring/` | Briefs, the style guide and the glossary; never published | Read; write briefs if asked |
 | `templates/`, `components/`, `static/`, `blyss.config.js` | The design and the settings | Change only if asked |
 | `public/` | The output of the last build | Never edit: each build replaces it |
@@ -81,6 +81,7 @@ Blyss reads Github Flavored Markdown with a few additions; the starter's book do
 
 - Callouts: `:::{note}` … `:::`, also `tip`, `warning`, `important`, `caution` and the other kinds of Myst, or `> [!NOTE]`.
 - Images and figures: `:::{figure} /assets/img/name.jpg` with `:alt:` and a caption as the body. Files lie in `static/`, linked from `/`.
+- Grids and cards: `:::{card} Title` … `:::` blocks within `::::{grid} 1 1 3` … `::::`, whose numbers give the columns from the narrowest grid to the widest. `:link:` makes a whole card a link to a URL, never to a label, so `:link-type:` can only be `url`; `:header:` and `:footer:` add a line above and below.
 - Formulas: `$…$` within a line, `$$…$$` on lines of their own.
 - Diagrams: code blocks in `mermaid`, `flowchart` or `vega-lite`.
 - Components: a paragraph of the component's name in double curly braces, or a code block with that as its language for a text and settings of its own.

@@ -7,14 +7,13 @@
 //   3. books                   the books of the documentation
 //   4. mainNavigation          the links of the top bar
 //   5. layout                  the margin, the paddings and the alignments
-//   6. hero                    the cards of the hero of the home pages
-//   7. overlay                 the pages and the cards of the overlay
-//   8. synchroniseHeroOverlay  the overlay as a copy of the hero
-//   9. components              the settings of each component
-//  10. directories             the directories of the website
-//  11. server                  the address and port of the local server
-//  12. hosting                 the hosts that the build writes configuration files for
-//  13. feeds                   the RSS feeds of the posts and of the books
+//   6. overlay                 the pages of the overlay
+//   7. synchroniseHeroOverlay  the overlay as a copy of the hero
+//   8. components              the settings of each component
+//   9. directories             the directories of the website
+//  10. server                  the address and port of the local server
+//  11. hosting                 the hosts that the build writes configuration files for
+//  12. feeds                   the RSS feeds of the posts and of the books
 export default {
   // 1. Site
   site: {
@@ -172,22 +171,16 @@ export default {
     margin: "2vmin", // the space between the frame and the content
     alignHome: "center", // or "left", which aligns all content of the home pages (only the home pages)
     alignOther: "centerLeft", // or "left" or "center" ("centerLeft" centers the content but keeps its text left-aligned), which aligns all content of the other pages (pages, posts, docs, lists and not-found pages); the footer starts on the left on every page
-    paddingHero: "1rem", // the space above and below the content of the hero
-    alignHero: "centerExtra", // or "left" or "center" ("centerExtra" centers everything apart from the left-aligned cards of heroCards.md, including their headings), which aligns the content of the hero
+    paddingHero: "1rem", // the space above and below the content of the hero and of what follows it (heroAfter.md)
+    alignHero: "centerExtra", // or "left" or "center" ("centerExtra" centers everything apart from the cards, whose texts stay left-aligned), which aligns the content of the hero and what follows it (heroAfter.md)
     paddingOverlay: "1rem", // the space above and below the content of the opened overlay
-    alignOverlay: "centerExtra" // or "left" or "center" (as above, with the cards of overlayCards.md), which aligns the content of the overlay
+    alignOverlay: "centerExtra" // or "left" or "center" (as above), which aligns the content of the overlay
   },
 
-  // 6. Hero: the region below the content of the home pages (templates/hero.html). It shows the components of
-  // _content/<language>/hero.md, each with its settings and its text, and its cards, which are switched on (true) or
-  // off (false) here; a hero without a component and without cards is not shown at all.
-  hero: {
-    cards: true // all cards of _content/<language>/heroCards.md, with their title
-  },
-
-  // 7. Overlay: the bar at the bottom of the window whose button opens a panel (templates/overlay.html). It shows
-  // the components of _content/<language>/overlay.md and its own cards, like the hero, and is not shown without them
-  // either.
+  // 6. Overlay: the bar at the bottom of the window whose button opens a panel (templates/overlay.html). It shows
+  // _content/<language>/overlay.md in its order: text, cards and components, each component with its settings and
+  // its text; a language without content there has no overlay. The hero, the region below the content of the home
+  // pages (templates/hero.html), shows _content/<language>/hero.md in the same way and has no settings here.
   overlay: {
     showOn: { // the kinds of pages that have the overlay: the three content types, then the other kinds
       page: true, // the pages in _content/<language>/pages/
@@ -196,16 +189,14 @@ export default {
       home: false, // the home pages, which have the hero
       list: true, // the archive and the tag pages
       "not-found": true // the "not found" pages
-    },
-    cards: true // all cards of _content/<language>/overlayCards.md, with their title
+    }
   },
 
-  // 8. Synchronisation: true makes the overlay a copy of the hero. The overlay then shows the components of hero.md
-  // and, if hero.cards is true, the cards of heroCards.md, whatever overlay.md and overlay.cards say; overlayCards.md
-  // is not used, and overlay.showOn still applies.
+  // 7. Synchronisation: true makes the overlay a copy of the hero. The overlay then shows hero.md, whatever
+  // overlay.md says, and overlay.showOn still applies.
   synchroniseHeroOverlay: false,
 
-  // 9. Components: the default settings of the components in components/<name>/, whose texts are in
+  // 8. Components: the default settings of the components in components/<name>/, whose texts are in
   // _content/<language>/components/<name>.md. Every instance of a component, in a template or in the Markdown of a
   // page, starts from them; a block overrides any of them, and the text, for that one instance alone, as those of
   // hero.md and of overlay.md do for the hero and the overlay. Each duration is a time in ms or s. The diagrams and the live demo
@@ -312,7 +303,7 @@ export default {
     }
   },
 
-  // 10. Directories
+  // 9. Directories
   directories: {
     components: "components",
     content: "_content",
@@ -321,7 +312,7 @@ export default {
     templates: "templates"
   },
 
-  // 11. Server
+  // 10. Server
   server: {
     // The address that blyss serve listens on: 127.0.0.1 only for this computer, 0.0.0.0 for every network, as a
     // container needs. --hostbind and the environment variable BLYSS_HOSTBIND come first.
@@ -330,14 +321,14 @@ export default {
     fallbackPort: 3000
   },
 
-  // 12. Hosting: the build writes into public/ the files that make a host redirect / to the default language with
+  // 11. Hosting: the build writes into public/ the files that make a host redirect / to the default language with
   // HTTP 302 and answer a missing route with /404.html and HTTP 404, as blyss serve does. They follow
   // site.defaultLanguage and the path of site.baseUrl by themselves. "azureStaticWebApps" writes
   // staticwebapp.config.json, "apache" .htaccess, as most shared web hosting reads, "netlify" and "cloudflarePages"
   // _redirects; list any of them, or none. _content/en/books/blyss/deployment.md tells how to configure other hosts.
   hosting: ["azureStaticWebApps"],
 
-  // 13. Feeds: the RSS feeds that the build writes for each language: /<language>/feed.xml of its posts, and one of
+  // 12. Feeds: the RSS feeds that the build writes for each language: /<language>/feed.xml of its posts, and one of
   // the docs of each book, feed.xml at the URL of its start page, such as /<language>/books/blyss/feed.xml. Each item
   // has the title, the URL, the description and the datePublished (or dateModified) of its page, and the tags of a post;
   // undated items follow the dated ones.

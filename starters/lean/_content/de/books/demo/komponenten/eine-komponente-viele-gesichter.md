@@ -92,7 +92,7 @@ Grad Celsius für jede Teesorte.
 
 - Schreiben Sie einen Block pro Verwendung: Jeder ist eigenständig, mit eigenem Titel, Text und eigenen Einstellungen.
 - Eine Einstellung, die ein Block weglässt, stammt aus `blyss.config.js`, und ein Block ohne Text zeigt den Standardtext der Komponente.
-- Für Hero und Overlay schreiben Sie dieselben Blöcke in `_content/<Sprache>/hero.md` und `overlay.md`; `regionPosition: below` stellt eine Komponente unter die Karten des Bereichs.
+- Für Hero und Overlay schreiben Sie dieselben Blöcke in `_content/<Sprache>/hero.md` und `overlay.md`, wo jeder an seiner Stelle in der Datei erscheint.
 - Blenden Sie eine Komponente dort aus, ohne sie zu löschen: mit einer Zeile `<!--` über ihrem Block und einer Zeile `-->` darunter.
 
 ## Mehr erfahren
