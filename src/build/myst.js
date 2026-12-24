@@ -1,0 +1,324 @@
+import { dollarmathPlugin } from "markdown-it-dollarmath";
+import { createTokenizer, tokensToMyst } from "myst-parser";
+import { BlyssError } from "../errors.js";
+import { alert, alertOf, directiveFence, handlers, partsOf } from "./directives.js";
+
+// A spike (see issue #159): myst-parser (https://mystmd.org) reads the Markdown of a website in place of marked, and
+// its tree, MyST's flavour of mdast, becomes the tokens that marked would have read, so that the rest of Blyss, its
+// directives, components and renderers, stays as it is. BLYSS_MARKDOWN=myst switches it on (see libraries.js). Only
+// Node.js loads this module.
+
+// Blyss reads less than MyST does, so that a text reads as it does with marked: no typographic quotes, definition
+// lists, citations, front matter, % comments or +++ breaks, and footnotes only in the text of a page, a post or a doc.
+// GitHub's ~~strikethrough~~ and links of bare URLs are on, as in marked. Formulas follow Pandoc's rule, as Blyss's
+// own: no space within the $ of a formula within a text, and no digit after its second $.
+function tokenizerOf(document) {
+  const tokenizer = createTokenizer({
+    markdownit: { linkify: true },
+    extensions: { smartquotes: false, deflist: false, citations: false, frontmatter: false, strikethrough: true, footnotes: document, math: false }
+  });
+  tokenizer.disable(["myst_line_comment", "myst_block_break"]);
+  tokenizer.use(dollarmathPlugin, { allow_space: false, allow_digits: true, double_inline: true, allow_labels: true });
+  // dollarmath also refuses a digit before the first $, and runs over code spans: as in Blyss, a formula ends before
+  // a code span, whose ` it cannot contain, and no digit follows its second $.
+  const dollar = tokenizer.inline.ruler.__rules__.find(rule => rule.name === "math_inline").fn;
+  tokenizer.inline.ruler.at("math_inline", (state, silent) => {
+    const start = state.pos;
+    if (!dollar(state, true)) return false;
+    const end = state.pos;
+    state.pos = start;
+    if (state.src.slice(start, end).includes("`") || /\d/.test(state.src[end] ?? "")) return false;
+    return dollar(state, silent);
+  });
+  if (document) {
+    // Footnotes as in Blyss (see markdown.js): [^name] refers to the footnote of that name, whatever its case, wherever
+    // it stands, also in a directive, whose text is read on its own; a footnote stays where it is defined, and Blyss
+    // numbers it. As in marked, the text of a link and the description of an image hold no reference: it stays as it
+    // is written. markdown-it reads it while it looks for the end of the text of a link, which then is none.
+    tokenizer.disable("footnote_inline");
+    tokenizer.inline.ruler.at("footnote_ref", (state, silent) => {
+      const match = !silent && !state.linkLevel && /^\[\^([^\]\s]+)\]/.exec(state.src.slice(state.pos, state.posMax));
+      if (!match) return false;
+      state.push("footnote_ref", "", 0).meta = { label: match[1] };
+      state.pos += match[0].length;
+      return true;
+    });
+    tokenizer.core.ruler.at("footnote_tail", state => {
+      for (const token of state.tokens) {
+        if (token.type === "footnote_reference_open") token.type = "footnote_open";
+        else if (token.type === "footnote_reference_close") token.type = "footnote_close";
+      }
+    });
+  }
+  // A fence of colons opens a directive only with the name of one of Blyss's directives, and is text otherwise, as
+  // with marked. MyST would take it for a directive, or a fence of code without a name in braces.
+  const { fn: colons, alt } = tokenizer.block.ruler.__rules__.find(rule => rule.name === "colon_fence");
+  tokenizer.block.ruler.at("colon_fence", (state, start, end, silent) =>
+    directiveFence(state.src.slice(state.bMarks[start] + state.tShift[start], state.eMarks[start]))?.[0] === ":" &&
+    colons(state, start, end, silent), { alt });
+  // A fence that names one of Blyss's directives keeps what it holds, whose options and body Blyss reads as with
+  // marked (see directiveOf); one of backticks with another name stays code, such as ```{{componentSlider}}. MyST
+  // would read either as a directive of its own.
+  tokenizer.core.ruler.before("fence_to_directive", "blyss_fences", state => {
+    for (const token of state.tokens) {
+      const [, name, argument] = /^[ \t]*\{[ \t]*([^}]*?)[ \t]*\}(.*)$/.exec(token.info) ?? [];
+      if (token.type !== "fence" || name === undefined) continue;
+      token.type = Object.hasOwn(handlers, name) ? "blyss_directive" : "blyss_fence";
+      token.meta = { name, argument: argument.trim() };
+    }
+  });
+  // An escaped character stays a token of its own, as in marked, so that \{number} is no {number} (see fill in
+  // directives.js).
+  tokenizer.core.ruler.before("text_join", "blyss_escapes", state => {
+    for (const block of state.tokens) {
+      for (const token of block.children ?? []) if (token.type === "text_special" && token.info === "escape") token.type = "blyss_escape";
+    }
+  });
+  // Links of bare URLs as GitHub has them, as in marked: with a scheme, such as https://, or www., and addresses of
+  // e-mail. linkify-it also links a bare domain, such as example.org, which stays text.
+  tokenizer.core.ruler.after("linkify", "blyss_linkify", state => {
+    for (const block of state.tokens) {
+      if (block.type !== "inline" || !block.children) continue;
+      const kept = [];
+      // linkify-it writes a link as link_open, its text and link_close.
+      for (let at = 0; at < block.children.length; at++) {
+        const [token, words] = block.children.slice(at, at + 2);
+        const bare = token.type === "link_open" && token.markup === "linkify" && !token.attrGet("href").startsWith("mailto:") &&
+          !/^(?:[a-z][a-z\d+.-]*:|www\.)/i.test(words.content);
+        kept.push(bare ? words : token);
+        if (bare) at += 2;
+      }
+      block.children = kept;
+    }
+  });
+  return tokenizer;
+}
+
+const tokenizers = { text: tokenizerOf(false), document: tokenizerOf(true) };
+
+const mdast = {
+  handlers: {
+    blyss_fence: { type: "code", isLeaf: true, noCloseToken: true, getAttrs: token => ({ lang: token.info.trim(), value: token.content.replace(/\n$/, "") }) },
+    // As in marked, a formula in the description of an image stays as it is written.
+    image: {
+      type: "image",
+      noCloseToken: true,
+      isLeaf: true,
+      getAttrs: token => ({ url: token.attrGet("src"), title: token.attrGet("title") || undefined, alt: altOf(token.children ?? []) })
+    },
+    blyss_directive: { type: "blyssDirective", isLeaf: true, noCloseToken: true, getAttrs: token => ({ ...token.meta, value: token.content }) },
+    // A formula between $$ within a line, which MyST gives the type of a formula of its own lines.
+    math_inline_double: { type: "inlineDisplayMath", isLeaf: true, noCloseToken: true, getAttrs: token => ({ value: token.content.trim() }) },
+    blyss_escape: { type: "blyssEscape", isLeaf: true, noCloseToken: true, getAttrs: token => ({ value: token.content, raw: token.markup }) }
+  },
+  hoistSingleImagesOutofParagraphs: false,
+  // A paragraph of a tight list stays the run of words that markdown-it leaves of it, as marked's text.
+  listItemParagraphs: false
+};
+
+const altOf = tokens => tokens.map(token => (token.type === "math_inline" ? `$${token.content}$`
+  : token.type === "math_inline_double" ? `$$${token.content}$$` : token.type === "footnote_ref" ? `[^${token.meta.label}]` : token.children ? altOf(token.children) : token.content)).join("");
+
+// The tree of a text, and its lines, from which a token takes its raw text: MyST's positions count lines only. env is
+// markdown-it's, shared by the texts of a text's directives and callouts, which then know its definitions of links,
+// as with marked.
+function parse(source, reading, env) {
+  const tokenizer = reading.document ? tokenizers.document : tokenizers.text;
+  return { tree: tokensToMyst(source, tokenizer.parse(source, env), mdast), lines: source.split("\n"), reading, env };
+}
+
+const linesOf = (node, { lines }) => (node.position ? lines.slice(node.position.start.line - 1, node.position.end.line) : []);
+const sourceOf = (node, text) => linesOf(node, text).join("\n");
+const plainOf = nodes => nodes.map(node => (node.children ? plainOf(node.children) : node.value ?? "")).join("");
+const words = text => ({ type: "text", raw: text, text, escaped: false });
+
+// What Blyss's directives call of marked's lexer (see blocksOf and the handlers in directives.js).
+function lexerOf({ reading, env }) {
+  return {
+    state: { top: true },
+    blockTokens: markdown => readMyst(markdown, reading, env),
+    inline(markdown) {
+      const tokenizer = reading.document ? tokenizers.document : tokenizers.text;
+      const tree = tokensToMyst(markdown, tokenizer.parseInline(markdown, env), mdast);
+      return inlineOf(tree.children, { lines: markdown.split("\n"), reading, env });
+    }
+  };
+}
+
+// The tokens of the text of a directive with a name that Blyss knows, read by its handler from directives.js.
+function directiveOf(node, text) {
+  const { reading } = text;
+  const directive = { name: node.name, argument: node.argument, ...partsOf(node.value, node.name, reading.file), ...reading };
+  return { raw: sourceOf(node, text), ...handlers[node.name](directive, lexerOf(text)) };
+}
+
+// A quotation, or a callout of GitHub if it starts with [!NOTE] or the like (see alertOf in directives.js): its lines
+// lose what precedes the > of its first line, such as the marker of an item of a list.
+function quotationOf(node, text) {
+  const lines = linesOf(node, text);
+  const indent = lines[0]?.indexOf(">") ?? -1;
+  const quoted = lines.map((line, at) => (at ? line.replace(new RegExp(`^[ \\t]{0,${Math.max(indent, 0)}}`), "") : line.slice(indent))).join("\n");
+  const match = indent >= 0 && alert.exec(quoted);
+  if (match) return alertOf(match, text.reading.labels, lexerOf(text));
+  // Its blocks read its lines without their >, and none after it, as marked reads them.
+  const start = node.position?.start.line ?? 1;
+  const end = node.position?.end.line ?? text.lines.length;
+  const inner = text.lines.slice(0, end).map((line, at) => (at < start - 1 ? line : line.replace(/^[ \t]*>[ \t]?/, "")));
+  return { type: "blockquote", raw: quoted, text: quoted, tokens: blocksOf(node.children, { ...text, lines: inner }) };
+}
+
+const phrasing = new Set(["text", "emphasis", "strong", "delete", "link", "image", "break", "inlineCode", "inlineMath", "mystRole",
+  "footnoteReference", "html", "inlineDisplayMath"]);
+
+function listOf(node, text) {
+  const loose = node.children.some(item => item.children.some(child => child.type === "paragraph")) ||
+    node.children.some(item => item.children.length > 1 && item.children.every(child => !phrasing.has(child.type)));
+  const items = node.children.map(item => {
+    const tokens = blocksOf(item.children, text, true);
+    if (typeof item.checked === "boolean") tokens.unshift({ type: "checkbox", raw: item.checked ? "[x] " : "[ ] ", checked: item.checked });
+    return { type: "list_item", raw: sourceOf(item, text), task: typeof item.checked === "boolean", checked: item.checked, loose, text: plainOf(item.children), tokens };
+  });
+  return { type: "list", raw: sourceOf(node, text), ordered: Boolean(node.ordered), start: node.ordered ? node.start ?? 1 : "", loose, items };
+}
+
+// The text of a heading as it is written. Its first line may start with the marker of an item of a list or of a
+// footnote, such as - or [^note]:, whose # follow.
+function headingOf(node, text) {
+  const lines = linesOf(node, text);
+  const first = lines[0] ?? "";
+  const marker = first.search(new RegExp(`(?<![^\\s>])#{${node.depth}}(?![^ \\t])`));
+  const atx = marker >= 0 && /^#{1,6}(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$/.exec(first.slice(marker));
+  const written = atx ? atx[1] ?? "" : lines.slice(0, -1).map(line => line.trim()).join("\n");
+  return { type: "heading", raw: lines.join("\n"), depth: node.depth, text: written, tokens: inlineOf(node.children, text) };
+}
+
+// A block of HTML ends with its line break if a line of text follows it, or if the text ends with it, as in marked.
+function htmlOf(node, text) {
+  const next = node.position?.end.line;
+  const after = next === undefined ? undefined : text.lines[next];
+  const html = `${node.value}${after !== undefined && (/\S/.test(after) || next === text.lines.length - 1) ? "\n" : ""}`;
+  return { type: "html", block: true, raw: html, pre: false, text: html };
+}
+
+function tableOf(node, text) {
+  const [head, ...rows] = node.children;
+  const cell = (child, header) => ({ text: plainOf(child.children), tokens: inlineOf(child.children, text), header, align: child.align ?? null });
+  return {
+    type: "table",
+    raw: sourceOf(node, text),
+    align: head.children.map(child => child.align ?? null),
+    header: head.children.map(child => cell(child, true)),
+    rows: rows.map(row => row.children.map(child => cell(child, false)))
+  };
+}
+
+function blockMathOf(node, text) {
+  const { reading } = text;
+  const raw = sourceOf(node, text);
+  if (node.label !== undefined && !reading.document) {
+    throw new BlyssError(`Cannot build ${reading.file}: its formula ${raw.trim().replace(/\s+/g, " ")} has a label, ` +
+      "but only the text of a page, of a post or of a doc has labels and numbers.");
+  }
+  return { type: "blockMath", raw, latex: node.value, display: true, file: reading.file, label: node.label };
+}
+
+// The block tokens of the nodes of a tree. In an item of a tight list, a run of words is a text, as in marked.
+function blocksOf(nodes, text, item = false) {
+  const tokens = [];
+  for (let at = 0; at < nodes.length; at++) {
+    const node = nodes[at];
+    if (item && phrasing.has(node.type)) {
+      let end = at;
+      while (end < nodes.length && phrasing.has(nodes[end].type)) end++;
+      const run = nodes.slice(at, end);
+      const words = plainOf(run);
+      tokens.push({ type: "text", raw: words, text: words, tokens: inlineOf(run, text) });
+      at = end - 1;
+      continue;
+    }
+    tokens.push(...blockOf(node, text));
+  }
+  return tokens;
+}
+
+function blockOf(node, text) {
+  const { reading } = text;
+  switch (node.type) {
+    case "paragraph": {
+      const raw = sourceOf(node, text);
+      return [{ type: "paragraph", raw, text: raw, tokens: inlineOf(node.children, text) }];
+    }
+    case "heading": return [headingOf(node, text)];
+    case "thematicBreak": return [{ type: "hr", raw: sourceOf(node, text) }];
+    case "blockquote": return [quotationOf(node, text)];
+    case "list": return [listOf(node, text)];
+    case "code": return [{ type: "code", raw: sourceOf(node, text), lang: node.lang ?? "", text: node.value }];
+    case "html": return [htmlOf(node, text)];
+    case "table": return [tableOf(node, text)];
+    case "math": return [blockMathOf(node, text)];
+    case "mystTarget": {
+      const raw = `(${node.label})=`;
+      return [reading.document ? { type: "target", raw, label: node.label } : { type: "paragraph", raw, text: raw, tokens: [words(raw)] }];
+    }
+    case "blyssDirective": return [directiveOf(node, text)];
+    case "footnoteDefinition":
+      return [{ type: "footnote", raw: "", label: (node.label ?? node.identifier).toLowerCase(), tokens: blocksOf(node.children, text) }];
+    default:
+      throw new BlyssError(`Cannot build ${reading.file}: MyST reads a ${node.type} on line ${node.position?.start.line}, which Blyss does not show.`);
+  }
+}
+
+// MyST's roles that Blyss knows: {math} writes a formula, and {ref}, {numref} and {eq} a reference within the text of
+// a page, of a post or of a doc (see the extension in directives.js). Any other role stays as it is written.
+function roleOf(node, text) {
+  const { reading } = text;
+  const name = node.name.trim();
+  const raw = `{${node.name}}\`${node.value}\``;
+  if (name === "math") return [{ type: "inlineMath", raw, latex: node.value, display: false, file: reading.file }];
+  if (reading.document && ["ref", "numref", "eq"].includes(name)) {
+    const [, written = "", label = node.value.trim()] = /^([\s\S]*?)\s*<([^<>\s]+)>$/.exec(node.value.trim()) ?? [];
+    return [{ type: "link", raw, href: `#${label}`, title: null, text: written, reference: true, tokens: written ? [words(written)] : [] }];
+  }
+  return [words(`{${node.name}}`), { type: "codespan", raw: `\`${node.value}\``, text: node.value }];
+}
+
+const isBox = node => /^<input class="task-list-item-checkbox"(?=[^>]*type="checkbox")/.test(node.value);
+
+function inlineOf(nodes, text) {
+  return nodes.flatMap((node, at) => {
+    const tokens = () => inlineOf(node.children, text);
+    switch (node.type) {
+      // The space after the box of an item of a loose task list is the renderer's, as in marked.
+      case "text": return [words(at && nodes[at - 1].type === "html" && isBox(nodes[at - 1]) ? node.value.replace(/^[ \t]+/, "") : node.value)];
+      case "blyssEscape": return [{ type: "escape", raw: node.raw, text: node.value }];
+      case "html": {
+        // The box of an item of a loose task list, which markdown-it leaves in its first paragraph.
+        if (isBox(node)) return [{ type: "checkbox", raw: "", checked: node.value.includes('checked=""') }];
+        return [{ type: "html", raw: node.value, inLink: false, inRawBlock: false, block: false, text: node.value }];
+      }
+      case "emphasis": return [{ type: "em", raw: "", text: plainOf(node.children), tokens: tokens() }];
+      case "strong": return [{ type: "strong", raw: "", text: plainOf(node.children), tokens: tokens() }];
+      case "delete": return [{ type: "del", raw: "", text: plainOf(node.children), tokens: tokens() }];
+      case "inlineCode": return [{ type: "codespan", raw: node.value, text: node.value }];
+      case "break": return [{ type: "br", raw: "\n" }];
+      case "link": return [{ type: "link", raw: "", href: node.url, title: node.title ?? null, text: plainOf(node.children), tokens: tokens() }];
+      case "image": return [{ type: "image", raw: "", href: node.url, title: node.title ?? null, text: node.alt ?? "" }];
+      case "inlineMath": return [{ type: "inlineMath", raw: `$${node.value}$`, latex: node.value, display: false, file: text.reading.file }];
+      case "inlineDisplayMath": return [{ type: "inlineMath", raw: `$$${node.value}$$`, latex: node.value, display: true, file: text.reading.file }];
+      case "footnoteReference": {
+        const label = node.label ?? node.identifier;
+        return [{ type: "footnoteRef", raw: `[^${label}]`, label: label.toLowerCase() }];
+      }
+      case "mystRole": return roleOf(node, text);
+      default:
+        throw new BlyssError(`Cannot build ${text.reading.file}: MyST reads a ${node.type} on line ${node.position?.start.line}, which Blyss does not show.`);
+    }
+  });
+}
+
+// The tokens of a Markdown text, as marked would give them. reading holds its file, the labels of its language and
+// whether it is the text of a page, of a post or of a doc (see markdown.js).
+export function readMyst(markdown, reading, env = {}) {
+  const text = parse(markdown, { ...reading }, env);
+  return blocksOf(text.tree.children, text);
+}
