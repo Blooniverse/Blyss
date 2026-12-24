@@ -63,6 +63,15 @@ function clock(seconds) {
   return hours ? `${hours}:${two(minutes)}:${two(rest)}` : `${minutes}:${two(rest)}`;
 }
 
+// The words of a text in one line, with a space after each of its blocks, so that its paragraphs don't run together.
+function wordsOf(text) {
+  const copy = text.cloneNode(true);
+  for (const block of copy.querySelectorAll("p, li, dt, dd, h1, h2, h3, h4, h5, h6, blockquote, pre, figcaption, td, th, div, br")) {
+    block.after(" ");
+  }
+  return copy.textContent.replace(/\s+/g, " ").trim();
+}
+
 // A button with an icon, the path of an SVG, and a label for those who do not see it.
 function button(className, label, path) {
   const element = Object.assign(document.createElement("button"), { type: "button", className });
@@ -538,7 +547,14 @@ export class MediaPlayer extends HTMLElement {
     this.#items.forEach(other => other === item ? other.setAttribute("aria-current", "true") : other.removeAttribute("aria-current"));
     this.#notice && (this.#notice.hidden = true);
     if (this.#now) {
-      this.#now.replaceChildren(Object.assign(document.createElement("strong"), { innerHTML: item.querySelector(".title").innerHTML }));
+      const title = Object.assign(document.createElement("strong"), { innerHTML: item.querySelector(".title").innerHTML });
+      this.#now.replaceChildren(title);
+      // The title of a text holds only its first words, so screen readers announce the whole text instead.
+      const text = item.dataset.kind === "text" && item.querySelector(".text");
+      if (text) {
+        title.setAttribute("aria-hidden", "true");
+        this.#now.append(Object.assign(document.createElement("span"), { className: "spoken", textContent: wordsOf(text) }));
+      }
       const caption = item.querySelector(".caption");
       if (caption) this.#now.append(caption.cloneNode(true));
     }

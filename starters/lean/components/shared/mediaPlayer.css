@@ -50,6 +50,16 @@
 .media-player .now:empty { display: none; }
 .media-player .now .caption, .media-player .now .caption p { display: inline; margin: 0; }
 .media-player .now .caption::before { content: " – "; }
+/* What screen readers announce of a text in place of its title, which shortens it: out of sight. */
+.media-player .now .spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .media-player .controls {
   display: flex;
