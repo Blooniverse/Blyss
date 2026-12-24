@@ -4,7 +4,9 @@
 // - play, previous and next: previous starts the item anew after its first seconds;
 // - seek and the time, mute and volume, speed, subtitles, fullscreen and picture-in-picture;
 // - shuffle, repeat (off, all, one) and playlist, which shows and hides the playlist: hidden at the start where
-//   data-show-playlist is false.
+//   data-show-playlist is false;
+// - settings, which opens a menu, a popover, of some of the others, and more, which shows those that a row too
+//   narrow for all folds away (see #fit).
 // With data-controls="simple", the stylesheet hides some of them (see mediaPlayer.css).
 // Files play in the browser's own <video> or <audio> element, HLS streams there too where the browser plays them
 // itself and with hls.js elsewhere, DASH streams with dash.js: the browser loads these libraries from the URLs of
@@ -461,6 +463,7 @@ export class MediaPlayer extends HTMLElement {
   #notice;
   #now;
   #controls = {};
+  #widths; // what changes the width of the controls, as #fit last measured them
   #consent; // the question whether to load the player of Youtube or of Vimeo
   #dialog; // the overlay of a player in the mode modal
   #stage; // what of the overlay shows full screen, as a <dialog> itself cannot
@@ -525,7 +528,7 @@ export class MediaPlayer extends HTMLElement {
   }
 
   #wire() {
-    const { play, previous, next, seek, mute, volume, speed, subtitles, fullscreen, pictureInPicture, shuffle, repeat, playlist } = this.#controls;
+    const { play, previous, next, seek, mute, volume, speed, subtitles, fullscreen, pictureInPicture, shuffle, repeat, playlist, more } = this.#controls;
     play?.addEventListener("click", () => (this.#playing ? this.pause() : this.play()));
     previous?.addEventListener("click", () => this.previous());
     next?.addEventListener("click", () => this.next());
@@ -549,6 +552,17 @@ export class MediaPlayer extends HTMLElement {
       this.#show();
     });
     playlist?.addEventListener("click", () => this.#showPlaylist(this.querySelector(".playlist").hidden));
+    more?.addEventListener("click", () => {
+      const open = more.getAttribute("aria-expanded") !== "true";
+      this.#fold(open ? "open" : "closed");
+      // The controls that open come before "more", where the next Tab would skip them: the focus goes to the first.
+      if (open && document.activeElement === more) {
+        [...more.parentElement.querySelectorAll(".more :is(button, input, select)")]
+          .find(control => !control.disabled && control.checkVisibility())?.focus();
+      }
+    });
+    // The row folds or unfolds as its width changes, as when the window turns or the player goes full screen.
+    if (more) new ResizeObserver(() => this.#fit()).observe(more.parentElement);
     this.querySelector(".playlist").addEventListener("click", event => {
       const title = event.target.closest(".title");
       if (!title) return;
@@ -775,6 +789,33 @@ export class MediaPlayer extends HTMLElement {
     } else this.#media.webkitEnterFullscreen?.();
   }
 
+  // Shows the controls of .more in the row with the others, with state undefined, or folds them behind the button
+  // "more": "closed" hides them, "open" shows them in place of the others.
+  #fold(state) {
+    const { more } = this.#controls;
+    if (state) more.parentElement.dataset.fold = state;
+    else delete more.parentElement.dataset.fold;
+    more.setAttribute("aria-expanded", String(state === "open"));
+  }
+
+  // Keeps the controls in one row: where they don't fit, those of .more fold, open or closed as before. A row out of
+  // sight, as in a closed overlay, has no width to measure. The focus stays on "more", which measuring hides for a
+  // moment, or moves to it from a control that folds away.
+  #fit() {
+    const { more, play } = this.#controls;
+    const row = more?.parentElement;
+    if (!row?.clientWidth) return;
+    const state = row.dataset.fold;
+    const focused = document.activeElement;
+    this.#fold();
+    if (row.scrollWidth <= row.clientWidth) {
+      if (focused === more) play?.focus();
+      return;
+    }
+    this.#fold(state ?? "closed");
+    if (focused === more || (row.dataset.fold === "closed" && row.querySelector(".more")?.contains(focused))) more.focus();
+  }
+
   // Keys while the focus is in the player, unless in a control that takes them itself: space and k play and pause,
   // the arrows to the left and right go back and forward five seconds, those up and down turn the volume, m mutes,
   // f is fullscreen, c the subtitles, n and p the next and the previous item.
@@ -825,7 +866,7 @@ export class MediaPlayer extends HTMLElement {
 
   // Brings the controls up to date with the player.
   #show() {
-    const { play, previous, next, seek, mute, volume, speed, subtitles, fullscreen, pictureInPicture } = this.#controls;
+    const { play, previous, next, seek, mute, volume, speed, subtitles, fullscreen, pictureInPicture, settings } = this.#controls;
     const source = this.#source;
     const playing = Boolean(this.#playing);
     this.toggleAttribute("data-playing", playing);
@@ -866,5 +907,13 @@ export class MediaPlayer extends HTMLElement {
       pictureInPicture.hidden = !document.pictureInPictureEnabled || !native || this.#media.tagName !== "VIDEO" ||
         !this.#media.videoWidth;
     }
+    // With simple controls, the settings button comes and goes with the subtitles, and a longer time takes more room.
+    const widths = `${subtitles?.hidden} ${shownTime?.textContent.length}`;
+    if (widths !== this.#widths) {
+      this.#widths = widths;
+      this.#fit();
+    }
+    const menu = settings?.popoverTargetElement;
+    if (menu?.matches(":popover-open") && !settings.checkVisibility()) menu.hidePopover();
   }
 }

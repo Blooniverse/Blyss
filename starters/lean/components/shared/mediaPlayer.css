@@ -60,16 +60,25 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+/* A text shows in full on the screen, so its title below would repeat it: it turns invisible but keeps its place, so
+   that the controls don't move and screen readers still announce the whole text. */
+.media-player[data-kind="text"] .now { opacity: 0; }
 
+/* The controls keep to one row, whose right end holds the settings button and full screen. Where the row is too
+   narrow even with the seek bar and the volume at their smallest, mediaPlayer.js folds the time, the volume and the
+   playlist button, .more, behind the button "more": with data-fold="open", they show in place of the seek bar and the
+   buttons to play. */
 .media-player .controls {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: .25rem;
+  min-height: 2.75rem; /* as high folded as open, so that folding cannot change what it measures */
   margin-top: .25rem;
 }
-.media-player .controls button {
+.media-player .more { display: contents; }
+.media-player :is(.controls, .more) > button {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: 2.25rem;
@@ -81,25 +90,84 @@
   color: var(--color202);
   cursor: pointer;
 }
-.media-player .controls button:hover:not(:disabled) { background: var(--tint); }
+.media-player :is(.controls, .more) > button:hover:not(:disabled) { background: var(--tint); }
 .media-player .controls button:disabled { opacity: .35; cursor: default; }
-.media-player .controls button[aria-pressed="true"]:not([data-action="mute"], [data-action="fullscreen"]) { background: var(--tint); }
-.media-player .controls svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
-.media-player .controls [data-action="play"] { width: 2.75rem; height: 2.75rem; background: var(--color202); color: #fff; }
-.media-player .controls [data-action="play"]:hover:not(:disabled) { background: var(--color202black); }
+.media-player :is(.controls, .more) > button[aria-pressed="true"]:not([data-action="mute"], [data-action="fullscreen"]) { background: var(--tint); }
+.media-player .controls:has(> .settings:popover-open) > [data-action="settings"] { background: var(--tint); }
+.media-player .controls svg { flex: none; width: 1.4rem; height: 1.4rem; fill: currentColor; }
+.media-player .controls > [data-action="play"] { width: 2.75rem; height: 2.75rem; background: var(--color202); color: #fff; }
+.media-player .controls > [data-action="play"]:hover:not(:disabled) { background: var(--color202black); }
 .media-player[data-playing] .play, .media-player:not([data-playing]) .pause { display: none; }
 .media-player [aria-pressed="true"] > svg > .sound, .media-player [aria-pressed="false"] > svg > .silence { display: none; }
 .media-player [data-action="repeat"]:not([data-mode="one"]) .one { display: none; }
-.media-player [data-action="seek"] { flex: 1 1 8rem; min-width: 6rem; accent-color: var(--color202); }
-.media-player [data-action="volume"] { width: 5rem; accent-color: var(--color202); }
-.media-player .time { min-width: 6.5em; font-size: .85em; font-variant-numeric: tabular-nums; text-align: center; }
+.media-player [data-action="seek"] { flex: 1 1 8rem; min-width: 4rem; accent-color: var(--color202); }
+.media-player [data-action="volume"] { flex: 0 1 5rem; min-width: 3rem; accent-color: var(--color202); }
+.media-player .time { padding: 0 .25rem; font-size: .85em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .media-player select { font: inherit; font-size: .85em; }
-.media-player .gap { flex: 1 0 0; }
-/* Simple controls leave out the speed, shuffle, repeat and picture in picture, and the playlist button unless the
-   playlist starts hidden. Full controls give the seek bar a row of its own, above the buttons. */
-.media-player[data-controls="simple"] .controls > :is([data-action="speed"], .gap, [data-action="shuffle"], [data-action="repeat"], [data-action="pictureInPicture"]),
+.media-player .controls > [data-action="more"],
+.media-player .controls[data-fold="closed"] > .more,
+.media-player .controls[data-fold="open"] > :is([data-action="previous"], [data-action="play"], [data-action="next"], [data-action="seek"]) { display: none; }
+.media-player .controls[data-fold] { gap: .125rem; }
+.media-player .controls[data-fold] > [data-action="more"] { display: inline-flex; }
+.media-player .controls[data-fold] > [data-action="seek"] { min-width: 0; }
+.media-player .controls[data-fold="open"] > .more {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+  padding: .25rem; /* room for the focus rings, which the scrolling would cut off */
+  overflow-x: auto;
+}
+.media-player .controls[data-fold="open"] > .more > :first-child { margin-left: auto; } /* next to "more", as long as all fit */
+.media-player .controls[data-fold="open"] [data-action="volume"] { min-width: 2rem; }
+.media-player [data-action="more"][aria-expanded="true"] svg { rotate: 180deg; }
+
+/* The settings menu opens above its button, where the browser can place it there, and in the middle of the window
+   elsewhere: the subtitles, repeat, shuffle, the speed and picture in picture, each a row with its label. */
+.media-player .settings {
+  box-sizing: border-box;
+  min-width: 13rem;
+  max-width: calc(100vw - 1rem);
+  padding: .35rem 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: rgb(28 28 28 / .92);
+  color: #fff;
+  color-scheme: dark;
+  font-size: .9rem;
+}
+.media-player .settings:popover-open { display: flex; flex-direction: column; }
+@supports (position-area: top) {
+  .media-player .settings {
+    inset: auto;
+    margin: 0 0 .35rem;
+    position-area: top span-left;
+    position-try-fallbacks: flip-block;
+  }
+}
+.media-player .settings > :is(button, .speed) {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 2.5rem;
+  padding: .25rem 1rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.media-player .settings > :is(button, .speed):hover { background: rgb(255 255 255 / .12); }
+.media-player .settings > button::after { content: attr(aria-label); }
+.media-player .settings > button[aria-pressed]::before { order: 1; min-width: 1em; margin-left: auto; content: ""; }
+.media-player .settings > button[aria-pressed="true"]::before { content: "✓"; color: #a3d7f5; }
+.media-player .settings select { margin-left: auto; font-size: inherit; }
+/* Simple controls leave out the speed, shuffle, repeat and picture in picture, and so the settings button unless an
+   item has subtitles, and the playlist button unless the playlist starts hidden. */
+.media-player[data-controls="simple"] .settings > :is(.speed, [data-action="shuffle"], [data-action="repeat"], [data-action="pictureInPicture"]),
 .media-player[data-controls="simple"]:not([data-show-playlist="false"]) [data-action="playlist"] { display: none; }
-.media-player[data-controls="full"] [data-action="seek"] { flex-basis: 100%; order: -1; }
+.media-player[data-controls="simple"] .controls:not(:has([data-action="subtitles"]:not([hidden]))) > [data-action="settings"] { display: none; }
 
 .media-player .playlist { margin: .5rem 0 0; padding-left: 1.75rem; }
 .media-player .playlist li { margin: .15rem 0; }
@@ -255,4 +323,4 @@ component-audio-player.media-player > .modal { width: var(--player-width, 32rem)
 :is(.media-player, .media-player > .modal > .stage):fullscreen :is(h3, .intro, .playlist, .launch, .close, [data-action="playlist"]) {
   display: none;
 }
-:is(.media-player, .media-player > .modal > .stage):fullscreen .controls button:not([data-action="play"]) { color: #fff; }
+:is(.media-player, .media-player > .modal > .stage):fullscreen :is(.controls, .more) > button:not([data-action="play"]) { color: #fff; }

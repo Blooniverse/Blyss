@@ -9,7 +9,7 @@ Show your videos one after another in one simple player: it plays files from you
 
 ## See it
 
-A day at the lake in two clips. The first one has subtitles: switch them on with the button next to the volume.
+A day at the lake in two clips. The first one has subtitles: switch them on in the settings menu, which the button with the gear opens.
 
 ```{{componentVideoPlayer}}
 ---
@@ -78,7 +78,7 @@ controls: full
 - Link a stream, `.m3u8` or `.mpd`, or a video on Youtube or Vimeo in the same way.
 - Set `repeat`, `autoplayNext` or `aspectRatio` in the block, and leave the rest to `components.componentVideoPlayer` in `blyss.config.js`.
 - Set `mode: modal` to open the player in an overlay. `width` and `height` size the player in the page and the overlay alike, such as `width: 40rem` and `height: 18rem`; without them, the player fills its place in the page and the overlay suits the window.
-- Set `controls: full` to add buttons for the speed, shuffle, repeat and picture in picture, and `showPlaylist: false` to hide the playlist behind its button at the start.
+- Set `controls: full` to add the speed, shuffle, repeat and picture in picture to the settings menu, and `showPlaylist: false` to hide the playlist behind its button at the start.
 
 ## Learn more
 

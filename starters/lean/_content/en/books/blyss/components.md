@@ -189,7 +189,7 @@ The [demo](/en/books/demo/components/media-player/) shows each of them. A player
 
 - A link plays its target, and its text is the item's title: a video or an audio file, a stream in HTTP Live Streaming (HLS) or Dynamic Adaptive Streaming over HTTP (DASH), whose files end in `.m3u8` and `.mpd`, or a video on Youtube or Vimeo.
 - After the link, an image is the item's poster, a link to a Webvtt file (`.vtt`) its subtitles, with the link's text as their name, and the rest its caption. The name of the file can give the language of the subtitles, as `dawn.de.vtt` does; otherwise they are in the page's language. With subtitles in several languages, the subtitles button switches from one to the next. Subtitles from another website need its permission for cross-origin resource sharing (CORS), as does the video then.
-- In the media player, an image shows itself, its alt text being its title, and an item without a link or an image is a text that shows itself. A text may hold several paragraphs: indent each further one below its item, after a blank line. The media player's playlist names the type of each item before its title: video, audio, stream for HLS and DASH, image or text.
+- In the media player, an image shows itself, its alt text being its title, and an item without a link or an image is a text that shows itself, its first words being its title, in at most 40 characters. A text may hold several paragraphs: indent each further one below its item, after a blank line. The media player's playlist names the type of each item before its title: video, audio, stream for HLS and DASH, image or text. Below its screen, the media player names the item that plays, with its caption, except for a text, which the screen shows in full.
 
 ```markdown
 - [Dawn](/assets/media/dawn.mp4) ![A lake at dawn](/assets/img/dawn.jpg) The sky turns blue [English](/assets/media/dawn.en.vtt) [German](/assets/media/dawn.de.vtt)
@@ -199,7 +199,7 @@ The [demo](/en/books/demo/components/media-player/) shows each of them. A player
 
 A player refuses an item it cannot play, as the audio player refuses a video on Youtube, and stops the build. Without Javascript, the playlist remains a list of links. A player loads a file from another website or a stream only when a visitor plays it.
 
-Each player shows simple or full controls. Simple controls play and pause, skip to the next or the previous item, seek, mute and set the volume; in the video and the media player, they also show subtitles and full screen. Full controls add buttons for the speed, shuffle, repeat and picture in picture, and one that shows and hides the playlist.
+Each player shows simple or full controls, always in one row. Simple controls play and pause, skip to the next or the previous item, seek, mute and set the volume; in the video and the media player, they also show subtitles and full screen. Full controls add the speed, shuffle, repeat and picture in picture, and a button that shows and hides the playlist. The subtitles, repeat, shuffle, the speed and picture in picture sit in the settings menu, which the button with the gear opens at the right end of the row, before full screen; with simple controls, the gear shows only for an item with subtitles. Where the row is too narrow, as on a phone, the time, the sound and the playlist button fold behind a button with an arrow, which shows them in place of the other controls.
 
 These settings apply to one player in its block and to all of them in `blyss.config.js`:
 

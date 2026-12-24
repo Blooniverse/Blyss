@@ -25,6 +25,7 @@ The terms of the website in each of its languages. Add a column for each further
 | item | Element | One entry of a playlist |
 | subtitles | Untertitel | A Webvtt file (`.vtt`) with the spoken text of an item |
 | controls | Bedienelemente | The buttons and sliders of a player, simple or full: `controls` |
+| settings menu | Einstellungsmenü | The menu of a player's controls that the gear opens, with the subtitles, the speed and more; not the settings of a block |
 | card | Karte | `{card}`, a box with a title and a text, which a `{grid}` sets in columns |
 | grid | Raster | `{grid}`, which sets cards in columns |
 | fragment | Fragment | A Markdown file directly in `_content/<language>/`, such as `footer.md`, which a template shows |

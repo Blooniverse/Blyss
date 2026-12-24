@@ -22,6 +22,8 @@ labelRepeatAll: "Wiederholen: alle"
 labelRepeatOne: "Wiederholen: dieses Element"
 labelPictureInPicture: Bild im Bild
 labelPlaylist: Wiedergabeliste
+labelSettings: Einstellungen
+labelMore: Weitere Bedienelemente
 labelVideo: Video
 labelAudio: Audio
 labelStream: Stream

@@ -17,6 +17,8 @@ labelRepeatOff: "Repeat: off"
 labelRepeatAll: "Repeat: all"
 labelRepeatOne: "Repeat: this item"
 labelPlaylist: Playlist
+labelSettings: Settings
+labelMore: More controls
 ---
 
 - [Chimes](/assets/media/demo/chimes.mp3) Three bells, one after another

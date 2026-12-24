@@ -22,6 +22,8 @@ labelRepeatAll: "Repeat: all"
 labelRepeatOne: "Repeat: this item"
 labelPictureInPicture: Picture in picture
 labelPlaylist: Playlist
+labelSettings: Settings
+labelMore: More controls
 ---
 
 - [Dawn](/assets/media/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) The sky turns from orange to blue [English](/assets/media/demo/dawn.en.vtt)

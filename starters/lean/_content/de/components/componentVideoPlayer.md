@@ -22,6 +22,8 @@ labelRepeatAll: "Wiederholen: alle"
 labelRepeatOne: "Wiederholen: dieses Element"
 labelPictureInPicture: Bild im Bild
 labelPlaylist: Wiedergabeliste
+labelSettings: Einstellungen
+labelMore: Weitere Bedienelemente
 ---
 
 - [Morgengrauen](/assets/media/demo/dawn.mp4) ![Ein See im Morgengrauen unter einem pfirsichfarbenen Himmel](/assets/img/demo/components/dawn.svg) Der Himmel wird von Orange zu Blau [Deutsch](/assets/media/demo/dawn.de.vtt)
