@@ -15,6 +15,7 @@ Blyss is a lean multilingual (bilingual by default) static site generator for No
 | `test/` | The tests, run with `node:test` |
 | `scripts/local-testing-package.sh` | A test of the packed npm package, as its users get it |
 | `scripts/showcase/` | The source of the starter's showcase illustration, with texts, and `outline.js`, which turns them into outlines |
+| `scripts/hero-media/` | The source of the media of the starter's player "Blyss in under a minute": scenes in HTML, and `render.js`, which renders them as videos and images with Chrome and ffmpeg |
 | `blyss.config.js` | Only a preview of the starter: it builds `starters/lean/` into `public/` |
 | `public/` | The output of the last build: never edit it, each build replaces it |
 

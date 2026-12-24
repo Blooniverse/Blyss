@@ -22,6 +22,8 @@ labelRepeatAll: "Repeat: all"
 labelRepeatOne: "Repeat: this item"
 labelPictureInPicture: Picture in picture
 labelPlaylist: Playlist
+labelSettings: Settings
+labelMore: More controls
 labelVideo: Video
 labelAudio: Audio
 labelStream: Stream

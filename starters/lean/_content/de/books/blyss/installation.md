@@ -10,16 +10,16 @@ translationKey: blyss-installation
 Blyss benötigt Node.js 24 oder neuer und npm. So legen Sie eine Website aus dem mitgelieferten Lean-Starter an:
 
 ```bash
-npx @blooniverse/blyss@latest init meine-website
+npx blyss-ssg init meine-website
 cd meine-website
 npm install
 npm run build
 npm run start
 ```
 
-Mit `@latest` lädt `npx` die neueste Version von Blyss, statt eine ältere auszuführen, die im aktuellen Projekt oder global installiert ist.
+`npx` lädt die neueste Version von Blyss, außer Blyss ist im aktuellen Projekt oder global installiert: Dann führt es diese Version aus, und `npx blyss-ssg@latest init meine-website` lädt die neueste.
 
-Öffnen Sie `http://localhost:3000/`. Um Blyss stattdessen einer vorhandenen Website hinzuzufügen, führen Sie `npm install @blooniverse/blyss` aus.
+Öffnen Sie `http://localhost:3000/`. Um Blyss stattdessen einer vorhandenen Website hinzuzufügen, führen Sie `npm install blyss-ssg` aus.
 
 `blyss init [verzeichnis]` kopiert den Starter in ein neues oder leeres Verzeichnis, ohne Angabe in das aktuelle:
 
@@ -33,7 +33,7 @@ Mit `@latest` lädt `npx` die neueste Version von Blyss, statt eine ältere ausz
 ## Befehle
 
 ```bash
-npx @blooniverse/blyss@latest init [verzeichnis]  # den Starter kopieren
+npx blyss-ssg init [verzeichnis]                  # den Starter kopieren
 npm run build                                     # blyss build: directories.public erzeugen
 npm run build:drafts                              # blyss build --drafts: mit den Entwürfen erzeugen
 npm run start                                     # blyss serve: auf 127.0.0.1, Port 3000 ausliefern
@@ -42,7 +42,7 @@ npm run check                                     # blyss check: alles prüfen, 
 npx blyss new post --lang de "Ein Titel"          # einen Entwurf anlegen: Seite, Beitrag oder Dokument
 ```
 
-Führen Sie diese Befehle im Wurzelverzeichnis der Website aus, in dem `blyss.config.js` liegt: Sie rufen das Blyss auf, das `npm install` in die Website gelegt hat. Schreiben Sie für `init` den vollen Namen `npx @blooniverse/blyss@latest`: Außerhalb einer solchen Website lädt `npx blyss` ein fremdes npm-Paket namens `blyss`.
+Führen Sie diese Befehle im Wurzelverzeichnis der Website aus, in dem `blyss.config.js` liegt: Sie rufen das Blyss auf, das `npm install` in die Website gelegt hat. Schreiben Sie für `init` den Namen des Pakets, `npx blyss-ssg`: Außerhalb einer solchen Website lädt `npx blyss` ein fremdes npm-Paket namens `blyss`.
 
 Die Befehle nehmen diese Argumente entgegen:
 

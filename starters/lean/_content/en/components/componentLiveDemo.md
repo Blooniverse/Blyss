@@ -35,6 +35,20 @@ Callouts follow **MyST**.
 ```
 ````
 
+### Cards
+
+```markdown
+::::{grid} 1 2
+:::{card} Write
+Markdown with **extras**.
+:::
+:::{card} Publish
+:footer: No database needed
+Static files, ready to host.
+:::
+::::
+```
+
 ### Code
 
 ````markdown

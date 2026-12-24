@@ -92,7 +92,7 @@ Degrees Celsius for each kind of tea.
 
 - Write one block per occurrence: each is independent, with its own title, text and settings.
 - A setting that a block leaves out is the default of `blyss.config.js`, and a block without a text shows the default text of the component.
-- For the hero and the overlay, write the same blocks in `_content/<language>/hero.md` and `overlay.md`; `regionPosition: below` places a component below the cards of the region.
+- For the hero and the overlay, write the same blocks in `_content/<language>/hero.md` and `overlay.md`, where each shows in its place in the file.
 - Hide a component there without deleting it: put a line `<!--` above its block and a line `-->` below it.
 
 ## Learn more

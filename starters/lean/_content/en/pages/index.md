@@ -7,7 +7,7 @@ translationKey: home
 
 ### Markdown++ visualised: charts, maths, code & more
 
-:::{admonition} `npx @blooniverse/blyss@latest init my-site`
+:::{admonition} `npx blyss-ssg init my-site`
 :class: dropdown commands
 
 ```bash

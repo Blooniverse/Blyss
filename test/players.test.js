@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { escapeHtml } from "../src/build/html.js";
 import { playlistOf } from "../starters/lean/components/_shared/media.js";
+import audioPlayer from "../starters/lean/components/componentAudioPlayer/componentAudioPlayer.data.js";
 import mediaPlayer from "../starters/lean/components/componentMediaPlayer/componentMediaPlayer.data.js";
 import videoPlayer from "../starters/lean/components/componentVideoPlayer/componentVideoPlayer.data.js";
 
@@ -51,4 +53,59 @@ test("names the type of each item before its title in the media player's playlis
   }
   assert.doesNotMatch(videoPlayer({ ...values, content: '<ul>\n<li><a href="/dawn.mp4">Dawn</a></li>\n</ul>', frontMatter }).playlist,
     /class="type"/);
+});
+
+test("titles a text of the media player with its first words, in at most 40 characters", () => {
+  const title = item => /<button type="button" class="title">([^<]*)<\/button>/.exec(playlist(item))[1];
+  for (const [text, expected] of [
+    ["Markdown in. Website out.", "Markdown in. Website out."],
+    ["<p><strong>Markdown</strong> in.\n   <em>Website</em> out.</p>", "Markdown in. Website out."],
+    ["Forty characters fit in the title as is.", "Forty characters fit in the title as is."],
+    ["Markdown in. Website out. Blyss builds fast websites.", "Markdown in. Website out. Blyss builds …"],
+    ["The quick brown fox jumps over the lazy dog and runs away.", "The quick brown fox jumps over the …"],
+    ["Ein Donaudampfschifffahrtsgesellschaftskapitän erzählt.", "Ein Donaudampfschifffahrtsgesellschafts…"],
+    ["It&#39;s a lovely day at the lake, isn&#39;t it?", "It&#39;s a lovely day at the lake, isn&#39;t it?"],
+    ["Donaudampfschifffahrtsgesellschafts&amp;Co&amp;Partner", "Donaudampfschifffahrtsgesellschafts&amp;Co&amp;…"],
+    ["🎉".repeat(45), `${"🎉".repeat(39)}…`]
+  ]) {
+    assert.equal(title(text), expected, text);
+  }
+});
+
+test("shows the media player's texts plain or as statements, and refuses any other text style", () => {
+  const values = { settings: {}, content: "<ul>\n<li>A text</li>\n</ul>", frontMatter: {}, escapeHtml, refuse: options.refuse };
+  assert.equal(mediaPlayer(values).textStyle, "plain");
+  assert.equal(mediaPlayer({ ...values, settings: { textStyle: "statement" } }).textStyle, "statement");
+  assert.throws(() => mediaPlayer({ ...values, settings: { textStyle: "bold" } }), /^Error: textStyle: bold is not "plain" or "statement"$/);
+});
+
+test("shows simple or full controls in every player, with the playlist shown or hidden at the start", () => {
+  const values = { settings: {}, content: '<ul>\n<li><a href="/chimes.mp3">Chimes</a></li>\n</ul>', frontMatter: {}, escapeHtml,
+    refuse: options.refuse };
+  const controls = ({ controls, showPlaylist, shuffle }) => ({ controls, showPlaylist, shuffle });
+  assert.deepEqual(controls(videoPlayer(values)), { controls: "simple", showPlaylist: true, shuffle: false });
+  assert.deepEqual(controls(audioPlayer(values)), { controls: "simple", showPlaylist: true, shuffle: false });
+  assert.deepEqual(controls(mediaPlayer(values)), { controls: "full", showPlaylist: true, shuffle: false });
+  const settings = { controls: "full", showPlaylist: false, shuffle: true };
+  assert.deepEqual(controls(audioPlayer({ ...values, settings })), settings);
+  assert.deepEqual(controls(mediaPlayer({ ...values, settings: { ...settings, controls: "simple" } })), { ...settings, controls: "simple" });
+  for (const [setting, value, requirement] of [["controls", "minimal", '"simple" or "full"'], ["showPlaylist", "no", "true or false"],
+    ["shuffle", 1, "true or false"]]) {
+    for (const player of [videoPlayer, mediaPlayer]) {
+      assert.throws(() => player({ ...values, settings: { [setting]: value } }), new RegExp(`^Error: ${setting}: ${value} is not ${requirement}$`));
+    }
+  }
+});
+
+test("ends the controls with the settings and full screen, and the settings menu with picture in picture", () => {
+  const actions = html => [...html.matchAll(/data-action="(\w+)"/g)].map(([, action]) => action);
+  for (const player of ["Media", "Video", "Audio"]) {
+    const template = readFileSync(new URL(`../starters/lean/components/component${player}Player/component${player}Player.html`, import.meta.url),
+      "utf8");
+    const menu = /<div class="settings"[^>]*>([\s\S]*?)<\/div>/.exec(template)[1];
+    const row = actions(template.replace(menu, ""));
+    const audio = player === "Audio";
+    assert.deepEqual(row.slice(row.indexOf("settings")), audio ? ["settings"] : ["settings", "fullscreen"], player);
+    assert.deepEqual(actions(menu), audio ? ["repeat", "shuffle", "speed"] : ["subtitles", "repeat", "shuffle", "speed", "pictureInPicture"], player);
+  }
 });

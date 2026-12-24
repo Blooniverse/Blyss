@@ -127,7 +127,16 @@ function wordingOf(source, heading = /^### (.+)$/gm) {
 // engine.
 async function starterText(language, ...file) {
   const source = await readFile(join(starter, "_content", language, ...file), "utf8");
-  return wordingOf(source, /^(?:(?:hero|overlay)Cards|footer)\.md$/.test(file.at(-1)) ? /^#### (.+)$/gm : undefined);
+  return wordingOf(source, file.at(-1) === "footer.md" ? /^#### (.+)$/gm : undefined);
+}
+
+// The cards that a region of the starter, the hero or the overlay, shows outside its comments: the title of the
+// ### heading above their {grid} and the titles of its {card}s.
+async function starterCards(language, region) {
+  const source = (await readFile(join(starter, "_content", language, `${region}.md`), "utf8")).replace(/^<!--\n[\s\S]*?\n-->$/gm, "");
+  const [grid] = source.match(/^### .+\n+(:{4,})\{grid\}[^\n]*\n[\s\S]*?\n\1$/m) ?? [];
+  assert.ok(grid, `the cards of ${language}/${region}.md`);
+  return { title: escapeHtml(grid.match(/^### (.+)$/m)[1]), cards: [...grid.matchAll(/^:{3}\{card\} (.+)$/gm)].map(match => escapeHtml(match[1])) };
 }
 
 // Those of the block that shows a component in a region of the starter, the hero or the overlay.
@@ -313,7 +322,7 @@ describe("blyss init <new-directory>", () => {
   test("depends on the running Blyss version and its Node.js range", async () => {
     const sitePackage = JSON.parse(await readFile(join(site, "package.json"), "utf8"));
     assert.equal(sitePackage.name, "site");
-    assert.equal(sitePackage.dependencies["@blooniverse/blyss"], `^${blyss.version}`);
+    assert.equal(sitePackage.dependencies[blyss.name], `^${blyss.version}`);
     assert.equal(sitePackage.engines.node, blyss.engines.node);
   });
 });
@@ -398,7 +407,7 @@ describe("blyss init", () => {
     assert.deepEqual(await listFiles(join(cwd, "copy")), await starterFiles());
     const sitePackage = JSON.parse(await readFile(join(cwd, "copy", "package.json"), "utf8"));
     assert.equal(sitePackage.name, "copy");
-    assert.equal(sitePackage.dependencies["@blooniverse/blyss"], `^${blyss.version}`);
+    assert.equal(sitePackage.dependencies[blyss.name], `^${blyss.version}`);
 
     // Its own package.json keeps the markers that Blyss does not know and gets those that it does.
     await rm(join(own, "package.json"));
@@ -636,10 +645,10 @@ describe("a generated starter", () => {
     assert.ok(english.includes(`<header class="site-bar">`));
     assert.ok(english.includes(`<nav aria-label="Main navigation">`));
     assert.ok(english.includes(`</header><div class="page"><main><header><h1>${title}</h1><h2>${slogan || description}</h2></header><article>`));
-    assert.match(english, /<\/article><\/main><\/div><aside class="hero" aria-label="Highlights">.*<\/aside><footer>/s);
+    assert.match(english, /<\/article><\/main><\/div><aside class="hero" aria-label="Highlights">.*<\/aside><section class="hero-after" [^>]*>.*<\/section><footer>/s);
     const german = await readFile(join(site, "public", "de", "index.html"), "utf8");
-    const [slider, heroCards] = await Promise.all([starterText("de", "components", "componentSlider.md"), starterText("de", "heroCards.md")]);
-    for (const label of [`<h3><label for="componentSlider-1-input">${slider.title}</label></h3>`, `<h3>${heroCards.title}</h3>`,
+    const [slider, hero] = await Promise.all([starterText("de", "components", "componentSlider.md"), starterCards("de", "hero")]);
+    for (const label of [`<h3><label for="componentSlider-1-input">${slider.title}</label></h3>`, `<h3>${hero.title}</h3>`,
       '<input type="search" aria-label="Suchen" placeholder="Suchen">']) {
       assert.ok(german.includes(label), label);
     }
@@ -649,6 +658,21 @@ describe("a generated starter", () => {
     for (const [name, { title: heading }] of [["componentGallery", await starterText("de", "components", "componentGallery.md")],
       ["componentFlower", await starterBlock("de", "hero", "componentFlower")]]) {
       assert.ok(heading && switchedOn.includes(`<h3 id="${name}-1-title">${heading}</h3>`), name);
+    }
+  });
+
+  test("shows heroAfter.md after the hero of the home pages, its title as the heading, and on no other page", async () => {
+    for (const language of ["en", "de"]) {
+      const source = (await readFile(join(starter, "_content", language, "heroAfter.md"), "utf8")).replace(/^<!--\n[\s\S]*?\n-->$/gm, "");
+      const cards = [...source.matchAll(/^:{3}\{card\} (.+)$/gm)].map(match => escapeHtml(match[1]));
+      const html = (await readFile(join(site, "public", language, "index.html"), "utf8")).replace(/>\s+</g, "><");
+      const after = html.match(/<\/aside>(<section class="hero-after".*?<\/section>)<footer>/s)?.[1] ?? "";
+      assert.ok(after.startsWith('<section class="hero-after" aria-labelledby="hero-after-title">' +
+        `<h3 id="hero-after-title">${wordingOf(source).title}</h3>`), language);
+      assert.deepEqual([...after.matchAll(/<p class="card-title">(?:<a [^>]*>)?(.+?)(?:<\/a>)?<\/p>/g)].map(match => match[1]), cards, language);
+    }
+    for (const path of ["en/pages/about/index.html", "de/posts/index.html", `en/books/${firstBook}/index.html`, "en/404.html"]) {
+      assert.ok(!(await readFile(join(site, "public", path), "utf8")).includes('<section class="hero-after"'), path);
     }
   });
 
@@ -1281,20 +1305,21 @@ describe("a site with several tagged posts", () => {
     assert.ok(home.includes('<pre tabindex="0"><code class="language-markdown">{{recentPosts}}\n</code></pre>'));
   });
 
-  test("shows the cards of heroCards.md in the hero of the home pages and those of overlayCards.md in the overlay of the other pages", async () => {
+  test("shows the cards of hero.md in the hero of the home pages and those of overlay.md in the overlay of the other pages", async () => {
     const region = async (path, start) => {
       const html = await readFile(join(site, "public", path), "utf8");
       return html.includes(start) ? html.slice(html.indexOf(start), html.indexOf("</aside>", html.indexOf(start))) : "";
     };
     const hero = path => region(path, '<aside class="hero"');
     const overlay = path => region(path, '<div id="overlay"');
-    const cards = html => [...html.matchAll(/<div>\n<h4>([^<]+)<\/h4>/g)].map(match => match[1]);
-    const [heroEnglish, heroGerman, overlayEnglish, overlayGerman] = await Promise.all([["en", "heroCards.md"], ["de", "heroCards.md"],
-      ["en", "overlayCards.md"], ["de", "overlayCards.md"]].map(([language, file]) => starterText(language, file)));
+    const cards = html => [...html.matchAll(/<div class="card(?: card-link)?">\n(?:<div class="card-header">.*\n)?<p class="card-title">(.+)<\/p>/g)]
+      .map(match => match[1]);
+    const [heroEnglish, heroGerman, overlayEnglish, overlayGerman] = await Promise.all([["en", "hero"], ["de", "hero"],
+      ["en", "overlay"], ["de", "overlay"]].map(([language, region]) => starterCards(language, region)));
     const home = await hero("en/index.html");
     assert.ok(home.includes(`<h3>${heroEnglish.title}</h3>`));
-    assert.deepEqual(cards(home), heroEnglish.headings);
-    assert.deepEqual(cards(await hero("de/index.html")), heroGerman.headings);
+    assert.deepEqual(cards(home), heroEnglish.cards);
+    assert.deepEqual(cards(await hero("de/index.html")), heroGerman.cards);
     assert.equal(await overlay("en/index.html"), "");
     const about = await overlay("en/pages/about/index.html");
     for (const path of ["en/posts/older/index.html", "en/tags/index.html", `en/books/${firstBook}/index.html`, "en/404.html"]) {
@@ -1302,8 +1327,8 @@ describe("a site with several tagged posts", () => {
       assert.equal(await hero(path), "", path);
     }
     assert.ok(about.includes(`<h3>${overlayEnglish.title}</h3>`));
-    assert.deepEqual(cards(about), overlayEnglish.headings);
-    assert.deepEqual(cards(await overlay("de/posts/index.html")), overlayGerman.headings);
+    assert.deepEqual(cards(about), overlayEnglish.cards);
+    assert.deepEqual(cards(await overlay("de/posts/index.html")), overlayGerman.cards);
   });
 
   test("archives all posts newest first, pageSize posts per page", async () => {
@@ -1586,7 +1611,8 @@ describe("a site with several tagged posts", () => {
 
   test("escapes JSON-LD so that content cannot close its script element", async () => {
     const html = await page("en/posts/newest");
-    assert.equal(html.match(/<\/script/gi).length, 4, "the scripts of the menus of the top bar, of the post stream and of the overlay's slider, and JSON-LD");
+    // Unescaped, the post's name would close the JSON-LD early and open a script of its own.
+    assert.equal(html.match(/<\/script/gi).length, html.match(/<script\b/gi).length, "each script element closes once, JSON-LD included");
     const jsonLd = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const post = jsonLd["@graph"].find(node => node["@type"] === "BlogPosting");
     assert.equal(post.name, "</script><script>alert(1)</script>");
@@ -1620,8 +1646,8 @@ describe("a site with technical documentation", () => {
     for (const language of ["en", "de"]) await rm(join(site, "_content", language, "books"), { recursive: true, force: true });
     const docs = join(site, "_content", "en", "books", "manual");
     await mkdir(join(docs, "guides"), { recursive: true });
-    const headings = "## Overview\n\n### Details\n\n#### Deep\n\n## Overview\n\n## Overlay\n\n## Install & *run*\n\n## ???\n\n## Demo\n\n" +
-      '<div id="demo">Demo</div>';
+    const headings = "## Overview\n\n### Details\n\n#### Deep\n\n## Overview\n\n## Overlay\n\n## Install & *run*\n\n## ???\n\n## Gallery 1\n\n" +
+      '## Demo\n\n<div id="demo">Demo</div>';
     for (const [file, frontMatter, body = "Text."] of [
       ["index.md", "title: Docs\ntranslationKey: manual"],
       ["zebra.md", "title: Zebra\norder: 1"],
@@ -1646,6 +1672,12 @@ describe("a site with technical documentation", () => {
     ]) {
       await writeFile(join(german, file), `---\n${frontMatter}\n---\n\n${body}\n`);
     }
+    // A component of the website, which the footer shows on every page with the id gallery-1, as the heading
+    // "Gallery 1" would be named.
+    await mkdir(join(site, "components", "gallery"));
+    await writeFile(join(site, "components", "gallery", "gallery.html"), '<div id="{{id}}"></div>\n');
+    const footer = join(site, "_content", "en", "footer.md");
+    await writeFile(footer, `${await readFile(footer, "utf8")}\n{{gallery}}\n`);
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
   });
@@ -1673,18 +1705,18 @@ describe("a site with technical documentation", () => {
       '  <li><a href="/de/books/manual/teil/danach/" rel="next">Weiter: Danach</a></li>\n</ul>\n</nav>'));
   });
 
-  test("gives the headings of a doc unique ids and lists its ## and ### headings above its text", async () => {
+  test("gives the headings of a doc ids that are unique on the whole page, its fragments included, and lists its ## and ### headings above its text", async () => {
     const html = await page("en/books/manual/guides/setup");
     for (const heading of ['<h2 id="overview">Overview</h2>', '<h3 id="details">Details</h3>', '<h4 id="deep">Deep</h4>',
       '<h2 id="overview-1">Overview</h2>', '<h2 id="overlay-1">Overlay</h2>', '<h2 id="install--run">Install &amp; <em>run</em></h2>',
-      '<h2 id="section">???</h2>', '<h2 id="demo-1">Demo</h2>']) {
+      '<h2 id="section">???</h2>', '<h2 id="gallery-1-1">Gallery 1</h2>', '<h2 id="demo-1">Demo</h2>', '<div id="gallery-1"></div>']) {
       assert.ok(html.includes(heading), heading);
     }
     assert.ok(html.includes('</header>\n<nav aria-label="On this page">\n<p>On this page</p>\n<ul>\n' +
       '  <li><a href="#overview">Overview</a>\n    <ul>\n      <li><a href="#details">Details</a></li>\n    </ul>\n  </li>\n' +
       '  <li><a href="#overview-1">Overview</a></li>\n  <li><a href="#overlay-1">Overlay</a></li>\n' +
       '  <li><a href="#install--run">Install &amp; run</a></li>\n  <li><a href="#section">???</a></li>\n' +
-      '  <li><a href="#demo-1">Demo</a></li>\n</ul>\n</nav>'));
+      '  <li><a href="#gallery-1-1">Gallery 1</a></li>\n  <li><a href="#demo-1">Demo</a></li>\n</ul>\n</nav>'));
     const ids = html.match(/ id="[^"]+"/g);
     assert.equal(ids.length, new Set(ids).size);
     assert.ok((await page("de/books/manual/teil/unter/letzt")).includes('<h2 id="überschriften">Überschriften</h2>'));
@@ -2291,37 +2323,45 @@ describe("a site with its own main navigation", () => {
   });
 });
 
-describe("a site with its own hero cards and fragments", () => {
+describe("a site with its own fragments", () => {
   let site;
   const page = path => readFile(join(site, "public", path), "utf8");
-  const long = Array.from({ length: 300 }, (_, index) => `w${index + 1}`).join(" ");
 
   before(async () => {
-    site = join(sandbox, "hero");
+    site = join(sandbox, "fragments");
     assert.equal(run(["init", site], sandbox).status, 0);
-    const cards = [`#### One\n\n${long}\n\n##### Part of one\n\nMore.`, "#### Two\n\n```md\n### Not a card\n```",
-      ...[3, 4, 5, 6, 7, 8, 9].map(number => `#### Card ${number}\n\nText.`)];
-    await writeFile(join(site, "_content", "en", "heroCards.md"),
-      `---\ntitle: Nine <cards>\n---\n\n<!-- Each #### heading starts a card. --> <!-- Nine of them. -->\n\n${cards.join("\n\n")}\n`);
     await writeFile(join(site, "_content", "en", "notice.md"), "---\ntitle: Notice\n---\n\nClosed on *Monday*.\n");
+    // A fragment shows components as a page does, hides what a comment hides as a region does, up to the next line
+    // that ends in --> or --!>, also within a directive between backticks, a block of HTML, which stays whole, and a
+    // formula, keeps the blocks around a comment apart, as a page does, which ends a list at a comment, and keeps a
+    // name that is no component as written. A comment leaves nothing within <pre> or <textarea>, also on the line of
+    // another element, nor among the options of a directive or at the ends of its text, which is empty if the comment
+    // hides all of it. A comment of HTML around one ends where it begins, as in a page, on its own or in a block of HTML.
+    await writeFile(join(site, "_content", "en", "banner.md"), "---\ntitle: Banner\n---\n\nToday:\n\n" +
+      "```{{componentSlider}}\n---\nstart: 0\nend: 4\nsteps: []\n---\n```\n\n{{componentSlyder}}\n\n<!--\n```{{componentMermaid}}\nflowchart LR\n  a --> b\n```\n-->\n" +
+      "\n<!--\nA note -->\n\nAfter the note.\n\n<!--\nAnother note --!>\n\nAfter the other note.\n\n" +
+      "{{componentFlower}}\n<!--\n{{componentGallery}}\n-->\n{{componentSlyder}}\n\n" +
+      "```{note}\n<!--\nflowchart LR\n  c --> d\nHidden in a callout.\n-->\nShown in a callout.\n```\n\n- First\n<!--\n- Hidden\n-->\n- Last\n\n" +
+      '<p class="social">\n<a href="/a">A</a>\n<!--\n<a href="/c">Hidden</a>\n-->\n<a href="/b">B</a>\n</p>\n\n$$\na + b\n<!--\nc + d\n-->\n$$\n\n' +
+      "<pre>\nKept in a pre.\n<!--\nHidden in a pre.\n-->\nAlso kept.\n</pre>\n\n" +
+      '<div class="form">\n  <textarea>\nKept in a text area.\n<!--\nHidden in a text area.\n-->\n  </textarea>\n</div>\n\n' +
+      '<div class="note"><textarea>\nKept in another text area.\n<!--\nHidden in another text area.\n-->\n</textarea></div>\n\n' +
+      "<!-- An old note\n<!--\nHidden in an old note.\n-->\nafter it. -->\n\n" +
+      '<div class="todo">\n<!-- To do: a link to Mastodon\n<!--\n<a href="/x">Hidden in a block.</a>\n-->\n<a href="/y">Y</a>\n</div>\n\n' +
+      ":::{image} /assets/img/logo.svg\n:alt: Logo\n<!--\n:width: 200\n-->\n:align: center\n:::\n\n" +
+      ":::{figure} /assets/img/logo.svg\n<!--\nHidden before the options.\n-->\n---\nalt: A logo\n<!--\nwidth: 200\n-->\n---\nThe caption.\n:::\n\n" +
+      ":::{tip} Remember to save.\n\n<!--\nHidden in a tip.\n-->\n:::\n");
+    await writeFile(join(site, "_content", "en", "pages", "sliders.md"), "---\ntitle: Sliders\n---\n\n{{componentSlider}}\n");
     await writeFile(join(site, "_content", "en", "footer.md"),
       "---\n---\n\nBefore the first.\n\n#### First\n\n##### Within\n\nText.\n\n#### Second\n\n- Item\n");
     await rm(join(site, "_content", "de", "footer.md"));
     const documentFile = join(site, "templates", "document.html");
     const template = await readFile(documentFile, "utf8");
     await writeFile(documentFile, template.replace('  <div class="page">',
-      '  <section class="notice"><h2>{{noticeTitle}}</h2>{{noticeContent}}</section>\n  <div class="page">'));
+      '  <section class="notice"><h2>{{noticeTitle}}</h2>{{noticeContent}}</section>\n' +
+      '  <section class="banner">{{bannerContent}}</section>\n  <div class="page">'));
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
-  });
-
-  test("shows every card of heroCards.md in full, each from one #### heading to the next", async () => {
-    const html = await page("en/index.html");
-    const hero = html.slice(html.indexOf("<h3>Nine"), html.indexOf("</aside>"));
-    assert.ok(hero.startsWith("<h3>Nine &lt;cards&gt;</h3>"));
-    assert.equal(hero.match(/<div>\n<h4>/g).length, 9);
-    assert.ok(hero.includes(`<div>\n<h4>One</h4>\n<p>${long}</p>\n<h5>Part of one</h5>\n<p>More.</p>\n</div>`));
-    assert.ok(hero.includes('<div>\n<h4>Two</h4>\n<pre tabindex="0"><code class="language-md"><span class="hljs-section">### Not a card</span>\n</code></pre>\n</div>'));
   });
 
   test("splits a fragment into sections at its #### headings, with what stands before the first one as a section of its own", async () => {
@@ -2331,12 +2371,98 @@ describe("a site with its own hero cards and fragments", () => {
     assert.equal(footer(await page("de/pages/about/index.html")), '<div class="footer-sections">\n\n    </div>\n  ');
   });
 
+  test("shows the components of a fragment, each with the next id of the page, a name that is no component as written, and nothing that a comment hides", async () => {
+    const html = await page("en/pages/sliders/index.html");
+    const banner = html.slice(html.indexOf('<section class="banner">'), html.indexOf('<div class="page">'));
+    assert.ok(banner.startsWith('<section class="banner"><p>Today:</p>\n<link rel="stylesheet" href="/components/componentSlider/'));
+    // The page shows the first slider, the banner the second and the overlay the third.
+    assert.ok(banner.includes('<input id="componentSlider-2-input" type="range" min="0" max="4" value="2">'));
+    assert.ok(html.includes('<input id="componentSlider-3-input" '));
+    assert.ok(banner.includes("<p>{{componentSlyder}}</p>"));
+    assert.ok(banner.includes("<!-- An old note\n<!---->\n<p>after it. --&gt;</p>"), banner);
+    assert.ok(banner.includes('<div class="todo">\n<!-- To do: a link to Mastodon\n<!---->\n<a href="/y">Y</a>\n</div>'), banner);
+    assert.doesNotMatch(banner.replace("<!-- An old note\n<!---->\n", "").replace("<!-- To do: a link to Mastodon\n<!---->\n", ""),
+      /flowchart|<!--(?!-->)|A note|Another note|Hidden|<component-mermaid|<component-gallery/);
+    assert.ok(banner.includes("<p>After the note.</p>\n<p>After the other note.</p>"));
+    assert.match(banner, /<\/component-flower>\n<p>{{componentSlyder}}<\/p>\n<div class="admonition note" role="note">\n<p class="admonition-title">Note<\/p>\n<p>Shown in a callout\.<\/p>\n<\/div>/);
+    assert.ok(banner.includes("<ul>\n<li>First</li>\n</ul>\n<ul>\n<li>Last</li>\n</ul>"), banner);
+    assert.match(banner, /<p class="social">\n<a href="\/a">A<\/a>\n(?:<!---->\n)*<a href="\/b">B<\/a>\n<\/p>/);
+    assert.match(banner, /<math display="block"[^>]*><mrow><mi>a<\/mi><mo>\+<\/mo><mi>b<\/mi><\/mrow><\/math>/);
+    assert.ok(banner.includes("<pre>\nKept in a pre.\nAlso kept.\n</pre>"), banner);
+    assert.ok(banner.includes('<div class="form">\n  <textarea>\nKept in a text area.\n  </textarea>\n</div>'), banner);
+    assert.ok(banner.includes('<div class="note"><textarea>\nKept in another text area.\n</textarea></div>'), banner);
+    assert.ok(banner.includes('<p class="align-center"><img src="/assets/img/logo.svg" alt="Logo"></p>'), banner);
+    assert.ok(banner.includes('<figure>\n<img src="/assets/img/logo.svg" alt="A logo">\n<figcaption>\n<p>The caption.</p>\n</figcaption>\n</figure>'), banner);
+    assert.ok(banner.includes('<div class="admonition tip" role="note">\n<p class="admonition-title">Tip</p>\n<p>Remember to save.</p>\n</div>'), banner);
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(ids.length, new Set(ids).size);
+    assert.ok((await page("de/pages/about/index.html")).includes('<section class="banner"></section>'));
+  });
+
   test("gives templates each Markdown file directly in _content/<language>/ without publishing it", async () => {
     assert.ok((await page("en/posts/index.html")).includes(
       '<section class="notice"><h2>Notice</h2><p>Closed on <em>Monday</em>.</p>\n</section>'));
     assert.ok((await page("de/posts/index.html")).includes('<section class="notice"><h2></h2></section>'));
-    for (const name of ["heroCards", "overlayCards", "notice", "footer"]) {
+    for (const name of ["hero", "overlay", "notice", "footer"]) {
       await assert.rejects(stat(join(site, "public", "en", name)), { code: "ENOENT" });
+    }
+  });
+
+  test("stops at a comment without an end, with the line that opens it, also within a directive between backticks, and keeps the previous output", async () => {
+    const file = join("_content", "en", "notice.md");
+    const source = await readFile(join(site, file), "utf8");
+    const previous = await page("en/posts/index.html");
+    try {
+      for (const markdown of ["Closed.\n\n<!--\nA note\n\nOpen again.\n", "```{note}\nClosed.\n<!--\nA note\n```\n"]) {
+        await writeFile(join(site, file), `---\ntitle: Notice\n---\n\n${markdown}`);
+        const result = run(["build"], site);
+        assert.equal(result.status, 1, markdown);
+        const message = `Cannot build ${file}: the comment that opens on line 7 has no end, so it would hide the rest of the file.\n` +
+          "End it with a line -->.";
+        assert.equal(result.stderr, `${message}\n`);
+        assert.equal(await page("en/posts/index.html"), previous);
+        assert.deepEqual(JSON.parse(run(["check", "--json"], site).stdout).errors, [{ file, line: 7, message }]);
+      }
+    } finally {
+      await writeFile(join(site, file), source);
+    }
+  });
+
+  test("checks a fragment that no template shows", async () => {
+    const file = join("_content", "en", "unused.md");
+    const previous = await page("en/posts/index.html");
+    try {
+      await writeFile(join(site, file), "---\ntitle: Unused\n---\n\n:::{figure}\nNo image.\n:::\n");
+      const result = run(["build"], site);
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, new RegExp(`^Cannot build ${file.replaceAll("\\", "\\\\")}: its \\{figure\\} directive lacks its image: `));
+      assert.equal(await page("en/posts/index.html"), previous);
+      assert.equal(run(["check"], site).status, 1);
+    } finally {
+      await rm(join(site, file));
+    }
+  });
+
+  test("names the file of a fragment or a region that stops the build in the report of blyss check, also in a directory with a space", async () => {
+    const spaced = join(sandbox, "spaced");
+    assert.equal(run(["init", spaced], sandbox).status, 0);
+    await rename(join(spaced, "_content"), join(spaced, "my content"));
+    const configFile = join(spaced, "blyss.config.js");
+    const config = await readFile(configFile, "utf8");
+    assert.ok(config.includes('content: "_content"'));
+    await writeFile(configFile, config.replace('content: "_content"', 'content: "my content"'));
+    // A comment without an end, a fragment whose name templates cannot use and the former cards of the hero.
+    for (const [name, markdown] of [["notice.md", "---\ntitle: Notice\n---\n\n<!--\nA note\n"],
+      ["my notice.md", "---\ntitle: Notice\n---\n\nText.\n"], ["heroCards.md", "---\ntitle: Why\n---\n\n#### Card\n\nText.\n"]]) {
+      const file = join("my content", "en", name);
+      await writeFile(join(spaced, file), markdown);
+      try {
+        const check = run(["check", "--json"], spaced);
+        assert.equal(check.status, 1, name);
+        assert.deepEqual(JSON.parse(check.stdout).errors.map(error => error.file), [file]);
+      } finally {
+        await rm(join(spaced, file));
+      }
     }
   });
 });
@@ -2356,7 +2482,7 @@ describe("a site with its own layout and component settings", () => {
     return html.slice(html.indexOf("<component-flower "), html.indexOf("</component-flower>"));
   };
   const settings = config => config.slice(config.indexOf("  layout: {"), config.indexOf("  directories: {"));
-  const regions = "  hero: {},\n  overlay: {},\n";
+  const regions = "  overlay: {},\n";
 
   before(async () => {
     site = join(sandbox, "custom-layout");
@@ -2463,8 +2589,6 @@ describe("a site with its own hero and overlay", () => {
   // The hero or the overlay of a page, or nothing, and the components of such a region in their order.
   const region = async (path, name) => (await page(path)).match(new RegExp(`<aside class="${name}"[\\s\\S]*?</aside>`))?.[0] ?? "";
   const components = html => [...html.matchAll(/<(component-[a-z]+) /g)].map(match => match[1]);
-  // The headings of the starter's cards of the hero and of the overlay, by region and language: their title first.
-  const headings = { hero: {}, overlay: {} };
 
   before(async () => {
     site = join(sandbox, "regions");
@@ -2472,17 +2596,11 @@ describe("a site with its own hero and overlay", () => {
     await ensureBook(site);
     configFile = join(site, "blyss.config.js");
     config = await readFile(configFile, "utf8");
-    for (const name of ["hero", "overlay"]) {
-      for (const language of ["en", "de"]) {
-        const { title, headings: cards } = await starterText(language, `${name}Cards.md`);
-        headings[name][language] = [`<h3>${title}</h3>`, ...cards.map(card => `<h4>${card}</h4>`)];
-      }
-    }
   });
 
-  // Builds the site with other settings for the hero, the overlay and their synchronisation.
+  // Builds the site with other settings for the overlay and the synchronisation of the regions.
   async function buildWith(settings) {
-    const [start, end] = [config.indexOf("  hero: {"), config.indexOf("\n  components: {")];
+    const [start, end] = [config.indexOf("\n  overlay: {") + 1, config.indexOf("\n  components: {")];
     assert.ok(start > 0 && end > start);
     await writeFile(configFile, config.slice(0, start) + settings + config.slice(end));
     const result = run(["build"], site);
@@ -2497,17 +2615,20 @@ describe("a site with its own hero and overlay", () => {
   }
   const block = name => `\`\`\`{{${name}}}\n\`\`\`\n`;
 
-  test("shows the components of hero.md and of overlay.md in their order, named by a paragraph or by a block, and the cards that are switched on", async () => {
-    await writeRegions(`{{componentFlower}}\n\n${block("componentGallery")}`, block("componentGallery"));
-    await buildWith(`  hero: { cards: false },
-  overlay: { showOn: { home: true, book: false }, cards: true },`);
+  test("shows hero.md and overlay.md in the order of their files: text, directives and components, named by a paragraph or by a block", async () => {
+    const cards = "::::{grid} 1 2\n:::{card} One\nFirst.\n:::\n:::{card} Two\nSecond.\n:::\n::::\n";
+    await writeRegions(`Hero *text*.\n\n{{componentFlower}}\n\n### Cards\n\n${cards}\n${block("componentGallery")}\nThe end.\n`,
+      block("componentGallery"));
+    await buildWith("  overlay: { showOn: { home: true, book: false } },");
     const hero = await region("en/index.html", "hero");
     assert.deepEqual(components(hero), ["component-flower", "component-gallery"]);
-    assert.ok(hero.includes("<h3></h3>"));
-    for (const heading of headings.hero.en) assert.ok(!hero.includes(heading), heading);
+    const parts = ["<p>Hero <em>text</em>.</p>", "<component-flower ", "<h3>Cards</h3>", '<div class="grid" style="--columns-xs: 1; --columns-sm: 2;',
+      '<p class="card-title">One</p>', '<p class="card-title">Two</p>', "<component-gallery ", "<p>The end.</p>"];
+    const places = parts.map(part => hero.indexOf(part));
+    assert.ok(places.every(place => place > 0), String(places));
+    assert.deepEqual(places, places.toSorted((a, b) => a - b));
     const overlay = await region("en/index.html", "overlay");
     assert.deepEqual(components(overlay), ["component-gallery"]);
-    for (const heading of headings.overlay.en) assert.ok(overlay.includes(heading), heading);
     const home = await page("en/index.html");
     assert.equal(home.match(/ id="[^"]+"/g).length, new Set(home.match(/ id="[^"]+"/g)).size);
     for (const [path, shown] of [[`en/books/${firstBook}/index.html`, false], [`de/books/${firstBook}/index.html`, false],
@@ -2517,70 +2638,65 @@ describe("a site with its own hero and overlay", () => {
     }
   });
 
-  test("leaves out a hero and an overlay without a component and without cards", async () => {
-    await writeRegions("", "");
-    await buildWith("  hero: { cards: false },\n  overlay: { cards: false },");
-    for (const path of ["en/index.html", "de/index.html", "en/pages/about/index.html", "de/posts/index.html"]) {
+  test("leaves out a hero and an overlay whose file shows nothing, and those of a language that lacks the file", async () => {
+    await writeRegions("<!--\n{{componentFlower}}\n-->\n\n<!-- Nothing to show. -->\n", "Overlay.\n");
+    await writeFile(join(site, "_content", "de", "hero.md"), "");
+    await rm(join(site, "_content", "de", "overlay.md"));
+    await buildWith("");
+    for (const path of ["de/index.html", "de/pages/about/index.html", "de/posts/index.html"]) {
       const html = await page(path);
       // The regions follow the content of the page, which may show components of its own.
       assert.doesNotMatch(html.slice(html.indexOf("</main>")), /<aside|<component-/, path);
-      for (const name of ["hero", "overlay"]) assert.ok(!html.includes(headings[name][path.slice(0, 2)][0]), path);
       assert.doesNotMatch(html, /{{\w+}}/, path);
       assert.match(html, /<\/div>\s*<footer>/, path);
     }
+    assert.equal(await region("en/index.html", "hero"), "");
+    assert.ok((await region("en/index.html", "overlay")).includes("<p>Overlay.</p>"));
   });
 
-  test("shows the cards alone without settings, the overlay on every kind of page", async () => {
+  test("shows the overlay on every kind of page without settings", async () => {
+    await writeRegions("Hero *text*.\n", "Overlay *text*.\n");
     await buildWith("");
-    const hero = await region("de/index.html", "hero");
-    assert.deepEqual(components(hero), []);
-    for (const heading of headings.hero.de) assert.ok(hero.includes(heading), heading);
-    for (const path of ["de/index.html", "en/pages/about/index.html", `en/books/${firstBook}/index.html`, "en/404.html"]) {
-      const overlay = await region(path, "overlay");
-      assert.deepEqual(components(overlay), [], path);
-      assert.ok(overlay.includes(headings.overlay[path.slice(0, 2)][0]), path);
+    assert.ok((await region("de/index.html", "hero")).includes("<p>Hero <em>text</em>.</p>"));
+    for (const path of ["de/index.html", "en/pages/about/index.html", `en/posts/${englishPost.slug}/index.html`,
+      `en/books/${firstBook}/index.html`, "de/tags/index.html", "en/404.html"]) {
+      assert.ok((await region(path, "overlay")).includes("<p>Overlay <em>text</em>.</p>"), path);
+      if (path !== "de/index.html") assert.equal(await region(path, "hero"), "", path);
     }
   });
 
-  test("gives the overlay the components and the cards of the hero if synchroniseHeroOverlay is true", async () => {
-    await writeRegions(block("componentFlower"), block("componentSlider") + block("componentGallery"));
-    await buildWith(`  hero: { cards: true },
-  overlay: { showOn: { post: false }, cards: false },
-  synchroniseHeroOverlay: true,`);
+  test("gives the overlay the content of the hero if synchroniseHeroOverlay is true", async () => {
+    await writeRegions(`### Hero\n\n${block("componentFlower")}`, `### Overlay\n\n${block("componentSlider")}${block("componentGallery")}`);
+    await buildWith("  overlay: { showOn: { post: false } },\n  synchroniseHeroOverlay: true,");
     const hero = await region("en/index.html", "hero");
-    // From the first component to the end of the cards, the overlay is the hero.
-    const parts = html => html.slice(html.indexOf("<link "), html.lastIndexOf("</div>"));
+    // From the heading to the end of the component, the overlay is the hero.
+    const content = html => html.slice(html.indexOf("<h3>Hero</h3>"), html.lastIndexOf("</component-flower>"));
+    assert.ok(content(hero).includes("<component-flower "));
     for (const path of ["en/index.html", "en/pages/about/index.html", "en/tags/index.html"]) {
       const overlay = await region(path, "overlay");
       assert.deepEqual(components(overlay), ["component-flower"], path);
       assert.ok(overlay.includes('aria-labelledby="componentFlower-'), path);
-      for (const heading of headings.hero.en) assert.ok(overlay.includes(heading), path);
-      assert.ok(!overlay.includes(headings.overlay.en[0]), path);
+      assert.ok(!overlay.includes("<h3>Overlay</h3>"), path);
     }
-    assert.equal(parts(await region("en/pages/about/index.html", "overlay")), parts(hero));
+    assert.equal(content(await region("en/pages/about/index.html", "overlay")), content(hero));
     assert.equal(await region(`en/posts/${englishPost.slug}/index.html`, "overlay"), "");
   });
 
-  test("places a block above or below the cards, with settings of its own, and hides one in a comment", async () => {
+  test("gives a block settings of its own, and hides one in a comment", async () => {
     // A comment hides a block up to a line of --> alone, not up to the arrow of a diagram; within a block, it is text.
     const hero = block("componentGallery") +
       "<!--\n```{{componentMermaid}}\nflowchart LR\n  a --> b\n```\n-->\n" +
-      '```{{componentSlider}}\n---\nregionPosition: below\nstart: 0\nend: 10\nsteps:\n  - value: 5\n    description:\n      en: Half\n      de: Hälfte\n---\n```\n' +
-      '```{{componentFlower}}\n---\nregionPosition: below\npetals: 3\n---\n\n### One\n\n<!--\nkept\n-->\n```\n';
+      '```{{componentSlider}}\n---\nstart: 0\nend: 10\nsteps:\n  - value: 5\n    description:\n      en: Half\n      de: Hälfte\n---\n```\n' +
+      '```{{componentFlower}}\n---\npetals: 3\n---\n\n### One\n\n<!--\nkept\n-->\n```\n';
     await writeRegions(hero, "");
-    await buildWith("  hero: {},\n  overlay: { showOn: { home: true } },\n  synchroniseHeroOverlay: true,");
+    await buildWith("  overlay: { showOn: { home: true } },\n  synchroniseHeroOverlay: true,");
     for (const language of ["en", "de"]) {
       const html = await page(`${language}/index.html`);
       const content = await region(`${language}/index.html`, "hero");
-      assert.ok(content.indexOf("<component-gallery ") < content.indexOf('class="region-cards"'));
-      assert.ok(content.indexOf('class="region-cards"') < content.indexOf("<component-slider "));
-      assert.ok(content.indexOf("<component-slider ") < content.indexOf("<component-flower "));
       assert.deepEqual(components(content), ["component-gallery", "component-slider", "component-flower"]);
       assert.ok(content.includes("<li>\n<h3>One</h3>\n<!--\nkept\n-->"));
       assert.ok(content.includes(language === "de" ? "<span>Hälfte</span>" : "<span>Half</span>"));
       assert.ok(content.includes('min="0" max="10" value="5"'));
-      // The place of a block is no setting of its component.
-      assert.doesNotMatch(content, /regionPosition/);
       const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
       assert.equal(ids.length, new Set(ids).size);
       assert.ok(html.includes('id="componentSlider-2-input"'));
@@ -2597,7 +2713,7 @@ describe("a site with its own hero and overlay", () => {
 export default ({ languageKey }) => { appendFileSync(${JSON.stringify(calls)}, languageKey + "\\n"); return {}; };
 `);
       await writeRegions("", "```{{probe}}\n---\nlevel: 5\n---\n```\n");
-      await buildWith("  hero: {},\n  overlay: {},");
+      await buildWith("  overlay: {},");
       for (const path of ["en/pages/about/index.html", "en/posts/index.html", `de/books/${firstBook}/index.html`, "de/404.html"]) {
         assert.ok((await page(path)).includes('<p id="probe-1">5</p>'), path);
       }
@@ -2611,7 +2727,7 @@ export default ({ languageKey }) => { appendFileSync(${JSON.stringify(calls)}, l
 
   test("refuses what a region cannot show and keeps the previous output", async () => {
     await writeRegions(block("componentGallery"), "");
-    await buildWith("  hero: {},\n  overlay: {},");
+    await buildWith("  overlay: {},");
     const previous = await page("en/index.html");
     // The build stops with a message, which is given as a whole or by a pattern.
     const refused = async problem => {
@@ -2622,43 +2738,64 @@ export default ({ languageKey }) => { appendFileSync(${JSON.stringify(calls)}, l
       assert.equal(await page("en/index.html"), previous);
     };
     // The components of a region were switched on and off in blyss.config.js.
-    const [start, end] = [config.indexOf("  hero: {"), config.indexOf("\n  components: {")];
-    await writeFile(configFile, `${config.slice(0, start)}  hero: { components: { componentSlider: true } },\n${config.slice(end)}`);
+    const [start, end] = [config.indexOf("\n  overlay: {") + 1, config.indexOf("\n  components: {")];
+    await writeFile(configFile, `${config.slice(0, start)}  hero: { components: { componentSlider: true } },${config.slice(end)}`);
     await refused(`Cannot use hero.components: the hero shows the components of ${join("_content", "<language>", "hero.md")}, ` +
       "which this setting used to switch on and off.\nRemove the setting, and name each component that it switches on in that file.\n");
     await writeFile(configFile, config);
-    for (const [hero, problem] of [
-      ["Some *text*.\n", /hero\.md: it shows the components of the hero, but "Some \*text\*\." shows none\.\nShow a component with a paragraph /],
-      ["<!-- a --> Some text. <!-- b -->\n",
-        /hero\.md: it shows the components of the hero, but "<!-- a --> Some text\. <!-- b -->" shows none\.\nShow a component /],
-      ["{{componentSlyder}}\n", /hero\.md: there is no component "componentSlyder" in components\/\.\n$/],
-      ["{{componentSliderHero}}\n", /hero\.md: componentSliderHero was a variant of componentSlider, and components have no variants any more\.\nWrite componentSlider instead: /],
-      ["```{{componentSlider}}\n---\nregionPosition: sideways\n---\n```\n",
-        /hero\.md: its {{componentSlider}} block cannot use regionPosition "sideways", which must be "above" or "below"\.\n$/],
-      ["```{{componentSlider}}\n---\nsteps:\n  - value: 5\n   description: Half\n---\n```\n",
+    const placed = region => new RegExp(`${region}\\.md: its {{componentSlider}} block has regionPosition, but the ${region} shows ` +
+      `${region}\\.md in its order\\.\\nRemove the setting, and move the block to where the ${region} should show it\\.\\n$`);
+    const above = "```{{componentSlider}}\n---\nregionPosition: above\n---\n```\n";
+    for (const [hero, overlay, problem] of [
+      ["{{componentSlyder}}\n", "", /hero\.md: there is no component "componentSlyder" in components\/\.\n$/],
+      ["", "Text.\n\n{{componentSlyder}}\n", /overlay\.md: there is no component "componentSlyder" in components\/\.\n$/],
+      ["{{componentSliderHero}}\n", "", /hero\.md: componentSliderHero was a variant of componentSlider, and components have no variants any more\.\nWrite componentSlider instead: /],
+      [above, "", placed("hero")],
+      ["", `Text.\n\n${above}`, placed("overlay")],
+      ["```{{componentSlider}}\n---\nsteps:\n  - value: 5\n   description: Half\n---\n```\n", "",
         /hero\.md: line 4 of the front matter of its {{componentSlider}} block is "description: Half", which fits none of the lines above it\.\n/]
     ]) {
-      await writeRegions(hero, "");
+      await writeRegions(hero, overlay);
       await refused(problem);
     }
-    // A block is checked even if no page shows its region, and a template needs the placeholder of its place.
+    // A block is checked even if no page shows its region, and the template of a region shows all of it with {{content}}.
     const template = join(site, "templates", "hero.html");
     const written = await readFile(template, "utf8");
+    assert.ok(written.includes("{{content}}"));
+    const parts = (placeholders, them) => `Cannot build with ${join("templates", "hero.html")}: it shows the hero in parts, with ${placeholders}, ` +
+      `but hero.md holds all of the hero now.\nReplace ${them} with one {{content}}, which shows that file.\n`;
+    const cards = join(site, "_content", "en", "cards.md");
+    const texts = join(site, "components", "texts", "texts.html");
     try {
       await writeRegions("```{{componentFlower}}\n---\npetals: 2\n---\n```\n", "");
       await rm(template);
       await refused(/hero\.md: its {{componentFlower}} block cannot use petals 2, which must be a whole number from 3 to 24\.\n$/);
-      await writeRegions("```{{componentGallery}}\n---\nregionPosition: below\n---\n```\n", "");
-      await writeFile(template, written.replace("{{componentsBelow}}", ""));
-      await refused(`Cannot build with ${join("templates", "hero.html")}: it lacks {{componentsBelow}}, which shows the components that ` +
-        `${join("_content", "de", "hero.md")} places below the cards.\nAdd the placeholder to the template.\n`);
+      await writeRegions(block("componentGallery"), "");
+      await writeFile(template, written.replace("{{content}}", "{{components}}\n<h3>{{cardsTitle}}</h3>\n{{cards}}\n{{componentsBelow}}"));
+      await refused(parts("{{components}}, {{cardsTitle}}, {{cards}} and {{componentsBelow}}", "them"));
+      await writeFile(template, written.replace("{{content}}", "{{texts}}"));
+      await refused(parts("{{texts}}", "it"));
+      await writeFile(template, written.replace("{{content}}", ""));
+      await refused(`Cannot build with ${join("templates", "hero.html")}: it lacks {{content}}, so the hero would show nothing of hero.md.\n` +
+        "Add {{content}} where the hero should show that file.\n");
+      // A fragment or a component of the website may bear the name of a former placeholder, which then shows it.
+      await writeFile(cards, "---\ntitle: Cards of a fragment\n---\n");
+      await mkdir(dirname(texts), { recursive: true });
+      await writeFile(texts, '<p id="{{id}}">Texts of a component</p>\n');
+      await writeFile(template, written.replace("{{content}}", "<h3>{{cardsTitle}}</h3>\n{{texts}}\n{{content}}"));
+      const result = run(["build"], site);
+      assert.equal(result.status, 0, result.stderr);
+      const hero = await region("en/index.html", "hero");
+      assert.ok(hero.includes("<h3>Cards of a fragment</h3>") && hero.includes('<p id="texts-1">Texts of a component</p>'), hero);
     } finally {
       await writeFile(template, written);
+      await rm(cards, { force: true });
+      await rm(dirname(texts), { recursive: true, force: true });
     }
   });
 
   test("has neither a hero nor an overlay without their templates", async () => {
-    await writeRegions("", "");
+    await writeRegions("Hero.\n", "Overlay.\n");
     for (const template of ["hero.html", "overlay.html"]) await rm(join(site, "templates", template));
     await writeFile(configFile, config);
     const result = run(["build"], site);
@@ -2865,8 +3002,8 @@ export default ({ settings, source, texts, refuse }) => {
       '```{{componentMermaid}}\n---\nlibrary: /mermaid.mjs?v=1&x="y"\n---\n\ngraph TD\n```\n');
     // Formulas are read in every text: in that of a component and in those of the hero.
     await writeFile(join(site, sliderText), `${await readFile(join(site, sliderText), "utf8")}\nA formula $s$.\n`);
-    const heroCards = join(site, "_content", "en", "heroCards.md");
-    await writeFile(heroCards, `${await readFile(heroCards, "utf8")}\n#### Formula\n\nA formula $h$.\n`);
+    const hero = join(site, "_content", "en", "hero.md");
+    await writeFile(hero, `${await readFile(hero, "utf8")}\n### Formula\n\nA formula $h$.\n`);
     // The diagrams of the starter's components, a task list and a footnote, in each language.
     for (const language of ["en", "de"]) {
       await writeFile(join(site, "_content", language, "pages", "diagrams.md"), "---\ntitle: Diagrams\n---\n\n- [x] Done\n- [ ] Open\n\n" +
@@ -2892,7 +3029,7 @@ export default ({ settings, source, texts, refuse }) => {
       `comes ${formula("w")}.</p>`));
     const home = await page("en/index.html");
     assert.ok(home.includes(`<p>A formula ${formula("s")}.</p>`));
-    assert.ok(home.includes(`<div>\n<h4>Formula</h4>\n<p>A formula ${formula("h")}.</p>\n</div>`));
+    assert.ok(home.includes(`<h3>Formula</h3>\n<p>A formula ${formula("h")}.</p>`));
   });
 
   test("numbers the footnotes by their first references and lists those that the text refers to, each with its links back", async () => {
@@ -3019,7 +3156,15 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     `${fence}{r}\nplot(x)\n${fence}`,
     ":::{tab-set}\nTabs.\n:::",
     `${fence}{{componentMermaid}}\ngraph TD\n${fence}`,
-    `::::{note}\n${fence}mermaid\ngraph LR\n${fence}\n::::`
+    `::::{note}\n${fence}mermaid\ngraph LR\n${fence}\n::::`,
+    // Grids of cards: a card with a header and a footer, one that is a link, with a footnote, and an alert in a card
+    // of a grid within a grid.
+    "::::{grid} 1 1 2 3\n:::{card} A *title*\n:header: Above\n:footer: **Below**\nA text.\n:::\n" +
+      ":::{grid-item-card} Github[^card] [docs](/docs/)\n:link: https://github.com/Blooniverse/Blyss\nWith [a link](/inner/).\n:::\n::::",
+    "[^card]: Card note.",
+    "::::::{grid}\n:::::{grid-item}\n::::{grid} 2\n:::{card}\n> [!TIP]\n> In a card.\n:::\n::::\n:::::\n::::::",
+    // A card with a URL whose title holds a link of HTML, and the link-type of Sphinx Design that says so.
+    '::::{grid}\n:::{card} See <a href="/elsewhere/">this</a>\n:link: /here/\n:link-type: url\n:::\n::::'
   ].join("\n\n")}\n`;
   // Labels and numbers, the images of a figure, callouts that open, a callout without a kind of its own, and the
   // alerts of GitHub.
@@ -3071,14 +3216,16 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
       `---\ntitle: Direktiven\ntranslationKey: directives\n---\n\n:::{note}\nText.\n:::\n\n${fence}{seealso}\nMehr.\n${fence}\n`);
     // A text of the hero is no page, but its callout is titled in its language as well; its formula has no number,
     // and its {ref} is no reference.
-    const heroCards = join(site, "_content", "de", "heroCards.md");
-    await writeFile(heroCards, `${await readFile(heroCards, "utf8")}\n#### Hinweisbox\n\n:::{tip}\nIm Hero.\n:::\n\n` +
-      "#### Formel\n\n$$\n\\begin{equation} E \\end{equation}\n$$\n\nKein Verweis: {ref}`formel`.\n");
+    const hero = join(site, "_content", "de", "hero.md");
+    await writeFile(hero, `${await readFile(hero, "utf8")}\n### Hinweisbox\n\n:::{tip}\nIm Hero.\n:::\n\n` +
+      "### Formel\n\n$$\n\\begin{equation} E \\end{equation}\n$$\n\nKein Verweis: {ref}`formel`.\n");
     await writeFile(join(site, labelled), labels);
     await writeFile(join(site, "_content", "de", "pages", "labels.md"),
       "---\ntitle: Labels\n---\n\n:::{figure} /assets/img/logo.svg\n:label: logo\nDas Logo.\n:::\n\n> [!TIP]\n> Ein Rat.\n\nSiehe [](#logo).\n");
-    // In a doc, a heading with a label has it as its id, which the heading below it leaves alone.
-    await writeFile(join(site, "_content", "en", "books", firstBook, "labelled.md"), "---\ntitle: Labelled\norder: 9\n---\n\n(setup)=\n## Setup\n\n## Setup\n");
+    // In a doc, a heading with a label has it as its id, which the heading below it leaves alone; the title of a card
+    // is no heading.
+    await writeFile(join(site, "_content", "en", "books", firstBook, "labelled.md"),
+      "---\ntitle: Labelled\norder: 9\n---\n\n(setup)=\n## Setup\n\n## Setup\n\n::::{grid}\n:::{card} Not a heading\nText.\n:::\n::::\n");
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
   });
@@ -3094,7 +3241,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     assert.ok(html.includes(callout("warning", "Warning", "<p>Only this text</p>\n")));
     assert.ok((await page("de/pages/directives/index.html"))
       .includes(callout("note", "Anmerkung", "<p>Text.</p>\n") + callout("seealso", "Siehe auch", "<p>Mehr.</p>\n")));
-    assert.ok((await page("de/index.html")).includes(`<div>\n<h4>Hinweisbox</h4>\n${callout("tip", "Tipp", "<p>Im Hero.</p>\n")}</div>`));
+    assert.ok((await page("de/index.html")).includes(`<h3>Hinweisbox</h3>\n${callout("tip", "Tipp", "<p>Im Hero.</p>\n")}`));
   });
 
   test("holds a directive and code within a directive, and a directive below a paragraph, in a list and in a quotation", async () => {
@@ -3105,6 +3252,25 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     assert.ok(html.includes(`<p>A paragraph.</p>\n${callout("hint", "Hint", "<p>Below a paragraph.</p>\n")}`));
     assert.ok(html.includes(`<li><p>Item</p>\n${callout("tip", "Tip", "<p>In a list.</p>\n")}</li>`));
     assert.ok(html.includes(`<blockquote>\n${callout("tip", "Tip", "<p>Quoted.</p>\n")}</blockquote>`));
+  });
+
+  test("lays out cards and grid items in the columns of a grid, also a grid within a grid, and makes a card with a URL a link, whose title holds no other link, followed by the references of its footnotes", async () => {
+    const html = await page("en/pages/directives/index.html");
+    const grid = (columns, cells) => `<div class="grid-container">\n<div class="grid" style="${columns.map((number, at) =>
+      `--columns-${["xs", "sm", "md", "lg"][at]}: ${number}`).join("; ")}">\n${cells}</div>\n</div>\n`;
+    assert.ok(html.includes(grid([1, 1, 2, 3],
+      '<div class="card">\n<div class="card-header">Above</div>\n<p class="card-title">A <em>title</em></p>\n<p>A text.</p>\n' +
+      '<div class="card-footer"><strong>Below</strong></div>\n</div>\n<div class="card card-link">\n' +
+      '<p class="card-title"><a target=_blank rel=noopener href="https://github.com/Blooniverse/Blyss">Github docs</a>' +
+      '<sup class="footnote-ref"><a href="#fn:3" id="fnref:3" role="doc-noteref">3</a></sup></p>\n' +
+      '<p>With <a href="/inner/">a link</a>.</p>\n</div>\n')));
+    assert.match(html, /<li id="fn:3">\n<p>Card note\.[^\n]*href="#fnref:3"/);
+    assert.ok(html.includes(grid([1, 2, 2, 2],
+      `<div class="grid-item">\n${grid([2, 2, 2, 2], `<div class="card">\n${callout("tip", "Tip", "<p>In a card.</p>\n")}</div>\n`)}</div>\n`)));
+    assert.ok(html.includes(grid([1, 2, 2, 2], '<div class="card card-link">\n<p class="card-title"><a href="/here/">See this</a></p>\n</div>\n')));
+    const doc = await page(`en/books/${firstBook}/labelled/index.html`);
+    assert.ok(doc.includes('<p class="card-title">Not a heading</p>'));
+    assert.ok(!doc.includes(">Not a heading</a>"));
   });
 
   test("shows an image and a figure with their description, width and alignment, and the body of a figure as its caption", async () => {
@@ -3166,7 +3332,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     assert.match(html, /<mi>h<\/mi><\/mtd><mtd[^>]*><mtext><\/mtext><\/mtd><\/mtr><\/mtable><\/math><\/div>/);
     assert.ok(!html.includes("tml-eqn"));
     // Any other text has no numbers, so that none stands twice on a page.
-    assert.match(await page("de/index.html"), /<h4>Formel<\/h4>\n<div class="math"><math [^\n]+<mi>E<\/mi><\/mtd><mtd[^>]*><mtext><\/mtext><\/mtd><\/mtr><\/mtable><\/math><\/div>/);
+    assert.match(await page("de/index.html"), /<h3>Formel<\/h3>\n<div class="math"><math [^\n]+<mi>E<\/mi><\/mtd><mtd[^>]*><mtext><\/mtext><\/mtd><\/mtr><\/mtable><\/math><\/div>/);
     // The footnote, which the text defines first, is shown last; one without a reference is not shown.
     assert.match(html, /<li id="fn:1">\n<p>Shown last, with <a href="#fig-note">Figure 4<\/a>\.<\/p>\n<div class="math" id="eq-note"><math [^\n]+<mtext class="tml-tag">\(7\)<\/mtext>[^\n]+\n<figure id="fig-note">\n[^\n]+\n<figcaption>\n<p><span class="caption-number">Figure 4<\/span><\/p>/);
     assert.ok(!html.includes("eq-unused"));
@@ -3211,8 +3377,8 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
   });
 
   test("refuses a label that is no name, stands twice, names nothing or belongs to no page, a link without a text that is no reference to an element with something to show, and a figure without an image", async () => {
-    const heroCards = join("_content", "en", "heroCards.md");
-    const hero = await readFile(join(site, heroCards), "utf8");
+    const heroFile = join("_content", "en", "hero.md");
+    const hero = await readFile(join(site, heroFile), "utf8");
     const link = "[The figure](#fig-logo)";
     for (const [file, original, search, replacement, message] of [
       [labelled, labels, ":label: fig-logo", ":label: fig logo", 'its label "fig logo" must be a name of letters, digits, hyphens, underscores, full stops and colons, such as "fig-harbour"\\.\\n$'],
@@ -3240,7 +3406,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
       [labelled, labels, ":class: dropdown", ":class: drop.down", 'its \\{note\\} directive cannot use class "drop\\.down", which must be the names of classes, ' +
         'each of letters, digits, hyphens and underscores, such as "dropdown"\\.\\n$'],
       [labelled, labels, ":open:", ":open: maybe", 'its \\{warning\\} directive cannot use open "maybe", which must be true or false\\.\\n$'],
-      [heroCards, hero, hero, `${hero}\n#### Figure\n\n:::{figure} /assets/img/logo.svg\n:label: hero\n:::\n`, "its \\{figure\\} directive has a label or a number, " +
+      [heroFile, hero, hero, `${hero}\n:::{figure} /assets/img/logo.svg\n:label: hero\n:::\n`, "its \\{figure\\} directive has a label or a number, " +
         "but only the text of a page, of a post or of a doc has labels and numbers\\.\\n$"]
     ]) {
       assert.ok(original.includes(search), search);
@@ -3259,12 +3425,13 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
   test("ignores an option that MyST gives a directive but Blyss does not use, and warns of it once for each file, directive and option", async () => {
     const html = await page("en/pages/directives/index.html");
     const myst = [["A note.", ":icon: false\nA note."], ["**Bold title**", ":icon: false\n**Bold title**"],
-      [":alt: A & B", ":alt: A & B\n:height: 2em\n:class: small"], ["align: center\n---", "align: center\nclass:\n  - small\n---"], ["{math}\n\\frac{1}{2}", "{math}\n:typst: 1/2\n\\frac{1}{2}"]]
+      [":alt: A & B", ":alt: A & B\n:height: 2em\n:class: small"], ["align: center\n---", "align: center\nclass:\n  - small\n---"], ["{math}\n\\frac{1}{2}", "{math}\n:typst: 1/2\n\\frac{1}{2}"],
+      ["{grid} 1 1 2 3", "{grid} 1 1 2 3\n:gutter: 2"], [":link: https", ":shadow: md\n:link: https"]]
       .reduce((text, [search, replacement]) => {
         assert.ok(text.includes(search), search);
         return text.replace(search, replacement);
       }, source);
-    const warnings = [["note", "icon"], ["image", "height"], ["image", "class"], ["figure", "class"], ["math", "typst"]]
+    const warnings = [["note", "icon"], ["image", "height"], ["image", "class"], ["figure", "class"], ["math", "typst"], ["grid", "gutter"], ["grid-item-card", "shadow"]]
       .map(([name, option]) => `Its {${name}} directive has the MyST option "${option}", which Blyss ignores.`);
     await writeFile(join(site, file), myst);
     try {
@@ -3280,7 +3447,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     }
   });
 
-  test("refuses an option that it does not know, a value that an option cannot have and a directive that lacks its image or its formula, and keeps the previous output", async () => {
+  test("refuses an option that it does not know, a value that an option cannot have and a directive that lacks its image, its formula or the title of its link, and keeps the previous output", async () => {
     const options = "; a line of text that starts like an option follows an empty line\\.\\n$";
     for (const [search, replacement, message] of [
       ["A note.", ":icon: false\n:iconn: false\nA note.", 'its \\{note\\} directive has the option "iconn", which Blyss does not know\\.\\n' +
@@ -3299,7 +3466,15 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
       ["{math}\n\\frac{1}{2}\n", "{math}\n", "its \\{math\\} directive has no formula\\.\\n$"],
       // A formula without dollar signs is refused without the advice on dollar signs.
       ["\\frac{3}{4}", "\\frac{3", "its formula :::\\{math\\} \\\\frac\\{3 ::: is not valid LaTeX\\.\\n.+\\n$"],
-      ["{math}`a*b*c`", "{math}`\\frac{`", "its formula \\{math\\}`\\\\frac\\{` is not valid LaTeX\\.\\n.+\\n$"]
+      ["{math}`a*b*c`", "{math}`\\frac{`", "its formula \\{math\\}`\\\\frac\\{` is not valid LaTeX\\.\\n.+\\n$"],
+      ["{grid} 1 1 2 3", "{grid} 1 1 2 3 4", 'its \\{grid\\} directive cannot use the columns "1 1 2 3 4", which must be up to four whole numbers ' +
+        'from 1 to 12, such as "1 1 2 3"\\.\\n$'],
+      [":link: https", ":linc: https", 'its \\{grid-item-card\\} directive has the option "linc", which Blyss does not know\\.\\n' +
+        `A \\{grid-item-card\\} directive can have "header", "footer", "url", "link" and "link-type"${options}`],
+      [":link-type: url", ":link-type: ref", 'its \\{card\\} directive cannot use link-type "ref", which must be "url", as Blyss takes ' +
+        'link for the URL of the target, such as "/en/about/"\\.\\n$'],
+      ["{grid-item-card} Github[^card] [docs](/docs/)", "{grid-item-card}", "its \\{grid-item-card\\} directive has a URL but no title, " +
+        "which is the text of its link: write the title after \\{grid-item-card\\}\\.\\n$"]
     ]) {
       assert.ok(source.includes(search), search);
       await writeFile(join(site, file), source.replace(search, replacement));
@@ -3326,10 +3501,12 @@ describe("invalid content", () => {
   const page = join("_content", "en", "pages", "about", "index.md");
   const about = join("_content", "en", "pages", "about.md");
   const post = join("_content", "en", "posts", "symbols.md");
-  const hero = join("_content", "en", "heroCards.md");
-  const overlay = join("_content", "en", "overlayCards.md");
-  const former = join("_content", "en", "overlayTexts.md");
+  const hero = join("_content", "en", "hero.md");
+  const heroCards = join("_content", "en", "heroCards.md");
+  const overlayCards = join("_content", "en", "overlayCards.md");
+  const overlayTexts = join("_content", "en", "overlayTexts.md");
   const fragment = join("_content", "en", "my-hero.md");
+  const notice = join("_content", "en", "notice.md");
   const text = join("_content", "en", "components", "componentSlyderHero.md");
   const variant = join("_content", "en", "components", "componentSliderHero.md");
   const french = join("_content", "fr", "pages", "index.md");
@@ -3378,29 +3555,25 @@ describe("invalid content", () => {
       `Cannot build ${dated}: its datePublished "10.11.2026" is not a date.\n${notADate}`],
     ["a doc whose dateModified names a day that its month lacks", modified, "---\ntitle: Modified\ndateModified: 2026-02-30\n---\n",
       `Cannot build ${modified}: its dateModified "2026-02-30" is not a date.\n${notADate}`],
-    ["hero cards whose title is a list", hero, "---\ntitle:\n  - Why\n---\n\n#### Card\n\nText.\n",
+    ["a hero whose title is a list", hero, "---\ntitle:\n  - Why\n---\n\nText.\n",
       `Cannot build ${hero}: its title holds a list or a group of fields, but it is a text.\nWrite the text on the line of the field.\n`],
-    ["hero cards with content before their first #### heading", hero, "Introduction.\n\n#### Card\n\nText.\n",
-      `Cannot build ${hero}: each of its cards starts with a #### heading, but there is content before the first one.\n`],
-    ["hero cards with text between two comments before their first #### heading", hero, "<!-- a --> Introduction. <!-- b -->\n\n#### Card\n",
-      `Cannot build ${hero}: each of its cards starts with a #### heading, but there is content before the first one.\n`],
-    ["hero cards with text after many comments before their first #### heading", hero, `${"<!-- -->".repeat(60)} Introduction.\n\n#### Card\n`,
-      `Cannot build ${hero}: each of its cards starts with a #### heading, but there is content before the first one.\n`],
-    ["overlay cards with content before their first #### heading", overlay, "---\ntitle: Cards\n---\n\n- Item\n\n#### Card\n",
-      `Cannot build ${overlay}: each of its cards starts with a #### heading, but there is content before the first one.\n`],
-    ["hero cards using an old ### heading", hero, "### Old\n\nText.\n",
-      `Cannot build ${hero}: its cards use a ### heading.\nChange each ### heading to #### to start a card below the region's title.\n`],
-    ["overlay cards using an old ### heading after a card", overlay, "#### New\n\nText.\n\n### Old\n",
-      `Cannot build ${overlay}: its cards use a ### heading.\nChange each ### heading to #### to start a card below the region's title.\n`],
-    ["hero cards using a ## heading after a card", hero, "#### Card\n\nText.\n\n## Section\n",
-      `Cannot build ${hero}: its cards use a ## heading.\nChange each ## heading to #### to start a card below the region's title.\n`],
-    ["hero cards using a ## heading in a quotation of a card", hero, "#### Card\n\n> ## Section\n",
-      `Cannot build ${hero}: its cards use a ## heading.\nChange each ## heading to #### to start a card below the region's title.\n`],
-    ["overlay cards in a file with their former name", former, "---\ntitle: Cards\n---\n\n#### Card\n\nText.\n",
-      `Cannot build ${former}: the cards of the overlay are those of overlayCards.md now.\nRename the file to overlayCards.md.\n`],
+    ["the cards of the hero in a file of their own", heroCards, "---\ntitle: Why\n---\n\n#### Card\n\nText.\n",
+      `Cannot build ${heroCards}: the hero shows only hero.md beside it, which holds its cards now.\n` +
+      "Move the cards into hero.md: the title as a ### heading, then a {grid} with a {card} for each #### heading. Then delete this file.\n"],
+    ["the cards of the overlay in a file of their own", overlayCards, "#### Card\n\nText.\n",
+      `Cannot build ${overlayCards}: the overlay shows only overlay.md beside it, which holds its cards now.\n` +
+      "Move the cards into overlay.md: the title as a ### heading, then a {grid} with a {card} for each #### heading. Then delete this file.\n"],
+    ["the cards of the overlay in a file with their former name", overlayTexts, "---\ntitle: Cards\n---\n\n#### Card\n\nText.\n",
+      `Cannot build ${overlayTexts}: the overlay shows only overlay.md beside it, which holds its cards now.\n` +
+      "Move the cards into overlay.md: the title as a ### heading, then a {grid} with a {card} for each #### heading. Then delete this file.\n"],
+    ["a fragment that shows a former variant of a component", notice, "---\ntitle: Notice\n---\n\n{{componentSliderHero}}\n",
+      `Cannot build ${notice}: componentSliderHero was a variant of componentSlider, and components have no variants any more.\n` +
+      "Write componentSlider instead: a block gives it a text and settings of its own, also in hero.md and overlay.md.\n"],
+    ["a fragment that gives a component a setting that it refuses", notice, "---\ntitle: Notice\n---\n\n```{{componentFlower}}\n---\npetals: 2\n---\n```\n",
+      `Cannot build ${notice}: its {{componentFlower}} block cannot use petals 2, which must be a whole number from 3 to 24.\n`],
     ["a fragment whose name templates cannot use", fragment, "---\ntitle: Mine\n---\n",
       `Cannot build ${fragment}: templates use its name in placeholders, so it must start with a Latin letter and contain ` +
-      "only Latin letters and digits, such as heroCards.md.\n"],
+      "only Latin letters and digits, such as footer.md.\n"],
     ["a text for a component that does not exist", text, "---\ntitle: Slider\n---\n",
       `Cannot build ${text}: there is no component "componentSlyderHero" in components/.\n`],
     ["the text of a former variant of a component", variant, "---\ntitle: Old slider\n---\n",
@@ -3614,11 +3787,11 @@ describe("invalid configuration", () => {
       ['paddingOverlay: "1rem"', 'paddingOverlay: "1em"', `layout.paddingOverlay "1em": ${length} "2vmin"`],
       ['alignOverlay: "centerExtra"', 'alignOverlay: "centerLeft"',
         'layout.alignOverlay "centerLeft": it must be "centerExtra", "left" or "center"'],
-      ["cards: true // all cards of _content/<language>/heroCards.md", "cards: 1 // all cards of _content/<language>/heroCards.md",
-        "hero.cards 1: it must be true (on) or false (off)"],
-      ["cards: true // all cards of _content/<language>/overlayCards.md", "texts: true // the former name of cards",
-        `overlay.texts: the setting is overlay.cards now, which switches the cards of ${join("_content", "<language>", "overlayCards.md")} ` +
-        "on and off.\nRename the setting to cards"],
+      ["  overlay: {\n", "  hero: [],\n  overlay: {\n", "hero []: it must be an object of settings"],
+      ["  overlay: {\n", "  hero: { cards: true },\n  overlay: {\n", `hero.cards: the hero shows the cards of ${join("_content", "<language>", "hero.md")}, ` +
+        "which this setting used to switch on and off.\nRemove the setting"],
+      ["  overlay: {\n", "  overlay: {\n    texts: false,\n", `overlay.texts: the overlay shows the cards of ${join("_content", "<language>", "overlay.md")}, ` +
+        "which this setting used to switch on and off.\nRemove the setting"],
       ["post: true,", "posts: true,",
         'overlay.showOn.posts: there is no kind of page "posts", only "home", "page", "post", "book", "list" and "not-found"'],
       ["home: false,", "home: 0,", "overlay.showOn.home 0: it must be true (on) or false (off)"],
@@ -3766,10 +3939,9 @@ describe("a website without a directory or a template", () => {
 
   test("names a placeholder that a template cannot fill, in the template of a page, of a region and of the document, and keeps the previous output", async () => {
     // A misspelt placeholder, a label, which only document.html and the regions have, a placeholder of another template,
-    // the content of hero.md, which shows the components of the hero and is no fragment, and the former name of {{cards}}.
-    for (const [name, placeholder, unknown, advice = "Correct its name or remove it."] of [["document.html", "{{pageTitle}}", "{{pageTitel}}"],
-      ["page.html", "{{title}}", "{{postsLabel}}"], ["overlay.html", "{{cards}}", "{{bookToc}}"], ["hero.html", "{{cardsTitle}}", "{{heroContent}}"],
-      ["hero.html", "{{cards}}", "{{texts}}", "It is {{cards}} now: rename it."]]) {
+    // and the content of hero.md, which the hero shows and which is no fragment.
+    for (const [name, placeholder, unknown] of [["document.html", "{{pageTitle}}", "{{pageTitel}}"], ["page.html", "{{title}}", "{{postsLabel}}"],
+      ["overlay.html", "{{content}}", "{{bookToc}}"], ["hero.html", "{{content}}", "{{heroContent}}"]]) {
       const file = join(site, "templates", name);
       const template = await readFile(file, "utf8");
       assert.ok(template.includes(placeholder), placeholder);
@@ -3777,7 +3949,7 @@ describe("a website without a directory or a template", () => {
       try {
         const result = run(["build"], site);
         assert.equal(result.status, 1, name);
-        assert.equal(result.stderr, `Cannot build with ${join("templates", name)}: there is no placeholder ${unknown}.\n${advice}\n`);
+        assert.equal(result.stderr, `Cannot build with ${join("templates", name)}: there is no placeholder ${unknown}.\nCorrect its name or remove it.\n`);
         assert.ok((await stat(join(site, "public", "en", "index.html"))).isFile());
       } finally {
         await writeFile(file, template);
@@ -3912,7 +4084,7 @@ describe("co-authoring with agents", () => {
   });
 
   test("the library rejects invalid post dates without creating files", async () => {
-    const { createContent } = await import("@blooniverse/blyss");
+    const { createContent } = await import(blyss.name);
     const content = join(site, "_content");
     const before = (await listFiles(content)).sort();
     for (const date of [null, 42, "not-a-date", "2026-02-30", "../../../../../tmp"]) {
@@ -4450,7 +4622,7 @@ export default { ...site, site: { ...site.site, name } };
   });
 
   test("is a library through the exports of its package", async () => {
-    const module = await import("@blooniverse/blyss");
+    const module = await import(blyss.name);
     for (const name of ["build", "check", "createContent", "serve", "BlyssError"]) assert.equal(typeof module[name], "function", name);
     const report = await module.check(site);
     assert.equal(report.ok, true);

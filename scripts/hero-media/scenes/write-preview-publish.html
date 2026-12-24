@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zxx">
+<meta charset="utf-8">
+<title>Scene: write, preview, publish</title>
+<style>body { margin: 0; }</style>
+<script type="module">
+// An editor and a browser side by side. A heading typed in the Markdown shows in the preview at once; the language
+// switcher turns the page into the other language and back; the content check passes; the pages fly to a globe, the
+// website goes online. 10 s, the last 0.6 s of them still.
+import { LIT, add, backdrop, bar, blyssGradient, checkMark, circle, colour, ease, label, lerp, pose, pulse, radialGradient, rect, set, shadowFilter, show, stage, tween, windowDots } from "./kit.js";
+
+const EDITOR = { x: 80, y: 132, width: 536, height: 456 };
+const BROWSER = { x: 664, y: 132, width: 536, height: 456 };
+const BAR = 56; // the height of a title bar
+const MONO = 30;
+const ADVANCE = MONO * .6;
+const LINE = 48;
+const CODE = EDITOR.x + 84; // where the code starts, after the line numbers
+const baseline = (line) => EDITOR.y + BAR + 28 + line * LINE + 33;
+
+// The page in its two languages: German words are longer, so its bars are too. The heading counts characters.
+const PAGE = {
+  en: { heading: [6, 8], paragraph: [[150, 118, 104], [168, 92]], list: [176, 132], source: [[150, 120, 96], [170, 110]], items: [140, 176] },
+  de: { heading: [7, 11], paragraph: [[178, 146, 82], [118, 196]], list: [212, 164], source: [[214, 182, 0], [120, 184]], items: [178, 214] },
+};
+const TYPING = { start: .75, step: .075 }; // a keystroke every 75 ms
+const KEYS = 2 + PAGE.en.heading[0] + 1 + PAGE.en.heading[1]; // "# ", the first word, a space, the second word
+const TYPED = TYPING.start + KEYS * TYPING.step;
+const SWITCH = [3.85, 4.95]; // the clicks on DE and back on EN
+const CHECK = 5.95;
+const CAMERA = 7.3;
+const FLIGHTS = [7.7, 7.82, 7.94, 8.06];
+const FLIGHT = .85;
+const GLOBE = { x: 640, y: 104, r: 56 };
+
+const { svg, defs } = stage();
+backdrop(svg, defs);
+shadowFilter(defs, "shadow", { y: 20, blur: 24, opacity: .28 });
+shadowFilter(defs, "lift", { y: 10, blur: 12, opacity: .3 });
+blyssGradient(defs, "logo", [BROWSER.x + 32, BROWSER.y + BAR + 18, 28, 28], LIT);
+radialGradient(defs, "globe", [[0, "#1f7cb3"], [.6, colour.deepBlue], [1, "#00426a"]], { cx: .36, cy: .3, r: .8 });
+blyssGradient(defs, "strip", [0, 0, 64, 18], LIT);
+
+const roundedTop = ({ x, y, width }, height, radius) =>
+  `M${x} ${y + height}V${y + radius}a${radius} ${radius} 0 0 1 ${radius} -${radius}h${width - 2 * radius}a${radius} ${radius} 0 0 1 ${radius} ${radius}V${y + height}z`;
+
+const scene = add(svg, "g"); // the windows and the check, which the camera moves back in the end
+
+// The editor, with the Markdown file of one language.
+const editor = add(scene, "g");
+rect(editor, EDITOR.x, EDITOR.y, EDITOR.width, EDITOR.height, 22, colour.ink, { filter: "url(#shadow)" });
+add(editor, "path", { d: roundedTop(EDITOR, BAR, 22), fill: "#132631" });
+windowDots(editor, EDITOR.x + 30, EDITOR.y + BAR / 2, 7, 23);
+rect(editor, EDITOR.x + 104, EDITOR.y + 11, 150, 34, 10, colour.inkRaised);
+const tabLanguage = [];
+for (const [code, offset] of [["EN", 0], ["DE", 1]]) {
+  const badge = add(editor, "g");
+  rect(badge, EDITOR.x + 116, EDITOR.y + 17, 46, 22, 6, offset ? colour.amber : colour.teal);
+  label(badge, code, { x: EDITOR.x + 139, y: EDITOR.y + 34, size: 18, font: "sans", weight: 700, anchor: "middle", fill: colour.ink });
+  tabLanguage.push(badge);
+}
+label(editor, ".md", { x: EDITOR.x + 174, y: EDITOR.y + 37, size: 22, weight: 700, fill: colour.lightBlue });
+for (let line = 0; line < 7; line++) {
+  label(editor, String(line + 1), { x: EDITOR.x + 52, y: baseline(line), size: 22, anchor: "end", fill: colour.inkMuted });
+}
+const textBar = (parent, x, line, width, fill, height = 12) => bar(parent, x, baseline(line) - 11 - height / 2, width, height, fill);
+
+const hash = label(editor, "#", { x: CODE, y: baseline(0), size: MONO, weight: 700, fill: colour.amber });
+const typedWords = [textBar(editor, CODE + 2 * ADVANCE, 0, 0, "#cde6f6", 18), textBar(editor, 0, 0, 0, "#cde6f6", 18)];
+const caret = rect(editor, CODE, baseline(0) - 31, 3, 38, 1.5, colour.lightBlue);
+const sourceRows = [2, 3].map((line, index) => PAGE.en.source[index].map(() => textBar(editor, 0, line, 0, colour.inkLine)));
+const items = [5, 6].map((line) => {
+  label(editor, "-", { x: CODE, y: baseline(line), size: MONO, weight: 700, fill: colour.peach });
+  return textBar(editor, CODE + 2 * ADVANCE, line, 0, colour.inkLine);
+});
+const scan = add(editor, "g");
+rect(scan, EDITOR.x, -14, EDITOR.width, 28, 0, colour.teal, { opacity: .14 });
+rect(scan, EDITOR.x, -1.5, EDITOR.width, 3, 0, colour.teal);
+
+// The browser, with the page that the file makes.
+const browser = add(scene, "g");
+rect(browser, BROWSER.x, BROWSER.y, BROWSER.width, BROWSER.height, 22, colour.white, { filter: "url(#shadow)" });
+add(browser, "path", { d: roundedTop(BROWSER, BAR, 22), fill: colour.paper });
+windowDots(browser, BROWSER.x + 30, BROWSER.y + BAR / 2, 7, 23);
+bar(browser, BROWSER.x + 104, BROWSER.y + 13, BROWSER.width - 128, 30, colour.white, { stroke: colour.edge, "stroke-width": 2 });
+bar(browser, BROWSER.x + 124, BROWSER.y + 23, 150, 10, colour.line);
+const live = circle(browser, BROWSER.x + BROWSER.width - 46, BROWSER.y + BAR / 2, 6, colour.teal);
+const liveRing = circle(browser, BROWSER.x + BROWSER.width - 46, BROWSER.y + BAR / 2, 6, "none", { stroke: colour.teal, "stroke-width": 3 });
+
+const PAGE_TOP = BROWSER.y + BAR;
+const LEFT = BROWSER.x + 32;
+rect(browser, LEFT, PAGE_TOP + 18, 28, 28, 8, "url(#logo)");
+bar(browser, LEFT + 40, PAGE_TOP + 26, 78, 12, colour.deepBlue);
+rect(browser, BROWSER.x, PAGE_TOP + 64, BROWSER.width, 2, 0, colour.edge);
+
+// The language switcher: a knob slides under the language that shows.
+const SWITCHER = { x: BROWSER.x + BROWSER.width - 32 - 124, y: PAGE_TOP + 12, width: 124, height: 40 };
+bar(browser, SWITCHER.x, SWITCHER.y, SWITCHER.width, SWITCHER.height, colour.paper, { stroke: colour.edge, "stroke-width": 2 });
+const knob = bar(browser, SWITCHER.x + 4, SWITCHER.y + 4, SWITCHER.width / 2 - 4, SWITCHER.height - 8, colour.deepBlue);
+const codes = ["EN", "DE"].map((code, index) => [colour.white, colour.deepBlue].map((fill) =>
+  label(browser, code, { x: SWITCHER.x + SWITCHER.width / 4 * (1 + 2 * index), y: SWITCHER.y + 28, size: 21, font: "sans", weight: 700, anchor: "middle", fill })));
+
+const highlight = rect(browser, LEFT - 12, PAGE_TOP + 86, 0, 52, 14, colour.amber);
+const headingWords = [bar(browser, LEFT, PAGE_TOP + 98, 0, 28, colour.deepBlue), bar(browser, 0, PAGE_TOP + 98, 0, 28, colour.deepBlue)];
+const body = add(browser, "g");
+const paragraphRows = PAGE.en.paragraph.map((row, index) => row.map(() => bar(body, 0, PAGE_TOP + 152 + index * 28, 0, 12, colour.lineStrong)));
+const listRows = PAGE.en.list.map((_, index) => {
+  circle(body, LEFT + 6, PAGE_TOP + 228 + index * 32, 6, colour.teal);
+  return bar(body, LEFT + 24, PAGE_TOP + 222 + index * 32, 0, 12, colour.lineStrong);
+});
+const figure = add(browser, "g");
+rect(figure, LEFT, PAGE_TOP + 290, BROWSER.width - 64, 92, 14, colour.paper);
+[38, 56, 46, 70].forEach((height, index) => rect(figure, LEFT + 28 + index * 40, PAGE_TOP + 362 - height, 26, height, 6, index === 3 ? colour.amber : colour.lightBlue));
+bar(figure, LEFT + 210, PAGE_TOP + 312, 180, 12, colour.lineStrong);
+bar(figure, LEFT + 210, PAGE_TOP + 336, 130, 12, colour.line);
+
+// The pointer that clicks the switcher.
+const pointer = add(svg, "g");
+const ripple = circle(pointer, 0, 0, 22, colour.deepBlue);
+add(pointer, "path", { d: "M0 0V31l8-7.5 6 12.5 6-2.8-6-12.2H25z", fill: colour.white, stroke: colour.ink, "stroke-width": 2.5, "stroke-linejoin": "round" });
+
+// The check: the content check of Blyss passed.
+const CHECK_AT = { x: 640, y: EDITOR.y + EDITOR.height };
+const check = add(scene, "g");
+circle(check, CHECK_AT.x, CHECK_AT.y, 48, colour.teal, { stroke: colour.white, "stroke-width": 7, filter: "url(#lift)" });
+const tick = checkMark(check, CHECK_AT.x, CHECK_AT.y + 2, 60, { "stroke-width": 9.5, stroke: colour.white });
+const checkRing = circle(scene, CHECK_AT.x, CHECK_AT.y, 48, "none", { stroke: colour.teal, "stroke-width": 5 });
+
+// The files and pages that fly to the globe: two Markdown files from the editor, two pages from the browser.
+const docs = add(svg, "g");
+function doc(kind) {
+  const group = add(docs, "g");
+  rect(group, -30, -38, 60, 76, 10, colour.white, { filter: "url(#lift)" });
+  if (kind === "md") {
+    label(group, ".md", { x: 0, y: -8, size: 18, weight: 700, anchor: "middle", fill: colour.deepBlue });
+    bar(group, -18, 8, 36, 7, colour.line);
+    bar(group, -18, 21, 24, 7, colour.line);
+  } else {
+    rect(group, -21, -27, 42, 16, 5, "url(#strip)");
+    bar(group, -21, 0, 42, 7, colour.lineStrong);
+    bar(group, -21, 13, 30, 7, colour.line);
+  }
+  return group;
+}
+const flights = [
+  { node: doc("md"), from: [EDITOR.x + 190, EDITOR.y + 250], tilt: -10 },
+  { node: doc("page"), from: [BROWSER.x + 330, BROWSER.y + 250], tilt: 9 },
+  { node: doc("md"), from: [EDITOR.x + 360, EDITOR.y + 320], tilt: -7 },
+  { node: doc("page"), from: [BROWSER.x + 170, BROWSER.y + 320], tilt: 6 },
+];
+flights.forEach((flight, index) => Object.assign(flight, { start: FLIGHTS[index] }));
+
+// The globe of the web, which takes the pages.
+const globeRings = [0, 1].map(() => circle(svg, GLOBE.x, GLOBE.y, GLOBE.r, "none", { stroke: colour.amber, "stroke-width": 5 }));
+const globe = add(svg, "g");
+circle(globe, GLOBE.x, GLOBE.y, GLOBE.r, "url(#globe)", { filter: "url(#lift)" });
+const meridians = add(globe, "g", { fill: "none", stroke: colour.lightBlue, "stroke-width": 4, "stroke-linecap": "round" });
+add(meridians, "ellipse", { cx: GLOBE.x, cy: GLOBE.y, rx: GLOBE.r * .44, ry: GLOBE.r - 2 });
+add(meridians, "path", { d: `M${GLOBE.x} ${GLOBE.y - GLOBE.r + 2}V${GLOBE.y + GLOBE.r - 2}M${GLOBE.x - GLOBE.r + 2} ${GLOBE.y}H${GLOBE.x + GLOBE.r - 2}` });
+const chord = GLOBE.r * Math.sqrt(1 - .5 ** 2) - 3;
+add(meridians, "path", { d: `M${GLOBE.x - chord} ${GLOBE.y - GLOBE.r / 2}H${GLOBE.x + chord}M${GLOBE.x - chord} ${GLOBE.y + GLOBE.r / 2}H${GLOBE.x + chord}` });
+circle(globe, GLOBE.x, GLOBE.y, GLOBE.r, "none", { stroke: colour.white, "stroke-width": 5 });
+
+// The mix of the German page into the English one, 0 to 1: it follows the knob there and back.
+const german = (t) => tween(t, SWITCH[0] + .05, .5, ease.inOutCubic) - tween(t, SWITCH[1] + .05, .5, ease.inOutCubic);
+
+// Lays out a row of bars from x, with the widths of both languages mixed.
+function row(nodes, x, en, de, mix, gap) {
+  nodes.forEach((node, index) => {
+    const width = lerp(en[index], de[index], mix);
+    set(node, { x, width });
+    show(node, width >= 1 ? 1 : 0);
+    x += width + gap;
+  });
+}
+
+function typedCount(t) {
+  return Math.max(0, Math.min(KEYS, Math.floor((t - TYPING.start) / TYPING.step) + 1));
+}
+
+function renderEditor(t, mix) {
+  const typed = typedCount(t);
+  show(hash, typed >= 1 ? 1 : 0);
+  const [first, second] = PAGE.en.heading;
+  const [firstDe, secondDe] = PAGE.de.heading;
+  const firstChars = Math.min(first, Math.max(0, typed - 2));
+  const secondChars = Math.min(second, Math.max(0, typed - 3 - first));
+  const firstWidth = lerp(firstChars, firstDe, mix) * ADVANCE;
+  const secondWidth = lerp(secondChars, secondDe, mix) * ADVANCE;
+  set(typedWords[0], { width: firstWidth });
+  show(typedWords[0], firstChars ? 1 : 0);
+  set(typedWords[1], { x: CODE + 2 * ADVANCE + firstWidth + ADVANCE, width: secondWidth });
+  show(typedWords[1], secondChars ? 1 : 0);
+  const end = typed <= 2 ? CODE + typed * ADVANCE : typed <= 2 + first ? CODE + 2 * ADVANCE + firstWidth : CODE + 3 * ADVANCE + firstWidth + secondWidth;
+  // The caret stays on until the typing ends, then blinks twice a second; it leaves when the check starts.
+  const blinking = t <= TYPED + .1 || Math.floor((t - TYPED) * 2) % 2 === 0;
+  set(caret, { x: end + 2 });
+  show(caret, t < 5.4 && blinking ? 1 : 0);
+  sourceRows.forEach((nodes, index) => row(nodes, CODE, PAGE.en.source[index], PAGE.de.source[index], mix, 16));
+  items.forEach((node, index) => set(node, { width: lerp(PAGE.en.items[index], PAGE.de.items[index], mix) }));
+  const badge = mix > .5 ? 1 : 0;
+  show(tabLanguage[0], 1 - badge);
+  show(tabLanguage[1], badge);
+  const scanning = tween(t, 5.35, .55, ease.inOutCubic);
+  pose(scan, { y: lerp(EDITOR.y + BAR + 20, EDITOR.y + EDITOR.height - 20, scanning), opacity: pulse(t, 5.35, .55) });
+}
+
+function renderBrowser(t, mix) {
+  const typed = typedCount(t);
+  const [first, second] = PAGE.en.heading;
+  const [firstDe, secondDe] = PAGE.de.heading;
+  // The preview follows each keystroke, with a short glide.
+  const chars = (word, count) => {
+    let total = 0;
+    for (let key = 0; key < count; key++) total += tween(t, TYPING.start + (word + key) * TYPING.step, .12, ease.outCubic);
+    return total;
+  };
+  const firstChars = chars(2, Math.min(first, Math.max(0, typed - 2)));
+  const secondChars = chars(3 + first, Math.min(second, Math.max(0, typed - 3 - first)));
+  const firstWidth = lerp(firstChars, firstDe, mix) * 22;
+  const secondWidth = lerp(secondChars, secondDe, mix) * 22;
+  set(headingWords[0], { width: firstWidth });
+  show(headingWords[0], firstChars > 0 ? 1 : 0);
+  set(headingWords[1], { x: LEFT + firstWidth + 12, width: secondWidth });
+  show(headingWords[1], secondChars > 0 ? 1 : 0);
+  const glow = tween(t, TYPING.start + 2 * TYPING.step, .25, ease.outCubic) * (1 - tween(t, TYPED + .35, .8, ease.inOutSine));
+  set(highlight, { width: firstWidth + secondWidth + 36 });
+  show(highlight, glow * .28);
+  const flash = Math.max(pulse(t, SWITCH[0] + .05, .5), pulse(t, SWITCH[1] + .05, .5));
+  paragraphRows.forEach((nodes, index) => row(nodes, LEFT, PAGE.en.paragraph[index], PAGE.de.paragraph[index], mix, 12));
+  listRows.forEach((node, index) => set(node, { width: lerp(PAGE.en.list[index], PAGE.de.list[index], mix) }));
+  show(body, 1 - .35 * flash);
+  // The live reload: the dot pulses as the preview updates.
+  const update = (time) => tween(t, time, .6, ease.outCubic);
+  const updates = [TYPING.start + 2 * TYPING.step, SWITCH[0] + .05, SWITCH[1] + .05];
+  const ring = updates.map(update).find((p) => p > 0 && p < 1) ?? 0;
+  set(liveRing, { r: 6 + 14 * ring });
+  show(liveRing, ring > 0 ? .8 * (1 - ring) : 0);
+
+  const knobMix = tween(t, SWITCH[0], .42, ease.outBack) - tween(t, SWITCH[1], .42, ease.outBack);
+  set(knob, { x: SWITCHER.x + 4 + knobMix * (SWITCHER.width / 2 - 4) });
+  const active = knobMix > .5 ? 1 : 0;
+  codes.forEach(([onKnob, offKnob], index) => {
+    show(onKnob, index === active ? 1 : 0);
+    show(offKnob, index === active ? 0 : 1);
+  });
+}
+
+function renderPointer(t) {
+  const de = [SWITCHER.x + SWITCHER.width * .86, SWITCHER.y + 31];
+  const en = [SWITCHER.x + SWITCHER.width * .36, SWITCHER.y + 31];
+  const away = [BROWSER.x + BROWSER.width - 60, BROWSER.y + 330];
+  const arrive = tween(t, 3.1, .7, ease.inOutCubic);
+  const across = tween(t, 4.4, .45, ease.inOutCubic);
+  const leave = tween(t, 5.3, .5, ease.inOutCubic);
+  let [x, y] = [lerp(away[0], de[0], arrive), lerp(away[1], de[1], arrive)];
+  [x, y] = [lerp(x, en[0], across), lerp(y, en[1], across)];
+  [x, y] = [lerp(x, away[0], leave), lerp(y, away[1], leave)];
+  const press = Math.max(pulse(t, SWITCH[0] - .1, .2), pulse(t, SWITCH[1] - .1, .2));
+  pose(pointer, { x, y, scale: 1 - .12 * press, opacity: tween(t, 3.05, .3, ease.outCubic) * (1 - tween(t, 5.45, .35, ease.outCubic)) });
+  const clicked = [SWITCH[0], SWITCH[1]].map((time) => tween(t, time - .05, .5, ease.outCubic)).find((p) => p > 0 && p < 1) ?? 0;
+  set(ripple, { r: 8 + 26 * clicked });
+  show(ripple, clicked > 0 ? .3 * (1 - clicked) : 0);
+}
+
+function renderCheck(t) {
+  const pop = tween(t, CHECK, .55, ease.outBackStrong);
+  pose(check, { scale: pop, origin: [CHECK_AT.x, CHECK_AT.y], opacity: tween(t, CHECK, .12, ease.linear) });
+  const drawn = tween(t, CHECK + .18, .35, ease.outCubic);
+  tick.drawn(drawn);
+  show(tick, drawn > 0 ? 1 : 0);
+  const ring = tween(t, CHECK + .2, .8, ease.outCubic);
+  set(checkRing, { r: 48 + 42 * ring });
+  show(checkRing, ring > 0 && ring < 1 ? .6 * (1 - ring) : 0);
+}
+
+// The point of the frame where a point of the windows shows, as the camera moves back.
+const zoom = (t) => lerp(1, .84, tween(t, CAMERA, .8, ease.inOutCubic));
+const ZOOM_ORIGIN = [640, 660];
+const onScreen = ([x, y], scale) => [ZOOM_ORIGIN[0] + (x - ZOOM_ORIGIN[0]) * scale, ZOOM_ORIGIN[1] + (y - ZOOM_ORIGIN[1]) * scale];
+
+function renderPublish(t) {
+  const scale = zoom(t);
+  pose(scene, { scale, origin: ZOOM_ORIGIN });
+  const appear = tween(t, CAMERA + .35, .6, ease.outBackStrong);
+  const landed = flights.map(({ start }) => pulse(t, start + FLIGHT - .05, .35)).reduce((sum, value) => sum + value, 0);
+  pose(globe, { scale: appear * (1 + .07 * landed), origin: [GLOBE.x, GLOBE.y], opacity: tween(t, CAMERA + .35, .2, ease.linear) });
+  globeRings.forEach((ring, index) => {
+    const p = tween(t, flights[index * 3].start + FLIGHT - .05, .6, ease.outCubic);
+    set(ring, { r: GLOBE.r + 54 * p });
+    show(ring, p > 0 && p < 1 ? .75 * (1 - p) : 0);
+  });
+  for (const { node, from, tilt, start } of flights) {
+    const [sx, sy] = onScreen(from, scale);
+    const lift = tween(t, start - .3, .3, ease.outCubic);
+    const p = tween(t, start, FLIGHT, ease.inOutCubic);
+    const control = [lerp(sx, GLOBE.x, .2), Math.min(sy, GLOBE.y) - 30];
+    const x = (1 - p) ** 2 * sx + 2 * (1 - p) * p * control[0] + p ** 2 * GLOBE.x;
+    const y = (1 - p) ** 2 * (sy - 18 * lift) + 2 * (1 - p) * p * control[1] + p ** 2 * GLOBE.y;
+    const size = lerp(.6, 1, lift) * lerp(1, .3, ease.inCubic(p));
+    pose(node, { x, y, rotate: tilt * (1 - p), scale: size, opacity: lift * (1 - tween(t, start + FLIGHT * .8, FLIGHT * .2, ease.linear)) });
+  }
+}
+
+function render(t) {
+  const entrance = tween(t, 0, .7, ease.outExpo);
+  pose(editor, { y: 30 * (1 - entrance), opacity: tween(t, 0, .35, ease.outCubic) });
+  const browserEntrance = tween(t, .12, .7, ease.outExpo);
+  pose(browser, { y: 30 * (1 - browserEntrance), opacity: tween(t, .12, .35, ease.outCubic) });
+  const mix = german(t);
+  renderEditor(t, mix);
+  renderBrowser(t, mix);
+  renderPointer(t);
+  renderCheck(t);
+  renderPublish(t);
+}
+
+window.render = render;
+window.timing = { duration: 10, still: 10 };
+render(0);
+</script>

@@ -40,6 +40,7 @@ repeat: all
 - Put your audio files in `static/`, for instance in `static/assets/media/`, or link them on another website.
 - Write one list item per file: a link with its title, then its caption.
 - Set `repeat` to `all` to play the list round and round, or to `one` to repeat each item; `autoplayNext: false` stops after each item.
+- Set `controls: full` to add the speed, shuffle and repeat to the settings menu, and `showPlaylist: false` to hide the playlist behind its button at the start.
 
 ## Learn more
 
