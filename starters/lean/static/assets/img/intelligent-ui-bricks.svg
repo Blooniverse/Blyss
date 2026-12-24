@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="712" viewBox="0 0 960 712" role="img" aria-labelledby="title desc">
+  <title id="title">Snap bricks together</title>
+  <desc id="desc">An author writes eight short lines: a grid with two cards, for Seattle and Portland. Readers see two neat cards side by side on a wide screen, and one above the other on a phone. Below, six bricks: grid, card, tabs, dropdown, aside and button.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Fira Sans Condensed', 'Aptos Narrow', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #1d2a33; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace; }
+      .title { font-size: 28px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #46535b; }
+      .step { font-size: 18px; font-weight: 700; fill: #005180; }
+      .number { font-size: 14px; font-weight: 700; fill: #fff; }
+      .code { font-size: 16px; }
+      .colons { fill: #8c959f; }
+      .directive { fill: #005180; font-weight: 700; }
+      .argument { fill: #9a6700; }
+      .note { font-size: 14px; fill: #3b2a05; }
+      .caption { font-size: 13px; fill: #5b6b75; }
+      .brick-name { font-size: 17px; font-weight: 700; fill: #fff; }
+      .brick-text { font-size: 13.5px; fill: #fff; }
+      .brick-code { font-size: 12.5px; fill: #fff; }
+      .dark { fill: #3b2a05; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="959" height="711" rx="16" fill="#fff" stroke="#e5e7eb"/>
+
+  <text class="title" x="32" y="54">Snap bricks together</text>
+  <text class="subtitle" x="32" y="82">Write a few lines. Blyss turns them into neat boxes that fit every screen.</text>
+
+  <!-- 1: You write -->
+  <circle cx="44" cy="120" r="12" fill="#005180"/>
+  <text class="number" x="44" y="125" text-anchor="middle">1</text>
+  <text class="step" x="64" y="126">You write</text>
+  <rect x="32" y="140" width="340" height="220" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <g class="mono code">
+    <text class="mono code" x="52" y="172"><tspan class="colons">::::</tspan><tspan class="directive">{grid}</tspan><tspan class="argument"> 1 2 2 2</tspan></text>
+    <text class="mono code" x="52" y="196"><tspan class="colons">:::</tspan><tspan class="directive">{card}</tspan> Seattle</text>
+    <text class="mono code" x="52" y="220">53 °F, fog, then sun</text>
+    <text class="mono code colons" x="52" y="244">:::</text>
+    <text class="mono code" x="52" y="268"><tspan class="colons">:::</tspan><tspan class="directive">{card}</tspan> Portland</text>
+    <text class="mono code" x="52" y="292">56 °F, mostly sunny</text>
+    <text class="mono code colons" x="52" y="316">:::</text>
+    <text class="mono code colons" x="52" y="340">::::</text>
+  </g>
+  <rect x="32" y="376" width="340" height="54" rx="8" fill="#fff4dc" stroke="#f5b83d" stroke-width="1.5"/>
+  <text class="note" x="48" y="398"><tspan class="mono" style="font-weight: 700; fill: #9a6700;">1 2 2 2</tspan> = columns per screen size:</text>
+  <text class="note" x="48" y="418">one on phones, two on bigger ones</text>
+
+  <!-- The build -->
+  <text x="408" y="226" text-anchor="middle" style="font-size: 13px; font-weight: 700; fill: #9a6700;">Blyss</text>
+  <path d="M386 242 H412 V232 L432 250 L412 268 V258 H386 z" fill="#f5b83d"/>
+
+  <!-- 2: Readers see -->
+  <circle cx="452" cy="120" r="12" fill="#005180"/>
+  <text class="number" x="452" y="125" text-anchor="middle">2</text>
+  <text class="step" x="472" y="126">Readers see</text>
+
+  <!-- A wide screen -->
+  <rect x="440" y="140" width="322" height="220" rx="10" fill="#fff"/>
+  <path d="M450 140 H752 A10 10 0 0 1 762 150 V168 H440 V150 A10 10 0 0 1 450 140 z" fill="#eef2f5"/>
+  <line x1="440" y1="168" x2="762" y2="168" stroke="#d0d7de"/>
+  <circle cx="458" cy="154" r="4.5" fill="#d0d7de"/>
+  <circle cx="472" cy="154" r="4.5" fill="#d0d7de"/>
+  <circle cx="486" cy="154" r="4.5" fill="#d0d7de"/>
+  <rect x="502" y="147" width="200" height="14" rx="7" fill="#fff" stroke="#d0d7de"/>
+  <text x="458" y="196" style="font-size: 15px; font-weight: 700;">Sunday weather</text>
+  <rect x="458" y="210" width="136" height="110" rx="8" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="472" y="236" style="font-size: 14px; font-weight: 700; fill: #005180;">Seattle</text>
+  <text x="472" y="274" style="font-size: 28px; font-weight: 700;">53 °F</text>
+  <text x="472" y="302" style="font-size: 13px; fill: #46535b;">fog, then sun</text>
+  <rect x="608" y="210" width="136" height="110" rx="8" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="622" y="236" style="font-size: 14px; font-weight: 700; fill: #005180;">Portland</text>
+  <text x="622" y="274" style="font-size: 28px; font-weight: 700;">56 °F</text>
+  <text x="622" y="302" style="font-size: 13px; fill: #46535b;">mostly sunny</text>
+  <rect x="458" y="334" width="286" height="6" rx="3" fill="#eef2f5"/>
+  <rect x="458" y="346" width="200" height="6" rx="3" fill="#eef2f5"/>
+  <rect x="440" y="140" width="322" height="220" rx="10" fill="none" stroke="#c9d1d9" stroke-width="1.5"/>
+  <text class="caption" x="601" y="384" text-anchor="middle">Wide screen:</text>
+  <text class="caption" x="601" y="400" text-anchor="middle">side by side</text>
+
+  <!-- A phone -->
+  <rect x="786" y="132" width="142" height="280" rx="22" fill="#1d2a33"/>
+  <rect x="794" y="146" width="126" height="256" rx="14" fill="#fff"/>
+  <rect x="836" y="138" width="42" height="4" rx="2" fill="#46535b"/>
+  <text x="804" y="168" style="font-size: 11.5px; font-weight: 700;">Sunday weather</text>
+  <rect x="804" y="178" width="106" height="84" rx="7" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.2"/>
+  <text x="814" y="198" style="font-size: 12px; font-weight: 700; fill: #005180;">Seattle</text>
+  <text x="814" y="226" style="font-size: 21px; font-weight: 700;">53 °F</text>
+  <text x="814" y="248" style="font-size: 11px; fill: #46535b;">fog, then sun</text>
+  <rect x="804" y="272" width="106" height="84" rx="7" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.2"/>
+  <text x="814" y="292" style="font-size: 12px; font-weight: 700; fill: #005180;">Portland</text>
+  <text x="814" y="320" style="font-size: 21px; font-weight: 700;">56 °F</text>
+  <text x="814" y="342" style="font-size: 11px; fill: #46535b;">mostly sunny</text>
+  <rect x="804" y="368" width="106" height="5" rx="2.5" fill="#eef2f5"/>
+  <rect x="804" y="380" width="80" height="5" rx="2.5" fill="#eef2f5"/>
+  <rect x="837" y="394" width="40" height="3" rx="1.5" fill="#c9d1d9"/>
+  <text class="caption" x="857" y="434" text-anchor="middle">Phone:</text>
+  <text class="caption" x="857" y="450" text-anchor="middle">one above the other</text>
+
+  <!-- 3: Your box of bricks -->
+  <circle cx="44" cy="482" r="12" fill="#005180"/>
+  <text class="number" x="44" y="487" text-anchor="middle">3</text>
+  <text class="step" x="64" y="488">Your box of bricks</text>
+  <text class="caption" x="290" y="488" style="font-size: 14px;">each looks right on its own and next to the others</text>
+
+  <!-- Grid -->
+  <g transform="translate(32 0)">
+    <rect x="26" y="506" width="32" height="12" rx="3" fill="#005180"/><rect x="83" y="506" width="32" height="12" rx="3" fill="#005180"/>
+    <rect x="0" y="514" width="141" height="140" rx="8" fill="#005180"/>
+    <rect x="16" y="530" width="17" height="12" rx="2" fill="#fff"/><rect x="37" y="530" width="17" height="12" rx="2" fill="#fff"/>
+    <rect x="16" y="546" width="17" height="12" rx="2" fill="#fff"/><rect x="37" y="546" width="17" height="12" rx="2" fill="#fff"/>
+    <text class="brick-name" x="16" y="584">Grid</text>
+    <text class="brick-text" x="16" y="606">puts boxes</text><text class="brick-text" x="16" y="623">side by side</text>
+    <text class="brick-code mono" x="16" y="644">{grid}</text>
+  </g>
+
+  <!-- Card -->
+  <g transform="translate(183 0)">
+    <rect x="26" y="506" width="32" height="12" rx="3" fill="#f5b83d"/><rect x="83" y="506" width="32" height="12" rx="3" fill="#f5b83d"/>
+    <rect x="0" y="514" width="141" height="140" rx="8" fill="#f5b83d"/>
+    <rect x="16" y="530" width="38" height="28" rx="4" fill="none" stroke="#3b2a05" stroke-width="2.5"/>
+    <rect x="16" y="530" width="38" height="9" rx="3" fill="#3b2a05"/>
+    <text class="brick-name dark" x="16" y="584">Card</text>
+    <text class="brick-text dark" x="16" y="606">a box with</text><text class="brick-text dark" x="16" y="623">a title</text>
+    <text class="brick-code mono dark" x="16" y="644">{card}</text>
+  </g>
+
+  <!-- Tabs -->
+  <g transform="translate(334 0)">
+    <rect x="26" y="506" width="32" height="12" rx="3" fill="#2f7d4f"/><rect x="83" y="506" width="32" height="12" rx="3" fill="#2f7d4f"/>
+    <rect x="0" y="514" width="141" height="140" rx="8" fill="#2f7d4f"/>
+    <rect x="16" y="530" width="12" height="9" rx="2" fill="#fff"/>
+    <rect x="30" y="532" width="12" height="7" rx="2" fill="#fff" opacity=".55"/>
+    <rect x="44" y="532" width="12" height="7" rx="2" fill="#fff" opacity=".55"/>
+    <rect x="16" y="538" width="40" height="20" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <text class="brick-name" x="16" y="584">Tabs</text>
+    <text class="brick-text" x="16" y="606">one text</text><text class="brick-text" x="16" y="623">at a time</text>
+    <text class="brick-code mono" x="16" y="644">{tab-set}</text>
+  </g>
+
+  <!-- Dropdown -->
+  <g transform="translate(485 0)">
+    <rect x="26" y="506" width="32" height="12" rx="3" fill="#b23b32"/><rect x="83" y="506" width="32" height="12" rx="3" fill="#b23b32"/>
+    <rect x="0" y="514" width="141" height="140" rx="8" fill="#b23b32"/>
+    <path d="M17 531 L27 537 L17 543 z" fill="#fff"/>
+    <rect x="31" y="534" width="24" height="6" rx="3" fill="#fff"/>
+    <rect x="17" y="549" width="38" height="4" rx="2" fill="#fff" opacity=".55"/>
+    <rect x="17" y="556" width="26" height="4" rx="2" fill="#fff" opacity=".55"/>
+    <text class="brick-name" x="16" y="584">Dropdown</text>
+    <text class="brick-text" x="16" y="606">opens</text><text class="brick-text" x="16" y="623">at a click</text>
+    <text class="brick-code mono" x="16" y="644">{dropdown}</text>
+  </g>
+
+  <!-- Aside -->
+  <g transform="translate(636 0)">
+    <rect x="26" y="506" width="32" height="12" rx="3" fill="#5a4bb0"/><rect x="83" y="506" width="32" height="12" rx="3" fill="#5a4bb0"/>
+    <rect x="0" y="514" width="141" height="140" rx="8" fill="#5a4bb0"/>
+    <rect x="16" y="531" width="24" height="4" rx="2" fill="#fff"/>
+    <rect x="16" y="539" width="24" height="4" rx="2" fill="#fff"/>
+    <rect x="16" y="547" width="24" height="4" rx="2" fill="#fff"/>
+    <rect x="16" y="555" width="18" height="4" rx="2" fill="#fff"/>
+    <rect x="44" y="532" width="12" height="20" rx="2" fill="none" stroke="#fff" stroke-width="2"/>
+    <text class="brick-name" x="16" y="584">Aside</text>
+    <text class="brick-text" x="16" y="606">a note</text><text class="brick-text" x="16" y="623">on the side</text>
+    <text class="brick-code mono" x="16" y="644">{aside}</text>
+  </g>
+
+  <!-- Button -->
+  <g transform="translate(787 0)">
+    <rect x="26" y="506" width="32" height="12" rx="3" fill="#12737f"/><rect x="83" y="506" width="32" height="12" rx="3" fill="#12737f"/>
+    <rect x="0" y="514" width="141" height="140" rx="8" fill="#12737f"/>
+    <rect x="16" y="534" width="40" height="20" rx="10" fill="#fff"/>
+    <path d="M29 544 H41 M37 539 L42 544 L37 549" stroke="#12737f" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="brick-name" x="16" y="584">Button</text>
+    <text class="brick-text" x="16" y="606">a link</text><text class="brick-text" x="16" y="623">to press</text>
+    <text class="brick-code mono" x="16" y="644">{button}</text>
+  </g>
+
+  <text class="caption" x="32" y="690" style="font-size: 14px; font-style: italic;">No HTML, no settings: the bricks take the website's own colours and corners.</text>
+</svg>

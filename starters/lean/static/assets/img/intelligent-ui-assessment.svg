@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="790" viewBox="0 0 960 790" role="img" aria-labelledby="title desc">
+  <title id="title">ChatGPT's Intelligent UI, the Blyss way</title>
+  <desc id="desc">Markdown is easy to write, components are polished and HTML allows any layout. Bricks from MyST combine all three, as ChatGPT's Intelligent UI does. ChatGPT compiles and runs its bricks live for each answer; Blyss would turn them into static HTML and CSS once, at build time.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Fira Sans Condensed', 'Aptos Narrow', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #1d2a33; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace; }
+      .title { font-size: 28px; font-weight: 700; }
+      .subtitle { font-size: 15px; fill: #46535b; }
+      .section { font-size: 18px; font-weight: 700; fill: #005180; }
+      .name { font-size: 17px; font-weight: 700; }
+      .item { font-size: 14px; fill: #2f3d45; }
+      .caption { font-size: 12.5px; font-style: italic; fill: #5b6b75; }
+      .flow { font-size: 13px; font-weight: 700; fill: #9a6700; }
+      .stage { font-size: 11.5px; font-weight: 700; letter-spacing: 1.5px; fill: #5b6b75; }
+      .row { font-size: 14px; font-weight: 700; fill: #005180; }
+      .line1 { font-size: 14px; font-weight: 600; }
+      .line2 { font-size: 12.5px; fill: #46535b; }
+      .chip { font-size: 13px; fill: #005180; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#d99a1e"/>
+    </marker>
+    <g id="ok"><circle r="8" fill="#2f7d4f"/><path d="M-4 0 L-1 3 L4 -3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="no"><circle r="8" fill="#b4bec5"/><path d="M-3 -3 L3 3 M3 -3 L-3 3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <path id="next" d="M-3 -6 L3 0 L-3 6" stroke="#8c9aa3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="959" height="789" rx="16" fill="#fff" stroke="#e5e7eb"/>
+
+  <text class="title" x="32" y="52">ChatGPT's Intelligent UI, the Blyss way</text>
+  <text class="subtitle" x="32" y="80">A few bricks, good defaults, a familiar syntax: ChatGPT renders them live, Blyss would build them once.</text>
+
+  <!-- Take the best of each -->
+  <text class="section" x="32" y="128">Take the best of each</text>
+
+  <rect x="32" y="142" width="272" height="108" rx="10" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text class="name" x="50" y="172">Markdown</text>
+  <use href="#ok" x="58" y="192"/><text class="item" x="74" y="197">easy to write</text>
+  <use href="#no" x="58" y="216"/><text class="item" x="74" y="221">one column, no layout</text>
+  <text class="caption" x="50" y="241">ChatGPT: Markdown</text>
+
+  <rect x="344" y="142" width="272" height="108" rx="10" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text class="name" x="362" y="172">Components</text>
+  <use href="#ok" x="370" y="192"/><text class="item" x="386" y="197">polished</text>
+  <use href="#no" x="370" y="216"/><text class="item" x="386" y="221">one job each</text>
+  <text class="caption" x="362" y="241">ChatGPT: prebuilt cards</text>
+
+  <rect x="656" y="142" width="272" height="108" rx="10" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text class="name" x="674" y="172">HTML</text>
+  <use href="#ok" x="682" y="192"/><text class="item" x="698" y="197">any layout</text>
+  <use href="#no" x="682" y="216"/><text class="item" x="698" y="221">long, may look out of place</text>
+  <text class="caption" x="674" y="241">ChatGPT: HTML and JS</text>
+
+  <path d="M168 252 C168 284 252 290 300 302" stroke="#d99a1e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M480 252 L480 300" stroke="#d99a1e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M792 252 C792 284 708 290 660 302" stroke="#d99a1e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text class="flow" x="186" y="292" text-anchor="end">ease</text>
+  <text class="flow" x="490" y="282">polish</text>
+  <text class="flow" x="774" y="292">freedom</text>
+
+  <rect x="236" y="304" width="488" height="94" rx="12" fill="#fff7e6" stroke="#f5b83d" stroke-width="2"/>
+  <text class="name" x="480" y="334" text-anchor="middle" style="font-size: 19px; fill: #005180;">Bricks from MyST</text>
+  <use href="#ok" x="276" y="356"/><text class="item" x="292" y="361">easy to write</text>
+  <use href="#ok" x="420" y="356"/><text class="item" x="436" y="361">looks right</text>
+  <use href="#ok" x="550" y="356"/><text class="item" x="566" y="361">free to combine</text>
+  <text class="caption" x="480" y="386" text-anchor="middle">ChatGPT: Intelligent UI</text>
+
+  <!-- Same idea, different machinery -->
+  <text class="section" x="32" y="446">Same idea, different machinery</text>
+  <text class="stage" x="114" y="474" text-anchor="middle">WRITER</text>
+  <text class="stage" x="297" y="474" text-anchor="middle">SOURCE</text>
+  <text class="stage" x="480" y="474" text-anchor="middle">COMPILER</text>
+  <text class="stage" x="663" y="474" text-anchor="middle">RUNTIME</text>
+  <text class="stage" x="846" y="474" text-anchor="middle">SCREEN</text>
+
+  <text class="row" x="32" y="498">ChatGPT: live, for each answer</text>
+  <g fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5">
+    <rect x="32" y="508" width="164" height="54" rx="8"/>
+    <rect x="215" y="508" width="164" height="54" rx="8"/>
+    <rect x="398" y="508" width="164" height="54" rx="8"/>
+    <rect x="581" y="508" width="164" height="54" rx="8"/>
+    <rect x="764" y="508" width="164" height="54" rx="8"/>
+  </g>
+  <text class="line1" x="46" y="531">the model</text><text class="line2" x="46" y="550">writes the answer</text>
+  <text class="line1" x="229" y="531">Markdown + JSX</text><text class="line2" x="229" y="550">with box, text, …</text>
+  <text class="line1" x="412" y="531">server compiler</text><text class="line2" x="412" y="550">while streaming</text>
+  <text class="line1" x="595" y="531">client runtime</text><text class="line2" x="595" y="550">in a sandbox</text>
+  <text class="line1" x="778" y="531">native renderers</text><text class="line2" x="778" y="550">for each platform</text>
+  <use href="#next" x="205.5" y="535"/><use href="#next" x="388.5" y="535"/><use href="#next" x="571.5" y="535"/><use href="#next" x="754.5" y="535"/>
+
+  <text class="row" x="32" y="590">Blyss: once, at build time</text>
+  <g fill="#f2f8fc" stroke="#a3d7f5" stroke-width="1.5">
+    <rect x="32" y="600" width="164" height="54" rx="8"/>
+    <rect x="215" y="600" width="164" height="54" rx="8"/>
+    <rect x="398" y="600" width="164" height="54" rx="8"/>
+    <rect x="581" y="600" width="164" height="54" rx="8" fill="#fff" stroke-dasharray="6 4"/>
+    <rect x="764" y="600" width="164" height="54" rx="8"/>
+  </g>
+  <text class="line1" x="46" y="623">an author</text><text class="line2" x="46" y="642">or an AI agent</text>
+  <text class="line1" x="229" y="623">MyST Markdown</text><text class="line2 mono" x="229" y="642">{grid}, {card}, …</text>
+  <text class="line1 mono" x="412" y="623">directives.js</text><text class="line2" x="412" y="642">at build time</text>
+  <text class="line1" x="595" y="623">no runtime</text><text class="line2" x="595" y="642">static HTML + CSS</text>
+  <text class="line1" x="778" y="623">any browser</text><text class="line2" x="778" y="642">readable without JS</text>
+  <use href="#next" x="205.5" y="627"/><use href="#next" x="388.5" y="627"/><use href="#next" x="571.5" y="627"/><use href="#next" x="754.5" y="627"/>
+
+  <!-- The vocabulary -->
+  <rect x="32" y="676" width="896" height="88" rx="10" fill="#f7f9fa" stroke="#e5e7eb"/>
+  <text class="item" x="50" y="707" style="font-weight: 700;">MyST's bricks:</text>
+  <g fill="#fff" stroke="#a3d7f5">
+    <rect x="186" y="690" width="65" height="24" rx="12"/>
+    <rect x="259" y="690" width="65" height="24" rx="12"/>
+    <rect x="332" y="690" width="88" height="24" rx="12"/>
+    <rect x="428" y="690" width="96" height="24" rx="12"/>
+    <rect x="532" y="690" width="96" height="24" rx="12"/>
+    <rect x="636" y="690" width="73" height="24" rx="12"/>
+    <rect x="717" y="690" width="81" height="24" rx="12"/>
+  </g>
+  <g class="mono chip" text-anchor="middle">
+    <text class="mono chip" x="218.5" y="707">{grid}</text>
+    <text class="mono chip" x="291.5" y="707">{card}</text>
+    <text class="mono chip" x="376" y="707">{tab-set}</text>
+    <text class="mono chip" x="476" y="707">{tab-item}</text>
+    <text class="mono chip" x="580" y="707">{dropdown}</text>
+    <text class="mono chip" x="672.5" y="707">{aside}</text>
+    <text class="mono chip" x="757.5" y="707">{button}</text>
+  </g>
+  <text class="item" x="50" y="746">Good defaults from the starter's CSS: <tspan class="mono chip">--card</tspan>, <tspan class="mono chip">--card-border</tspan>, <tspan class="mono chip">--radius</tspan>. The way out: trusted HTML.</text>
+</svg>
