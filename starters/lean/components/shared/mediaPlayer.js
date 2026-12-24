@@ -63,9 +63,14 @@ function clock(seconds) {
   return hours ? `${hours}:${two(minutes)}:${two(rest)}` : `${minutes}:${two(rest)}`;
 }
 
-// The words of a text in one line, with a space after each of its blocks, so that its paragraphs don't run together.
+// The words of a text in one line, as screen readers read them: an image by its alt text, without what they skip, and
+// with a space after each block, so that the paragraphs don't run together. The copy is inert: it loads no image.
 function wordsOf(text) {
-  const copy = text.cloneNode(true);
+  const template = document.createElement("template");
+  template.innerHTML = text.innerHTML;
+  const copy = template.content;
+  for (const skipped of copy.querySelectorAll('[aria-hidden="true"], [hidden], script, style')) skipped.remove();
+  for (const image of copy.querySelectorAll("img")) image.replaceWith(` ${image.getAttribute("alt") ?? ""} `);
   for (const block of copy.querySelectorAll("p, li, dt, dd, h1, h2, h3, h4, h5, h6, blockquote, pre, figcaption, td, th, div, br")) {
     block.after(" ");
   }
