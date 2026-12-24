@@ -2327,8 +2327,9 @@ describe("a site with its own fragments", () => {
     // A fragment shows components as a page does, hides what a comment hides as a region does, up to the next line
     // that ends in --> or --!>, also within a directive between backticks, a block of HTML, which stays whole, and a
     // formula, keeps the blocks around a comment apart, as a page does, which ends a list at a comment, and keeps a
-    // name that is no component as written. A comment leaves nothing within <pre> or <textarea>, nor among the options
-    // of a directive or at the ends of its text, which is empty if the comment hides all of it.
+    // name that is no component as written. A comment leaves nothing within <pre> or <textarea>, also on the line of
+    // another element, nor among the options of a directive or at the ends of its text, which is empty if the comment
+    // hides all of it. A comment of HTML around one ends where it begins, as in a page, on its own or in a block of HTML.
     await writeFile(join(site, "_content", "en", "banner.md"), "---\ntitle: Banner\n---\n\nToday:\n\n" +
       "```{{componentSlider}}\n---\nstart: 0\nend: 4\nsteps: []\n---\n```\n\n{{componentSlyder}}\n\n<!--\n```{{componentMermaid}}\nflowchart LR\n  a --> b\n```\n-->\n" +
       "\n<!--\nA note -->\n\nAfter the note.\n\n<!--\nAnother note --!>\n\nAfter the other note.\n\n" +
@@ -2337,6 +2338,9 @@ describe("a site with its own fragments", () => {
       '<p class="social">\n<a href="/a">A</a>\n<!--\n<a href="/c">Hidden</a>\n-->\n<a href="/b">B</a>\n</p>\n\n$$\na + b\n<!--\nc + d\n-->\n$$\n\n' +
       "<pre>\nKept in a pre.\n<!--\nHidden in a pre.\n-->\nAlso kept.\n</pre>\n\n" +
       '<div class="form">\n  <textarea>\nKept in a text area.\n<!--\nHidden in a text area.\n-->\n  </textarea>\n</div>\n\n' +
+      '<div class="note"><textarea>\nKept in another text area.\n<!--\nHidden in another text area.\n-->\n</textarea></div>\n\n' +
+      "<!-- An old note\n<!--\nHidden in an old note.\n-->\nafter it. -->\n\n" +
+      '<div class="todo">\n<!-- To do: a link to Mastodon\n<!--\n<a href="/x">Hidden in a block.</a>\n-->\n<a href="/y">Y</a>\n</div>\n\n' +
       ":::{image} /assets/img/logo.svg\n:alt: Logo\n<!--\n:width: 200\n-->\n:align: center\n:::\n\n" +
       ":::{figure} /assets/img/logo.svg\n<!--\nHidden before the options.\n-->\n---\nalt: A logo\n<!--\nwidth: 200\n-->\n---\nThe caption.\n:::\n\n" +
       ":::{tip} Remember to save.\n\n<!--\nHidden in a tip.\n-->\n:::\n");
@@ -2368,7 +2372,10 @@ describe("a site with its own fragments", () => {
     assert.ok(banner.includes('<input id="componentSlider-2-input" type="range" min="0" max="4" value="2">'));
     assert.ok(html.includes('<input id="componentSlider-3-input" '));
     assert.ok(banner.includes("<p>{{componentSlyder}}</p>"));
-    assert.doesNotMatch(banner, /flowchart|<!--(?!-->)|A note|Another note|Hidden|<component-mermaid|<component-gallery/);
+    assert.ok(banner.includes("<!-- An old note\n<!---->\n<p>after it. --&gt;</p>"), banner);
+    assert.ok(banner.includes('<div class="todo">\n<!-- To do: a link to Mastodon\n<!---->\n<a href="/y">Y</a>\n</div>'), banner);
+    assert.doesNotMatch(banner.replace("<!-- An old note\n<!---->\n", "").replace("<!-- To do: a link to Mastodon\n<!---->\n", ""),
+      /flowchart|<!--(?!-->)|A note|Another note|Hidden|<component-mermaid|<component-gallery/);
     assert.ok(banner.includes("<p>After the note.</p>\n<p>After the other note.</p>"));
     assert.match(banner, /<\/component-flower>\n<p>{{componentSlyder}}<\/p>\n<div class="admonition note" role="note">\n<p class="admonition-title">Note<\/p>\n<p>Shown in a callout\.<\/p>\n<\/div>/);
     assert.ok(banner.includes("<ul>\n<li>First</li>\n</ul>\n<ul>\n<li>Last</li>\n</ul>"), banner);
@@ -2376,6 +2383,7 @@ describe("a site with its own fragments", () => {
     assert.match(banner, /<math display="block"[^>]*><mrow><mi>a<\/mi><mo>\+<\/mo><mi>b<\/mi><\/mrow><\/math>/);
     assert.ok(banner.includes("<pre>\nKept in a pre.\nAlso kept.\n</pre>"), banner);
     assert.ok(banner.includes('<div class="form">\n  <textarea>\nKept in a text area.\n  </textarea>\n</div>'), banner);
+    assert.ok(banner.includes('<div class="note"><textarea>\nKept in another text area.\n</textarea></div>'), banner);
     assert.ok(banner.includes('<p class="align-center"><img src="/assets/img/logo.svg" alt="Logo"></p>'), banner);
     assert.ok(banner.includes('<figure>\n<img src="/assets/img/logo.svg" alt="A logo">\n<figcaption>\n<p>The caption.</p>\n</figcaption>\n</figure>'), banner);
     assert.ok(banner.includes('<div class="admonition tip" role="note">\n<p class="admonition-title">Tip</p>\n<p>Remember to save.</p>\n</div>'), banner);

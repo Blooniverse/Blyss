@@ -11,50 +11,42 @@ import { isBlank } from "./texts.js";
 // so that marked parts the blocks around it as around a comment in a page: a list that it interrupts ends there,
 // rather than becoming loose, and a block of HTML around it stays whole, as no blank line ends it. readText then
 // removes these empty comments (see withoutMarks), and so do the options and the ends of a directive (see partsOf in
-// directives.js). Within <pre>, <script>, <style> or <textarea>, whose lines a browser shows or runs as they stand, the
-// lines of a comment leave nothing: empty comments would add lines or text there, or break a script or a style.
-// Within a fenced code block, these lines are the text of the block, but not within a directive, whose text is
-// Markdown even between fences of backticks. A comment without an end stops the build, rather than hiding the rest of
-// the file: file names the file in the message, and line is the line of the file on which the Markdown starts.
+// directives.js). Within a fenced code block, these lines are the text of the block, but not within a directive, whose
+// text is Markdown even between fences of backticks. A comment without an end stops the build, rather than hiding the
+// rest of the file: file names the file in the message, and line is the line of the file on which the Markdown starts.
 export function withoutHidden(markdown, file, line = 1) {
   const shown = [];
   let opened; // the line of the file that opens the comment that is being read
   let closing; // the line that closes the fenced code block that is being read
-  let ending; // the end tag of the <pre>, <script>, <style> or <textarea> that is being read
   const directives = []; // the lines that close the directives that are being read, the outermost first
   for (const [index, text] of markdown.split("\n").entries()) {
     if (opened) {
       if (/--!?>[ \t]*$/.test(text)) opened = undefined;
-      if (!ending) shown.push(hiddenLine);
+      shown.push(hiddenLine);
       continue;
     }
     if (!closing && /^<!--[ \t]*$/.test(text)) {
       opened = line + index;
-      if (!ending) shown.push(hiddenLine);
+      shown.push(hiddenLine);
       continue;
     }
     shown.push(text);
     // As in the tokenizer of directives (see directives.js), a directive ends at the first line that closes it, even
-    // within a code block, and so do the directives within it. As in marked, a fence within <pre> or the like is text.
+    // within a code block, and so do the directives within it. A fence within a block of HTML counts too, though
+    // marked takes it for text: after one without its end, a comment stays as written.
     const closed = directives.findIndex(close => close.test(text));
     if (closed !== -1) {
       directives.length = closed;
-      closing = ending = undefined;
+      closing = undefined;
     } else if (closing) {
       if (closing.test(text)) closing = undefined;
-    } else if (ending) {
-      if (ending.test(text)) ending = undefined;
     } else {
       const directive = directiveFence(text);
       const fence = directive || /^ {0,3}(`{3,}|~{3,})/.exec(text)?.[1];
-      const tag = /^[ \t]*<(pre|script|style|textarea)(?=[\s>]|$)/i.exec(text)?.[1];
       if (fence) {
         const close = new RegExp(`^ {0,3}${fence[0]}{${fence.length},}[ \\t]*$`);
         if (directive) directives.push(close);
         else closing = close;
-      } else if (tag) {
-        const end = new RegExp(`</${tag}[ \\t]*>`, "i");
-        if (!end.test(text)) ending = end;
       }
     }
   }
@@ -67,12 +59,21 @@ export function withoutHidden(markdown, file, line = 1) {
 
 // The tokens without the empty comments that withoutHidden leaves in place of the lines that a comment hides, down into
 // the texts of directives, once marked has parted the blocks around them: the pages show nothing of such a comment. A
-// formula on lines of its own runs up to its end across such lines, which its LaTeX loses too, while a block of HTML
-// keeps them, as they show nothing within it.
+// formula on lines of its own and a block of HTML run up to their ends across such lines, which they lose too, so
+// that none shows as text or breaks a script, as within <pre>, <textarea> or <script>, also within another element,
+// as in <div><textarea>. In a block of HTML, a comment that is still open ends at the first of them, as it does in the
+// file, so that one stays: without it, the comment would hide the rest of the page.
 const mark = new RegExp(`^${hiddenLine}(?:\\n|$)`, "gm");
-const withoutMarks = tokens => tokens.flatMap(token => (token.type === "html" && token.block && token.raw.trim() === hiddenLine ? []
-  : token.type === "blockMath" ? [{ ...token, raw: token.raw.replace(mark, ""), latex: token.latex.replace(mark, "") }]
-  : Array.isArray(token.tokens) ? [{ ...token, tokens: withoutMarks(token.tokens) }] : [token]));
+const marks = new RegExp(`^(${hiddenLine}(?:\\n|$))|<!--(?:-?>|[\\s\\S]*?--!?>)`, "gm");
+const withoutMarks = tokens => tokens.flatMap(token => {
+  if (token.type === "html" && token.block) {
+    const unmarked = html => html.replace(marks, (comment, line) => (line ? "" : comment));
+    const raw = unmarked(token.raw);
+    return raw.trim() ? [{ ...token, raw, text: unmarked(token.text) }] : [];
+  }
+  if (token.type === "blockMath") return [{ ...token, raw: token.raw.replace(mark, ""), latex: token.latex.replace(mark, "") }];
+  return Array.isArray(token.tokens) ? [{ ...token, tokens: withoutMarks(token.tokens) }] : [token];
+});
 
 // The Markdown of a file outside the pages, a fragment or a region, read once for all the pages of its language that
 // show it: its tokens, without what its comments hide (see withoutHidden), and the values that each of its blocks
