@@ -63,12 +63,43 @@ function clock(seconds) {
   return hours ? `${hours}:${two(minutes)}:${two(rest)}` : `${minutes}:${two(rest)}`;
 }
 
-// The words of a text in one line, as screen readers read them: an image by its alt text, without what they skip, and
-// with a space after each block, so that the paragraphs don't run together. The copy is inert: it loads no image.
+// A formula in one line, in the linear notation of UnicodeMath: x^2, (a+b)/c and √(x+1), where its text alone, x2,
+// a+bc and x+1, would lose its meaning. A space ends a script, a fraction or a root, as in ∑_(i=1)^n i, unless a
+// bracket or a separator follows; an accent follows its base, as in x‾. A table, such as a matrix, gives its rows one
+// after another, separated by ";". What screen readers skip gives no words, but keeps its place among the parts.
+function linearOf(node) {
+  if (node.matches('[aria-hidden="true"], [hidden], mphantom')) return "";
+  const parts = [...node.children].map(linearOf);
+  const trimmed = parts.map(part => part.trim());
+  const [base = "", first = "", second = ""] = trimmed.map((part, index) =>
+    [...part].length < 2 || /^m(?:i|n|o|text)$/.test(node.children[index].localName) ? part : `(${part})`);
+  const script = (mark, part) => part && mark + part;
+  const joined = parts.join("").replace(/ (?=[)\]}⟩,;])/g, "");
+  const accent = node.children[1]?.localName === "mo";
+  switch (node.localName) {
+    case "mfrac": return `${base}${parseFloat(node.getAttribute("linethickness")) === 0 ? "¦" : "/"}${first} `;
+    case "msqrt": return `√${parts.length === 1 ? base : `(${joined.trim()})`} `;
+    case "mroot": return `√(${trimmed[1] ?? ""}&${trimmed[0] ?? ""}) `;
+    case "msup": return `${base}${script("^", first)} `;
+    case "msub": return `${base}${script("_", first)} `;
+    case "mover": return `${base}${accent ? first : script("^", first)} `;
+    case "munder": return `${base}${accent ? first : script("_", first)} `;
+    case "msubsup": case "munderover": return `${base}${script("_", first)}${script("^", second)} `;
+    case "semantics": return parts[0] ?? "";
+    case "mtable": return trimmed.join("; ");
+    case "mtr": return trimmed.join(" ");
+    default: return node.children.length ? joined : node.textContent;
+  }
+}
+
+// The words of a text in one line, as screen readers read them: an image by its alt text, a formula linear, without
+// what they skip, and with a space after each block, so that the paragraphs don't run together. The copy is inert: it
+// loads no image.
 function wordsOf(text) {
   const template = document.createElement("template");
   template.innerHTML = text.innerHTML;
   const copy = template.content;
+  for (const formula of copy.querySelectorAll("math")) formula.replaceWith(linearOf(formula).trim());
   for (const skipped of copy.querySelectorAll('[aria-hidden="true"], [hidden], script, style')) skipped.remove();
   for (const image of copy.querySelectorAll("img")) image.replaceWith(` ${image.getAttribute("alt") ?? ""} `);
   for (const block of copy.querySelectorAll("p, li, dt, dd, h1, h2, h3, h4, h5, h6, blockquote, pre, figcaption, td, th, div, br")) {
