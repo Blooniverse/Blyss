@@ -1645,8 +1645,8 @@ describe("a site with technical documentation", () => {
     for (const language of ["en", "de"]) await rm(join(site, "_content", language, "books"), { recursive: true, force: true });
     const docs = join(site, "_content", "en", "books", "manual");
     await mkdir(join(docs, "guides"), { recursive: true });
-    const headings = "## Overview\n\n### Details\n\n#### Deep\n\n## Overview\n\n## Overlay\n\n## Install & *run*\n\n## ???\n\n## Demo\n\n" +
-      '<div id="demo">Demo</div>';
+    const headings = "## Overview\n\n### Details\n\n#### Deep\n\n## Overview\n\n## Overlay\n\n## Install & *run*\n\n## ???\n\n## Gallery 1\n\n" +
+      '## Demo\n\n<div id="demo">Demo</div>';
     for (const [file, frontMatter, body = "Text."] of [
       ["index.md", "title: Docs\ntranslationKey: manual"],
       ["zebra.md", "title: Zebra\norder: 1"],
@@ -1671,6 +1671,12 @@ describe("a site with technical documentation", () => {
     ]) {
       await writeFile(join(german, file), `---\n${frontMatter}\n---\n\n${body}\n`);
     }
+    // A component of the website, which the footer shows on every page with the id gallery-1, as the heading
+    // "Gallery 1" would be named.
+    await mkdir(join(site, "components", "gallery"));
+    await writeFile(join(site, "components", "gallery", "gallery.html"), '<div id="{{id}}"></div>\n');
+    const footer = join(site, "_content", "en", "footer.md");
+    await writeFile(footer, `${await readFile(footer, "utf8")}\n{{gallery}}\n`);
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
   });
@@ -1698,18 +1704,18 @@ describe("a site with technical documentation", () => {
       '  <li><a href="/de/books/manual/teil/danach/" rel="next">Weiter: Danach</a></li>\n</ul>\n</nav>'));
   });
 
-  test("gives the headings of a doc unique ids and lists its ## and ### headings above its text", async () => {
+  test("gives the headings of a doc ids that are unique on the whole page, its fragments included, and lists its ## and ### headings above its text", async () => {
     const html = await page("en/books/manual/guides/setup");
     for (const heading of ['<h2 id="overview">Overview</h2>', '<h3 id="details">Details</h3>', '<h4 id="deep">Deep</h4>',
       '<h2 id="overview-1">Overview</h2>', '<h2 id="overlay-1">Overlay</h2>', '<h2 id="install--run">Install &amp; <em>run</em></h2>',
-      '<h2 id="section">???</h2>', '<h2 id="demo-1">Demo</h2>']) {
+      '<h2 id="section">???</h2>', '<h2 id="gallery-1-1">Gallery 1</h2>', '<h2 id="demo-1">Demo</h2>', '<div id="gallery-1"></div>']) {
       assert.ok(html.includes(heading), heading);
     }
     assert.ok(html.includes('</header>\n<nav aria-label="On this page">\n<p>On this page</p>\n<ul>\n' +
       '  <li><a href="#overview">Overview</a>\n    <ul>\n      <li><a href="#details">Details</a></li>\n    </ul>\n  </li>\n' +
       '  <li><a href="#overview-1">Overview</a></li>\n  <li><a href="#overlay-1">Overlay</a></li>\n' +
       '  <li><a href="#install--run">Install &amp; run</a></li>\n  <li><a href="#section">???</a></li>\n' +
-      '  <li><a href="#demo-1">Demo</a></li>\n</ul>\n</nav>'));
+      '  <li><a href="#gallery-1-1">Gallery 1</a></li>\n  <li><a href="#demo-1">Demo</a></li>\n</ul>\n</nav>'));
     const ids = html.match(/ id="[^"]+"/g);
     assert.equal(ids.length, new Set(ids).size);
     assert.ok((await page("de/books/manual/teil/unter/letzt")).includes('<h2 id="überschriften">Überschriften</h2>'));

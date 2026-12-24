@@ -169,6 +169,9 @@
   without the links of HTML in it, such as the credit
   `<a href="…">Jane</a>` in a caption, as it did without those of Markdown:
   a link within a link is no valid HTML.
+- **Heading ids**: a heading of a doc no longer takes the id of a component
+  that a template, a region or a fragment shows on its page, such as
+  `gallery-1`: the heading "Gallery 1" then gets `gallery-1-1`.
 - **Suggested commands**: `blyss check` suggests `--slug index` or
   `--slug 404` where needed and quotes a `translationKey` for every shell;
   `blyss new doc` refuses a doc whose book lacks its start page in that
