@@ -728,8 +728,15 @@ export class MediaPlayer extends HTMLElement {
   #fullscreen() {
     const target = this.#stage ?? this;
     if (document.fullscreenElement) document.exitFullscreen();
-    else if (target.requestFullscreen) target.requestFullscreen().catch(() => {});
-    else this.#media.webkitEnterFullscreen?.();
+    else if (target.requestFullscreen) {
+      // Full screen hides the intro, the playlist and its button, and the button that closes the overlay: the focus
+      // leaves them first, so that the keys still reach the player.
+      const { fullscreen, play } = this.#controls;
+      const focused = document.activeElement;
+      const hidden = this.contains(focused) && focused.closest(".intro, .playlist, .close, [data-action=playlist]");
+      if (hidden) (fullscreen ?? play)?.focus();
+      target.requestFullscreen().catch(() => {});
+    } else this.#media.webkitEnterFullscreen?.();
   }
 
   // Keys while the focus is in the player, unless in a control that takes them itself: space and k play and pause,

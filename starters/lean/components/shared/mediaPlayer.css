@@ -238,7 +238,8 @@ component-audio-player.media-player > .modal { width: var(--player-width, 32rem)
 .media-player > .modal .close:hover { background: var(--tint); }
 .media-player > .modal .close svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
 
-/* Fullscreen gives the screen all the room that the controls leave: the player's, or that of its overlay. */
+/* Fullscreen gives the screen all the room that the controls leave: the player's, or that of its overlay. The
+   playlist stays hidden there, and so does its button. */
 :is(.media-player, .media-player > .modal > .stage):fullscreen {
   display: flex;
   flex-direction: column;
@@ -251,5 +252,7 @@ component-audio-player.media-player > .modal { width: var(--player-width, 32rem)
   color: #fff;
 }
 :is(.media-player, .media-player > .modal > .stage):fullscreen .screen { flex: 1; height: auto; max-height: none; aspect-ratio: auto; }
-:is(.media-player, .media-player > .modal > .stage):fullscreen :is(h3, .intro, .playlist, .launch, .close) { display: none; }
+:is(.media-player, .media-player > .modal > .stage):fullscreen :is(h3, .intro, .playlist, .launch, .close, [data-action="playlist"]) {
+  display: none;
+}
 :is(.media-player, .media-player > .modal > .stage):fullscreen .controls button:not([data-action="play"]) { color: #fff; }
