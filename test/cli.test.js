@@ -2325,10 +2325,21 @@ describe("a site with its own fragments", () => {
     assert.equal(run(["init", site], sandbox).status, 0);
     await writeFile(join(site, "_content", "en", "notice.md"), "---\ntitle: Notice\n---\n\nClosed on *Monday*.\n");
     // A fragment shows components as a page does, hides what a comment hides as a region does, up to the next line
-    // that ends in --> or --!>, and keeps a name that is no component as written.
+    // that ends in --> or --!>, also within a directive between backticks, a block of HTML, which stays whole, and a
+    // formula, keeps the blocks around a comment apart, as a page does, which ends a list at a comment, and keeps a
+    // name that is no component as written. A comment leaves nothing within <pre> or <textarea>, nor among the options
+    // of a directive or at the ends of its text, which is empty if the comment hides all of it.
     await writeFile(join(site, "_content", "en", "banner.md"), "---\ntitle: Banner\n---\n\nToday:\n\n" +
       "```{{componentSlider}}\n---\nstart: 0\nend: 4\nsteps: []\n---\n```\n\n{{componentSlyder}}\n\n<!--\n```{{componentMermaid}}\nflowchart LR\n  a --> b\n```\n-->\n" +
-      "\n<!--\nA note -->\n\nAfter the note.\n\n<!--\nAnother note --!>\n\nAfter the other note.\n");
+      "\n<!--\nA note -->\n\nAfter the note.\n\n<!--\nAnother note --!>\n\nAfter the other note.\n\n" +
+      "{{componentFlower}}\n<!--\n{{componentGallery}}\n-->\n{{componentSlyder}}\n\n" +
+      "```{note}\n<!--\nflowchart LR\n  c --> d\nHidden in a callout.\n-->\nShown in a callout.\n```\n\n- First\n<!--\n- Hidden\n-->\n- Last\n\n" +
+      '<p class="social">\n<a href="/a">A</a>\n<!--\n<a href="/c">Hidden</a>\n-->\n<a href="/b">B</a>\n</p>\n\n$$\na + b\n<!--\nc + d\n-->\n$$\n\n' +
+      "<pre>\nKept in a pre.\n<!--\nHidden in a pre.\n-->\nAlso kept.\n</pre>\n\n" +
+      '<div class="form">\n  <textarea>\nKept in a text area.\n<!--\nHidden in a text area.\n-->\n  </textarea>\n</div>\n\n' +
+      ":::{image} /assets/img/logo.svg\n:alt: Logo\n<!--\n:width: 200\n-->\n:align: center\n:::\n\n" +
+      ":::{figure} /assets/img/logo.svg\n<!--\nHidden before the options.\n-->\n---\nalt: A logo\n<!--\nwidth: 200\n-->\n---\nThe caption.\n:::\n\n" +
+      ":::{tip} Remember to save.\n\n<!--\nHidden in a tip.\n-->\n:::\n");
     await writeFile(join(site, "_content", "en", "pages", "sliders.md"), "---\ntitle: Sliders\n---\n\n{{componentSlider}}\n");
     await writeFile(join(site, "_content", "en", "footer.md"),
       "---\n---\n\nBefore the first.\n\n#### First\n\n##### Within\n\nText.\n\n#### Second\n\n- Item\n");
@@ -2357,8 +2368,17 @@ describe("a site with its own fragments", () => {
     assert.ok(banner.includes('<input id="componentSlider-2-input" type="range" min="0" max="4" value="2">'));
     assert.ok(html.includes('<input id="componentSlider-3-input" '));
     assert.ok(banner.includes("<p>{{componentSlyder}}</p>"));
-    assert.doesNotMatch(banner, /flowchart|<!--|A note|Another note|<component-mermaid/);
+    assert.doesNotMatch(banner, /flowchart|<!--(?!-->)|A note|Another note|Hidden|<component-mermaid|<component-gallery/);
     assert.ok(banner.includes("<p>After the note.</p>\n<p>After the other note.</p>"));
+    assert.match(banner, /<\/component-flower>\n<p>{{componentSlyder}}<\/p>\n<div class="admonition note" role="note">\n<p class="admonition-title">Note<\/p>\n<p>Shown in a callout\.<\/p>\n<\/div>/);
+    assert.ok(banner.includes("<ul>\n<li>First</li>\n</ul>\n<ul>\n<li>Last</li>\n</ul>"), banner);
+    assert.match(banner, /<p class="social">\n<a href="\/a">A<\/a>\n(?:<!---->\n)*<a href="\/b">B<\/a>\n<\/p>/);
+    assert.match(banner, /<math display="block"[^>]*><mrow><mi>a<\/mi><mo>\+<\/mo><mi>b<\/mi><\/mrow><\/math>/);
+    assert.ok(banner.includes("<pre>\nKept in a pre.\nAlso kept.\n</pre>"), banner);
+    assert.ok(banner.includes('<div class="form">\n  <textarea>\nKept in a text area.\n  </textarea>\n</div>'), banner);
+    assert.ok(banner.includes('<p class="align-center"><img src="/assets/img/logo.svg" alt="Logo"></p>'), banner);
+    assert.ok(banner.includes('<figure>\n<img src="/assets/img/logo.svg" alt="A logo">\n<figcaption>\n<p>The caption.</p>\n</figcaption>\n</figure>'), banner);
+    assert.ok(banner.includes('<div class="admonition tip" role="note">\n<p class="admonition-title">Tip</p>\n<p>Remember to save.</p>\n</div>'), banner);
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
     assert.equal(ids.length, new Set(ids).size);
     assert.ok((await page("de/pages/about/index.html")).includes('<section class="banner"></section>'));
@@ -2373,19 +2393,21 @@ describe("a site with its own fragments", () => {
     }
   });
 
-  test("stops at a comment without an end, with the line that opens it, and keeps the previous output", async () => {
+  test("stops at a comment without an end, with the line that opens it, also within a directive between backticks, and keeps the previous output", async () => {
     const file = join("_content", "en", "notice.md");
     const source = await readFile(join(site, file), "utf8");
     const previous = await page("en/posts/index.html");
     try {
-      await writeFile(join(site, file), "---\ntitle: Notice\n---\n\nClosed.\n\n<!--\nA note\n\nOpen again.\n");
-      const result = run(["build"], site);
-      assert.equal(result.status, 1);
-      const message = `Cannot build ${file}: the comment that opens on line 7 has no end, so it would hide the rest of the file.\n` +
-        "End it with a line -->.";
-      assert.equal(result.stderr, `${message}\n`);
-      assert.equal(await page("en/posts/index.html"), previous);
-      assert.deepEqual(JSON.parse(run(["check", "--json"], site).stdout).errors, [{ file, line: 7, message }]);
+      for (const markdown of ["Closed.\n\n<!--\nA note\n\nOpen again.\n", "```{note}\nClosed.\n<!--\nA note\n```\n"]) {
+        await writeFile(join(site, file), `---\ntitle: Notice\n---\n\n${markdown}`);
+        const result = run(["build"], site);
+        assert.equal(result.status, 1, markdown);
+        const message = `Cannot build ${file}: the comment that opens on line 7 has no end, so it would hide the rest of the file.\n` +
+          "End it with a line -->.";
+        assert.equal(result.stderr, `${message}\n`);
+        assert.equal(await page("en/posts/index.html"), previous);
+        assert.deepEqual(JSON.parse(run(["check", "--json"], site).stdout).errors, [{ file, line: 7, message }]);
+      }
     } finally {
       await writeFile(join(site, file), source);
     }

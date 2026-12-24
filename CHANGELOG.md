@@ -161,7 +161,9 @@
   longer counts as a comment, and many comments on a line no longer make the
   build hang. A comment that a line `<!--` opens ends at the next line that
   ends in `-->`, such as `note -->`, and one without an end stops the build,
-  rather than hiding the rest of the file.
+  rather than hiding the rest of the file. The blocks around a comment stay
+  apart, as in a page, so that two components with only a comment between
+  them both show.
 - **Suggested commands**: `blyss check` suggests `--slug index` or
   `--slug 404` where needed and quotes a `translationKey` for every shell;
   `blyss new doc` refuses a doc whose book lacks its start page in that

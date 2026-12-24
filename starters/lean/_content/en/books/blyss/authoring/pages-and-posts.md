@@ -95,7 +95,7 @@ Markdown directly in `_content/<language>/`, such as `footer.md`, is a *fragment
 - Fragment names start with a Latin letter and contain only Latin letters and digits.
 - `hero.md` and `overlay.md` beside them are no fragments: they hold all that the [hero and the overlay](/en/books/blyss/templates/#hero-and-overlay) show, which their templates show with `{{content}}`.
 
-A paragraph consisting only of `{{<name>}}` displays a component, in pages, posts and docs as in fragments. A fenced [component block](/en/books/blyss/components/#blocks) gives one occurrence its own text and settings. In a fragment, a line `<!--` and the next line that ends in `-->` hide what stands between them, a component block included, whatever it holds: the arrows within the lines of a diagram do not end such a comment. A comment without such a line stops the build. See [Markdown spice](/en/books/blyss/authoring/markdown-spice/) for task lists, callouts, highlighted code, formulae, figures, diagrams and footnotes.
+A paragraph consisting only of `{{<name>}}` displays a component, in pages, posts and docs as in fragments. A fenced [component block](/en/books/blyss/components/#blocks) gives one occurrence its own text and settings. In a fragment, a line `<!--` and the next line that ends in `-->` hide what stands between them, a component block included, whatever it holds: the arrows within the lines of a diagram do not end such a comment. As in a page, the blocks above and below a comment stay apart. A comment without such a line stops the build. See [Markdown spice](/en/books/blyss/authoring/markdown-spice/) for task lists, callouts, highlighted code, formulae, figures, diagrams and footnotes.
 
 ## Not-found page
 

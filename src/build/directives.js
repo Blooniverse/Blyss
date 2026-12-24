@@ -316,19 +316,46 @@ const named = `[ \\t]*\\{[ \\t]*(${Object.keys(handlers).join("|")})[ \\t]*\\}`;
 const opening = new RegExp(`^( {0,3})(\`{3,}|:{3,})${named}([^\\n]*)(?:\\n|$)`);
 const option = /^:([^:\s]+):[ \t]*(.*?)[ \t]*$/;
 
+// The line that opens a directive at the start of src, if any. As for a code block, the line of a fence of backticks
+// holds no further backtick.
+function openingOf(src) {
+  const match = opening.exec(src);
+  return match && !(match[2][0] === "`" && match[4].includes("`")) ? match : undefined;
+}
+
+// The fence of the directive that a line opens, such as ::: or ```, if it opens one (see withoutHidden in
+// fragments.js).
+export const directiveFence = line => openingOf(line)?.[2];
+
+// The line that withoutHidden in fragments.js writes in place of each line that a comment hides: an empty comment.
+export const hiddenLine = `<!---->`;
+
 // The options at the start of the content of a directive, and its body: the rest, without the blank lines around it.
+// Both pass over the lines that a comment hides (see hiddenLine), so that a comment that hides an option, or all that
+// a directive holds, leaves nothing of them.
 function partsOf(content, name, file) {
+  let lines = content.split("\n");
   let options = {};
-  let body = content;
-  if (content.startsWith("---\n")) {
-    ({ metadata: options, markdown: body } = readFrontMatter(content, file, `the options of its {${name}} directive`, "lack their"));
+  let start = 0;
+  while (lines[start] === hiddenLine) start++;
+  if (lines[start] === "---" && start < lines.length - 1) {
+    // In the options, such a line becomes #, a comment of YAML, so that each line keeps the number that errors name.
+    const end = lines.indexOf("---", start + 1);
+    const source = lines.slice(start).map((line, index) => (index < end - start && line === hiddenLine ? "#" : line)).join("\n");
+    let body;
+    ({ metadata: options, markdown: body } = readFrontMatter(source, file, `the options of its {${name}} directive`, "lack their"));
+    lines = body.split("\n");
   } else {
-    const lines = content.split("\n");
-    let count = 0;
-    for (let match; (match = option.exec(lines[count] ?? "")); count++) options[match[1]] = match[2];
-    body = lines.slice(count).join("\n");
+    for (; start < lines.length; start++) {
+      const match = option.exec(lines[start]);
+      if (match) options[match[1]] = match[2];
+      else if (lines[start] !== hiddenLine) break;
+    }
+    lines = lines.slice(start);
   }
-  return { options, body: body.replace(/^(?:[ \t]*\n)+/, "").trimEnd() };
+  const shows = line => line !== hiddenLine && !/^[ \t]*$/.test(line);
+  const first = lines.findIndex(shows);
+  return { options, body: first === -1 ? "" : lines.slice(first, lines.findLastIndex(shows) + 1).join("\n").trimEnd() };
 }
 
 const titled = html => `<p class="admonition-title">${html}</p>\n`;
@@ -600,11 +627,9 @@ export function directives(reading, interrupts) {
       // A fence of backticks ends a paragraph by itself.
       start: interrupts(` {0,3}:{3,}${named}`),
       tokenizer(src) {
-        const match = opening.exec(src);
+        const match = openingOf(src);
         if (!match) return undefined;
         const [line, indent, fence, name, argument] = match;
-        // As for a code block, the line of a fence of backticks holds no further backtick.
-        if (fence[0] === "`" && argument.includes("`")) return undefined;
         const below = src.slice(line.length);
         const closing = new RegExp(`^ {0,3}${fence[0]}{${fence.length},}[ \\t]*(?:\\n|$)`, "m").exec(below);
         // Like the lines of a code block, those of a directive lose the indentation of its opening fence.
