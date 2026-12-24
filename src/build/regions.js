@@ -74,9 +74,10 @@ export async function arrangeRegions(projectDir, config, templates, templateFile
   for (const file of files) {
     const region = Object.keys(regions).find(region => [`${region}Cards`, `${region}Texts`].includes(file.name));
     if (region) {
-      throw new BlyssError(`Cannot build ${relative(projectDir, file.sourceFile)}: the ${region} shows only ${region}.md beside it, ` +
+      const source = relative(projectDir, file.sourceFile);
+      throw Object.assign(new BlyssError(`Cannot build ${source}: the ${region} shows only ${region}.md beside it, ` +
         `which holds its cards now.\nMove the cards into ${region}.md: the title as a ### heading, then a {grid} with a {card} ` +
-        "for each #### heading. Then delete this file.");
+        "for each #### heading. Then delete this file."), { file: source });
     }
     if (file.type === "region") {
       texts.set(`${file.name}/${file.languageKey}`, await readText(projectDir, file, config.site.languages, components, file.name));

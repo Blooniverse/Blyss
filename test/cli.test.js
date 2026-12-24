@@ -2435,6 +2435,29 @@ describe("a site with its own fragments", () => {
       await rm(join(site, file));
     }
   });
+
+  test("names the file of a fragment or a region that stops the build in the report of blyss check, also in a directory with a space", async () => {
+    const spaced = join(sandbox, "spaced");
+    assert.equal(run(["init", spaced], sandbox).status, 0);
+    await rename(join(spaced, "_content"), join(spaced, "my content"));
+    const configFile = join(spaced, "blyss.config.js");
+    const config = await readFile(configFile, "utf8");
+    assert.ok(config.includes('content: "_content"'));
+    await writeFile(configFile, config.replace('content: "_content"', 'content: "my content"'));
+    // A comment without an end, a fragment whose name templates cannot use and the former cards of the hero.
+    for (const [name, markdown] of [["notice.md", "---\ntitle: Notice\n---\n\n<!--\nA note\n"],
+      ["my notice.md", "---\ntitle: Notice\n---\n\nText.\n"], ["heroCards.md", "---\ntitle: Why\n---\n\n#### Card\n\nText.\n"]]) {
+      const file = join("my content", "en", name);
+      await writeFile(join(spaced, file), markdown);
+      try {
+        const check = run(["check", "--json"], spaced);
+        assert.equal(check.status, 1, name);
+        assert.deepEqual(JSON.parse(check.stdout).errors.map(error => error.file), [file]);
+      } finally {
+        await rm(join(spaced, file));
+      }
+    }
+  });
 });
 
 describe("a site with its own layout and component settings", () => {

@@ -83,9 +83,16 @@ const withoutMarks = tokens => tokens.flatMap(token => {
 // regionPosition, which used to place a block above or below the cards of the region. languages are those of
 // site.languages, and components those of the website (see components.js). Returns whether the file shows nothing,
 // blank, and tokensFor, which gives its tokens for one page, given its placeholders, which show each component with
-// the next id of the page.
-export async function readText(projectDir, { sourceFile, languageKey, markdown, markdownLine }, languages, components, region) {
-  const file = relative(projectDir, sourceFile);
+// the next id of the page. Its errors name the file, so that blyss check reports it even if its path has a space.
+export function readText(projectDir, text, languages, components, region) {
+  const file = relative(projectDir, text.sourceFile);
+  return tokensOf(file, text, languages, components, region).catch(error => {
+    if (error instanceof BlyssError) error.file ??= file;
+    throw error;
+  });
+}
+
+async function tokensOf(file, { languageKey, markdown, markdownLine }, languages, components, region) {
   const tokens = withoutMarks(lexMarkdown(withoutHidden(markdown, file, markdownLine), file, languages[languageKey].labels));
   const shown = new Map();
   for (const [index, token] of tokens.entries()) {
@@ -137,8 +144,9 @@ export async function readFragments(projectDir, fragments, languages, components
   for (const fragment of fragments) {
     const { sourceFile, languageKey, name, metadata } = fragment;
     if (!/^[a-zA-Z][a-zA-Z0-9]*$/.test(name)) {
-      throw new BlyssError(`Cannot build ${relative(projectDir, sourceFile)}: templates use its name in placeholders, so it must start ` +
-        "with a Latin letter and contain only Latin letters and digits, such as footer.md.");
+      const file = relative(projectDir, sourceFile);
+      throw Object.assign(new BlyssError(`Cannot build ${file}: templates use its name in placeholders, so it must start ` +
+        "with a Latin letter and contain only Latin letters and digits, such as footer.md."), { file });
     }
     Object.assign(empty, { [`${name}Title`]: "", [`${name}Content`]: "", [`${name}Sections`]: "" });
     const { tokensFor } = await readText(projectDir, fragment, languages, components);
