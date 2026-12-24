@@ -4,6 +4,12 @@
 
 ### Breaking changes
 
+- **Package name**: Blyss is `blyss-ssg` on npm, and
+  `npx blyss-ssg init my-site` creates a website; its command stays
+  `blyss`. To update a website, run `npm uninstall @blooniverse/blyss` in
+  its folder, then `npm install blyss-ssg`, and replace `@blooniverse/blyss`
+  with `blyss-ssg` in the imports of its code and in the texts that it kept
+  from the starter, `heroCards.md` and the book's `installation.md`.
 - **Books**: each book is a directory of `_content/<language>/books/`,
   published below `/<language>/books/<book>/`, and `books` in
   `blyss.config.js` only orders them; the starter's book is `blyss`. To
@@ -99,8 +105,7 @@
   page, an about page that invites contributions and the post "One
   apostrophe, six shells" are new.
 - **Command line**: `blyss init` and `blyss serve` greet with a banner at a
-  terminal; `blyss check` warns of a `#` heading in a text; the docs create
-  a website with `npx @blooniverse/blyss@latest init`.
+  terminal; `blyss check` warns of a `#` heading in a text.
 - **Renderer**: in the browser, code in nginx is highlighted too.
 - **Dependencies**: marked 18.4.2 and highlight.js 11.13.0, or a later
   release of the same major version, and Temml 0.14.1. Temml's stylesheet

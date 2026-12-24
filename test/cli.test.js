@@ -313,7 +313,7 @@ describe("blyss init <new-directory>", () => {
   test("depends on the running Blyss version and its Node.js range", async () => {
     const sitePackage = JSON.parse(await readFile(join(site, "package.json"), "utf8"));
     assert.equal(sitePackage.name, "site");
-    assert.equal(sitePackage.dependencies["@blooniverse/blyss"], `^${blyss.version}`);
+    assert.equal(sitePackage.dependencies[blyss.name], `^${blyss.version}`);
     assert.equal(sitePackage.engines.node, blyss.engines.node);
   });
 });
@@ -398,7 +398,7 @@ describe("blyss init", () => {
     assert.deepEqual(await listFiles(join(cwd, "copy")), await starterFiles());
     const sitePackage = JSON.parse(await readFile(join(cwd, "copy", "package.json"), "utf8"));
     assert.equal(sitePackage.name, "copy");
-    assert.equal(sitePackage.dependencies["@blooniverse/blyss"], `^${blyss.version}`);
+    assert.equal(sitePackage.dependencies[blyss.name], `^${blyss.version}`);
 
     // Its own package.json keeps the markers that Blyss does not know and gets those that it does.
     await rm(join(own, "package.json"));
@@ -3912,7 +3912,7 @@ describe("co-authoring with agents", () => {
   });
 
   test("the library rejects invalid post dates without creating files", async () => {
-    const { createContent } = await import("@blooniverse/blyss");
+    const { createContent } = await import(blyss.name);
     const content = join(site, "_content");
     const before = (await listFiles(content)).sort();
     for (const date of [null, 42, "not-a-date", "2026-02-30", "../../../../../tmp"]) {
@@ -4450,7 +4450,7 @@ export default { ...site, site: { ...site.site, name } };
   });
 
   test("is a library through the exports of its package", async () => {
-    const module = await import("@blooniverse/blyss");
+    const module = await import(blyss.name);
     for (const name of ["build", "check", "createContent", "serve", "BlyssError"]) assert.equal(typeof module[name], "function", name);
     const report = await module.check(site);
     assert.equal(report.ok, true);
