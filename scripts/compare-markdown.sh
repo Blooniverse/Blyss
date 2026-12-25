@@ -9,7 +9,8 @@ cd "${1:-$(dirname "$0")/..}"
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 public=$(node --input-type=module -e "
-  const { default: config } = await import('file://' + process.cwd() + '/blyss.config.js');
+  const { pathToFileURL } = await import('node:url');
+  const { default: config } = await import(pathToFileURL(process.cwd() + '/blyss.config.js').href);
   console.log(config.directories?.public ?? 'public');
 ")
 for reader in myst marked; do
@@ -17,11 +18,12 @@ for reader in myst marked; do
   BLYSS_MARKDOWN=$reader node "$blyss" build >"$out/$reader.log"
   echo "$reader, $(( $(node -p "Date.now()") - start )) ms: $(tail -n 1 "$out/$reader.log")"
   cp -r "$public" "$out/$reader"
+  rm -rf "$out/$reader/components/blyss-renderer/libraries"
 done
-if diff -rq -x libraries "$out/marked" "$out/myst" >"$out/files"; then
+if diff -rq "$out/marked" "$out/myst" >"$out/files"; then
   echo "The output is the same."
 else
   echo "$(wc -l <"$out/files") files differ:"
-  diff -r -x libraries "$out/marked" "$out/myst" || true
+  diff -r "$out/marked" "$out/myst" || true
   exit 1
 fi
