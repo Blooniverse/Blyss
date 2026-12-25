@@ -4073,6 +4073,7 @@ describe("the experimental reader myst-parser", () => {
       "Q&A; &copy; &#169; [Link](/a?b&c; \"&foo;\") [Link](/a\\&copy;) ![AT&T;](/image.png)\n",
       "<https://example.org/?a&amp;b> https://example.org/?a&amp;b www.example.org/?a&b\n",
       "Text $$x$$2 and $x$2\n",
+      "Text $$a\\ $$ and $$ a $$\n",
       "![\\&copy; \\*](/image.png)\n",
       "- > > [!NOTE]\n  > > Callout\n",
       "(defined)=\n## Heading\n\n[See {ref}`missing`](/a) [See {ref}`defined`](/b)\n",

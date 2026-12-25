@@ -194,7 +194,7 @@ const mdast = {
     },
     blyss_directive: { type: "blyssDirective", isLeaf: true, noCloseToken: true, getAttrs: token => ({ ...token.meta, value: token.content }) },
     // A formula between $$ within a line, which MyST gives the type of a formula of its own lines.
-    math_inline_double: { type: "inlineDisplayMath", isLeaf: true, noCloseToken: true, getAttrs: token => ({ value: token.content.trim() }) },
+    math_inline_double: { type: "inlineDisplayMath", isLeaf: true, noCloseToken: true, getAttrs: token => ({ value: token.content }) },
     blyss_escape: { type: "blyssEscape", isLeaf: true, noCloseToken: true, getAttrs: token => ({ value: token.content, raw: token.markup }) },
     blyss_math: { type: "blyssMath", isLeaf: true, noCloseToken: true, getAttrs: token => ({ ...token.meta, value: token.content, raw: token.markup }) },
     blyss_role: { type: "blyssRole", isLeaf: true, noCloseToken: true, getAttrs: token => ({ ...token.meta, value: token.content, raw: token.markup }) }
