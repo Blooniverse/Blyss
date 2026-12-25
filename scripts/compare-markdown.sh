@@ -5,7 +5,7 @@
 # that website keeps the output of the build with marked.
 set -euo pipefail
 blyss=$(cd "$(dirname "$0")/.." && pwd)/bin/blyss.js
-cd "${1:-$(dirname "$0")/..}"
+cd -- "${1:-$(dirname "$0")/..}"
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 public=$(node --input-type=module -e "
@@ -17,7 +17,7 @@ for reader in myst marked; do
   start=$(node -p "Date.now()")
   BLYSS_MARKDOWN=$reader node "$blyss" build >"$out/$reader.log"
   echo "$reader, $(( $(node -p "Date.now()") - start )) ms: $(tail -n 1 "$out/$reader.log")"
-  cp -r "$public" "$out/$reader"
+  cp -r -- "$public" "$out/$reader"
   rm -rf "$out/$reader/components/blyss-renderer/libraries"
 done
 if diff -rq "$out/marked" "$out/myst" >"$out/files"; then

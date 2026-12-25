@@ -141,11 +141,13 @@ function tokenizerOf(document) {
   // with a name joins the words around it before linkify-it looks for URLs in them.
   const special = tokens => {
     if (!tokens) return;
+    let raw = false;
     for (const [at, token] of tokens.entries()) {
-      if (token.type === "text_special" && token.info === "escape") token.type = "blyss_escape";
+      if (token.type === "html_inline") raw = isRawAfter(token.content, raw);
+      else if (token.type === "text_special" && token.info === "escape") token.type = "blyss_escape";
       else if (token.type === "text_special" && token.info === "entity") {
         // An & with a number starts no entity with what follows it, as in &#38;copy;.
-        if (!token.markup.startsWith("&#")) Object.assign(token, { type: "text", content: token.markup });
+        if (raw || !token.markup.startsWith("&#")) Object.assign(token, { type: "text", content: token.markup });
         else if (token.content === "&") token.content = "&amp;";
       } else if (token.type === "link_open" && token.markup === "autolink") written(token, tokens[at + 1]);
       special(token.children);
@@ -235,7 +237,11 @@ function parse(source, reading, env) {
 const linesOf = (node, { lines }) => (node.position ? lines.slice(node.position.start.line - 1, node.position.end.line) : []);
 const sourceOf = (node, text) => linesOf(node, text).join("\n");
 const plainOf = nodes => nodes.map(node => (node.children ? plainOf(node.children) : node.value ?? "")).join("");
-const words = text => ({ type: "text", raw: text, text, escaped: false });
+const words = (text, escaped = false) => ({ type: "text", raw: text, text, escaped });
+
+// Whether the words after a tag in HTML stay as they are written, as in marked: those within one of these elements,
+// such as the && of a script within a line.
+const isRawAfter = (tag, raw) => raw ? !/^<\/(?:pre|code|kbd|script)[\s>]/i.test(tag) : /^<(?:pre|code|kbd|script)[\s>]/i.test(tag);
 
 // What Blyss's directives call of marked's lexer (see blocksOf and the handlers in directives.js).
 function lexerOf({ reading, env }) {
@@ -381,16 +387,17 @@ function roleOf({ name, value, raw }, { reading }) {
 
 const isBox = node => /^<input class="task-list-item-checkbox"(?=[^>]*type="checkbox")/.test(node.value);
 
-function inlineOf(nodes, text) {
+function inlineOf(nodes, text, html = { raw: false }) {
   return nodes.flatMap((node, at) => {
-    const tokens = () => inlineOf(node.children, text);
+    const tokens = () => inlineOf(node.children, text, html);
     switch (node.type) {
       // The space after the box of an item of a loose task list is the renderer's, as in marked.
-      case "text": return [words(at && nodes[at - 1].type === "html" && isBox(nodes[at - 1]) ? node.value.replace(/^[ \t]+/, "") : node.value)];
+      case "text": return [words(at && nodes[at - 1].type === "html" && isBox(nodes[at - 1]) ? node.value.replace(/^[ \t]+/, "") : node.value, html.raw)];
       case "blyssEscape": return [{ type: "escape", raw: node.raw, text: node.value }];
       case "html": {
         // The box of an item of a loose task list, which markdown-it leaves in its first paragraph.
         if (isBox(node)) return [{ type: "checkbox", raw: "", checked: node.value.includes('checked=""') }];
+        html.raw = isRawAfter(node.value, html.raw);
         return [{ type: "html", raw: node.value, inLink: false, inRawBlock: false, block: false, text: node.value }];
       }
       case "emphasis": return [{ type: "em", raw: "", text: plainOf(node.children), tokens: tokens() }];

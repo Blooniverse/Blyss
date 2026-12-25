@@ -4074,6 +4074,7 @@ describe("the experimental reader myst-parser", () => {
       "<https://example.org/?a&amp;b> https://example.org/?a&amp;b www.example.org/?a&b\n",
       "Text $$x$$2 and $x$2\n",
       "Text $$a\\ $$ and $$ a $$\n",
+      "A <script>if (a && b) x(\"&#38; &copy;\");</script> \"b\" & <kbd>*a \"b\"* & c</kbd> \"d\" &#169;\n",
       "![\\&copy; \\*](/image.png)\n",
       "- > > [!NOTE]\n  > > Callout\n",
       "(defined)=\n## Heading\n\n[See {ref}`missing`](/a) [See {ref}`defined`](/b)\n",
