@@ -10,7 +10,7 @@ import { hostingFiles, hostingOf } from "./hosting.js";
 import { withBasePath, withExternalLinks } from "./html.js";
 import { createListRecords, parseTags, postsKey, tagKey, tagsKey, trailOf } from "./lists.js";
 import { readFragments } from "./fragments.js";
-import { itemsOf, readFrontMatter } from "./front-matter.js";
+import { listOrValue, readFrontMatter } from "./front-matter.js";
 import { languagesOf } from "./languages.js";
 import { readWith } from "./markdown.js";
 import { deletedOutputOf, isSystemFile, resolvePaths } from "./paths.js";
@@ -71,13 +71,13 @@ function unknownFieldsOf(file, metadata) {
 // The authors of a post: authors, or author, names one, as in "authors: Ada Lovelace", or a list names several, as in
 // "authors: [Ada Lovelace, Grace Hopper]" or items that start with "- ". A name may hold a comma, as in "Doe, Jane",
 // so a text is a single name. Without authors, the publisher of the website wrote the post (see json-ld.js).
-function parseAuthors(file, { author, authors }) {
+function parseAuthors(file, author, authors) {
   if (author !== undefined && authors !== undefined) {
     throw new BlyssError(`Cannot build ${file}: it names its authors twice, in authors and in author.\nName them all in authors, and remove author.`);
   }
   const value = authors ?? author;
   if (value === undefined || value === "") return [];
-  const names = Array.isArray(value) ? value : itemsOf(value) ?? [value];
+  const names = [value].flat();
   if (!names.every(name => typeof name === "string")) {
     throw new BlyssError(`Cannot build ${file}: each of its authors is a name, but one of them is a field or a list.\n` +
       'Put a name with a colon in quotes, as in - "Ada: the first programmer".');
@@ -150,7 +150,8 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
     }
     const languageConfig = config.site.languages[languageKey];
     const source = await readFile(sourceFile, "utf8");
-    const { metadata, markdown } = readFrontMatter(source, file);
+    const frontMatter = readFrontMatter(source, file);
+    const { metadata, markdown } = frontMatter;
     const filename = basename(sourceFile, '.md');
     // Files directly in _content/<language>/, such as footer.md, are fragments for templates (see fragments.js).
     // hero.md and overlay.md are none: they hold the hero and the overlay (see regions.js).
@@ -192,7 +193,7 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
     if (draft && !drafts) {
       let tags = [];
       try {
-        if (type === 'post') tags = parseTags(metadata.tags, languageKey, file);
+        if (type === 'post') tags = parseTags(listOrValue(frontMatter, "tags"), languageKey, file);
       } catch {
         // Tags that a page cannot have stop the build of the draft only.
       }
@@ -201,8 +202,8 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
     }
     assertTexts(file, metadata, ["title", "subtitle", "description", "slug", "translationKey"]);
     assertDates(file, metadata);
-    const tags = type === 'post' ? parseTags(metadata.tags, languageKey, file) : [];
-    const authors = type === 'post' ? parseAuthors(file, metadata) : [];
+    const tags = type === 'post' ? parseTags(listOrValue(frontMatter, "tags"), languageKey, file) : [];
+    const authors = type === 'post' ? parseAuthors(file, listOrValue(frontMatter, "author"), listOrValue(frontMatter, "authors")) : [];
     // pages/404.md becomes /<language>/404.html, the file name static hosts expect for "not found" pages.
     if (type === 'page' && !nested.length && filename === '404') {
       return { sourceFile, languageKey, languageConfig, type, metadata, markdown, tags, draft, notFound: true, ...locate([languageKey], '404.html') };

@@ -9,7 +9,7 @@ import { basename, dirname, join, posix, relative, sep, win32 } from "node:path"
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { readRenderer } from "../src/build/browser.js";
-import { parseFrontMatter } from "../src/build/front-matter.js";
+import { listOrValue, parseFrontMatter } from "../src/build/front-matter.js";
 import { escapeHtml, withExternalLinks } from "../src/build/html.js";
 import { languagesOf } from "../src/build/languages.js";
 import { parseTags } from "../src/build/lists.js";
@@ -83,7 +83,8 @@ async function starterPages(language) {
   for (const section of ["pages", "posts", "books"]) {
     const files = await listStarterFiles(join(directory, section)).catch(error => error.code === "ENOENT" ? [] : Promise.reject(error));
     for (const file of files.filter(file => file.endsWith(".md") && !(section === "pages" && file === "404.md"))) {
-      const { metadata } = parseFrontMatter(await readFile(join(directory, section, file), "utf8"));
+      const frontMatter = parseFrontMatter(await readFile(join(directory, section, file), "utf8"));
+      const { metadata } = frontMatter;
       if (metadata.draft === "true") continue;
       const slug = metadata.slug || basename(file, ".md");
       const parts = [section, ...posix.dirname(file).split("/").filter(part => part !== "."), ...slug === "index" ? [] : [slug]];
@@ -91,7 +92,7 @@ async function starterPages(language) {
       pages.push({ path: `${language}/${parts.map(part => `${part}/`).join("")}index.html`, section, translationKey: metadata.translationKey });
       if (section === "posts") {
         posts += 1;
-        for (const tag of parseTags(metadata.tags, language, file)) tags.set(tag.slug, (tags.get(tag.slug) ?? 0) + 1);
+        for (const tag of parseTags(listOrValue(frontMatter, "tags"), language, file)) tags.set(tag.slug, (tags.get(tag.slug) ?? 0) + 1);
       }
     }
   }
@@ -3425,7 +3426,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
 
   test("warns of the fields of a post that Blyss does not know, and builds it without them", async () => {
     const fields = join("_content", "en", "posts", "fields.md");
-    await writeFile(join(site, fields), "---\ntitle: Fields\nauthor: Ada\nslug: fields\ntype: NewsArticle\ntags: [\"Paris, Texas\", Film]\ntitel: Felder\ndatePublished: 2026-11-10\n---\n\nText.\n");
+    await writeFile(join(site, fields), "---\ntitle: Fields\nauthor: '[Ada, Grace]'\nslug: fields\ntype: NewsArticle\ntags: [\"Paris, Texas\", Film]\ntitel: Felder\ndatePublished: 2026-11-10\n---\n\nText.\n");
     try {
       const { ok, warnings } = JSON.parse(run(["check", "--json"], site).stdout);
       assert.equal(ok, true);
@@ -3436,7 +3437,8 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
       for (const message of unknown) assert.ok(result.stdout.includes(`Warning: ${fields}: ${message}\n`), result.stdout);
       const html = await page("en/posts/fields/index.html");
       assert.doesNotMatch(html, /datePublished|2026-11-10|Felder/);
-      // A comma within quotes belongs to the tag.
+      // Quotes make a text of what they hold: a single author, and a tag with a comma.
+      assert.ok(html.includes('<p class="author">[Ada, Grace]</p>'), html);
       assert.ok(html.includes('<a href="/en/tags/paris-texas/" rel="tag">Paris, Texas</a>, <a href="/en/tags/film/" rel="tag">Film</a>'), html);
     } finally {
       await rm(join(site, fields), { force: true });
@@ -3573,7 +3575,9 @@ describe("invalid content", () => {
     ["a post with both names of its authors", open, "---\ntitle: Author\nauthor: Ada\nauthors: [Grace]\n---\n",
       `Cannot build ${open}: it names its authors twice, in authors and in author.\nName them all in authors, and remove author.\n`],
     ["a post whose tags are a text with commas", open, "---\ntitle: Tags\ntags: Blyss, Markdown\n---\n",
-      `Cannot build ${open}: its tags are "Blyss, Markdown", which is no list.\nPut them in square brackets, as in tags: [Blyss, Markdown].\n`],
+      `Cannot build ${open}: its tags are "Blyss, Markdown", which is no list.\nPut them in square brackets without quotes around these, as in tags: [Blyss, Markdown].\n`],
+    ["a post whose tags are a text with brackets", open, "---\ntitle: Tags\ntags: \"[Blyss, Markdown]\"\n---\n",
+      `Cannot build ${open}: its tags are "[Blyss, Markdown]", which is no list.\nPut them in square brackets without quotes around these, as in tags: [Blyss, Markdown].\n`],
     ["a post whose slug leads out of the output directory", escape, "---\ntitle: Escape\nslug: ../../../../escape\n---\n",
       `Cannot build ${escape}: "../../../../escape" cannot be a part of its URL.\nA slug and the names of a file and of its ` +
       'directories contain no "/", "\\", "?" or "#" and are neither "." nor "..": set slug to a name such as "my-page".\n'],

@@ -1,5 +1,4 @@
 import { BlyssError } from "../errors.js";
-import { itemsOf } from "./front-matter.js";
 import { escapeHtml, newestFirst } from "./render.js";
 
 // ASCII slugs keep tag URLs portable: "Über Blyss" becomes "uber-blyss".
@@ -13,15 +12,15 @@ export const postsKey = "blyss:posts";
 export const tagsKey = "blyss:tags";
 export const tagKey = slug => `${tagsKey}/${slug}`;
 
-// Accepts "tags: [Blyss, Markdown]" or a YAML block list. As in MyST, a text such as "tags: Blyss, Markdown" is no list.
+// The tags of "tags: [Blyss, Markdown]" or of a YAML block list, whose items value holds. As in MyST, a text, such as
+// that of "tags: Blyss, Markdown", is no list.
 export function parseTags(value, languageKey, source) {
-  const listed = value === undefined || value === "" ? [] : itemsOf(value) ?? value;
-  if (typeof listed === "string") {
+  if (typeof value === "string" && value) {
     throw new BlyssError(`Cannot build ${source}: its tags are ${JSON.stringify(value)}, which is no list.\n` +
-      "Put them in square brackets, as in tags: [Blyss, Markdown].");
+      "Put them in square brackets without quotes around these, as in tags: [Blyss, Markdown].");
   }
   // An item of a list that starts with a name, a colon and a space is a field, as in YAML, and no text.
-  const names = [listed].flat();
+  const names = [value || []].flat();
   if (!names.every(tag => typeof tag === "string")) {
     throw new BlyssError(`Cannot build ${source}: each of its tags is a text, but one of them is a field or a list.\n` +
       'Put a tag with a colon in quotes, as in - "Blyss: an introduction".');
