@@ -60,7 +60,8 @@ function tokenizerOf(document) {
     if (!dollar(state, true)) return false;
     const end = state.pos;
     state.pos = start;
-    if (state.src.slice(start, end).includes("`") || /\d/.test(state.src[end] ?? "")) return false;
+    const formula = state.src.slice(start, end);
+    if (!formula.startsWith("$$") && (formula.includes("`") || /\d/.test(state.src[end] ?? ""))) return false;
     return dollar(state, silent);
   });
   if (document) {
@@ -168,7 +169,7 @@ const mdast = {
 // The description of an image, as marked has it: a formula and a footnote as they are written, and code escaped.
 const altOf = tokens => tokens.map(token => (token.type === "math_inline" ? `$${token.content}$`
   : token.type === "math_inline_double" ? `$$${token.content}$$` : token.type === "footnote_ref" ? `[^${token.meta.label}]`
-  : token.type === "code_inline" ? escapeHtml(token.content) : token.children ? altOf(token.children) : token.content)).join("");
+  : ["code_inline", "blyss_escape"].includes(token.type) ? escapeHtml(token.content) : token.children ? altOf(token.children) : token.content)).join("");
 
 // The tree of a text, and its lines, from which a token takes its raw text: MyST's positions count lines only. env is
 // markdown-it's, shared by the texts of a text's directives and callouts, which then know its definitions of links,
@@ -215,7 +216,8 @@ function quotationOf(node, text) {
   // Its blocks read its lines without their >, and none after it, as marked reads them.
   const start = node.position?.start.line ?? 1;
   const end = node.position?.end.line ?? text.lines.length;
-  const inner = text.lines.slice(0, end).map((line, at) => (at < start - 1 ? line : line.replace(/^[ \t]*>[ \t]?/, "")));
+  const inner = text.lines.slice(0, end).map((line, at) => (at < start - 1 ? line
+    : at === start - 1 && indent >= 0 ? line.slice(indent + 1).replace(/^[ \t]/, "") : line.replace(/^[ \t]*>[ \t]?/, "")));
   return [{ type: "blockquote", raw: quoted, text: quoted, tokens: blocksOf(node.children, { ...text, lines: inner }) }];
 }
 
@@ -329,7 +331,8 @@ function roleOf(node, text) {
   const name = node.name.trim();
   const raw = `{${node.name}}\`${node.value}\``;
   if (name === "math") return [{ type: "inlineMath", raw, latex: node.value, display: false, file: reading.file }];
-  if (reading.document && ["ref", "numref", "eq"].includes(name)) {
+  // As in marked, the text of a link holds no link.
+  if (reading.document && !text.inLink && ["ref", "numref", "eq"].includes(name)) {
     const [, written = "", label = node.value.trim()] = /^([\s\S]*?)\s*<([^<>\s]+)>$/.exec(node.value.trim()) ?? [];
     return [{ type: "link", raw, href: `#${label}`, title: null, text: written, reference: true, tokens: written ? [words(written)] : [] }];
   }
@@ -355,7 +358,10 @@ function inlineOf(nodes, text) {
       case "delete": return [{ type: "del", raw: "", text: plainOf(node.children), tokens: tokens() }];
       case "inlineCode": return [{ type: "codespan", raw: node.value, text: node.value }];
       case "break": return [{ type: "br", raw: "\n" }];
-      case "link": return [{ type: "link", raw: "", href: node.url, title: node.title ?? null, text: plainOf(node.children), tokens: tokens() }];
+      case "link": {
+        const words = inlineOf(node.children, { ...text, inLink: true });
+        return [{ type: "link", raw: "", href: node.url, title: node.title ?? null, text: plainOf(node.children), tokens: words }];
+      }
       case "image": return [{ type: "image", raw: "", href: node.url, title: node.title ?? null, text: node.alt ?? "" }];
       case "inlineMath": return [{ type: "inlineMath", raw: `$${node.value}$`, latex: node.value, display: false, file: text.reading.file }];
       case "inlineDisplayMath": return [{ type: "inlineMath", raw: `$$${node.value}$$`, latex: node.value, display: true, file: text.reading.file }];

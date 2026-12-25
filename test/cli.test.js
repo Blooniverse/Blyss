@@ -4071,7 +4071,11 @@ describe("the experimental reader myst-parser", () => {
       "- \\*literal\n",
       "&amp;copy; [Link](/a?b=1&amp;copy=2 \"&amp;copy;\") ![&amp;copy; `&amp;`](/image.png)\n",
       "Q&A; &copy; &#169; [Link](/a?b&c; \"&foo;\") [Link](/a\\&copy;) ![AT&T;](/image.png)\n",
-      "<https://example.org/?a&amp;b> https://example.org/?a&amp;b www.example.org/?a&b\n"
+      "<https://example.org/?a&amp;b> https://example.org/?a&amp;b www.example.org/?a&b\n",
+      "Text $$x$$2 and $x$2\n",
+      "![\\&copy; \\*](/image.png)\n",
+      "- > > [!NOTE]\n  > > Callout\n",
+      "(defined)=\n## Heading\n\n[See {ref}`missing`](/a) [See {ref}`defined`](/b)\n"
     ]) {
       assert.equal(renderDocument(markdown, "test.md", myst), renderDocument(markdown, "test.md", { ...labels }), markdown);
     }
