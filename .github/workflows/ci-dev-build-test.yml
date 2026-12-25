@@ -41,3 +41,27 @@ jobs:
     - run: npm ci
     - run: npm run build --if-present
     - run: npm run test
+
+  # The same tests with the experimental myst-parser as the reader of the Markdown (see src/build/myst.js), and the
+  # starter built with each reader, whose output must be the same. Not a required check: a fault of the experimental
+  # reader blocks no merge.
+  build-myst:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [24.x, 26.x]
+
+    env:
+      BLYSS_MARKDOWN: myst
+
+    steps:
+    - uses: actions/checkout@v7
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v7
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+    - run: npm ci
+    - run: scripts/compare-markdown.sh
+    - run: npm run test

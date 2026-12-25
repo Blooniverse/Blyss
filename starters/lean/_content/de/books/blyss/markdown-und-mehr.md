@@ -74,6 +74,23 @@ Die Fußnoten von Github, ein Name in eckigen Klammern nach einem Zirkumflex, ge
 
 Jeder andere Name in geschweiften Klammern bleibt, was er in Markdown ist, sodass ein Myst-Text mit Direktiven, die Blyss nicht kennt, trotzdem gebaut wird.
 
+#### Mit myst-parser lesen
+
+Blyss liest Markdown mit `marked`. Als experimentelle Option liest es stattdessen `myst-parser`, der Parser der Werkzeuge von Myst: Installieren Sie seine Pakete in der Website und setzen Sie dann `markdown: "myst"` in `blyss.config.js`.
+
+```bash
+npm install --save-exact markdown-it-dollarmath@0.5.0 myst-parser@1.8.1
+```
+
+Ein Build ohne sie nennt diesen Befehl. `BLYSS_MARKDOWN=myst npx blyss build` probiert die Option aus, ohne die Datei zu ändern, und `BLYSS_MARKDOWN=marked` setzt sie außer Kraft.
+
+Blyss behält seine Direktiven, Rollen, Fußnoten und Komponenten, sodass die Seiten gleich aussehen, mit zwei Ausnahmen:
+
+- Nur `~~Text~~` streicht Text durch, nicht `~Text~`.
+- Außerhalb des Texts einer Seite, eines Beitrags oder eines Dokuments, die allein Fußnoten haben, ist eine eingerückte Zeile unter `[^name]: …` Code.
+
+Komponenten, die Markdown im Browser lesen, behalten `marked`. `myst-parser` fügt der Website rund 60 Pakete hinzu, und `npm audit` meldet Sicherheitshinweise zu Paketen, die es voraussetzt: Die zu `markdown-it` 13 und `linkify-it` betreffen Texte, die einen Build absichtlich verlangsamen, und der zu `csv-parse`, das Tabellen in kommagetrennten Werten (CSV) liest, eine Ersetzung des Prototyps. Blyss vertraut seinen Autorinnen und Autoren, die diese Texte schreiben. Eine experimentelle Option kann sich in jeder Version ändern oder entfallen.
+
 
 ### Formeln
 

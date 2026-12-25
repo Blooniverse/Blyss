@@ -14,6 +14,7 @@ Weitere Einstellungen:
 - `pagination.pageSize` legt die Anzahl der Beiträge je Archiv- und Schlagwortseite fest; der Standard ist 10, erlaubt sind positive ganze Zahlen.
 - `books` ordnet die [Bücher](/de/books/blyss/verfassen/buecher/#mehrere-bücher) der Website, die Verzeichnisse von `_content/<Sprache>/books/`: Die genannten kommen zuerst, die übrigen folgen nach ihrem Namen.
 - `mainNavigation` zählt die Links der Kopfleiste auf; siehe [Hauptnavigation](#hauptnavigation).
+- `markdown` bestimmt, was das Markdown liest: `"marked"`, der Standard, oder `"myst"`, eine experimentelle Option; siehe [Mit myst-parser lesen](/de/books/blyss/markdown-und-mehr/#mit-myst-parser-lesen).
 - `layout` steuert Abstände und Ausrichtung; Hero und Overlay sowie ihre Schalter beschreibt [Vorlagen](/de/books/blyss/vorlagen/).
 - `components` enthält die Einstellungen einzelner Komponenten; ein [Block](/de/books/blyss/komponenten/) kann sie für eine einzelne Verwendung ersetzen.
 

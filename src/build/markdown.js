@@ -22,7 +22,7 @@ const displayed = /\$\$((?:\\[\s\S]|[^\\$]|\$(?!\$))+?)\$\$/.source;
 const withinText = /\$(?![\s$])((?:\\[\s\S]|[^\\$`])+?)(?<!\s)\$(?!\d)/.source;
 const role = /\{[ \t]*math[ \t]*\}(?<run>`+)(?!`)(?<role>[\s\S]+?)(?<!`)\k<run>(?!`)/.source;
 const onOwnLines = ` {0,3}${displayed}[ \\t]*(?:\\(([^()\\s]+)\\)[ \\t]*)?(?:\\n+|$)`;
-const blockMath = new RegExp(`^${onOwnLines}`);
+export const blockMath = new RegExp(`^${onOwnLines}`);
 const inlineMath = new RegExp(`^(?:${displayed}|${withinText}|${role})`);
 const anyMath = new RegExp(`${displayed}|${withinText}`, "g");
 
@@ -151,14 +151,23 @@ const myst = directives(reading, interrupts);
 const texts = new Marked(math, code, myst);
 const documents = new Marked(math, code, myst, footnotes);
 
-function read(file, labels, lex, document = false) {
+// What reads the Markdown in place of marked's lexer, giving the tokens that marked would give: myst-parser, if a build
+// is told to use it (see readerOf in build.js and myst.js), and otherwise none. A build gives each of its languages
+// labels of their own, which lead to its reader: builds that run at once each keep theirs.
+const readers = new WeakMap();
+export const readWith = (read, languages) => {
+  for (const { labels } of Object.values(languages)) readers.set(labels, read);
+};
+
+function read(file, labels, markdown, marked, document = false) {
   Object.assign(reading, { file, labels, document });
-  return lex();
+  const reader = readers.get(labels);
+  return reader ? reader(markdown, reading) : marked.lexer(markdown);
 }
 
 // The tokens of a Markdown text, and the HTML of such tokens or of the whole text. file names the text in errors,
 // and labels are those of its language.
-export const lexMarkdown = (markdown, file, labels) => read(file, labels, () => texts.lexer(markdown));
+export const lexMarkdown = (markdown, file, labels) => read(file, labels, markdown, texts);
 export const renderTokens = tokens => documents.parser(tokens);
 export const renderInlineTokens = tokens => documents.Parser.parseInline(tokens, documents.defaults);
 export const renderMarkdown = (markdown, file, labels) => renderTokens(lexMarkdown(markdown, file, labels));
@@ -217,7 +226,7 @@ function numberFormulas(texts) {
 // fn:1 and fnref:1, differ from those of headings, which have no colon, and no label can be one of them. labels are
 // those of the text's language.
 export function lexDocument(markdown, file, labels) {
-  const tokens = read(file, labels, () => documents.lexer(markdown), true);
+  const tokens = read(file, labels, markdown, documents, true);
   const defined = new Map();
   walk(tokens, token => {
     if (token.type === "footnote" && !defined.has(token.label)) defined.set(token.label, token);

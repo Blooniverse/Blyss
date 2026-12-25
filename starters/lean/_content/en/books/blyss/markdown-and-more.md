@@ -74,6 +74,23 @@ The footnotes of Github, a name in square brackets after a caret, go back to [PH
 
 Any other name in braces stays what it is in Markdown, so a Myst text with directives that Blyss does not know still builds.
 
+#### Reading with myst-parser
+
+Blyss reads Markdown with `marked`. As an experimental option, `myst-parser`, the parser of Myst's own tools, reads it instead: install its packages in the website, then set `markdown: "myst"` in `blyss.config.js`.
+
+```bash
+npm install --save-exact markdown-it-dollarmath@0.5.0 myst-parser@1.8.1
+```
+
+A build without them names this command. `BLYSS_MARKDOWN=myst npx blyss build` tries the option without changing the file, and `BLYSS_MARKDOWN=marked` overrides it.
+
+Blyss keeps its directives, roles, footnotes and components, so the pages look the same, with two exceptions:
+
+- Only `~~text~~` strikes text through, not `~text~`.
+- Outside the text of a page, a post or a doc, which alone has footnotes, an indented line below `[^name]: …` is code.
+
+Components that read Markdown in the browser keep `marked`. `myst-parser` adds about 60 packages to the website, and `npm audit` reports advisories on packages that it requires: those on `markdown-it` 13 and `linkify-it` concern texts written to slow a build down, and the one on `csv-parse`, which reads tables in comma-separated values (CSV), concerns a prototype replacement. Blyss trusts its authors, who write these texts. An experimental option may change, or go, in any version.
+
 
 ### Formulae
 

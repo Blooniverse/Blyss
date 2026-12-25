@@ -145,9 +145,9 @@ function admonition(directive, lexer) {
 
 // As on GitHub, a quotation that starts with [!NOTE], [!TIP], [!IMPORTANT], [!WARNING] or [!CAUTION] is a callout
 // of that kind, titled by the label of its kind. Each of its lines starts with >.
-const alert = /^ {0,3}>[ \t]?\[!(note|tip|important|warning|caution)\]([^\n]*)((?:\n {0,3}>[^\n]*)*)(?:\n|$)/i;
+export const alert = /^ {0,3}>[ \t]?\[!(note|tip|important|warning|caution)\]([^\n]*)((?:\n {0,3}>[^\n]*)*)(?:\n|$)/i;
 
-function alertOf(match, labels, lexer) {
+export function alertOf(match, labels, lexer) {
   const kind = match[1].toLowerCase();
   const title = labels[kind];
   const text = `${match[2].trim()}${match[3].replace(/^ {0,3}>[ \t]?/gm, "")}`.replace(/^(?:[ \t]*\n)+/, "");
@@ -312,7 +312,7 @@ function card(directive, lexer) {
   };
 }
 
-const handlers = {
+export const handlers = {
   ...Object.fromEntries(["admonition", ...kinds].map(kind => [kind, admonition])), image: picture, figure: picture, math, contribution,
   grid, "grid-item": gridItem, card, "grid-item-card": card
 };
@@ -338,7 +338,7 @@ export const hiddenLine = `<!---->`;
 // The options at the start of the content of a directive, and its body: the rest, without the blank lines around it.
 // Both pass over the lines that a comment hides (see hiddenLine), so that a comment that hides an option, or all that
 // a directive holds, leaves nothing of them.
-function partsOf(content, name, file) {
+export function partsOf(content, name, file) {
   let lines = content.split("\n");
   let options = {};
   let start = 0;

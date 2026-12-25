@@ -14,6 +14,7 @@
 //  10. server                  the address and port of the local server
 //  11. hosting                 the hosts that the build writes configuration files for
 //  12. feeds                   the RSS feeds of the posts and of the books
+//  13. markdown                what reads the Markdown
 export default {
   // 1. Site
   site: {
@@ -346,5 +347,9 @@ export default {
   feeds: {
     enabled: true, // or false, which writes no feeds
     maxItems: 20 // the newest items of each feed, from 1 up
-  }
+  },
+
+  // 13. Markdown: marked reads it, unless "myst" names myst-parser, an experimental option, once the website has installed
+  // its packages; _content/en/books/blyss/markdown-and-more.md tells more.
+  markdown: "marked" // or "myst"
 };
