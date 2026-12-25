@@ -22,7 +22,7 @@ And the file it created, ready for your text:
 ---
 title: My first post
 description: ""
-datePublished: 2026-12-20
+date: 2026-12-20
 translationKey: 261220-my-first-post
 draft: true
 ---

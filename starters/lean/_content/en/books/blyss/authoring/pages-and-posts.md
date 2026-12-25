@@ -13,7 +13,7 @@ Pages, posts and docs start with front matter. The title is rendered as the page
 ---
 title: Hello World
 description: The first post of this website.
-datePublished: 2026-11-10
+date: 2026-11-10
 translationKey: 261110-init-hello-world
 tags: [Blyss, Markdown]
 ---
@@ -25,15 +25,24 @@ The front matter follows these rules:
 - A field without a value holds what the lines below it hold: a list, whose items start with `- `, or a group of fields, indented deeper than the field. The [settings of a component](/en/books/blyss/components/#blocks) use this, and `tags` can be such a list.
 - A line that is neither a field nor an item of a list stops the build, and so does a field that stands twice; a line that starts with `#` is a comment.
 - A value may stand in quotes, as in `title: "Blyss: an introduction"`. In a list, quotes keep a text with a colon from being read as a field: `- "Blyss: an introduction"`.
-- `datePublished` and `dateModified` are dates such as `2026-11-10`, or with their time as in `2026-11-10T09:30:00+01:00`; any other value stops the build. A post shows its `dateModified` after its `datePublished`, unless they are the same, as in `2026-11-10 (updated 2026-11-12)`, and on its own without one, as in `Updated 2026-11-12`; its JSON-LD names both, and the sitemap the `dateModified`.
+- `date`, the day of its publication, and `dateModified` are dates such as `2026-11-10`, or with their time as in `2026-11-10T09:30:00+01:00`; any other value stops the build. A post shows its `dateModified` after its `date`, unless they are the same, as in `2026-11-10 (updated 2026-11-12)`, and on its own without one, as in `Updated 2026-11-12`; its JSON-LD names both, the `date` as `datePublished`, and the sitemap the `dateModified`.
 - `translationKey` links a page to its [translations](/en/books/blyss/authoring/translations/) in the other languages.
+- A field that Blyss does not know, such as a misspelt `titel` or one that only Myst uses, changes nothing; the build and `blyss check` warn of it.
+
+The fields have the names of [Myst](https://mystmd.org/guide/frontmatter): `title`, `subtitle`, `description`, `date`, `authors`, also written `author`, and `tags`. Blyss differs from Myst where a website needs more or the engine stays smaller:
+
+- `translationKey`, `dateModified` and `draft` are Blyss's own, as Myst links no translations, dates no changes and has no drafts.
+- `slug` and `order` belong to the page, while Myst takes the URL from the name of the file and the order from the `toc` of its `myst.yml`.
+- `type` is Blyss's own too: it gives a page another type of Schema.org in its JSON-LD, as in `type: AboutPage`.
+- A `date` may have a time, which Myst drops.
+- An author is a name, not a group of fields such as `orcid` and `affiliations`.
 
 Blyss publishes content by its directory in `_content/<language>/`:
 
 - Pages in `pages/` are published at `/<language>/pages/<slug>/`.
 - Posts in `posts/` are published at `/<language>/posts/<slug>/`.
 - [Docs](/en/books/blyss/authoring/books/docs/) in `books/<book>/` are published below `/<language>/books/<book>/`, such as those of this book in `books/blyss/` below `/<language>/books/blyss/`.
-- `pages/index.md` is the home page at `/<language>/`: its title is the heading, and its `slogan` the line below it, which is the description if the page has no slogan. The description stays what search engines and link previews show.
+- `pages/index.md` is the home page at `/<language>/`: its title is the heading, and its `subtitle` the line below it, which is the description if the page has no subtitle. The description stays what search engines and link previews show.
 - `pages/404.md` is a special page, the [not-found page](#not-found-page).
 
 The *slug* is the name of the file without `.md`: `posts/261110-hello-world.md` is published at `/<language>/posts/261110-hello-world/`, so name the files of each language in that language. The front matter needs a `slug` only for another one, as in `slug: my-first-post`. A slug is one part of a URL, without `/`, `\`, `?` or `#`.
@@ -66,9 +75,9 @@ To publish a draft, remove the field or set it to `false`. Any other value stops
 
 ## Posts and lists
 
-Posts may have tags as `tags: [Blyss, Markdown]`, a comma-separated value or a YAML block list.
+Posts may have tags as `tags: [Blyss, Markdown]` or as a YAML block list. As in Myst, a text such as `tags: Blyss, Markdown` is no list and stops the build.
 
-A post may name its authors in `author`: one name, as in `author: Ada Lovelace`, or several, as in `author: [Ada Lovelace, Grace Hopper]` or a YAML block list. A name may contain a comma, as in `author: "Doe, Jane"`, since only a list names several. The post shows them beside its date, as in `2026-12-19 | Ada Lovelace`, its JSON-LD names each as a `Person` and its RSS feeds as `dc:creator`. Without `author`, the publisher of the website is the author; a name that equals `site.publisher.name` is the publisher too.
+A post may name its authors in `authors`: one name, as in `authors: Ada Lovelace`, or several, as in `authors: [Ada Lovelace, Grace Hopper]` or a YAML block list. A name may contain a comma, as in `authors: "Doe, Jane"`, since only a list names several. The post shows them beside its date, as in `2026-12-19 | Ada Lovelace`, its JSON-LD names each as a `Person` and its RSS feeds as `dc:creator`. Without `authors`, the publisher of the website is the author; a name that equals `site.publisher.name` is the publisher too.
 
 Blyss lists the posts by itself:
 
@@ -83,7 +92,7 @@ Blyss lists the posts by itself:
 - The starter's `static/assets/js/post-stream.js` continues the cards as one scrolls: when the pager comes into view, it adds the cards of the next page, twice in a row, and then one more page at each click on "Older posts". Without Javascript, the pager leads from page to page. The labels `readMore`, `allPosts`, `undated` (the group of the posts without a date) and `loadingPosts` translate the texts of the lists.
 - URL collisions stop the build.
 
-A paragraph that consists of `{{recentPosts}}` alone lists the three newest posts of its language, ordered by `datePublished`. In code and in running text, the placeholder stays as it is written.
+A paragraph that consists of `{{recentPosts}}` alone lists the three newest posts of its language, ordered by `date`. In code and in running text, the placeholder stays as it is written.
 
 ## Fragments and components
 

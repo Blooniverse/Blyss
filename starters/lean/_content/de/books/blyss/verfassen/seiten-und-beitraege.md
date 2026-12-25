@@ -13,7 +13,7 @@ Eine Markdown-Datei beginnt mit Front Matter; der Text darunter beginnt unterhal
 ---
 title: Hallo Welt
 description: Der erste Beitrag dieser Website.
-datePublished: 2026-11-10
+date: 2026-11-10
 dateModified: 2026-11-12
 translationKey: 261110-init-hello-world
 tags: [Blyss, Markdown]
@@ -28,15 +28,24 @@ Für das Front Matter gilt:
 - Ein Feld ohne Wert enthält, was die Zeilen darunter enthalten: eine Liste, deren Einträge mit `- ` beginnen, oder eine Gruppe von Feldern, tiefer eingerückt als das Feld. Die [Einstellungen einer Komponente](/de/books/blyss/komponenten/#blöcke-pro-verwendung) nutzen dies, und `tags` kann eine solche Liste sein.
 - Eine Zeile, die weder ein Feld noch ein Listeneintrag ist, stoppt den Build, ebenso ein Feld, das zweimal vorkommt; eine Zeile, die mit `#` beginnt, ist ein Kommentar.
 - Ein Wert darf in Anführungszeichen stehen, etwa `title: "Blyss: eine Einführung"`. In einer Liste verhindern sie, dass ein Text mit Doppelpunkt als Feld gelesen wird: `- "Blyss: eine Einführung"`.
-- `datePublished` und `dateModified` sind Daten wie `2026-11-10`, auch mit Uhrzeit wie `2026-11-10T09:30:00+01:00`; jeder andere Wert stoppt den Build. Ein Beitrag zeigt sein `dateModified` nach seinem `datePublished`, sofern es abweicht, wie in `2026-11-10 (aktualisiert am 2026-11-12)`, und ohne dieses allein, wie in `Aktualisiert am 2026-11-12`; das JSON-LD nennt beide, die Sitemap das `dateModified`.
+- `date`, der Tag der Veröffentlichung, und `dateModified` sind Daten wie `2026-11-10`, auch mit Uhrzeit wie `2026-11-10T09:30:00+01:00`; jeder andere Wert stoppt den Build. Ein Beitrag zeigt sein `dateModified` nach seinem `date`, sofern es abweicht, wie in `2026-11-10 (aktualisiert am 2026-11-12)`, und ohne dieses allein, wie in `Aktualisiert am 2026-11-12`; das JSON-LD nennt beide, das `date` als `datePublished`, die Sitemap das `dateModified`.
 - `translationKey` verknüpft eine Seite mit ihren [Übersetzungen](/de/books/blyss/verfassen/uebersetzungen/) in den anderen Sprachen.
+- Ein Feld, das Blyss nicht kennt, etwa ein falsch geschriebenes `titel` oder eines, das nur Myst nutzt, ändert nichts; der Build und `blyss check` warnen davor.
+
+Die Felder heißen wie in [Myst](https://mystmd.org/guide/frontmatter): `title`, `subtitle`, `description`, `date`, `authors`, auch `author` geschrieben, und `tags`. Blyss weicht von Myst ab, wo eine Website mehr braucht oder die Engine kleiner bleibt:
+
+- `translationKey`, `dateModified` und `draft` sind eigene Felder von Blyss, da Myst keine Übersetzungen verknüpft, keine Änderungen datiert und keine Entwürfe kennt.
+- `slug` und `order` stehen auf der Seite, während Myst die URL aus dem Namen der Datei nimmt und die Reihenfolge aus dem `toc` seiner `myst.yml`.
+- `type` ist ebenfalls ein eigenes Feld: Es gibt einer Seite in ihrem JSON-LD einen anderen Typ von Schema.org, etwa `type: AboutPage`.
+- Ein `date` darf eine Uhrzeit haben, die Myst weglässt.
+- Eine Autorin oder ein Autor ist ein Name, keine Gruppe von Feldern wie `orcid` und `affiliations`.
 
 Blyss veröffentlicht Inhalte nach ihrem Verzeichnis:
 
 - Seiten in `_content/de/pages/` erscheinen unter `/de/pages/<slug>/`.
 - Beiträge in `_content/de/posts/` erscheinen unter `/de/posts/<slug>/`.
 - [Dokumente](/de/books/blyss/verfassen/buecher/dokumente/) in `_content/de/books/<Buch>/` erscheinen unter `/de/books/<Buch>/`, etwa die dieses Buchs in `_content/de/books/blyss/` unter `/de/books/blyss/`.
-- `pages/index.md` wird zur Startseite `/de/`: Ihr Titel ist die Überschrift und ihr `slogan` die Zeile darunter, ohne Slogan ihre Beschreibung. Die Beschreibung bleibt, was Suchmaschinen und Linkvorschauen zeigen.
+- `pages/index.md` wird zur Startseite `/de/`: Ihr Titel ist die Überschrift und ihr `subtitle` die Zeile darunter, ohne Untertitel ihre Beschreibung. Die Beschreibung bleibt, was Suchmaschinen und Linkvorschauen zeigen.
 - `pages/404.md` ist eine besondere Seite, die [Fehlerseite](#fehlerseite).
 
 Der *Slug* ist der Name der Datei ohne `.md`: `posts/261110-init-hallo-welt.md` erscheint unter `/de/posts/261110-init-hallo-welt/`; benennen Sie die Dateien jeder Sprache deshalb in dieser Sprache. Das Front Matter braucht einen `slug` nur für einen anderen, etwa `slug: mein-erster-beitrag`. Ein Slug ist ein einzelner Teil der URL, ohne `/`, `\`, `?` oder `#`.
@@ -69,9 +78,9 @@ Um einen Entwurf zu veröffentlichen, entfernen Sie das Feld oder setzen es auf 
 
 ## Beiträge und Listen
 
-Beiträge können Tags als `tags: [Blyss, Markdown]`, `tags: Blyss, Markdown` oder YAML-Liste erhalten.
+Beiträge können Tags als `tags: [Blyss, Markdown]` oder als YAML-Liste erhalten. Wie in Myst ist ein Text wie `tags: Blyss, Markdown` keine Liste und stoppt den Build.
 
-Ein Beitrag kann in `author` nennen, wer ihn verfasst hat: einen Namen wie in `author: Ada Lovelace` oder mehrere wie in `author: [Ada Lovelace, Grace Hopper]` oder als YAML-Liste. Ein Name darf ein Komma enthalten, wie in `author: "Doe, Jane"`, da nur eine Liste mehrere Namen nennt. Der Beitrag zeigt sie neben seinem Datum, wie in `2026-12-19 | Ada Lovelace`, sein JSON-LD nennt jeden als `Person` und seine RSS-Feeds als `dc:creator`. Ohne `author` hat der Publisher der Website den Beitrag verfasst; ein Name, der `site.publisher.name` entspricht, ist ebenfalls der Publisher.
+Ein Beitrag kann in `authors` nennen, wer ihn verfasst hat: einen Namen wie in `authors: Ada Lovelace` oder mehrere wie in `authors: [Ada Lovelace, Grace Hopper]` oder als YAML-Liste. Ein Name darf ein Komma enthalten, wie in `authors: "Doe, Jane"`, da nur eine Liste mehrere Namen nennt. Der Beitrag zeigt sie neben seinem Datum, wie in `2026-12-19 | Ada Lovelace`, sein JSON-LD nennt jeden als `Person` und seine RSS-Feeds als `dc:creator`. Ohne `authors` hat der Publisher der Website den Beitrag verfasst; ein Name, der `site.publisher.name` entspricht, ist ebenfalls der Publisher.
 
 Blyss listet die Beiträge von selbst auf:
 
@@ -85,7 +94,7 @@ Blyss listet die Beiträge von selbst auf:
 - Mit `alignOther: "centerLeft"` steht die Überschrift einer Liste dort, wo die jeder anderen Seite steht: am Anfang der Textspalte, nicht der breiteren Liste.
 - `static/assets/js/post-stream.js` des Starters setzt die Karten beim Scrollen fort: Kommt die Seitennavigation in Sicht, fügt es die Karten der nächsten Seite an, zweimal hintereinander, danach eine weitere Seite bei jedem Klick auf "Ältere Beiträge". Ohne Javascript führt die Seitennavigation von Seite zu Seite. Die Labels `readMore`, `allPosts`, `undated` (die Gruppe der Beiträge ohne Datum) und `loadingPosts` übersetzen die Texte der Listen.
 
-Ein Absatz, der nur aus `{{recentPosts}}` besteht, zeigt die drei neuesten Beiträge seiner Sprache, geordnet nach `datePublished`. In Code und im Fließtext bleibt der Platzhalter so stehen, wie er geschrieben ist. Dokumente gehören weder dazu noch ins Archiv oder zu Tags.
+Ein Absatz, der nur aus `{{recentPosts}}` besteht, zeigt die drei neuesten Beiträge seiner Sprache, geordnet nach `date`. In Code und im Fließtext bleibt der Platzhalter so stehen, wie er geschrieben ist. Dokumente gehören weder dazu noch ins Archiv oder zu Tags.
 
 ## Fragmente und Komponenten
 

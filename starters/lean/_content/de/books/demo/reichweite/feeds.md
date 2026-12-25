@@ -15,7 +15,7 @@ Diese Website hat auf Deutsch diese Feeds, jeder eine einfache Datei, die jeder 
 - [Der Feed dieses Demo-Buchs](/de/books/demo/feed.xml), unter `/de/books/demo/feed.xml`.
 - [Der Feed der Dokumentation](/de/books/blyss/feed.xml), unter `/de/books/blyss/feed.xml`.
 
-Die englischen Seiten haben eigene Feeds, etwa `/en/feed.xml`. Ein Feed nennt die neuesten Einträge zuerst, jeden mit Titel, Link, `description`, Datum und, bei einem Beitrag, den Namen in seinem `author` und seinen Schlagwörtern. Der Anfang des Feeds dieses Buchs:
+Die englischen Seiten haben eigene Feeds, etwa `/en/feed.xml`. Ein Feed nennt die neuesten Einträge zuerst, jeden mit Titel, Link, `description`, Datum und, bei einem Beitrag, den Namen in seinem `authors` und seinen Schlagwörtern. Der Anfang des Feeds dieses Buchs:
 
 ```xml
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
@@ -45,7 +45,7 @@ feeds: {
 
 1. Schreiben Sie Beiträge und Dokumente wie gewohnt: Jedes landet im Feed seiner Sprache oder seines Buchs.
 2. Geben Sie jedem eine `description`: Feedreader zeigen sie unter dem Titel.
-3. Datieren Sie Ihre Beiträge mit `datePublished`, das die Reihenfolge des Feeds bestimmt.
+3. Datieren Sie Ihre Beiträge mit `date`, das die Reihenfolge des Feeds bestimmt.
 4. Nennen Sie Ihren Leserinnen und Lesern `/de/feed.xml` oder einfach Ihre Website: Feedreader finden die Feeds über deren Seiten.
 
 ## Mehr erfahren

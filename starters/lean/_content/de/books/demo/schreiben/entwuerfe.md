@@ -31,7 +31,7 @@ Eine Zeile im Front Matter macht einen Text zum Entwurf:
 ---
 title: Mein nächster Beitrag
 description: Ein Beitrag, an dem ich noch arbeite.
-datePublished: 2026-12-20
+date: 2026-12-20
 translationKey: 261220-mein-naechster-beitrag
 draft: true
 ---

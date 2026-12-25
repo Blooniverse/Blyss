@@ -45,7 +45,7 @@ feeds: {
 
 1. Write posts and docs as usual: each lands in the feed of its language or its book.
 2. Give each a `description`: feed readers show it below the title.
-3. Date your posts with `datePublished`, which orders the feed.
+3. Date your posts with `date`, which orders the feed.
 4. Point your readers at `/en/feed.xml`, or simply at your website: feed readers find the feeds from its pages.
 
 ## Learn more

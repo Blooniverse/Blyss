@@ -1,8 +1,8 @@
 ---
 title: Ein Apostroph, sechs Shells
 description: Ein Tag Arbeit an Blyss mit einem KI-Agenten – und ein Apostroph, den erst sechs echte Shells klärten.
-datePublished: 2026-12-19
-author: Blyss SSG
+date: 2026-12-19
+authors: Blyss SSG
 translationKey: 261219-one-apostrophe-six-shells
 tags: [Blyss, KI]
 ---

@@ -16,6 +16,14 @@ export function unquote(value) {
   return single ? single[1].replaceAll("''", "'") : value;
 }
 
+// The items of a list in square brackets, as in [Ada Lovelace, "Doe, Jane"], or undefined for any other value. Commas
+// outside quotes separate them, and an item in quotes is read as a value of the front matter is.
+export function itemsOf(value) {
+  const [, list] = (typeof value === "string" && /^\[(.*)\]$/.exec(value)) || [];
+  return list === undefined ? undefined
+    : [...list.matchAll(/\s*("(?:[^"\\]|\\.)*"|'(?:[^']|'')*'|[^,]*?)\s*(?:,|$)/g)].map(match => unquote(match[1]));
+}
+
 // What a front matter holds, with each of its texts changed by change.
 function mapTexts(value, change) {
   if (Array.isArray(value)) return value.map(item => mapTexts(item, change));

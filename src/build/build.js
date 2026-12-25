@@ -10,7 +10,7 @@ import { hostingFiles, hostingOf } from "./hosting.js";
 import { withBasePath, withExternalLinks } from "./html.js";
 import { createListRecords, parseTags, postsKey, tagKey, tagsKey, trailOf } from "./lists.js";
 import { readFragments } from "./fragments.js";
-import { readFrontMatter, unquote } from "./front-matter.js";
+import { itemsOf, readFrontMatter } from "./front-matter.js";
 import { languagesOf } from "./languages.js";
 import { readWith } from "./markdown.js";
 import { deletedOutputOf, isSystemFile, resolvePaths } from "./paths.js";
@@ -56,26 +56,39 @@ function assertTexts(file, metadata, fields) {
     "Write the text on the line of the field.");
 }
 
-// The authors of a post: author names one, as in "author: Ada Lovelace", or a list names several, as in
-// "author: [Ada Lovelace, Grace Hopper]" or items that start with "- ". A name may hold a comma, as in "Doe, Jane",
-// so a text is a single name. Without an author, the publisher of the website wrote the post (see json-ld.js).
-function parseAuthors(file, value) {
+// The fields of the front matter of a page, a post or a doc, as MyST names them where it has them. author is MyST's
+// other name of authors; dateModified, translationKey, draft, order, slug and type are Blyss's own.
+const pageFields = ["title", "subtitle", "description", "date", "dateModified", "authors", "author", "tags", "translationKey", "draft",
+  "order", "slug", "type"];
+
+// A field that Blyss does not know changes nothing, such as a misspelt one or one that only MyST uses. As in MyST, the
+// build goes on and warns of it.
+function unknownFieldsOf(file, metadata) {
+  return Object.keys(metadata).filter(field => !pageFields.includes(field)).map(field => ({ file,
+    message: `Its field "${field}" is none that Blyss knows, so it changes nothing: the fields are ${pageFields.join(", ")}.` }));
+}
+
+// The authors of a post: authors, or author, names one, as in "authors: Ada Lovelace", or a list names several, as in
+// "authors: [Ada Lovelace, Grace Hopper]" or items that start with "- ". A name may hold a comma, as in "Doe, Jane",
+// so a text is a single name. Without authors, the publisher of the website wrote the post (see json-ld.js).
+function parseAuthors(file, { author, authors }) {
+  if (author !== undefined && authors !== undefined) {
+    throw new BlyssError(`Cannot build ${file}: it names its authors twice, in authors and in author.\nName them all in authors, and remove author.`);
+  }
+  const value = authors ?? author;
   if (value === undefined || value === "") return [];
-  // The items of "[…]" are separated by the commas outside quotes, as in [Ada Lovelace, "Doe, Jane"], and an item in
-  // quotes is read as a value of the front matter is: the other values are read already.
-  const items = list => [...list.matchAll(/\s*("(?:[^"\\]|\\.)*"|'(?:[^']|'')*'|[^,]*?)\s*(?:,|$)/g)].map(match => unquote(match[1]));
-  const names = Array.isArray(value) ? value : /^\[(.*)\]$/.test(value) ? items(value.slice(1, -1)) : [value];
+  const names = Array.isArray(value) ? value : itemsOf(value) ?? [value];
   if (!names.every(name => typeof name === "string")) {
     throw new BlyssError(`Cannot build ${file}: each of its authors is a name, but one of them is a field or a list.\n` +
       'Put a name with a colon in quotes, as in - "Ada: the first programmer".');
   }
-  const authors = [...new Set(names.map(name => name.trim()).filter(Boolean))];
-  if (!authors.length) throw new BlyssError(`Cannot build ${file}: its author names nobody.\nWrite a name, as in "author: Ada Lovelace", or remove the field.`);
-  return authors;
+  const people = [...new Set(names.map(name => name.trim()).filter(Boolean))];
+  if (!people.length) throw new BlyssError(`Cannot build ${file}: its authors name nobody.\nWrite a name, as in "authors: Ada Lovelace", or remove the field.`);
+  return people;
 }
 
 function assertDates(file, metadata) {
-  for (const field of ["datePublished", "dateModified"]) {
+  for (const field of ["date", "dateModified"]) {
     const date = metadata[field];
     if (date === undefined || date === "") continue;
     if (!isDate(date)) throw new BlyssError(`Cannot build ${file}: its ${field} ${JSON.stringify(date)} is not a date.\n${dateAdvice}`);
@@ -186,10 +199,10 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
       return { sourceFile, type: 'draft', ...(book ? { book } : {}),
         translationKeys: [metadata.translationKey, postsKey, tagsKey, ...tags.map(tag => tagKey(tag.slug))] };
     }
-    assertTexts(file, metadata, ["title", "description", "slogan", "slug", "translationKey"]);
+    assertTexts(file, metadata, ["title", "subtitle", "description", "slug", "translationKey"]);
     assertDates(file, metadata);
     const tags = type === 'post' ? parseTags(metadata.tags, languageKey, file) : [];
-    const authors = type === 'post' ? parseAuthors(file, metadata.author) : [];
+    const authors = type === 'post' ? parseAuthors(file, metadata) : [];
     // pages/404.md becomes /<language>/404.html, the file name static hosts expect for "not found" pages.
     if (type === 'page' && !nested.length && filename === '404') {
       return { sourceFile, languageKey, languageConfig, type, metadata, markdown, tags, draft, notFound: true, ...locate([languageKey], '404.html') };
@@ -366,7 +379,8 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
     });
     return { record, html: withBasePath(withExternalLinks(html, config.site.baseUrl), basePath) };
   }, { sequential: true });
-  return { config, content, records, pages, leftOut, ignored: takeIgnoredOptions(), components, translationIndex, publicDirectory,
+  const ignored = [...content.flatMap(record => unknownFieldsOf(fileOf(record), record.metadata)), ...takeIgnoredOptions()];
+  return { config, content, records, pages, leftOut, ignored, components, translationIndex, publicDirectory,
     staticDirectory, hosted, feeds };
 }
 

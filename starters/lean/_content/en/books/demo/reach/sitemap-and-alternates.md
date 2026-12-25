@@ -20,7 +20,7 @@ The build writes `sitemap.xml` at the root of the website. It lists every page i
 </url>
 ```
 
-A dated page gets a `<lastmod>` as well, from its `dateModified` or its `datePublished`. The head of every page names the same alternates, beside its canonical URL:
+A dated page gets a `<lastmod>` as well, from its `dateModified` or its `date`. The head of every page names the same alternates, beside its canonical URL:
 
 ```html
 <link rel="canonical" href="https://example.com/en/books/demo/reach/sitemap-and-alternates/">

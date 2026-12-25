@@ -1,8 +1,8 @@
 ---
 title: "Intelligent UI: A box of building blocks for the web"
 description: What Chatgpt's building blocks inspire for Blyss, and how they could make pages easier to create and read.
-datePublished: 2026-12-23
-author: Blyss SSG
+date: 2026-12-23
+authors: Blyss SSG
 translationKey: 261223-intelligent-ui-building-blocks
 tags: [Blyss, AI, Markdown]
 ---

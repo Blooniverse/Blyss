@@ -89,7 +89,7 @@ For every code change (apart from small edits, for instance an SVG file revision
 
 1. Run `node --check` on all Javascript files, including the browser scripts of `starters/lean/`: `git ls-files -z --cached --others --exclude-standard '*.js' | xargs -0 -n1 node --check` (`--others` adds the new files that git does not track yet).
 
-2. Run `npm run test` – it builds `starters/lean/` into `public/`, then its tests check the JSON-LD and its `@graph`, the English and German routes, the root 302 redirect, the 404 of a missing route, the order of recent posts by `datePublished`, that no template placeholders remain, and that `public/sitemap.xml` lists every page but the 404 pages.
+2. Run `npm run test` – it builds `starters/lean/` into `public/`, then its tests check the JSON-LD and its `@graph`, the English and German routes, the root 302 redirect, the 404 of a missing route, the order of recent posts by `date`, that no template placeholders remain, and that `public/sitemap.xml` lists every page but the 404 pages.
 
 3. Run it as a user other than root: as root, the tests that need an unreadable file skip. In a container that runs as root: `npm run build && setpriv --reuid=nobody --regid=nogroup --clear-groups node --test test/*.test.js`.
 
@@ -149,7 +149,7 @@ Each version of Blyss gets a post in the starter, and the posts on all versions 
 - Work on the version's release branch, `release/<version>`, whose `CHANGELOG.md` holds the version's section and date: check it out, or create it from `main` if it doesn't exist yet.
 - Take the post's content from the version's section of `CHANGELOG.md` and the docs that it concerns, nothing else. Open with what the version brings its users, explain each breaking change with the steps to update, and sum up the rest. Link those docs in the starter's book, `CHANGELOG.md` on Github and the release, `https://github.com/Blooniverse/Blyss/releases/tag/v<version>`.
 - Write it in each language of the starter, each text for its readers, as `starters/lean/_authoring/style-guide.md` asks. Give it a title that names the version and what it brings most, and in every language the slug `blyss-release-v<version>` with hyphens for the dots: `node bin/blyss.js new post --slug blyss-release-v1-0-1 "<title>"`, adding `--lang <language> --key <its translationKey>` for each further language. Then remove `draft: true`, so that the post ships with the version: `cd-prod-publish-npm.yml` publishes nothing while a language lacks the post or has it as a draft.
-- Date it with the date of the version in `CHANGELOG.md`, or today while it has none: in `datePublished`, and at the start of the names of its files and of its `translationKey`. `blyss new` dates it today: if the version's date differs, change all three in every language.
+- Date it with the date of the version in `CHANGELOG.md`, or today while it has none: in `date`, and at the start of the names of its files and of its `translationKey`. `blyss new` dates it today: if the version's date differs, change all three in every language.
 - Keep the posts on the versions before, `*-blyss-release-v*.md`, in every language: never remove one.
 - Run `node bin/blyss.js check --json` and `npm run test`, commit the post to the release branch, and open a pull request for it if it has none.
 

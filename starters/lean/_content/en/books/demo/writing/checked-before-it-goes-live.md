@@ -20,7 +20,7 @@ A post whose date is not one yet:
 
 ````text
 $ npx blyss check
-Cannot build _content/en/posts/261220-my-first-post.md: its datePublished "next Friday" is not a date.
+Cannot build _content/en/posts/261220-my-first-post.md: its date "next Friday" is not a date.
 Write a date as 2026-11-10, or with its time as 2026-11-10T09:30:00+01:00.
 
 Blyss found 1 problem(s).

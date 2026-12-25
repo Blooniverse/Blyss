@@ -161,7 +161,7 @@ export async function createContent(projectDir, { kind, title, language, book, s
   const fields = [
     ["title", valueOf(cleanTitle)],
     ["description", '""'],
-    ...(kind === "post" ? [["datePublished", date]] : []),
+    ...(kind === "post" ? [["date", date]] : []),
     ["translationKey", valueOf(key)],
     ["draft", "true"]
   ];

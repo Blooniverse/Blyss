@@ -31,7 +31,7 @@ One line in the front matter makes a draft:
 ---
 title: My next post
 description: A post I am still working on.
-datePublished: 2026-12-20
+date: 2026-12-20
 translationKey: 261220-my-next-post
 draft: true
 ---

@@ -23,7 +23,7 @@ Ein Beitrag ist eine Markdown-Datei in `_content/de/posts/`. Sein Front Matter e
 ---
 title: Ein Apostroph, sechs Shells
 description: Ein Tag Arbeit an Blyss mit einem KI-Agenten – und ein Apostroph, den erst sechs echte Shells klärten.
-datePublished: 2026-12-19
+date: 2026-12-19
 translationKey: 261219-one-apostrophe-six-shells
 tags: [Blyss, KI]
 ---
@@ -37,7 +37,7 @@ Die Liste oben ist eine einzige Zeile, ein Absatz für sich:
 
 ## So geht's
 
-1. Führen Sie `npx blyss new post --lang de "Mein erster Beitrag"` aus: Es legt eine Datei an, die nach dem heutigen Datum benannt ist, etwa `261220-mein-erster-beitrag.md`, mit ausgefülltem `datePublished`.
+1. Führen Sie `npx blyss new post --lang de "Mein erster Beitrag"` aus: Es legt eine Datei an, die nach dem heutigen Datum benannt ist, etwa `261220-mein-erster-beitrag.md`, mit ausgefülltem `date`.
 2. Schreiben Sie eine `description`: Sie ist der Anreißer des Beitrags in jeder Liste.
 3. Vergeben Sie ein paar Schlagwörter, etwa `tags: [Reisen, Fotografie]`.
 4. Setzen Sie `{{recentPosts}}` in eine eigene Zeile, wo immer die neuesten Beiträge hingehören, etwa auf Ihre Startseite.

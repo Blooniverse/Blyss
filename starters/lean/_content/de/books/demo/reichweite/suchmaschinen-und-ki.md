@@ -82,7 +82,7 @@ site: {
 
 1. Setzen Sie `site.name`, `site.baseUrl` und `site.publisher` in `blyss.config.js` auf Ihre tatsächlichen Werte.
 2. Geben Sie jeder Seite einen `title` und eine `description`: Sie werden zu ihrem Namen und ihrer Beschreibung im Graphen.
-3. Datieren Sie Ihre Beiträge mit `datePublished` und nach einer späteren Änderung mit `dateModified`.
+3. Datieren Sie Ihre Beiträge mit `date` und nach einer späteren Änderung mit `dateModified`.
 4. Erstellen Sie die Website und prüfen Sie eine Seite mit einem Validator für strukturierte Daten, etwa dem von Schema.org.
 
 ## Mehr erfahren

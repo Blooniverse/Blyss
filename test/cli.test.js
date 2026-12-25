@@ -117,10 +117,10 @@ const booksLabel = starterConfig.mainNavigation.find(link => link.translationKey
 const sliderPost = starterEnglishPosts.find(post => post.markdown.includes("```{{componentSlider}}"));
 assert.ok(sliderPost, "The starter needs a post showing the slider component.");
 
-// The title, description, slogan and section headings of a text, as the pages show them.
+// The title, description, subtitle and section headings of a text, as the pages show them.
 function wordingOf(source, heading = /^### (.+)$/gm) {
   const field = name => escapeHtml(source.match(new RegExp(`^${name}: (.*)$`, "m"))?.[1] ?? "");
-  return { title: field("title"), description: field("description"), slogan: field("slogan"),
+  return { title: field("title"), description: field("description"), subtitle: field("subtitle"),
     headings: [...source.matchAll(heading)].map(match => escapeHtml(match[1])) };
 }
 
@@ -639,13 +639,13 @@ describe("a generated starter", () => {
     }
   });
 
-  test("renders the home pages with a site header and the title and slogan inside main", async () => {
-    const { title, description, slogan } = await starterText("en", "pages", "index.md");
+  test("renders the home pages with a site header and the title and subtitle inside main", async () => {
+    const { title, description, subtitle } = await starterText("en", "pages", "index.md");
     const english = (await readFile(join(site, "public", "en", "index.html"), "utf8")).replace(/>\s+</g, "><");
     assert.ok(english.includes(`<meta name="description" content="${description}">`));
     assert.ok(english.includes(`<header class="site-bar">`));
     assert.ok(english.includes(`<nav aria-label="Main navigation">`));
-    assert.ok(english.includes(`</header><div class="page"><main><header><h1>${title}</h1><h2>${slogan || description}</h2></header><article>`));
+    assert.ok(english.includes(`</header><div class="page"><main><header><h1>${title}</h1><h2>${subtitle || description}</h2></header><article>`));
     assert.match(english, /<\/article><\/main><\/div><aside class="hero" aria-label="Highlights">.*<\/aside><section class="hero-after" [^>]*>.*<\/section><footer>/s);
     const german = await readFile(join(site, "public", "de", "index.html"), "utf8");
     const [slider, hero] = await Promise.all([starterText("de", "components", "componentSlider.md"), starterCards("de", "hero")]);
@@ -1139,9 +1139,9 @@ describe("a site with a third language and German as its default", () => {
     const post = join(site, "_content", "fr", "posts", englishPost.file);
     await writeFile(post, (await readFile(post, "utf8")).replace(/^slug:.*\n/m, "")
       .replace(/^title:.*$/m, "title: Bonjour le monde\nslug: bonjour-le-monde"));
-    // The French home page has no slogan of its own, so it shows its description in its place.
+    // The French home page has no subtitle of its own, so it shows its description in its place.
     const frenchHome = join(site, "_content", "fr", "pages", "index.md");
-    await writeFile(frenchHome, (await readFile(frenchHome, "utf8")).replace(/^slogan:.*\n/m, ""));
+    await writeFile(frenchHome, (await readFile(frenchHome, "utf8")).replace(/^subtitle:.*\n/m, ""));
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
   });
@@ -1268,27 +1268,27 @@ describe("a site with several tagged posts", () => {
     for (const [language, intro, style] of [["en", "fixture-intro", "fixture-style"], ["de", "fixture-intro-de", "fixture-style-de"]]) {
       const directory = join(site, "_content", language, "posts");
       await writeFile(join(directory, `${intro}.md`),
-        "---\ntitle: Intro\ndatePublished: 2026-11-10\ntranslationKey: fixture-intro\ntags: [Blyss, Markdown]\n---\n\nText.\n");
+        "---\ntitle: Intro\ndate: 2026-11-10\ntranslationKey: fixture-intro\ntags: [Blyss, Markdown]\n---\n\nText.\n");
       await writeFile(join(directory, `${style}.md`),
-        "---\ntitle: Style\ndatePublished: 2026-11-12\ntranslationKey: fixture-style\ntags: Blyss\n---\n\nText.\n");
+        "---\ntitle: Style\ndate: 2026-11-12\ntranslationKey: fixture-style\ntags: [Blyss]\n---\n\nText.\n");
     }
     const posts = {
-      oldest: ["title: Oldest\ndatePublished: 2025-12-31\ndateModified: 2025-12-31\ntags: Blyss", "Text."],
-      newest: ['title: </script><script>alert(1)</script>\ndatePublished: 2026-12-31\ntags:\n  - Static Sites\n  - "Über Blyss"' +
-        "\nauthor:\n  - Example Publisher\n  - Ada Lovelace", "Text."],
-      older: ["title: Older\ndescription: Notes on <static> sites & more.\ndatePublished: 2026-06-30\ndateModified: 2026-07-02\ntags: [blyss, static sites]\n" +
-        "author: [Ada Lovelace, \"Grace <Hopper>, & \\\"Co\\\"\", 'O''Connor, Jane']", "Text."]
+      oldest: ["title: Oldest\ndate: 2025-12-31\ndateModified: 2025-12-31\ntags: [Blyss]", "Text."],
+      newest: ['title: </script><script>alert(1)</script>\ndate: 2026-12-31\ntags:\n  - Static Sites\n  - "Über Blyss"' +
+        "\nauthors:\n  - Example Publisher\n  - Ada Lovelace", "Text."],
+      older: ["title: Older\ndescription: Notes on <static> sites & more.\ndate: 2026-06-30\ndateModified: 2026-07-02\ntags: [blyss, static sites]\n" +
+        "authors: [Ada Lovelace, \"Grace <Hopper>, & \\\"Co\\\"\", 'O''Connor, Jane']", "Text."]
     };
     for (const [slug, [frontMatter, body]] of Object.entries(posts)) {
       await writeFile(join(site, "_content", "en", "posts", `${slug}.md`), `---\n${frontMatter}\n---\n\n${body}\n`);
     }
     await writeFile(join(site, "_content", "de", "posts", "dollar.md"),
-      '---\ntitle: Dollar $& $$ $` $\' "$"\ndatePublished: 2026-12-01\ndateModified: 2026-12-05T09:30:00+01:00\nauthor: "Doe, Jane"\n---\n\nText.\n');
+      '---\ntitle: Dollar $& $$ $` $\' "$"\ndate: 2026-12-01\ndateModified: 2026-12-05T09:30:00+01:00\nauthor: "Doe, Jane"\n---\n\nText.\n');
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
   });
 
-  test("lists the three newest posts of each language by datePublished", async () => {
+  test("lists the three newest posts of each language by date", async () => {
     assert.deepEqual(await postSlugs("en"), ["newest", "fixture-style", "fixture-intro"]);
     assert.deepEqual(await postSlugs("de"), ["dollar", "fixture-style-de", "fixture-intro-de"]);
   });
@@ -1500,7 +1500,7 @@ describe("a site with several tagged posts", () => {
   test("keeps a description as text and leaves the characters that XML forbids out of a feed", async () => {
     const post = join(site, "_content", "en", "posts", "pasted.md");
     // A vertical tab, as a word processor pastes it.
-    await writeFile(post, "---\ntitle: Pasted\ndescription: Use <details> A\vB\ndatePublished: 2026-12-30\n---\n");
+    await writeFile(post, "---\ntitle: Pasted\ndescription: Use <details> A\vB\ndate: 2026-12-30\n---\n");
     try {
       const result = run(["build"], site);
       assert.equal(result.status, 0, result.stderr);
@@ -1652,7 +1652,7 @@ describe("a site with technical documentation", () => {
     for (const [file, frontMatter, body = "Text."] of [
       ["index.md", "title: Docs\ntranslationKey: manual"],
       ["zebra.md", "title: Zebra\norder: 1"],
-      ["apple.md", "title: Apple\norder: 1\ndatePublished: 2026-11-01\ntags: Blyss"],
+      ["apple.md", "title: Apple\norder: 1\ndate: 2026-11-01\ntags: [Blyss]"],
       ["later.md", "title: Later"],
       ["guides/index.md", "title: Guides\norder: 2"],
       ["guides/setup.md", "title: Setup\norder: -1", headings],
@@ -2058,10 +2058,10 @@ describe("a site with drafts", () => {
     // A draft of each kind: the newest post, with a tag of its own and a German translation that is published, a
     // page whose date is not one yet, and the first doc of the documentation.
     await writeFile(join(site, drafts.post),
-      "---\ntitle: Zeppelin\ndatePublished: 2026-12-24\ntranslationKey: zeppelin\ntags: [Xylophone]\ndraft: true\n---\n\nText.\n");
+      "---\ntitle: Zeppelin\ndate: 2026-12-24\ntranslationKey: zeppelin\ntags: [Xylophone]\ndraft: true\n---\n\nText.\n");
     await writeFile(join(site, "_content", "de", "posts", "luftschiff.md"),
-      "---\ntitle: Luftschiff\ndatePublished: 2026-12-24\ntranslationKey: zeppelin\n---\n\nText.\n");
-    await writeFile(join(site, drafts.page), "---\ntitle: Quokka\ndatePublished: soon\ndraft: true\n---\n\nText.\n");
+      "---\ntitle: Luftschiff\ndate: 2026-12-24\ntranslationKey: zeppelin\n---\n\nText.\n");
+    await writeFile(join(site, drafts.page), "---\ntitle: Quokka\ndate: soon\ndraft: true\n---\n\nText.\n");
     await writeFile(join(site, drafts.doc), "---\ntitle: Yucca\norder: 0\ndraft: true\n---\n\nText.\n");
   });
 
@@ -2079,7 +2079,7 @@ describe("a site with drafts", () => {
     // Only now does the date of the draft page matter.
     const unchecked = run(["build", "--drafts"], site);
     assert.equal(unchecked.status, 1);
-    assert.equal(unchecked.stderr, `Cannot build ${drafts.page}: its datePublished "soon" is not a date.\n` +
+    assert.equal(unchecked.stderr, `Cannot build ${drafts.page}: its date "soon" is not a date.\n` +
       "Write a date as 2026-11-10, or with its time as 2026-11-10T09:30:00+01:00.\n");
     await writeFile(join(site, drafts.page), "---\ntitle: Quokka\ndraft: true\n---\n\nText.\n");
     const result = run(["build", "--drafts"], site);
@@ -2167,7 +2167,7 @@ describe("a site with its own main navigation", () => {
       '<a href="https://example.org/b" target="_self">kept</a> <a href="https://example.org/c" rel="nofollow">merged</a>\n');
     await writeFile(join(site, "_content", "en", "pages", "plans.md"), "---\ntitle: Plans\ntranslationKey: plans\ndraft: true\n---\n\nText.\n");
     await writeFile(join(site, "_content", "en", "posts", "roadmap.md"),
-      "---\ntitle: Roadmap\ndatePublished: 2026-12-01\ntags: Roadmap\ndraft: true\n---\n\nText.\n");
+      "---\ntitle: Roadmap\ndate: 2026-12-01\ntags: [Roadmap]\ndraft: true\n---\n\nText.\n");
   });
 
   test("links the pages of each language in their order, by their labels or titles, and leaves out those it lacks", async () => {
@@ -3423,6 +3423,26 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     }
   });
 
+  test("warns of the fields of a post that Blyss does not know, and builds it without them", async () => {
+    const fields = join("_content", "en", "posts", "fields.md");
+    await writeFile(join(site, fields), "---\ntitle: Fields\nauthor: Ada\nslug: fields\ntype: NewsArticle\ntags: [\"Paris, Texas\", Film]\ntitel: Felder\ndatePublished: 2026-11-10\n---\n\nText.\n");
+    try {
+      const { ok, warnings } = JSON.parse(run(["check", "--json"], site).stdout);
+      assert.equal(ok, true);
+      const unknown = warnings.filter(({ file, message }) => file === fields && message.startsWith("Its field ")).map(({ message }) => message);
+      assert.deepEqual(unknown.map(message => message.split('"')[1]), ["titel", "datePublished"]);
+      const result = run(["build"], site);
+      assert.equal(result.status, 0, result.stderr);
+      for (const message of unknown) assert.ok(result.stdout.includes(`Warning: ${fields}: ${message}\n`), result.stdout);
+      const html = await page("en/posts/fields/index.html");
+      assert.doesNotMatch(html, /datePublished|2026-11-10|Felder/);
+      // A comma within quotes belongs to the tag.
+      assert.ok(html.includes('<a href="/en/tags/paris-texas/" rel="tag">Paris, Texas</a>, <a href="/en/tags/film/" rel="tag">Film</a>'), html);
+    } finally {
+      await rm(join(site, fields), { force: true });
+    }
+  });
+
   test("ignores an option that MyST gives a directive but Blyss does not use, and warns of it once for each file, directive and option", async () => {
     const html = await page("en/pages/directives/index.html");
     const myst = [["A note.", ":icon: false\nA note."], ["**Bold title**", ":icon: false\n**Bold title**"],
@@ -3542,18 +3562,25 @@ describe("invalid content", () => {
     ["a post with a tag that is a field", open, "---\ntitle: Tags\ntags:\n  - Blyss: an introduction\n---\n",
       `Cannot build ${open}: each of its tags is a text, but one of them is a field or a list.\n` +
       'Put a tag with a colon in quotes, as in - "Blyss: an introduction".\n'],
-    ["a post with an author that is a field", open, "---\ntitle: Author\nauthor:\n  - Ada: the first programmer\n---\n",
+    ["a post with an author that is a field", open, "---\ntitle: Author\nauthors:\n  - Ada: the first programmer\n---\n",
+      `Cannot build ${open}: each of its authors is a name, but one of them is a field or a list.\n` +
+      'Put a name with a colon in quotes, as in - "Ada: the first programmer".\n'],
+    ["a post whose authors are a group of fields, as MyST allows", open, "---\ntitle: Author\nauthors:\n  name: Ada\n---\n",
       `Cannot build ${open}: each of its authors is a name, but one of them is a field or a list.\n` +
       'Put a name with a colon in quotes, as in - "Ada: the first programmer".\n'],
     ["a post whose author names nobody", open, "---\ntitle: Author\nauthor: [ ]\n---\n",
-      `Cannot build ${open}: its author names nobody.\nWrite a name, as in "author: Ada Lovelace", or remove the field.\n`],
+      `Cannot build ${open}: its authors name nobody.\nWrite a name, as in "authors: Ada Lovelace", or remove the field.\n`],
+    ["a post with both names of its authors", open, "---\ntitle: Author\nauthor: Ada\nauthors: [Grace]\n---\n",
+      `Cannot build ${open}: it names its authors twice, in authors and in author.\nName them all in authors, and remove author.\n`],
+    ["a post whose tags are a text with commas", open, "---\ntitle: Tags\ntags: Blyss, Markdown\n---\n",
+      `Cannot build ${open}: its tags are "Blyss, Markdown", which is no list.\nPut them in square brackets, as in tags: [Blyss, Markdown].\n`],
     ["a post whose slug leads out of the output directory", escape, "---\ntitle: Escape\nslug: ../../../../escape\n---\n",
       `Cannot build ${escape}: "../../../../escape" cannot be a part of its URL.\nA slug and the names of a file and of its ` +
       'directories contain no "/", "\\", "?" or "#" and are neither "." nor "..": set slug to a name such as "my-page".\n'],
     ["a tag without a Latin letter or digit", post, '---\ntitle: Symbols\ntags: [Blyss, "#"]\n---\n',
       `Cannot build ${post}: the tag "#" needs a Latin letter or digit for its URL.\n`],
-    ["a post whose datePublished is written in another way", dated, "---\ntitle: Dated\ndatePublished: 10.11.2026\n---\n",
-      `Cannot build ${dated}: its datePublished "10.11.2026" is not a date.\n${notADate}`],
+    ["a post whose date is written in another way", dated, "---\ntitle: Dated\ndate: 10.11.2026\n---\n",
+      `Cannot build ${dated}: its date "10.11.2026" is not a date.\n${notADate}`],
     ["a doc whose dateModified names a day that its month lacks", modified, "---\ntitle: Modified\ndateModified: 2026-02-30\n---\n",
       `Cannot build ${modified}: its dateModified "2026-02-30" is not a date.\n${notADate}`],
     ["a hero whose title is a list", hero, "---\ntitle:\n  - Why\n---\n\nText.\n",
@@ -4220,14 +4247,14 @@ describe("co-authoring with agents", () => {
     try {
       assert.equal(basename(file), "261126-library-date.md");
       const { metadata } = parseFrontMatter(await readFile(join(site, file), "utf8"), file);
-      assert.equal(metadata.datePublished, "2026-11-26T09:30:00+01:00");
+      assert.equal(metadata.date, "2026-11-26T09:30:00+01:00");
     } finally {
       await rm(join(site, file));
     }
   });
 
   test("renders the turns of a human and an agent, attributed, and names their authors as contributors", async () => {
-    await writeFile(join(site, turns), "---\ntitle: Turns\ndatePublished: 2026-11-26\ntranslationKey: turns\n---\n\n" +
+    await writeFile(join(site, turns), "---\ntitle: Turns\ndate: 2026-11-26\ntranslationKey: turns\n---\n\n" +
       contribution(":by: human\n:author: Ada\n:date: 2026-11-26", "A question.") + "\n(answer)=\n" +
       contribution(":by: agent\n:author: Claude\n:date: 2026-11-27T09:30:00+01:00", "An *answer*.") + "\n" +
       contribution(":by: human", "Thanks, see [the answer](#answer)[^remark].") +
