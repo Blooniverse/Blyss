@@ -14,6 +14,7 @@ The comments in `blyss.config.js` describe the starter's site, pagination, books
 - `pagination.pageSize` must be a positive whole number.
 - `books` orders the [books](/en/books/blyss/authoring/books/#several-books) of the website, the directories of `_content/<language>/books/`: those it names come first, the others follow by name.
 - `mainNavigation` lists the links of the top bar; see [Main navigation](#main-navigation).
+- `markdown` chooses what reads the Markdown: `"marked"`, the default, or `"myst"`, an experimental option; see [Reading with myst-parser](/en/books/blyss/markdown-and-more/#reading-with-myst-parser).
 - Invalid configuration stops the build before the previous output is deleted.
 
 The starter's placeholder name, public URL, publisher and language descriptions are marked `CHANGE BEFORE PRODUCTION`. `site.baseUrl` is used for canonical, alternate and JSON-LD URLs; with a path, as in `https://example.com/docs`, it places the website [below that path](/en/books/blyss/deployment/#below-a-path). See [Deployment](/en/books/blyss/deployment/) before publishing.

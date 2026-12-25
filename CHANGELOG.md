@@ -106,6 +106,14 @@
 - **Components in fragments**: a fragment, such as `footer.md`, shows
   components as a page does, and a line `<!--` and the next line that ends
   in `-->` hide what stands between them, as in `hero.md`.
+- **Myst-parser (experimental)**: `markdown: "myst"` in `blyss.config.js`,
+  or `BLYSS_MARKDOWN=myst` for a try, makes `myst-parser` read the
+  Markdown in place of `marked`; the pages look the same, with three small
+  exceptions that the book's "Markdown and more" lists. Its packages are
+  optional peer dependencies: a website that wants it installs them with
+  `npm install --save-exact markdown-it-dollarmath@0.5.0 myst-parser@1.8.1`,
+  and nothing changes for other websites. The option may change or go in
+  any version.
 
 ### Changes
 

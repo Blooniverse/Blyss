@@ -41,7 +41,9 @@ npm run test
 - `temml` for MathML. It is pinned to an exact version because the starter ships its stylesheet and font. When updating Temml, copy `Temml-Local.css` and `Temml.woff2` from `node_modules/temml/dist/`, and `node_modules/temml/LICENSE` as `LICENSE.txt`, into `starters/lean/static/assets/temml/`; a test checks that the stylesheet and the font match.
 - `highlight.js` for code.
 
-Only `src/build/libraries.js` names these dependencies. For a component that reads Markdown in the browser, `src/build/browser.js` publishes `markdown.js` and the modules that it imports as they are, with a `libraries.js` that names copies of the libraries. These modules must therefore use nothing that only Node.js has; a test checks their imports.
+`myst-parser` and `markdown-it-dollarmath` are optional peer dependencies, pinned to exact versions: npm installs them only in a website that asks for them, and in this repository as development dependencies. With them, the experimental option `markdown: "myst"` lets `myst-parser` read the Markdown; `src/build/myst.js` turns its tree into the tokens of `marked`, and only a build with the option loads it. `scripts/compare-markdown.sh [path/to/website]` builds a website with both and compares the output; the job `build-myst` of the CI runs it and the tests with `myst-parser`, and is not required, so that a fault of the option blocks no merge.
+
+Only `src/build/libraries.js` names the three dependencies. For a component that reads Markdown in the browser, `src/build/browser.js` publishes `markdown.js` and the modules that it imports as they are, with a `libraries.js` that names copies of the libraries. These modules must therefore use nothing that only Node.js has; a test checks their imports.
 
 Check a change to the engine with the starter in both languages. How to maintain a website that Blyss created is in [Installation](/en/books/blyss/installation/) and [Deployment](/en/books/blyss/deployment/).
 

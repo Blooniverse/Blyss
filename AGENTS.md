@@ -14,6 +14,7 @@ Blyss is a lean multilingual (bilingual by default) static site generator for No
 | `starters/lean/` | The bundled starter, a complete website; its book in `_content/<language>/books/blyss/` documents Blyss |
 | `test/` | The tests, run with `node:test` |
 | `scripts/local-testing-package.sh` | A test of the packed npm package, as its users get it |
+| `scripts/compare-markdown.sh` | Builds a website with marked and with the experimental myst-parser, and compares the output |
 | `scripts/showcase/` | The source of the starter's showcase illustration, with texts, and `outline.js`, which turns them into outlines |
 | `scripts/hero-media/` | The source of the media of the starter's player "Blyss in under a minute": scenes in HTML, and `render.js`, which renders them as videos and images with Chrome and ffmpeg |
 | `blyss.config.js` | Only a preview of the starter: it builds `starters/lean/` into `public/` |
@@ -95,14 +96,14 @@ CI tests the newest Node.js 24 and 26. To test the oldest supported version: `N=
 
 ## Dependencies
 
-Blyss depends on marked, Temml and highlight.js, none of which has dependencies of its own, as `README.md` and the starter promise. A change to the version of one in `package.json` requires an assessment of its compatibility with Blyss, which the pull request reports:
+Blyss depends on marked, Temml and highlight.js, none of which has dependencies of its own, as `README.md` and the starter promise. myst-parser and markdown-it-dollarmath, which the experimental option `markdown: "myst"` needs, are optional peer dependencies, pinned to exact versions and installed here as development dependencies: npm leaves them out of a website that does not install them. A change to the version of one in `package.json` requires an assessment of its compatibility with Blyss, which the pull request reports:
 
 - **Release notes**: read those of every version after the current one, up to the new one, and name each change that concerns Blyss, breaking changes and deprecations first.
 - **Node.js**: the `engines` of the new version allow Node.js 24.0.0 and every later version.
-- **Dependencies of its own**: `npm ls --all` lists the three and nothing below them.
+- **Dependencies of its own**: `npm ls --all --omit=dev` lists the three and nothing below them.
 - **Licence**: it stays compatible with the GNU General Public License v3.0 of Blyss; `src/build/browser.js` publishes it beside the library's copy for the browser.
 - **Output**: build the starter with the current versions in a worktree outside the repository, so that its build cannot use the repository's `node_modules/`: `git worktree add --detach ../blyss-main origin/main`, then `npm ci && npm run build` in it. Build the starter with the new versions in the repository and compare the two with `diff -r -x libraries ../blyss-main/public public`, which leaves out the copies of the libraries for the browser, as they always differ. Explain each remaining difference, then remove the worktree: `git worktree remove ../blyss-main`.
-- **Tests**: run them as under [Validation](#validation), also on Node.js 24.0.0, and run `npm audit`.
+- **Tests**: run them as under [Validation](#validation), also on Node.js 24.0.0, and run `npm audit --omit=dev`, which audits what a website installs; `npm audit` adds the advisories of the optional peer dependencies, which only websites that install them get.
 - **Temml**: it stays pinned to an exact version, as the starter ships its stylesheet and font. Copy `Temml-Local.css` and `Temml.woff2` from `node_modules/temml/dist/`, and `node_modules/temml/LICENSE` as `LICENSE.txt`, into `starters/lean/static/assets/temml/`. If one of them changes, the changelog tells websites to replace their copies.
 - **Changelog and docs**: the entry in `CHANGELOG.md` says what users notice and whether websites need to act. Update a doc that names the version, such as "Developing Blyss" in the starter's book, in both languages.
 
