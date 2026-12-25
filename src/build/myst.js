@@ -22,9 +22,10 @@ function tokenizerOf(document) {
   });
   tokenizer.disable(["myst_line_comment", "myst_block_break"]);
   // A label is what (label)= holds, as in Blyss (see target in directives.js), such as größe; MyST takes only ASCII.
+  // In a component's text, which has no labels, the line is words.
   const { alt: targets } = tokenizer.block.ruler.__rules__.find(rule => rule.name === "myst_target");
   tokenizer.block.ruler.at("myst_target", (state, start, end, silent) => {
-    const match = state.sCount[start] - state.blkIndent < 4 &&
+    const match = document && state.sCount[start] - state.blkIndent < 4 &&
       /^\(([^()\s]+)\)=[ \t]*$/.exec(state.src.slice(state.bMarks[start] + state.tShift[start], state.eMarks[start]));
     if (!match) return false;
     if (silent) return true;
@@ -36,7 +37,10 @@ function tokenizerOf(document) {
   }, { alt: targets });
   // A destination stays as it is written, as in marked, whose renderer encodes it: Blyss finds the label of #größe.
   // As in marked, a destination and a title lose the \ of an escaped character, but keep an entity as it is written.
-  tokenizer.normalizeLink = url => url;
+  // So does the text of a link of a URL; and any URL is one, such as an image's of data:image/svg+xml: Blyss trusts its
+  // authors.
+  tokenizer.normalizeLink = tokenizer.normalizeLinkText = url => url;
+  tokenizer.validateLink = () => true;
   const unescaped = written => written.replace(/\\([!-\/:-@[-`{-~])/g, "$1");
   const { parseLinkDestination, parseLinkTitle } = tokenizer.helpers;
   tokenizer.helpers = {
@@ -139,8 +143,10 @@ function tokenizerOf(document) {
     if (!tokens) return;
     for (const [at, token] of tokens.entries()) {
       if (token.type === "text_special" && token.info === "escape") token.type = "blyss_escape";
-      else if (token.type === "text_special" && token.info === "entity" && !token.markup.startsWith("&#")) {
-        Object.assign(token, { type: "text", content: token.markup });
+      else if (token.type === "text_special" && token.info === "entity") {
+        // An & with a number starts no entity with what follows it, as in &#38;copy;.
+        if (!token.markup.startsWith("&#")) Object.assign(token, { type: "text", content: token.markup });
+        else if (token.content === "&") token.content = "&amp;";
       } else if (token.type === "link_open" && token.markup === "autolink") written(token, tokens[at + 1]);
       special(token.children);
     }
@@ -357,10 +363,7 @@ function blockOf(node, text) {
     case "html": return [htmlOf(node, text)];
     case "table": return [tableOf(node, text)];
     case "blyssMath": return [blockMathOf(node, text)];
-    case "mystTarget": {
-      const raw = `(${node.label})=`;
-      return [reading.document ? { type: "target", raw, label: node.label } : { type: "paragraph", raw, text: raw, tokens: [words(raw)] }];
-    }
+    case "mystTarget": return [{ type: "target", raw: `(${node.label})=`, label: node.label }];
     case "blyssDirective": return [directiveOf(node, text)];
     case "footnoteDefinition":
       return [{ type: "footnote", raw: "", label: (node.label ?? node.identifier).toLowerCase(), tokens: blocksOf(node.children, text) }];

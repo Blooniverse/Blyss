@@ -4058,7 +4058,7 @@ describe("the experimental reader myst-parser", () => {
   });
 
   test("reads Markdown that MyST reads otherwise as marked does", withMyst, async () => {
-    const { readWith, renderDocument } = await import("../src/build/markdown.js");
+    const { readWith, renderDocument, renderMarkdown } = await import("../src/build/markdown.js");
     const { readMyst } = await import("../src/build/myst.js");
     const { languages: { en: { labels } } } = languagesOf(starterConfig);
     const myst = { ...labels };
@@ -4082,10 +4082,15 @@ describe("the experimental reader myst-parser", () => {
       "> $$\n> x\n> $$ (formula)\n\n- > $$\n  > x\n  > $$\n\n>\t$$x$$\n",
       "$$x$$ and $$y$$\n\n$$x$$ and\n$$y$$\n",
       "Text\n$$\nx\n$$\ntext\n",
-      "![A long\ndescription\\\nof an image](/image.png)\n"
+      "![A long\ndescription\\\nof an image](/image.png)\n",
+      "&#38;copy; ![&#38;amp;](/image.png) <https://example.org/%C3%A4>\n",
+      "![Drawing](data:image/svg+xml;base64,PHN2Zz4=)\n"
     ]) {
       assert.equal(renderDocument(markdown, "test.md", myst), renderDocument(markdown, "test.md", { ...labels }), markdown);
     }
+    // In a component's text, a line such as (label)= is words of its paragraph.
+    const words = "Text\n(label)=\ntext\n";
+    assert.equal(renderMarkdown(words, "test.md", myst), renderMarkdown(words, "test.md", { ...labels }));
   });
 
   test("tells how to install the packages of myst-parser if a website lacks them", async () => {
