@@ -22,7 +22,7 @@ Und die Datei, die dabei entsteht, bereit für Ihren Text:
 ---
 title: Mein erster Beitrag
 description: ""
-datePublished: 2026-12-20
+date: 2026-12-20
 translationKey: 261220-mein-erster-beitrag
 draft: true
 ---

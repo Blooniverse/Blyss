@@ -82,7 +82,7 @@ site: {
 
 1. Set `site.name`, `site.baseUrl` and `site.publisher` in `blyss.config.js` to your real values.
 2. Give every page a `title` and a `description`: they become its name and its description in the graph.
-3. Date your posts with `datePublished`, and `dateModified` after a later edit.
+3. Date your posts with `date`, and `dateModified` after a later edit.
 4. Build, and test a page with a validator for structured data, such as that of Schema.org.
 
 ## Learn more

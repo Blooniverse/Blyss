@@ -20,7 +20,7 @@ Der Build schreibt `sitemap.xml` an die Wurzel der Website. Sie verzeichnet jede
 </url>
 ```
 
-Eine datierte Seite erhält zusätzlich ein `<lastmod>`, aus ihrem `dateModified` oder ihrem `datePublished`. Der Kopf jeder Seite nennt dieselben Sprachversionen, neben ihrer kanonischen URL:
+Eine datierte Seite erhält zusätzlich ein `<lastmod>`, aus ihrem `dateModified` oder ihrem `date`. Der Kopf jeder Seite nennt dieselben Sprachversionen, neben ihrer kanonischen URL:
 
 ```html
 <link rel="canonical" href="https://example.com/de/books/demo/reichweite/sitemap-und-sprachversionen/">

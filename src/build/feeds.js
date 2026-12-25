@@ -17,8 +17,8 @@ export function feedsSettingsOf(config) {
   return { enabled, maxItems };
 }
 
-// The date of an item is its datePublished, or its dateModified without one; build.js has checked both.
-const dateOf = record => record.metadata.datePublished || record.metadata.dateModified || "";
+// The date of an item is its date, or its dateModified without one; build.js has checked both.
+const dateOf = record => record.metadata.date || record.metadata.dateModified || "";
 const timeOf = record => (dateOf(record) ? Date.parse(dateOf(record)) : -Infinity);
 const compare = (left, right) => (left < right ? -1 : left > right ? 1 : 0);
 

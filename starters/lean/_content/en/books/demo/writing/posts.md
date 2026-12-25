@@ -23,7 +23,7 @@ A post is a Markdown file in `_content/en/posts/`. Its front matter adds a date 
 ---
 title: One apostrophe, six shells
 description: A day of work on Blyss with an AI agent, and an apostrophe that only six real shells could settle.
-datePublished: 2026-12-19
+date: 2026-12-19
 translationKey: 261219-one-apostrophe-six-shells
 tags: [Blyss, AI]
 ---
@@ -37,7 +37,7 @@ The list above is a single line, a paragraph of its own:
 
 ## How to
 
-1. Run `npx blyss new post "My first post"`: it creates a file named after today's date, such as `261220-my-first-post.md`, with `datePublished` filled in.
+1. Run `npx blyss new post "My first post"`: it creates a file named after today's date, such as `261220-my-first-post.md`, with `date` filled in.
 2. Write a `description`: it is the teaser of the post in every list.
 3. Add a few `tags`, such as `tags: [Travel, Photography]`.
 4. Put `{{recentPosts}}` on a line of its own wherever the newest posts belong, eg on your home page.

@@ -12,16 +12,21 @@ export const postsKey = "blyss:posts";
 export const tagsKey = "blyss:tags";
 export const tagKey = slug => `${tagsKey}/${slug}`;
 
-// Accepts "tags: [Blyss, Markdown]", "tags: Blyss, Markdown" or a YAML block list.
+// The tags of "tags: [Blyss, Markdown]" or of a YAML block list, whose items value holds. As in MyST, a text, such as
+// that of "tags: Blyss, Markdown", is no list.
 export function parseTags(value, languageKey, source) {
+  if (typeof value === "string" && value) {
+    throw new BlyssError(`Cannot build ${source}: its tags are ${JSON.stringify(value)}, which is no list.\n` +
+      "Put them in square brackets without quotes around these, as in tags: [Blyss, Markdown].");
+  }
   // An item of a list that starts with a name, a colon and a space is a field, as in YAML, and no text.
-  if (![value ?? ""].flat().every(tag => typeof tag === "string")) {
+  const names = [value || []].flat();
+  if (!names.every(tag => typeof tag === "string")) {
     throw new BlyssError(`Cannot build ${source}: each of its tags is a text, but one of them is a field or a list.\n` +
       'Put a tag with a colon in quotes, as in - "Blyss: an introduction".');
   }
-  const names = Array.isArray(value) ? value : String(value ?? "").replace(/^\[(.*)\]$/, "$1").split(",");
   const tags = new Map();
-  for (const name of names.map(item => item.trim().replace(/^(["'])(.*)\1$/, "$2").trim()).filter(Boolean)) {
+  for (const name of names.map(item => item.trim()).filter(Boolean)) {
     const slug = slugify(name);
     if (!slug) throw new BlyssError(`Cannot build ${source}: the tag "${name}" needs a Latin letter or digit for its URL.`);
     if (!tags.has(slug)) tags.set(slug, { name, slug, url: `/${languageKey}/tags/${slug}/` });
@@ -49,13 +54,13 @@ const timeOf = date => (date ? `<time datetime="${escapeHtml(date)}">${escapeHtm
 const titleOf = post => post.metadata.title || post.url;
 
 function renderPostItem(post) {
-  const date = post.metadata.datePublished;
+  const date = post.metadata.date;
   return `${date ? `${timeOf(date)} ` : ""}<a href="${escapeHtml(post.url)}">${escapeHtml(titleOf(post))}</a>`;
 }
 
 // A card of the stream: the title, the date, the description as the teaser, the tags and a link to the post.
 function renderPostCard(post, labels) {
-  const { datePublished: date, description } = post.metadata;
+  const { date, description } = post.metadata;
   const url = escapeHtml(post.url);
   const title = escapeHtml(titleOf(post));
   const tags = post.tags.map(tag => `<a href="${escapeHtml(tag.url)}" rel="tag">${escapeHtml(tag.name)}</a>`);
@@ -75,7 +80,7 @@ function renderPostCard(post, labels) {
 function renderPostIndex(posts, labels) {
   const years = new Map();
   for (const post of posts) {
-    const year = /^\d{4}/.exec(post.metadata.datePublished ?? "")?.[0] ?? labels.undated;
+    const year = /^\d{4}/.exec(post.metadata.date ?? "")?.[0] ?? labels.undated;
     if (!years.has(year)) years.set(year, []);
     years.get(year).push(post);
   }

@@ -10,7 +10,7 @@ export function escapeXml(value) {
 export function renderSitemap(records, translationIndex, defaultLanguage) {
   const entries = [...records].sort((left, right) => (left.url < right.url ? -1 : 1)).map(record => {
     const lines = [`    <loc>${escapeXml(record.canonicalUrl)}</loc>`];
-    const lastmod = record.metadata.dateModified || record.metadata.datePublished;
+    const lastmod = record.metadata.dateModified || record.metadata.date;
     if (lastmod) lines.push(`    <lastmod>${escapeXml(lastmod)}</lastmod>`);
     for (const { hreflang, href } of alternatesFor(record, translationIndex, defaultLanguage)) {
       lines.push(`    <xhtml:link rel="alternate" hreflang="${escapeXml(hreflang)}" href="${escapeXml(href)}"/>`);

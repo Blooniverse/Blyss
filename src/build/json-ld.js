@@ -96,7 +96,7 @@ export function createJsonLd({ site, record, contributions = [], trail = [] }) {
     page.headline = page.name;
     const authors = (record.authors ?? []).map(name => name === site.publisher.name ? { "@id": publisherId } : { "@type": "Person", name });
     page.author = authors.length > 1 ? authors : authors[0] ?? { "@id": publisherId };
-    if (record.metadata.datePublished) page.datePublished = record.metadata.datePublished;
+    if (record.metadata.date) page.datePublished = record.metadata.date;
     if (record.metadata.dateModified) page.dateModified = record.metadata.dateModified;
     if (record.tags?.length) page.keywords = record.tags.map(tag => tag.name);
     page.mainEntityOfPage = { "@id": pageId };

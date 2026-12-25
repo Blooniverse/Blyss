@@ -20,7 +20,7 @@ Ein Beitrag, dessen Datum noch keines ist:
 
 ````text
 $ npx blyss check
-Cannot build _content/de/posts/261220-mein-erster-beitrag.md: its datePublished "nächsten Freitag" is not a date.
+Cannot build _content/de/posts/261220-mein-erster-beitrag.md: its date "nächsten Freitag" is not a date.
 Write a date as 2026-11-10, or with its time as 2026-11-10T09:30:00+01:00.
 
 Blyss found 1 problem(s).

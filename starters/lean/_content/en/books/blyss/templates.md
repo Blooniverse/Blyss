@@ -22,9 +22,9 @@ Without `home.html`, `book.html` or `list.html`, Blyss uses `page.html`; without
 Content templates can use these placeholders:
 
 - `{{title}}` and `{{description}}`: the title and the description of the page.
-- `{{slogan}}`: its `slogan`, or its description if it has none; `home.html` shows it below the title.
-- `{{dateBlock}}`: its `datePublished`, if it has one, and its `dateModified` after it, unless they are the same, as in `2026-11-10 (updated 2026-11-12)`, or alone without a `datePublished`, as in `Updated 2026-11-12`; the label `updated` names it.
-- `{{author}}`: the authors of a post, if it names them in `author`, as `<p class="author">`; the starter's stylesheet puts them beside the date.
+- `{{subtitle}}`: its `subtitle`, or its description if it has none; `home.html` shows it below the title.
+- `{{dateBlock}}`: its `date`, if it has one, and its `dateModified` after it, unless they are the same, as in `2026-11-10 (updated 2026-11-12)`, or alone without a `date`, as in `Updated 2026-11-12`; the label `updated` names it.
+- `{{author}}`: the authors of a post, if it names them in `authors`, as `<p class="author">`; the starter's stylesheet puts them beside the date.
 - `{{tags}}`: the tags of a post.
 - `{{content}}`: its text; in `list.html`, the list that Blyss generates.
 - `{{basePath}}`: the path of a website [below a path](/en/books/blyss/deployment/#below-a-path), and empty otherwise.

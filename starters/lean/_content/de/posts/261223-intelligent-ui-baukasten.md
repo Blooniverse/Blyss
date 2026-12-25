@@ -1,8 +1,8 @@
 ---
 title: "Intelligent UI: Ein Baukasten für das Web"
 description: Was die Bausteine von Chatgpt für Blyss anregen und wie sie das Gestalten und Lesen von Seiten erleichtern könnten.
-datePublished: 2026-12-23
-author: Blyss SSG
+date: 2026-12-23
+authors: Blyss SSG
 translationKey: 261223-intelligent-ui-building-blocks
 tags: [Blyss, KI, Markdown]
 ---

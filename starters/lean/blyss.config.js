@@ -340,7 +340,7 @@ export default {
 
   // 12. Feeds: the RSS feeds that the build writes for each language: /<language>/feed.xml of its posts, and one of
   // the docs of each book, feed.xml at the URL of its start page, such as /<language>/books/blyss/feed.xml. Each item
-  // has the title, the URL, the description and the datePublished (or dateModified) of its page, and the tags of a post;
+  // has the title, the URL, the description and the date (or dateModified) of its page, and the tags of a post;
   // undated items follow the dated ones.
   // Pages are in no feed. {{feedLinks}} in templates/document.html links each page to the feed of the posts, and a doc
   // to that of its book as well.

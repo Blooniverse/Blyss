@@ -4,6 +4,13 @@
 
 ### Breaking changes
 
+- **Front matter as in Myst**: `date` replaces `datePublished`, `subtitle`
+  replaces `slogan`, with `{{subtitle}}` in the templates, and `tags` are
+  always a list, as in `tags: [Blyss, Markdown]`. To update a website,
+  rename the fields in `_content/` and the placeholder in
+  `templates/home.html`; JSON-LD keeps `datePublished`. The build and
+  `blyss check` warn of each field that Blyss does not know, such as an old
+  one.
 - **Package name**: Blyss is `blyss-ssg` on npm, and
   `npx blyss-ssg init my-site` creates a website; its command stays
   `blyss`. To update a website, run `npm uninstall @blooniverse/blyss` in
@@ -47,7 +54,7 @@
   `{ translationKey: "blyss:books", label: "book" }` of `mainNavigation` is
   a dropdown of the books of a language, or a link with one book.
   `blyss new doc --book <name> --slug index "<title>"` starts a book.
-- **Post authors**: `author` in the front matter of a post, one name or a
+- **Post authors**: `authors` in the front matter of a post, one name or a
   list, names who wrote it in its JSON-LD, its RSS feeds and `{{author}}`,
   which the starter shows beside the date, as in
   `2026-12-19 | Ada Lovelace`. To show it, add `{{author}}` to
@@ -55,7 +62,7 @@
   `body[data-kind] article > header p` of `main.css`, in place of
   `article > header p`, and the three rules below it.
 - **Date of a change**: `{{dateBlock}}` shows a `dateModified` that differs
-  from `datePublished` after it, as in `2026-11-10 (updated 2026-11-12)`,
+  from `date` after it, as in `2026-11-10 (updated 2026-11-12)`,
   or alone, as in `Updated 2026-11-12`, with the new label `updated`: add
   it to the labels of each language.
 - **RSS feeds**: the build writes a feed of the posts of each language,
@@ -90,7 +97,7 @@
 - **Links**: a link that leads away from `site.baseUrl` opens in a new tab,
   with `rel=noopener`, also in components and the live demo; a link of
   `mainNavigation` can show an `icon` in place of its text.
-- **Page parts**: a page's `slogan` fills `{{slogan}}`;
+- **Page parts**: a page's `subtitle` fills `{{subtitle}}`;
   `_content/<language>/footer.md` fills `{{footerSections}}`, each `####`
   heading a column: add it to the footer of `templates/document.html`, as
   the starter has it; a dropdown with the class `commands` shows a list of

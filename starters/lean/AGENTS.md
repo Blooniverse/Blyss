@@ -25,7 +25,7 @@ npx blyss check --json                   # check everything, drafts included, wi
 npm run dev                              # serve with drafts on http://localhost:3000, rebuild and reload on each change
 ```
 
-Run `npx blyss check --json` after every change and fix each entry in `errors`; each names its `file` and, for a front matter, its `line`. The `warnings`, which do not stop the build, list missing translations and each `#` heading in a text, whose title is already its heading: change such a heading to `##` or deeper. Create files with `blyss new` rather than by hand: it chooses the file name, the URL and the `translationKey`, and never replaces a file.
+Run `npx blyss check --json` after every change and fix each entry in `errors`; each names its `file` and, for a front matter, its `line`. The `warnings`, which do not stop the build, list missing translations, each field of a front matter that Blyss does not know, such as a misspelt one, and each `#` heading in a text, whose title is already its heading: correct such a field, and change such a heading to `##` or deeper. Create files with `blyss new` rather than by hand: it chooses the file name, the URL and the `translationKey`, and never replaces a file.
 
 ## Front matter
 
@@ -40,11 +40,11 @@ Each file starts with a front matter between two lines of `---`. Blyss reads a s
 | --- | --- | --- |
 | `title` | all | The heading of the page. Do not repeat it as `# Heading` in the text. |
 | `description` | all | One sentence for search engines, link previews and the RSS feeds; on a post, also its teaser in the archive and on the tag pages. |
-| `slogan` | home pages mostly | A short line that `home.html` shows below the title in place of the description. |
+| `subtitle` | home pages mostly | A short line that `home.html` shows below the title in place of the description. |
 | `translationKey` | all | The same key in every language links the translations. Unique per language. |
-| `datePublished`, `dateModified` | posts mostly | `2026-11-26` or `2026-11-26T09:30:00+01:00` |
-| `tags` | posts | `[Tag one, Tag two]` |
-| `author` | posts | `Ada Lovelace` or `[Ada Lovelace, Grace Hopper]`. Without it, the publisher wrote the post. |
+| `date`, `dateModified` | posts mostly | `2026-11-26` or `2026-11-26T09:30:00+01:00` |
+| `tags` | posts | `[Tag one, Tag two]`, always a list |
+| `authors` | posts | `Ada Lovelace` or `[Ada Lovelace, Grace Hopper]`. Without it, the publisher wrote the post. |
 | `order` | docs | A number that places the doc in the navigation. |
 | `slug` | all | Only for a URL other than the file name: lower-case letters, digits, hyphens. |
 | `draft` | all | `true` keeps the page out of the build. Only `true` or `false`. |
