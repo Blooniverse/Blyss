@@ -11,6 +11,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { readRenderer } from "../src/build/browser.js";
 import { parseFrontMatter } from "../src/build/front-matter.js";
 import { escapeHtml, withExternalLinks } from "../src/build/html.js";
+import { languagesOf } from "../src/build/languages.js";
 import { parseTags } from "../src/build/lists.js";
 import { isSystemFile } from "../src/build/paths.js";
 import { orderBooks } from "../src/build/settings.js";
@@ -3993,6 +3994,9 @@ describe("a website whose output another program writes into", () => {
 });
 
 describe("the experimental reader myst-parser", () => {
+  // The tests that read with myst-parser run only with BLYSS_MARKDOWN=myst, as in the job build-myst, which is not
+  // required: a fault of the experimental reader cannot stop a pull request. The others check the setting itself.
+  const withMyst = { skip: process.env.BLYSS_MARKDOWN !== "myst" && "reads with myst-parser: run with BLYSS_MARKDOWN=myst" };
   let site;
   let config;
   // Each build names its reader itself, whatever BLYSS_MARKDOWN the tests run with.
@@ -4011,19 +4015,19 @@ describe("the experimental reader myst-parser", () => {
     assert.equal(run(["init", site], sandbox).status, 0);
     config = await readFile(join(site, "blyss.config.js"), "utf8");
     assert.equal(config.split('markdown: "marked"').length, 2);
-    // myst-parser decodes an entity, which marked leaves as it is written: so the output tells which of them read.
+    // marked strikes a word between single ~ through, which myst-parser leaves as it is: so the output tells which read.
     const page = join(site, "_content", "en", "pages", "index.md");
-    await writeFile(page, `${await readFile(page, "utf8")}\nReader &copy;\n`);
+    await writeFile(page, `${await readFile(page, "utf8")}\nReader ~text~\n`);
   });
 
-  test('reads the Markdown with markdown: "myst", unless BLYSS_MARKDOWN names marked', async () => {
+  test('reads the Markdown with markdown: "myst", unless BLYSS_MARKDOWN names marked', withMyst, async () => {
     await useSetting("myst");
     let result = build();
     assert.equal(result.status, 0, result.stderr);
-    assert.ok((await home()).includes("Reader ©"));
+    assert.ok((await home()).includes("Reader ~text~"));
     result = build("marked");
     assert.equal(result.status, 0, result.stderr);
-    assert.ok((await home()).includes("Reader &copy;"));
+    assert.ok((await home()).includes("Reader <del>text</del>"));
   });
 
   test("refuses another reader", async () => {
@@ -4035,7 +4039,7 @@ describe("the experimental reader myst-parser", () => {
     }
   });
 
-  test("keeps the reader of each website when the library prepares several at once", async () => {
+  test("keeps the reader of each website when the library prepares several at once", withMyst, async () => {
     const other = join(sandbox, "myst-other");
     await cp(site, other, { recursive: true });
     await useSetting("myst");
@@ -4046,10 +4050,30 @@ describe("the experimental reader myst-parser", () => {
     try {
       const homes = (await Promise.all([site, other].map(directory => prepare(directory)))).map(({ pages }) =>
         pages.find(({ record }) => record.languageKey === "en" && record.sourceFile.endsWith(join("pages", "index.md"))).html);
-      assert.ok(homes[0].includes("Reader ©"));
-      assert.ok(homes[1].includes("Reader &copy;"));
+      assert.ok(homes[0].includes("Reader ~text~"));
+      assert.ok(homes[1].includes("Reader <del>text</del>"));
     } finally {
       if (reader !== undefined) process.env.BLYSS_MARKDOWN = reader;
+    }
+  });
+
+  test("reads Markdown that MyST reads otherwise as marked does", withMyst, async () => {
+    const { readWith, renderDocument } = await import("../src/build/markdown.js");
+    const { readMyst } = await import("../src/build/myst.js");
+    const { languages: { en: { labels } } } = languagesOf(starterConfig);
+    const myst = { ...labels };
+    readWith(readMyst, { en: { labels: myst } });
+    for (const markdown of [
+      "> [!NOTE]\n> Callout\ncontinued\n\n- > [!TIP]\n  > Callout\n  continued\n",
+      "(größe)=\n## Größe\n\n[](#größe) [Ä](https://example.org/ä?a=1&b=2)\n",
+      "~~~{note}\nCode\n~~~\n",
+      "[Link][defined]\n\n```{note}\n[defined]: https://example.org\n```\n",
+      "- \\*literal\n",
+      "&amp;copy; [Link](/a?b=1&amp;copy=2 \"&amp;copy;\") ![&amp;copy; `&amp;`](/image.png)\n",
+      "Q&A; &copy; &#169; [Link](/a?b&c; \"&foo;\") [Link](/a\\&copy;) ![AT&T;](/image.png)\n",
+      "<https://example.org/?a&amp;b> https://example.org/?a&amp;b www.example.org/?a&b\n"
+    ]) {
+      assert.equal(renderDocument(markdown, "test.md", myst), renderDocument(markdown, "test.md", { ...labels }), markdown);
     }
   });
 

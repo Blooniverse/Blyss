@@ -84,9 +84,8 @@ npm install --save-exact markdown-it-dollarmath@0.5.0 myst-parser@1.8.1
 
 Ein Build ohne sie nennt diesen Befehl. `BLYSS_MARKDOWN=myst npx blyss build` probiert die Option aus, ohne die Datei zu ändern, und `BLYSS_MARKDOWN=marked` setzt sie außer Kraft.
 
-Blyss behält seine Direktiven, Rollen, Fußnoten und Komponenten, sodass die Seiten gleich aussehen, mit drei Ausnahmen:
+Blyss behält seine Direktiven, Rollen, Fußnoten und Komponenten, sodass die Seiten gleich aussehen, mit zwei Ausnahmen:
 
-- Eine Entität wie `&copy;` wird zu ihrem Zeichen, ©.
 - Nur `~~Text~~` streicht Text durch, nicht `~Text~`.
 - Außerhalb des Texts einer Seite, eines Beitrags oder eines Dokuments, die allein Fußnoten haben, ist eine eingerückte Zeile unter `[^name]: …` Code.
 

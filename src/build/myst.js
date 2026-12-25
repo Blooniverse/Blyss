@@ -2,6 +2,7 @@ import { dollarmathPlugin } from "markdown-it-dollarmath";
 import { createTokenizer, tokensToMyst } from "myst-parser";
 import { BlyssError } from "../errors.js";
 import { alert, alertOf, directiveFence, handlers, partsOf } from "./directives.js";
+import { escapeHtml } from "./html.js";
 
 // An experimental reader (see issue #159): myst-parser (https://mystmd.org) reads the Markdown of a website in place of
 // marked, and its tree, MyST's flavour of mdast, becomes the tokens that marked would have read, so that the rest of
@@ -19,6 +20,37 @@ function tokenizerOf(document) {
     extensions: { smartquotes: false, deflist: false, citations: false, frontmatter: false, strikethrough: true, footnotes: document, math: false }
   });
   tokenizer.disable(["myst_line_comment", "myst_block_break"]);
+  // A label is what (label)= holds, as in Blyss (see target in directives.js), such as größe; MyST takes only ASCII.
+  const { alt: targets } = tokenizer.block.ruler.__rules__.find(rule => rule.name === "myst_target");
+  tokenizer.block.ruler.at("myst_target", (state, start, end, silent) => {
+    const match = state.sCount[start] - state.blkIndent < 4 &&
+      /^\(([^()\s]+)\)=[ \t]*$/.exec(state.src.slice(state.bMarks[start] + state.tShift[start], state.eMarks[start]));
+    if (!match) return false;
+    if (silent) return true;
+    state.line = start + 1;
+    const token = state.push("myst_target", "", 0);
+    token.content = match[1];
+    token.map = [start, state.line];
+    return true;
+  }, { alt: targets });
+  // A destination stays as it is written, as in marked, whose renderer encodes it: Blyss finds the label of #größe.
+  // As in marked, a destination and a title lose the \ of an escaped character, but keep an entity as it is written.
+  tokenizer.normalizeLink = url => url;
+  const unescaped = written => written.replace(/\\([!-\/:-@[-`{-~])/g, "$1");
+  const { parseLinkDestination, parseLinkTitle } = tokenizer.helpers;
+  tokenizer.helpers = {
+    ...tokenizer.helpers,
+    parseLinkDestination(source, start, max) {
+      const result = parseLinkDestination(source, start, max);
+      if (result.ok) result.str = unescaped(source.slice(start, result.pos).replace(/^<([\s\S]*)>$/, "$1"));
+      return result;
+    },
+    parseLinkTitle(source, start, max) {
+      const result = parseLinkTitle(source, start, max);
+      if (result.ok) result.str = unescaped(source.slice(start + 1, result.pos - 1));
+      return result;
+    }
+  };
   tokenizer.use(dollarmathPlugin, { allow_space: false, allow_digits: true, double_inline: true, allow_labels: true });
   // dollarmath also refuses a digit before the first $, and runs over code spans: as in Blyss, a formula ends before
   // a code span, whose ` it cannot contain, and no digit follows its second $.
@@ -59,22 +91,37 @@ function tokenizerOf(document) {
     colons(state, start, end, silent), { alt });
   // A fence that names one of Blyss's directives keeps what it holds, whose options and body Blyss reads as with
   // marked (see directiveOf); one of backticks with another name stays code, such as ```{{componentSlider}}. MyST
-  // would read either as a directive of its own.
+  // would read either as a directive of its own. A fence of tildes is always code, as in marked.
   tokenizer.core.ruler.before("fence_to_directive", "blyss_fences", state => {
     for (const token of state.tokens) {
       const [, name, argument] = /^[ \t]*\{[ \t]*([^}]*?)[ \t]*\}(.*)$/.exec(token.info) ?? [];
       if (token.type !== "fence" || name === undefined) continue;
-      token.type = Object.hasOwn(handlers, name) ? "blyss_directive" : "blyss_fence";
+      token.type = Object.hasOwn(handlers, name) && token.markup[0] !== "~" ? "blyss_directive" : "blyss_fence";
       token.meta = { name, argument: argument.trim() };
     }
   });
   // An escaped character stays a token of its own, as in marked, so that \{number} is no {number} (see fill in
-  // directives.js).
-  tokenizer.core.ruler.before("text_join", "blyss_escapes", state => {
-    for (const block of state.tokens) {
-      for (const token of block.children ?? []) if (token.type === "text_special" && token.info === "escape") token.type = "blyss_escape";
+  // directives.js). As in marked, an entity with a name, such as &copy;, stays as it is written, which the browser
+  // reads, and one with a number, such as &#169;, is read; a link of a URL keeps each & as it is written. An entity
+  // with a name joins the words around it before linkify-it looks for URLs in them.
+  const special = tokens => {
+    if (!tokens) return;
+    for (const [at, token] of tokens.entries()) {
+      if (token.type === "text_special" && token.info === "escape") token.type = "blyss_escape";
+      else if (token.type === "text_special" && token.info === "entity" && !token.markup.startsWith("&#")) {
+        Object.assign(token, { type: "text", content: token.markup });
+      } else if (token.type === "link_open" && token.markup === "autolink") written(token, tokens[at + 1]);
+      special(token.children);
     }
-  });
+    for (let at = tokens.length - 1; at > 0; at--) {
+      if (tokens[at].type === "text" && tokens[at - 1].type === "text") tokens[at - 1].content += tokens.splice(at, 1)[0].content;
+    }
+  };
+  const written = (link, words) => {
+    link.attrSet("href", link.attrGet("href").replaceAll("&", "&amp;"));
+    words.content = words.content.replaceAll("&", "&amp;");
+  };
+  tokenizer.core.ruler.before("linkify", "blyss_escapes", state => special(state.tokens));
   // Links of bare URLs as GitHub has them, as in marked: with a scheme, such as https://, or www., and addresses of
   // e-mail. linkify-it also links a bare domain, such as example.org, which stays text.
   tokenizer.core.ruler.after("linkify", "blyss_linkify", state => {
@@ -86,6 +133,7 @@ function tokenizerOf(document) {
         const [token, words] = block.children.slice(at, at + 2);
         const bare = token.type === "link_open" && token.markup === "linkify" && !token.attrGet("href").startsWith("mailto:") &&
           !/^(?:[a-z][a-z\d+.-]*:|www\.)/i.test(words.content);
+        if (token.type === "link_open" && token.markup === "linkify" && !bare) written(token, words);
         kept.push(bare ? words : token);
         if (bare) at += 2;
       }
@@ -117,8 +165,10 @@ const mdast = {
   listItemParagraphs: false
 };
 
+// The description of an image, as marked has it: a formula and a footnote as they are written, and code escaped.
 const altOf = tokens => tokens.map(token => (token.type === "math_inline" ? `$${token.content}$`
-  : token.type === "math_inline_double" ? `$$${token.content}$$` : token.type === "footnote_ref" ? `[^${token.meta.label}]` : token.children ? altOf(token.children) : token.content)).join("");
+  : token.type === "math_inline_double" ? `$$${token.content}$$` : token.type === "footnote_ref" ? `[^${token.meta.label}]`
+  : token.type === "code_inline" ? escapeHtml(token.content) : token.children ? altOf(token.children) : token.content)).join("");
 
 // The tree of a text, and its lines, from which a token takes its raw text: MyST's positions count lines only. env is
 // markdown-it's, shared by the texts of a text's directives and callouts, which then know its definitions of links,
@@ -160,22 +210,25 @@ function quotationOf(node, text) {
   const indent = lines[0]?.indexOf(">") ?? -1;
   const quoted = lines.map((line, at) => (at ? line.replace(new RegExp(`^[ \\t]{0,${Math.max(indent, 0)}}`), "") : line.slice(indent))).join("\n");
   const match = indent >= 0 && alert.exec(quoted);
-  if (match) return alertOf(match, text.reading.labels, lexerOf(text));
+  // The lines after a callout's, which MyST adds to it as they continue its last, are read after it, as in marked.
+  if (match) return [alertOf(match, text.reading.labels, lexerOf(text)), ...lexerOf(text).blockTokens(quoted.slice(match[0].length))];
   // Its blocks read its lines without their >, and none after it, as marked reads them.
   const start = node.position?.start.line ?? 1;
   const end = node.position?.end.line ?? text.lines.length;
   const inner = text.lines.slice(0, end).map((line, at) => (at < start - 1 ? line : line.replace(/^[ \t]*>[ \t]?/, "")));
-  return { type: "blockquote", raw: quoted, text: quoted, tokens: blocksOf(node.children, { ...text, lines: inner }) };
+  return [{ type: "blockquote", raw: quoted, text: quoted, tokens: blocksOf(node.children, { ...text, lines: inner }) }];
 }
 
 const phrasing = new Set(["text", "emphasis", "strong", "delete", "link", "image", "break", "inlineCode", "inlineMath", "mystRole",
-  "footnoteReference", "html", "inlineDisplayMath"]);
+  "footnoteReference", "html", "inlineDisplayMath", "blyssEscape"]);
 
 function listOf(node, text) {
   const loose = node.children.some(item => item.children.some(child => child.type === "paragraph")) ||
     node.children.some(item => item.children.length > 1 && item.children.every(child => !phrasing.has(child.type)));
   const items = node.children.map(item => {
     const tokens = blocksOf(item.children, text, true);
+    // In an item of a tight list, marked reads a text where it would read a paragraph, such as after a callout.
+    if (!loose) for (const token of tokens) if (token.type === "paragraph") token.type = "text";
     if (typeof item.checked === "boolean") tokens.unshift({ type: "checkbox", raw: item.checked ? "[x] " : "[ ] ", checked: item.checked });
     return { type: "list_item", raw: sourceOf(item, text), task: typeof item.checked === "boolean", checked: item.checked, loose, text: plainOf(item.children), tokens };
   });
@@ -251,7 +304,7 @@ function blockOf(node, text) {
     }
     case "heading": return [headingOf(node, text)];
     case "thematicBreak": return [{ type: "hr", raw: sourceOf(node, text) }];
-    case "blockquote": return [quotationOf(node, text)];
+    case "blockquote": return quotationOf(node, text);
     case "list": return [listOf(node, text)];
     case "code": return [{ type: "code", raw: sourceOf(node, text), lang: node.lang ?? "", text: node.value }];
     case "html": return [htmlOf(node, text)];
@@ -319,7 +372,17 @@ function inlineOf(nodes, text) {
 
 // The tokens of a Markdown text, as marked would give them. reading holds its file, the labels of its language and
 // whether it is the text of a page, of a post or of a doc (see markdown.js).
-export function readMyst(markdown, reading, env = {}) {
-  const text = parse(markdown, { ...reading }, env);
-  return blocksOf(text.tree.children, text);
+// A text's directives and callouts are read after its own words, whose links then miss the definitions in them,
+// which marked knows: a text that has such definitions is read again, with them.
+export function readMyst(markdown, reading, env) {
+  const definitions = shared => Object.keys(shared.references ?? {}).length;
+  const read = shared => {
+    const text = parse(markdown, { ...reading }, shared);
+    const known = definitions(shared);
+    return { tokens: blocksOf(text.tree.children, text), added: definitions(shared) > known };
+  };
+  if (env) return read(env).tokens;
+  const shared = {};
+  const { tokens, added } = read(shared);
+  return added ? read(shared).tokens : tokens;
 }
