@@ -44,6 +44,17 @@ scripts/local-testing-package.sh [path/to/website]   # pack Blyss, then build we
 - Trust the authors: their HTML passes through unsanitised. Code that reads it handles valid HTML and common mistakes; HTML malformed on purpose is out of scope.
 - Treat `public/` as disposable generated output.
 
+### Alignment with Myst
+
+Blyss follows [Myst](https://mystmd.org/) and [Jupyter Book 2](https://jupyterbook.org/), which builds on it, so that authors can carry their texts and knowledge from one to the other:
+
+- Before you design syntax, a directive, a role, an option, a front-matter field or an extension point, read how the two do it: the [guide of Myst](https://mystmd.org/guide), its [Javascript plugins](https://mystmd.org/guide/javascript-plugins) and [widgets](https://mystmd.org/guide/widgets), the [plugins of Jupyter Book](https://jupyterbook.org/stable/plugins), the [packages of mystmd](https://github.com/jupyter-book/mystmd/tree/main/packages) and the community's [myst-plugins](https://github.com/myst-contrib/myst-plugins). Where the docs and the source differ, the source counts.
+- Take their names, options and behaviour. Give Blyss a form of its own only where they have none, or where a limit below rules theirs out.
+- Move existing syntax of Blyss that differs to theirs, even if that breaks websites: one subject per pull request, never as a side effect of another change, with the starter, its docs and the tests. Its entry under `### Breaking changes` gives the steps to update.
+- Keep to these limits: Myst is a source of ideas and syntax, not a dependency, and the other principles here take precedence, such as those on a small engine, dependencies, languages, URLs and static output. Skip what serves only notebooks, kernels or print, unless the maintainer asks for it.
+- Warn of an option that Myst knows but Blyss does not use, and stop the build at an unknown one.
+- Document each deliberate difference from Myst with its reason, in the starter's book where authors meet it.
+
 ### Languages
 
 - Preserve English and German language support.
