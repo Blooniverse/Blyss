@@ -22,7 +22,7 @@ const displayed = /\$\$((?:\\[\s\S]|[^\\$]|\$(?!\$))+?)\$\$/.source;
 const withinText = /\$(?![\s$])((?:\\[\s\S]|[^\\$`])+?)(?<!\s)\$(?!\d)/.source;
 const role = /\{[ \t]*math[ \t]*\}(?<run>`+)(?!`)(?<role>[\s\S]+?)(?<!`)\k<run>(?!`)/.source;
 const onOwnLines = ` {0,3}${displayed}[ \\t]*(?:\\(([^()\\s]+)\\)[ \\t]*)?(?:\\n+|$)`;
-const blockMath = new RegExp(`^${onOwnLines}`);
+export const blockMath = new RegExp(`^${onOwnLines}`);
 const inlineMath = new RegExp(`^(?:${displayed}|${withinText}|${role})`);
 const anyMath = new RegExp(`${displayed}|${withinText}`, "g");
 

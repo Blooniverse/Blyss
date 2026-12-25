@@ -4075,7 +4075,14 @@ describe("the experimental reader myst-parser", () => {
       "Text $$x$$2 and $x$2\n",
       "![\\&copy; \\*](/image.png)\n",
       "- > > [!NOTE]\n  > > Callout\n",
-      "(defined)=\n## Heading\n\n[See {ref}`missing`](/a) [See {ref}`defined`](/b)\n"
+      "(defined)=\n## Heading\n\n[See {ref}`missing`](/a) [See {ref}`defined`](/b)\n",
+      "(defined)=\n## Heading\n\n<a href=\"/a\">{ref}`missing` {ref}`defined`</a> {ref}`defined`\n",
+      "[{ ref }`missing` {other}`a  b`](/a) { math }`x` ![{ ref }`a<b` {math}`x`](/image.png)\n",
+      "(defined)=\n## Heading\n\n<div><a href=\"/a\">\n\nText</a>, see {ref}`defined`.[^1]\n\n</div>\n\n[^1]: Note\n",
+      "> $$\n> x\n> $$ (formula)\n\n- > $$\n  > x\n  > $$\n\n>\t$$x$$\n",
+      "$$x$$ and $$y$$\n\n$$x$$ and\n$$y$$\n",
+      "Text\n$$\nx\n$$\ntext\n",
+      "![A long\ndescription\\\nof an image](/image.png)\n"
     ]) {
       assert.equal(renderDocument(markdown, "test.md", myst), renderDocument(markdown, "test.md", { ...labels }), markdown);
     }
