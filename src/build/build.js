@@ -12,9 +12,10 @@ import { createListRecords, parseTags, postsKey, tagKey, tagsKey, trailOf } from
 import { readFragments } from "./fragments.js";
 import { readFrontMatter, unquote } from "./front-matter.js";
 import { languagesOf } from "./languages.js";
+import { readWith } from "./markdown.js";
 import { deletedOutputOf, isSystemFile, resolvePaths } from "./paths.js";
 import { renderRecord } from "./render.js";
-import { assertSite, basePathOf, booksOf, isBookName, layoutOf, orderBooks } from "./settings.js";
+import { assertSite, basePathOf, booksOf, isBookName, layoutOf, orderBooks, refuse } from "./settings.js";
 import { arrangeRegions } from "./regions.js";
 import { renderSitemap } from "./sitemap.js";
 import { arrangeBooks } from "./book.js";
@@ -245,6 +246,25 @@ function assertUniqueTranslations(projectDir, records) {
   }
 }
 
+// What reads the Markdown of the website: marked, unless markdown in blyss.config.js, or BLYSS_MARKDOWN, which a try
+// sets without changing the file, names myst-parser, an experimental reader (see myst.js). Its packages are optional
+// peer dependencies of Blyss, which a website installs itself.
+async function readerOf(config) {
+  const [setting, value] = process.env.BLYSS_MARKDOWN ? ["BLYSS_MARKDOWN", process.env.BLYSS_MARKDOWN] : ["markdown", config.markdown ?? "marked"];
+  if (value === "marked") return undefined;
+  if (value !== "myst") throw refuse(setting, value, '"marked", the default, or "myst", which reads with myst-parser');
+  try {
+    return (await import("./myst.js")).readMyst;
+  } catch (error) {
+    const { peerDependencies } = JSON.parse(await readFile(new URL("../../package.json", import.meta.url), "utf8"));
+    const missing = error?.code === "ERR_MODULE_NOT_FOUND" && Object.keys(peerDependencies).find(name => error.message.includes(`'${name}'`));
+    if (!missing) throw error;
+    const packages = Object.entries(peerDependencies).map(([name, version]) => `${name}@${version}`).join(" ");
+    throw new BlyssError(`Cannot read Markdown with myst-parser: ${missing} is not installed.\nInstall its packages in the website with:\n` +
+      `  npm install --save-exact ${packages}`, { cause: error });
+  }
+}
+
 // Reads, checks and renders the website without writing anything: what blyss build writes and blyss check checks.
 // With drafts, it includes the pages, posts and docs that draft: true leaves out of every other build. The errors
 // of the files are gathered (see eachChecked), those of the files of the content first: a page of a faulty website
@@ -254,8 +274,10 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   takeIgnoredOptions();
   const loaded = await loadConfig(projectDir, configPath);
   assertSite(loaded);
+  const reader = await readerOf(loaded);
   // The whole build uses the checked languages, which have every label and a default language, and the books in order.
   const config = { ...loaded, site: { ...loaded.site, ...languagesOf(loaded) }, books: booksOf(loaded) };
+  readWith(reader, config.site.languages);
   const { componentsDirectory, contentDirectory, publicDirectory, staticDirectory, templatesDirectory } = resolvePaths(projectDir, config);
   const locate = createLocator(config, publicDirectory);
   const layout = layoutOf(config);

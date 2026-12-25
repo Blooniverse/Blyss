@@ -4,7 +4,3 @@
 export { default as hljs } from "highlight.js";
 export { Marked } from "marked";
 export { default as temml } from "temml";
-
-// A spike (see issue #159): with BLYSS_MARKDOWN=myst, myst-parser reads the Markdown in place of marked (see myst.js).
-// The browser's module of this name lacks it, so that marked reads there.
-export const readMyst = process.env.BLYSS_MARKDOWN === "myst" ? (await import("./myst.js")).readMyst : undefined;

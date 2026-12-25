@@ -3992,6 +3992,88 @@ describe("a website whose output another program writes into", () => {
   });
 });
 
+describe("the experimental reader myst-parser", () => {
+  let site;
+  let config;
+  // Each build names its reader itself, whatever BLYSS_MARKDOWN the tests run with.
+  const build = (reader, options = []) => {
+    const env = { ...process.env };
+    delete env.BLYSS_MARKDOWN;
+    if (reader) env.BLYSS_MARKDOWN = reader;
+    return spawnSync(process.execPath, [...options, cli, "build"], { cwd: site, encoding: "utf8", env });
+  };
+  const useSetting = value =>
+    writeFile(join(site, "blyss.config.js"), config.replace('markdown: "marked"', `markdown: ${JSON.stringify(value)}`));
+  const home = () => readFile(join(site, "public", "en", "index.html"), "utf8");
+
+  before(async () => {
+    site = join(sandbox, "myst");
+    assert.equal(run(["init", site], sandbox).status, 0);
+    config = await readFile(join(site, "blyss.config.js"), "utf8");
+    assert.equal(config.split('markdown: "marked"').length, 2);
+    // myst-parser decodes an entity, which marked leaves as it is written: so the output tells which of them read.
+    const page = join(site, "_content", "en", "pages", "index.md");
+    await writeFile(page, `${await readFile(page, "utf8")}\nReader &copy;\n`);
+  });
+
+  test('reads the Markdown with markdown: "myst", unless BLYSS_MARKDOWN names marked', async () => {
+    await useSetting("myst");
+    let result = build();
+    assert.equal(result.status, 0, result.stderr);
+    assert.ok((await home()).includes("Reader ©"));
+    result = build("marked");
+    assert.equal(result.status, 0, result.stderr);
+    assert.ok((await home()).includes("Reader &copy;"));
+  });
+
+  test("refuses another reader", async () => {
+    await useSetting("pandoc");
+    for (const [reader, setting, value] of [[undefined, "markdown", "pandoc"], ["Myst", "BLYSS_MARKDOWN", "Myst"]]) {
+      const result = build(reader);
+      assert.equal(result.status, 1);
+      assert.equal(result.stderr, `Cannot use ${setting} "${value}": it must be "marked", the default, or "myst", which reads with myst-parser.\n`);
+    }
+  });
+
+  test("keeps the reader of each website when the library prepares several at once", async () => {
+    const other = join(sandbox, "myst-other");
+    await cp(site, other, { recursive: true });
+    await useSetting("myst");
+    await writeFile(join(other, "blyss.config.js"), config);
+    const { prepare } = await import(blyss.name);
+    const reader = process.env.BLYSS_MARKDOWN;
+    delete process.env.BLYSS_MARKDOWN;
+    try {
+      const homes = (await Promise.all([site, other].map(directory => prepare(directory)))).map(({ pages }) =>
+        pages.find(({ record }) => record.languageKey === "en" && record.sourceFile.endsWith(join("pages", "index.md"))).html);
+      assert.ok(homes[0].includes("Reader ©"));
+      assert.ok(homes[1].includes("Reader &copy;"));
+    } finally {
+      if (reader !== undefined) process.env.BLYSS_MARKDOWN = reader;
+    }
+  });
+
+  test("tells how to install the packages of myst-parser if a website lacks them", async () => {
+    await useSetting("myst");
+    const { peerDependencies } = blyss;
+    const packages = Object.entries(peerDependencies).map(([name, version]) => `${name}@${version}`).join(" ");
+    for (const name of Object.keys(peerDependencies)) {
+      // Node.js cannot find the package, as in a website that has not installed it.
+      const hide = `import { registerHooks } from "node:module";
+registerHooks({ resolve(specifier, context, next) {
+  if (specifier === ${JSON.stringify(name)}) {
+    throw Object.assign(new Error(\`Cannot find package '\${specifier}' imported from \${context.parentURL}\`), { code: "ERR_MODULE_NOT_FOUND" });
+  }
+  return next(specifier, context);
+} });`;
+      const result = build(undefined, ["--import", `data:text/javascript,${encodeURIComponent(hide)}`]);
+      assert.equal(result.status, 1, name);
+      assert.equal(result.stderr, `Cannot read Markdown with myst-parser: ${name} is not installed.\n` +
+        `Install its packages in the website with:\n  npm install --save-exact ${packages}\n`, name);
+    }
+  });
+});
+
 describe("missing configuration", () => {
   test("build and serve fail with an actionable message", async () => {
     const site = await emptyDirectory("unconfigured");

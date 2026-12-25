@@ -3,10 +3,11 @@ import { createTokenizer, tokensToMyst } from "myst-parser";
 import { BlyssError } from "../errors.js";
 import { alert, alertOf, directiveFence, handlers, partsOf } from "./directives.js";
 
-// A spike (see issue #159): myst-parser (https://mystmd.org) reads the Markdown of a website in place of marked, and
-// its tree, MyST's flavour of mdast, becomes the tokens that marked would have read, so that the rest of Blyss, its
-// directives, components and renderers, stays as it is. BLYSS_MARKDOWN=myst switches it on (see libraries.js). Only
-// Node.js loads this module.
+// An experimental reader (see issue #159): myst-parser (https://mystmd.org) reads the Markdown of a website in place of
+// marked, and its tree, MyST's flavour of mdast, becomes the tokens that marked would have read, so that the rest of
+// Blyss, its directives, components and renderers, stays as it is. markdown: "myst" in blyss.config.js, or
+// BLYSS_MARKDOWN=myst, switches it on (see readerOf in build.js); a website installs its packages, which are optional
+// peer dependencies of Blyss. Only Node.js loads this module: the browser keeps marked.
 
 // Blyss reads less than MyST does, so that a text reads as it does with marked: no typographic quotes, definition
 // lists, citations, front matter, % comments or +++ breaks, and footnotes only in the text of a page, a post or a doc.
