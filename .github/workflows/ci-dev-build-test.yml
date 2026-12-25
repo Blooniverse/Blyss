@@ -42,8 +42,9 @@ jobs:
     - run: npm run build --if-present
     - run: npm run test
 
-  # The spike of issue #159: the same tests with myst-parser as the reader of the Markdown, and the starter built
-  # with each reader, whose output must be the same.
+  # The same tests with the experimental myst-parser as the reader of the Markdown (see src/build/myst.js), and the
+  # starter built with each reader, whose output must be the same. Not a required check: a fault of the experimental
+  # reader blocks no merge.
   build-myst:
     runs-on: ubuntu-latest
 
@@ -62,5 +63,5 @@ jobs:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
     - run: npm ci
-    - run: scripts/myst-spike/compare.sh
+    - run: scripts/compare-markdown.sh
     - run: npm run test

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# The spike of issue #159: builds a website with each reader of its Markdown, marked and myst-parser, times both
-# builds and compares their output, leaving out the copies of the libraries for the browser, which differ anyway.
+# Builds a website with each reader of its Markdown, marked and the experimental myst-parser (see src/build/myst.js),
+# times both builds and compares their output, leaving out the copies of the libraries for the browser, which differ anyway.
 # Its argument is the directory of the website, by default the root of this repository, which builds the starter;
 # that website keeps the output of the build with marked.
 set -euo pipefail
-blyss=$(cd "$(dirname "$0")/../.." && pwd)/bin/blyss.js
-cd "${1:-$(dirname "$0")/../..}"
+blyss=$(cd "$(dirname "$0")/.." && pwd)/bin/blyss.js
+cd "${1:-$(dirname "$0")/..}"
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 public=$(node --input-type=module -e "
