@@ -52,8 +52,8 @@ function warningsOf(projectDir, content, languages, books) {
 }
 
 // The # headings of the text of a page, a post or a doc: its title is its heading, the only <h1> of the page.
-function topHeadingsOf(record, file) {
-  const { tokens } = lexDocument(record.markdown, file, record.languageConfig.labels);
+function topHeadingsOf(record, file, names) {
+  const { tokens } = lexDocument(record.markdown, file, record.languageConfig.labels, names);
   return headingsOf(tokens).filter(({ depth }) => depth === 1).map(({ text }) => ({ file,
     message: `Its heading "# ${text}" is a second # heading beside its title, which the templates ` +
       "show as the heading of the page: write it as ## or deeper, or make it the title in the front matter." }));
@@ -71,9 +71,9 @@ export async function check(projectDir, configPath = "./blyss.config.js") {
     const errors = (error.errors ?? [error]).map(locate);
     return { ok: false, errors, warnings: [], pages: 0, drafts: [], translations: [] };
   }
-  const { config, content, records, ignored } = prepared;
+  const { config, content, records, ignored, components } = prepared;
   const { warnings, translations } = warningsOf(projectDir, content, config.site.languages, config.books);
-  for (const record of content) warnings.push(...topHeadingsOf(record, relative(projectDir, record.sourceFile)));
+  for (const record of content) warnings.push(...topHeadingsOf(record, relative(projectDir, record.sourceFile), components.names));
   warnings.push(...ignored);
   const drafts = content.filter(record => record.draft).map(record => relative(projectDir, record.sourceFile));
   return { ok: true, errors: [], warnings, pages: records.length, drafts, translations };

@@ -11,7 +11,7 @@ Show your videos one after another in one simple player: it plays files from you
 
 A day at the lake in two clips. The first one has subtitles: switch them on in the settings menu, which the button with the gear opens.
 
-```{{componentVideoPlayer}}
+```{componentVideoPlayer}
 ---
 title: From dawn to dusk
 ---
@@ -27,7 +27,7 @@ The video on Youtube plays only once you agree to load Youtube's player: until t
 
 With `mode: modal`, the player waits behind a button with the first poster and opens in an overlay, here 40rem wide with a screen 18rem high and with full controls:
 
-```{{componentVideoPlayer}}
+```{componentVideoPlayer}
 ---
 title: The lake in an overlay
 mode: modal
@@ -43,7 +43,7 @@ controls: full
 ## The code
 
 ````markdown
-```{{componentVideoPlayer}}
+```{componentVideoPlayer}
 ---
 title: From dawn to dusk
 ---
@@ -57,7 +57,7 @@ title: From dawn to dusk
 And the player in the overlay:
 
 ````markdown
-```{{componentVideoPlayer}}
+```{componentVideoPlayer}
 ---
 title: The lake in an overlay
 mode: modal

@@ -5,9 +5,13 @@ import { lexMarkdown, renderTokens } from "./markdown.js";
 const onlyComments = /^\s*(?:<!--(?:(?!-->)[\s\S])*-->\s*)+$/;
 
 // Whitespace, link reference definitions and comments, which may precede the first section of a fragment, and which
-// alone leave a region without content.
-export const isBlank = token =>
-  token.type === "space" || token.type === "def" || (token.type === "html" && onlyComments.test(token.raw));
+// alone leave a region without content. So do a component that shows nothing, once its html is known, such as
+// {recentPosts} in a language without posts, and a grid or a card that holds nothing else.
+export const isBlank = token => {
+  if (token.type === "html") return onlyComments.test(token.raw);
+  if (token.type === "component") return token.html !== undefined && (!token.html.trim() || onlyComments.test(token.html));
+  return ["space", "def"].includes(token.type) || (["grid", "gridItem", "card"].includes(token.type) && token.tokens.every(isBlank));
+};
 
 // Each ### heading starts a text, which runs up to the next one and is never shortened; what stands before the first
 // one belongs to none. Returns the rendered texts.

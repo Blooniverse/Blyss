@@ -1,9 +1,11 @@
 import { BlyssError } from "../errors.js";
+import { isDirective, recentPosts } from "./directives.js";
 import { renderFeedLinks } from "./feeds.js";
 import { escapeHtml } from "./html.js";
 import { createJsonLd, renderJsonLd } from "./json-ld.js";
 import { lexDocument, renderInlineTokens, renderTokens } from "./markdown.js";
 import { renderMainNavigation } from "./navigation.js";
+import { isBlank } from "./texts.js";
 import { renderAlternateLinks, renderLanguageSwitcher } from "./translations.js";
 
 export { escapeHtml };
@@ -37,7 +39,17 @@ export function newestFirst(posts) {
   return [...posts].sort((left, right) => compare(date(right), date(left)) || compare(left.url, right.url));
 }
 
+// The list of the newest posts of each language. A fragment can show it on every page, so it is made once for the posts
+// of a build, which records holds.
+const recentLists = new WeakMap();
 export function renderRecentPosts(record, records) {
+  if (!recentLists.has(records)) recentLists.set(records, new Map());
+  const lists = recentLists.get(records);
+  if (!lists.has(record.languageKey)) lists.set(record.languageKey, listRecentPosts(record, records));
+  return lists.get(record.languageKey);
+}
+
+function listRecentPosts(record, records) {
   const posts = newestFirst(records.filter(item => item.type === "post" && item.languageKey === record.languageKey)).slice(0, 3);
 
   if (!posts.length) return "";
@@ -49,6 +61,10 @@ export function renderRecentPosts(record, records) {
 
   return `\n<section aria-label="${escapeHtml(record.languageConfig.labels.recentPosts)}">\n  <h2>${escapeHtml(record.languageConfig.labels.recentPosts)}</h2>\n  <ul>\n${listItems}\n  </ul>\n</section>\n`;
 }
+
+// What the directives of a text show on the page of a record: the components, and the newest posts of its language.
+export const withRecentPosts = (placeholders, record, records) =>
+  ({ ...placeholders, [recentPosts]: () => renderRecentPosts(record, records) });
 
 const idsOf = html => [...html.matchAll(/\sid="([^"{}]+)"/g)].map(match => match[1]);
 
@@ -104,42 +120,87 @@ function renderToc(headings, label) {
   return `<nav aria-label="${escapeHtml(label)}">\n<p>${escapeHtml(label)}</p>\n<ul>\n${list.join("\n")}\n</ul>\n</nav>\n`;
 }
 
-// The component that a block of Markdown shows, if it shows one. A paragraph that consists of {{<name>}} alone shows
-// the component of that name; a fenced code block with {{<name>}} as its language shows it with the text and the
-// settings that the block holds (see components.js). A fenced code block in a language of a component, such as
-// mermaid, shows that component with the code as its text. Returns the name, which may be that of no component, the
-// text of a block and whether it is code. languages names the component that shows the code blocks of a language.
-export function componentOf(token, languages) {
-  const block = token.type === "code" ? token.text : undefined;
-  const language = block === undefined ? "" : token.lang ?? "";
-  const shown = languages.get(language.split(/\s/)[0]);
-  const placeholder = token.type === "paragraph" ? token.text : language;
-  return { name: shown ?? /^{{([a-zA-Z][a-zA-Z0-9]*)}}$/.exec(placeholder.trim())?.[1], block, isCode: Boolean(shown) };
+// A name in braces, also one of MyST, such as prf:theorem, or a misspelt one.
+const braced = "\\p{L}[\\p{L}\\p{N}_:.-]*";
+
+// The blocks of a text that show a component of the website or its newest posts, in the order in which the text shows
+// them, wherever they stand: also in a list, a quotation, a directive or a footnote. texts are the tokens of the text
+// and of its footnotes. Each such block is a token of a directive (see component in directives.js) or a fenced code
+// block in a language of a component, such as mermaid, which becomes one, with the code as its text. A token shows its
+// html, which the caller sets. components are those of the website (see components.js), and file names the text in
+// errors: a card that is a link as a whole would cover the controls of a component in it, and a block with {{<name>}},
+// as it was written before components were directives, would show as text or as code. In the text of a region, given
+// its name, so does one with the name of no component, such as a misspelt one, so that the hero never lacks what it
+// asks for; in any other text it stays as it is written.
+export function componentsIn(texts, file, { names, languages, unknown, former }, region) {
+  const found = [];
+  const stop = reason => { throw new BlyssError(`Cannot build ${file}: ${reason}`); };
+  // block is the code block whose language is written: the fence of the directive has to hold the fences in its text.
+  const assertCurrent = (written, block) => {
+    const [, name] = new RegExp(`^\\{\\{(${braced})\\}\\}$`, "u").exec(written.trim()) ?? [];
+    if (name === undefined) return;
+    if (names.has(name)) {
+      const [, fence = "```"] = /(`{3,}|~{3,})[ \t]*\{\{/.exec(block?.raw ?? "") ?? [];
+      const inner = [...(block?.text ?? "").matchAll(/^[ \t]*(`{3,})/gm)].map(match => match[1].length + 1);
+      const ticks = "`".repeat(Math.max(fence.length, ...inner));
+      stop(`it shows ${name} with {{${name}}}, but a component is a directive now, as in MyST.\n` +
+        `Write ${ticks}{${name}} instead${!block ? `, and ${ticks} on the line below it` : ticks === fence ? "" : `, and ${ticks} at its end`}.`);
+    }
+    if (former(name)) stop(`${former(name)}.`);
+    if (region) stop(`${unknown(name)}.`);
+  };
+  // The name in braces that starts a line of written, after a fence of colons or as the language of a code block.
+  const assertKnown = (written, fence) => {
+    if (!region) return;
+    for (const [, name] of written.matchAll(new RegExp(`^ {0,3}${fence}[ \\t]*\\{[ \\t]*(${braced})[ \\t]*\\}`, "gmu"))) {
+      // Between tildes, a name that Blyss knows is code all the same.
+      if (!isDirective(name, names)) stop(`${unknown(name)}, and {${name}} is no directive of Blyss.`);
+    }
+  };
+  const visit = (tokens, inLink) => {
+    for (const token of tokens) {
+      const shown = token.type === "code" ? languages.get((token.lang ?? "").split(/\s/)[0]) : undefined;
+      if (shown) Object.assign(token, { type: "component", name: shown, own: { metadata: {}, written: {}, markdown: token.text } });
+      if (token.type === "component") {
+        if (inLink) {
+          stop(`its card with a URL holds ${token.name}, but such a card is a link as a whole, which covers what it holds.\n` +
+            "Remove the URL, or move the component out of the card.");
+        }
+        found.push(token);
+      } else if (token.type === "code") {
+        assertCurrent(token.lang ?? "", token);
+        assertKnown(token.lang ?? "", "");
+      } else if (["paragraph", "heading"].includes(token.type) || (token.type === "text" && token.tokens)) {
+        // The text of an item of a list without empty lines is no paragraph. Its words alone count, not its code. A
+        // fence of colons with an unknown name and the --- of its options below it are a heading.
+        const written = token.tokens.map(part => (part.type === "text" ? part.text : part.type === "br" ? "\n" : "\0")).join("");
+        if (token.type !== "heading") assertCurrent(written);
+        assertKnown(written, ":{3,}");
+      } else if (token.type !== "footnote") { // one of the texts, if it is shown
+        for (const part of [token, ...token.items ?? []]) if (part.tokens) visit(part.tokens, inLink || token.linked);
+      }
+    }
+  };
+  for (const tokens of texts) visit(tokens, false);
+  return found;
 }
 
-// A paragraph that consists of {{recentPosts}} alone lists the newest posts of the page's language, and a block
-// that shows a component is replaced by it (see componentOf above). Other code and running text keep a placeholder
-// as it is written; former tells what to write instead of a name that no longer shows a component. takenIds are
-// the ids of the templates, which no label of the text can be. In a doc, the headings are returned too, each with
-// its id or a marker in its place until the whole page is rendered (see markHeadings).
-async function renderBody(record, file, records, components, languages, former, takenIds, isBook) {
+// The HTML of the text of a page, with its components and its newest posts (see componentsIn above): show gives the
+// HTML of one of them for its name and what its directive holds. takenIds are the ids of the templates, which no label
+// of the text can be. In a doc, the headings are returned too, each with its id or a marker in its place until the
+// whole page is rendered (see markHeadings).
+async function renderBody(record, file, components, show, takenIds, isBook) {
   if (record.type === "list") return { html: record.html, headings: [], contributions: [] };
-  const { tokens, ids, contributions } = lexDocument(record.markdown, file, record.languageConfig.labels);
+  const { tokens, texts, ids, contributions } = lexDocument(record.markdown, file, record.languageConfig.labels, components.names);
   for (const id of ids) {
     if (takenIds.has(id)) {
       throw new BlyssError(`Cannot build ${file}: its label "${id}" is the id of an element of its templates, so it needs another name.`);
     }
     takenIds.add(id);
   }
-  for (const [index, token] of tokens.entries()) {
-    const { name, block, isCode } = componentOf(token, languages);
-    if (name === "recentPosts" && token.type === "paragraph") {
-      tokens[index] = { type: "html", block: true, raw: token.raw, text: renderRecentPosts(record, records) };
-    } else if (name && Object.hasOwn(components, name)) {
-      tokens[index] = { type: "html", block: true, raw: token.raw, text: await components[name](block, isCode) };
-    } else if (name && former(name)) {
-      throw new BlyssError(`Cannot build ${file}: ${former(name)}.`);
-    }
+  for (const token of componentsIn(texts, file, components)) {
+    const values = token.own && await components.valuesOf(token.name, record.languageKey, token.own, file);
+    token.html = show[token.name](values);
   }
   const headings = isBook ? markHeadings(tokens) : [];
   return { html: renderTokens(tokens), headings, contributions };
@@ -179,17 +240,15 @@ function renderAuthors(record) {
 }
 
 // file names the record's Markdown file in errors, and templateFile the file of a template, such as
-// templates/document.html for "document"; components holds a function for each component of the website, which
-// renders it in the language of the record, and resolves to it for a block of the record's Markdown; languages
-// names the component that shows the code blocks of a language, and former tells what to write instead of a name
-// that no longer shows a component; regions tells which of the hero and the overlay the page shows (see
+// templates/document.html for "document"; components are those of the website, and placeholders holds a function for each
+// of them, which renders it in the language of the record (see components.js); regions tells which of the hero and the overlay the page shows (see
 // regions.js); book holds the navigation and the pager of a doc (see book.js), and trail the pages that its
 // BreadcrumbList leads through (see json-ld.js); mainNavigation holds the links of the top bar, and bookStarts the
 // start pages of the books of the record's language (see navigation.js); basePath is the path below which the
 // website is hosted, {{basePath}} in every template; feeds are the RSS feeds of the website, which {{feedLinks}} links
 // to (see feeds.js).
 export async function renderRecord({ record, file, templates, templateFile = name => `${name}.html`, translationIndex, site, records = [],
-  layout, fragments = {}, components = {}, languages = new Map(), former = () => "", regions = { of: () => ({}) }, book = {},
+  layout, fragments = {}, components, placeholders = {}, regions = { of: () => ({}) }, book = {},
   trail = [], mainNavigation = [], bookStarts = [], basePath = "", feeds = [] }) {
   const metadata = record.metadata;
   const title = metadata.title || site.name;
@@ -207,13 +266,14 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   const shown = regions.of(kind, record.languageKey);
   const regionTemplates = Object.values(shown).map(region => region?.template ?? "").join("");
   const takenIds = new Set(idsOf(templates.document + innerTemplate + regionTemplates));
-  const body = await renderBody(record, file, records, components, languages, former, takenIds, isBook);
+  const show = withRecentPosts(placeholders, record, records);
+  const body = await renderBody(record, file, components, show, takenIds, isBook);
   const copyTitle = isBook && metadata.title
     ? `# ${String(metadata.title).replaceAll("&", "&amp;").replace(/[\\`*_[\]<>#~@]/g, "\\$&")
       .replace(/\b(https?|ftp):(?=\/\/)/gi, "$1\\:").replace(/\bwww\.(?=\S)/gi, "www\\.")}\n${record.markdown.startsWith("\n") ? "" : "\n"}`
     : "";
   const content = applyTemplate(innerTemplate, {
-    ...components,
+    ...placeholders,
     ...book,
     ...(inner === "book" ? Object.fromEntries(
       ["copyMarkdown", "markdownCopied", "markdownCopyFailed", "markdownCopyUnavailable"]
@@ -231,7 +291,7 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   // The components and the fragments of the language, such as {{footerTitle}}, cannot replace the labels or the
   // placeholders below.
   const values = {
-    ...components,
+    ...placeholders,
     ...fragments,
     ...labelValues(record.languageConfig.labels),
     locale: escapeHtml(record.languageConfig.locale),
@@ -259,17 +319,23 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   // {{hero}} and {{overlay}} show the regions of the page, each rendered by its template, which has the placeholders
   // above, but with {{content}} for the text of the region (see regions.js), whose components count their ids with
   // those of the page. A region that the page lacks is empty. A template without {{content}} would show nothing of
-  // the text: it stops the build, but only after applyTemplate, which names a misspelt {{content}} first.
+  // the text: it stops the build, but only after applyTemplate, which names a misspelt {{content}} first. A region whose
+  // text shows nothing on this page but comments, such as {recentPosts} in a language without posts, is empty as well.
   const regionValues = Object.entries(shown).map(([name, region]) => [name, region ? () => {
+    let blank;
     const html = applyTemplate(region.template, {
       ...values,
-      content: () => renderTokens(region.tokensFor(components))
+      content() {
+        const tokens = region.tokensFor(show);
+        blank = tokens.every(isBlank);
+        return renderTokens(tokens);
+      }
     }, templateFile(name));
     if (!region.template.includes("{{content}}")) {
       throw Object.assign(new BlyssError(`Cannot build with ${templateFile(name)}: it lacks {{content}}, so the ${name} would ` +
         `show nothing of ${region.source}.md.\nAdd {{content}} where the ${name} should show that file.`), { file: templateFile(name) });
     }
-    return html;
+    return blank ? "" : html;
   } : ""]);
   const html = applyTemplate(templates.document, { ...values, ...Object.fromEntries(regionValues) }, templateFile("document"));
   return identifyHeadings(html, body.headings, takenIds);

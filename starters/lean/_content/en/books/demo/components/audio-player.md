@@ -9,7 +9,7 @@ Give your sounds a compact player: a podcast, a piece of music or the sound of a
 
 ## See it
 
-```{{componentAudioPlayer}}
+```{componentAudioPlayer}
 ---
 title: Sounds of the lake
 repeat: all
@@ -24,7 +24,7 @@ With `repeat: all`, the playlist starts again after its last item.
 ## The code
 
 ````markdown
-```{{componentAudioPlayer}}
+```{componentAudioPlayer}
 ---
 title: Sounds of the lake
 repeat: all

@@ -2,7 +2,7 @@
 The hero of the home pages: templates/hero.html shows this file as it stands, in its order. It holds Markdown, as a
 page does: text, directives such as the {grid} of {card}s below, and components.
 
-A fenced code block shows the component that its first line names:
+A block, a directive too, shows the component that its first line names:
 - Its settings are the lines between its two ---, which blyss.config.js explains. A setting that is left out, like
   the libraries of the diagrams, is that of components.<name> there.
 - Its text is the hero's own: title among the settings, and the text below the second ---, as for the slider and
@@ -56,7 +56,7 @@ A fenced code block shows the component that its first line names:
 
 ::::
 
-```{{componentMediaPlayer}}
+```{componentMediaPlayer}
 ---
 title: Blyss in under a minute
 width: 39em
@@ -94,7 +94,7 @@ textStyle: statement
 ```
 
 <!--
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Slider in the hero
 start: 1
@@ -117,7 +117,7 @@ This title and this text are the hero's own: they stand in the block of the slid
 -->
 
 <!--
-```{{componentGallery}}
+```{componentGallery}
 ---
 heightOverall: 8rem
 heightCenter: 140%
@@ -130,7 +130,7 @@ fontSizeText: 80%
 -->
 
 <!--
-```{{componentFlower}}
+```{componentFlower}
 ---
 title: Flower in the hero
 petals: 4
@@ -162,7 +162,7 @@ A block without a text shows the text of `_content/en/components/componentFlower
 -->
 
 <!--
-```{{componentLiveDemo}}
+```{componentLiveDemo}
 ---
 rows: 7
 themeMermaid: dark
@@ -171,7 +171,7 @@ themeMermaid: dark
 -->
 
 <!--
-```{{componentMermaid}}
+```{componentMermaid}
 ---
 theme: neutral
 ---
@@ -184,7 +184,7 @@ flowchart LR
 -->
 
 <!--
-```{{componentFlowchart}}
+```{componentFlowchart}
 ---
 lineWidth: 2
 ---
@@ -201,7 +201,7 @@ check(no)->fix->write
 -->
 
 <!--
-```{{componentVegaLite}}
+```{componentVegaLite}
 ---
 renderer: svg
 ---
@@ -227,7 +227,7 @@ renderer: svg
 -->
 
 <!--
-```{{componentVideoPlayer}}
+```{componentVideoPlayer}
 ---
 mode: modal
 width: 48rem
@@ -239,7 +239,7 @@ autoplayNext: true
 -->
 
 <!--
-```{{componentAudioPlayer}}
+```{componentAudioPlayer}
 ---
 mode: inline
 width: 24rem

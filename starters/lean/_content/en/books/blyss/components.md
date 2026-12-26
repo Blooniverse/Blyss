@@ -39,7 +39,7 @@ A component gets its values and is shown as follows:
 - `_content/<language>/components/<name>.md` supplies localised front matter and Markdown.
 - `components.<name>` in `blyss.config.js` supplies the default settings, which a block overrides for one occurrence.
 - A template can use `{{<name>}}`; in code, the placeholder stays text.
-- A paragraph containing only that placeholder in a page, post, doc or [fragment](/en/books/blyss/authoring/pages-and-posts/#fragments-and-components) displays the component; a block gives one occurrence its own values.
+- In a page, a post, a doc or a [fragment](/en/books/blyss/authoring/pages-and-posts/#fragments-and-components), a [block](#blocks) displays the component and can give that occurrence values of its own.
 - Components can appear several times on one page.
 
 The starter's components keep their localised default texts in `_content/<language>/components/`; `blyss.config.js` explains their settings. Gallery images are in `static/assets/img/gallery/`. Each occurrence is an independent custom element.
@@ -49,16 +49,17 @@ The starter's components keep their localised default texts in `_content/<langua
 `_content/<language>/hero.md` and `overlay.md` show the components of the two [regions](/en/books/blyss/templates/#hero-and-overlay), as a page shows them:
 
 - Every component of the website can stand there, the diagrams and the live demo as well.
-- A paragraph `{{<name>}}` shows a component as it is; a [block](#blocks) gives it settings and a text of its own.
+- An empty [block](#blocks) shows a component as it is; options and a body give it settings and a text of its own.
 - The text of a component of a region stands in its block: `title` among the settings, and the text below the second `---`. A block without them shows the title and the text of `components/<name>.md`, like every other occurrence of the component.
 - The components appear where the file has them, among its text and its cards.
+- A name in braces that is neither a component nor a directive, such as a misspelt one, stops the build here; elsewhere, its block stays code or text.
 - A line `<!--` above a component and a line `-->` below it hide it, whatever it holds: the arrows within the lines of a diagram do not end such a comment, only a line that ends in `-->`, and a comment without one stops the build. The starter's files hold each of its components in this way, with its settings, and the slider and the flower with a text of their own.
 - Each language has its own files, so a region can differ between languages.
 
 For example, a slider at the end of the English overlay, with a title and a text of its own:
 
 ````markdown
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Progress
 start: 0
@@ -79,15 +80,15 @@ Websites made with 1.0.0 placed a block above or below the cards of its region w
 Earlier websites switched the components of a region on and off with `hero.components` and `overlay.components` and named them `<name>Hero` and `<name>Overlay`. The build stops at each of these and tells what to write instead:
 
 1. Name each component of a region in `hero.md` or `overlay.md`, in a block with the settings and the text of its former variant.
-2. Rename the settings and the texts that pages still show to `components.<name>` and `components/<name>.md`, and write `{{<name>}}` for `{{<name>Hero}}` and `{{<name>Overlay}}`.
+2. Rename the settings and the texts that pages still show to `components.<name>` and `components/<name>.md`, and name the component `<name>` instead of `<name>Hero` and `<name>Overlay`.
 3. In region templates of your own, show the file of the region with `{{content}}`, as [Hero and overlay](/en/books/blyss/templates/#hero-and-overlay) explains.
 
 ## Blocks
 
-A fenced block named for a component displays it with text and settings specific to that occurrence:
+A *block* is a [directive](/en/books/blyss/authoring/markdown-spice/#directives) with the name of a component of the website. Its options are the settings of that occurrence, and its body is the text:
 
 ````markdown
-```{{componentGallery}}
+```{componentGallery}
 ---
 title: Our trip
 heightOverall: 12rem
@@ -100,16 +101,42 @@ heightOverall: 12rem
 
 The text that follows an image of the gallery in its list item, here "Arriving at dawn", is the text of that image: the gallery shows it below its strip while the image is in the centre, and below the expanded image.
 
-Front matter and body are optional:
+Options and body are optional:
 
-- Fields merge with and override the component text's front matter; fields matching settings also override the configuration.
+- Options stand between two lines of `---`, as above, or as lines of `:key: value`, such as `:heightOverall: 12rem`.
+- They merge with and override the component text's front matter; options matching settings also override the configuration.
 - JSON values such as `5`, `true`, `"5"` and `[1, 2]` keep their types; other values are text.
-- A field without a value holds the list or the group of fields on the lines below it, like the `steps` of the slider above; see [front matter](/en/books/blyss/authoring/pages-and-posts/#front-matter-and-urls).
+- Between two lines of `---`, an option without a value holds the list or the group of fields on the lines below it, like the `steps` of the slider above; see [front matter](/en/books/blyss/authoring/pages-and-posts/#front-matter-and-urls).
 - The block body replaces the component's body; without a body it keeps it.
-- An empty block shows the component as it is.
+- An empty block, only its two fences, shows the component as it is.
+- A block has no argument: a text after the name in braces stops the build.
 - Invalid settings stop the build with the source file named.
 
-Blocks must stand alone: within a list, a quotation or a directive they remain code. Use a longer outer fence if the body contains fenced code. Double braces name a component of the website; single braces, as in `{note}`, name a [directive](/en/books/blyss/authoring/markdown-spice/#directives), which Blyss renders by itself.
+Blocks work wherever other directives do, also within a list, a quotation, a grid, a callout or a footnote:
+
+````markdown
+::::{grid} 1 1 2
+:::{card} How spicy?
+```{componentSlider}
+```
+:::
+:::{card} Our trip
+```{componentGallery}
+```
+:::
+::::
+````
+
+There are two exceptions:
+
+- A card with a URL is a link as a whole, which would cover the controls of a component, so the build stops there.
+- The text of a component shows no other component: a block in it stays code.
+
+Use a longer outer fence if the body contains fenced code. A component cannot have the name of a directive of Blyss, such as `card`.
+
+Myst has no components of a website, but its plugins add directives in the same way. The syntax is therefore the same, while a text that you take to Myst needs a plugin with a directive of that name.
+
+Websites made with 1.0.0 named a component in double braces, as the templates still do. In Markdown, the build stops at such a block and tells what to write instead.
 
 ## Component templates and data
 
@@ -155,7 +182,7 @@ For authors, this means:
 
 - You need to do nothing: the live demo works as it is.
 - The renderer is about 1 MB of Javascript. Browsers load it only on a page with such a component, and only when the component needs it.
-- A website without such a component does not publish the renderer. The starter's home pages show the live demo: remove `{{componentLiveDemo}}` from `pages/index.md` in each language to do without it.
+- A website without such a component does not publish the renderer. The starter's home pages show the live demo: remove the block `{componentLiveDemo}` from `pages/index.md` in each language to do without it.
 
 For the developer of a component, one line in the component's data file asks for the renderer:
 
@@ -234,14 +261,14 @@ The starter includes three diagram components, each for the fenced code blocks o
 
 See [Markdown spice](/en/books/blyss/authoring/markdown-spice/#diagrams) for examples. The browser loads each library only when a diagram comes near the window or its overlay opens; code remains visible without Javascript or if drawing fails. Localised component files provide error messages and flowchart yes/no labels.
 
-Each diagram's settings and library URLs are documented in `blyss.config.js`. A block named `{{componentMermaid}}`, for example, supplies a title and settings for one diagram, followed by its code. Vega-Lite expects JSON and stops the build if it is invalid; `"width": "container"` makes a chart as wide as the text. Diagrams inherit the surrounding font; flowchart colour is set in `components/componentFlowchart/componentFlowchart.css`.
+Each diagram's settings and library URLs are documented in `blyss.config.js`. A block named `{componentMermaid}`, for example, supplies a title and settings for one diagram, followed by its code. Vega-Lite expects JSON and stops the build if it is invalid; `"width": "container"` makes a chart as wide as the text. Diagrams inherit the surrounding font; flowchart colour is set in `components/componentFlowchart/componentFlowchart.css`.
 
 A component can claim fenced-code languages by exporting `languages`, for example `export const languages = ["mermaid"];` from its data file:
 
 - Code is passed as-is as `source`, escaped as `{{content}}`, and `texts` is empty.
 - The ordinary code fence uses the base component's settings and text; a named block supplies overrides.
 - A language can belong to only one component, and `languages` must be a list of words.
-- Fences inside lists, quotations or directives stay code.
+- Such a fence shows its component also within a list, a quotation or a directive, but not in a card with a URL, where the build stops.
 
 ### Host diagram libraries yourself
 

@@ -9,7 +9,7 @@ Show, don't tell: the live demo puts an editor beside its result, so visitors tr
 
 ## See it
 
-````{{componentLiveDemo}}
+````{componentLiveDemo}
 ---
 title: Try a recipe
 rows: 8
@@ -51,7 +51,7 @@ Pick an example, change it and see the result. **Reset** brings the example back
 The block holds a short note, then one example per `###` heading, each in a fenced code block. Since the block contains fenced code itself, its own fence is longer, with four backticks:
 
 `````markdown
-````{{componentLiveDemo}}
+````{componentLiveDemo}
 ---
 title: Try a recipe
 rows: 8
@@ -91,7 +91,7 @@ Pick an example, change it and see the result. **Reset** brings the example back
 
 ## How to
 
-- Write a block named `{{componentLiveDemo}}` with a fence longer than those of its examples.
+- Write a block named `{componentLiveDemo}` with a fence longer than those of its examples.
 - Start with a note, if you like, then give each example a `###` heading and a fenced code block with its Markdown.
 - Set `rows` for the height of the editor, from 2 to 40 lines.
 - The demo reads what a page reads: tables, task lists, code, formulae, callouts, footnotes and Mermaid diagrams. Other components and front matter stay as written.

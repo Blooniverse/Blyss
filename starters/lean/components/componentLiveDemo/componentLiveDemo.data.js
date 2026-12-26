@@ -11,7 +11,7 @@
 //
 // The demo supports what the renderer reads, like the text of a page, of a post or of a doc: Markdown with tables
 // and task lists, highlighted code, formulas, callouts, images and figures, grids and cards, footnotes, labels, numbers
-// and references. It draws Mermaid diagrams itself. It does not support other components, {{recentPosts}} and front
+// and references. It draws Mermaid diagrams itself. It does not support other components, {recentPosts} and front
 // matter, which it shows as they are written. In the browser, code is highlighted in the languages that
 // highlight.js calls common.
 export const renderer = true;

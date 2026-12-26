@@ -24,7 +24,7 @@ Die Startseite mit ihrem Hero unter dem Text.
 `_content/de/hero.md` enthält den ganzen Hero in seiner Reihenfolge: Markdown wie in einer Seite, mit Text, [Karten](/de/books/demo/aussehen/karten/) und Komponenten, jede Komponente in einem Block mit eigenen Einstellungen und eigenem Text. Hier ein Schieberegler über zwei Karten:
 
 ````markdown
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Unser erstes Jahr
 start: 1

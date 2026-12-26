@@ -11,7 +11,7 @@ Tell a story in pictures: the gallery lines up your images, brings one to the ce
 
 A day at the lake, from dawn to night. Use the arrows or the arrow keys to move along, and click or touch the image in the centre to see it larger: the arrow keys move along there too.
 
-```{{componentGallery}}
+```{componentGallery}
 ---
 title: A day at the lake
 ---
@@ -26,7 +26,7 @@ title: A day at the lake
 
 The same gallery can look quite different. This one shows only the evening, with taller images, a centre that hardly grows and slower scrolling:
 
-```{{componentGallery}}
+```{componentGallery}
 ---
 title: The evening
 heightOverall: 12rem
@@ -41,10 +41,10 @@ animationSpeedScrolling: 800ms
 
 ## The code
 
-Each gallery is a block named `{{componentGallery}}`. Its settings stand between the two lines of `---`, and the list of images follows them:
+Each gallery is a block named `{componentGallery}`. Its settings stand between the two lines of `---`, and the list of images follows them:
 
 ````markdown
-```{{componentGallery}}
+```{componentGallery}
 ---
 title: A day at the lake
 ---
@@ -57,7 +57,7 @@ title: A day at the lake
 - ![The lake at night below a crescent moon and stars](/assets/img/demo/components/night.svg) Night: moonlight on the lake
 ```
 
-```{{componentGallery}}
+```{componentGallery}
 ---
 title: The evening
 heightOverall: 12rem

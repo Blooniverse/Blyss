@@ -379,16 +379,16 @@ The language `vega-lite` shows a [Vega-Lite](https://vega.github.io/vega-lite/) 
 
 ## Directives
 
-Callouts, `{image}`, `{figure}`, `{math}` and the [grids and cards](#grids-and-cards) are directives of [Myst](https://mystmd.org/guide/syntax-overview), and, with Blyss's own [`{contribution}`](/en/books/blyss/agentic-co-authoring/#turns-of-humans-and-agents), the only ones that Blyss reads. They share one form:
+Callouts, `{image}`, `{figure}`, `{math}` and the [grids and cards](#grids-and-cards) are directives of [Myst](https://mystmd.org/guide/syntax-overview), and, with Blyss's own [`{contribution}`](/en/books/blyss/agentic-co-authoring/#turns-of-humans-and-agents), the only ones that Blyss itself brings. The [components](/en/books/blyss/components/#blocks) of a website are directives too, such as `{componentSlider}`, and so is [`{recentPosts}`](/en/books/blyss/authoring/pages-and-posts/#posts-and-lists). They share one form:
 
 - **Name**: the opening fence names the directive in braces. The text after the name is its *argument*, such as a title or a URL.
-- **Fences**: a directive stands between two lines of at least three backticks or of at least three colons, which mean the same. Colons suit a body of Markdown, such as that of a callout: another tool, such as Github, then shows the body as text rather than as code. Backticks suit a formula.
+- **Fences**: a directive stands between two lines of at least three backticks or of at least three colons, which mean the same. Colons suit a body of Markdown, such as that of a callout: another tool, such as Github, then shows the body as text rather than as code. Backticks suit a formula. Leave an empty line between a fence of colons and a list, a quotation or a table above it, which would take it in otherwise.
 - **Nesting**: the closing fence is at least as long as the opening one. A directive therefore holds a directive or a code block with a shorter fence, or with the other kind of fence.
-- **Options**: they follow the opening fence at once, as lines of `:key: value` or, as in the block of a component, as lines of `key: value` between two lines of `---`. A line of text that starts like an option follows an empty line.
-- **Strictness**: an option that Myst knows but Blyss does not use, such as the `icon` of a callout or the `height` of an image, changes nothing; the build and `blyss check` warn of it, so that texts written for Myst build as they are. Any other option, such as a misspelt one, stops the build with a message that names the file. So do an image without a URL, a `width`, an `align` or the columns of a grid that are not valid, and a card with a URL but no title.
+- **Options**: they follow the opening fence at once, as lines of `:key: value` or as lines of `key: value` between two lines of `---`. A line of text that starts like an option follows an empty line.
+- **Strictness**: an option that Myst knows but Blyss does not use, such as the `icon` of a callout or the `height` of an image, changes nothing; the build and `blyss check` warn of it, so that texts written for Myst build as they are. Any other option, such as a misspelt one, stops the build with a message that names the file. So do an image without a URL, a `width`, an `align` or the columns of a grid that are not valid, and a card with a URL but no title. The options of a component are its settings: it checks the values of those that it knows and ignores any other name, so check the spelling of a setting that has no effect.
 - **Other names**: a fence with any other name in braces stays what it is in Markdown, a code block between backticks and text between colons.
 
-Directives work in every Markdown text, also within a list, a quotation or another directive. Within a directive, as within a list, a diagram or the [block of a component](/en/books/blyss/components/#blocks), which double braces name, remains code.
+Directives work in every Markdown text, also within a list, a quotation or another directive. So do diagrams and components, except in the text of a component, where they stay code, and in a card with a URL, where the build stops.
 
 
 

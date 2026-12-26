@@ -92,7 +92,12 @@ Blyss lists the posts by itself:
 - The starter's `static/assets/js/post-stream.js` continues the cards as one scrolls: when the pager comes into view, it adds the cards of the next page, twice in a row, and then one more page at each click on "Older posts". Without Javascript, the pager leads from page to page. The labels `readMore`, `allPosts`, `undated` (the group of the posts without a date) and `loadingPosts` translate the texts of the lists.
 - URL collisions stop the build.
 
-A paragraph that consists of `{{recentPosts}}` alone lists the three newest posts of its language, ordered by `date`. In code and in running text, the placeholder stays as it is written.
+The [directive](/en/books/blyss/authoring/markdown-spice/#directives) `{recentPosts}` lists the three newest posts of its language, ordered by `date`, in a page, a post or a doc as well as in a fragment such as `footer.md`, the hero and the overlay. It stands empty, without options or a text:
+
+````markdown
+```{recentPosts}
+```
+````
 
 ## Fragments and components
 
@@ -104,7 +109,7 @@ Markdown directly in `_content/<language>/`, such as `footer.md`, is a *fragment
 - Fragment names start with a Latin letter and contain only Latin letters and digits.
 - `hero.md` and `overlay.md` beside them are no fragments: they hold all that the [hero and the overlay](/en/books/blyss/templates/#hero-and-overlay) show, which their templates show with `{{content}}`.
 
-A paragraph consisting only of `{{<name>}}` displays a component, in pages, posts and docs as in fragments. A fenced [component block](/en/books/blyss/components/#blocks) gives one occurrence its own text and settings. In a fragment, a line `<!--` and the next line that ends in `-->` hide what stands between them, a component block included, whatever it holds: the arrows within the lines of a diagram do not end such a comment. As in a page, the blocks above and below a comment stay apart. A comment without such a line stops the build. See [Markdown spice](/en/books/blyss/authoring/markdown-spice/) for task lists, callouts, highlighted code, formulae, figures, diagrams and footnotes.
+A [component block](/en/books/blyss/components/#blocks) displays a component, in pages, posts and docs as in fragments, and can give that occurrence its own text and settings. In a fragment, a line `<!--` and the next line that ends in `-->` hide what stands between them, a component block included, whatever it holds: the arrows within the lines of a diagram do not end such a comment. As in a page, the blocks above and below a comment stay apart. A comment without such a line stops the build. See [Markdown spice](/en/books/blyss/authoring/markdown-spice/) for task lists, callouts, highlighted code, formulae, figures, diagrams and footnotes.
 
 ## Not-found page
 

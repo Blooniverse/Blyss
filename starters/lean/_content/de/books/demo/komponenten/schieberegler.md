@@ -9,7 +9,7 @@ Machen Sie einen Ablauf greifbar: Der Schieberegler reicht von einem Anfang bis 
 
 ## So sieht es aus
 
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Unsere Website in zwölf Wochen
 start: 0
@@ -33,7 +33,7 @@ Schieben Sie den Regler durch die Wochen des Projekts: Die Zahl zeigt die Woche,
 ## Der Code
 
 ````markdown
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Unsere Website in zwölf Wochen
 start: 0
@@ -57,7 +57,7 @@ Schieben Sie den Regler durch die Wochen des Projekts: Die Zahl zeigt die Woche,
 
 ## So geht's
 
-- Schreiben Sie einen Block namens `{{componentSlider}}` an die Stelle, an die der Schieberegler gehört.
+- Schreiben Sie einen Block namens `{componentSlider}` an die Stelle, an die der Schieberegler gehört.
 - Setzen Sie `start` und `end` als ganze Zahlen: Der Schieberegler beginnt in der Mitte dazwischen.
 - Zählen Sie die `steps` auf, jeden mit einem `value` von `start` bis `end` und einer `description`.
 - Schreiben Sie den Text unter das zweite `---`: Er steht unter dem Schieberegler.

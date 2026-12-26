@@ -9,7 +9,7 @@ Let your figures speak: describe a chart in a few lines, and Vega-Lite draws it,
 
 ## See it
 
-```{{componentVegaLite}}
+```{componentVegaLite}
 ---
 title: Hours of sunshine at the lake
 ---
@@ -44,7 +44,7 @@ title: Hours of sunshine at the lake
 ## The code
 
 ````markdown
-```{{componentVegaLite}}
+```{componentVegaLite}
 ---
 title: Hours of sunshine at the lake
 ---
@@ -82,7 +82,7 @@ title: Hours of sunshine at the lake
 - Write the chart's specification in JSON, in a fenced code block in the language `vega-lite`; the build stops with a message if the JSON is invalid.
 - `"width": "container"` makes the chart as wide as the text.
 - Put the figures in `"data": { "values": [...] }`, or link a file with `"data": { "url": "..." }`.
-- Name the block `{{componentVegaLite}}` to give the chart a `title` below it, as above.
+- Name the block `{componentVegaLite}` to give the chart a `title` below it, as above.
 - Vega-Lite comes from a content delivery network by default; you can also [host the diagram libraries yourself](/en/books/blyss/components/#host-diagram-libraries-yourself).
 
 ## Learn more

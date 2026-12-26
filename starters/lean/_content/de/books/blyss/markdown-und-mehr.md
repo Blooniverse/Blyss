@@ -104,7 +104,7 @@ Wie auf Github zeigt ein umzäunter Codeblock in der Sprache `mermaid` ein [Merm
 
 ### Komponenten
 
-Die *Komponenten* einer Website, etwa der Slider und die Galerie, sind, was Shortcodes für [Hugo](https://gohugo.io/content-management/shortcodes/) sind: wiederverwendbare Teile, die ein Text platziert. Ein *Komponentenblock* ist ein umzäunter Block, der die Komponente in doppelten geschweiften Klammern nennt. Er kann eigenes Front Matter mit den Einstellungen dieses einen Vorkommens enthalten, und einen Body mit seinem Text. Die doppelten Klammern unterscheiden ihn von einer Direktive und entsprechen den Platzhaltern der Vorlagen. Siehe [Komponenten](/de/books/blyss/komponenten/#blöcke-pro-verwendung).
+Die *Komponenten* einer Website, etwa der Slider und die Galerie, sind, was Shortcodes für [Hugo](https://gohugo.io/content-management/shortcodes/) sind: wiederverwendbare Teile, die ein Text platziert. Ein *Komponentenblock* ist eine Direktive mit dem Namen der Komponente, etwa `{componentSlider}`: Seine Optionen sind die Einstellungen dieses einen Vorkommens, sein Inhalt ist der Text. Die Plugins von Myst ergänzen Direktiven auf dieselbe Weise. Siehe [Komponenten](/de/books/blyss/komponenten/#blöcke-pro-verwendung).
 
 
 ### Weiterlesen

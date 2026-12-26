@@ -3,7 +3,7 @@ import { basename, join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import { BlyssError } from "../errors.js";
 import { publishRenderer, readRenderer } from "./browser.js";
-import { readFrontMatter } from "./front-matter.js";
+import { isDirective, recentPosts } from "./directives.js";
 import { renderDocument, renderMarkdown } from "./markdown.js";
 import { isSystemFile } from "./paths.js";
 import { applyTemplate, escapeHtml, labelValues } from "./render.js";
@@ -17,7 +17,7 @@ function scalars(values = {}) {
     .map(([key, value]) => [key, escapeHtml(value)]));
 }
 
-// The front matter of a block sets settings of its component: a value that is JSON, such as 5, true or [1, 2], is
+// The options of a directive set settings of its component: a value that is JSON, such as 5, true or [1, 2], is
 // taken as such, and any other value as a text, without the quotes around it. So are the values of a list and of a
 // group of fields, which hold a setting such as the steps of the slider.
 function settingsOf({ written, metadata }) {
@@ -69,7 +69,7 @@ async function importData(file, location) {
 const isPublished = file => !/^[._]/.test(basename(file)) && !isSystemFile(file);
 
 // A component is a directory components/<name>/ with a template, <name>.html, which {{<name>}} shows in the templates
-// of the website and in its Markdown. The placeholders of that template are, each replacing an earlier one of its
+// of the website and the directive {<name>} in its Markdown. The placeholders of that template are, each replacing an earlier one of its
 // name:
 // - {{baseUrl}}: the URL of the website, site.baseUrl, with which a script tells the links to other websites apart
 //   (see withExternalLinks in html.js);
@@ -81,9 +81,9 @@ const isPublished = file => !/^[._]/.test(basename(file)) && !isSystemFile(file)
 // - the values that its data file, <name>.data.js, returns for these settings, that front matter, that text and the
 //   texts that its ### headings start;
 // - {{id}}: unique on the page, for the ids of its elements.
-// In Markdown, a fenced code block with {{<name>}} as its language is an instance of the component with a text and
-// settings of its own, which the block holds in place of that file and of blyss.config.js (see valuesOf below). The
-// hero and the overlay show the components of hero.md and of overlay.md in this way (see regions.js).
+// In Markdown, a directive can give the component a text and settings of its own, its body and its options, in place of
+// that file and of blyss.config.js (see valuesOf below). The pages, the fragments and the regions show components in
+// this way (see componentsIn in render.js), but not the text of a component.
 // A component whose data file names languages shows the fenced code blocks in these languages, each as an instance
 // with the code as its text. Its text is code wherever it comes from: {{content}} is that code, escaped for HTML.
 // A component whose data file asks for the renderer has it at /components/blyss-renderer/, where a script of the
@@ -119,6 +119,11 @@ export async function loadComponents(projectDir, config, directory, texts) {
     if (!/^[a-zA-Z][a-zA-Z0-9]*$/.test(name)) {
       throw new BlyssError(`Cannot build ${join(location, name)}: templates use its name as a placeholder, so it must start with a ` +
         "Latin letter and contain only Latin letters and digits, such as componentSlider.");
+    }
+    if (isDirective(name) || name === recentPosts) {
+      throw new BlyssError(`Cannot build ${join(location, name)}: a component is a directive of its name in Markdown, but {${name}} ` +
+        "is one of Blyss already. Give the component another name, such as " +
+        `component${name[0].toUpperCase()}${name.slice(1)}.`);
     }
     const template = await readFile(join(path, `${name}.html`), "utf8").catch(error => {
       if (error.code !== "ENOENT") throw error;
@@ -163,15 +168,10 @@ export async function loadComponents(projectDir, config, directory, texts) {
     if (unknown(name)) throw new BlyssError(`Cannot build ${relative(projectDir, sourceFile)}: ${unknown(name)}.`);
   }
 
-  // What a block in the Markdown of file holds for its component: front matter and Markdown. A block that is the
-  // code of one of the component's languages is taken as it is, without front matter.
-  const read = (name, block, file, isCode) => (isCode ? { metadata: {}, written: {}, markdown: block }
-    : readFrontMatter(`${block}\n`, file, `the front matter of its {{${name}}} block`));
-
-  // The values of a component's template in a language: for the component's text or, given what a block in the
-  // Markdown of file holds, for that block. The front matter of a block adds to that of the component's text and
-  // sets settings in place of blyss.config.js, and its Markdown, if it has any, replaces that of the component's
-  // text.
+  // The values of a component's template in a language: for the component's text or, given what a directive in the
+  // Markdown of file holds, its own (see component in directives.js), for that directive. Its options add to the front
+  // matter of the component's text and set settings in place of blyss.config.js, and its body, if it has one, replaces
+  // the component's text.
   async function valuesOf(name, languageKey, own, file) {
     const text = texts.find(text => text.name === name && text.languageKey === languageKey);
     const metadata = { ...text?.metadata, ...own?.metadata };
@@ -194,7 +194,7 @@ export async function loadComponents(projectDir, config, directory, texts) {
         renderDocument: text => renderDocument(text, origin ?? join(location, name), labels),
         refuse: (setting, value, requirement) => (own === undefined
           ? refuse(`components.${name}.${setting}`, value, requirement)
-          : new BlyssError(`Cannot build ${file}: its {{${name}}} block cannot use ${setting} ${JSON.stringify(value)}, ` +
+          : new BlyssError(`Cannot build ${file}: its {${name}} block cannot use ${setting} ${JSON.stringify(value)}, ` +
             `which must be ${requirement}.`))
       })
     };
@@ -211,19 +211,15 @@ export async function loadComponents(projectDir, config, directory, texts) {
     unknown,
     former,
     languages,
-    read,
+    // The names of the directives that show the components and the newest posts in Markdown (see directives.js).
+    names: new Set([...components.keys(), recentPosts]),
     valuesOf,
-    // The placeholders of one page in a language: {{<name>}} shows a component, counted for its {{id}}. Called with
-    // a block in the Markdown of file, such a placeholder resolves to the component with the values of that block,
-    // which is code of one of the component's languages if isCode is true. Called with the values that valuesOf
-    // made of a block, as for the blocks of a region, it shows the component with these.
-    placeholders(languageKey, file) {
+    // The placeholders of one page in a language: {{<name>}} shows a component, counted for its {{id}}. Called with the
+    // values that valuesOf made of a directive, it shows the component with these.
+    placeholders(languageKey) {
       return Object.fromEntries([...components].map(([name, { template, values }]) => {
         let count = 0;
-        const render = own => applyTemplate(template, { ...own, id: `${name}-${++count}` });
-        return [name, (block, isCode) => (typeof block === "string"
-          ? valuesOf(name, languageKey, read(name, block, file, isCode), file).then(render)
-          : render(block ?? values[languageKey]))];
+        return [name, (own = values[languageKey]) => applyTemplate(template, { ...own, id: `${name}-${++count}` })];
       }));
     },
     async publish(publicDirectory) {

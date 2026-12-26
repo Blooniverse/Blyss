@@ -11,6 +11,14 @@
   `templates/home.html`; JSON-LD keeps `datePublished`. The build and
   `blyss check` warn of each field that Blyss does not know, such as an old
   one.
+- **Components as directives**: in Markdown, a component is a directive of
+  its name, as in Myst: `` ```{componentSlider} `` in place of
+  `` ```{{componentSlider}} ``, and, for a component as it is, the two
+  lines `` ```{componentSlider} `` and `` ``` `` in place of a paragraph
+  `{{componentSlider}}`. `{recentPosts}` replaces `{{recentPosts}}` in the
+  same way. The build stops at the old form and tells the new one; the
+  templates keep `{{<name>}}`. A component named like a directive of
+  Blyss, such as `card`, needs another name.
 - **Package name**: Blyss is `blyss-ssg` on npm, and
   `npx blyss-ssg init my-site` creates a website; its command stays
   `blyss`. To update a website, run `npm uninstall @blooniverse/blyss` in
@@ -110,6 +118,12 @@
   `:link:` makes a whole card a link to a URL; a `:link-type:` other than
   `url` stops the build. To style them, copy the starter's rules from
   `.grid-container` to `.card-link` of `main.css`.
+- **Components anywhere**: a component, a diagram and `{recentPosts}` show
+  also within a list, a quotation, a grid, a callout, a contribution and a
+  footnote, where they used to stay code, but not in a card with a URL,
+  where the build stops. Settings can also stand as lines of
+  `:key: value`, and `{recentPosts}` works in fragments, the hero and the
+  overlay too.
 - **Components in fragments**: a fragment, such as `footer.md`, shows
   components as a page does, and a line `<!--` and the next line that ends
   in `-->` hide what stands between them, as in `hero.md`.
@@ -145,7 +159,7 @@
   player, each with simple controls and its playlist behind its button:
   three texts as statements, two short videos and two images, in
   `static/assets/media/blyss/` and `static/assets/img/blyss/`.
-  In a website, replace the blocks `{{componentMediaPlayer}}` in
+  In a website, replace the blocks `{componentMediaPlayer}` in
   `hero.md` and `overlay.md` with your own, or remove them and these
   files. `scripts/hero-media/` in the repository renders the files anew.
 - **Archive and tags**: the lists show their posts as cards, beside an index

@@ -26,7 +26,7 @@ Am Ende einer Seite geht die Leiste in der Fußzeile auf und lässt nur ihre Sch
 Der Schieberegler unter dem Medienplayer ist ein Block in `_content/de/overlay.md`, mit eigenem Titel und eigenem Text:
 
 ````markdown
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Schieberegler im Overlay
 start: 1

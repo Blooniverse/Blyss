@@ -2,7 +2,7 @@
 Der Hero der Startseiten: templates/hero.html zeigt diese Datei so, wie sie steht, in ihrer Reihenfolge. Sie enthält
 Markdown wie eine Seite: Text, Direktiven wie das {grid} aus {card}s unten und Komponenten.
 
-Ein Codeblock zeigt die Komponente, die seine erste Zeile nennt:
+Ein Block, ebenfalls eine Direktive, zeigt die Komponente, die seine erste Zeile nennt:
 - Ihre Einstellungen sind die Zeilen zwischen seinen beiden ---, die blyss.config.js erklärt. Fehlt eine
   Einstellung, wie die Bibliotheken der Diagramme, gilt die von components.<name> dort.
 - Ihr Text gehört nur zum Hero: title unter den Einstellungen und der Text unter dem zweiten ---, wie beim
@@ -56,7 +56,7 @@ Ein Codeblock zeigt die Komponente, die seine erste Zeile nennt:
 
 ::::
 
-```{{componentMediaPlayer}}
+```{componentMediaPlayer}
 ---
 title: Blyss in unter einer Minute
 width: 39em
@@ -94,7 +94,7 @@ textStyle: statement
 ```
 
 <!--
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Schieberegler im Hero
 start: 1
@@ -117,7 +117,7 @@ Dieser Titel und dieser Text gehören nur zum Hero: Sie stehen im Block des Schi
 -->
 
 <!--
-```{{componentGallery}}
+```{componentGallery}
 ---
 heightOverall: 8rem
 heightCenter: 140%
@@ -130,7 +130,7 @@ fontSizeText: 80%
 -->
 
 <!--
-```{{componentFlower}}
+```{componentFlower}
 ---
 title: Blume im Hero
 petals: 4
@@ -162,7 +162,7 @@ Ein Block ohne Text zeigt den Text aus `_content/de/components/componentFlower.m
 -->
 
 <!--
-```{{componentLiveDemo}}
+```{componentLiveDemo}
 ---
 rows: 7
 themeMermaid: dark
@@ -171,7 +171,7 @@ themeMermaid: dark
 -->
 
 <!--
-```{{componentMermaid}}
+```{componentMermaid}
 ---
 theme: neutral
 ---
@@ -184,7 +184,7 @@ flowchart LR
 -->
 
 <!--
-```{{componentFlowchart}}
+```{componentFlowchart}
 ---
 lineWidth: 2
 ---
@@ -201,7 +201,7 @@ check(no)->fix->write
 -->
 
 <!--
-```{{componentVegaLite}}
+```{componentVegaLite}
 ---
 renderer: svg
 ---
@@ -227,7 +227,7 @@ renderer: svg
 -->
 
 <!--
-```{{componentVideoPlayer}}
+```{componentVideoPlayer}
 ---
 mode: modal
 width: 48rem
@@ -239,7 +239,7 @@ autoplayNext: true
 -->
 
 <!--
-```{{componentAudioPlayer}}
+```{componentAudioPlayer}
 ---
 mode: inline
 width: 24rem

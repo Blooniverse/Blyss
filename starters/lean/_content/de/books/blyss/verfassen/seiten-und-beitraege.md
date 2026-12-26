@@ -94,7 +94,14 @@ Blyss listet die Beiträge von selbst auf:
 - Mit `alignOther: "centerLeft"` steht die Überschrift einer Liste dort, wo die jeder anderen Seite steht: am Anfang der Textspalte, nicht der breiteren Liste.
 - `static/assets/js/post-stream.js` des Starters setzt die Karten beim Scrollen fort: Kommt die Seitennavigation in Sicht, fügt es die Karten der nächsten Seite an, zweimal hintereinander, danach eine weitere Seite bei jedem Klick auf "Ältere Beiträge". Ohne Javascript führt die Seitennavigation von Seite zu Seite. Die Labels `readMore`, `allPosts`, `undated` (die Gruppe der Beiträge ohne Datum) und `loadingPosts` übersetzen die Texte der Listen.
 
-Ein Absatz, der nur aus `{{recentPosts}}` besteht, zeigt die drei neuesten Beiträge seiner Sprache, geordnet nach `date`. In Code und im Fließtext bleibt der Platzhalter so stehen, wie er geschrieben ist. Dokumente gehören weder dazu noch ins Archiv oder zu Tags.
+Die [Direktive](/de/books/blyss/verfassen/markdown-wuerze/#direktiven) `{recentPosts}` zeigt die drei neuesten Beiträge ihrer Sprache, geordnet nach `date`, in einer Seite, einem Beitrag oder einem Dokument ebenso wie in einem Fragment wie `footer.md`, im Hero und im Overlay. Sie bleibt leer, ohne Optionen und ohne Text:
+
+````markdown
+```{recentPosts}
+```
+````
+
+Dokumente gehören weder dazu noch ins Archiv oder zu Tags.
 
 ## Fragmente und Komponenten
 
@@ -106,7 +113,7 @@ Markdown-Dateien direkt in `_content/<Sprache>/`, etwa `footer.md`, sind *Fragme
 - Fehlt die Datei in einer Sprache, sind ihre Platzhalter dort leer.
 - `hero.md` und `overlay.md` daneben sind keine Fragmente: Sie enthalten alles, was [Hero und Overlay](/de/books/blyss/vorlagen/#hero-und-overlay) zeigen, und ihre Vorlagen zeigen sie mit `{{content}}`.
 
-Ein Absatz, der nur aus dem Namen einer Komponente in doppelten geschweiften Klammern besteht, zeigt sie an, in Seiten, Beiträgen und Dokumenten wie in Fragmenten; ein [Block](/de/books/blyss/komponenten/#blöcke-pro-verwendung) gibt einer einzelnen Verwendung eigene Texte und Einstellungen. In einem Fragment verbergen eine Zeile `<!--` und die nächste Zeile, die auf `-->` endet, was zwischen ihnen steht, auch einen Block, was immer er enthält: Die Pfeile innerhalb der Zeilen eines Diagramms beenden einen solchen Kommentar nicht. Wie in einer Seite bleiben die Blöcke über und unter einem Kommentar getrennt. Ein Kommentar ohne eine solche Zeile stoppt den Build. Aufgabenlisten, Hinweisboxen, hervorgehobenen Code, Formeln, Abbildungen, Diagramme und Fußnoten zeigt [Markdown-Würze](/de/books/blyss/verfassen/markdown-wuerze/).
+Ein [Komponentenblock](/de/books/blyss/komponenten/#blöcke-pro-verwendung) zeigt eine Komponente, in Seiten, Beiträgen und Dokumenten wie in Fragmenten, und kann diesem Vorkommen eigene Texte und Einstellungen geben. In einem Fragment verbergen eine Zeile `<!--` und die nächste Zeile, die auf `-->` endet, was zwischen ihnen steht, auch einen Block, was immer er enthält: Die Pfeile innerhalb der Zeilen eines Diagramms beenden einen solchen Kommentar nicht. Wie in einer Seite bleiben die Blöcke über und unter einem Kommentar getrennt. Ein Kommentar ohne eine solche Zeile stoppt den Build. Aufgabenlisten, Hinweisboxen, hervorgehobenen Code, Formeln, Abbildungen, Diagramme und Fußnoten zeigt [Markdown-Würze](/de/books/blyss/verfassen/markdown-wuerze/).
 
 ## Fehlerseite
 

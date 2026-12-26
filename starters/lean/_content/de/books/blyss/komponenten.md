@@ -39,7 +39,7 @@ Eine Komponente erhält ihre Werte und erscheint so:
 - `_content/<Sprache>/components/<name>.md` liefert sprachabhängiges Front Matter und Markdown.
 - `components.<name>` in `blyss.config.js` liefert die Standardeinstellungen, die ein Block für ein einzelnes Vorkommen überschreibt.
 - Eine Vorlage kann `{{<name>}}` verwenden; in Code bleibt der Platzhalter Text.
-- Ein Absatz, der nur diesen Platzhalter enthält, zeigt die Komponente in einer Seite, einem Beitrag, einem Dokument oder einem [Fragment](/de/books/blyss/verfassen/seiten-und-beitraege/#fragmente-und-komponenten) an; ein Block gibt einem Vorkommen eigene Werte.
+- In einer Seite, einem Beitrag, einem Dokument oder einem [Fragment](/de/books/blyss/verfassen/seiten-und-beitraege/#fragmente-und-komponenten) zeigt ein [Block](#blöcke-pro-verwendung) die Komponente und kann diesem Vorkommen eigene Werte geben.
 - Eine Komponente kann mehrfach auf einer Seite vorkommen.
 
 Die Komponenten des Starters halten ihre sprachabhängigen Standardtexte in `_content/<Sprache>/components/`; `blyss.config.js` erklärt ihre Einstellungen. Die Bilder der Galerie liegen in `static/assets/img/gallery/`. Jedes Vorkommen ist ein eigenständiges Custom Element.
@@ -49,16 +49,17 @@ Die Komponenten des Starters halten ihre sprachabhängigen Standardtexte in `_co
 `_content/<Sprache>/hero.md` und `overlay.md` zeigen die Komponenten der beiden [Bereiche](/de/books/blyss/vorlagen/#hero-und-overlay), wie eine Seite sie zeigt:
 
 - Jede Komponente der Website kann dort stehen, auch die Diagramme und die Live-Demo.
-- Ein Absatz `{{<name>}}` zeigt eine Komponente unverändert; ein [Block](#blöcke-pro-verwendung) gibt ihr eigene Einstellungen und einen eigenen Text.
+- Ein leerer [Block](#blöcke-pro-verwendung) zeigt eine Komponente unverändert; Optionen und ein Inhalt geben ihr eigene Einstellungen und einen eigenen Text.
 - Der Text einer Komponente eines Bereichs steht in ihrem Block: `title` unter den Einstellungen und der Text unter dem zweiten `---`. Ein Block ohne beides zeigt Titel und Text aus `components/<name>.md`, wie jede andere Verwendung der Komponente.
 - Die Komponenten erscheinen dort, wo die Datei sie nennt, zwischen ihrem Text und ihren Karten.
+- Ein Name in Klammern, der weder eine Komponente noch eine Direktive ist, etwa ein falsch geschriebener, stoppt hier den Build; anderswo bleibt sein Block Code oder Text.
 - Eine Zeile `<!--` über einer Komponente und eine Zeile `-->` darunter blenden sie aus, was immer sie enthält: Die Pfeile innerhalb der Zeilen eines Diagramms beenden einen solchen Kommentar nicht, nur eine Zeile, die auf `-->` endet, und ein Kommentar ohne sie stoppt den Build. Die Dateien des Starters enthalten so jede seiner Komponenten mit ihren Einstellungen, den Slider und die Blume mit eigenem Text.
 - Jede Sprache hat eigene Dateien; ein Bereich kann sich also zwischen den Sprachen unterscheiden.
 
 Zum Beispiel ein Slider am Ende des deutschen Overlays, mit eigenem Titel und Text:
 
 ````markdown
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Fortschritt
 start: 0
@@ -79,15 +80,15 @@ Mit 1.0.0 erstellte Websites stellten einen Block mit `regionPosition` über ode
 Frühere Websites schalteten die Komponenten eines Bereichs mit `hero.components` und `overlay.components` ein und aus und nannten sie `<name>Hero` und `<name>Overlay`. Der Build stoppt bei jedem dieser Namen und nennt, was stattdessen zu schreiben ist:
 
 1. Nennen Sie jede Komponente eines Bereichs in `hero.md` oder `overlay.md`, in einem Block mit den Einstellungen und dem Text ihrer früheren Variante.
-2. Benennen Sie die Einstellungen und Texte, die Seiten weiterhin zeigen, in `components.<name>` und `components/<name>.md` um, und schreiben Sie `{{<name>}}` statt `{{<name>Hero}}` und `{{<name>Overlay}}`.
+2. Benennen Sie die Einstellungen und Texte, die Seiten weiterhin zeigen, in `components.<name>` und `components/<name>.md` um, und nennen Sie die Komponente `<name>` statt `<name>Hero` und `<name>Overlay`.
 3. Zeigen Sie in eigenen Bereichsvorlagen die Datei des Bereichs mit `{{content}}`, wie [Hero und Overlay](/de/books/blyss/vorlagen/#hero-und-overlay) erklärt.
 
 ## Blöcke pro Verwendung
 
-Ein freistehender Codeblock mit dem Komponentenplatzhalter als Sprache erzeugt eine eigene Instanz:
+Ein *Block* ist eine [Direktive](/de/books/blyss/verfassen/markdown-wuerze/#direktiven) mit dem Namen einer Komponente der Website. Seine Optionen sind die Einstellungen dieses Vorkommens, sein Inhalt ist der Text:
 
 ````markdown
-```{{componentGallery}}
+```{componentGallery}
 ---
 title: Unsere Reise
 heightOverall: 12rem
@@ -102,14 +103,40 @@ Der Text, der in der Galerie einem Bild in seinem Listenpunkt folgt, hier "Ankun
 
 Für einen Block gilt:
 
-- Das optionale Front Matter ergänzt die Felder der Textdatei und ersetzt gleichnamige Felder; es überschreibt zugleich gleichnamige Einstellungen aus `blyss.config.js`.
+- Optionen stehen zwischen zwei Zeilen aus `---`, wie oben, oder als Zeilen der Form `:key: value`, etwa `:heightOverall: 12rem`; sie dürfen fehlen, ebenso der Inhalt.
+- Sie ergänzen die Felder der Textdatei und ersetzen gleichnamige Felder; zugleich überschreiben sie gleichnamige Einstellungen aus `blyss.config.js`.
 - JSON-Werte wie `5`, `true`, `"5"` und `[1, 2]` behalten ihren Typ; andere Werte sind Text.
-- Ein Feld ohne Wert enthält die Liste oder die Gruppe von Feldern in den Zeilen darunter, wie die `steps` des Sliders oben; siehe [Front Matter](/de/books/blyss/verfassen/seiten-und-beitraege/#front-matter-und-urls).
+- Zwischen zwei Zeilen aus `---` enthält eine Option ohne Wert die Liste oder die Gruppe von Feldern in den Zeilen darunter, wie die `steps` des Sliders oben; siehe [Front Matter](/de/books/blyss/verfassen/seiten-und-beitraege/#front-matter-und-urls).
 - Der Markdown-Text ersetzt den der Textdatei; fehlt er, bleibt dieser erhalten.
-- Ein leerer Block verwendet die Komponente unverändert.
+- Ein leerer Block, nur seine zwei Begrenzungen, zeigt die Komponente unverändert.
+- Ein Block hat kein Argument: Ein Text hinter dem Namen in Klammern stoppt den Build.
 - Ungültige Einstellungen stoppen den Build und nennen die Quelldatei.
 
-Blöcke müssen für sich stehen: Innerhalb einer Liste, eines Zitats oder einer Direktive bleiben sie Code. Für einen Block, der selbst einen Codeblock enthält, verwenden Sie außen mehr Backticks. Doppelte geschweifte Klammern benennen eine Komponente der Website; einfache, wie in `{note}`, benennen eine [Direktive](/de/books/blyss/verfassen/markdown-wuerze/#direktiven), die Blyss selbst rendert.
+Blöcke funktionieren überall, wo andere Direktiven es tun, auch in einer Liste, einem Zitat, einem Raster, einer Hinweisbox oder einer Fußnote:
+
+````markdown
+::::{grid} 1 1 2
+:::{card} Wie scharf?
+```{componentSlider}
+```
+:::
+:::{card} Unsere Reise
+```{componentGallery}
+```
+:::
+::::
+````
+
+Es gibt zwei Ausnahmen:
+
+- Eine Karte mit einer URL ist als Ganzes ein Link, der die Bedienelemente einer Komponente verdecken würde. Deshalb stoppt der Build dort.
+- Der Text einer Komponente zeigt keine andere Komponente: Ein Block darin bleibt Code.
+
+Für einen Block, der selbst einen Codeblock enthält, verwenden Sie außen mehr Backticks. Eine Komponente kann nicht heißen wie eine Direktive von Blyss, etwa `card`.
+
+Myst kennt keine Komponenten einer Website, aber seine Plugins ergänzen Direktiven auf dieselbe Weise. Die Syntax ist deshalb dieselbe, während ein Text, den Sie nach Myst mitnehmen, ein Plugin mit einer Direktive dieses Namens braucht.
+
+Mit 1.0.0 erstellte Websites nannten eine Komponente in doppelten geschweiften Klammern, wie es die Vorlagen weiterhin tun. In Markdown stoppt der Build bei einem solchen Block und nennt, was stattdessen zu schreiben ist.
 
 ## Vorlagen und Daten der Komponenten
 
@@ -155,7 +182,7 @@ Für Autorinnen und Autoren heißt das:
 
 - Sie müssen nichts tun: Die Live-Demo funktioniert, wie sie ist.
 - Der Renderer umfasst rund 1 MB Javascript. Browser laden ihn nur auf einer Seite mit einer solchen Komponente und erst, wenn die Komponente ihn braucht.
-- Eine Website ohne eine solche Komponente veröffentlicht den Renderer nicht. Die Startseiten des Starters zeigen die Live-Demo: Entfernen Sie `{{componentLiveDemo}}` in jeder Sprache aus `pages/index.md`, um auf ihn zu verzichten.
+- Eine Website ohne eine solche Komponente veröffentlicht den Renderer nicht. Die Startseiten des Starters zeigen die Live-Demo: Entfernen Sie den Block `{componentLiveDemo}` in jeder Sprache aus `pages/index.md`, um auf ihn zu verzichten.
 
 Wer eine Komponente entwickelt, fordert den Renderer mit einer Zeile in der Datendatei der Komponente an:
 
@@ -234,14 +261,14 @@ Der Starter enthält drei Diagrammkomponenten, jede für die freistehenden Codeb
 
 Beispiele stehen unter [Markdown-Würze](/de/books/blyss/verfassen/markdown-wuerze/#diagramme). Der Browser lädt jede Bibliothek erst, wenn ein Diagramm nahe am Fenster ist oder sein Overlay geöffnet wird; ohne Javascript oder wenn das Zeichnen scheitert, bleibt der Code sichtbar. Die Fehlermeldung und bei Flussdiagrammen `yes` und `no` stehen in den sprachabhängigen Komponententexten.
 
-Die Einstellungen und Bibliotheks-URLs jedes Diagramms erklärt `blyss.config.js`. Ein Block namens `{{componentMermaid}}` etwa gibt einem Diagramm einen Titel und Einstellungen, gefolgt von seinem Code. Vega-Lite erwartet JSON und stoppt den Build, wenn es ungültig ist; `"width": "container"` macht ein Diagramm so breit wie den Text. Diagramme übernehmen die Schrift ihrer Umgebung; die Farbe der Flussdiagramme steht in `components/componentFlowchart/componentFlowchart.css`.
+Die Einstellungen und Bibliotheks-URLs jedes Diagramms erklärt `blyss.config.js`. Ein Block namens `{componentMermaid}` etwa gibt einem Diagramm einen Titel und Einstellungen, gefolgt von seinem Code. Vega-Lite erwartet JSON und stoppt den Build, wenn es ungültig ist; `"width": "container"` macht ein Diagramm so breit wie den Text. Diagramme übernehmen die Schrift ihrer Umgebung; die Farbe der Flussdiagramme steht in `components/componentFlowchart/componentFlowchart.css`.
 
 Eine Komponente kann Sprachen von Codeblöcken beanspruchen, indem ihre Datendatei `languages` exportiert, etwa `export const languages = ["mermaid"];`:
 
 - Der Code kommt unverändert als `source` und escaped als `{{content}}`; `texts` ist leer.
 - Der gewöhnliche Codeblock verwendet die Einstellungen und den Text der Komponente; ein benannter Block liefert Überschreibungen.
 - Eine Sprache kann nur einer Komponente gehören, und `languages` muss eine Liste von Wörtern sein.
-- Codeblöcke in Listen, Zitaten oder Direktiven bleiben Code.
+- Ein solcher Codeblock zeigt seine Komponente auch in einer Liste, einem Zitat oder einer Direktive, aber nicht in einer Karte mit einer URL, bei der der Build stoppt.
 
 ### Diagrammbibliotheken selbst hosten
 

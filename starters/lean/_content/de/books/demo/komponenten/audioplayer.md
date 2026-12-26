@@ -9,7 +9,7 @@ Geben Sie Ihren Klängen einen kompakten Player: einem Podcast, einem Musikstüc
 
 ## So sieht es aus
 
-```{{componentAudioPlayer}}
+```{componentAudioPlayer}
 ---
 title: Klänge vom See
 repeat: all
@@ -24,7 +24,7 @@ Mit `repeat: all` beginnt die Wiedergabeliste nach ihrem letzten Element von vor
 ## Der Code
 
 ````markdown
-```{{componentAudioPlayer}}
+```{componentAudioPlayer}
 ---
 title: Klänge vom See
 repeat: all

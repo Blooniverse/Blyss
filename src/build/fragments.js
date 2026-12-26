@@ -2,7 +2,7 @@ import { relative } from "node:path";
 import { BlyssError } from "../errors.js";
 import { directiveFence, hiddenLine } from "./directives.js";
 import { lexMarkdown, renderTokens } from "./markdown.js";
-import { componentOf, escapeHtml } from "./render.js";
+import { componentsIn, escapeHtml } from "./render.js";
 import { isBlank } from "./texts.js";
 
 // Markdown without what its comments hide. Such a comment hides what stands between a line of <!-- and the next line
@@ -11,13 +11,14 @@ import { isBlank } from "./texts.js";
 // so that marked parts the blocks around it as around a comment in a page: a list that it interrupts ends there,
 // rather than becoming loose, and a block of HTML around it stays whole, as no blank line ends it. readText then
 // removes these empty comments (see withoutMarks), and so do the options and the ends of a directive (see partsOf in
-// directives.js). Within a fenced code block, these lines are the text of the block, but not within a directive, whose
-// text is Markdown even between fences of backticks. A comment without an end stops the build, rather than hiding the
+// directives.js). Within a fenced code block, these lines are the text of the block, and so they are within a component,
+// which reads its text itself, but not within another directive, whose text is Markdown even between fences of
+// backticks. names are those of the components (see directives.js). A comment without an end stops the build, rather than hiding the
 // rest of the file: file names the file in the message, and line is the line of the file on which the Markdown starts.
-export function withoutHidden(markdown, file, line = 1) {
+export function withoutHidden(markdown, file, line = 1, names = undefined) {
   const shown = [];
   let opened; // the line of the file that opens the comment that is being read
-  let closing; // the line that closes the fenced code block that is being read
+  let closing; // the line that closes the fenced code block or the component that is being read
   const directives = []; // the lines that close the directives that are being read, the outermost first
   for (const [index, text] of markdown.split("\n").entries()) {
     if (opened) {
@@ -42,7 +43,7 @@ export function withoutHidden(markdown, file, line = 1) {
       if (closing.test(text)) closing = undefined;
     } else {
       const directive = directiveFence(text);
-      const fence = directive || /^ {0,3}(`{3,}|~{3,})/.exec(text)?.[1];
+      const fence = directive || directiveFence(text, names) || /^ {0,3}(`{3,}|~{3,})/.exec(text)?.[1];
       if (fence) {
         const close = new RegExp(`^ {0,3}${fence[0]}{${fence.length},}[ \\t]*$`);
         if (directive) directives.push(close);
@@ -76,14 +77,14 @@ const withoutMarks = tokens => tokens.flatMap(token => {
 });
 
 // The Markdown of a file outside the pages, a fragment or a region, read once for all the pages of its language that
-// show it: its tokens, without what its comments hide (see withoutHidden), and the values that each of its blocks
-// gives its component (see componentOf in render.js), prepared at once, so that invalid settings stop the build before
-// it writes. As in a page, a paragraph or a block whose name is that of no component stays as written, and a former
-// name stops the build. In the file of a region, given its name, any name that is no component's stops it, as does
-// regionPosition, which used to place a block above or below the cards of the region. languages are those of
-// site.languages, and components those of the website (see components.js). Returns whether the file shows nothing,
-// blank, and tokensFor, which gives its tokens for one page, given its placeholders, which show each component with
-// the next id of the page. Its errors name the file, so that blyss check reports it even if its path has a space.
+// show it: its tokens, without what its comments hide (see withoutHidden), and the values that each of its directives
+// gives its component (see componentsIn in render.js), prepared at once, so that invalid settings stop the build before
+// it writes. In the file of a region, given its name, regionPosition stops the build, which used to place a block above
+// or below the cards of the region. languages are those of site.languages, and components those of the website (see
+// components.js). Returns whether the file shows nothing, blank, and tokensFor, which gives its tokens for one page,
+// given its placeholders, which show each component with the next id of the page: they are to be rendered at once,
+// before the next page sets its own. Its errors name the file, so that blyss check reports it even if its path has a
+// space.
 export function readText(projectDir, text, languages, components, region) {
   const file = relative(projectDir, text.sourceFile);
   return tokensOf(file, text, languages, components, region).catch(error => {
@@ -93,29 +94,25 @@ export function readText(projectDir, text, languages, components, region) {
 }
 
 async function tokensOf(file, { languageKey, markdown, markdownLine }, languages, components, region) {
-  const tokens = withoutMarks(lexMarkdown(withoutHidden(markdown, file, markdownLine), file, languages[languageKey].labels));
-  const shown = new Map();
-  for (const [index, token] of tokens.entries()) {
-    const { name, block, isCode } = componentOf(token, components.languages);
-    if (!name) continue;
-    const problem = region ? components.unknown(name) : components.former(name);
-    if (problem) throw new BlyssError(`Cannot build ${file}: ${problem}.`);
-    if (components.unknown(name)) continue;
-    const own = block === undefined ? undefined : components.read(name, block, file, isCode);
+  const { names } = components;
+  const tokens = withoutMarks(lexMarkdown(withoutHidden(markdown, file, markdownLine, names), file, languages[languageKey].labels, names));
+  const shown = [];
+  for (const token of componentsIn([tokens], file, components, region)) {
+    const { name, own } = token;
     if (region && own && Object.hasOwn(own.metadata, "regionPosition")) {
-      throw new BlyssError(`Cannot build ${file}: its {{${name}}} block has regionPosition, but the ${region} shows ` +
+      throw new BlyssError(`Cannot build ${file}: its {${name}} block has regionPosition, but the ${region} shows ` +
         `${region}.md in its order.\nRemove the setting, and move the block to where the ${region} should show it.`);
     }
-    shown.set(index, { name, values: own && await components.valuesOf(name, languageKey, own, file) });
+    shown.push({ token, values: own && await components.valuesOf(name, languageKey, own, file) });
   }
   // The rest renders once here, even if no page shows the file, so that what cannot show stops the build too.
-  renderTokens(tokens.map((token, index) => (shown.has(index) ? { type: "space", raw: "" } : token)));
+  renderTokens(tokens);
   return {
     blank: tokens.every(isBlank),
-    tokensFor: placeholders => tokens.map((token, index) => {
-      const { name, values } = shown.get(index) ?? {};
-      return name ? { type: "html", block: true, raw: token.raw, text: placeholders[name](values) } : token;
-    })
+    tokensFor(placeholders) {
+      for (const { token, values } of shown) token.html = placeholders[token.name](values);
+      return tokens;
+    }
   };
 }
 

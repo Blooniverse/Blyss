@@ -11,13 +11,14 @@ Das HTML rund um den Inhalt stammt aus den Vorlagen in `templates/`: `document.h
 
 Das Aussehen stammt aus einem einzigen Stylesheet, `static/assets/css/main.css`. Die Startseiten enden mit dem Hero; auf den anderen Seiten wartet das Overlay als Leiste am unteren Fensterrand.
 
-Der Schieberegler, die Galerie und die Blume sind Komponenten. Jede hat ihre Vorlage, ihr Stylesheet und ihr Skript in einem eigenen Verzeichnis in `components/`, ihre Texte in `_content/de/components/` und ihre Einstellungen in `blyss.config.js`. Der Hero und das Overlay zeigen die Komponenten aus `_content/de/hero.md` und `overlay.md`, jede mit eigenen Einstellungen und eigenem Text. Ein Absatz, der nichts als den Namen einer Komponente in doppelten geschweiften Klammern enthält, zeigt sie in einer Seite oder einem Beitrag, wie hier den Schieberegler:
+Der Schieberegler, die Galerie und die Blume sind Komponenten. Jede hat ihre Vorlage, ihr Stylesheet und ihr Skript in einem eigenen Verzeichnis in `components/`, ihre Texte in `_content/de/components/` und ihre Einstellungen in `blyss.config.js`. Der Hero und das Overlay zeigen die Komponenten aus `_content/de/hero.md` und `overlay.md`, jede mit eigenen Einstellungen und eigenem Text. Ein Block mit dem Namen einer Komponente zeigt sie in einer Seite oder einem Beitrag, wie hier den Schieberegler:
 
-{{componentSlider}}
+```{componentSlider}
+```
 
-Ein mit drei Backticks eingefasster Codeblock, dessen Sprache ein solcher Name in doppelten geschweiften Klammern ist, zeigt die Komponente mit eigenem Text und eigenen Einstellungen. Der folgende Block legt in seinem Front Matter den Titel, den Bereich und die Schritte dieses Schiebereglers fest und darunter seinen Text:
+Ein solcher Block ist eine Direktive, `{componentSlider}`, deren Optionen und Inhalt der Komponente eigene Einstellungen und einen eigenen Text geben. Der folgende Block legt in seinen Optionen den Titel, den Bereich und die Schritte dieses Schiebereglers fest und darunter seinen Text:
 
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Ein eigener Schieberegler
 start: 0

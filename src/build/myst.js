@@ -1,7 +1,7 @@
 import { dollarmathPlugin } from "markdown-it-dollarmath";
 import { createTokenizer, tokensToMyst } from "myst-parser";
 import { BlyssError } from "../errors.js";
-import { alert, alertOf, directiveFence, handlers, partsOf } from "./directives.js";
+import { alert, alertOf, directiveFence, isDirective, readDirective } from "./directives.js";
 import { escapeHtml } from "./html.js";
 import { blockMath } from "./markdown.js";
 
@@ -122,16 +122,16 @@ function tokenizerOf(document) {
   // with marked. MyST would take it for a directive, or a fence of code without a name in braces.
   const { fn: colons, alt } = tokenizer.block.ruler.__rules__.find(rule => rule.name === "colon_fence");
   tokenizer.block.ruler.at("colon_fence", (state, start, end, silent) =>
-    directiveFence(state.src.slice(state.bMarks[start] + state.tShift[start], state.eMarks[start]))?.[0] === ":" &&
+    directiveFence(state.src.slice(state.bMarks[start] + state.tShift[start], state.eMarks[start]), state.env.names)?.[0] === ":" &&
     colons(state, start, end, silent), { alt });
   // A fence that names one of Blyss's directives keeps what it holds, whose options and body Blyss reads as with
-  // marked (see directiveOf); one of backticks with another name stays code, such as ```{{componentSlider}}. MyST
-  // would read either as a directive of its own. A fence of tildes is always code, as in marked.
+  // marked (see directiveOf); one of backticks with another name stays code. MyST would read either as a directive of
+  // its own. A fence of tildes is always code, as in marked. The names of the website's components are in env.
   tokenizer.core.ruler.before("fence_to_directive", "blyss_fences", state => {
     for (const token of state.tokens) {
       const [, name, argument] = /^[ \t]*\{[ \t]*([^}]*?)[ \t]*\}(.*)$/.exec(token.info) ?? [];
       if (token.type !== "fence" || name === undefined) continue;
-      token.type = Object.hasOwn(handlers, name) && token.markup[0] !== "~" ? "blyss_directive" : "blyss_fence";
+      token.type = isDirective(name, state.env.names) && token.markup[0] !== "~" ? "blyss_directive" : "blyss_fence";
       token.meta = { name, argument: argument.trim() };
     }
   });
@@ -228,7 +228,7 @@ const altOf = tokens => tokens.map(token => {
 
 // The tree of a text, and its lines, from which a token takes its raw text: MyST's positions count lines only. env is
 // markdown-it's, shared by the texts of a text's directives and callouts, which then know its definitions of links,
-// as with marked.
+// as with marked, and the names of the components that it can show.
 function parse(source, reading, env) {
   const tokenizer = reading.document ? tokenizers.document : tokenizers.text;
   return { tree: tokensToMyst(source, tokenizer.parse(source, env), mdast), lines: source.split("\n"), reading, env };
@@ -256,12 +256,9 @@ function lexerOf({ reading, env }) {
   };
 }
 
-// The tokens of the text of a directive with a name that Blyss knows, read by its handler from directives.js.
-function directiveOf(node, text) {
-  const { reading } = text;
-  const directive = { name: node.name, argument: node.argument, ...partsOf(node.value, node.name, reading.file), ...reading };
-  return { raw: sourceOf(node, text), ...handlers[node.name](directive, lexerOf(text)) };
-}
+// The token of a directive with a name that Blyss knows, read by its handler from directives.js.
+const directiveOf = (node, text) =>
+  ({ raw: sourceOf(node, text), ...readDirective(node.name, node.argument, node.value, text.reading, lexerOf(text)) });
 
 // A quotation, or a callout of GitHub if it starts with [!NOTE] or the like (see alertOf in directives.js): its lines
 // lose what precedes the > of its first line, such as the marker of an item of a list.
@@ -420,8 +417,8 @@ function inlineOf(nodes, text, html = { raw: false }) {
   });
 }
 
-// The tokens of a Markdown text, as marked would give them. reading holds its file, the labels of its language and
-// whether it is the text of a page, of a post or of a doc (see markdown.js).
+// The tokens of a Markdown text, as marked would give them. reading holds its file, the labels of its language, whether
+// it is the text of a page, of a post or of a doc, and the names of its components (see markdown.js).
 // A text's directives and callouts are read after its own words, whose links then miss the definitions in them,
 // which marked knows: a text that has such definitions is read again, with them.
 export function readMyst(markdown, reading, env) {
@@ -432,7 +429,7 @@ export function readMyst(markdown, reading, env) {
     return { tokens: blocksOf(text.tree.children, text), added: definitions(shared) > known };
   };
   if (env) return read(env).tokens;
-  const shared = {};
+  const shared = { names: reading.names };
   const { tokens, added } = read(shared);
   return added ? read(shared).tokens : tokens;
 }

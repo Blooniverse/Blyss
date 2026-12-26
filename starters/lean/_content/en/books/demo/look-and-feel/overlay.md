@@ -26,7 +26,7 @@ When you reach the end of a page, the bar fades into the footer and leaves only 
 The slider below the media player is a block in `_content/en/overlay.md`, with its own title and text:
 
 ````markdown
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Slider in the overlay
 start: 1

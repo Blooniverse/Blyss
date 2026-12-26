@@ -11,7 +11,8 @@ Neuigkeiten, Versionshinweise, eine Geschichte aus Ihrer Woche: Ein *Beitrag* is
 
 Die Liste unten hat niemand von Hand getippt. Blyss füllt sie bei jedem Build mit den drei neuesten Beiträgen dieser Website, in der Sprache dieser Seite:
 
-{{recentPosts}}
+```{recentPosts}
+```
 
 Veröffentlichen Sie einen neuen Beitrag, und er rückt von selbst an die Spitze dieser Liste, des Archivs und seines Feeds.
 
@@ -29,10 +30,11 @@ tags: [Blyss, KI]
 ---
 ````
 
-Die Liste oben ist eine einzige Zeile, ein Absatz für sich:
+Die Liste oben ist eine Direktive, die leer bleibt:
 
 ````markdown
-{{recentPosts}}
+```{recentPosts}
+```
 ````
 
 ## So geht's
@@ -40,7 +42,7 @@ Die Liste oben ist eine einzige Zeile, ein Absatz für sich:
 1. Führen Sie `npx blyss new post --lang de "Mein erster Beitrag"` aus: Es legt eine Datei an, die nach dem heutigen Datum benannt ist, etwa `261220-mein-erster-beitrag.md`, mit ausgefülltem `date`.
 2. Schreiben Sie eine `description`: Sie ist der Anreißer des Beitrags in jeder Liste.
 3. Vergeben Sie ein paar Schlagwörter, etwa `tags: [Reisen, Fotografie]`.
-4. Setzen Sie `{{recentPosts}}` in eine eigene Zeile, wo immer die neuesten Beiträge hingehören, etwa auf Ihre Startseite.
+4. Setzen Sie die Direktive `{recentPosts}`, wie oben, überall dorthin, wo die neuesten Beiträge hingehören, etwa auf Ihre Startseite.
 
 ## Mehr erfahren
 

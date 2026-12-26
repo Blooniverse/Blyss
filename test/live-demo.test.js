@@ -89,7 +89,7 @@ describe("the renderer of Blyss in the browser", () => {
     for (const language of ["en", "de"]) {
       await rm(join(plain, "_content", language, "components", "componentLiveDemo.md"));
       const home = join(plain, "_content", language, "pages", "index.md");
-      await writeFile(home, (await readFile(home, "utf8")).replace("\n{{componentLiveDemo}}\n", ""));
+      await writeFile(home, (await readFile(home, "utf8")).replace("\n```{componentLiveDemo}\n```\n", ""));
     }
     const configFile = join(plain, "blyss.config.js");
     const config = await readFile(configFile, "utf8");
@@ -114,7 +114,7 @@ describe("the renderer of Blyss in the browser", () => {
     await assert.rejects(stat(join(plain, "public", "components", "blyss-renderer")), { code: "ENOENT" });
     await writeFile(join(probe, "probe.data.js"), data("true"));
     const about = join(plain, "_content", "de", "pages", "about.md");
-    await writeFile(about, `${await readFile(about, "utf8")}\n{{probe}}\n`);
+    await writeFile(about, `${await readFile(about, "utf8")}\n\`\`\`{probe}\n\`\`\`\n`);
     result = run(["build"], plain);
     assert.equal(result.status, 0, result.stderr);
     assert.ok((await stat(join(plain, "public", "components", "blyss-renderer", "renderer.js"))).isFile());
@@ -128,7 +128,7 @@ describe("the live demo of the starter", () => {
   let site;
   const page = path => readFile(join(site, "public", path), "utf8");
   const block = join("_content", "en", "pages", "demo.md");
-  const own = "---\ntitle: Demo\n---\n\n````{{componentLiveDemo}}\n---\ntitle: Own demo\nrows: 4\n---\n\nA *note* of its own.\n\n" +
+  const own = "---\ntitle: Demo\n---\n\n````{componentLiveDemo}\n---\ntitle: Own demo\nrows: 4\n---\n\nA *note* of its own.\n\n" +
     "### Only\n\n```markdown\n**Own** text.\n### No example\n```\n````\n";
   // The examples that a page shows: each with its name, its Markdown and its result.
   const examplesOf = html => [...html.matchAll(/<li>\s*<h4>([^<]*)<\/h4>\s*<pre tabindex="0"><code>([\s\S]*?)<\/code><\/pre>\s*<template>([\s\S]*?)<\/template>\s*<\/li>/g)]
@@ -323,9 +323,9 @@ describe("the live demo of the starter", () => {
     const config = await readFile(configFile, "utf8");
     const library = 'libraryMermaid: "https://cdn.jsdelivr.net/';
     for (const [file, original, search, replacement, message] of [
-      [join(site, block), own, "rows: 4", "rows: 1", `Cannot build ${block}: its {{componentLiveDemo}} block cannot use rows 1, which must be a whole number from 2 to 40.\n`],
+      [join(site, block), own, "rows: 4", "rows: 1", `Cannot build ${block}: its {componentLiveDemo} block cannot use rows 1, which must be a whole number from 2 to 40.\n`],
       [join(site, block), own, "```markdown\n**Own** text.\n### No example\n```\n", "**Own** text.\n",
-        `Cannot build ${block}: its {{componentLiveDemo}} block cannot use example "Only", which must be a ### heading above a fenced code block that holds its Markdown.\n`],
+        `Cannot build ${block}: its {componentLiveDemo} block cannot use example "Only", which must be a ### heading above a fenced code block that holds its Markdown.\n`],
       [join(site, block), own, "**Own** text.", "**Own** $\\frac{a$ text.", `Cannot build ${block}: its formula $\\frac{a$ is not valid LaTeX.\n`],
       [configFile, config, library, 'libraryMermaid: "http://cdn.jsdelivr.net/', 'Cannot use components.componentLiveDemo.libraryMermaid "http://cdn.jsdelivr.net/npm/mermaid@'],
       [configFile, config, 'themeMermaid: "dark"', 'themeMermaid: "night"',
