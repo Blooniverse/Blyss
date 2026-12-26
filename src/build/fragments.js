@@ -100,7 +100,7 @@ async function tokensOf(file, { languageKey, markdown, markdownLine }, languages
   for (const token of componentsIn([tokens], file, components, region)) {
     const { name, own } = token;
     if (region && own && Object.hasOwn(own.metadata, "regionPosition")) {
-      throw new BlyssError(`Cannot build ${file}: its {${name}} block has regionPosition, but the ${region} shows ` +
+      throw new BlyssError(`Cannot build ${file}: its {${own.directive ?? name}} block has regionPosition, but the ${region} shows ` +
         `${region}.md in its order.\nRemove the setting, and move the block to where the ${region} should show it.`);
     }
     shown.push({ token, values: own && await components.valuesOf(name, languageKey, own, file) });
