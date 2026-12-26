@@ -131,9 +131,9 @@
   and `widgets/`, which `directories.widgets` can rename, is published at
   `/widgets/`. To use it in a website, copy
   `components/componentAnywidget/` and its text in each language from the
-  starter. The Demo Book shows two: a recipe that scales with the
-  servings, and a solar system in three dimensions, with each planet where
-  it stands on a date.
+  starter. The Demo Book shows three: a recipe that scales with the
+  servings, a packing list that is built with Preact, and a solar system in
+  three dimensions, with each planet where it stands on a date.
 - **Widgets with packages and React**: Blyss makes modules of the sources
   `.jsx`, `.tsx` and `.ts` in `widgets/`, which can import packages of npm,
   such as React, and names `widgets/counter.jsx` as `/widgets/counter.js`.

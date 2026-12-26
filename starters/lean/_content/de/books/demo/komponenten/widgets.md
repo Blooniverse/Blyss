@@ -62,6 +62,7 @@ Das Widget lädt, wenn es in die Nähe des Fensters kommt. Ohne Javascript steht
 
 ## Mehr erfahren
 
+- [Eine Packliste mit Preact](/de/books/demo/komponenten/packliste/), ein Widget, das mit einem Paket gebaut ist
 - [Ein Sonnensystem zum Erkunden](/de/books/demo/komponenten/sonnensystem/), ein großes Widget
 - [Widgets in der Dokumentation](/de/books/blyss/komponenten/#widgets), mit einem Widget zum Selbstschreiben
 - [Widgets in Myst](https://mystmd.org/guide/widgets), das dieselbe Direktive liest

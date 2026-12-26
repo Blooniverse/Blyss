@@ -184,4 +184,4 @@ npm run start   # preview public/ locally at http://localhost:3000 - via `blyss 
 
 ## Licence
 
-Blyss and its starter are licensed under the [GNU General Public License v3.0](LICENSE). The starter also ships the stylesheet and the font of [Temml](https://temml.org/) under the [MIT License](starters/lean/static/assets/temml/LICENSE.txt). Its Github mark, `static/assets/img/github.svg`, is from [Primer Octicons](https://github.com/primer/octicons), under the MIT License that the file includes.
+Blyss and its starter are licensed under the [GNU General Public License v3.0](LICENSE). The starter also ships the stylesheet and the font of [Temml](https://temml.org/) under the [MIT License](starters/lean/static/assets/temml/LICENSE.txt), and in the widget `widgets/packing-list.mjs` a copy of [Preact](https://preactjs.com/), under the MIT License that the file includes. Its Github mark, `static/assets/img/github.svg`, is from [Primer Octicons](https://github.com/primer/octicons), under the MIT License that the file includes.

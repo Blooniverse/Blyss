@@ -1,7 +1,7 @@
 ---
 title: Ein Sonnensystem zum Erkunden
 description: Die Planeten in drei Dimensionen, jeder dort, wo er an einem Datum Ihrer Wahl wirklich steht, als Widget mit wenigen Zeilen Markdown.
-order: 12
+order: 13
 translationKey: demo-components-solar-system
 ---
 

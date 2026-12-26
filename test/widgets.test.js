@@ -13,6 +13,9 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const cli = join(root, "bin", "blyss.js");
 const starter = join(root, "starters", "lean");
 
+// What the starter publishes in widgets/: its directory sources/ only holds what finished modules are made of.
+const starterWidgets = (await readdir(join(starter, "widgets"), { withFileTypes: true })).filter(entry => entry.isFile() && isPublished(entry.name)).map(({ name }) => name);
+
 describe("a site with widgets", () => {
   let site;
   const run = args => spawnSync(process.execPath, [cli, ...args], { cwd: site, encoding: "utf8" });
@@ -63,7 +66,7 @@ describe("a site with widgets", () => {
     assert.deepEqual([widgets[1].data, widgets[8].data], ["{}", '{"value":1}']);
     // The whole of widgets/ is published, but for the names that start with a dot or an underscore.
     assert.deepEqual((await readdir(join(site, "public", "widgets"), { recursive: true })).sort(),
-      ["my recipe.mjs", "parts", join("parts", "my part#1.mjs"), join("parts", "part.mjs"), ...(await readdir(join(starter, "widgets"))).filter(isPublished)].sort());
+      ["my recipe.mjs", "parts", join("parts", "my part#1.mjs"), join("parts", "part.mjs"), ...starterWidgets].sort());
     const copies = await readdir(join(site, "public", "components", "blyss-files"));
     assert.equal(copies.length, 2);
     assert.equal(await readFile(join(site, "public", widgets[2].module), "utf8"), await readFile(join(site, "_content/en/pages/near.mjs"), "utf8"));
@@ -146,7 +149,7 @@ describe("a site with widgets", () => {
       for (const { module } of widgetsOf(await page("en/pages/widgets"))) assert.ok((await lstat(join(site, "public", module))).isFile(), module);
       for (const path of [output, join(output, "linked")]) assert.ok((await lstat(path)).isDirectory(), path);
       assert.ok((await lstat(join(output, "linked", "far.mjs"))).isFile());
-      assert.deepEqual((await readdir(output)).sort(), ["linked", "my recipe.mjs", "parts", ...(await readdir(join(starter, "widgets"))).filter(isPublished)].sort());
+      assert.deepEqual((await readdir(output)).sort(), ["linked", "my recipe.mjs", "parts", ...starterWidgets].sort());
       // A server watches these files, which are in none of the directories that it watches.
       const files = [];
       const [contentDirectory, publicDirectory, staticDirectory] = ["_content", "public", "static"].map(name => join(site, name));
