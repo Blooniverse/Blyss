@@ -62,5 +62,6 @@ The widget loads when it comes near the window. Without Javascript, a short text
 
 ## Learn more
 
+- [A solar system to explore](/en/books/demo/components/solar-system/), a large widget
 - [Widgets in the Documentation](/en/books/blyss/components/#widgets), with a widget to write yourself
 - [Widgets in Myst](https://mystmd.org/guide/widgets), which reads the same directive

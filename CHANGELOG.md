@@ -131,7 +131,9 @@
   and `widgets/`, which `directories.widgets` can rename, is published at
   `/widgets/`. To use it in a website, copy
   `components/componentAnywidget/` and its text in each language from the
-  starter.
+  starter. The Demo Book shows two: a recipe that scales with the
+  servings, and a solar system in three dimensions, with each planet where
+  it stands on a date.
 - **Directives of components**: the data file of a component can name
   further directives that show it, with `export const directives`, and tell
   with `export const code = true` that its text is no Markdown; it can find
