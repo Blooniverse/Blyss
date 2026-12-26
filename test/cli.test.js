@@ -4275,9 +4275,21 @@ describe("missing configuration", () => {
       const result = run([command], site);
       assert.equal(result.status, 1, command);
       assert.equal(result.stderr, `Blyss configuration not found:\n  ${join(site, "blyss.config.js")}\n\n` +
-        "Create a starter website with:\n  blyss init\n");
+        "If your website is in another folder, run the command there. Create a new website, in a folder of its own, with:\n  npx blyss-ssg init my-site\n");
     }
     assert.deepEqual(await readdir(site), []);
+  });
+
+  test("leads to a new website, also from a folder that is not empty", async () => {
+    const folder = await emptyDirectory("installed-first");
+    await writeFile(join(folder, "package.json"), "{}\n"); // as after npm install
+    const advised = stderr => /^ {2}npx (\S+) (.+)$/m.exec(stderr);
+    const [, name, args] = advised(run(["build"], folder).stderr);
+    assert.equal(name, blyss.name);
+    assert.equal(run(args.split(" "), folder).status, 0);
+    assert.equal(run(["check"], join(folder, "my-site")).status, 0);
+    // Once more, the folder is taken: the advice names no folder, as it would be the same.
+    assert.deepEqual(advised(run(args.split(" "), folder).stderr).slice(1), [blyss.name, "init <directory>"]);
   });
 
   test("is not confused with a missing module imported by the configuration", async () => {

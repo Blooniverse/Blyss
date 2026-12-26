@@ -19,7 +19,38 @@ npm run start
 
 `npx` fetches the newest release of Blyss, unless Blyss is installed in the current project or globally: it then runs that version, and `npx blyss-ssg@latest init my-site` fetches the newest.
 
-Open `http://localhost:3000`. To add Blyss to an existing website instead, run `npm install blyss-ssg`.
+Open `http://localhost:3000` to see it.
+
+### What each step does
+
+Think of a kitchen:
+
+![A crate of ingredients for init, an oven for npm install, and a web page on a plate for npm run build](/assets/img/blyss/first-steps.svg)
+
+| Step | Gives you | What you can do then |
+| --- | --- | --- |
+| 1. `npx blyss-ssg init my-site` | the ingredients: a folder with your files | write and change everything, but not see it yet |
+| 2. `npm install` in that folder | the oven: the program Blyss | build, check and preview the website |
+| 3. `npm run build` | the meal: the finished website in `public/` | look at it with `npm run start`, and [publish it](/en/books/blyss/deployment/) |
+| Only if needed: [esbuild](/en/books/blyss/components/widgets-with-packages/) | an extra appliance | use widgets in JSX or Typescript, or with packages such as React |
+
+- **How often**: step 1 once for each website, step 2 once for each copy of it, step 3 after each change. `npm run dev` repeats step 3 by itself while you write.
+- **What you can change**: everything in the folder, as the [website structure](#website-structure) shows: texts, images, design, settings, components and widgets. Only `node_modules/`, which holds Blyss, and `public/` are not for editing.
+
+### Common misunderstandings
+
+| You may think | In fact |
+| --- | --- |
+| `init` installs Blyss | It only copies files. Before `npm install`, `npm run build` fails, as it does not find the command `blyss`. |
+| `npm install blyss-ssg` creates a website | It adds only the program, an oven without ingredients. Start with `init`, in a new folder. |
+| Each new page, component or widget needs another `init` | One `init` is enough for a website. Add files to its folder, or create a page with `npx blyss new page "A title"`. |
+| A widget needs React or esbuild | A [widget in plain Javascript](/en/books/blyss/components/#write-a-widget) is a file in `widgets/` and needs neither, nor does a [component of your own](/en/books/blyss/components/). |
+| A copy from Git is ready to use | Git leaves out `node_modules/` and `public/`: run `npm install` and `npm run build` in each new copy. |
+| Visitors or the web host need Blyss | Only the computer that builds the website does. `public/` holds finished files for any browser. The web host only has to lead `/` to the default language: see [Hosting](/en/books/blyss/deployment/#hosting). |
+
+`npm install blyss-ssg` is for a folder that holds a website of Blyss already, but whose `package.json` does not name Blyss yet.
+
+### How init works
 
 `blyss init [directory]` copies the starter into a new or empty directory, or the current directory if omitted:
 

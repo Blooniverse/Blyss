@@ -97,7 +97,24 @@ npm run build                                # generate public/
 npm run start                                # serve public/ on localhost:3000
 ```
 
-`blyss init` only copies files. Installing dependencies, building and serving are separate steps.
+### What each step does
+
+Think of a kitchen:
+
+![A crate of ingredients for init, an oven for npm install, and a web page on a plate for npm run build](starters/lean/static/assets/img/blyss/first-steps.svg)
+
+| Step | Gives you | What you can do then |
+| --- | --- | --- |
+| 1. `npx blyss-ssg init my-site` | the ingredients: a folder with your files | write and change everything, but not see it yet |
+| 2. `npm install` in that folder | the oven: the program Blyss | build, check and preview the website |
+| 3. `npm run build` | the meal: the finished website in `public/` | look at it with `npm run start`, and publish it |
+| Only if needed: [esbuild](starters/lean/_content/en/books/blyss/components/widgets-with-packages.md) | an extra appliance | use widgets in JSX or Typescript, or with packages such as React |
+
+- **How often**: step 1 once for each website, step 2 once for each copy of it, step 3 after each change. `npm run dev` repeats step 3 by itself while you write.
+- **What you can change**: everything in the folder – texts, images, design, settings, components and widgets. A component of your own and a widget in plain Javascript need nothing further. Only `node_modules/`, which holds Blyss, and `public/` are not for editing.
+- **What visitors need**: a browser, nothing else.
+
+See also the [common misunderstandings](starters/lean/_content/en/books/blyss/installation.md#common-misunderstandings).
 
 `npx` fetches the newest release, unless Blyss is installed in the current project or globally: it then runs that version, and `npx blyss-ssg@latest` fetches the newest. The new website depends on the version that created it, as `^1.2.3` in its `package.json`.
 
@@ -116,7 +133,7 @@ To add Blyss to an existing website instead, that website must already contain t
 - `widgets/`, the modules of widgets, if it has some;
 - `static/`, the images, stylesheets and other files copied unchanged.
 
-The command below adds none of these. It only installs the Blyss engine into `node_modules/` and lists it under `dependencies` in `package.json`:
+The command below adds none of these: it is the oven without any ingredients. It only installs the Blyss engine into `node_modules/` and lists it under `dependencies` in `package.json`:
 
 ```bash
 npm install blyss-ssg

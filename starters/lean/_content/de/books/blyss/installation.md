@@ -19,7 +19,38 @@ npm run start
 
 `npx` lädt die neueste Version von Blyss, außer Blyss ist im aktuellen Projekt oder global installiert: Dann führt es diese Version aus, und `npx blyss-ssg@latest init meine-website` lädt die neueste.
 
-Öffnen Sie `http://localhost:3000/`. Um Blyss stattdessen einer vorhandenen Website hinzuzufügen, führen Sie `npm install blyss-ssg` aus.
+Öffnen Sie `http://localhost:3000/`, um sie zu sehen.
+
+### Was jeder Schritt tut
+
+Stellen Sie sich eine Küche vor:
+
+![Eine Kiste mit Zutaten für init, ein Ofen für npm install und eine Webseite auf einem Teller für npm run build](/assets/img/blyss/first-steps.svg)
+
+| Schritt | Gibt Ihnen | Was Sie dann tun können |
+| --- | --- | --- |
+| 1. `npx blyss-ssg init meine-website` | die Zutaten: einen Ordner mit Ihren Dateien | alles schreiben und ändern, aber noch nicht ansehen |
+| 2. `npm install` in diesem Ordner | den Ofen: das Programm Blyss | die Website erstellen, prüfen und in der Vorschau ansehen |
+| 3. `npm run build` | das Gericht: die fertige Website in `public/` | sie mit `npm run start` ansehen und [veröffentlichen](/de/books/blyss/bereitstellung/) |
+| Nur bei Bedarf: [esbuild](/de/books/blyss/komponenten/widgets-mit-paketen/) | ein zusätzliches Gerät | Widgets in JSX oder Typescript oder mit Paketen wie React verwenden |
+
+- **Wie oft**: Schritt 1 einmal für jede Website, Schritt 2 einmal für jede Kopie davon, Schritt 3 nach jeder Änderung. `npm run dev` wiederholt Schritt 3 von selbst, während Sie schreiben.
+- **Was Sie ändern können**: alles im Ordner, wie der [Aufbau](#aufbau) der Website zeigt: Texte, Bilder, Gestaltung, Einstellungen, Komponenten und Widgets. Nur `node_modules/`, das Blyss enthält, und `public/` sind nicht zum Bearbeiten da.
+
+### Häufige Missverständnisse
+
+| Man könnte meinen | Tatsächlich |
+| --- | --- |
+| `init` installiert Blyss | Es kopiert nur Dateien. Vor `npm install` schlägt `npm run build` fehl, weil es den Befehl `blyss` nicht findet. |
+| `npm install blyss-ssg` legt eine Website an | Es fügt nur das Programm hinzu, einen Ofen ohne Zutaten. Beginnen Sie mit `init`, in einem neuen Ordner. |
+| Jede neue Seite, jede Komponente und jedes Widget braucht ein weiteres `init` | Ein `init` genügt für eine Website. Fügen Sie ihrem Ordner Dateien hinzu, oder legen Sie eine Seite mit `npx blyss new page --lang de "Ein Titel"` an. |
+| Ein Widget braucht React oder esbuild | Ein [Widget in einfachem Javascript](/de/books/blyss/komponenten/#ein-widget-schreiben) ist eine Datei in `widgets/` und braucht keines von beiden, ebenso wenig eine [eigene Komponente](/de/books/blyss/komponenten/). |
+| Eine Kopie aus Git ist sofort einsatzbereit | Git lässt `node_modules/` und `public/` weg: Führen Sie in jeder neuen Kopie `npm install` und `npm run build` aus. |
+| Besuchende oder der Webhost brauchen Blyss | Nur der Computer, der die Website erstellt, braucht es. `public/` enthält fertige Dateien für jeden Browser. Der Webhost muss nur `/` zur Standardsprache leiten: siehe [Statisches Hosting](/de/books/blyss/bereitstellung/#statisches-hosting). |
+
+`npm install blyss-ssg` ist für einen Ordner gedacht, der schon eine Website von Blyss enthält, dessen `package.json` Blyss aber noch nicht nennt.
+
+### So arbeitet init
 
 `blyss init [verzeichnis]` kopiert den Starter in ein neues oder leeres Verzeichnis, ohne Angabe in das aktuelle:
 
