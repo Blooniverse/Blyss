@@ -1,7 +1,7 @@
 import { dollarmathPlugin } from "markdown-it-dollarmath";
 import { createTokenizer, tokensToMyst } from "myst-parser";
 import { BlyssError } from "../errors.js";
-import { alert, alertOf, directiveFence, isDirective, readDirective } from "./directives.js";
+import { alert, alertOf, directiveFence, isDirective, ownRoles, readDirective, roleOf } from "./directives.js";
 import { escapeHtml } from "./html.js";
 import { blockMath } from "./markdown.js";
 
@@ -10,6 +10,8 @@ import { blockMath } from "./markdown.js";
 // Blyss, its directives, components and renderers, stays as it is. markdown: "myst" in blyss.config.js, or
 // BLYSS_MARKDOWN=myst, switches it on (see readerOf in build.js); a website installs its packages, which are optional
 // peer dependencies of Blyss. Only Node.js loads this module: the browser keeps marked.
+
+const ownRole = roleOf(ownRoles);
 
 // Blyss reads less than MyST does, so that a text reads as it does with marked: no typographic quotes, definition
 // lists, citations, front matter, % comments or +++ breaks, and footnotes only in the text of a page, a post or a doc.
@@ -112,7 +114,7 @@ function tokenizerOf(document) {
   // a page, of a post or of a doc, but none within a link, one in HTML included (see the extension in directives.js).
   // Any other role stays as it is written, words before a code span.
   tokenizer.inline.ruler.at("parse_roles", (state, silent) => {
-    const match = /^\{[ \t]*(math|ref|numref|eq)[ \t]*\}(`+)(?!`)([\s\S]+?)(?<!`)\2(?!`)/.exec(state.src.slice(state.pos, state.posMax));
+    const match = ownRole.exec(state.src.slice(state.pos, state.posMax));
     if (!match || (match[1] !== "math" && (!document || state.linkLevel > 0))) return false;
     if (!silent) Object.assign(state.push("blyss_role", "", 0), { content: match[3], markup: match[0], meta: { name: match[1] } });
     state.pos += match[0].length;
@@ -376,7 +378,7 @@ function blockOf(node, text) {
 }
 
 // A role that Blyss knows (see tokenizerOf): a formula, or a reference, whose text may precede its label.
-function roleOf({ name, value, raw }, { reading }) {
+function tokenOfRole({ name, value, raw }, { reading }) {
   if (name === "math") return { type: "inlineMath", raw, latex: value, display: false, file: reading.file };
   const [, written = "", label = value.trim()] = /^([\s\S]*?)\s*<([^<>\s]+)>$/.exec(value.trim()) ?? [];
   return { type: "link", raw, href: `#${label}`, title: null, text: written, reference: true, tokens: written ? [words(written)] : [] };
@@ -410,7 +412,7 @@ function inlineOf(nodes, text, html = { raw: false }) {
         const label = node.label ?? node.identifier;
         return [{ type: "footnoteRef", raw: `[^${label}]`, label: label.toLowerCase() }];
       }
-      case "blyssRole": return [roleOf(node, text)];
+      case "blyssRole": return [tokenOfRole(node, text)];
       default:
         throw new BlyssError(`Cannot build ${text.reading.file}: MyST reads a ${node.type} on line ${node.position?.start.line}, which Blyss does not show.`);
     }

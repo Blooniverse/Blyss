@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { isDirective, ownDirectives } from "../src/build/directives.js";
+import { isDirective, ownDirectives, ownRoles } from "../src/build/directives.js";
 import { renderDocument } from "../src/build/markdown.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -75,10 +75,12 @@ describe("the tables of the book on Myst", () => {
     for (const name of [...ownDirectives, ...served.keys()]) assert.ok(statuses.has(name) || own.includes(name), `{${name}} is missing in the book`);
   });
 
-  test("tell of each role whether Blyss reads it", async () => {
+  test("tell of each role whether Blyss reads it, and name all that it reads", async () => {
     const { default: config } = await import(pathToFileURL(join(starter, "blyss.config.js")).href);
     const { en } = books;
-    for (const [name, status] of statusesOf(en, en.roles, directivesIn)) {
+    const statuses = statusesOf(en, en.roles, directivesIn);
+    for (const name of ownRoles) assert.ok(statuses.has(name), `{${name}} is missing in the book`);
+    for (const [name, status] of statuses) {
       const target = name === "eq" ? "formula" : "heading";
       const html = renderDocument(`(heading)=\n## Heading\n\n$$\na\n$$ (formula)\n\nA role: {${name}}\`${target}\`.\n`, "this text", config.site.languages.en.labels);
       assert.equal(isRead(status), !html.includes(`{${name}}`), `{${name}} is "${en.statuses[status]}" in the book`);
