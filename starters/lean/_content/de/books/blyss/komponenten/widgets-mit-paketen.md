@@ -188,4 +188,6 @@ Myst veröffentlicht nur fertige Module. Ein Widget für beide Werkzeuge wird de
 
 3. Nennen Sie im Text `/widgets/counter.mjs`.
 
+Der Starter zeigt ein so gemachtes Widget, eine [Packliste mit Preact](/de/books/demo/komponenten/packliste/), mit seiner Quelle in `widgets/sources/`.
+
 Wiederholen Sie den zweiten Schritt nach jeder Änderung der Quelle. Ein solches Modul enthält alles, was es braucht, auch React, das zwei davon auf einer Seite deshalb zweimal laden. Zwei Module mit derselben Webkomponente können nicht auf einer Seite stehen, da ein Browser jeden Namen nur einmal annimmt.

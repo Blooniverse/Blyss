@@ -1,7 +1,7 @@
 ---
 title: A solar system to explore
 description: The planets in three dimensions, each where it really stands on a date of your choice, as a widget that a few lines of Markdown put on a page.
-order: 12
+order: 13
 translationKey: demo-components-solar-system
 ---
 

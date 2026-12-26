@@ -543,7 +543,7 @@ describe("a generated starter", () => {
     const notFoundPages = ["404.html", "en/404.html", "de/404.html"];
     // Static files are copied as they are; components publish the files of their directories but their templates,
     // their data files and what has a name that starts with a dot or an underscore, and the renderer of Blyss, which
-    // the live demo asks for. The widgets are published at /widgets/.
+    // the live demo asks for. The widgets are published at /widgets/, but not the sources of those that are finished.
     const componentFiles = (await listStarterFiles(join(starter, "components")))
       .filter(file => file.includes("/") && !/(?:^|\/)[._]/.test(file) && !/\.(?:html|data\.js)$/.test(file));
     const rendererFiles = Object.keys(await readRenderer()).map(file => `blyss-renderer/${file}`);
@@ -559,7 +559,7 @@ describe("a generated starter", () => {
     for (const feed of feeds) assert.ok(/^\w+\/feed\.xml$/.test(feed) || pages.includes(feed.replace(/feed\.xml$/, "index.html")), feed);
     assert.deepEqual(await listFiles(join(site, "public")), [...await listStarterFiles(join(starter, "static")),
       ...[...componentFiles, ...rendererFiles].map(file => `components/${file}`),
-      ...(await listStarterFiles(join(starter, "widgets"))).map(file => `widgets/${file}`), "sitemap.xml", "staticwebapp.config.json", ...pages,
+      ...(await listStarterFiles(join(starter, "widgets"))).filter(file => !file.startsWith("sources/")).map(file => `widgets/${file}`), "sitemap.xml", "staticwebapp.config.json", ...pages,
       ...notFoundPages, ...feeds].sort());
     for (const page of [...pages, ...notFoundPages]) {
       const html = await readFile(join(site, "public", page), "utf8");
