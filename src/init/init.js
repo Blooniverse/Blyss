@@ -115,7 +115,7 @@ async function destinationExists(destination) {
     : (await readdir(destination)).some(name => name !== ".git") ? "the directory is not empty" : "";
   if (problem) {
     throw new BlyssError(`Cannot initialize ${destination}: ${problem}.\n` +
-      "Blyss never overwrites existing files. Choose a new or empty directory:\n  blyss init <directory>");
+      "Blyss never overwrites existing files. Choose a new or empty directory:\n  npx blyss-ssg init <directory>");
   }
   return true;
 }

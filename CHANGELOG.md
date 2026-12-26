@@ -219,6 +219,12 @@
 
 ### Fixes
 
+- **First steps**: without `blyss.config.js`, a command recommended
+  `blyss init`, which then refused the folder if it was not empty, as after
+  `npm install blyss-ssg`. Both messages now name a command that works from
+  there, such as `npx blyss-ssg init my-site`. The README and the
+  installation doc show in a picture and a table what `init`, `npm install`
+  and `npm run build` do, and clear up common misunderstandings.
 - **Book navigation**: it keeps its scroll position from doc to doc. To
   update a website, copy `static/assets/js/book-navigation.js` and add
   `<script src="/assets/js/book-navigation.js" defer></script>` to
