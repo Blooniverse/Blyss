@@ -239,7 +239,8 @@ function linksTo(file, specifier, parentURL) {
 //   build has read it, and so finds out whether it has changed meanwhile. With a module that Node has found
 //   through links, these are told (see linksTo above). A module that is missing is told as the files that it may
 //   be (see missingOf above), each with the links on its way and the path that they lead to: such a file may be
-//   a link that leads nowhere.
+//   a link that leads nowhere. So are the files that the texts of the website name, of which build learns by the
+//   function that it is called with (see files.js).
 // Once the server has gone, the build stops, and it does not start if the server has gone before: it would write
 // beside the build of a server that is started anew.
 export async function tellServer(served, build) {
@@ -270,7 +271,7 @@ export async function tellServer(served, build) {
   });
   try {
     process.send({ blyss: { served: await served() } }, () => {});
-    await build();
+    await build(file => note(() => followLinks(file)));
   } finally {
     process.off("disconnect", gone);
     process.send({ blyss: { files: [...files] } }, () => {});

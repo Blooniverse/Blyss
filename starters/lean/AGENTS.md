@@ -9,7 +9,7 @@ This website is built with [Blyss](https://github.com/Blooniverse/Blyss), a stat
 | `_content/<language>/pages/`, `posts/` and `books/<book>/` | Pages, posts and docs, one Markdown file each | Write |
 | `_content/<language>/*.md`, `components/` | The hero and the overlay, `hero.md` and `overlay.md`, in Markdown as a page; fragments of the templates, such as the footer, `footer.md`, and the content after the hero, `heroAfter.md`; and texts of components | Write if asked |
 | `_authoring/` | Briefs, the style guide and the glossary; never published | Read; write briefs if asked |
-| `templates/`, `components/`, `static/`, `blyss.config.js` | The design and the settings | Change only if asked |
+| `templates/`, `components/`, `static/`, `widgets/`, `blyss.config.js` | The design, the widgets and the settings | Change only if asked |
 | `public/` | The output of the last build | Never edit: each build replaces it |
 
 The languages are the keys of `site.languages` in `blyss.config.js`, such as `en` and `de`. Read `_authoring/style-guide.md` and `_authoring/glossary.md` before you write.
@@ -84,6 +84,7 @@ Blyss reads Github Flavored Markdown with a few additions; the starter's book do
 - Grids and cards: `:::{card} Title` … `:::` blocks within `::::{grid} 1 1 3` … `::::`, whose numbers give the columns from the narrowest grid to the widest. `:link:` makes a whole card a link to a URL, never to a label, so `:link-type:` can only be `url`; `:header:` and `:footer:` add a line above and below.
 - Formulas: `$…$` within a line, `$$…$$` on lines of their own.
 - Diagrams: code blocks in `mermaid`, `flowchart` or `vega-lite`.
+- Widgets: `{anywidget} /widgets/name.mjs` between fences of backticks, with `:css:` for a stylesheet and an object in plain JSON as its body, without comments. The module lies in `widgets/`, or beside the text as `./name.mjs`; a missing file stops the build.
 - Components: a directive of the component's name, such as `{componentSlider}` between fences of backticks, empty or with settings of its own as its options and a text of its own as its body. `{recentPosts}` lists the newest posts. Neither may stand in a card with a `:link:`.
 - Footnotes `[^1]`, labels `(name)=` and references `[](#name)`.
 

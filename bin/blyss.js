@@ -104,10 +104,10 @@ if ([command, ...args].some(arg => arg === "--help" || arg === "-h")) {
     if (!report.ok) process.exitCode = 1;
   }).catch(error => fail("Check", error));
 } else if (command === "build") {
-  const run = () => build(projectDir, "./blyss.config.js", { drafts: Boolean(parsed.options.drafts) });
+  const run = onFile => build(projectDir, "./blyss.config.js", { drafts: Boolean(parsed.options.drafts), onFile });
   // blyss serve --watch runs each of its builds as this command, in a process of its own, and says so in the
   // environment of that process: such a build tells the server what the configuration says by now and which
-  // modules it has imported (see src/server/watch.js).
+  // modules it has imported and files its texts name (see src/server/watch.js).
   const built = process.env[forServer] && process.send ? tellServer(async () => servedOf(projectDir, await loadConfig(projectDir)), run) : run();
   built.catch(error => fail("Build", error));
 } else {

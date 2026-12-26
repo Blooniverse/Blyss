@@ -39,7 +39,7 @@ scripts/local-testing-package.sh [path/to/website]   # pack Blyss, then build we
 - Do not introduce dependencies without a demonstrated requirement.
 - Preserve compatibility with Node.js 24 and newer.
 - Keep this repository engine-only: website content, static assets, templates and components belong in `starters/lean/`; the root `blyss.config.js` only previews the starter.
-- Keep authored content, static assets, source code, templates, and generated output separate; only a component in `components/<name>/` keeps its template, stylesheet and script together, while its texts stay in `_content/`.
+- Keep authored content, static assets, source code, templates, and generated output separate; only a component in `components/<name>/` keeps its template, stylesheet and script together, while its texts stay in `_content/`, and only a widget in `widgets/` its module and stylesheet, while its data stay in the Markdown.
 - Keep every component configurable per instance: a block in the Markdown of a page, post or doc gives a component a text and settings of its own, without a change to the component or to `blyss.config.js`.
 - Trust the authors: their HTML passes through unsanitised. Code that reads it handles valid HTML and common mistakes; HTML malformed on purpose is out of scope.
 - Treat `public/` as disposable generated output.

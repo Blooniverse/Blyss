@@ -1,11 +1,11 @@
 import { cp, readdir, readFile, stat } from "node:fs/promises";
-import { basename, join, relative } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import { BlyssError } from "../errors.js";
 import { publishRenderer, readRenderer } from "./browser.js";
 import { isDirective, recentPosts } from "./directives.js";
 import { renderDocument, renderMarkdown } from "./markdown.js";
-import { isSystemFile } from "./paths.js";
+import { isPublished } from "./paths.js";
 import { applyTemplate, escapeHtml, labelValues } from "./render.js";
 import { basePathOf, refuse } from "./settings.js";
 import { splitTexts } from "./texts.js";
@@ -33,19 +33,29 @@ function settingsOf({ written, metadata }) {
   return typed(written, metadata);
 }
 
-// A component's optional data file checks its settings and returns further values for its template. It can also name
-// the languages of the fenced code blocks that the component shows, such as export const languages = ["mermaid"],
-// and ask for the renderer of Blyss in the browser, with export const renderer = true (see browser.js).
+// A component's optional data file checks its settings and returns further values for its template. It can also
+// - name the languages of the fenced code blocks that the component shows, with export const languages = ["mermaid"];
+// - tell that the text of the component is code or data and no Markdown, with export const code = true, as it is for a
+//   component that names languages;
+// - name directives that the component serves beside the one of its own name, such as those of MyST, with
+//   export const directives = [{ name: "anywidget", arg: "module", options: ["css"], ignores: ["label"] }]: arg is the
+//   setting that the text after the name of the directive sets, options are the settings that the directive can have,
+//   any without them, and ignores are options of MyST that change nothing, of which the build warns;
+// - ask for the renderer of Blyss in the browser, with export const renderer = true (see browser.js).
 async function importData(file, location) {
   const url = pathToFileURL(file).href;
   let data;
   let languages;
+  let code;
+  let directives;
   let renderer;
   try {
-    ({ default: data, languages = [], renderer = false } = await import(url));
+    ({ default: data, languages = [], code = languages?.length > 0, directives = [], renderer = false } = await import(url));
   } catch (error) {
     // Only the data file itself may be missing, not a module it imports.
-    if (error?.code === "ERR_MODULE_NOT_FOUND" && error.url === url) return { data: () => ({}), languages: [], renderer: false };
+    if (error?.code === "ERR_MODULE_NOT_FOUND" && error.url === url) {
+      return { data: () => ({}), languages: [], code: false, directives: [], renderer: false };
+    }
     throw error;
   }
   if (typeof data !== "function") {
@@ -55,18 +65,22 @@ async function importData(file, location) {
     throw new BlyssError(`Cannot build ${location}: its languages must be a list of the languages of the code blocks that ` +
       'the component shows, each without a space, such as ["mermaid"].');
   }
+  if (typeof code !== "boolean" || (languages.length && !code)) {
+    throw new BlyssError(`Cannot build ${location}: its code must be true or false, and true with languages. With true, the text ` +
+      "of the component is code or data, which it gets as it is written, and no Markdown.");
+  }
+  const isNames = value => value === undefined || (Array.isArray(value) && value.every(name => typeof name === "string"));
+  if (!Array.isArray(directives) || !directives.every(directive => typeof directive?.name === "string" && /^[a-zA-Z][a-zA-Z0-9-]*$/.test(directive.name) &&
+    ["undefined", "string"].includes(typeof directive.arg) && isNames(directive.options) && isNames(directive.ignores))) {
+    throw new BlyssError(`Cannot build ${location}: its directives must be a list of the directives that the component serves, each with ` +
+      'its name and, if it has them, arg, options and ignores, such as [{ name: "anywidget", arg: "module", options: ["css"] }].');
+  }
   if (typeof renderer !== "boolean") {
     throw new BlyssError(`Cannot build ${location}: its renderer must be true or false. With true, the build publishes ` +
       "the renderer of Blyss with the website, for a script of the component that reads Markdown in the browser.");
   }
-  return { data, languages, renderer };
+  return { data, languages, code, directives, renderer };
 }
-
-// A name that starts with a dot or an underscore marks what the browser does not need, such as a module that a data
-// file imports, notes or the files of an editor: such a file or directory of a component is not published, wherever
-// it lies in the directory of the component, and such a directory beside the components is no component. Neither is
-// a file that the operating system writes there (see isSystemFile).
-const isPublished = file => !/^[._]/.test(basename(file)) && !isSystemFile(file);
 
 // A component is a directory components/<name>/ with a template, <name>.html, which {{<name>}} shows in the templates
 // of the website and the directive {<name>} in its Markdown. The placeholders of that template are, each replacing an earlier one of its
@@ -94,7 +108,8 @@ const isPublished = file => !/^[._]/.test(basename(file)) && !isSystemFile(file)
 // /components/shared/ in the same way, for the scripts and the stylesheets that several components load.
 const sharedDirectory = "shared";
 
-export async function loadComponents(projectDir, config, directory, texts) {
+// files finds the files that a component's settings name (see files.js).
+export async function loadComponents(projectDir, config, directory, texts, files) {
   const location = relative(projectDir, directory);
   const entries = await readdir(directory, { withFileTypes: true }).catch(error => {
     if (error.code === "ENOENT") return [];
@@ -102,6 +117,9 @@ export async function loadComponents(projectDir, config, directory, texts) {
   });
   const components = new Map();
   const languages = new Map(); // the component that shows the code blocks of each language
+  // What each directive that shows a component or the newest posts in Markdown shows (see component in directives.js).
+  const names = new Map([[recentPosts, { component: recentPosts }]]);
+  const served = []; // the directives that the components serve beside those of their own names
   let inBrowser = false; // whether a component asks for the renderer of Blyss in the browser
   let shared; // the path of components/shared/, if the website has it
   // Sorted names make the build independent of the file system. A directory whose name starts with a dot or an
@@ -129,7 +147,7 @@ export async function loadComponents(projectDir, config, directory, texts) {
       if (error.code !== "ENOENT") throw error;
       throw new BlyssError(`Cannot build ${join(location, name)}: a component needs a template, ${name}.html.`);
     });
-    const { data, languages: shown, renderer } = await importData(join(path, `${name}.data.js`), join(location, name, `${name}.data.js`));
+    const { data, languages: shown, code, directives, renderer } = await importData(join(path, `${name}.data.js`), join(location, name, `${name}.data.js`));
     inBrowser ||= renderer;
     for (const language of shown) {
       if (languages.has(language) && languages.get(language) !== name) {
@@ -137,8 +155,18 @@ export async function loadComponents(projectDir, config, directory, texts) {
       }
       languages.set(language, name);
     }
-    const code = shown.length > 0;
     components.set(name, { path, template, data, code, values: {} });
+    names.set(name, { component: name });
+    served.push(...directives.map(directive => ({ ...directive, component: name })));
+  }
+  for (const directive of served) {
+    const { name, component } = directive;
+    const owner = isDirective(name) || name === recentPosts ? "Blyss" : names.get(name)?.component;
+    if (owner) {
+      throw new BlyssError(`Cannot build ${join(location, component, `${component}.data.js`)}: its directives name {${name}}, ` +
+        `which is a directive of ${owner} already.`);
+    }
+    names.set(name, directive);
   }
 
   // The renderer of Blyss for the browser, if a component asks for it.
@@ -179,6 +207,18 @@ export async function loadComponents(projectDir, config, directory, texts) {
     const ownSettings = { ...settings[name], ...(own && settingsOf(own)) };
     const { data, code } = components.get(name);
     const { labels } = config.site.languages[languageKey];
+    // Where the relative path in a setting starts: at the text that sets it, or at the folder of the website if
+    // blyss.config.js does. If several set it, the value tells whose it is.
+    const directoryOf = (setting, value) => {
+      const origins = [[own?.metadata, dirname(file ?? "")], [settings[name], "."], [text?.metadata, dirname(text?.sourceFile ?? "")]]
+        .filter(([values]) => Object.hasOwn(values ?? {}, setting));
+      const [, directory] = origins.find(([values]) => values[setting] === value) ?? origins[0] ?? [undefined, own ? dirname(file) : "."];
+      return directory;
+    };
+    const refuseSetting = (setting, value, requirement) => (own === undefined
+      ? refuse(`components.${name}.${setting}`, value, requirement)
+      : new BlyssError(`Cannot build ${file}: its {${own.directive ?? name}} block cannot use ${setting} ${JSON.stringify(value)}, ` +
+        `which must be ${requirement}.`));
     const content = code ? escapeHtml(markdown.replace(/^\n+|\s+$/g, "")) : renderMarkdown(markdown, origin, labels);
     return {
       baseUrl: escapeHtml(config.site.baseUrl),
@@ -190,12 +230,18 @@ export async function loadComponents(projectDir, config, directory, texts) {
       ...await data({
         settings: ownSettings, languageKey, content, texts: code ? [] : splitTexts(markdown, origin, labels).texts, source: markdown,
         frontMatter: metadata, escapeHtml, basePath, labels,
+        // Whether a block in a text shows the component, and not the component as it is, which every build prepares.
+        block: own !== undefined,
         // Reads a text like that of a page, of a post or of a doc, as the renderer does in the browser.
         renderDocument: text => renderDocument(text, origin ?? join(location, name), labels),
-        refuse: (setting, value, requirement) => (own === undefined
-          ? refuse(`components.${name}.${setting}`, value, requirement)
-          : new BlyssError(`Cannot build ${file}: its {${name}} block cannot use ${setting} ${JSON.stringify(value)}, ` +
-            `which must be ${requirement}.`))
+        refuse: refuseSetting,
+        // The URL of the file that a setting names, as MyST finds it, or that of another website (see find in files.js).
+        // The path of a website that is hosted below one is not part of it.
+        async urlOf(setting, value) {
+          const { url, requirement } = await files.find(value, directoryOf(setting, value));
+          if (requirement) throw refuseSetting(setting, value, requirement);
+          return url;
+        }
       })
     };
   }
@@ -211,8 +257,7 @@ export async function loadComponents(projectDir, config, directory, texts) {
     unknown,
     former,
     languages,
-    // The names of the directives that show the components and the newest posts in Markdown (see directives.js).
-    names: new Set([...components.keys(), recentPosts]),
+    names,
     valuesOf,
     // The placeholders of one page in a language: {{<name>}} shows a component, counted for its {{id}}. Called with the
     // values that valuesOf made of a directive, it shows the component with these.

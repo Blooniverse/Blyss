@@ -543,7 +543,7 @@ describe("a generated starter", () => {
     const notFoundPages = ["404.html", "en/404.html", "de/404.html"];
     // Static files are copied as they are; components publish the files of their directories but their templates,
     // their data files and what has a name that starts with a dot or an underscore, and the renderer of Blyss, which
-    // the live demo asks for.
+    // the live demo asks for. The widgets are published at /widgets/.
     const componentFiles = (await listStarterFiles(join(starter, "components")))
       .filter(file => file.includes("/") && !/(?:^|\/)[._]/.test(file) && !/\.(?:html|data\.js)$/.test(file));
     const rendererFiles = Object.keys(await readRenderer()).map(file => `blyss-renderer/${file}`);
@@ -558,7 +558,8 @@ describe("a generated starter", () => {
     for (const language of ["en", "de"]) assert.ok(feeds.includes(`${language}/feed.xml`), language);
     for (const feed of feeds) assert.ok(/^\w+\/feed\.xml$/.test(feed) || pages.includes(feed.replace(/feed\.xml$/, "index.html")), feed);
     assert.deepEqual(await listFiles(join(site, "public")), [...await listStarterFiles(join(starter, "static")),
-      ...[...componentFiles, ...rendererFiles].map(file => `components/${file}`), "sitemap.xml", "staticwebapp.config.json", ...pages,
+      ...[...componentFiles, ...rendererFiles].map(file => `components/${file}`),
+      ...(await listStarterFiles(join(starter, "widgets"))).map(file => `widgets/${file}`), "sitemap.xml", "staticwebapp.config.json", ...pages,
       ...notFoundPages, ...feeds].sort());
     for (const page of [...pages, ...notFoundPages]) {
       const html = await readFile(join(site, "public", page), "utf8");
@@ -4489,6 +4490,35 @@ describe("co-authoring with agents", () => {
       });
     } finally {
       await rm(watched, { force: true });
+    }
+  });
+
+  test("blyss serve --watch follows a file that a widget names, wherever it is, also once it is there", async () => {
+    const watched = join(site, "_content", "en", "pages", "watched.md");
+    const directory = join(site, "lib");
+    const file = join(directory, "far.mjs");
+    await mkdir(directory);
+    await writeFile(file, "export default { render() {} }; // one\n");
+    await writeFile(watched, "---\ntitle: Watched\n---\n\n```{anywidget} /lib/far.mjs\n```\n");
+    // Nothing while a build replaces the output.
+    const shown = async base => {
+      const module = (await (await fetch(`${base}/en/pages/watched/`)).text()).match(/ data-module="([^"]+)"/)?.[1];
+      return module ? (await fetch(`${base}${module}`)).text() : "";
+    };
+    try {
+      await whileWatching(site, async (base, written) => {
+        await until(async () => /one/.test(await shown(base)), () => `the widget, which wrote: ${written()}`);
+        await writeFile(file, "export default { render() {} }; // two\n");
+        await until(async () => /two/.test(await shown(base)), () => `the change of the widget, which wrote: ${written()}`);
+        // A build without the file fails, and the next one is due once it is back.
+        await rm(file);
+        await until(() => /there is no .*far\.mjs/.test(written()), () => `the failure without the widget, which wrote: ${written()}`);
+        await writeFile(file, "export default { render() {} }; // three\n");
+        await until(async () => /three/.test(await shown(base)), () => `the return of the widget, which wrote: ${written()}`);
+      });
+    } finally {
+      await rm(watched, { force: true });
+      await rm(directory, { recursive: true, force: true });
     }
   });
 

@@ -9,6 +9,7 @@ import { assertFeedUrls, createFeeds } from "./feeds.js";
 import { hostingFiles, hostingOf } from "./hosting.js";
 import { withBasePath, withExternalLinks } from "./html.js";
 import { createListRecords, parseTags, postsKey, tagKey, tagsKey, trailOf } from "./lists.js";
+import { namedFiles } from "./files.js";
 import { readFragments } from "./fragments.js";
 import { listOrValue, readFrontMatter } from "./front-matter.js";
 import { languagesOf } from "./languages.js";
@@ -283,7 +284,7 @@ async function readerOf(config) {
 // With drafts, it includes the pages, posts and docs that draft: true leaves out of every other build. The errors
 // of the files are gathered (see eachChecked), those of the files of the content first: a page of a faulty website
 // would show the faults of other files.
-export async function prepare(projectDir, configPath = './blyss.config.js', { drafts = false } = {}) {
+export async function prepare(projectDir, configPath = './blyss.config.js', { drafts = false, onFile } = {}) {
   // Options that an earlier build ignored, perhaps one that stopped, are not this build's.
   takeIgnoredOptions();
   const loaded = await loadConfig(projectDir, configPath);
@@ -292,7 +293,8 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   // The whole build uses the checked languages, which have every label and a default language, and the books in order.
   const config = { ...loaded, site: { ...loaded.site, ...languagesOf(loaded) }, books: booksOf(loaded) };
   readWith(reader, config.site.languages);
-  const { componentsDirectory, contentDirectory, publicDirectory, staticDirectory, templatesDirectory } = resolvePaths(projectDir, config);
+  const paths = resolvePaths(projectDir, config);
+  const { componentsDirectory, contentDirectory, publicDirectory, staticDirectory, templatesDirectory } = paths;
   const locate = createLocator(config, publicDirectory);
   const layout = layoutOf(config);
   const mainNavigation = mainNavigationOf(config);
@@ -336,7 +338,8 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   // The files of the drafts that this build leaves out.
   const leftOut = discovered.filter(record => record.type === 'draft').map(record => relative(projectDir, record.sourceFile));
   const fragmentRecords = discovered.filter(record => record.type === 'fragment');
-  const components = await loadComponents(projectDir, config, componentsDirectory, discovered.filter(record => record.type === 'component'));
+  const files = await namedFiles(projectDir, paths, onFile);
+  const components = await loadComponents(projectDir, config, componentsDirectory, discovered.filter(record => record.type === 'component'), files);
   const fragments = await readFragments(projectDir, fragmentRecords, config.site.languages, components);
   // The file of a template in messages, such as templates/document.html.
   const templateFile = name => join(relative(projectDir, templatesDirectory), `${name}.html`);
@@ -380,15 +383,16 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
     return { record, html: withBasePath(withExternalLinks(html, config.site.baseUrl), basePath) };
   }, { sequential: true });
   const ignored = [...content.flatMap(record => unknownFieldsOf(fileOf(record), record.metadata)), ...takeIgnoredOptions()];
-  return { config, content, records, pages, leftOut, ignored, components, translationIndex, publicDirectory,
+  return { config, content, records, pages, leftOut, ignored, components, files, translationIndex, publicDirectory,
     staticDirectory, hosted, feeds };
 }
 
-// With drafts, the build includes the pages, posts and docs that draft: true leaves out of every other build.
-export async function build(projectDir, configPath = './blyss.config.js', { drafts = false } = {}) {
+// With drafts, the build includes the pages, posts and docs that draft: true leaves out of every other build. onFile
+// learns of the files that its texts name (see files.js).
+export async function build(projectDir, configPath = './blyss.config.js', { drafts = false, onFile } = {}) {
   // Content is read, validated and rendered before the previous output is deleted.
-  const { config, records, pages, leftOut, ignored, components, translationIndex, publicDirectory, staticDirectory, hosted, feeds } =
-    await prepare(projectDir, configPath, { drafts });
+  const { config, records, pages, leftOut, ignored, components, files, translationIndex, publicDirectory, staticDirectory, hosted, feeds } =
+    await prepare(projectDir, configPath, { drafts, onFile });
 
   // Without a static directory, there are no files to copy.
   const hasStatic = await stat(staticDirectory).then(info => info.isDirectory(), error => {
@@ -410,6 +414,7 @@ export async function build(projectDir, configPath = './blyss.config.js', { draf
   await mkdir(publicDirectory, { recursive: true });
   if (hasStatic) await cp(staticDirectory, publicDirectory, { recursive: true, force: true, filter: file => !isSystemFile(file) });
   await components.publish(publicDirectory);
+  await files.publish(publicDirectory);
 
   for (const { record, html } of pages) {
     await mkdir(join(record.outputFile, '..'), { recursive: true });
