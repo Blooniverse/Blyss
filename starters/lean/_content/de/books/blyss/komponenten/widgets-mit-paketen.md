@@ -41,7 +41,7 @@ Den Rest erledigen `npx blyss build` und `npm run dev`. Eine Website ohne solche
 - **Fehler**: Bei einem Fehler in einer Quelle hält der Build an und nennt ihre Datei und Zeile, ebenso `npx blyss check`. Fehlt ein Paket, nennt er den Befehl, der es installiert.
 - **Typen**: esbuild entfernt sie, ohne sie zu prüfen, siehe [Die Typen prüfen](#die-typen-prüfen).
 - **Stile**: Nennen Sie das Stylesheet in `:css:`, wie in `:css: /widgets/counter.css`, auch wenn die Quelle es importiert.
-- **Bilder**: Bewahren Sie sie in `static/` auf, und nennen Sie sie mit ihrer URL, in einem Stylesheet etwa mit `url(../assets/img/cup.svg)`. Bilder, die das Stylesheet eines Pakets nennt, werden mit ihm veröffentlicht.
+- **Bilder**: Bewahren Sie sie in `static/` auf, und nennen Sie sie mit ihrer URL, in einem Stylesheet etwa mit `url(../assets/img/cup.svg)`. Für eine Website [unterhalb eines Pfads](/de/books/blyss/bereitstellung/#unterhalb-eines-pfads) ist eine solche relative URL nötig. Bilder, die das Stylesheet eines Pakets nennt, werden mit ihm veröffentlicht.
 - **Schriften**: Deklarieren Sie sie mit `@font-face` im Stylesheet der Website, denn in dem eines Widgets beachten Browser es nicht.
 
 ## Mit Paketen, aber ohne React

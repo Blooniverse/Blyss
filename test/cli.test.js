@@ -4565,10 +4565,17 @@ describe("co-authoring with agents", () => {
         await writeFile(source, 'import { count } from "@/count";\nexport default { render: (): string => `count ${count}` };\n');
         await until(() => written().includes('Could not resolve "@/count"'), () => `the failure without a configuration, which wrote: ${written()}`);
         await writeFile(join(directory, "base.json"), paths("./seven.ts"));
-        await writeFile(configuration, '{ "extends": "./lib/base" }');
+        await writeFile(configuration, '{\n  // "extends": "./old.json",\n  "extends": /* the paths */ "./lib/base",\n}\n');
         await until(shows(base, 7), () => `the configuration, which wrote: ${written()}`);
         await writeFile(join(directory, "base.json"), paths("./eight.ts"));
         await until(shows(base, 8), () => `the change of what it extends, which wrote: ${written()}`);
+        // The baseUrl of one configuration applies to the paths of the other.
+        await writeFile(join(directory, "base.json"), JSON.stringify({ compilerOptions: { paths: { "@/*": ["./lib/*"] } } }));
+        await writeFile(configuration, '{ "extends": "./lib/base", "compilerOptions": { "baseUrl": "." } }');
+        await writeFile(source, 'import { count } from "@/later";\nexport default { render: (): string => `count ${count}` };\n');
+        await until(() => written().includes('Could not resolve "@/later"'), () => `the failure without the file of a short name, which wrote: ${written()}`);
+        await writeFile(join(directory, "later.ts"), "export const count: number = 10;\n");
+        await until(shows(base, 10), () => `the file of a short name, which wrote: ${written()}`);
         // Once npm has installed a package, it writes package.json.
         await writeFile(source, 'import { count } from "counted";\nexport default { render: (): string => `count ${count}` };\n');
         await until(() => written().includes("npm install counted"), () => `the failure without the package, which wrote: ${written()}`);

@@ -41,7 +41,7 @@ A [widget](/en/books/blyss/components/#widgets) in plain Javascript needs no too
 - **Mistakes**: the build stops at an error in a source and names its file and its line, and `npx blyss check` does so as well. A package that is missing is named with the command that installs it.
 - **Types**: esbuild removes them without checking them, see [Check the types](#check-the-types).
 - **Styles**: name the stylesheet in `:css:`, as in `:css: /widgets/counter.css`, also if the source imports it.
-- **Images**: keep them in `static/`, and name them by their URL, as in `url(../assets/img/cup.svg)` in a stylesheet. Those that the stylesheet of a package names are published with it.
+- **Images**: keep them in `static/`, and name them by their URL, as in `url(../assets/img/cup.svg)` in a stylesheet. For a website [below a path](/en/books/blyss/deployment/#below-a-path), a relative URL such as this one is needed. Those that the stylesheet of a package names are published with it.
 - **Fonts**: declare them with `@font-face` in the stylesheet of the website, as browsers ignore it in that of a widget.
 
 ## With packages, but without React

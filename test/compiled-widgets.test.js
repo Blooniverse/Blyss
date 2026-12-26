@@ -107,6 +107,8 @@ describe("the sources of widgets", () => {
       [{ "widgets/one.jsx": importing("@scope/none/part") }, `Cannot build ${one}: Could not resolve "@scope/none/part"\n  1 | import x from "@scope/none/part";\n` +
         "If it is a package of npm, install it in the website: npm install @scope/none\n"],
       [{ "widgets/one.jsx": importing("node:fs") }, `Cannot build ${one}: Could not resolve "node:fs"\n  1 | import x from "node:fs";\nIt is a module of Node.js, which a browser lacks.\n`],
+      [{ "widgets/one.jsx": importing("@/none") }, `Cannot build ${one}: Could not resolve "@/none"\n  1 | import x from "@/none";\n`],
+      [{ "widgets/one.jsx": importing("~/none") }, `Cannot build ${one}: Could not resolve "~/none"\n  1 | import x from "~/none";\n`],
       [{ "widgets/one.jsx": importing("./none") }, `Cannot build ${one}: Could not resolve "./none"\n  1 | import x from "./none";\n`],
       // Only an @import of a stylesheet can name a package.
       [{ "widgets/one.css": '@import "none/all.css";\n' }, `Cannot build ${join("widgets", "one.css")}: Could not resolve "none/all.css"\n  1 | @import "none/all.css";\n` +
@@ -154,9 +156,9 @@ describe("the sources of widgets", () => {
     await cp(join(site, "public", "widgets", "blyss-shared"), join(site, "widgets", "blyss-shared"), { recursive: true });
     assert.match(run(["build"]).stderr, /^Cannot build with widgets.blyss-shared.chunk-\w+\.js: Blyss writes a file of its own at \/widgets\/blyss-shared\/chunk-\w+\.js\.\nRemove or rename it\.\n$/);
     await rm(join(site, "widgets", "blyss-shared"), { recursive: true });
-    await put({ "lib/far.js": "export const far = ;\n", "widgets/two.ts": "export default {;\n" });
+    await put({ "lib/far.js": "\nexport const far = ;\n", "widgets/two.ts": "export default {;\n" });
     const { errors } = JSON.parse(run(["check", "--json"]).stdout);
-    assert.deepEqual(errors.map(({ file }) => file).sort(), [join("lib", "far.js"), join("widgets", "two.ts")]);
+    assert.deepEqual(errors.map(({ file, line }) => [file, line]).sort(), [[join("lib", "far.js"), 2], [join("widgets", "two.ts"), 1]]);
     await put(sources);
     await put({ "widgets/two.ts": "export default { a: 1, a: 2 };\n" });
     const { ok, warnings } = JSON.parse(run(["check", "--json"]).stdout);
