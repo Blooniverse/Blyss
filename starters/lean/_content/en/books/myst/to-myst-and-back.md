@@ -44,7 +44,8 @@ Blyss takes no notice of `myst.yml`, the link or `_build/`: `npx blyss build` wo
 
 ### What carries over
 
-- **As it is**: Markdown, callouts, figures, formulae, grids, cards, footnotes, labels, references, diagrams with `{mermaid}`, and widgets. Plain Javascript widgets work best; see [Write a widget](/en/books/blyss/components/#write-a-widget).
+- **As it is**: Markdown, callouts, figures, formulae, grids, cards, footnotes, labels, references, diagrams with `{mermaid}`, and widgets that are finished modules, `.mjs` or `.js`, of a single file.
+- **After one step**: Myst makes no modules of the sources of widgets, such as `widgets/counter.jsx`. Make a finished one yourself, as in [One widget for Blyss and Myst](/en/books/blyss/components/widgets-with-packages/#one-widget-for-blyss-and-myst).
 - **With a message**: Myst leaves out the fields that only Blyss has, such as `translationKey`.
 - **Not at all**: components such as `{componentGallery}`, `{contribution}` and `{recentPosts}`. Myst reports an unknown directive and shows its source. A [plugin](https://mystmd.org/guide/javascript-plugins) of the same name could show them.
 - **Links between docs**: Blyss writes `/en/books/demo/writing/`, but Myst gives its pages addresses of its own, so such a link leads nowhere there. Rewrite them as links to files, as in `[Writing](./writing/index.md)`, if the text moves for good.
@@ -92,6 +93,7 @@ A few habits keep a text at home in both tools:
 | a link to the `id` that a heading gets by itself | a label above the heading, as in `(my-label)=` | the two tools make different ids, above all from letters such as ä and é |
 | a label such as `(größe)=` | `(size)=`, with plain letters | Myst does not read the label |
 | `% remark` | `<!-- remark -->` | Blyss shows the first one |
+| `save_changes` in a widget | nothing, or `useState` in React | the theme of Myst does not know it yet, and the widget vanishes |
 | `> **Note**` and other forms of one's own | `:::{note}` | both make a callout of it |
 
 What stays open is the link from one doc to another. The [roadmap](/en/books/myst/roadmap/#under-consideration) names it first among the ideas.

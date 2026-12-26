@@ -172,7 +172,7 @@ The function receives, among others:
 - `labels`: the labels of the language.
 - `renderDocument`: a function that returns the HTML of a Markdown text, read like that of a page, a post or a doc.
 - `refuse`: creates a setting error naming the component.
-- `urlOf`: an asynchronous function that returns the URL of the file that a setting names, as in `await urlOf("cover", cover)`. It finds the file as [widgets](#files-of-a-widget) find theirs, publishes it if need be and stops the build if it is missing.
+- `urlOf`: an asynchronous function that returns the URL of the file that a setting names, as in `await urlOf("cover", cover)`. It finds the file as [widgets](#files-of-a-widget) find theirs, publishes it if need be and stops the build if it is missing. With `{ module: true }` as a third argument, it also refuses JSX and Typescript that no browser can run, and warns of a module that imports a package by its name.
 - `block`: whether a block in a text shows the component, and not the component as it is, which each build prepares.
 
 The data file receives block overrides in the same way as ordinary settings and text.
@@ -343,7 +343,7 @@ export default {
 - `signal` tells that the widget has gone from the page, for what is to be cleaned up. Myst does not give it yet.
 - Beside `render`, a module can export `initialize`, which runs before it, or a function that returns both.
 
-A module is finished Javascript: Blyss publishes it as it is, and a browser cannot find the packages of npm by their names. A widget that uses some needs a bundler, such as [esbuild](https://esbuild.github.io/), which makes one file of all.
+A module in Javascript, `.mjs` or `.js`, is finished: Blyss publishes it as it is, as Myst does, and a browser runs it without further help. A widget can also be written in JSX or Typescript, and use packages of npm, such as React. Blyss then makes the module of it: see [Widgets with packages and React](/en/books/blyss/components/widgets-with-packages/).
 
 ### Files of a widget
 
@@ -351,17 +351,19 @@ Paths mean the same as in Myst:
 
 | Path | File |
 | --- | --- |
-| `/widgets/counter.mjs` | in the folder of the website: here in `widgets/`, which is published at `/widgets/` |
+| `/widgets/counter.mjs` or `/widgets/counter.js` | in the folder of the website: here in `widgets/`, which is published at `/widgets/` |
+| `/widgets/counter.js`, if `widgets/` holds `counter.jsx`, `.tsx` or `.ts` instead | the module that Blyss makes of this source |
 | `./counter.mjs` or `counter.mjs` | beside the Markdown file |
 | `https://example.org/counter.mjs` | on another website |
 
 - Beyond Myst, a path that starts with `/` also finds a file in `static/`, as every link of Blyss does.
-- Keep a widget of several files in `widgets/`. A file elsewhere, such as one beside the text, is published alone and under a name of its own, so it cannot load the files beside it.
+- Keep a widget of several files in `widgets/`. Myst copies only the module that the text names, so for both tools, a module is a single file. A file elsewhere, such as one beside the text, is published alone and under a name of its own, so it cannot load the files beside it.
 - `directories.widgets` in `blyss.config.js` names another directory than `widgets/`. In it, a name that starts with `.` or `_` is not published.
 - In `blyss.config.js`, a relative path starts at the folder of the website.
 - A missing file stops the build, and so does a file that both `widgets/` and `static/widgets/` hold.
 
-Blyss differs from Myst in two points:
+Blyss differs from Myst in three points:
 
 - **Data**: Myst also reads JSON5, such as data with comments. Blyss would need a further dependency for it, so any other text than JSON stops the build. Plain JSON works in both.
 - **Other websites**: Myst copies a module from another website when it builds. With Blyss, the browser of a visitor loads it from there, which tells that website the visitor's IP address, and that website has to allow it. A copy in `widgets/` avoids both.
+- **Sources**: Myst publishes finished modules only. Blyss also makes modules of [sources](/en/books/blyss/components/widgets-with-packages/), and tells how one widget serves both.

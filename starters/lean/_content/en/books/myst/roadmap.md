@@ -25,14 +25,14 @@ Status: 26 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 | 2.0.0 | Widgets with `{anywidget}`, diagrams with `{mermaid}`, and paths as in Myst | [165](https://github.com/Blooniverse/Blyss/pull/165) |
 | 2.0.0 | A comparison of terms, in [Terminology](/en/books/blyss/terminology/) | [166](https://github.com/Blooniverse/Blyss/pull/166) |
 | 2.0.0 | A [solar system](/en/books/demo/components/solar-system/), which shows how far a widget can go | [168](https://github.com/Blooniverse/Blyss/pull/168) |
+| 2.0.0 | [Widgets in JSX and Typescript](/en/books/blyss/components/widgets-with-packages/), with React and other packages of npm; finished modules, `.mjs` and `.js`, are published as they are, as in Myst | [170](https://github.com/Blooniverse/Blyss/pull/170) |
 
 ## What comes next
 
-1. **Widgets in JSX and Typescript**: Blyss compiles them with a bundler that only websites with such widgets install, so that they can use React and packages of npm. Finished modules, whose names end in `.mjs`, are published as they are, as in Myst. (Issue 161)
-2. **More building blocks**: tabs, dropdowns, asides and buttons. (Issue 145)
-3. **Advice on the building blocks**: which one helps when, for authors and for AI agents, and how HTML of one's own can match them. (Issue 145)
-4. **Small roles**: abbreviations, keys, subscript and superscript, deleted and underlined text, and small capitals. (Issue 145)
-5. **More directives**: tables with captions, tables from lists and from comma-separated values (CSV), code with a caption and a file name, quotations with their source, glossaries, and a table of contents. (Issue 145)
+1. **More building blocks**: tabs, dropdowns, asides and buttons. (Issue 145)
+2. **Advice on the building blocks**: which one helps when, for authors and for AI agents, and how HTML of one's own can match them. (Issue 145)
+3. **Small roles**: abbreviations, keys, subscript and superscript, deleted and underlined text, and small capitals. (Issue 145)
+4. **More directives**: tables with captions, tables from lists and from comma-separated values (CSV), code with a caption and a file name, quotations with their source, glossaries, and a table of contents. (Issue 145)
 
 On demand, once a website needs them:
 

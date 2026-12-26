@@ -43,6 +43,8 @@ npm run test
 
 `myst-parser` and `markdown-it-dollarmath` are optional peer dependencies, pinned to exact versions: npm installs them only in a website that asks for them, and in this repository as development dependencies. With them, the experimental option `markdown: "myst"` lets `myst-parser` read the Markdown; `src/build/myst.js` turns its tree into the tokens of `marked`, and only a build with the option loads it. `scripts/compare-markdown.sh [path/to/website]` builds a website with both and compares the output; the job `build-myst` of the CI runs it and the tests with `myst-parser`, and is not required, so that a fault of the option blocks no merge.
 
+`esbuild` is an optional peer dependency as well, pinned because its minor versions can break. `src/build/widgets.js` makes the modules of the [widgets with sources](/en/books/blyss/components/widgets-with-packages/) with it, and only a build of a website that has some loads it.
+
 Only `src/build/libraries.js` names the three dependencies. For a component that reads Markdown in the browser, `src/build/browser.js` publishes `markdown.js` and the modules that it imports as they are, with a `libraries.js` that names copies of the libraries. These modules must therefore use nothing that only Node.js has; a test checks their imports.
 
 Check a change to the engine with the starter in both languages. How to maintain a website that Blyss created is in [Installation](/en/books/blyss/installation/) and [Deployment](/en/books/blyss/deployment/).

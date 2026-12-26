@@ -17,6 +17,7 @@ Blyss follows Myst wherever it can. This doc names the places where it does not,
 | Dollar signs in prices | `$5 and $10` becomes a formula | it stays a text | prices are more common on websites than such formulae |
 | Data of a widget | JSON or JSON5 | JSON | JSON5 would need a further package |
 | A widget of another website | is copied by the build | is loaded by the browser of the visitor | the build fetches nothing from other servers |
+| Sources of widgets, such as JSX | are not read | become modules | nobody should need a second tool for a widget |
 | Paths that start with `/` | the folder of the project | also `static/` | every link of a website of Blyss works like this |
 | Theme and template | two words for one thing | two things | a [theme](/en/books/blyss/templates/#your-own-theme) is all that makes the look, a template one file |
 

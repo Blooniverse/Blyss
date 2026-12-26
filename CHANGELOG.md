@@ -134,6 +134,14 @@
   starter. The Demo Book shows two: a recipe that scales with the
   servings, and a solar system in three dimensions, with each planet where
   it stands on a date.
+- **Widgets with packages and React**: Blyss makes modules of the sources
+  `.jsx`, `.tsx` and `.ts` in `widgets/`, which can import packages of npm,
+  such as React, and names `widgets/counter.jsx` as `/widgets/counter.js`.
+  It needs `esbuild` for them, an optional peer dependency: a website that
+  has such sources installs it with
+  `npm install --save-exact esbuild@0.28.2`, and nothing changes for other
+  websites. Javascript, `.mjs` and `.js`, is published as it is, as in
+  Myst, and a warning names a module that imports a package.
 - **Directives of components**: the data file of a component can name
   further directives that show it, with `export const directives`, and tell
   with `export const code = true` that its text is no Markdown; it can find

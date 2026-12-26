@@ -9,7 +9,7 @@ translationKey: myst-abstract
 
 **Where Blyss stands.** Callouts, figures, formulae, grids, cards, diagrams, widgets, labels and references are written as in Myst, and so are the main fields of the front matter. Myst's own tool reads every Markdown file of the starter, more than 200. The only directives that it does not know are Blyss's own additions, such as the components of the website.
 
-**What comes next.** Widgets written in JSX or Typescript, then tabs, dropdowns and asides, then small roles such as `{kbd}` and `{abbr}`, tables with captions, and glossaries. The [roadmap](/en/books/myst/roadmap/) gives an order, but no dates.
+**What comes next.** Tabs, dropdowns and asides, then small roles such as `{kbd}` and `{abbr}`, tables with captions, and glossaries. The [roadmap](/en/books/myst/roadmap/) gives an order, but no dates.
 
 **What Myst is.** A language, a specification and a set of tools, made by the community of Project Jupyter. Jupyter Book 2 is a ready-made configuration of these tools. [Myst at a glance](/en/books/myst/overview/) introduces them.
 

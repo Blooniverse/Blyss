@@ -272,9 +272,10 @@ async function readerOf(config) {
     return (await import("./myst.js")).readMyst;
   } catch (error) {
     const { peerDependencies } = JSON.parse(await readFile(new URL("../../package.json", import.meta.url), "utf8"));
-    const missing = error?.code === "ERR_MODULE_NOT_FOUND" && Object.keys(peerDependencies).find(name => error.message.includes(`'${name}'`));
+    const needed = ["markdown-it-dollarmath", "myst-parser"];
+    const missing = error?.code === "ERR_MODULE_NOT_FOUND" && needed.find(name => error.message.includes(`'${name}'`));
     if (!missing) throw error;
-    const packages = Object.entries(peerDependencies).map(([name, version]) => `${name}@${version}`).join(" ");
+    const packages = needed.map(name => `${name}@${peerDependencies[name]}`).join(" ");
     throw new BlyssError(`Cannot read Markdown with myst-parser: ${missing} is not installed.\nInstall its packages in the website with:\n` +
       `  npm install --save-exact ${packages}`, { cause: error });
   }
@@ -382,7 +383,7 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
     });
     return { record, html: withBasePath(withExternalLinks(html, config.site.baseUrl), basePath) };
   }, { sequential: true });
-  const ignored = [...content.flatMap(record => unknownFieldsOf(fileOf(record), record.metadata)), ...takeIgnoredOptions()];
+  const ignored = [...content.flatMap(record => unknownFieldsOf(fileOf(record), record.metadata)), ...takeIgnoredOptions(), ...files.warnings];
   return { config, content, records, pages, leftOut, ignored, components, files, translationIndex, publicDirectory,
     staticDirectory, hosted, feeds };
 }

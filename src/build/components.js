@@ -236,9 +236,10 @@ export async function loadComponents(projectDir, config, directory, texts, files
         renderDocument: text => renderDocument(text, origin ?? join(location, name), labels),
         refuse: refuseSetting,
         // The URL of the file that a setting names, as MyST finds it, or that of another website (see find in files.js).
-        // The path of a website that is hosted below one is not part of it.
-        async urlOf(setting, value) {
-          const { url, requirement } = await files.find(value, directoryOf(setting, value));
+        // The path of a website that is hosted below one is not part of it. With { module: true }, a browser has to be
+        // able to run the file.
+        async urlOf(setting, value, options) {
+          const { url, requirement } = await files.find(value, directoryOf(setting, value), options);
           if (requirement) throw refuseSetting(setting, value, requirement);
           return url;
         }

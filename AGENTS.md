@@ -112,7 +112,7 @@ CI tests the newest Node.js 24 and 26. To test the oldest supported version: `N=
 
 ## Dependencies
 
-Blyss depends on marked, Temml and highlight.js, none of which has dependencies of its own, as `README.md` and the starter promise. myst-parser and markdown-it-dollarmath, which the experimental option `markdown: "myst"` needs, are optional peer dependencies, pinned to exact versions and installed here as development dependencies: npm leaves them out of a website that does not install them. A change to the version of one in `package.json` requires an assessment of its compatibility with Blyss, which the pull request reports:
+Blyss depends on marked, Temml and highlight.js, none of which has dependencies of its own, as `README.md` and the starter promise. myst-parser and markdown-it-dollarmath, which the experimental option `markdown: "myst"` needs, are optional peer dependencies, pinned to exact versions and installed here as development dependencies: npm leaves them out of a website that does not install them. So is esbuild, which makes the modules of widgets from their sources: assess it with the websites of "Widgets with packages and React" in the starter's book, in a browser, as no test here holds React. A change to the version of one in `package.json` requires an assessment of its compatibility with Blyss, which the pull request reports:
 
 - **Release notes**: read those of every version after the current one, up to the new one, and name each change that concerns Blyss, breaking changes and deprecations first.
 - **Node.js**: the `engines` of the new version allow Node.js 24.0.0 and every later version.

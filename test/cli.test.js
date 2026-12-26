@@ -4248,9 +4248,10 @@ describe("the experimental reader myst-parser", () => {
 
   test("tells how to install the packages of myst-parser if a website lacks them", async () => {
     await useSetting("myst");
-    const { peerDependencies } = blyss;
-    const packages = Object.entries(peerDependencies).map(([name, version]) => `${name}@${version}`).join(" ");
-    for (const name of Object.keys(peerDependencies)) {
+    // Not those of the other optional packages, such as esbuild.
+    const needed = ["markdown-it-dollarmath", "myst-parser"];
+    const packages = needed.map(name => `${name}@${blyss.peerDependencies[name]}`).join(" ");
+    for (const name of needed) {
       // Node.js cannot find the package, as in a website that has not installed it.
       const hide = `import { registerHooks } from "node:module";
 registerHooks({ resolve(specifier, context, next) {
@@ -4519,6 +4520,114 @@ describe("co-authoring with agents", () => {
     } finally {
       await rm(watched, { force: true });
       await rm(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("blyss serve --watch builds a widget again whenever what it imports changes, also outside widgets/ and after an error", async () => {
+    const source = join(site, "widgets", "counted.ts");
+    const directory = join(site, "lib");
+    const file = join(directory, "count.ts");
+    const configuration = join(site, "tsconfig.json");
+    const installed = join(site, "node_modules", "counted");
+    const manifest = await readFile(join(site, "package.json"), "utf8");
+    await mkdir(directory);
+    await writeFile(source, 'import { count } from "../lib/count";\nexport default { render: (): string => `count ${count}` };\n');
+    await writeFile(file, "export const count: number = 1;\n");
+    const shows = (base, count) => async () => new RegExp(`count ?\\$?{?${count}|=${count}[,;]`).test(await (await fetch(`${base}/widgets/counted.js`)).text());
+    try {
+      await whileWatching(site, async (base, written) => {
+        await until(shows(base, 1), () => `the widget, which wrote: ${written()}`);
+        await writeFile(file, "export const count: number = 2;\n");
+        await until(shows(base, 2), () => `the change of the file, which wrote: ${written()}`);
+        await writeFile(file, "export const count: number = ;\n");
+        await until(() => /Cannot build lib.count\.ts: /.test(written()), () => `the error in the file, which wrote: ${written()}`);
+        await writeFile(file, "export const count: number = 3;\n");
+        await until(shows(base, 3), () => `the mended file, which wrote: ${written()}`);
+        await rm(file);
+        await until(() => /Could not resolve "\.\.\/lib\/count"/.test(written()), () => `the failure without the file, which wrote: ${written()}`);
+        await writeFile(file, "export const count: number = 4;\n");
+        await until(shows(base, 4), () => `the return of the file, which wrote: ${written()}`);
+        // The error is one of the source, but the file mends it.
+        await writeFile(file, "export const counted: number = 5;\n");
+        await until(() => /No matching export in "lib\/count\.ts"/.test(written()), () => `the failure without the export, which wrote: ${written()}`);
+        await writeFile(file, "export const count: number = 5;\n");
+        await until(shows(base, 5), () => `the return of the export, which wrote: ${written()}`);
+        // A file can make room for a directory of its name.
+        await rm(file);
+        await until(() => written().split('Could not resolve "../lib/count"').length > 2, () => `the second failure without the file, which wrote: ${written()}`);
+        await mkdir(join(directory, "count"));
+        await writeFile(join(directory, "count", "index.ts"), "export const count: number = 6;\n");
+        await until(shows(base, 6), () => `the directory, which wrote: ${written()}`);
+        // esbuild reads the configurations of Typescript by itself, also what one of them extends.
+        const paths = path => JSON.stringify({ compilerOptions: { paths: { "@/*": [path] } } });
+        await writeFile(join(directory, "seven.ts"), "export const count: number = 7;\n");
+        await writeFile(join(directory, "eight.ts"), "export const count: number = 8;\n");
+        await writeFile(source, 'import { count } from "@/count";\nexport default { render: (): string => `count ${count}` };\n');
+        await until(() => written().includes('Could not resolve "@/count"'), () => `the failure without a configuration, which wrote: ${written()}`);
+        await writeFile(join(directory, "base.json"), paths("./seven.ts"));
+        await writeFile(configuration, '{\n  // "extends": "./old.json",\n  "extends": /* the paths */ "./lib/base",\n}\n');
+        await until(shows(base, 7), () => `the configuration, which wrote: ${written()}`);
+        await writeFile(join(directory, "base.json"), paths("./eight.ts"));
+        await until(shows(base, 8), () => `the change of what it extends, which wrote: ${written()}`);
+        // The baseUrl of one configuration applies to the paths of the other.
+        await writeFile(join(directory, "base.json"), JSON.stringify({ compilerOptions: { paths: { "@/*": ["./lib/*"] } } }));
+        await writeFile(configuration, '{ "extends": "./lib/base", "compilerOptions": { "baseUrl": "." } }');
+        await writeFile(source, 'import { count } from "@/later";\nexport default { render: (): string => `count ${count}` };\n');
+        await until(() => written().includes('Could not resolve "@/later"'), () => `the failure without the file of a short name, which wrote: ${written()}`);
+        await writeFile(join(directory, "later.ts"), "export const count: number = 10;\n");
+        await until(shows(base, 10), () => `the file of a short name, which wrote: ${written()}`);
+        // The stylesheet names an image that is missing, together with its directory.
+        await writeFile(join(directory, "look.css"), "b { background: url(img/dot.svg?v=1); }\n");
+        await writeFile(source, 'import "../lib/look.css";\nexport default { render: (): string => `count ${11}` };\n');
+        await until(() => written().includes('Could not resolve "img/dot.svg?v=1"'), () => `the failure without the image, which wrote: ${written()}`);
+        await mkdir(join(directory, "img"));
+        await writeFile(join(directory, "img", "dot.svg"), '<svg xmlns="http://www.w3.org/2000/svg"/>\n');
+        await until(shows(base, 11), () => `the image, which wrote: ${written()}`);
+        // Once npm has installed a package, it writes package.json.
+        await writeFile(source, 'import { count } from "counted";\nexport default { render: (): string => `count ${count}` };\n');
+        await until(() => written().includes("npm install counted"), () => `the failure without the package, which wrote: ${written()}`);
+        await mkdir(installed, { recursive: true });
+        await writeFile(join(installed, "index.js"), "export const count = 9;\n");
+        await writeFile(join(site, "package.json"), `${manifest}\n`);
+        await until(shows(base, 9), () => `the package, which wrote: ${written()}`);
+      });
+    } finally {
+      for (const file of [source, configuration]) await rm(file, { force: true });
+      for (const path of [directory, installed]) await rm(path, { recursive: true, force: true });
+      await writeFile(join(site, "package.json"), manifest);
+    }
+  });
+
+  test("blyss serve --watch builds the widgets once npm has installed esbuild, also by polling", async () => {
+    const source = join(site, "widgets", "late.ts");
+    const installed = join(site, "node_modules", ".package-lock.json");
+    // Node.js finds esbuild only once npm has written its file, as in a website that had not installed it.
+    const hide = `import { existsSync } from "node:fs";
+import { registerHooks } from "node:module";
+registerHooks({ resolve(specifier, context, next) {
+  if (specifier === "esbuild" && !existsSync(${JSON.stringify(installed)})) {
+    throw Object.assign(new Error("Cannot find package 'esbuild' imported from " + context.parentURL), { code: "ERR_MODULE_NOT_FOUND" });
+  }
+  return next(specifier, context);
+} });`;
+    const NODE_OPTIONS = `--import=data:text/javascript,${encodeURIComponent(hide)}`;
+    for (const env of [{ NODE_OPTIONS }, { NODE_OPTIONS, BLYSS_POLL: "1" }]) {
+      try {
+        await whileWatching(site, async (base, written) => {
+          await writeFile(source, "export default { render: (): string => `late` };\n");
+          await until(() => written().includes("npm install --save-exact esbuild@"), () => `the failure without esbuild, which wrote: ${written()}`);
+          await mkdir(join(site, "node_modules"), { recursive: true });
+          await writeFile(installed, "{}\n");
+          await until(async () => (await fetch(`${base}/widgets/late.js`)).ok, () => `the widget, which wrote: ${written()}`);
+          // The build of the start and this one: neither causes a further one.
+          const builds = () => written().split("Rebuilt:").length - 1;
+          await until(() => builds() === 2, () => `the end of the build, which wrote: ${written()}`);
+          await new Promise(resolve => setTimeout(resolve, 1500));
+          assert.equal(builds(), 2, written());
+        }, env);
+      } finally {
+        for (const file of [source, installed]) await rm(file, { force: true });
+      }
     }
   });
 

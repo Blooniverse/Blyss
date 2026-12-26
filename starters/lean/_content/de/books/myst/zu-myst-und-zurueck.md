@@ -44,7 +44,8 @@ Blyss beachtet weder `myst.yml` noch den Link oder `_build/`: `npx blyss build` 
 
 ### Was mitkommt
 
-- **Wie es ist**: Markdown, Hinweisboxen, Abbildungen, Formeln, Raster, Karten, Fußnoten, Labels, Verweise, Diagramme mit `{mermaid}` und Widgets. Am besten funktionieren Widgets in einfachem Javascript; siehe [Ein Widget schreiben](/de/books/blyss/komponenten/#ein-widget-schreiben).
+- **Wie es ist**: Markdown, Hinweisboxen, Abbildungen, Formeln, Raster, Karten, Fußnoten, Labels, Verweise, Diagramme mit `{mermaid}` und Widgets, die fertige Module aus einer einzigen Datei sind, `.mjs` oder `.js`.
+- **Nach einem Schritt**: Aus den Quellen von Widgets, etwa `widgets/counter.jsx`, macht Myst keine Module. Machen Sie selbst ein fertiges, wie in [Ein Widget für Blyss und Myst](/de/books/blyss/komponenten/widgets-mit-paketen/#ein-widget-für-blyss-und-myst).
 - **Mit einer Meldung**: Myst lässt die Felder weg, die nur Blyss hat, etwa `translationKey`.
 - **Gar nicht**: Komponenten wie `{componentGallery}`, `{contribution}` und `{recentPosts}`. Myst meldet eine unbekannte Direktive und zeigt ihren Quelltext. Ein [Plugin](https://mystmd.org/guide/javascript-plugins) desselben Namens könnte sie zeigen.
 - **Links zwischen Dokumenten**: Blyss schreibt `/de/books/demo/schreiben/`, aber Myst gibt seinen Seiten eigene Adressen, sodass ein solcher Link dort ins Leere führt. Schreiben Sie sie zu Links auf Dateien um, wie in `[Schreiben](./schreiben/index.md)`, wenn der Text für immer umzieht.
@@ -92,6 +93,7 @@ Mit wenigen Gewohnheiten bleibt ein Text in beiden Werkzeugen zu Hause:
 | ein Link zu der `id`, die eine Überschrift von selbst bekommt | ein Label über der Überschrift, wie in `(mein-label)=` | die beiden Werkzeuge bilden verschiedene IDs, vor allem aus Buchstaben wie ä und é |
 | ein Label wie `(größe)=` | `(groesse)=`, mit einfachen Buchstaben | Myst liest das Label nicht |
 | `% Bemerkung` | `<!-- Bemerkung -->` | Blyss zeigt die erste Form |
+| `save_changes` in einem Widget | nichts, oder `useState` in React | das Theme von Myst kennt es noch nicht, und das Widget verschwindet |
 | `> **Hinweis**` und andere eigene Formen | `:::{note}` | beide machen daraus eine Hinweisbox |
 
 Offen bleibt der Link von einem Dokument zum anderen. Der [Fahrplan](/de/books/myst/fahrplan/#was-erwogen-wird) nennt ihn unter den Ideen an erster Stelle.

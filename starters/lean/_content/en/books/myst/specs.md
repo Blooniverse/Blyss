@@ -131,7 +131,7 @@ Of YAML, the language of the front matter, Blyss reads fields, lists and groups 
 | [`toc`](https://mystmd.org/guide/table-of-contents) | Not planned | the order of the pages | `order` in the front matter |
 | [Plugins](https://mystmd.org/guide/plugins) that add directives | Partly | a module of Javascript | the data file of a [component](/en/books/blyss/components/#component-templates-and-data), in a form of its own |
 | Plugins that add roles or change the text | Not planned | | |
-| Files of widgets | Works | paths from the Markdown file or from the folder of the project | see [Files of a widget](/en/books/blyss/components/#files-of-a-widget) |
+| Files of widgets | Works | paths from the Markdown file or from the folder of the project | see [Files of a widget](/en/books/blyss/components/#files-of-a-widget); Blyss also makes modules of [sources](/en/books/blyss/components/widgets-with-packages/), such as JSX |
 | A website | Works | pages for the browser | plain HTML instead of an application in React |
 | [PDF, Word, LaTeX and Typst](https://mystmd.org/guide/documents-exports) | Not planned | documents for print | |
 | Notebooks (`.ipynb`) | Not planned | texts with code that runs | |
