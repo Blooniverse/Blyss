@@ -1,7 +1,7 @@
 ---
 title: Komponenten
 description: Wiederverwendbare Komponenten verwenden, einstellen und entwickeln.
-order: 3
+order: 4
 translationKey: blyss-components
 ---
 

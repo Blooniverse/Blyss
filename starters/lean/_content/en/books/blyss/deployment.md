@@ -1,7 +1,7 @@
 ---
 title: Deployment and SEO
 description: Prepare and deploy the generated website.
-order: 7
+order: 8
 translationKey: blyss-deployment
 ---
 

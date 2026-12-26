@@ -1,7 +1,7 @@
 ---
 title: Markdown and more
 description: The core syntax of Markdown, and what Blyss adds to it, and from where.
-order: 0
+order: 1
 translationKey: blyss-markdown-and-more
 ---
 

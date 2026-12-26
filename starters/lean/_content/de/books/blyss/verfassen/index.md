@@ -1,7 +1,7 @@
 ---
 title: Verfassen
 description: Dokumente, Seiten und Beiträge schreiben, übersetzen und ihr Markdown würzen.
-order: 1
+order: 2
 translationKey: blyss-authoring
 ---
 

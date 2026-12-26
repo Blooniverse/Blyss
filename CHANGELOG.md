@@ -155,7 +155,9 @@
   can do, each feature live with a short how-to; replace or delete it in
   your website. The Blyss book is reordered, with "Agentic co-authoring" as
   a chapter of its own, and the menu of the books takes the new label
-  `books`.
+  `books`. Its new first chapter, "Terminology", sums up the terms of Blyss
+  and compares them with those of Myst, Drupal, Wordpress and Astro, such
+  as plugin, module, widget and island.
 - **Starter look**: Fira Sans Condensed and Fira Mono, a favicon, a flat
   footer behind the bar of the overlay, a brush stroke behind headings,
   quieter underlines of links, centred code blocks in centred text and
