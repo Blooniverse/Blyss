@@ -1,6 +1,6 @@
 import { BlyssError } from "../errors.js";
 import { dateAdvice, isDate } from "./dates.js";
-import { readFrontMatter } from "./front-matter.js";
+import { readFrontMatter, unquote } from "./front-matter.js";
 import { escapeHtml } from "./html.js";
 import { listOf } from "./settings.js";
 
@@ -20,6 +20,10 @@ import { listOf } from "./settings.js";
 // lines of ---. The rest is its body. The closing fence is at least as long as the opening one, so that a longer
 // fence holds a directive or a code block with the same kind of fence. A fence with any other name is what it is in
 // Markdown: the start of a code block if it is of backticks, and text if it is of colons.
+//
+// Where a text can show the components of the website, each of them is a directive of its own, as a plugin adds one to
+// MyST, and so is {recentPosts}: names, a Set that a build gives to the reading of such a text (see components.js),
+// holds theirs.
 
 // The kinds of callouts. The label of a language with the name of a kind is the title of such a callout.
 const kinds = ["attention", "caution", "danger", "error", "hint", "important", "note", "seealso", "tip", "warning"];
@@ -312,55 +316,88 @@ function card(directive, lexer) {
   };
 }
 
-export const handlers = {
+const handlers = {
   ...Object.fromEntries(["admonition", ...kinds].map(kind => [kind, admonition])), image: picture, figure: picture, math, contribution,
   grid, "grid-item": gridItem, card, "grid-item-card": card
 };
 
-const named = `[ \\t]*\\{[ \\t]*(${Object.keys(handlers).join("|")})[ \\t]*\\}`;
+// The directive that lists the newest posts, which only a build knows (see renderRecentPosts in render.js).
+export const recentPosts = `recentPosts`;
+
+// A component of the website. Its options are settings of the component and its body is the text of the component, both
+// as they are written: the component reads them itself (see valuesOf in components.js). own holds them, unless the
+// directive is empty and shows the component as it is. Its token stays where the directive stands, also within a list
+// or another directive, until its html is known (see componentsIn in render.js).
+function component({ name, argument, settings, body, file }) {
+  const posts = name === recentPosts;
+  if (argument) {
+    throw new BlyssError(`Cannot build ${file}: its {${name}} directive has ${JSON.stringify(argument)} after its name, which shows nowhere.\n` +
+      (posts ? "Remove it." : `Write it below its name: as a setting, such as :title: ${argument}, or as the text of the component.`));
+  }
+  const isEmpty = !body && !Object.keys(settings.metadata).length;
+  if (posts && !isEmpty) {
+    throw new BlyssError(`Cannot build ${file}: its {${name}} directive has options or a text, but it lists the newest posts by itself.\nLeave it empty.`);
+  }
+  return { type: "component", name, own: isEmpty ? undefined : { ...settings, markdown: body } };
+}
+
+export const isDirective = (name, names) => Object.hasOwn(handlers, name) || Boolean(names?.has(name));
+
+// The token of a directive: content is what stands between its fences, reading what the text is read with, and lexer
+// that of marked or what stands in for it (see myst.js).
+export function readDirective(name, argument, content, reading, lexer) {
+  const directive = { name, argument: argument.trim(), ...partsOf(content, name, reading.file), ...reading };
+  return (Object.hasOwn(handlers, name) ? handlers[name] : component)(directive, lexer);
+}
+
+const named = `[ \\t]*\\{[ \\t]*([a-zA-Z][a-zA-Z0-9-]*)[ \\t]*\\}`;
 const opening = new RegExp(`^( {0,3})(\`{3,}|:{3,})${named}([^\\n]*)(?:\\n|$)`);
 const option = /^:([^:\s]+):[ \t]*(.*?)[ \t]*$/;
 
 // The line that opens a directive at the start of src, if any. As for a code block, the line of a fence of backticks
 // holds no further backtick.
-function openingOf(src) {
+function openingOf(src, names) {
   const match = opening.exec(src);
-  return match && !(match[2][0] === "`" && match[4].includes("`")) ? match : undefined;
+  return match && isDirective(match[3], names) && !(match[2][0] === "`" && match[4].includes("`")) ? match : undefined;
 }
 
 // The fence of the directive that a line opens, such as ::: or ```, if it opens one (see withoutHidden in
 // fragments.js).
-export const directiveFence = line => openingOf(line)?.[2];
+export const directiveFence = (line, names) => openingOf(line, names)?.[2];
 
 // The line that withoutHidden in fragments.js writes in place of each line that a comment hides: an empty comment.
 export const hiddenLine = `<!---->`;
 
-// The options at the start of the content of a directive, and its body: the rest, without the blank lines around it.
+// The options at the start of the content of a directive, as they are and as settings of a component, whose values are
+// read as those of a front matter are, and its body: the rest, without the blank lines around it.
 // Both pass over the lines that a comment hides (see hiddenLine), so that a comment that hides an option, or all that
 // a directive holds, leaves nothing of them.
-export function partsOf(content, name, file) {
+function partsOf(content, name, file) {
   let lines = content.split("\n");
   let options = {};
+  let settings;
   let start = 0;
   while (lines[start] === hiddenLine) start++;
   if (lines[start] === "---" && start < lines.length - 1) {
     // In the options, such a line becomes #, a comment of YAML, so that each line keeps the number that errors name.
     const end = lines.indexOf("---", start + 1);
     const source = lines.slice(start).map((line, index) => (index < end - start && line === hiddenLine ? "#" : line)).join("\n");
-    let body;
-    ({ metadata: options, markdown: body } = readFrontMatter(source, file, `the options of its {${name}} directive`, "lack their"));
-    lines = body.split("\n");
+    const { metadata, written, markdown } = readFrontMatter(source, file, `the options of its {${name}} directive`, "lack their");
+    options = metadata;
+    settings = { metadata, written };
+    lines = markdown.split("\n");
   } else {
     for (; start < lines.length; start++) {
       const match = option.exec(lines[start]);
       if (match) options[match[1]] = match[2];
       else if (lines[start] !== hiddenLine) break;
     }
+    settings = { metadata: Object.fromEntries(Object.entries(options).map(([key, value]) => [key, unquote(value)])), written: { ...options } };
     lines = lines.slice(start);
   }
   const shows = line => line !== hiddenLine && !/^[ \t]*$/.test(line);
   const first = lines.findIndex(shows);
-  return { options, body: first === -1 ? "" : lines.slice(first, lines.findLastIndex(shows) + 1).join("\n").trimEnd() };
+  return { options, settings, body: first === -1 ? "" : lines.slice(first, lines.findLastIndex(shows) + 1).join("\n").trimEnd() };
 }
 
 const titled = html => `<p class="admonition-title">${html}</p>\n`;
@@ -450,8 +487,9 @@ const renderers = {
   },
   // A block with a label that is no heading, callout, figure or formula, which have ids of their own, stands
   // within an element with that id, which the tokens around it open and close: its own token stays where a page
-  // finds the block of a component (see renderBody in render.js).
-  target: () => ""
+  // finds the block of a component (see componentsIn in render.js).
+  target: () => "",
+  component: ({ html = "" }) => html
 };
 
 // The tokens that take a label as their own id.
@@ -625,27 +663,34 @@ export function referDocument(texts, targets, file) {
 const role = /^\{[ \t]*(?:ref|numref|eq)[ \t]*\}(`+)(?!`)([\s\S]+?)(?<!`)\1(?!`)/;
 
 // The extension of marked that reads the directives. reading holds the file of the text that is being read, which
-// the errors name, the labels of its language, and whether it is the text of a page, of a post or of a doc;
-// interrupts tells where a block starts within a paragraph (see markdown.js).
+// the errors name, the labels of its language, whether it is the text of a page, of a post or of a doc, and the names
+// of the components that it can show; interrupts tells where a block starts within a paragraph (see markdown.js).
 export function directives(reading, interrupts) {
+  const fence = interrupts(` {0,3}:{3,}${named}`);
   return {
     extensions: [{
       name: "directive",
       level: "block",
-      // A fence of backticks ends a paragraph by itself.
-      start: interrupts(` {0,3}:{3,}${named}`),
+      // A fence of backticks ends a paragraph by itself; one of colons with another name is part of it.
+      start(src) {
+        for (let at = 0; ;) {
+          const next = fence(src.slice(at));
+          if (next === -1) return -1;
+          at += next;
+          if (openingOf(src.slice(at), reading.names)) return at;
+        }
+      },
       tokenizer(src) {
-        const match = openingOf(src);
+        const match = openingOf(src, reading.names);
         if (!match) return undefined;
         const [line, indent, fence, name, argument] = match;
         const below = src.slice(line.length);
         const closing = new RegExp(`^ {0,3}${fence[0]}{${fence.length},}[ \\t]*(?:\\n|$)`, "m").exec(below);
         // Like the lines of a code block, those of a directive lose the indentation of its opening fence.
         const content = (closing ? below.slice(0, closing.index) : below).replace(new RegExp(`^ {0,${indent.length}}`, "gm"), "");
-        const directive = { name, argument: argument.trim(), ...partsOf(content, name, reading.file), ...reading };
         return {
           raw: closing ? src.slice(0, line.length + closing.index + closing[0].length) : src,
-          ...handlers[name](directive, this.lexer)
+          ...readDirective(name, argument, content, reading, this.lexer)
         };
       }
     }, {
@@ -675,6 +720,14 @@ export function directives(reading, interrupts) {
         return { type: "link", raw: match[0], href: `#${label}`, title: null, text, reference: true, tokens: text ? [words(text)] : [] };
       }
     }, ...Object.entries(renderers).map(([name, renderer]) => ({ name, renderer }))],
+    tokenizer: {
+      // A line of words, the fence of a directive below it and the first --- of its options are no heading, for which
+      // marked would take them: the words are a paragraph, which ends where the directive starts.
+      lheading(src) {
+        const lines = this.rules.block.lheading.exec(src)?.[0].split("\n") ?? [];
+        return lines.some(line => openingOf(line, reading.names)) ? undefined : false;
+      }
+    },
     // A heading with a label has it as its id.
     renderer: {
       heading({ tokens, depth, label }) {

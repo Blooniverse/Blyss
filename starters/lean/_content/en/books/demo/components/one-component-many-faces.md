@@ -9,7 +9,7 @@ Set a component up once and use it wherever it helps: each block gives it a titl
 
 ## See it
 
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: How hot do you like it?
 start: 0
@@ -26,7 +26,7 @@ steps:
 Rate the curry before you cook it.
 ```
 
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: The tea
 start: 60
@@ -51,7 +51,7 @@ Components also live outside the text:
 ## The code
 
 ````markdown
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: How hot do you like it?
 start: 0
@@ -70,7 +70,7 @@ Rate the curry before you cook it.
 ````
 
 ````markdown
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: The tea
 start: 60

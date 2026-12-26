@@ -11,7 +11,7 @@ Erzählen Sie eine Geschichte in Bildern: Die Galerie reiht Ihre Bilder auf, hol
 
 Ein Tag am See, vom Morgengrauen bis zur Nacht. Blättern Sie mit den Pfeilen oder den Pfeiltasten weiter, und klicken oder tippen Sie auf das Bild in der Mitte, um es größer zu sehen: Auch dort blättern die Pfeiltasten weiter.
 
-```{{componentGallery}}
+```{componentGallery}
 ---
 title: Ein Tag am See
 ---
@@ -26,7 +26,7 @@ title: Ein Tag am See
 
 Dieselbe Galerie kann ganz anders aussehen. Diese zeigt nur den Abend, mit höheren Bildern, einer Mitte, die kaum wächst, und langsamerem Blättern:
 
-```{{componentGallery}}
+```{componentGallery}
 ---
 title: Der Abend
 heightOverall: 12rem
@@ -41,10 +41,10 @@ animationSpeedScrolling: 800ms
 
 ## Der Code
 
-Jede Galerie ist ein Block namens `{{componentGallery}}`. Ihre Einstellungen stehen zwischen den beiden Zeilen `---`, die Liste der Bilder folgt darauf:
+Jede Galerie ist ein Block namens `{componentGallery}`. Ihre Einstellungen stehen zwischen den beiden Zeilen `---`, die Liste der Bilder folgt darauf:
 
 ````markdown
-```{{componentGallery}}
+```{componentGallery}
 ---
 title: Ein Tag am See
 ---
@@ -57,7 +57,7 @@ title: Ein Tag am See
 - ![Der See bei Nacht unter einer Mondsichel und Sternen](/assets/img/demo/components/night.svg) Nacht: Mondlicht auf dem See
 ```
 
-```{{componentGallery}}
+```{componentGallery}
 ---
 title: Der Abend
 heightOverall: 12rem

@@ -9,7 +9,7 @@ Erzählen Sie eine Geschichte mit jeder Art von Medien: Der Medienplayer spielt 
 
 ## So sieht es aus
 
-```{{componentMediaPlayer}}
+```{componentMediaPlayer}
 ---
 title: Mittag am See
 imageDuration: 4s
@@ -27,7 +27,7 @@ Klicken Sie in den Player und nutzen Sie seine Tasten: Die Leertaste startet und
 ## Der Code
 
 ````markdown
-```{{componentMediaPlayer}}
+```{componentMediaPlayer}
 ---
 title: Mittag am See
 imageDuration: 4s

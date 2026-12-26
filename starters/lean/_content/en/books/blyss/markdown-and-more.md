@@ -104,7 +104,7 @@ As on Github, a fenced code block in the language `mermaid` shows a [Mermaid](ht
 
 ### Components
 
-The *components* of a website, such as the slider and the gallery, are what shortcodes are to [Hugo](https://gohugo.io/content-management/shortcodes/): reusable parts that a text places. A *component block* is a fenced block that names the component in double braces. It can hold front matter of its own, with the settings of that one occurrence, and a body with its text. The double braces set it apart from a directive and match the placeholders of the templates. See [Components](/en/books/blyss/components/#blocks).
+The *components* of a website, such as the slider and the gallery, are what shortcodes are to [Hugo](https://gohugo.io/content-management/shortcodes/): reusable parts that a text places. A *component block* is a directive with the name of the component, such as `{componentSlider}`: its options are the settings of that one occurrence, and its body is its text. The plugins of Myst add directives in the same way. See [Components](/en/books/blyss/components/#blocks).
 
 
 ### Further reading

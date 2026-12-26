@@ -15,7 +15,7 @@ const script = await readFile(join(root, "starters/lean/static/assets/js/copy-ma
 
 describe("copying documentation Markdown", () => {
   let site;
-  const body = '\nGrüße & <tag href="/hello"> "quoted"\n\n{{componentSlider}}\n\n```html\n</script>\n```\n';
+  const body = '\nGrüße & <tag href="/hello"> "quoted"\n\n```{componentSlider}\n```\n\n```html\n</script>\n```\n';
   const title = 'Copy: "test" *bold* & <tag> [link](https://example.com) # person@example.com www.example.com';
   const copied = `# Copy: "test" \\*bold\\* &amp; \\<tag\\> \\[link\\](https\\://example.com) \\# person\\@example.com www\\.example.com\n${body}`;
   const run = args => spawnSync(process.execPath, [cli, ...args], { cwd: site, encoding: "utf8" });

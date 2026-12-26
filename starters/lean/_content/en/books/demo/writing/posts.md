@@ -11,7 +11,8 @@ News, release notes, a story from your week: a *post* is a text with a date. Bly
 
 The list below is not typed by hand. Blyss fills it with the three newest posts of this website, in the language of this page, each time it builds:
 
-{{recentPosts}}
+```{recentPosts}
+```
 
 Publish a new post, and it moves to the top of this list, of the archive and of its feed by itself.
 
@@ -29,10 +30,11 @@ tags: [Blyss, AI]
 ---
 ````
 
-The list above is a single line, a paragraph of its own:
+The list above is a directive that stands empty:
 
 ````markdown
-{{recentPosts}}
+```{recentPosts}
+```
 ````
 
 ## How to
@@ -40,7 +42,7 @@ The list above is a single line, a paragraph of its own:
 1. Run `npx blyss new post "My first post"`: it creates a file named after today's date, such as `261220-my-first-post.md`, with `date` filled in.
 2. Write a `description`: it is the teaser of the post in every list.
 3. Add a few `tags`, such as `tags: [Travel, Photography]`.
-4. Put `{{recentPosts}}` on a line of its own wherever the newest posts belong, eg on your home page.
+4. Put the directive `{recentPosts}`, as above, wherever the newest posts belong, eg on your home page.
 
 ## Learn more
 

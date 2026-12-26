@@ -20,6 +20,7 @@ The terms of the website in each of its languages. Add a column for each further
 | formula | Formel | LaTeX in `$…$` or `$$…$$` |
 | reference | Verweis | `{ref}`, `{numref}`, `{eq}` |
 | component | Komponente | A directory in `components/` |
+| component block, block | Komponentenblock, Block | A directive that shows a component, such as `{componentSlider}` |
 | player | Player | The video, the audio and the media player, `componentVideoPlayer` and the others |
 | playlist | Wiedergabeliste | The list of what a player plays, in its block |
 | item | Element | One entry of a playlist |

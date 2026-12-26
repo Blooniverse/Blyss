@@ -9,7 +9,7 @@ Etwas zum Spielen: Die Blume ist eine experimentelle Komponente. Klicken oder ti
 
 ## So sieht es aus
 
-```{{componentFlower}}
+```{componentFlower}
 ---
 title: Fünf kleine Wünsche
 petals: 5
@@ -40,7 +40,7 @@ Eine lange, ruhige Nacht.
 ## Der Code
 
 ````markdown
-```{{componentFlower}}
+```{componentFlower}
 ---
 title: Fünf kleine Wünsche
 petals: 5

@@ -8,9 +8,9 @@ import { hljs, Marked, temml } from "./libraries.js";
 // only Node.js has.
 
 // The text that is being read: its file, which the errors of its formulas and of its directives name, the labels of
-// its language, which title its callouts, and whether it is the text of a page, of a post or of a doc, which alone
-// has labels and numbers.
-const reading = { file: undefined, labels: undefined, document: false };
+// its language, which title its callouts, whether it is the text of a page, of a post or of a doc, which alone has
+// labels and numbers, and the names of the components that it can show (see directives.js).
+const reading = { file: undefined, labels: undefined, document: false, names: undefined };
 
 // Formulas are LaTeX, which Temml turns into MathML. As in Pandoc, $…$ is a formula within a text: no space follows
 // its first $ or precedes its second, and no digit follows that one, so that "$5 and $10" stays a text; it ends
@@ -134,6 +134,19 @@ const footnotes = {
     },
     renderer: () => "" // shown at the end of the text, see lexDocument
   }, {
+    // The footnotes at the end of the text. They render with it, once their components are known.
+    name: "footnotes",
+    renderer({ notes, labels }) {
+      const items = notes.map(({ number, references, tokens }) => {
+        const back = references.map(({ id }, count) =>
+          `<a href="#${id}" role="doc-backlink" aria-label="${escapeHtml(labels.backToText)}">↩︎${count ? `<sup>${count + 1}</sup>` : ""}</a>`).join(" ");
+        const html = renderTokens(tokens);
+        // The links back follow the text of the footnote in its last paragraph, if it ends with one.
+        return `<li id="fn:${number}">\n${html.endsWith("</p>\n") ? `${html.slice(0, -5)} ${back}</p>\n` : `${html}<p>${back}</p>\n`}</li>`;
+      });
+      return `<section class="footnotes" role="doc-endnotes" aria-label="${escapeHtml(labels.footnotes)}">\n<ol>\n${items.join("\n")}\n</ol>\n</section>\n`;
+    }
+  }, {
     name: "footnoteRef",
     level: "inline", // marked's text stops before every [, so that no start is needed
     // The text of a link and the description of an image cannot hold a link, so a reference stays as it is written.
@@ -159,15 +172,16 @@ export const readWith = (read, languages) => {
   for (const { labels } of Object.values(languages)) readers.set(labels, read);
 };
 
-function read(file, labels, markdown, marked, document = false) {
-  Object.assign(reading, { file, labels, document });
+function read(file, labels, markdown, marked, names, document = false) {
+  Object.assign(reading, { file, labels, document, names });
   const reader = readers.get(labels);
   return reader ? reader(markdown, reading) : marked.lexer(markdown);
 }
 
 // The tokens of a Markdown text, and the HTML of such tokens or of the whole text. file names the text in errors,
-// and labels are those of its language.
-export const lexMarkdown = (markdown, file, labels) => read(file, labels, markdown, texts);
+// and labels are those of its language. names are those of the components that the text can show, each a directive:
+// without them, as in the text of a component and in the browser, it shows none.
+export const lexMarkdown = (markdown, file, labels, names) => read(file, labels, markdown, texts, names);
 export const renderTokens = tokens => documents.parser(tokens);
 export const renderInlineTokens = tokens => documents.Parser.parseInline(tokens, documents.defaults);
 export const renderMarkdown = (markdown, file, labels) => renderTokens(lexMarkdown(markdown, file, labels));
@@ -224,9 +238,10 @@ function numberFormulas(texts) {
 // which the page shows them: those of its text, then those of its footnotes. The footnotes are numbered in the
 // order of their first references and follow the text as a list, each with links back to its references. Their ids,
 // fn:1 and fnref:1, differ from those of headings, which have no colon, and no label can be one of them. labels are
-// those of the text's language.
-export function lexDocument(markdown, file, labels) {
-  const tokens = read(file, labels, markdown, documents, true);
+// those of the text's language, and names those of the components that it can show (see lexMarkdown). texts holds the
+// tokens of the text and those of each footnote that it shows.
+export function lexDocument(markdown, file, labels, names) {
+  const tokens = read(file, labels, markdown, documents, names, true);
   const defined = new Map();
   walk(tokens, token => {
     if (token.type === "footnote" && !defined.has(token.label)) defined.set(token.label, token);
@@ -251,17 +266,8 @@ export function lexDocument(markdown, file, labels) {
   const ids = [...targets.keys()];
   const contributions = [];
   for (const text of shown) walk(text, token => { if (token.type === "contribution") contributions.push(token); });
-  if (!notes.length) return { tokens, ids, contributions };
-  const items = notes.map(({ number, references, tokens: text }) => {
-    const back = references.map(({ id }, count) =>
-      `<a href="#${id}" role="doc-backlink" aria-label="${escapeHtml(labels.backToText)}">↩︎${count ? `<sup>${count + 1}</sup>` : ""}</a>`).join(" ");
-    const html = renderTokens(text);
-    // The links back follow the text of the footnote in its last paragraph, if it ends with one.
-    return `<li id="fn:${number}">\n${html.endsWith("</p>\n") ? `${html.slice(0, -5)} ${back}</p>\n` : `${html}<p>${back}</p>\n`}</li>`;
-  });
-  tokens.push({ type: "html", block: true, raw: "",
-    text: `<section class="footnotes" role="doc-endnotes" aria-label="${escapeHtml(labels.footnotes)}">\n<ol>\n${items.join("\n")}\n</ol>\n</section>\n` });
-  return { tokens, ids, contributions };
+  if (notes.length) tokens.push({ type: "footnotes", raw: "", notes, labels });
+  return { tokens, texts: shown, ids, contributions };
 }
 
 // The HTML of a text that is read like that of a page, of a post or of a doc, with its footnotes, labels, numbers

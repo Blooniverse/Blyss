@@ -9,7 +9,7 @@ Richten Sie eine Komponente einmal ein und setzen Sie sie überall ein, wo sie h
 
 ## So sieht es aus
 
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Wie scharf darf es sein?
 start: 0
@@ -26,7 +26,7 @@ steps:
 Bewerten Sie das Curry, bevor Sie es kochen.
 ```
 
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Der Tee
 start: 60
@@ -51,7 +51,7 @@ Komponenten stehen auch außerhalb des Textes:
 ## Der Code
 
 ````markdown
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Wie scharf darf es sein?
 start: 0
@@ -70,7 +70,7 @@ Bewerten Sie das Curry, bevor Sie es kochen.
 ````
 
 ````markdown
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Der Tee
 start: 60

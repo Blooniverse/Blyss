@@ -18,4 +18,5 @@ npm run start
 ```
 :::
 
-{{componentLiveDemo}}
+```{componentLiveDemo}
+```

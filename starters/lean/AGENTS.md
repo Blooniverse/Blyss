@@ -84,10 +84,10 @@ Blyss reads Github Flavored Markdown with a few additions; the starter's book do
 - Grids and cards: `:::{card} Title` … `:::` blocks within `::::{grid} 1 1 3` … `::::`, whose numbers give the columns from the narrowest grid to the widest. `:link:` makes a whole card a link to a URL, never to a label, so `:link-type:` can only be `url`; `:header:` and `:footer:` add a line above and below.
 - Formulas: `$…$` within a line, `$$…$$` on lines of their own.
 - Diagrams: code blocks in `mermaid`, `flowchart` or `vega-lite`.
-- Components: a paragraph of the component's name in double curly braces, or a code block with that as its language for a text and settings of its own.
+- Components: a directive of the component's name, such as `{componentSlider}` between fences of backticks, empty or with settings of its own as its options and a text of its own as its body. `{recentPosts}` lists the newest posts. Neither may stand in a card with a `:link:`.
 - Footnotes `[^1]`, labels `(name)=` and references `[](#name)`.
 
-An unknown option of a directive, a link without a text and an invalid date stop the build, and the message tells what to change. Do not write a component's name in double curly braces in running text unless you mean to show it.
+An unknown option of a directive, a link without a text and an invalid date stop the build, and the message tells what to change. So does a component's name in double curly braces, its old form in Markdown, which only the templates still use. A component ignores a setting whose name it does not know, so check the spelling of its settings.
 
 ## Before you finish
 

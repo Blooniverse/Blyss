@@ -115,7 +115,7 @@ const firstBook = starterBooks[0] ?? "guide";
 // The line of books in the starter's blyss.config.js, and the label of its link "blyss:books" in the top bar.
 const booksSetting = `books: [${(starterConfig.books ?? []).map(book => `"${book}"`).join(", ")}],`;
 const booksLabel = starterConfig.mainNavigation.find(link => link.translationKey === "blyss:books")?.label;
-const sliderPost = starterEnglishPosts.find(post => post.markdown.includes("```{{componentSlider}}"));
+const sliderPost = starterEnglishPosts.find(post => post.markdown.includes("```{componentSlider}"));
 assert.ok(sliderPost, "The starter needs a post showing the slider component.");
 
 // The title, description, subtitle and section headings of a text, as the pages show them.
@@ -144,16 +144,16 @@ async function starterCards(language, region) {
 // Those of the block that shows a component in a region of the starter, the hero or the overlay.
 async function starterBlock(language, region, component) {
   const source = await readFile(join(starter, "_content", language, `${region}.md`), "utf8");
-  const [block] = source.match(new RegExp(`^\`\`\`{{${component}}}\\n[\\s\\S]*?^\`\`\`$`, "m")) ?? [];
+  const [block] = source.match(new RegExp(`^\`\`\`\\{${component}\\}\\n[\\s\\S]*?^\`\`\`$`, "m")) ?? [];
   assert.ok(block, `${component} in ${language}/${region}.md`);
   return wordingOf(block);
 }
 
-// Shows a component in a region of a starter, the hero or the overlay, as it is: with a paragraph of its name.
+// Shows a component in a region of a starter, the hero or the overlay, as it is: with an empty block.
 async function showInRegion(site, region, component) {
   for (const language of ["en", "de"]) {
     const file = join(site, "_content", language, `${region}.md`);
-    await writeFile(file, `${await readFile(file, "utf8")}\n{{${component}}}\n`);
+    await writeFile(file, `${await readFile(file, "utf8")}\n\`\`\`{${component}}\n\`\`\`\n`);
   }
 }
 
@@ -163,7 +163,7 @@ async function showHiddenBlocks(site) {
     for (const region of ["hero", "overlay"]) {
       const file = join(site, "_content", language, `${region}.md`);
       const source = await readFile(file, "utf8");
-      const shown = source.replace(/^<!--\n(```{{\w+}}\n[\s\S]*?\n```)\n-->$/gm, "$1");
+      const shown = source.replace(/^<!--\n(```\{\w+\}\n[\s\S]*?\n```)\n-->$/gm, "$1");
       assert.notEqual(shown, source, file);
       await writeFile(file, shown);
     }
@@ -707,9 +707,9 @@ describe("a generated starter", () => {
   });
 
   test("shows every component of the starter in its hero and in its overlay, once the comments around their blocks are gone", async () => {
-    // The components that a region shows, in their order: the blocks and the paragraphs that name them, outside comments.
+    // The components that a region shows, in their order: the blocks that name them, outside comments.
     const shownIn = async (site, language, region) => [...(await readFile(join(site, "_content", language, `${region}.md`), "utf8"))
-      .replace(/<!--[\s\S]*?-->/g, "").matchAll(/^(?:```)?\{\{(component\w+)\}\}$/gm)]
+      .replace(/<!--[\s\S]*?-->/g, "").matchAll(/^```\{(component\w+)\}$/gm)]
       .map(match => match[1].replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`));
     const { default: { components: settings } } = await import(pathToFileURL(join(full, "blyss.config.js")).href);
     for (const [path, region] of [["en/index.html", "hero"], ["de/index.html", "hero"], ["en/pages/about/index.html", "overlay"],
@@ -722,7 +722,7 @@ describe("a generated starter", () => {
       if (!shown.includes("component-mermaid")) continue;
       // A diagram has the code of its block, whose arrows end no comment, and the libraries of blyss.config.js.
       const source = await readFile(join(full, "_content", language, `${region}.md`), "utf8");
-      const block = source.match(/^```\{\{componentMermaid\}\}\n([\s\S]*?)^```$/m)[1];
+      const block = source.match(/^```\{componentMermaid\}\n([\s\S]*?)^```$/m)[1];
       const diagram = html.slice(html.indexOf("<component-mermaid "), html.indexOf("</component-mermaid>"));
       assert.ok(diagram.includes(`data-library="${settings.componentMermaid.library}" data-theme="neutral"`), path);
       assert.ok(diagram.includes(`<pre tabindex="0">${escapeHtml(parseFrontMatter(block).markdown.trim())}`), path);
@@ -741,12 +741,12 @@ describe("a generated starter", () => {
     assert.equal(await petals("en/pages/about/index.html", "overlay"), 5);
   });
 
-  test("shows a component in a post that names it in a paragraph or in a block of its own, next to the overlay's", async () => {
+  test("shows a component in a post that names it in an empty block or in one of its own, next to the overlay's", async () => {
     const html = await readFile(join(site, "public", "en", "posts", sliderPost.slug, "index.html"), "utf8");
     const [article, overlay] = html.split('<aside class="overlay"');
     const hero = await starterText("en", "components", "componentSlider.md");
     assert.ok(article.includes(`<label for="componentSlider-1-input">${hero.title}</label>`));
-    const source = [...sliderPost.markdown.matchAll(/^```{{componentSlider}}\n[\s\S]*?^```$/gm)].at(-1)?.[0];
+    const source = [...sliderPost.markdown.matchAll(/^```\{componentSlider\}\n[\s\S]*?^```$/gm)].at(-1)?.[0];
     assert.ok(source);
     const code = article.match(/<pre tabindex="0"><code class="language-markdown">([\s\S]*?)<\/code><\/pre>/);
     assert.ok(code);
@@ -1260,9 +1260,9 @@ describe("a site with several tagged posts", () => {
     await writeFile(configFile, config.replace("pageSize: 10", "pageSize: 2"));
     for (const language of ["en", "de"]) {
       const home = join(site, "_content", language, "pages", "index.md");
-      // The English home page also names the placeholder in code, where it stays as it is written.
-      const code = language === "en" ? "\nWrite `{{recentPosts}}` in a paragraph of its own:\n\n```markdown\n{{recentPosts}}\n```\n" : "";
-      await writeFile(home, `${await readFile(home, "utf8")}\n{{recentPosts}}\n${code}`);
+      // The English home page also names the directive in code, where it stays as it is written.
+      const code = language === "en" ? "\nWrite `{recentPosts}` in a block of its own:\n\n````markdown\n```{recentPosts}\n```\n````\n" : "";
+      await writeFile(home, `${await readFile(home, "utf8")}\n\`\`\`{recentPosts}\n\`\`\`\n${code}`);
       const directory = join(site, "_content", language, "posts");
       for (const file of await listFiles(directory)) if (file.endsWith(".md")) await rm(join(directory, file));
     }
@@ -1297,14 +1297,14 @@ describe("a site with several tagged posts", () => {
   test("lists a post with $ in its title as it is", async () => {
     const home = await main("de");
     assert.ok(home.includes('<li><a href="/de/posts/dollar/">Dollar $&amp; $$ $` $&#39; &quot;$&quot;</a></li>'), home);
-    assert.doesNotMatch(home, /{{recentPosts}}/);
+    assert.doesNotMatch(home, /{recentPosts}/);
   });
 
-  test("lists the newest posts for a paragraph of {{recentPosts}} alone, not for the placeholder in code", async () => {
+  test("lists the newest posts for the directive {recentPosts}, not for its name in code", async () => {
     const home = await main("en");
     assert.equal(home.match(/<section aria-label="Recent posts">/g).length, 1);
-    assert.ok(home.includes("<p>Write <code>{{recentPosts}}</code> in a paragraph of its own:</p>"));
-    assert.ok(home.includes('<pre tabindex="0"><code class="language-markdown">{{recentPosts}}\n</code></pre>'));
+    assert.ok(home.includes("<p>Write <code>{recentPosts}</code> in a block of its own:</p>"));
+    assert.ok(home.replace(/<\/?span[^>]*>/g, "").includes('<pre tabindex="0"><code class="language-markdown">```{recentPosts}\n```\n</code></pre>'));
   });
 
   test("shows the cards of hero.md in the hero of the home pages and those of overlay.md in the overlay of the other pages", async () => {
@@ -1679,7 +1679,7 @@ describe("a site with technical documentation", () => {
     await mkdir(join(site, "components", "gallery"));
     await writeFile(join(site, "components", "gallery", "gallery.html"), '<div id="{{id}}"></div>\n');
     const footer = join(site, "_content", "en", "footer.md");
-    await writeFile(footer, `${await readFile(footer, "utf8")}\n{{gallery}}\n`);
+    await writeFile(footer, `${await readFile(footer, "utf8")}\n\`\`\`{gallery}\n\`\`\`\n`);
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
   });
@@ -2340,9 +2340,9 @@ describe("a site with its own fragments", () => {
     // another element, nor among the options of a directive or at the ends of its text, which is empty if the comment
     // hides all of it. A comment of HTML around one ends where it begins, as in a page, on its own or in a block of HTML.
     await writeFile(join(site, "_content", "en", "banner.md"), "---\ntitle: Banner\n---\n\nToday:\n\n" +
-      "```{{componentSlider}}\n---\nstart: 0\nend: 4\nsteps: []\n---\n```\n\n{{componentSlyder}}\n\n<!--\n```{{componentMermaid}}\nflowchart LR\n  a --> b\n```\n-->\n" +
+      "```{componentSlider}\n---\nstart: 0\nend: 4\nsteps: []\n---\n```\n\n{{componentSlyder}}\n\n<!--\n```{componentMermaid}\nflowchart LR\n  a --> b\n```\n-->\n" +
       "\n<!--\nA note -->\n\nAfter the note.\n\n<!--\nAnother note --!>\n\nAfter the other note.\n\n" +
-      "{{componentFlower}}\n<!--\n{{componentGallery}}\n-->\n{{componentSlyder}}\n\n" +
+      "```{componentFlower}\n```\n<!--\n```{componentGallery}\n```\n-->\n{{componentSlyder}}\n\n" +
       "```{note}\n<!--\nflowchart LR\n  c --> d\nHidden in a callout.\n-->\nShown in a callout.\n```\n\n- First\n<!--\n- Hidden\n-->\n- Last\n\n" +
       '<p class="social">\n<a href="/a">A</a>\n<!--\n<a href="/c">Hidden</a>\n-->\n<a href="/b">B</a>\n</p>\n\n$$\na + b\n<!--\nc + d\n-->\n$$\n\n' +
       "<pre>\nKept in a pre.\n<!--\nHidden in a pre.\n-->\nAlso kept.\n</pre>\n\n" +
@@ -2353,7 +2353,7 @@ describe("a site with its own fragments", () => {
       ":::{image} /assets/img/logo.svg\n:alt: Logo\n<!--\n:width: 200\n-->\n:align: center\n:::\n\n" +
       ":::{figure} /assets/img/logo.svg\n<!--\nHidden before the options.\n-->\n---\nalt: A logo\n<!--\nwidth: 200\n-->\n---\nThe caption.\n:::\n\n" +
       ":::{tip} Remember to save.\n\n<!--\nHidden in a tip.\n-->\n:::\n");
-    await writeFile(join(site, "_content", "en", "pages", "sliders.md"), "---\ntitle: Sliders\n---\n\n{{componentSlider}}\n");
+    await writeFile(join(site, "_content", "en", "pages", "sliders.md"), "---\ntitle: Sliders\n---\n\n```{componentSlider}\n```\n");
     await writeFile(join(site, "_content", "en", "footer.md"),
       "---\n---\n\nBefore the first.\n\n#### First\n\n##### Within\n\nText.\n\n#### Second\n\n- Item\n");
     await rm(join(site, "_content", "de", "footer.md"));
@@ -2495,9 +2495,9 @@ describe("a site with its own layout and component settings", () => {
     await writeFile(join(site, "_content", "de", "components", "componentFlower.md"),
       "---\ntitle: Blume\n---\n\nEinleitung.\n\n### Eins\n\nText *eins*.\n\n#### Mehr\n\n### Zwei\n");
     for (const language of ["en", "de"]) {
-      await writeFile(join(site, "_content", language, "hero.md"), "{{componentSlider}}\n\n{{componentGallery}}\n\n{{componentFlower}}\n");
+      await writeFile(join(site, "_content", language, "hero.md"), "```{componentSlider}\n```\n\n```{componentGallery}\n```\n\n```{componentFlower}\n```\n");
       await writeFile(join(site, "_content", language, "overlay.md"),
-        '```{{componentSlider}}\n---\nstart: 0\nend: 4\nsteps: [{"value":4,"description":{"en":"Full","de":"Voll"}},{"value":0,"description":{"en":"Empty","de":"Leer"}}]\n---\n```\n');
+        '```{componentSlider}\n---\nstart: 0\nend: 4\nsteps: [{"value":4,"description":{"en":"Full","de":"Voll"}},{"value":0,"description":{"en":"Empty","de":"Leer"}}]\n---\n```\n');
     }
     await writeFile(configFile, config.replace(settings(config), `  layout: { margin: "3rem", paddingHero: "4vh", paddingOverlay: "5vh", alignHome: "left", alignOther: "centerLeft", alignHero: "center", alignOverlay: "left" },
 ${regions}  components: {
@@ -2615,11 +2615,11 @@ describe("a site with its own hero and overlay", () => {
       await writeFile(join(site, "_content", language, "overlay.md"), overlay);
     }
   }
-  const block = name => `\`\`\`{{${name}}}\n\`\`\`\n`;
+  const block = name => `\`\`\`{${name}}\n\`\`\`\n`;
 
-  test("shows hero.md and overlay.md in the order of their files: text, directives and components, named by a paragraph or by a block", async () => {
+  test("shows hero.md and overlay.md in the order of their files: text, directives and components", async () => {
     const cards = "::::{grid} 1 2\n:::{card} One\nFirst.\n:::\n:::{card} Two\nSecond.\n:::\n::::\n";
-    await writeRegions(`Hero *text*.\n\n{{componentFlower}}\n\n### Cards\n\n${cards}\n${block("componentGallery")}\nThe end.\n`,
+    await writeRegions(`Hero *text*.\n\n${block("componentFlower")}\n### Cards\n\n${cards}\n${block("componentGallery")}\nThe end.\n`,
       block("componentGallery"));
     await buildWith("  overlay: { showOn: { home: true, book: false } },");
     const hero = await region("en/index.html", "hero");
@@ -2641,7 +2641,7 @@ describe("a site with its own hero and overlay", () => {
   });
 
   test("leaves out a hero and an overlay whose file shows nothing, and those of a language that lacks the file", async () => {
-    await writeRegions("<!--\n{{componentFlower}}\n-->\n\n<!-- Nothing to show. -->\n", "Overlay.\n");
+    await writeRegions("<!--\n```{componentFlower}\n```\n-->\n\n<!-- Nothing to show. -->\n", "Overlay.\n");
     await writeFile(join(site, "_content", "de", "hero.md"), "");
     await rm(join(site, "_content", "de", "overlay.md"));
     await buildWith("");
@@ -2687,9 +2687,9 @@ describe("a site with its own hero and overlay", () => {
   test("gives a block settings of its own, and hides one in a comment", async () => {
     // A comment hides a block up to a line of --> alone, not up to the arrow of a diagram; within a block, it is text.
     const hero = block("componentGallery") +
-      "<!--\n```{{componentMermaid}}\nflowchart LR\n  a --> b\n```\n-->\n" +
-      '```{{componentSlider}}\n---\nstart: 0\nend: 10\nsteps:\n  - value: 5\n    description:\n      en: Half\n      de: Hälfte\n---\n```\n' +
-      '```{{componentFlower}}\n---\npetals: 3\n---\n\n### One\n\n<!--\nkept\n-->\n```\n';
+      "<!--\n```{componentMermaid}\nflowchart LR\n  a --> b\n```\n-->\n" +
+      '```{componentSlider}\n---\nstart: 0\nend: 10\nsteps:\n  - value: 5\n    description:\n      en: Half\n      de: Hälfte\n---\n```\n' +
+      '```{componentFlower}\n---\npetals: 3\n---\n\n### One\n\n<!--\nkept\n-->\n```\n';
     await writeRegions(hero, "");
     await buildWith("  overlay: { showOn: { home: true } },\n  synchroniseHeroOverlay: true,");
     for (const language of ["en", "de"]) {
@@ -2714,7 +2714,7 @@ describe("a site with its own hero and overlay", () => {
       await writeFile(join(component, "probe.data.js"), `import { appendFileSync } from "node:fs";
 export default ({ languageKey }) => { appendFileSync(${JSON.stringify(calls)}, languageKey + "\\n"); return {}; };
 `);
-      await writeRegions("", "```{{probe}}\n---\nlevel: 5\n---\n```\n");
+      await writeRegions("", "```{probe}\n---\nlevel: 5\n---\n```\n");
       await buildWith("  overlay: {},");
       for (const path of ["en/pages/about/index.html", "en/posts/index.html", `de/books/${firstBook}/index.html`, "de/404.html"]) {
         assert.ok((await page(path)).includes('<p id="probe-1">5</p>'), path);
@@ -2745,17 +2745,22 @@ export default ({ languageKey }) => { appendFileSync(${JSON.stringify(calls)}, l
     await refused(`Cannot use hero.components: the hero shows the components of ${join("_content", "<language>", "hero.md")}, ` +
       "which this setting used to switch on and off.\nRemove the setting, and name each component that it switches on in that file.\n");
     await writeFile(configFile, config);
-    const placed = region => new RegExp(`${region}\\.md: its {{componentSlider}} block has regionPosition, but the ${region} shows ` +
+    const placed = region => new RegExp(`${region}\\.md: its {componentSlider} block has regionPosition, but the ${region} shows ` +
       `${region}\\.md in its order\\.\\nRemove the setting, and move the block to where the ${region} should show it\\.\\n$`);
-    const above = "```{{componentSlider}}\n---\nregionPosition: above\n---\n```\n";
+    const above = "```{componentSlider}\n---\nregionPosition: above\n---\n```\n";
     for (const [hero, overlay, problem] of [
       ["{{componentSlyder}}\n", "", /hero\.md: there is no component "componentSlyder" in components\/\.\n$/],
       ["", "Text.\n\n{{componentSlyder}}\n", /overlay\.md: there is no component "componentSlyder" in components\/\.\n$/],
+      ["{{componentSlider}}\n", "", /hero\.md: it shows componentSlider with {{componentSlider}}, but a component is a directive now, as in MyST\.\nWrite ```{componentSlider} instead, and ``` on the line below it\.\n$/],
+      ["```{componentSlyder}\n```\n", "", /hero\.md: there is no component "componentSlyder" in components\/, and {componentSlyder} is no directive of Blyss\.\n$/],
+      ["Try it:\n:::{grid-itm}\n:::\n", "", /hero\.md: there is no component "grid-itm" in components\/, and {grid-itm} is no directive of Blyss\.\n$/],
+      [":::{componentSlyder}\n---\ntitle: Misspelt\n---\n:::\n", "", /hero\.md: there is no component "componentSlyder" in components\/, and {componentSlyder} is no directive of Blyss\.\n$/],
+      ["", "- :::{componentSlyder}\n  :::\n\n- Text\n", /overlay\.md: there is no component "componentSlyder" in components\/, and {componentSlyder} is no directive of Blyss\.\n$/],
       ["{{componentSliderHero}}\n", "", /hero\.md: componentSliderHero was a variant of componentSlider, and components have no variants any more\.\nWrite componentSlider instead: /],
       [above, "", placed("hero")],
       ["", `Text.\n\n${above}`, placed("overlay")],
-      ["```{{componentSlider}}\n---\nsteps:\n  - value: 5\n   description: Half\n---\n```\n", "",
-        /hero\.md: line 4 of the front matter of its {{componentSlider}} block is "description: Half", which fits none of the lines above it\.\n/]
+      ["```{componentSlider}\n---\nsteps:\n  - value: 5\n   description: Half\n---\n```\n", "",
+        /hero\.md: line 4 of the options of its {componentSlider} directive is "description: Half", which fits none of the lines above it\.\n/]
     ]) {
       await writeRegions(hero, overlay);
       await refused(problem);
@@ -2769,9 +2774,9 @@ export default ({ languageKey }) => { appendFileSync(${JSON.stringify(calls)}, l
     const cards = join(site, "_content", "en", "cards.md");
     const texts = join(site, "components", "texts", "texts.html");
     try {
-      await writeRegions("```{{componentFlower}}\n---\npetals: 2\n---\n```\n", "");
+      await writeRegions("```{componentFlower}\n---\npetals: 2\n---\n```\n", "");
       await rm(template);
-      await refused(/hero\.md: its {{componentFlower}} block cannot use petals 2, which must be a whole number from 3 to 24\.\n$/);
+      await refused(/hero\.md: its {componentFlower} block cannot use petals 2, which must be a whole number from 3 to 24\.\n$/);
       await writeRegions(block("componentGallery"), "");
       await writeFile(template, written.replace("{{content}}", "{{components}}\n<h3>{{cardsTitle}}</h3>\n{{cards}}\n{{componentsBelow}}"));
       await refused(parts("{{components}}, {{cardsTitle}}, {{cards}} and {{componentsBelow}}", "them"));
@@ -2846,17 +2851,17 @@ export default ({ settings, languageKey, escapeHtml, refuse }) => {
     await writeFile(configFile, config.replace("\n  components: {", '\n  components: {\n    notice: { level: "high & <dry>", hours: ["9", "17"] },'));
     await writeFile(join(site, "_content", "en", "components", "notice.md"), "---\ntitle: Notice\nhint: Read <this>\n---\n\nClosed on *Monday*.\n");
     const about = join(site, "_content", "en", "pages", "about.md");
-    await writeFile(about, `${await readFile(about, "utf8")}\n{{notice}}\n\nWrite \`{{notice}}\` in a paragraph of its own:\n\n  {{notice}}\n`);
+    await writeFile(about, `${await readFile(about, "utf8")}\n\`\`\`{notice}\n\`\`\`\n\nWrite \`{notice}\` in a block of its own:\n\n  :::{notice}\n  :::\n`);
     const documentFile = join(site, "templates", "document.html");
     await writeFile(documentFile, (await readFile(documentFile, "utf8")).replace("  <footer>", "{{notice}}  <footer>"));
-    // Blocks: with front matter and Markdown of its own, empty, with a front matter without fields, with a setting
-    // alone, and of a component that is missing.
+    // Blocks: with options and Markdown of its own, empty, with options without fields, with a setting alone, between
+    // tildes, which hold code, and of a component that is missing.
     await writeFile(join(site, blocks), "---\ntitle: Blocks\n---\n\n" +
-      '```{{notice}}\n---\ntitle: Block & <own>\nlevel: low\nhours: ["8", "12"]\n---\n\nOpen on *Sunday*.\n```\n\n' +
-      "```{{notice}}\n```\n\n```{{notice}}\n---\n---\n```\n\n~~~{{notice}}\n---\nhours:\n  - 1\n  - 2\n---\n~~~\n\n```{{missing}}\ntext\n```\n");
+      '```{notice}\n---\ntitle: Block & <own>\nlevel: low\nhours: ["8", "12"]\n---\n\nOpen on *Sunday*.\n```\n\n' +
+      "```{notice}\n```\n\n```{notice}\n---\n---\n```\n\n:::{notice}\n:hours: [1, 2]\n:::\n\n~~~{notice}\nCode\n~~~\n\n```{{missing}}\ntext\n```\n");
     await writeFile(join(site, "_content", "de", "pages", "blocks.md"), "---\ntitle: Blöcke\n---\n\n" +
-      "```{{componentFlower}}\n---\npetals: 3\ncolourSystem: complementary\nfontSizeText: 80%\n---\n\n### Eins\n\nText.\n\n### Zwei\n```\n\n" +
-      "```{{componentGallery}}\n---\nfontSizeText: 90%\n---\n\n- ![Sonne](/assets/img/gallery/sunrise.svg) Ein *Text*\n\n" +
+      "```{componentFlower}\n---\npetals: 3\ncolourSystem: complementary\nfontSizeText: 80%\n---\n\n### Eins\n\nText.\n\n### Zwei\n```\n\n" +
+      "```{componentGallery}\n---\nfontSizeText: 90%\n---\n\n- ![Sonne](/assets/img/gallery/sunrise.svg) Ein *Text*\n\n" +
       "- ![Wellen](/assets/img/gallery/waves.svg)\n\n- ![Ringe](/assets/img/gallery/rings.svg)\n\n  Ein Absatz\n\n" +
       "- ![Dünen](/assets/img/gallery/dunes.svg) Text\n\n  und mehr\n```\n");
     const result = run(["build"], site);
@@ -2871,7 +2876,7 @@ export default ({ settings, languageKey, escapeHtml, refuse }) => {
       assert.ok(about.includes(notice(id, "<h2>Notice</h2><small>Read &lt;this&gt; Close</small><p>Closed on <em>Monday</em>.</p>\n", "en")), id);
     }
     assert.ok(about.indexOf('id="notice-2"') < about.indexOf("</main>") && about.indexOf("</main>") < about.indexOf('id="notice-3"'));
-    assert.ok(about.includes("<p>Write <code>{{notice}}</code> in a paragraph of its own:</p>"));
+    assert.ok(about.includes("<p>Write <code>{notice}</code> in a block of its own:</p>"));
     assert.ok((await page("de/pages/about/index.html")).includes(notice(1, "<h2></h2><small> Schließen</small>", "de")));
   });
 
@@ -2884,20 +2889,79 @@ export default ({ settings, languageKey, escapeHtml, refuse }) => {
     ["notice/img/icon.svg", "notice/notice.css", "shared/notices.js"]);
   });
 
-  test("gives a fenced code block that names it a text and settings of its own", async () => {
+  test("gives a block that names it a text and settings of its own", async () => {
     const notice = (id, level, texts, hours) => `<aside id="notice-${id}" data-level="${level}">${texts}<p>${hours} (en)</p></aside>`;
     const text = "<h2>Notice</h2><small>Read &lt;this&gt; Close</small><p>Closed on <em>Monday</em>.</p>\n";
     const html = await page("en/pages/blocks/index.html");
     // The first block replaces the title, a setting, a list and the text, and keeps the hint of the component's text.
     assert.ok(html.includes(notice(1, "low", "<h2>Block &amp; &lt;own&gt;</h2><small>Read &lt;this&gt; Close</small><p>Open on <em>Sunday</em>.</p>\n", "8 &amp; 12")));
-    // An empty block and one whose front matter has no fields are the component as it is, and a block without
+    // An empty block and one whose options have no fields are the component as it is, and a block without
     // Markdown keeps the component's text.
     for (const id of [2, 3]) assert.ok(html.includes(notice(id, "high &amp; &lt;dry&gt;", text, "9 &amp; 17")), id);
     assert.ok(html.includes(notice(4, "high &amp; &lt;dry&gt;", text, "1 &amp; 2")));
+    assert.ok(html.includes('<pre tabindex="0"><code class="language-{notice}">Code\n</code></pre>'));
     assert.ok(html.includes('<pre tabindex="0"><code class="language-{{missing}}">text\n</code></pre>'));
     // The component of the template follows the blocks, as it is.
     assert.ok(html.includes(notice(5, "high &amp; &lt;dry&gt;", text, "9 &amp; 17")));
     assert.ok(html.indexOf('id="notice-4"') < html.indexOf("</main>") && html.indexOf("</main>") < html.indexOf('id="notice-5"'));
+  });
+
+  test("shows its blocks and the newest posts wherever a directive works, each with the next id of the page", async () => {
+    const nested = join("_content", "en", "pages", "nested.md");
+    const footer = join(site, "_content", "en", "footer.md");
+    const written = await readFile(footer, "utf8");
+    const shown = (id, { level = "high &amp; &lt;dry&gt;", title = "Notice", text = "<p>Closed on <em>Monday</em>.</p>\n" } = {}) =>
+      `<aside id="notice-${id}" data-level="${level}"><h2>${title}</h2><small>Read &lt;this&gt; Close</small>${text}<p>9 &amp; 17 (en)</p></aside>\n`;
+    await writeFile(join(site, nested), "---\ntitle: Nested\n---\n\n- Item\n\n  ```{notice}\n  :level: low\n  ```\n\n> ```{notice}\n> ```\n\n" +
+      "::::{grid} 1 2\n:::{card} Card\n```{notice}\n```\n:::\n::::\n\n:::{contribution}\n:by: human\n```{notice}\n```\n:::\n\n" +
+      // Below a line of words, a fence of colons with another name is part of their paragraph.
+      // A line above --- would be a heading but for the directive.
+      'Words\n:::{notice}\n---\ntitle: "Below: words"\n---\n:::\nMore\n:::{unknown}\nwords.\n\n(here)=\n:::{notice}\n# Own\n\n```{notice}\n```\n:::\n\n' +
+      // In code or in an emphasis, the former name of a component is nothing but words.
+      "- `{{notice}}`\n- **{{notice}}**\n\n" +
+      "A note.[^n]\n\n[^n]: The note.\n\n    ```{notice}\n    ```\n");
+    await writeFile(footer, `${written}\n#### Posts\n\n- Newest\n\n  \`\`\`{recentPosts}\n  \`\`\`\n\n\`\`\`{notice}\n\`\`\`\n`);
+    try {
+      const { warnings } = JSON.parse(run(["check", "--json"], site).stdout);
+      // The # heading in the text of the component is none of the page.
+      assert.deepEqual(warnings.filter(({ file, message }) => file === nested && message.includes("heading")), []);
+      const result = run(["build"], site);
+      assert.equal(result.status, 0, result.stderr);
+      const html = await page("en/pages/nested/index.html");
+      assert.ok(html.includes(`<li><p>Item</p>\n${shown(1, { level: "low" })}</li>`), html);
+      assert.ok(html.includes(`<blockquote>\n${shown(2)}</blockquote>`), html);
+      assert.ok(html.includes(`<p class="card-title">Card</p>\n${shown(3)}</div>`), html);
+      assert.match(html.slice(html.indexOf('class="contribution')), new RegExp(`^[^>]*>\\n<p class="[^\\n]*\\n${RegExp.escape(shown(4))}`));
+      assert.ok(html.includes(`<p>Words</p>\n${shown(5, { title: "Below: words" })}<p>More\n:::{unknown}\nwords.</p>`), html);
+      // The text of a component shows no component.
+      const code = '<pre tabindex="0"><code class="language-{notice}">\n</code></pre>\n';
+      assert.ok(html.includes(`<div id="here">\n${shown(6, { text: `<h1>Own</h1>\n${code}` })}</div>`), html);
+      assert.ok(html.includes("<li><code>{{notice}}</code></li>\n<li><strong>{{notice}}</strong></li>"), html);
+      assert.ok(html.includes(`<li id="fn:1">\n<p>The note.</p>\n${shown(7)}<p><a href="#fnref:1"`), html);
+      const posts = html.slice(html.indexOf("<h4>Posts</h4>"));
+      assert.match(posts, /^<h4>Posts<\/h4>\n<ul>\n<li><p>Newest<\/p>\n\n<section aria-label="Recent posts">[\s\S]*?<\/section>\n<\/li>\n<\/ul>\n<aside id="notice-9"/);
+      // The template shows one before the footer, and each page counts the ids for itself.
+      assert.match((await page("en/pages/blocks/index.html")).split("<h4>Posts</h4>")[1], /<\/ul>\n<aside id="notice-6"/);
+    } finally {
+      await rm(join(site, nested));
+      await writeFile(footer, written);
+    }
+  });
+
+  test("cannot have the name of a directive of Blyss", async () => {
+    for (const [name, other] of [["note", "componentNote"], ["recentPosts", "componentRecentPosts"]]) {
+      const directory = join(site, "components", name);
+      await mkdir(directory);
+      await writeFile(join(directory, `${name}.html`), "<p>{{content}}</p>\n");
+      try {
+        const result = run(["build"], site);
+        assert.equal(result.status, 1);
+        assert.equal(result.stderr, `Cannot build ${join("components", name)}: a component is a directive of its name in Markdown, but {${name}} ` +
+          `is one of Blyss already. Give the component another name, such as ${other}.\n`);
+      } finally {
+        await rm(directory, { recursive: true });
+      }
+    }
   });
 
   test("gives a block of the flower its petals, its colours and its texts, and the names of the component's text", async () => {
@@ -2930,9 +2994,9 @@ export default ({ settings, languageKey, escapeHtml, refuse }) => {
     for (const [file, original, search, replacement, message] of [
       [configFile, config, 'hours: ["9", "17"]', "hours: 9", "Cannot use components.notice.hours 9: it must be a list of hours.\n"],
       [join(site, blocks), source, 'hours: ["8", "12"]', "hours: 8",
-        `Cannot build ${blocks}: its {{notice}} block cannot use hours 8, which must be a list of hours.\n`],
-      [join(site, blocks), source, "---\n\nOpen on", "\nOpen on", `Cannot build ${blocks}: the front matter of its {{notice}} block lacks its closing ---.\n`],
-      [join(site, blocks), source, 'hours: ["8", "12"]', "hours: |", `Cannot build ${blocks}: line 4 of the front matter of its {{notice}} block ` +
+        `Cannot build ${blocks}: its {notice} block cannot use hours 8, which must be a list of hours.\n`],
+      [join(site, blocks), source, "---\n\nOpen on", "\nOpen on", `Cannot build ${blocks}: the options of its {notice} directive lack their closing ---.\n`],
+      [join(site, blocks), source, 'hours: ["8", "12"]', "hours: |", `Cannot build ${blocks}: line 4 of the options of its {notice} directive ` +
         'sets hours to "|", which starts a text of several lines in YAML, but a field is a single line.\n' +
         'Write the text on the line of the field, or "|" in quotes if it is the text itself.\n'],
       [join(site, blocks), source, "```{{missing}}", "{{noticeOverlay}}\n\n```{{missing}}",
@@ -3000,8 +3064,8 @@ export default ({ settings, source, texts, refuse }) => {
       "![A plot of $f$ and [^a]](/plot.png), [a link to [^a]](/x/) and ``quotes'' before $q$.\n\n" +
       "After ~5, a_b, 5 * 3, a < b, wow! and www.example.com comes $w$.\n\n" +
       "```chart\n---\ntitle: Not front matter\n---\nx < y & $z$\n```\n\n```plot with further words\np\n```\n\n" +
-      "```{{chart}}\n---\ntitle: Own & <title>\nkind: bar\n---\n\none\ntwo\n```\n\n{{chart}}\n\n- ```chart\n  nested\n  ```\n\n" +
-      '```{{componentMermaid}}\n---\nlibrary: /mermaid.mjs?v=1&x="y"\n---\n\ngraph TD\n```\n');
+      "```{chart}\n---\ntitle: Own & <title>\nkind: bar\n---\n\none\ntwo\n```\n\n```{chart}\n```\n\n- ```chart\n  nested\n  ```\n\n" +
+      '```{componentMermaid}\n---\nlibrary: /mermaid.mjs?v=1&x="y"\n---\n\ngraph TD\n```\n');
     // Formulas are read in every text: in that of a component and in those of the hero.
     await writeFile(join(site, sliderText), `${await readFile(join(site, sliderText), "utf8")}\nA formula $s$.\n`);
     const hero = join(site, "_content", "en", "hero.md");
@@ -3051,10 +3115,11 @@ export default ({ settings, source, texts, refuse }) => {
     // A code block in one of its languages is the code as it is, and neither front matter nor Markdown.
     assert.ok(html.includes(chart(1, 4, "", "Default", "---\ntitle: Not front matter\n---\nx &lt; y &amp; $z$")));
     assert.ok(html.includes(chart(2, 1, "", "Default", "p")));
-    // A block of the component has front matter, and the component itself shows the code of its text.
+    // A block of the component has options, and the component itself shows the code of its text.
     assert.ok(html.includes(chart(3, 2, "bar", "Own &amp; &lt;title&gt;", "one\ntwo")));
     assert.ok(html.includes(chart(4, 1, "", "Default", "### a &lt;b&gt; &amp; $x$")));
-    assert.ok(html.includes('<pre tabindex="0"><code class="language-chart">nested\n</code></pre>'));
+    // So does a code block within a list.
+    assert.ok(html.includes(`<li>${chart(5, 1, "", "Default", "nested")}`), html);
     // A block of a diagram sets the URL of its library, escaped like every setting.
     assert.ok(html.includes('<component-mermaid class="component" id="componentMermaid-1" data-library="/mermaid.mjs?v=1&amp;x=&quot;y&quot;" data-theme="neutral" '));
   });
@@ -3104,7 +3169,7 @@ export default ({ settings, source, texts, refuse }) => {
       [graphData, "export default () => ({});\n", "export", 'export const languages = "graph";\nexport',
         new RegExp(`^Cannot build ${graphData.replaceAll("\\", "\\\\")}: its languages must be a list of the languages of the code blocks that the ` +
           'component shows, each without a space, such as \\["mermaid"\\]\\.\\n$')],
-      [notes, source, "{{chart}}\n\n- ", '```vega-lite\n{ "mark": \n```\n\n- ', new RegExp(`^Cannot build ${notes.replaceAll("\\", "\\\\")}: its \\{\\{componentVegaLite\\}\\} block ` +
+      [notes, source, "```{chart}\n```\n\n- ", '```vega-lite\n{ "mark": \n```\n\n- ', new RegExp(`^Cannot build ${notes.replaceAll("\\", "\\\\")}: its \\{componentVegaLite\\} block ` +
         'cannot use the code "\\{ \\\\"mark\\\\":", which must be a Vega-Lite specification in JSON \\(.+\\)\\.\\n$')]
     ]) {
       assert.ok(original.includes(search), search);
@@ -3157,7 +3222,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     // Other names in braces, and what a component shows, alone and within a directive.
     `${fence}{r}\nplot(x)\n${fence}`,
     ":::{tab-set}\nTabs.\n:::",
-    `${fence}{{componentMermaid}}\ngraph TD\n${fence}`,
+    `${fence}{componentMermaid}\ngraph TD\n${fence}`,
     `::::{note}\n${fence}mermaid\ngraph LR\n${fence}\n::::`,
     // Grids of cards: a card with a header and a footer, one that is a link, with a footnote, and an alert in a card
     // of a grid within a grid.
@@ -3299,7 +3364,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     assert.ok(html.includes('<pre tabindex="0"><code class="language-{r}">plot(x)\n</code></pre>'));
     assert.ok(html.includes("<p>:::{tab-set}\nTabs.\n:::</p>"));
     assert.ok(html.includes('<component-mermaid class="component" id="componentMermaid-1" '));
-    assert.ok(html.includes(callout("note", "Note", '<pre tabindex="0"><code class="language-mermaid">graph LR\n</code></pre>\n')));
+    assert.match(html, /<p class="admonition-title">Note<\/p>\n(?:<(?:link|script) [^\n]+\n)*<component-mermaid class="component" id="componentMermaid-2" /);
   });
 
   test("gives an element with a label its id, and a number to a figure and a formula with a label or with enumerated", async () => {
@@ -3601,8 +3666,21 @@ describe("invalid content", () => {
     ["a fragment that shows a former variant of a component", notice, "---\ntitle: Notice\n---\n\n{{componentSliderHero}}\n",
       `Cannot build ${notice}: componentSliderHero was a variant of componentSlider, and components have no variants any more.\n` +
       "Write componentSlider instead: a block gives it a text and settings of its own, also in hero.md and overlay.md.\n"],
-    ["a fragment that gives a component a setting that it refuses", notice, "---\ntitle: Notice\n---\n\n```{{componentFlower}}\n---\npetals: 2\n---\n```\n",
-      `Cannot build ${notice}: its {{componentFlower}} block cannot use petals 2, which must be a whole number from 3 to 24.\n`],
+    ["a post that names a component as before it was a directive", open, "---\ntitle: Old\n---\n\n> - Text\n>\n>   ```{{componentFlower}}\n>   ---\n>   petals: 3\n>   ---\n>   ```\n",
+      `Cannot build ${open}: it shows componentFlower with {{componentFlower}}, but a component is a directive now, as in MyST.\nWrite \`\`\`{componentFlower} instead.\n`],
+    ["a footnote that names the newest posts as before", open, "---\ntitle: Old\n---\n\nText.[^n]\n\n[^n]: {{recentPosts}}\n",
+      `Cannot build ${open}: it shows recentPosts with {{recentPosts}}, but a component is a directive now, as in MyST.\n` +
+      "Write ```{recentPosts} instead, and ``` on the line below it.\n"],
+    ["a component with an argument", open, "---\ntitle: Argument\n---\n\n:::{componentFlower} A flower\n:::\n",
+      `Cannot build ${open}: its {componentFlower} directive has "A flower" after its name, which shows nowhere.\n` +
+      "Write it below its name: as a setting, such as :title: A flower, or as the text of the component.\n"],
+    ["the newest posts with a text", open, "---\ntitle: Posts\n---\n\n:::{recentPosts}\nText.\n:::\n",
+      `Cannot build ${open}: its {recentPosts} directive has options or a text, but it lists the newest posts by itself.\nLeave it empty.\n`],
+    ["a diagram in a card that is a link", open, "---\ntitle: Card\n---\n\n:::{card} Card\n:link: /en/\n\n- Text\n\n  ```mermaid\n  graph TD\n  ```\n:::\n",
+      `Cannot build ${open}: its card with a URL holds componentMermaid, but such a card is a link as a whole, which covers what it holds.\n` +
+      "Remove the URL, or move the component out of the card.\n"],
+    ["a fragment that gives a component a setting that it refuses", notice, "---\ntitle: Notice\n---\n\n```{componentFlower}\n---\npetals: 2\n---\n```\n",
+      `Cannot build ${notice}: its {componentFlower} block cannot use petals 2, which must be a whole number from 3 to 24.\n`],
     ["a fragment whose name templates cannot use", fragment, "---\ntitle: Mine\n---\n",
       `Cannot build ${fragment}: templates use its name in placeholders, so it must start with a Latin letter and contain ` +
       "only Latin letters and digits, such as footer.md.\n"],
@@ -4115,6 +4193,7 @@ describe("the experimental reader myst-parser", () => {
       "> $$\n> x\n> $$ (formula)\n\n- > $$\n  > x\n  > $$\n\n>\t$$x$$\n",
       "$$x$$ and $$y$$\n\n$$x$$ and\n$$y$$\n",
       "Text\n$$\nx\n$$\ntext\n",
+      "Text\n:::{note}\n---\nclass: tip\n---\nText\n:::\n\nHeading\n---\n",
       "![A long\ndescription\\\nof an image](/image.png)\n",
       "&#38;copy; ![&#38;amp;](/image.png) <https://example.org/%C3%A4>\n",
       "![Drawing](data:image/svg+xml;base64,PHN2Zz4=)\n"

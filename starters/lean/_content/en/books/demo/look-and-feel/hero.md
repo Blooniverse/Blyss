@@ -24,7 +24,7 @@ The home page with its hero below the text.
 `_content/en/hero.md` holds all of the hero, in its order: Markdown as in a page, with text, [cards](/en/books/demo/look-and-feel/cards/) and components, each component in a block with its own settings and text. Here a slider above two cards:
 
 ````markdown
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Our first year
 start: 1

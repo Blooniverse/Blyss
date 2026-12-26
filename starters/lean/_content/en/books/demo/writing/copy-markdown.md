@@ -35,7 +35,7 @@ markdownCopied: "Markdown copied.",
 1. Open any doc of a book.
 2. Click **Copy Markdown** below its title.
 3. Paste the text wherever you like.
-4. Component blocks and placeholders, such as `{{recentPosts}}`, arrive as written, not as what they show.
+4. Component blocks and other directives, such as `{recentPosts}`, arrive as written, not as what they show.
 
 ## Learn more
 

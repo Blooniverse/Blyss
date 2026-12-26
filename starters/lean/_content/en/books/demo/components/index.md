@@ -5,9 +5,9 @@ order: 3
 translationKey: demo-components
 ---
 
-A *component* is a ready-made building block, such as a gallery or a slider, that you place in a page, a post or a doc with a single line. Give it a block of its own, and the same component shows other images, other texts and other settings wherever it stands, while its defaults stay as they are.
+A *component* is a ready-made building block, such as a gallery or a slider, that you place in a page, a post or a doc with a block of two lines. Give the block settings and a text, and the same component shows other images, other texts and other settings wherever it stands, while its defaults stay as they are.
 
-```{{componentGallery}}
+```{componentGallery}
 ---
 heightOverall: 5rem
 ---

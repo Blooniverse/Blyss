@@ -11,7 +11,7 @@ Zeigen Sie Ihre Videos nacheinander in einem einfachen Player: Er spielt Dateien
 
 Ein Tag am See in zwei Clips. Der erste hat Untertitel: Schalten Sie sie im Einstellungsmenü ein, das die Schaltfläche mit dem Zahnrad öffnet.
 
-```{{componentVideoPlayer}}
+```{componentVideoPlayer}
 ---
 title: Vom Morgen bis zum Abend
 ---
@@ -27,7 +27,7 @@ Das Video auf Youtube spielt erst, wenn Sie zustimmen, den Player von Youtube zu
 
 Mit `mode: modal` wartet der Player hinter einer Schaltfläche mit dem ersten Vorschaubild und öffnet sich in einem Overlay, hier 40rem breit mit einem 18rem hohen Bildschirm und mit vollständigen Bedienelementen:
 
-```{{componentVideoPlayer}}
+```{componentVideoPlayer}
 ---
 title: Der See in einem Overlay
 mode: modal
@@ -43,7 +43,7 @@ controls: full
 ## Der Code
 
 ````markdown
-```{{componentVideoPlayer}}
+```{componentVideoPlayer}
 ---
 title: Vom Morgen bis zum Abend
 ---
@@ -57,7 +57,7 @@ title: Vom Morgen bis zum Abend
 Und der Player im Overlay:
 
 ````markdown
-```{{componentVideoPlayer}}
+```{componentVideoPlayer}
 ---
 title: Der See in einem Overlay
 mode: modal

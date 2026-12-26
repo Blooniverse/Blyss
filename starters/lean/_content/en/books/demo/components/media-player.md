@@ -9,7 +9,7 @@ Tell a story with every kind of media: the media player plays videos and sounds 
 
 ## See it
 
-```{{componentMediaPlayer}}
+```{componentMediaPlayer}
 ---
 title: Noon at the lake
 imageDuration: 4s
@@ -27,7 +27,7 @@ Click into the player and use its keys: space plays and pauses, the arrows seek 
 ## The code
 
 ````markdown
-```{{componentMediaPlayer}}
+```{componentMediaPlayer}
 ---
 title: Noon at the lake
 imageDuration: 4s

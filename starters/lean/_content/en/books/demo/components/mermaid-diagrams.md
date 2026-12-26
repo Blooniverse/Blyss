@@ -17,9 +17,9 @@ flowchart LR
   review -- not yet --> draft
 ```
 
-A block named `{{componentMermaid}}` gives a diagram a title and settings of its own, here the theme `forest`:
+A block named `{componentMermaid}` gives a diagram a title and settings of its own, here the theme `forest`:
 
-```{{componentMermaid}}
+```{componentMermaid}
 ---
 title: How we spend a Sunday
 theme: forest
@@ -42,7 +42,7 @@ flowchart LR
   review -- not yet --> draft
 ```
 
-```{{componentMermaid}}
+```{componentMermaid}
 ---
 title: How we spend a Sunday
 theme: forest
@@ -58,7 +58,7 @@ pie
 ## How to
 
 - Write the diagram in a fenced code block in the language `mermaid`; the [Mermaid documentation](https://mermaid.js.org/) lists its kinds.
-- For a title or a theme of its own, name the block `{{componentMermaid}}` and put `title` and `theme` between two lines of `---` above the code.
+- For a title or a theme of its own, name the block `{componentMermaid}` and put `title` and `theme` between two lines of `---` above the code.
 - The browser draws a diagram when it comes near the window; until then, and without Javascript, the code is shown.
 - Mermaid comes from a content delivery network by default; you can also [host the diagram libraries yourself](/en/books/blyss/components/#host-diagram-libraries-yourself).
 

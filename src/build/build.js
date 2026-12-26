@@ -14,7 +14,7 @@ import { listOrValue, readFrontMatter } from "./front-matter.js";
 import { languagesOf } from "./languages.js";
 import { readWith } from "./markdown.js";
 import { deletedOutputOf, isSystemFile, resolvePaths } from "./paths.js";
-import { renderRecord } from "./render.js";
+import { renderRecord, withRecentPosts } from "./render.js";
 import { assertSite, basePathOf, booksOf, isBookName, layoutOf, orderBooks, refuse } from "./settings.js";
 import { arrangeRegions } from "./regions.js";
 import { renderSitemap } from "./sitemap.js";
@@ -365,16 +365,15 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   const fileOf = record => record.sourceFile && relative(projectDir, record.sourceFile);
   const pages = await eachChecked(records, fileOf, async record => {
     // The components of the page, of its fragments and of its regions count their ids together.
-    const placeholders = components.placeholders(record.languageKey, fileOf(record));
+    const placeholders = components.placeholders(record.languageKey);
     const html = await renderRecord({
       record, file: fileOf(record), templates, templateFile, translationIndex, site: config.site, records: content, layout, regions, basePath,
       mainNavigation,
       feeds,
       bookStarts: books.starts(record.languageKey, config.books),
-      fragments: fragments(record.languageKey, placeholders),
-      components: placeholders,
-      languages: components.languages,
-      former: components.former,
+      fragments: fragments(record.languageKey, withRecentPosts(placeholders, record, content)),
+      components,
+      placeholders,
       book: books.placeholders(record),
       trail: record.type === 'book' ? books.trail(record) : trailOf(record)
     });

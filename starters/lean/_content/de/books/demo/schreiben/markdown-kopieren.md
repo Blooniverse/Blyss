@@ -35,7 +35,7 @@ markdownCopied: "Markdown kopiert.",
 1. Öffnen Sie ein beliebiges Dokument eines Buchs.
 2. Klicken Sie unter seinem Titel auf **Markdown kopieren**.
 3. Fügen Sie den Text ein, wo Sie möchten.
-4. Komponentenblöcke und Platzhalter wie `{{recentPosts}}` kommen so an, wie sie geschrieben sind, nicht als das, was sie zeigen.
+4. Komponentenblöcke und andere Direktiven wie `{recentPosts}` kommen so an, wie sie geschrieben sind, nicht als das, was sie zeigen.
 
 ## Mehr erfahren
 

@@ -9,7 +9,7 @@ Machen Sie eine Entscheidung leicht nachvollziehbar: Zählen Sie die Kästen auf
 
 ## So sieht es aus
 
-```{{componentFlowchart}}
+```{componentFlowchart}
 ---
 title: Brauche ich einen Schirm?
 lineWidth: 3
@@ -30,7 +30,7 @@ rain(no)->go
 ## Der Code
 
 ````markdown
-```{{componentFlowchart}}
+```{componentFlowchart}
 ---
 title: Brauche ich einen Schirm?
 lineWidth: 3
@@ -54,7 +54,7 @@ rain(no)->go
 - Schreiben Sie das Flussdiagramm in einen Codeblock in der Sprache `flowchart` oder `flow`.
 - Benennen Sie zuerst jeden Kasten: `name=>start:`, `operation:`, `condition:` oder `end:`, gefolgt von seinem Text.
 - Verbinden Sie dann die Kästen mit `->`; eine Bedingung verzweigt mit `(yes)` und `(no)`, die die Seite in ihrer Sprache beschriftet, hier mit "ja" und "nein".
-- Nennen Sie den Block `{{componentFlowchart}}`, um einen eigenen `title` oder eine eigene `lineWidth` zu setzen, wie oben.
+- Nennen Sie den Block `{componentFlowchart}`, um einen eigenen `title` oder eine eigene `lineWidth` zu setzen, wie oben.
 - flowchart.js kommt standardmäßig aus einem Content Delivery Network; Sie können die [Diagrammbibliotheken auch selbst hosten](/de/books/blyss/komponenten/#diagrammbibliotheken-selbst-hosten).
 
 ## Mehr erfahren

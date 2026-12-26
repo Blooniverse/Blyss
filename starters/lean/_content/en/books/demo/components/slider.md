@@ -9,7 +9,7 @@ Turn a sequence into something visitors can touch: the slider runs from a start 
 
 ## See it
 
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Our website in twelve weeks
 start: 0
@@ -33,7 +33,7 @@ Drag the slider through the weeks of the project: the number shows the week, and
 ## The code
 
 ````markdown
-```{{componentSlider}}
+```{componentSlider}
 ---
 title: Our website in twelve weeks
 start: 0
@@ -57,7 +57,7 @@ Drag the slider through the weeks of the project: the number shows the week, and
 
 ## How to
 
-- Write a block named `{{componentSlider}}` where the slider belongs.
+- Write a block named `{componentSlider}` where the slider belongs.
 - Set `start` and `end` as whole numbers: the slider starts halfway between them.
 - List the `steps`, each with a `value` from `start` to `end` and a `description`.
 - Write the text below the second `---`: it stands below the slider.

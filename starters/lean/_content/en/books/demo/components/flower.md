@@ -9,7 +9,7 @@ Something to play with: the flower is an experimental component. Click or touch 
 
 ## See it
 
-```{{componentFlower}}
+```{componentFlower}
 ---
 title: Five small wishes
 petals: 5
@@ -40,7 +40,7 @@ A long, quiet night.
 ## The code
 
 ````markdown
-```{{componentFlower}}
+```{componentFlower}
 ---
 title: Five small wishes
 petals: 5

@@ -9,7 +9,7 @@ Make a decision easy to follow: list the boxes, then the arrows between them, an
 
 ## See it
 
-```{{componentFlowchart}}
+```{componentFlowchart}
 ---
 title: Do I need an umbrella?
 lineWidth: 3
@@ -30,7 +30,7 @@ rain(no)->go
 ## The code
 
 ````markdown
-```{{componentFlowchart}}
+```{componentFlowchart}
 ---
 title: Do I need an umbrella?
 lineWidth: 3
@@ -54,7 +54,7 @@ rain(no)->go
 - Write the flowchart in a fenced code block in the language `flowchart` or `flow`.
 - First name each box: `name=>start:`, `operation:`, `condition:` or `end:`, followed by its text.
 - Then connect the boxes with `->`; a condition branches with `(yes)` and `(no)`, which the page labels in its language.
-- Name the block `{{componentFlowchart}}` to add a `title` or a `lineWidth` of its own, as above.
+- Name the block `{componentFlowchart}` to add a `title` or a `lineWidth` of its own, as above.
 - flowchart.js comes from a content delivery network by default; you can also [host the diagram libraries yourself](/en/books/blyss/components/#host-diagram-libraries-yourself).
 
 ## Learn more

@@ -17,9 +17,9 @@ flowchart LR
   review -- noch nicht --> draft
 ```
 
-Ein Block namens `{{componentMermaid}}` gibt einem Diagramm einen eigenen Titel und eigene Einstellungen, hier das Theme `forest`:
+Ein Block namens `{componentMermaid}` gibt einem Diagramm einen eigenen Titel und eigene Einstellungen, hier das Theme `forest`:
 
-```{{componentMermaid}}
+```{componentMermaid}
 ---
 title: So verbringen wir einen Sonntag
 theme: forest
@@ -42,7 +42,7 @@ flowchart LR
   review -- noch nicht --> draft
 ```
 
-```{{componentMermaid}}
+```{componentMermaid}
 ---
 title: So verbringen wir einen Sonntag
 theme: forest
@@ -58,7 +58,7 @@ pie
 ## So geht's
 
 - Schreiben Sie das Diagramm in einen Codeblock in der Sprache `mermaid`; die [Dokumentation von Mermaid](https://mermaid.js.org/) nennt alle Diagrammarten.
-- Für einen eigenen Titel oder ein eigenes Theme nennen Sie den Block `{{componentMermaid}}` und setzen `title` und `theme` zwischen zwei Zeilen `---` über den Code.
+- Für einen eigenen Titel oder ein eigenes Theme nennen Sie den Block `{componentMermaid}` und setzen `title` und `theme` zwischen zwei Zeilen `---` über den Code.
 - Der Browser zeichnet ein Diagramm, sobald es in die Nähe des Fensters kommt; bis dahin und ohne Javascript ist der Code zu sehen.
 - Mermaid kommt standardmäßig aus einem Content Delivery Network; Sie können die [Diagrammbibliotheken auch selbst hosten](/de/books/blyss/komponenten/#diagrammbibliotheken-selbst-hosten).
 
