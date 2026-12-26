@@ -84,7 +84,7 @@ Blyss reads Github Flavored Markdown with a few additions; the starter's book do
 - Grids and cards: `:::{card} Title` … `:::` blocks within `::::{grid} 1 1 3` … `::::`, whose numbers give the columns from the narrowest grid to the widest. `:link:` makes a whole card a link to a URL, never to a label, so `:link-type:` can only be `url`; `:header:` and `:footer:` add a line above and below.
 - Formulas: `$…$` within a line, `$$…$$` on lines of their own.
 - Diagrams: code blocks in `mermaid`, `flowchart` or `vega-lite`.
-- Widgets: `{anywidget} /widgets/name.mjs` between fences of backticks, with `:css:` for a stylesheet and an object in plain JSON as its body, without comments. The module lies in `widgets/`, or beside the text as `./name.mjs`; a missing file stops the build.
+- Widgets: `{anywidget} /widgets/name.mjs` between fences of backticks, with `:css:` for a stylesheet and an object in plain JSON as its body, without comments. The module lies in `widgets/`, or beside the text as `./name.mjs`; a missing file stops the build. Of a source, `widgets/name.jsx`, `.tsx`, `.js` or `.ts`, Blyss makes the module that the text names as `/widgets/name.js`, with esbuild, which the website has to install.
 - Components: a directive of the component's name, such as `{componentSlider}` between fences of backticks, empty or with settings of its own as its options and a text of its own as its body. `{recentPosts}` lists the newest posts. Neither may stand in a card with a `:link:`.
 - Footnotes `[^1]`, labels `(name)=` and references `[](#name)`.
 

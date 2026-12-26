@@ -43,6 +43,8 @@ npm run test
 
 `myst-parser` und `markdown-it-dollarmath` sind optionale Peer-Abhängigkeiten mit exakten Versionen: npm installiert sie nur in einer Website, die sie verlangt, und in diesem Repository als Entwicklungsabhängigkeiten. Mit ihnen lässt die experimentelle Option `markdown: "myst"` das Markdown von `myst-parser` lesen; `src/build/myst.js` macht aus seinem Baum die Tokens von `marked`, und nur ein Build mit der Option lädt es. `scripts/compare-markdown.sh [Pfad/zur/Website]` erstellt eine Website mit beiden und vergleicht die Ausgabe; der Job `build-myst` der CI führt es und die Tests mit `myst-parser` aus und ist nicht erforderlich, sodass ein Fehler der Option keinen Merge blockiert.
 
+`esbuild` ist ebenfalls eine optionale Peer-Abhängigkeit mit exakter Version, weil seine Nebenversionen etwas brechen können. `src/build/widgets.js` macht damit die Module der [Widgets mit Quellen](/de/books/blyss/komponenten/widgets-mit-paketen/), und nur der Build einer Website, die welche hat, lädt es.
+
 Nur `src/build/libraries.js` nennt die drei Abhängigkeiten. Für eine Komponente, die Markdown im Browser liest, veröffentlicht `src/build/browser.js` `markdown.js` und die Module, die es importiert, unverändert, mit einer `libraries.js`, die Kopien der Bibliotheken nennt. Diese Module dürfen deshalb nichts verwenden, was nur Node.js hat; ein Test prüft ihre Importe.
 
 Prüfen Sie Änderungen an der Engine zusammen mit dem Starter und beiden Sprachen. Hinweise zur Pflege einer erzeugten Website stehen unter [Installation](/de/books/blyss/installation/) und [Bereitstellung](/de/books/blyss/bereitstellung/).

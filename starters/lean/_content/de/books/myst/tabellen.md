@@ -131,7 +131,7 @@ Von YAML, der Sprache des Front Matters, liest Blyss Felder, Listen und Gruppen 
 | [`toc`](https://mystmd.org/guide/table-of-contents) | Nicht geplant | die Reihenfolge der Seiten | `order` im Front Matter |
 | [Plugins](https://mystmd.org/guide/plugins), die Direktiven hinzufügen | Teilweise | ein Modul in Javascript | die Datendatei einer [Komponente](/de/books/blyss/komponenten/#vorlagen-und-daten-der-komponenten), in einer eigenen Form |
 | Plugins, die Rollen hinzufügen oder den Text ändern | Nicht geplant | | |
-| Dateien von Widgets | Funktioniert | Pfade von der Markdown-Datei oder vom Ordner des Projekts aus | siehe [Dateien eines Widgets](/de/books/blyss/komponenten/#dateien-eines-widgets) |
+| Dateien von Widgets | Funktioniert | Pfade von der Markdown-Datei oder vom Ordner des Projekts aus | siehe [Dateien eines Widgets](/de/books/blyss/komponenten/#dateien-eines-widgets); Blyss macht auch aus [Quellen](/de/books/blyss/komponenten/widgets-mit-paketen/) wie JSX Module |
 | Eine Website | Funktioniert | Seiten für den Browser | einfaches HTML statt einer Anwendung in React |
 | [PDF, Word, LaTeX und Typst](https://mystmd.org/guide/documents-exports) | Nicht geplant | Dokumente für den Druck | |
 | Notebooks (`.ipynb`) | Nicht geplant | Texte mit Code, der läuft | |

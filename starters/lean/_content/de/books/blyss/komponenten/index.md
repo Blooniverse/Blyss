@@ -343,7 +343,7 @@ export default {
 - `signal` meldet, dass das Widget von der Seite verschwunden ist, für alles, was dann aufzuräumen ist. Myst übergibt es noch nicht.
 - Neben `render` kann ein Modul `initialize` exportieren, das davor läuft, oder eine Funktion, die beide zurückgibt.
 
-Ein Modul ist fertiges Javascript: Blyss veröffentlicht es unverändert, und ein Browser findet die Pakete von npm nicht anhand ihrer Namen. Ein Widget, das welche verwendet, braucht einen Bundler wie [esbuild](https://esbuild.github.io/), der aus allem eine Datei macht.
+Ein Modul, dessen Name auf `.mjs` endet, ist fertig: Blyss veröffentlicht es unverändert, und ein Browser führt es ohne weitere Hilfe aus. Ein Widget kann auch in JSX oder Typescript geschrieben sein oder Pakete von npm wie React verwenden. Dann macht Blyss das Modul daraus: siehe [Widgets mit Paketen und React](/de/books/blyss/komponenten/widgets-mit-paketen/).
 
 ### Dateien eines Widgets
 
@@ -352,16 +352,18 @@ Pfade bedeuten dasselbe wie in Myst:
 | Pfad | Datei |
 | --- | --- |
 | `/widgets/counter.mjs` | im Ordner der Website: hier in `widgets/`, das unter `/widgets/` veröffentlicht wird |
+| `/widgets/counter.js` | das Modul, das Blyss aus `widgets/counter.jsx`, `.tsx`, `.js` oder `.ts` macht |
 | `./counter.mjs` oder `counter.mjs` | neben der Markdown-Datei |
 | `https://example.org/counter.mjs` | auf einer anderen Website |
 
 - Über Myst hinaus findet ein Pfad, der mit `/` beginnt, auch eine Datei in `static/`, wie jeder Link in Blyss.
-- Legen Sie ein Widget aus mehreren Dateien in `widgets/` ab. Eine Datei an einem anderen Ort, etwa neben dem Text, wird allein und unter einem eigenen Namen veröffentlicht und kann deshalb die Dateien neben ihr nicht laden.
+- Legen Sie ein Widget aus mehreren Dateien in `widgets/` ab, und lassen Sie die Namen fertiger Module auf `.mjs` enden, auch die der Module, die sie importieren. Eine Datei an einem anderen Ort, etwa neben dem Text, wird allein und unter einem eigenen Namen veröffentlicht und kann deshalb die Dateien neben ihr nicht laden.
 - `directories.widgets` in `blyss.config.js` nennt ein anderes Verzeichnis als `widgets/`. Darin wird ein Name, der mit `.` oder `_` beginnt, nicht veröffentlicht.
 - In `blyss.config.js` beginnt ein relativer Pfad im Ordner der Website.
 - Eine fehlende Datei stoppt den Build, ebenso eine Datei, die sowohl `widgets/` als auch `static/widgets/` enthalten.
 
-Blyss unterscheidet sich von Myst in zwei Punkten:
+Blyss unterscheidet sich von Myst in drei Punkten:
 
 - **Daten**: Myst liest auch JSON5, etwa Daten mit Kommentaren. Blyss bräuchte dafür eine weitere Abhängigkeit, deshalb stoppt jeder andere Text als JSON den Build. Gewöhnliches JSON funktioniert in beiden.
 - **Andere Websites**: Myst kopiert ein Modul von einer anderen Website beim Build. Bei Blyss lädt der Browser der Besuchenden es von dort. Jene Website erfährt so deren IP-Adresse und muss das Laden erlauben. Eine Kopie in `widgets/` vermeidet beides.
+- **Quellen**: Myst veröffentlicht nur fertige Module. Blyss macht auch aus [Quellen](/de/books/blyss/komponenten/widgets-mit-paketen/) Module und zeigt, wie ein Widget beiden dient.

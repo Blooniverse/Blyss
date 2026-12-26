@@ -28,7 +28,7 @@ It ships with a versatile and dependency-free Node.js server.
     - **Formulae**: LaTeX in Markdown to MathML in HTML — via [Temml.org](https://temml.org/).
     - **Code highlighting**: Supports nearly 200 languages — via [Highlight.js](https://highlightjs.org/).
     - **Callouts, figures & cards**: Admonitions, images, figures, grids and cards as [Myst](https://mystmd.org/) directives, plus Github alerts.
-    - **Widgets**: Interactive Javascript modules, as in [Myst](https://mystmd.org/guide/widgets) and Jupyter Book 2 — via [anywidget](https://anywidget.dev/).
+    - **Widgets**: Interactive Javascript modules, as in [Myst](https://mystmd.org/guide/widgets) and Jupyter Book 2 — via [anywidget](https://anywidget.dev/); optionally in JSX & Typescript, with React, Preact and other npm packages.
     - **Task lists**: `- [x]` and `- [ ]` as checkboxes.
     - **Labels, numbers & references**: Numbered figures & formulae, plus refs that fill in their own text.
     - **Footnotes**: `[^footnote]`
@@ -51,6 +51,7 @@ It ships with a versatile and dependency-free Node.js server.
 >     - 0 (ZERO) dependencies in the Node.js server!
 >     - 3 (THREE) dependencies in the build engine: `highlight.js`, `marked`, `temml` (nor any further dependencies)!
 >     - Optional and experimental: `myst-parser` reads the Markdown in place of `marked`, with dependencies of its own, only if a website installs it – see [Reading with myst-parser](starters/lean/_content/en/books/blyss/markdown-and-more.md#reading-with-myst-parser).
+>     - Optional: `esbuild` builds widgets from JSX, Typescript & npm packages, only if a website installs it – see [Widgets with packages and React](starters/lean/_content/en/books/blyss/components/widgets-with-packages.md).
 - **Library API**: `import { build, check, createContent } from "blyss-ssg"`.
 - **Server**: Live preview & checks: 
     - Rebuild and reload on changes – automatically.

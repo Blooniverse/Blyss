@@ -9,7 +9,7 @@ translationKey: myst-abstract
 
 **Wo Blyss steht.** Hinweisboxen, Abbildungen, Formeln, Raster, Karten, Diagramme, Widgets, Labels und Verweise schreiben Sie wie in Myst, ebenso die wichtigsten Felder des Front Matters. Das Werkzeug von Myst liest jede Markdown-Datei des Starters, mehr als 200. Die einzigen Direktiven, die es nicht kennt, sind die eigenen Zusätze von Blyss, etwa die Komponenten der Website.
 
-**Was als Nächstes kommt.** Widgets in JSX oder Typescript, dann Tabs, Aufklapptexte und Randnotizen, danach kleine Rollen wie `{kbd}` und `{abbr}`, Tabellen mit Beschriftung und Glossare. Der [Fahrplan](/de/books/myst/fahrplan/) nennt eine Reihenfolge, aber keine Termine.
+**Was als Nächstes kommt.** Tabs, Aufklapptexte und Randnotizen, danach kleine Rollen wie `{kbd}` und `{abbr}`, Tabellen mit Beschriftung und Glossare. Der [Fahrplan](/de/books/myst/fahrplan/) nennt eine Reihenfolge, aber keine Termine.
 
 **Was Myst ist.** Eine Sprache, eine Spezifikation und eine Reihe von Werkzeugen, entwickelt von der Gemeinschaft des Project Jupyter. Jupyter Book 2 ist eine fertige Zusammenstellung dieser Werkzeuge. [Myst im Überblick](/de/books/myst/ueberblick/) stellt sie vor.
 

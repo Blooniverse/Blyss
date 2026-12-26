@@ -93,7 +93,7 @@ On Macos and Windows, a container of Docker or Podman runs in a virtual machine,
 | --- | --- |
 | `_content/<language>/` | Markdown of `pages/`, `posts/` and `books/`, the texts of the components and fragments |
 | `components/` | components, with their templates and, where needed, their scripts and stylesheets |
-| `widgets/` | the modules and stylesheets of [widgets](/en/books/blyss/components/#widgets), published at `/widgets/` |
+| `widgets/` | the modules, sources and stylesheets of [widgets](/en/books/blyss/components/#widgets), published at `/widgets/` |
 | `templates/` | the HTML templates of the website |
 | `static/` | files copied unchanged, such as images, CSS and `robots.txt` |
 | `blyss.config.js` | the settings of the website |

@@ -17,6 +17,7 @@ Blyss folgt Myst, wo immer es kann. Dieses Dokument nennt die Stellen, an denen 
 | Dollarzeichen in Preisen | `$5 und $10` wird zur Formel | es bleibt ein Text | Preise sind auf Websites häufiger als solche Formeln |
 | Daten eines Widgets | JSON oder JSON5 | JSON | JSON5 bräuchte ein weiteres Paket |
 | Ein Widget einer anderen Website | wird vom Build kopiert | wird vom Browser der Besuchenden geladen | der Build holt nichts von anderen Servern |
+| Quellen von Widgets, etwa JSX | werden nicht gelesen | werden zu Modulen | niemand soll für ein Widget ein zweites Werkzeug brauchen |
 | Pfade, die mit `/` beginnen | der Ordner des Projekts | auch `static/` | so funktioniert jeder Link einer Website von Blyss |
 | Theme und Vorlage | zwei Wörter für eine Sache | zwei Dinge | ein [Theme](/de/books/blyss/vorlagen/#eigenes-theme) ist alles, was das Aussehen ausmacht, eine Vorlage eine Datei |
 

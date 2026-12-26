@@ -287,7 +287,7 @@ export default {
     },
     // The diagrams show the fenced code blocks in their languages: mermaid, flowchart or flow, and vega-lite. The
     // browser draws them with the libraries below, which it loads from these URLs when a page shows such a diagram.
-    // By default they come from the content delivery network jsDelivr; _content/en/books/blyss/components.md tells how to
+    // By default they come from the content delivery network jsDelivr; _content/en/books/blyss/components/index.md tells how to
     // host them yourself.
     componentMermaid: {
       library: "https://cdn.jsdelivr.net/npm/mermaid@12.3.0/dist/mermaid.esm.min.mjs", // or your copy, such as "/assets/mermaid/mermaid.esm.min.mjs"
@@ -320,7 +320,7 @@ export default {
     public: "public", // generated output: deleted and recreated by every build, so keep it a separate subdirectory
     static: "static",
     templates: "templates",
-    widgets: "widgets" // published at /widgets/: the modules and stylesheets of the widgets that {anywidget} shows
+    widgets: "widgets" // published at /widgets/: the modules and stylesheets of the widgets that {anywidget} shows, .mjs as it is, and .jsx, .tsx, .js and .ts as the modules that esbuild makes of them
   },
 
   // 10. Server
