@@ -1,0 +1,97 @@
+---
+title: Zu Myst und zurück
+description: Ein Buch von Blyss in Myst oder Jupyter Book öffnen, Texte von Myst zu Blyss bringen und Markdown schreiben, das zu beiden passt.
+order: 6
+translationKey: myst-to-and-back
+---
+
+Die Wege unten wurden mit `mystmd` 1.15.0 und Jupyter Book 2.2.0 am Starter ausprobiert, dessen Demo-Buch beide Werkzeuge erstellen.
+
+## Ein Buch von Blyss in Myst öffnen
+
+Ihre Website bleibt, wie sie ist: Myst braucht eine Datei und einen Link daneben.
+
+1. Legen Sie im Ordner der Website `myst.yml` an. Die Datei nennt das Buch, hier das deutsche Demo-Buch:
+
+   ```yaml
+   version: 1
+   project:
+     title: Demo-Buch
+     toc:
+       - file: _content/de/books/demo/index.md
+       - pattern: _content/de/books/demo/**/*.md
+   site:
+     template: book-theme
+   ```
+
+2. Lassen Sie Myst die Bilder finden, unter Linux und Macos:
+
+   ```bash
+   ln -s static/assets assets
+   ```
+
+3. Starten Sie Myst und öffnen Sie die Adresse, die es anzeigt:
+
+   ```bash
+   npx mystmd start
+   ```
+
+   Wer Jupyter Book installiert hat, verwendet stattdessen `jupyter book start`.
+
+4. Halten Sie die Ausgabe von Myst aus Git heraus: Fügen Sie `.gitignore` die Zeile `_build/` hinzu.
+
+Blyss beachtet weder `myst.yml` noch den Link oder `_build/`: `npx blyss build` funktioniert wie zuvor.
+
+### Was mitkommt
+
+- **Wie es ist**: Markdown, Hinweisboxen, Abbildungen, Formeln, Raster, Karten, Fußnoten, Labels, Verweise, Diagramme mit `{mermaid}` und Widgets. Am besten funktionieren Widgets in einfachem Javascript; siehe [Ein Widget schreiben](/de/books/blyss/komponenten/#ein-widget-schreiben).
+- **Mit einer Meldung**: Myst lässt die Felder weg, die nur Blyss hat, etwa `translationKey`.
+- **Gar nicht**: Komponenten wie `{componentGallery}`, `{contribution}` und `{recentPosts}`. Myst meldet eine unbekannte Direktive und zeigt ihren Quelltext. Ein [Plugin](https://mystmd.org/guide/javascript-plugins) desselben Namens könnte sie zeigen.
+- **Links zwischen Dokumenten**: Blyss schreibt `/de/books/demo/schreiben/`, aber Myst gibt seinen Seiten eigene Adressen, sodass ein solcher Link dort ins Leere führt. Schreiben Sie sie zu Links auf Dateien um, wie in `[Schreiben](./schreiben/index.md)`, wenn der Text für immer umzieht.
+- **Die Reihenfolge der Dokumente**: Myst sortiert sie nach Dateinamen. Für Ihre eigene Reihenfolge zählen Sie die Dateien in `toc` auf, jede mit einem eigenen `file`.
+
+## Einen Text von Myst zu Blyss bringen
+
+1. Kopieren Sie die Datei in die Website, etwa in `_content/de/pages/` oder in ein [Buch](/de/books/blyss/verfassen/buecher/).
+2. Kopieren Sie ihre Bilder nach `static/assets/img/`, und nennen Sie sie mit ihrem Pfad von dort, etwa `/assets/img/hafen.jpg`.
+3. Passen Sie an, was Blyss anders liest:
+
+   | In Myst | In Blyss |
+   | --- | --- |
+   | Verfassende mit Feldern wie `name` und `orcid` | ein Name oder eine Liste von Namen |
+   | `abstract: \|` und andere Texte aus mehreren Zeilen im Front Matter | ein Text in einer Zeile, oder lassen Sie das Feld weg |
+   | eine Zeile `% Bemerkung` | `<!-- Bemerkung -->` |
+   | eine Zeile `+++` | lassen Sie sie weg |
+   | `[](./anderes.md)` und `[Text](./anderes.md)` | `[Text](/de/pages/anderes/)`, mit der URL der Seite |
+   | `[Text](#label)`, auf ein Label einer anderen Seite | `[Text](/de/pages/anderes/#label)` |
+   | `[](https://doi.org/…)` | dasselbe mit einem Text |
+   | `[Abschnitt %s](#label)` | ein Text ohne die Nummer |
+
+4. Führen Sie die Prüfung aus:
+
+   ```bash
+   npx blyss check
+   ```
+
+   Sie nennt jede Datei, die den Build stoppen würde, und jede Option und jedes Feld, das Blyss nicht kennt.
+
+5. Sehen Sie die Seite durch, denn dies bleibt ohne Warnung:
+
+   - Eine Direktive oder eine Rolle, die Blyss noch nicht kennt, bleibt im Text, wie sie geschrieben ist. Welche das sind und was Sie stattdessen verwenden können, zeigt [Myst in Tabellen](/de/books/myst/tabellen/).
+   - Ein Link mit Text auf ein Label, das der Seite fehlt, führt ins Leere.
+   - `authors` und `tags` wirken nur bei Beiträgen, nicht bei Seiten und Dokumenten.
+
+## Für beide schreiben
+
+Mit wenigen Gewohnheiten bleibt ein Text in beiden Werkzeugen zu Hause:
+
+| Statt | Schreiben Sie | Weil |
+| --- | --- | --- |
+| `Kostet $5 und $10.` | `Kostet \$5 und \$10.` | Myst hält den Text zwischen den Dollarzeichen für eine Formel |
+| `~~alt~~` | `<del>alt</del>` | Myst streicht Text zwischen Tilden nicht durch |
+| ein Link zu der `id`, die eine Überschrift von selbst bekommt | ein Label über der Überschrift, wie in `(mein-label)=` | die beiden Werkzeuge bilden verschiedene IDs, vor allem aus Buchstaben wie ä und é |
+| ein Label wie `(größe)=` | `(groesse)=`, mit einfachen Buchstaben | Myst liest das Label nicht |
+| `% Bemerkung` | `<!-- Bemerkung -->` | Blyss zeigt die erste Form |
+| `> **Hinweis**` und andere eigene Formen | `:::{note}` | beide machen daraus eine Hinweisbox |
+
+Offen bleibt der Link von einem Dokument zum anderen. Der [Fahrplan](/de/books/myst/fahrplan/#was-erwogen-wird) nennt ihn unter den Ideen an erster Stelle.

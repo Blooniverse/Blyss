@@ -22,6 +22,7 @@ See [AGENTS.md](https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md).
 - [ ] A changed guarantee has a test that checks it
 - [ ] A changed version of a dependency in `package.json` comes with an assessment of its compatibility, as `AGENTS.md` asks
 - [ ] Changes that users notice are documented in the book, EN and DE alike, and in `README.md` where it covers the subject
+- [ ] For a change to what Blyss reads of Myst: the book on Myst has its new status, step and date, EN and DE alike
 - [ ] `CHANGELOG.md` has an entry under the unreleased version
 - [ ] `starters/lean/AGENTS.md` is updated if a command, front-matter field, directive or `blyss check` report changed
 - [ ] Where `AGENTS.md` asks for it, a code-review sub-agent reviewed the diff, and its findings are fixed

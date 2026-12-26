@@ -72,7 +72,7 @@ Die Fußnoten von Github, ein Name in eckigen Klammern nach einem Zirkumflex, ge
 - **Rollen**: ein Wort in geschweiften Klammern vor einem Code-Abschnitt, etwa `{math}`, `{ref}`, `{eq}` und `{numref}`.
 - **Labels und Referenzen**: Eine Zeile `(label)=` über einem Block, oder die Option `label`, benennt ein Element. Ein Link ohne Text zu diesem Label, etwa `[](#fig-rings)`, zeigt seine Nummer oder seinen Namen.
 
-Jeder andere Name in geschweiften Klammern bleibt, was er in Markdown ist, sodass ein Myst-Text mit Direktiven, die Blyss nicht kennt, trotzdem gebaut wird.
+Jeder andere Name in geschweiften Klammern bleibt, was er in Markdown ist, sodass ein Myst-Text mit Direktiven, die Blyss nicht kennt, trotzdem gebaut wird. [Der Myst-Kompass](/de/books/myst/) führt auf, was Blyss von Myst liest und was geplant ist, und erzählt, warum es Myst folgt.
 
 Umgekehrt können Myst und [Jupyter Book 2](https://jupyterbook.org/), das darauf aufbaut, das Markdown einer Website von Blyss lesen, die dann eine `myst.yml` neben `blyss.config.js` braucht. Myst sucht eine Datei wie `/assets/img/hafen.jpg` im Ordner der Website, während Blyss sie in `static/` ablegt. Mit einem Link dort finden beide sie, unter Linux und Macos:
 

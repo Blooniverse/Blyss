@@ -51,7 +51,7 @@ Die Komponenten einer Website sind also ihre Plugins: Blyss findet sie in `compo
 
 ## Umstieg von Myst oder Jupyter Book
 
-Blyss folgt [Myst](https://mystmd.org/), ebenso Jupyter Book 2, das darauf aufbaut. Die meisten Begriffe bedeuten deshalb dasselbe:
+Blyss folgt [Myst](https://mystmd.org/), ebenso Jupyter Book 2, das darauf aufbaut. Die meisten Begriffe bedeuten deshalb dasselbe; mehr dazu im [Myst-Kompass](/de/books/myst/):
 
 | Myst | Blyss |
 | --- | --- |

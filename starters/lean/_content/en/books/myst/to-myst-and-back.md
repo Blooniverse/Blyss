@@ -1,0 +1,97 @@
+---
+title: To Myst and back
+description: Open a book of Blyss in Myst or Jupyter Book, bring texts from Myst to Blyss, and write Markdown that suits both.
+order: 6
+translationKey: myst-to-and-back
+---
+
+The routes below were tried with `mystmd` 1.15.0 and Jupyter Book 2.2.0 on the starter, whose Demo Book both tools build.
+
+## Open a book of Blyss in Myst
+
+Your website stays as it is: Myst needs one file and one link beside it.
+
+1. In the folder of the website, create `myst.yml`. It names the book, here the Demo Book in English:
+
+   ```yaml
+   version: 1
+   project:
+     title: Demo Book
+     toc:
+       - file: _content/en/books/demo/index.md
+       - pattern: _content/en/books/demo/**/*.md
+   site:
+     template: book-theme
+   ```
+
+2. Let Myst find the images, on Linux and Macos:
+
+   ```bash
+   ln -s static/assets assets
+   ```
+
+3. Start Myst, and open the address that it shows:
+
+   ```bash
+   npx mystmd start
+   ```
+
+   Those who have Jupyter Book installed use `jupyter book start` instead.
+
+4. Keep the output of Myst out of Git: add the line `_build/` to `.gitignore`.
+
+Blyss takes no notice of `myst.yml`, the link or `_build/`: `npx blyss build` works as before.
+
+### What carries over
+
+- **As it is**: Markdown, callouts, figures, formulae, grids, cards, footnotes, labels, references, diagrams with `{mermaid}`, and widgets. Plain Javascript widgets work best; see [Write a widget](/en/books/blyss/components/#write-a-widget).
+- **With a message**: Myst leaves out the fields that only Blyss has, such as `translationKey`.
+- **Not at all**: components such as `{componentGallery}`, `{contribution}` and `{recentPosts}`. Myst reports an unknown directive and shows its source. A [plugin](https://mystmd.org/guide/javascript-plugins) of the same name could show them.
+- **Links between docs**: Blyss writes `/en/books/demo/writing/`, but Myst gives its pages addresses of its own, so such a link leads nowhere there. Rewrite them as links to files, as in `[Writing](./writing/index.md)`, if the text moves for good.
+- **The order of the docs**: Myst sorts them by file name. For your own order, list the files in `toc`, one `file` each.
+
+## Bring a text from Myst to Blyss
+
+1. Copy the file into the website, such as into `_content/en/pages/` or into a [book](/en/books/blyss/authoring/books/).
+2. Copy its images into `static/assets/img/`, and name them by their path from there, such as `/assets/img/harbour.jpg`.
+3. Adapt what Blyss reads in another way:
+
+   | In Myst | In Blyss |
+   | --- | --- |
+   | authors with fields, such as `name` and `orcid` | a name, or a list of names |
+   | `abstract: \|` and other texts of several lines in the front matter | a text on one line, or leave the field out |
+   | a line `% remark` | `<!-- remark -->` |
+   | a line `+++` | leave it out |
+   | `[](./other.md)` and `[text](./other.md)` | `[text](/en/pages/other/)`, with the URL of the page |
+   | `[text](#label)`, to a label on another page | `[text](/en/pages/other/#label)` |
+   | `[](https://doi.org/…)` | the same with a text |
+   | `[Section %s](#label)` | a text without the number |
+
+4. Run the check:
+
+   ```bash
+   npx blyss check
+   ```
+
+   It names every file that would stop the build, and every option and field that Blyss does not know.
+
+5. Look through the page, as these pass without a warning:
+
+   - A directive or a role that Blyss does not know yet stays in the text as it is written. [Myst specs](/en/books/myst/specs/) shows which ones these are and what you can use instead.
+   - A link with a text to a label that the page lacks leads nowhere.
+   - `authors` and `tags` have an effect on posts only, not on pages and docs.
+
+## Write for both
+
+A few habits keep a text at home in both tools:
+
+| Instead of | Write | Because |
+| --- | --- | --- |
+| `Costs $5 and $10.` | `Costs \$5 and \$10.` | Myst takes the text between the dollar signs for a formula |
+| `~~old~~` | `<del>old</del>` | Myst does not strike text through between tildes |
+| a link to the `id` that a heading gets by itself | a label above the heading, as in `(my-label)=` | the two tools make different ids, above all from letters such as ä and é |
+| a label such as `(größe)=` | `(size)=`, with plain letters | Myst does not read the label |
+| `% remark` | `<!-- remark -->` | Blyss shows the first one |
+| `> **Note**` and other forms of one's own | `:::{note}` | both make a callout of it |
+
+What stays open is the link from one doc to another. The [roadmap](/en/books/myst/roadmap/#under-consideration) names it first among the ideas.

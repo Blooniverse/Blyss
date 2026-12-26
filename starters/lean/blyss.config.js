@@ -149,7 +149,7 @@ export default {
   // and the next doc. books orders them, in the menu of the link "blyss:books" of mainNavigation and for blyss new doc,
   // which puts a doc into the first book unless --book names another: the books it names come first, in its order, the
   // others follow by name. _content/en/books/blyss/authoring/books/index.md tells more.
-  books: ["blyss", "demo"],
+  books: ["blyss", "demo", "myst"],
 
   // 4. Main navigation: the links of the top bar, in this order, which templates/document.html shows by the
   // placeholder mainNavigation. A translationKey links the page, the post, the doc or the list of that key in the

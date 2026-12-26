@@ -51,7 +51,7 @@ The components of a website are thus its plugins: Blyss finds them in `component
 
 ## Coming from Myst or Jupyter Book
 
-Blyss follows [Myst](https://mystmd.org/), and so does Jupyter Book 2, which builds on it. Most terms therefore mean the same:
+Blyss follows [Myst](https://mystmd.org/), and so does Jupyter Book 2, which builds on it. Most terms therefore mean the same; [The Myst Compass](/en/books/myst/) tells more:
 
 | Myst | Blyss |
 | --- | --- |

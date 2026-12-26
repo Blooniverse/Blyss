@@ -353,6 +353,9 @@ function component(directive) {
   return { type: "component", name: shown, own: posts ? undefined : own };
 }
 
+// The directives of Blyss itself, which the tables of the book on Myst are compared with (see test/myst-book.test.js).
+export const ownDirectives = [...Object.keys(handlers), recentPosts];
+
 export const isDirective = (name, names) => Object.hasOwn(handlers, name) || Boolean(names?.has(name));
 
 // The token of a directive: content is what stands between its fences, reading what the text is read with, and lexer
@@ -671,9 +674,21 @@ export function referDocument(texts, targets, file) {
   texts.forEach(visit);
 }
 
-// As in MyST, {ref}, {numref} and {eq} before a code span write a reference as well: {ref}`fig-harbour` is
-// [](#fig-harbour), and {numref}`Fig. %s <fig-harbour>` is [Fig. %s](#fig-harbour).
-const role = /^\{[ \t]*(?:ref|numref|eq)[ \t]*\}(`+)(?!`)([\s\S]+?)(?<!`)\1(?!`)/;
+// A role is a name in braces before a code span: this reads one of these names, with the name, the backticks and the text
+// as its groups.
+const nameOf = names => String.raw`\{[ \t]*(${names.join("|")})[ \t]*\}`;
+const codeSpan = /(`+)(?!`)([\s\S]+?)(?<!`)\2(?!`)/.source;
+export const roleOf = names => new RegExp(`^${nameOf(names)}${codeSpan}`);
+
+// As in MyST, {ref}, {numref} and {eq} write a reference as well: {ref}`fig-harbour` is [](#fig-harbour), and
+// {numref}`Fig. %s <fig-harbour>` is [Fig. %s](#fig-harbour).
+const references = ["ref", "numref", "eq"];
+const reference = roleOf(references);
+const opensReference = new RegExp(`${nameOf(references)}\``);
+
+// The roles that Blyss knows, all of MyST, which the tables of the book on Myst are compared with as well. {math} writes a
+// formula (see markdown.js).
+export const ownRoles = ["math", ...references];
 
 // The extension of marked that reads the directives. reading holds the file of the text that is being read, which
 // the errors name, the labels of its language, whether it is the text of a page, of a post or of a doc, and the names
@@ -724,12 +739,12 @@ export function directives(reading, interrupts) {
     }, {
       name: "reference",
       level: "inline",
-      start: src => src.search(/\{[ \t]*(?:ref|numref|eq)[ \t]*\}`/),
+      start: src => src.search(opensReference),
       // The code span holds the label, or a text and the label in angle brackets. The text of a link holds no link.
       tokenizer(src) {
-        const match = reading.document && !this.lexer.state.inLink && role.exec(src);
+        const match = reading.document && !this.lexer.state.inLink && reference.exec(src);
         if (!match) return undefined;
-        const [, text = "", label = match[2].trim()] = /^([\s\S]*?)\s*<([^<>\s]+)>$/.exec(match[2].trim()) ?? [];
+        const [, text = "", label = match[3].trim()] = /^([\s\S]*?)\s*<([^<>\s]+)>$/.exec(match[3].trim()) ?? [];
         return { type: "link", raw: match[0], href: `#${label}`, title: null, text, reference: true, tokens: text ? [words(text)] : [] };
       }
     }, ...Object.entries(renderers).map(([name, renderer]) => ({ name, renderer }))],
