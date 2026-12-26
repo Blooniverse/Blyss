@@ -212,9 +212,17 @@ describe("a site with widgets", () => {
       assert.equal(css, "/widgets/recipe.css");
       assert.match(module, /^\/components\/blyss-files\/near-/);
       for (const hours of ["", "nine and ten"]) assert.ok(html.includes(`<img class="cover" src="/scripts/still.js" alt="${hours}">`), hours);
+      // Another component can name a video that ends in .ts, or Javascript to download: neither has to run in a browser.
+      await writeFile(join(site, "static", "scripts", "clip.ts"), "A video.\n");
+      await writeFile(join(site, "static", "scripts", "sample.js"), 'import { useState } from "react";\n');
+      for (const [index, name] of ["clip.ts", "sample.js"].entries()) await writeFile(texts[index], `---\ncover: ../../../static/scripts/${name}\n---\n`);
+      const { ok, errors, warnings } = JSON.parse(run(["check", "--json"]).stdout);
+      assert.ok(ok, JSON.stringify(errors));
+      assert.deepEqual(warnings.filter(({ message }) => message.startsWith("It imports")), []);
     } finally {
       await writeFile(file, config);
       for (const path of [cover, ...texts]) await rm(path, { recursive: true });
+      for (const name of ["clip.ts", "sample.js"]) await rm(join(site, "static", "scripts", name), { force: true });
     }
   });
 

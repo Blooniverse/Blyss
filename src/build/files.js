@@ -133,8 +133,9 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
     // What esbuild warns of, and the modules found that a browser cannot run, each as { file, message }.
     get warnings() { return [...warnings.values()]; },
     // The URL of what a text in directory names: that of a file on the website, or a URL that starts with https://.
-    // Otherwise, requirement tells what is wrong with the path.
-    async find(path, directory) {
+    // Otherwise, requirement tells what is wrong with the path. As a module, the file must be one that a browser can run:
+    // elsewhere, .ts can be a video, and Javascript a file to download.
+    async find(path, directory, { module: asModule = false } = {}) {
       if (typeof path === "string" && /^https:\/\/\S+$/.test(path)) return { url: path };
       if (typeof path !== "string" || !path.trim() || path.startsWith("//") || /^[a-z][a-z\d+.-]*:/i.test(path)) {
         return { requirement: "the path of a file, or a URL that starts with https://" };
@@ -178,10 +179,10 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
         if (inWidgets !== undefined) {
           return { requirement: `the path of a widget: ${shown(file)} is only for the sources in ${shown(widgetsDirectory)}/ to import. Move it there` };
         }
-        return { requirement: `the path of a module that a browser can run, which ${shown(file)} is not: ${onlyThere}` };
+        if (asModule) return { requirement: `the path of a module that a browser can run, which ${shown(file)} is not: ${onlyThere}` };
       }
-      const imported = /\.m?js$/.test(file) && !checked.has(file) && packageIn(await readFile(file, "utf8"));
-      checked.add(file);
+      const imported = asModule && /\.m?js$/.test(file) && !checked.has(file) && packageIn(await readFile(file, "utf8"));
+      if (asModule) checked.add(file);
       if (imported) {
         const module = basename(file, extname(file));
         warn(shown(file), `It imports "${imported}", a package, which a browser cannot find by its name. ${isApart

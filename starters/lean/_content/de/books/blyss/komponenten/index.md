@@ -172,7 +172,7 @@ Die Funktion erhält unter anderem:
 - `labels`: die Labels der Sprache.
 - `renderDocument`: eine Funktion, die das HTML eines Markdown-Texts liefert, gelesen wie der Text einer Seite, eines Beitrags oder eines Dokuments.
 - `refuse`: erzeugt einen Fehler zu einer Einstellung, der die Komponente nennt.
-- `urlOf`: eine asynchrone Funktion, die die URL der Datei liefert, die eine Einstellung nennt, wie in `await urlOf("cover", cover)`. Sie findet die Datei so, wie [Widgets](#dateien-eines-widgets) ihre finden, veröffentlicht sie bei Bedarf und stoppt den Build, wenn sie fehlt.
+- `urlOf`: eine asynchrone Funktion, die die URL der Datei liefert, die eine Einstellung nennt, wie in `await urlOf("cover", cover)`. Sie findet die Datei so, wie [Widgets](#dateien-eines-widgets) ihre finden, veröffentlicht sie bei Bedarf und stoppt den Build, wenn sie fehlt. Mit `{ module: true }` als drittem Argument weist sie auch JSX und Typescript ab, die kein Browser ausführen kann, und warnt vor einem Modul, das ein Paket über seinen Namen importiert.
 - `block`: ob ein Block in einem Text die Komponente zeigt und nicht die unveränderte Komponente, die jeder Build vorbereitet.
 
 Die Datendatei erhält die Überschreibungen eines Blocks wie gewöhnliche Einstellungen und Texte.

@@ -172,7 +172,7 @@ The function receives, among others:
 - `labels`: the labels of the language.
 - `renderDocument`: a function that returns the HTML of a Markdown text, read like that of a page, a post or a doc.
 - `refuse`: creates a setting error naming the component.
-- `urlOf`: an asynchronous function that returns the URL of the file that a setting names, as in `await urlOf("cover", cover)`. It finds the file as [widgets](#files-of-a-widget) find theirs, publishes it if need be and stops the build if it is missing.
+- `urlOf`: an asynchronous function that returns the URL of the file that a setting names, as in `await urlOf("cover", cover)`. It finds the file as [widgets](#files-of-a-widget) find theirs, publishes it if need be and stops the build if it is missing. With `{ module: true }` as a third argument, it also refuses JSX and Typescript that no browser can run, and warns of a module that imports a package by its name.
 - `block`: whether a block in a text shows the component, and not the component as it is, which each build prepares.
 
 The data file receives block overrides in the same way as ordinary settings and text.

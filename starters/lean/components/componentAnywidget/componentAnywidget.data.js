@@ -8,8 +8,8 @@ export const code = true;
 
 export default async function ({ settings, source, block, urlOf, escapeHtml, refuse, basePath = "" }) {
   const { module = "", css = "", class: names = "" } = settings;
-  const located = async (setting, value) => {
-    const url = await urlOf(setting, value);
+  const located = async (setting, value, options) => {
+    const url = await urlOf(setting, value, options);
     return escapeHtml(url.startsWith("/") ? basePath + url : url);
   };
   if (typeof names !== "string" || !/^[\w-]*(?:\s+[\w-]+)*$/.test(names)) {
@@ -27,7 +27,7 @@ export default async function ({ settings, source, block, urlOf, escapeHtml, ref
   }
   return {
     // The component as it is shows no widget, unless blyss.config.js names one, but a block needs its module.
-    module: block || module !== "" ? await located("module", module) : "",
+    module: block || module !== "" ? await located("module", module, { module: true }) : "",
     css: css === "" ? "" : await located("css", css),
     class: names,
     // Within <script>, a < could start its end, and a website below a path adds it after href='.
