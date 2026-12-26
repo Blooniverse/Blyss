@@ -10,7 +10,7 @@ const isDirectory = path => stat(path).then(info => info.isDirectory(), () => fa
 const realOf = path => realpath(path).catch(() => path);
 // macOS and Windows take names that differ only in case for one file. Such a website is refused everywhere, rather than
 // built on Linux and broken there.
-const folded = name => name.toLowerCase();
+const folded = name => name.normalize().toLowerCase();
 
 // The first package that a module imports by its name, such as "react". Only the imports at its start count, with the
 // comments among them: the search ends at any other statement, so that no text or comment further on passes for an import.
@@ -44,9 +44,23 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
   const taken = (source, other) => new BlyssError(`Cannot build with ${shown(source)} and ${shown(other)}: both would be published at ` +
     `/widgets/${publishedAs(source)}${inCase(publishedAs(source), publishedAs(other))}.\nRemove or rename one of them.`);
 
+  // What static/ holds at a path of the output, or in the place of a directory above it, if Blyss cannot write there as
+  // well: only a directory can be in both, and only under the very same name, as the output would keep that of static/. A
+  // link counts as none, as static/ is copied with its links, and what is written through one would land out of the output.
+  async function inTheWay(names, asDirectory = false) {
+    let directory = staticDirectory;
+    for (const [index, name] of names.entries()) {
+      const entries = (await readdir(directory, { withFileTypes: true }).catch(() => [])).filter(entry => folded(entry.name) === folded(name));
+      const other = entries.find(entry => entry.name !== name || !entry.isDirectory() || (index === names.length - 1 && !asDirectory));
+      if (other) return join(directory, other.name);
+      if (!entries.length) return undefined;
+      directory = join(directory, name);
+    }
+    return undefined;
+  }
+
   // Lists a file or directory of directories.widgets, following links, whose files are published, as a link would lead
-  // nowhere on a server. What static/widgets/ holds as well would be published twice, and a link there could lead what
-  // is published out of the output: only a directory can be in both.
+  // nowhere on a server. What static/widgets/ holds as well would be published twice.
   async function list(path, name = "", parents = [], linked = false) {
     const entry = await lstat(path).catch(() => undefined);
     if (!entry) return; // gone meanwhile, such as a temporary file of an editor
@@ -63,11 +77,11 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
       sources.set(module, path);
       return;
     }
-    const twin = join(staticDirectory, "widgets", name);
-    const other = await lstat(twin).catch(() => undefined);
-    if (other && !(info.isDirectory() && other.isDirectory())) {
+    const names = ["widgets", ...name.split(sep)].filter(Boolean);
+    const twin = await inTheWay(names, info.isDirectory());
+    if (twin) {
       throw new BlyssError(`Cannot build with ${shown(path)} and ${shown(twin)}: both would be published at ` +
-        `/${["widgets", ...name.split(sep)].filter(Boolean).join("/")}.\nRemove or rename one of them.`);
+        `/${names.join("/")}${inCase(join(...names), relative(staticDirectory, twin))}.\nRemove or rename one of them.`);
     }
     if (!info.isDirectory()) {
       widgets.set(name, path);
@@ -88,16 +102,13 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
     if (other !== undefined) throw taken(source, widgets.get(other));
   }
 
-  // static/ is copied with its links, and what is written through one would land out of the output. A file in the place
-  // of a directory would stop the build once the output is gone.
+  // What is in the way would stop the build once the output is gone.
   async function refuseTaken(names) {
-    for (let count = 1; count <= names.length; count++) {
-      const path = join(staticDirectory, ...names.slice(0, count));
-      const info = await lstat(path).catch(() => undefined);
-      if (!info || (info.isDirectory() && count < names.length)) continue;
-      throw new BlyssError(`Cannot build with ${shown(path)}: Blyss writes files of its own at /${names.slice(0, count).join("/")}.\n` +
-        "Remove or rename it.");
-    }
+    const path = await inTheWay(names);
+    if (!path) return;
+    const place = names.slice(0, relative(staticDirectory, path).split(sep).length);
+    throw new BlyssError(`Cannot build with ${shown(path)}: Blyss writes files of its own at ` +
+      `/${place.join("/")}${inCase(join(...place), relative(staticDirectory, path))}.\nRemove or rename it.`);
   }
 
   // A server watches the directories of the website, but no other file that a widget imports, unless it learns of it.
@@ -110,10 +121,10 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
     const url = `/widgets/${name.split(sep).join("/")}`;
     const place = folded(name);
     const alike = [...widgets.keys()].filter(other => folded(other) === place);
-    const inTheWay = [...widgets.keys()].find(other => place.startsWith(folded(other + sep)) || folded(other).startsWith(place + sep)) ??
+    const blocking = [...widgets.keys()].find(other => place.startsWith(folded(other + sep)) || folded(other).startsWith(place + sep)) ??
       (name.endsWith(".css") ? undefined : alike[0]);
-    if (inTheWay !== undefined) {
-      throw new BlyssError(`Cannot build with ${shown(widgets.get(inTheWay))}: Blyss writes a file of its own at ${url}.\nRemove or rename it.`);
+    if (blocking !== undefined) {
+      throw new BlyssError(`Cannot build with ${shown(widgets.get(blocking))}: Blyss writes a file of its own at ${url}.\nRemove or rename it.`);
     }
     // A stylesheet that a widget imports is published with what it imports itself, in place of the file. If their names
     // differ in case, macOS and Windows would keep that of the file, which a text does not name.

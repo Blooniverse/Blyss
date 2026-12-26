@@ -132,6 +132,13 @@ describe("the sources of widgets", () => {
       [{ "widgets/Two.css": "i { color: red; }\n", "widgets/two.ts": 'import "./Two.css";\nexport default {};\n' },
         `Cannot build with ${join("widgets", "Two.css")}: a widget imports a stylesheet, which would be published at /widgets/two.css as well, ` +
           "as macOS and Windows ignore the case of a name.\nRename the file.\n"],
+      // A directory of static/ would keep its name, which the URL of a widget does not have, and so would one within it.
+      ...[["static/Widgets/logo.svg", "static/Widgets", "widgets", "/widgets"], ["static/widgets/Parts/logo.svg", "static/widgets/Parts", "widgets/parts", "/widgets/parts"],
+        ["static/widgets/Done.MJS", "static/widgets/Done.MJS", "widgets/done.mjs", "/widgets/done.mjs"]].map(([file, taken, other, place]) => [{ [file]: "Taken.\n" },
+        `Cannot build with ${join(...other.split("/"))} and ${join(...taken.split("/"))}: both would be published at ${place}, ` +
+          "as macOS and Windows ignore the case of a name.\nRemove or rename one of them.\n"]),
+      [{ "static/widgets/ONE.js": "// taken\n" }, `Cannot build with ${join("static", "widgets", "ONE.js")}: Blyss writes files of its own at /widgets/one.js, ` +
+        "as macOS and Windows ignore the case of a name.\nRemove or rename it.\n"],
       [{ "static/widgets/one.js": "// taken\n" }, `Cannot build with ${join("static", "widgets", "one.js")}: Blyss writes files of its own at /widgets/one.js.\nRemove or rename it.\n`],
       [{ "widgets/two.css": "i { color: red; }\n", "widgets/two.ts": 'import "./parts/base.css";\nexport default {};\n' },
         `Cannot build with ${join("widgets", "two.css")}: a widget imports a stylesheet, which would be published at /widgets/two.css as well.\nRename the file.\n`],
@@ -157,6 +164,7 @@ describe("the sources of widgets", () => {
       else assert.equal(stderr, message);
       for (const file of Object.keys(files)) if (!(file in sources)) await rm(join(site, file));
       await rm(join(site, "widgets", "one.js"), { recursive: true, force: true });
+      for (const name of ["Widgets", "widgets"]) await rm(join(site, "static", name), { recursive: true, force: true });
       await put(sources);
       await show("/widgets/one.js");
     }
