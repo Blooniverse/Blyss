@@ -1,0 +1,26 @@
+/* The styles of the widget in solar-system.mjs, which reach nothing else on the page. */
+.system { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6em; padding-bottom: .8em; border-radius: .5em; overflow: hidden; color: #dfe8ff; background: #03050d; font-size: max(.65em, 13px); line-height: 1.3; }
+.system:fullscreen { grid-template-rows: 1fr; border-radius: 0; font-size: max(.6rem, 14px); }
+.stage { position: relative; aspect-ratio: 16 / 10; min-height: 19em; max-height: 62vh; width: 100%; max-width: 100%; }
+.system:fullscreen .stage { aspect-ratio: auto; min-height: 0; max-height: none; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.system:fullscreen canvas { touch-action: none; }
+canvas:active { cursor: grabbing; }
+.clock, .facts { position: absolute; margin: 0; pointer-events: none; text-shadow: 0 0 .4em #03050d, 0 0 .2em #03050d; }
+.clock { top: .7em; right: .9em; font-variant-numeric: tabular-nums; }
+.facts { top: .7em; left: .9em; }
+.facts strong { font-size: 1.3em; }
+dl { display: grid; grid-template-columns: auto auto; gap: .1em .7em; margin: .3em 0 0; }
+dt { opacity: .75; }
+dd { margin: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .4em .7em; padding: 0 .9em; }
+label { display: inline-flex; align-items: center; gap: .4em; }
+output { min-width: 11em; font-variant-numeric: tabular-nums; }
+button, input { font: inherit; color: inherit; accent-color: #8db4ff; }
+button, input[type="date"] { min-height: 1.9em; padding: .15em .7em; border: 1px solid #5a6a94; border-radius: 1em; background: #111a33; color-scheme: dark; cursor: pointer; }
+button:hover, button[aria-pressed="true"] { border-color: #c8d8ff; background: #26365f; }
+input[type="range"] { width: 8em; }
+.icon { min-width: 2.6em; }
+.moments button { border-style: dashed; }
+.dot { display: inline-block; width: .7em; height: .7em; margin-right: .4em; border-radius: 50%; }
+:focus-visible { outline: 2px solid #ffd27a; outline-offset: -2px; }

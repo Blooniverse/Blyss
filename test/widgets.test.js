@@ -7,6 +7,7 @@ import { after, before, describe, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { prepare } from "../src/build/build.js";
 import { namedFiles } from "../src/build/files.js";
+import { isPublished } from "../src/build/paths.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const cli = join(root, "bin", "blyss.js");
@@ -62,7 +63,7 @@ describe("a site with widgets", () => {
     assert.deepEqual([widgets[1].data, widgets[8].data], ["{}", '{"value":1}']);
     // The whole of widgets/ is published, but for the names that start with a dot or an underscore.
     assert.deepEqual((await readdir(join(site, "public", "widgets"), { recursive: true })).sort(),
-      ["my recipe.mjs", "parts", join("parts", "my part#1.mjs"), join("parts", "part.mjs"), "recipe.css", "recipe.mjs"]);
+      ["my recipe.mjs", "parts", join("parts", "my part#1.mjs"), join("parts", "part.mjs"), ...(await readdir(join(starter, "widgets"))).filter(isPublished)].sort());
     const copies = await readdir(join(site, "public", "components", "blyss-files"));
     assert.equal(copies.length, 2);
     assert.equal(await readFile(join(site, "public", widgets[2].module), "utf8"), await readFile(join(site, "_content/en/pages/near.mjs"), "utf8"));
@@ -145,7 +146,7 @@ describe("a site with widgets", () => {
       for (const { module } of widgetsOf(await page("en/pages/widgets"))) assert.ok((await lstat(join(site, "public", module))).isFile(), module);
       for (const path of [output, join(output, "linked")]) assert.ok((await lstat(path)).isDirectory(), path);
       assert.ok((await lstat(join(output, "linked", "far.mjs"))).isFile());
-      assert.deepEqual((await readdir(output)).sort(), ["linked", "my recipe.mjs", "parts", "recipe.css", "recipe.mjs"]);
+      assert.deepEqual((await readdir(output)).sort(), ["linked", "my recipe.mjs", "parts", ...(await readdir(join(starter, "widgets"))).filter(isPublished)].sort());
       // A server watches these files, which are in none of the directories that it watches.
       const files = [];
       const [contentDirectory, publicDirectory, staticDirectory] = ["_content", "public", "static"].map(name => join(site, name));
@@ -228,8 +229,11 @@ describe("a site with widgets", () => {
       const data = { html: "<a href='/about/'>About</a>" };
       await write(`\`\`\`{anywidget} /widgets/own.mjs\n${JSON.stringify(data)}\n\`\`\`\n`);
       for (const name of ["hero", "overlay"]) await writeFile(join(site, "_content", "en", `${name}.md`), "Text.\n");
-      await rm(join(site, "_content", "en", "books", "demo", "components", "widgets.md"));
-      await rm(join(site, "_content", "de", "books", "demo", "komponenten", "widgets.md"));
+      // The docs of the starter that show its widgets, which stay in widgets/.
+      for (const doc of await readdir(join(site, "_content"), { recursive: true })) {
+        const path = join(site, "_content", doc);
+        if (/[\\/]demo[\\/].*\.md$/.test(doc) && (await readFile(path, "utf8")).includes("```{anywidget} /widgets/")) await rm(path);
+      }
       const result = run(["build"]);
       assert.equal(result.status, 0, result.stderr);
       const [widget] = widgetsOf(await page("en/pages/widgets"));
@@ -468,5 +472,26 @@ describe("the host of the widgets of the starter", () => {
     await new Promise(resolve => setTimeout(resolve, 40));
     assert.deepEqual([shown, widget.shadowRoot.children === content], [0, true]);
     delete globalThis.shown;
+  });
+});
+
+describe("the solar system of the starter", () => {
+  test("has the planets where they stood on dates that are known", async () => {
+    const { positionOf } = await import(pathToFileURL(join(starter, "widgets", "solar-system.mjs")).href);
+    const fromEarth = (name, time) => {
+      const earth = positionOf("earth", time);
+      return (name === "sun" ? [0, 0, 0] : positionOf(name, time)).map((value, axis) => value - earth[axis]);
+    };
+    // The angle between two bodies in the sky, in degrees.
+    const between = (one, other, date) => {
+      const [a, b] = [one, other].map(name => fromEarth(name, Date.parse(date)));
+      return Math.acos(a.reduce((sum, value, axis) => sum + value * b[axis], 0) / Math.hypot(...a) / Math.hypot(...b)) * 180 / Math.PI;
+    };
+    assert.ok(between("jupiter", "saturn", "2020-12-21T18:20Z") < .2, "the great conjunction of 2020");
+    assert.ok(between("venus", "sun", "2012-06-06T01:30Z") < .27, "the transit of Venus of 2012");
+    assert.ok(between("mercury", "sun", "2019-11-11T15:20Z") < .27, "the transit of Mercury of 2019");
+    assert.ok(between("neptune", "sun", "2011-08-22T23:00Z") > 179, "the opposition of Neptune of 2011");
+    const mars = Math.hypot(...fromEarth("mars", Date.parse("2003-08-27T10:00Z"))) * 149.5978707;
+    assert.ok(Math.abs(mars - 55.76) < .2, `Mars in 2003, ${mars} million kilometres away`);
   });
 });

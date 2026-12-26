@@ -1,0 +1,68 @@
+---
+title: A solar system to explore
+description: The planets in three dimensions, each where it really stands on a date of your choice, as a widget that a few lines of Markdown put on a page.
+order: 12
+translationKey: demo-components-solar-system
+---
+
+How much fits into one [widget](/en/books/demo/components/widgets/)? A whole solar system: the planets circle the Sun in three dimensions, each where it really stands on the date shown.
+
+## See it
+
+Drag the picture to turn it, and click a planet to visit it. Saturn is worth the journey.
+
+```{anywidget} /widgets/solar-system.mjs
+:css: /widgets/solar-system.css
+
+{
+  "locale": "en-GB",
+  "speed": 10,
+  "moments": [
+    { "text": "1982: all planets on one side of the Sun", "date": "1982-03-10" },
+    { "text": "2012: Venus passes in front of the Sun", "date": "2012-06-06", "zoom": 3 },
+    { "text": "2020: Jupiter and Saturn meet in the sky", "date": "2020-12-21", "true": true, "zoom": 1.5 }
+  ]
+}
+```
+
+Things to try:
+
+- **Your birthday**: choose the date, and see where the planets stood.
+- **True distances**: tick the box, and the inner planets shrink to a dot beside the Sun. The picture shows them wider apart at first, and all planets much too large, as you could not see them otherwise.
+- **A moment**: a click on one of the three buttons takes you there. When Jupiter and Saturn met in 2020, the Earth and the two stood on one line.
+
+With the keyboard, the arrow keys turn the picture, and + and − zoom. For visitors who prefer less motion, time stands still until they start it.
+
+## The code
+
+The first two lines name the widget and its stylesheet. The data are yours: the language of the numbers and dates, the days that pass in a second, from 1 to 1000, and the moments with their texts.
+
+````markdown
+```{anywidget} /widgets/solar-system.mjs
+:css: /widgets/solar-system.css
+
+{
+  "locale": "en-GB",
+  "speed": 10,
+  "moments": [
+    { "text": "1982: all planets on one side of the Sun", "date": "1982-03-10" },
+    { "text": "2012: Venus passes in front of the Sun", "date": "2012-06-06", "zoom": 3 },
+    { "text": "2020: Jupiter and Saturn meet in the sky", "date": "2020-12-21", "true": true, "zoom": 1.5 }
+  ]
+}
+```
+````
+
+## How to
+
+1. Copy the block above into a page. The starter has `solar-system.mjs` and `solar-system.css` in `widgets/`.
+2. Write moments of your own: a `text`, a `date` from 1800 to 2050 and, if you like, `"true": true` for true distances or a `zoom`.
+3. Set a first date with `"start": "1969-07-20"`; without it, the picture starts today.
+4. For another language, translate the words in `names` and `labels`, as the [German translation](/de/books/demo/komponenten/sonnensystem/) of this doc does.
+
+The widget is one file of under 30 kilobytes, without a library, and it loads only when it comes near the window. The orbits come from the [table of approximate positions](https://ssd.jpl.nasa.gov/planets/approx_pos.html) of the Jet Propulsion Laboratory (JPL), which steers space probes. They are exact enough for a look at the sky, but not for a flight to Mars.
+
+## Learn more
+
+- [Widgets](/en/books/demo/components/widgets/), with a small widget to start from
+- [Widgets in the Documentation](/en/books/blyss/components/#widgets), on how to write one yourself
