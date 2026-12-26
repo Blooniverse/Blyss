@@ -4248,9 +4248,10 @@ describe("the experimental reader myst-parser", () => {
 
   test("tells how to install the packages of myst-parser if a website lacks them", async () => {
     await useSetting("myst");
-    const { peerDependencies } = blyss;
-    const packages = Object.entries(peerDependencies).map(([name, version]) => `${name}@${version}`).join(" ");
-    for (const name of Object.keys(peerDependencies)) {
+    // Not those of the other optional packages, such as esbuild.
+    const needed = ["markdown-it-dollarmath", "myst-parser"];
+    const packages = needed.map(name => `${name}@${blyss.peerDependencies[name]}`).join(" ");
+    for (const name of needed) {
       // Node.js cannot find the package, as in a website that has not installed it.
       const hide = `import { registerHooks } from "node:module";
 registerHooks({ resolve(specifier, context, next) {
@@ -4518,6 +4519,45 @@ describe("co-authoring with agents", () => {
       });
     } finally {
       await rm(watched, { force: true });
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
+  test("blyss serve --watch builds a widget again whenever what it imports changes, also outside widgets/ and after an error", async () => {
+    const source = join(site, "widgets", "counted.ts");
+    const directory = join(site, "lib");
+    const file = join(directory, "count.ts");
+    await mkdir(directory);
+    await writeFile(source, 'import { count } from "../lib/count";\nexport default { render: (): string => `count ${count}` };\n');
+    await writeFile(file, "export const count: number = 1;\n");
+    const shows = (base, count) => async () => new RegExp(`count ?\\$?{?${count}|=${count}[,;]`).test(await (await fetch(`${base}/widgets/counted.js`)).text());
+    try {
+      await whileWatching(site, async (base, written) => {
+        await until(shows(base, 1), () => `the widget, which wrote: ${written()}`);
+        await writeFile(file, "export const count: number = 2;\n");
+        await until(shows(base, 2), () => `the change of the file, which wrote: ${written()}`);
+        await writeFile(file, "export const count: number = ;\n");
+        await until(() => /Cannot build lib.count\.ts: /.test(written()), () => `the error in the file, which wrote: ${written()}`);
+        await writeFile(file, "export const count: number = 3;\n");
+        await until(shows(base, 3), () => `the mended file, which wrote: ${written()}`);
+        await rm(file);
+        await until(() => /Could not resolve "\.\.\/lib\/count"/.test(written()), () => `the failure without the file, which wrote: ${written()}`);
+        await writeFile(file, "export const count: number = 4;\n");
+        await until(shows(base, 4), () => `the return of the file, which wrote: ${written()}`);
+        // The error is one of the source, but the file mends it.
+        await writeFile(file, "export const counted: number = 5;\n");
+        await until(() => /No matching export in "lib\/count\.ts"/.test(written()), () => `the failure without the export, which wrote: ${written()}`);
+        await writeFile(file, "export const count: number = 5;\n");
+        await until(shows(base, 5), () => `the return of the export, which wrote: ${written()}`);
+        // A file can make room for a directory of its name.
+        await rm(file);
+        await until(() => written().split('Could not resolve "../lib/count"').length > 2, () => `the second failure without the file, which wrote: ${written()}`);
+        await mkdir(join(directory, "count"));
+        await writeFile(join(directory, "count", "index.ts"), "export const count: number = 6;\n");
+        await until(shows(base, 6), () => `the directory, which wrote: ${written()}`);
+      });
+    } finally {
+      await rm(source, { force: true });
       await rm(directory, { recursive: true, force: true });
     }
   });
