@@ -1,7 +1,7 @@
 ---
 title: Agentic co-authoring
 description: How a human and an AI agent write a text together, in turns that the page attributes and dates.
-order: 2
+order: 3
 translationKey: blyss-agentic-co-authoring
 ---
 

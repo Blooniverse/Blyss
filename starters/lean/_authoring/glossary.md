@@ -21,7 +21,12 @@ The terms of the website in each of its languages. Add a column for each further
 | reference | Verweis | `{ref}`, `{numref}`, `{eq}` |
 | component | Komponente | A directory in `components/` |
 | component block, block | Komponentenblock, Block | A directive that shows a component, such as `{componentSlider}` |
+| data file | Datendatei | `<name>.data.js` of a component, which the build runs |
 | widget | Widget | A module of Javascript in `widgets/` that `{anywidget}` shows |
+| plugin | Plugin | The general word; in Blyss, a component is one |
+| extension | Erweiterung | The general word, as for Sphinx; Blyss has no term of its own for it |
+| module | Modul | A file of Javascript that exports something, such as a widget; in Drupal, a package |
+| island | Insel | Astro's word for a part of a page that loads Javascript on its own |
 | player | Player | The video, the audio and the media player, `componentVideoPlayer` and the others |
 | playlist | Wiedergabeliste | The list of what a player plays, in its block |
 | item | Element | One entry of a playlist |
@@ -31,6 +36,8 @@ The terms of the website in each of its languages. Add a column for each further
 | card | Karte | `{card}`, a box with a title and a text, which a `{grid}` sets in columns |
 | grid | Raster | `{grid}`, which sets cards in columns |
 | fragment | Fragment | A Markdown file directly in `_content/<language>/`, such as `footer.md`, which a template shows |
+| template | Vorlage | An HTML file in `templates/` or of a component |
+| theme | Theme | The templates, stylesheets, fonts, images and components of a website |
 | region | Bereich | The hero or the overlay, whose file is `hero.md` or `overlay.md` |
 | content after the hero | Inhalt nach dem Hero | `heroAfter.md`, which the starter's `hero.html` shows below the hero |
 | language switcher | Sprachwechsler | The language menu of the top bar |
