@@ -248,3 +248,13 @@ autoplayNext: false
 ---
 ```
 -->
+
+<!--
+```{componentAnywidget}
+---
+module: /widgets/recipe.mjs
+css: /widgets/recipe.css
+---
+{ "title": "Pancakes", "label": "Servings", "servings": 4, "ingredients": [{ "name": "flour", "amount": 250, "unit": "g" }, { "name": "eggs", "amount": 3 }] }
+```
+-->

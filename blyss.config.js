@@ -12,6 +12,7 @@ export default {
     components: fromStarter("components"),
     content: fromStarter("content"),
     static: fromStarter("static"),
-    templates: fromStarter("templates")
+    templates: fromStarter("templates"),
+    widgets: fromStarter("widgets")
   }
 };

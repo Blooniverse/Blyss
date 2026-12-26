@@ -319,7 +319,8 @@ export default {
     content: "_content",
     public: "public", // generated output: deleted and recreated by every build, so keep it a separate subdirectory
     static: "static",
-    templates: "templates"
+    templates: "templates",
+    widgets: "widgets" // published at /widgets/: the modules and stylesheets of the widgets that {anywidget} shows
   },
 
   // 10. Server

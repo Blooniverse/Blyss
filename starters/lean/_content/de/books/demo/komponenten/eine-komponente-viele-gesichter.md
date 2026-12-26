@@ -1,7 +1,7 @@
 ---
 title: Eine Komponente, viele Gesichter
 description: Verwenden Sie dieselbe Komponente mehrmals auf einer Seite, jede mit eigenen Texten und Einstellungen, und dazu im Hero und im Overlay.
-order: 11
+order: 12
 translationKey: demo-components-many-faces
 ---
 

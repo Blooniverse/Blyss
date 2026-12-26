@@ -57,7 +57,7 @@ pie
 
 ## How to
 
-- Write the diagram in a fenced code block in the language `mermaid`; the [Mermaid documentation](https://mermaid.js.org/) lists its kinds.
+- Write the diagram in a fenced code block in the language `mermaid`; the [Mermaid documentation](https://mermaid.js.org/) lists its kinds. The directive `{mermaid}` of Myst does the same.
 - For a title or a theme of its own, name the block `{componentMermaid}` and put `title` and `theme` between two lines of `---` above the code.
 - The browser draws a diagram when it comes near the window; until then, and without Javascript, the code is shown.
 - Mermaid comes from a content delivery network by default; you can also [host the diagram libraries yourself](/en/books/blyss/components/#host-diagram-libraries-yourself).

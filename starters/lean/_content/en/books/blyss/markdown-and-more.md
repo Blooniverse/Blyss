@@ -68,11 +68,19 @@ The footnotes of Github, a name in square brackets after a caret, go back to [PH
 
 [Myst](https://mystmd.org/), short for Markedly Structured Text, brings the structure of scientific writing to Markdown. It adopted it from reStructuredText and Sphinx, the tools of the Python documentation. Blyss reads three of its ideas:
 
-- **Directives**: a fenced block that names a directive in single braces, with options below the opening fence. Blyss knows the callouts, such as `{note}` and `{warning}`, as well as `{image}`, `{figure}`, `{math}`, `{grid}` and `{card}`. A fence of colons holds a body of Markdown that other tools show as text.
+- **Directives**: a fenced block that names a directive in single braces, with options below the opening fence. Blyss knows the callouts, such as `{note}` and `{warning}`, as well as `{image}`, `{figure}`, `{math}`, `{grid}` and `{card}`; the starter's components add `{mermaid}` and [`{anywidget}`](/en/books/blyss/components/#widgets). A fence of colons holds a body of Markdown that other tools show as text.
 - **Roles**: a word in braces before a code span, such as `{math}`, `{ref}`, `{eq}` and `{numref}`.
 - **Labels and references**: a line `(label)=` above a block, or the option `label`, names an element. A link without a text to that label, such as `[](#fig-rings)`, shows its number or its name.
 
 Any other name in braces stays what it is in Markdown, so a Myst text with directives that Blyss does not know still builds.
+
+The other way round, Myst and [Jupyter Book 2](https://jupyterbook.org/), which builds on it, can read the Markdown of a website of Blyss, which then needs a `myst.yml` beside `blyss.config.js`. Myst looks for a file such as `/assets/img/harbour.jpg` in the folder of the website, while Blyss keeps it in `static/`. A link there makes both find it, on Linux and Macos:
+
+```bash
+ln -s static/assets assets
+```
+
+Components of the website and `{recentPosts}` need plugins of the same names in Myst.
 
 #### Reading with myst-parser
 

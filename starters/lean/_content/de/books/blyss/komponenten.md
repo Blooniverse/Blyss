@@ -19,6 +19,7 @@ Der Starter enthält diese Komponenten. Jedes Dokument des [Demo-Buchs](/de/book
 | `componentMermaid` | Mermaid-Diagramme; siehe [Diagramme und Codeblöcke](#diagramme-und-codeblöcke) | [Mermaid-Diagramme](/de/books/demo/komponenten/mermaid-diagramme/) |
 | `componentFlowchart` | Flussdiagramme, gezeichnet von flowchart.js | [Flussdiagramme](/de/books/demo/komponenten/flussdiagramme/) |
 | `componentVegaLite` | Vega-Lite-Diagramme | [Vega-Lite-Diagramme](/de/books/demo/komponenten/vega-lite-diagramme/) |
+| `componentAnywidget` | Widgets, kleine eigene interaktive Programme; siehe [Widgets](#widgets) | [Widgets](/de/books/demo/komponenten/widgets/) |
 | `componentLiveDemo` | Markdown, das Besuchende neben seinem Ergebnis bearbeiten; siehe [Markdown im Browser](#markdown-im-browser) | [Live-Demo](/de/books/demo/komponenten/live-demo/) |
 | `componentFlower` | eine experimentelle Blume, die bei jedem Klick ein Blütenblatt verliert | [Blume](/de/books/demo/komponenten/blume/) |
 
@@ -171,8 +172,24 @@ Die Funktion erhält unter anderem:
 - `labels`: die Labels der Sprache.
 - `renderDocument`: eine Funktion, die das HTML eines Markdown-Texts liefert, gelesen wie der Text einer Seite, eines Beitrags oder eines Dokuments.
 - `refuse`: erzeugt einen Fehler zu einer Einstellung, der die Komponente nennt.
+- `urlOf`: eine asynchrone Funktion, die die URL der Datei liefert, die eine Einstellung nennt, wie in `await urlOf("cover", cover)`. Sie findet die Datei so, wie [Widgets](#dateien-eines-widgets) ihre finden, veröffentlicht sie bei Bedarf und stoppt den Build, wenn sie fehlt.
+- `block`: ob ein Block in einem Text die Komponente zeigt und nicht die unveränderte Komponente, die jeder Build vorbereitet.
 
 Die Datendatei erhält die Überschreibungen eines Blocks wie gewöhnliche Einstellungen und Texte.
+
+Neben dieser Funktion kann eine Datendatei exportieren:
+
+- `code`: Mit `true` besteht der Text der Komponente aus Code oder Daten, die sie so erhält, wie sie geschrieben sind, und nicht aus Markdown.
+- `languages`: die Sprachen der [Codeblöcke](#diagramme-und-codeblöcke), die die Komponente zeigt.
+- `directives`: weitere Direktiven, die die Komponente zeigen, etwa solche von Myst. Wie in einem Plugin von Myst hat jede einen `name`. `arg` ist die Einstellung, die der Text hinter dem Namen setzt, `options` nennt die Einstellungen, die die Direktive haben kann, und `ignores` jene Optionen von Myst, die nichts ändern und vor denen der Build warnt. Jede andere Option stoppt den Build; ohne `options` kann eine Direktive jede Einstellung haben.
+- `renderer`: siehe [Markdown im Browser](#markdown-im-browser).
+
+So machen es die Widgets des Starters:
+
+```js
+export const directives = [{ name: "anywidget", arg: "module", options: ["css", "class"] }];
+export const code = true;
+```
 
 ### Markdown im Browser
 
@@ -255,7 +272,7 @@ Die meisten Browser spielen diese Streams nur mit hls.js und dash.js ab, die ein
 
 Der Starter enthält drei Diagrammkomponenten, jede für die freistehenden Codeblöcke ihrer Sprachen:
 
-- Mermaid: `mermaid`.
+- Mermaid: `mermaid`. Auch die Direktive `{mermaid}` von Myst zeigt ein solches Diagramm und kann `title` und `theme` haben.
 - flowchart.js: `flowchart` oder `flow`.
 - Vega-Lite: `vega-lite`.
 
@@ -285,3 +302,66 @@ Standardmäßig kommen die Bibliotheken von Jsdelivr, das dabei die IP-Adresse d
 | `libraryDash` der Player | `dist/modern/esm/dash.mediaplayer.min.js` aus npm `dashjs@5.3.0` | `/assets/dash/dash.mediaplayer.min.js` |
 
 `npm pack mermaid@12.3.0` lädt das Paket als Archiv, ohne es zu installieren. Entpacken Sie es und kopieren Sie auch die Mermaid-Chunks in der gleichen relativen Verzeichnisstruktur. Halten Sie beim Aktualisieren Vega und Vega-Lite beziehungsweise Raphaël und flowchart.js aufeinander abgestimmt. Bibliotheks-URLs müssen mit `https://` oder für lokale Dateien mit `/` beginnen. Bei einer Website unterhalb eines Pfads setzen die Komponenten diesen Pfad vor eine URL, die mit `/` beginnt.
+
+## Widgets
+
+Ein *Widget* ist ein Modul in Javascript, das seinen Platz auf einer Seite mit etwas Eigenem füllt, etwa einem Formular, einem Spiel oder einem Rechner. Es folgt der [Spezifikation von anywidget](https://anywidget.dev/en/afm/), wie Widgets in [Myst](https://mystmd.org/guide/widgets), in Jupyter Book 2 und in Jupyter-Notebooks, sodass ein Modul ihnen allen dienen kann. Die Direktive `{anywidget}` von Myst zeigt es:
+
+````markdown
+```{anywidget} /widgets/counter.mjs
+:css: /widgets/counter.css
+
+{ "label": "Gäste", "value": 3 }
+```
+````
+
+- Der Text hinter dem Namen ist der Pfad des Moduls.
+- `css` ist der Pfad eines Stylesheets, und `class` nennt Klassen für das Element, das das Widget enthält.
+- Der Text enthält die Daten des Widgets, ein Objekt in JSON. Ohne ihn beginnt das Widget ohne Daten.
+
+Der Browser lädt das Modul, wenn das Widget in die Nähe des Fensters kommt. Lässt sich das Widget nicht anzeigen, nennt eine Meldung den Grund, und ohne Javascript steht ein Text an seiner Stelle: Beide stehen in `_content/<Sprache>/components/componentAnywidget.md`. Wie andere Komponenten kann ein Widget nicht in einer Karte mit einer URL stehen.
+
+### Ein Widget schreiben
+
+Das ist die ganze Datei `widgets/counter.mjs`:
+
+```js
+export default {
+  render({ model, el, signal }) {
+    const button = document.createElement("button");
+    const show = () => { button.textContent = `${model.get("label")}: ${model.get("value")}`; };
+    button.addEventListener("click", () => model.set("value", model.get("value") + 1), { signal });
+    model.on("change:value", show);
+    show();
+    el.append(button);
+  }
+};
+```
+
+- `model` enthält die Daten: `get` liest einen Wert, `set` ändert ihn, und `on` und `off` beginnen und beenden das Lauschen auf Änderungen, wie in `change:value`. Eine Seite behält keine Änderung: Sie beginnt bei jedem Laden mit den Daten ihres Textes. `save_changes` und `send`, die in einem Notebook Python erreichen, bewirken hier nichts.
+- `el` ist das Element, das zu füllen ist. Es steht in einem *Shadow Root*: Die Stile des Widgets erreichen die Seite nicht und die der Seite nicht das Widget, bis auf Schrift und Farben.
+- `signal` meldet, dass das Widget von der Seite verschwunden ist, für alles, was dann aufzuräumen ist. Myst übergibt es noch nicht.
+- Neben `render` kann ein Modul `initialize` exportieren, das davor läuft, oder eine Funktion, die beide zurückgibt.
+
+Ein Modul ist fertiges Javascript: Blyss veröffentlicht es unverändert, und ein Browser findet die Pakete von npm nicht anhand ihrer Namen. Ein Widget, das welche verwendet, braucht einen Bundler wie [esbuild](https://esbuild.github.io/), der aus allem eine Datei macht.
+
+### Dateien eines Widgets
+
+Pfade bedeuten dasselbe wie in Myst:
+
+| Pfad | Datei |
+| --- | --- |
+| `/widgets/counter.mjs` | im Ordner der Website: hier in `widgets/`, das unter `/widgets/` veröffentlicht wird |
+| `./counter.mjs` oder `counter.mjs` | neben der Markdown-Datei |
+| `https://example.org/counter.mjs` | auf einer anderen Website |
+
+- Über Myst hinaus findet ein Pfad, der mit `/` beginnt, auch eine Datei in `static/`, wie jeder Link in Blyss.
+- Legen Sie ein Widget aus mehreren Dateien in `widgets/` ab. Eine Datei an einem anderen Ort, etwa neben dem Text, wird allein und unter einem eigenen Namen veröffentlicht und kann deshalb die Dateien neben ihr nicht laden.
+- `directories.widgets` in `blyss.config.js` nennt ein anderes Verzeichnis als `widgets/`. Darin wird ein Name, der mit `.` oder `_` beginnt, nicht veröffentlicht.
+- In `blyss.config.js` beginnt ein relativer Pfad im Ordner der Website.
+- Eine fehlende Datei stoppt den Build, ebenso eine Datei, die sowohl `widgets/` als auch `static/widgets/` enthalten.
+
+Blyss unterscheidet sich von Myst in zwei Punkten:
+
+- **Daten**: Myst liest auch JSON5, etwa Daten mit Kommentaren. Blyss bräuchte dafür eine weitere Abhängigkeit, deshalb stoppt jeder andere Text als JSON den Build. Gewöhnliches JSON funktioniert in beiden.
+- **Andere Websites**: Myst kopiert ein Modul von einer anderen Website beim Build. Bei Blyss lädt der Browser der Besuchenden es von dort. Jene Website erfährt so deren IP-Adresse und muss das Laden erlauben. Eine Kopie in `widgets/` vermeidet beides.

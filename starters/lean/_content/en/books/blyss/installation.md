@@ -51,7 +51,7 @@ The commands take these arguments:
 - `blyss build --drafts` builds the [drafts](/en/books/blyss/authoring/pages-and-posts/#drafts) as well, which every other build leaves out.
 - `blyss --help` lists the commands and `blyss --version` shows the version of Blyss.
 - `blyss serve --hostbind <address> --port <number>` serves on another address or port.
-- `blyss serve --watch` builds, then rebuilds on each change of the content, the templates, the components, the static files, `blyss.config.js` or a module that it or the data file of a component imports, and reloads the open pages. A failed build shows its message on the page. `--drafts` builds the drafts as well, and `--poll` looks for changes every half second instead of waiting to be told of them; see [the server in a container](#address-and-port-of-the-server). A changed configuration applies from the next build that succeeds, also to the directories that the server watches and serves; only the address and the port need the server to start anew.
+- `blyss serve --watch` builds, then rebuilds on each change of the content, the templates, the components, the widgets, the static files, `blyss.config.js` or a module that it or the data file of a component imports, and reloads the open pages. A failed build shows its message on the page. `--drafts` builds the drafts as well, and `--poll` looks for changes every half second instead of waiting to be told of them; see [the server in a container](#address-and-port-of-the-server). A changed configuration applies from the next build that succeeds, also to the directories that the server watches and serves; only the address and the port need the server to start anew.
 - Any other argument ends a command with a message.
 
 Without `blyss.config.js`, `build` and `serve` stop and recommend `init`. `serve` does not build: for a website without `public/`, it says so and answers every request with "404 Not Found". The dependency-free server answers `GET` and `HEAD` requests:
@@ -93,12 +93,13 @@ On Macos and Windows, a container of Docker or Podman runs in a virtual machine,
 | --- | --- |
 | `_content/<language>/` | Markdown of `pages/`, `posts/` and `books/`, the texts of the components and fragments |
 | `components/` | components, with their templates and, where needed, their scripts and stylesheets |
+| `widgets/` | the modules and stylesheets of [widgets](/en/books/blyss/components/#widgets), published at `/widgets/` |
 | `templates/` | the HTML templates of the website |
 | `static/` | files copied unchanged, such as images, CSS and `robots.txt` |
 | `blyss.config.js` | the settings of the website |
 | `public/` | the generated output, excluded from Git by the starter: never edit it by hand |
 
-A website without `components/` or `static/` has no components or no such files.
+A website without `components/`, `widgets/` or `static/` has no components or no such files.
 
 Blyss ignores the files that operating systems write into the folders they show: `.DS_Store` and `._<name>` of Macos, `Thumbs.db` and `desktop.ini` of Windows. It neither publishes them nor rebuilds the website when they change.
 

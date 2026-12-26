@@ -28,6 +28,7 @@ It ships with a versatile and dependency-free Node.js server.
     - **Formulae**: LaTeX in Markdown to MathML in HTML — via [Temml.org](https://temml.org/).
     - **Code highlighting**: Supports nearly 200 languages — via [Highlight.js](https://highlightjs.org/).
     - **Callouts, figures & cards**: Admonitions, images, figures, grids and cards as [Myst](https://mystmd.org/) directives, plus Github alerts.
+    - **Widgets**: Interactive Javascript modules, as in [Myst](https://mystmd.org/guide/widgets) and Jupyter Book 2 — via [anywidget](https://anywidget.dev/).
     - **Task lists**: `- [x]` and `- [ ]` as checkboxes.
     - **Labels, numbers & references**: Numbered figures & formulae, plus refs that fill in their own text.
     - **Footnotes**: `[^footnote]`
@@ -111,6 +112,7 @@ To add Blyss to an existing website instead, that website must already contain t
 - `blyss.config.js`, the settings – incl. the web host's configuration, eg Azure SWA;
 - `_content/`, the pages, posts, docs and texts;
 - `templates/` and `components/`, the layout;
+- `widgets/`, the modules of widgets, if it has some;
 - `static/`, the images, stylesheets and other files copied unchanged.
 
 The command below adds none of these. It only installs the Blyss engine into `node_modules/` and lists it under `dependencies` in `package.json`:

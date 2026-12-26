@@ -58,6 +58,7 @@ pie
 ## So geht's
 
 - Schreiben Sie das Diagramm in einen Codeblock in der Sprache `mermaid`; die [Dokumentation von Mermaid](https://mermaid.js.org/) nennt alle Diagrammarten.
+- Die Direktive `{mermaid}` von Myst zeigt ein Diagramm ebenso.
 - Für einen eigenen Titel oder ein eigenes Theme nennen Sie den Block `{componentMermaid}` und setzen `title` und `theme` zwischen zwei Zeilen `---` über den Code.
 - Der Browser zeichnet ein Diagramm, sobald es in die Nähe des Fensters kommt; bis dahin und ohne Javascript ist der Code zu sehen.
 - Mermaid kommt standardmäßig aus einem Content Delivery Network; Sie können die [Diagrammbibliotheken auch selbst hosten](/de/books/blyss/komponenten/#diagrammbibliotheken-selbst-hosten).
