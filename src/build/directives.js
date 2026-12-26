@@ -58,8 +58,9 @@ export function takeIgnoredOptions() {
 
 // A directive has only the options that Blyss knows or that it ignores as MyST's, which it removes so that they
 // change nothing: any other, such as a misspelt one, stops the build rather than be ignored, so that a page never
-// lacks what its text asks for. Without known, as for a component, it can have any other.
-function assertOptions({ name, options, file }, known, ignores = []) {
+// lacks what its text asks for. Without known, as for a component, it can have any other. The options of a component
+// can be nested, as it reads them itself.
+function assertOptions({ name, options, file }, known, ignores = [], nestable = false) {
   for (const option of Object.keys(options).filter(option => ignores.includes(option))) {
     ignored.set(`${file}\n${name}\n${option}`,
       { file, message: `Its {${name}} directive has the MyST option "${option}", which Blyss ignores.` });
@@ -67,7 +68,7 @@ function assertOptions({ name, options, file }, known, ignores = []) {
   }
   if (!known) return;
   // Options between two lines of --- can hold a list or a group of fields, but an option that Blyss uses is a text.
-  const [nested, value] = Object.entries(options).find(([, value]) => typeof value !== "string") ?? [];
+  const [nested, value] = (!nestable && Object.entries(options).find(([, value]) => typeof value !== "string")) || [];
   if (nested !== undefined) throw refuse({ name, file }, nested, value, "a text on the line of the option");
   const unknown = Object.keys(options).find(option => !known.includes(option));
   if (unknown === undefined) return;
@@ -342,7 +343,7 @@ function component(directive) {
   if (posts && (body || Object.keys(settings.metadata).length)) {
     throw new BlyssError(`Cannot build ${file}: its {${name}} directive has options or a text, but it lists the newest posts by itself.\nLeave it empty.`);
   }
-  assertOptions(directive, known, ignores);
+  assertOptions(directive, known, ignores, true);
   // Without the options that Blyss ignores. An argument is a text, also one such as 5.
   const kept = (values, written) => ({
     ...Object.fromEntries(Object.entries(values).filter(([key]) => Object.hasOwn(options, key))),

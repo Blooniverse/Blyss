@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { lstat, mkdir, mkdtemp, readdir, readFile, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { prepare } from "../src/build/build.js";
@@ -39,15 +39,16 @@ describe("a site with widgets", () => {
   test("finds the files of a widget as MyST does, and those of static/, and publishes them", async () => {
     await write("```{anywidget} /widgets/recipe.mjs\n:css: /widgets/recipe.css\n:class: wide tall\n\n" +
       '{ "text": "</script><b>", "list": [1, true, null] }\n```\n\n' +
-      "- Item\n\n  :::{anywidget} ../../../widgets/recipe.mjs\n  :::\n\n```{anywidget} ./near.mjs\n```\n\n```{anywidget} near.mjs\n{}\n```\n\n" +
+      "- Item\n\n  :::{anywidget} ../../../widgets/recipe.mjs\n  :::\n\n```{anywidget} ./near.mjs\n```\n\n```{anywidget} near.mjs?theme=dark\n{}\n```\n\n" +
       "```{anywidget} /lib/far.mjs\n```\n\n```{anywidget} /scripts/still.js?v=2\n```\n\n```{anywidget} ../../../static/scripts/still.js\n```\n\n" +
       "```{anywidget} https://example.org/remote.mjs\n:css: https://example.org/remote.css\n```\n\n" +
       '```{componentAnywidget}\n---\nmodule: /widgets/recipe.mjs\n---\n{ "value": 1 }\n```\n\n```{anywidget} /widgets/my recipe.mjs\n```\n');
     const result = run(["build"]);
     assert.equal(result.status, 0, result.stderr);
     const widgets = widgetsOf(await page("en/pages/widgets"));
-    const [near, far] = ["near", "far"].map(name => new RegExp(`^/components/blyss-files/${name}-[0-9a-f]{10}\\.mjs$`));
-    const expected = ["/widgets/recipe.mjs", "/widgets/recipe.mjs", near, near, far, "/scripts/still.js?v=2", "/scripts/still.js",
+    const [near, dark, far] = [["near"], ["near", "\\?theme=dark"], ["far"]].map(([name, query = ""]) =>
+      new RegExp(`^/components/blyss-files/${name}-[0-9a-f]{10}\\.mjs${query}$`));
+    const expected = ["/widgets/recipe.mjs", "/widgets/recipe.mjs", near, dark, far, "/scripts/still.js?v=2", "/scripts/still.js",
       "https://example.org/remote.mjs", "/widgets/recipe.mjs", "/widgets/my%20recipe.mjs"];
     assert.equal(widgets.length, expected.length);
     for (const [index, module] of expected.entries()) {
@@ -81,6 +82,8 @@ describe("a site with widgets", () => {
       fails("```{anywidget} near.mjs\n:css: near.css\n```\n", `css "near.css", which must be the path of a file: there is no ${join(at, "near.css")}`),
       ['```{componentAnywidget}\n---\nmodule: near.mjs\ncss: ["https://example.org/a.css", "https://example.org/b.css"]\n---\n```\n', `Cannot build ${text}: its {componentAnywidget} block cannot use ` +
         'css ["https://example.org/a.css","https://example.org/b.css"], which must be the path of a file, or a URL that starts with https://.\n'],
+      ["```{componentAnywidget}\n---\nmodule: near.mjs\ncss: false\n---\n```\n", `Cannot build ${text}: its {componentAnywidget} block cannot use ` +
+        "css false, which must be the path of a file, or a URL that starts with https://.\n"],
       fails("```{anywidget} near.mjs\n:class: a.b\n```\n", 'class "a.b", which must be the names of classes, each of letters, digits, hyphens and underscores, such as "wide"'),
       fails("```{anywidget} near.mjs\n[1]\n```\n", 'the data "[1]", which must be an object in JSON, such as { "value": 3 } (it is no object)'),
       ["```{anywidget} near.mjs\n:cs: near.css\n```\n", `Cannot build ${text}: its {anywidget} directive has the option "cs", which Blyss does not know.\n` +
@@ -129,7 +132,7 @@ describe("a site with widgets", () => {
   });
 
   test("publishes the files that links in widgets/ lead to, and stops before it writes if one leads nowhere", async () => {
-    await write("```{anywidget} /widgets/recipe.mjs\n```\n");
+    await write("```{anywidget} /widgets/recipe.mjs\n```\n\n```{anywidget} /widgets/again/recipe.mjs\n```\n");
     const widgets = join(site, "widgets");
     const shared = `${site}-shared`;
     const output = join(site, "public", "widgets");
@@ -139,13 +142,14 @@ describe("a site with widgets", () => {
     await symlink(shared, join(shared, "again"), "junction");
     try {
       assert.equal(run(["build"]).status, 0);
+      for (const { module } of widgetsOf(await page("en/pages/widgets"))) assert.ok((await lstat(join(site, "public", module))).isFile(), module);
       for (const path of [output, join(output, "linked")]) assert.ok((await lstat(path)).isDirectory(), path);
       assert.ok((await lstat(join(output, "linked", "far.mjs"))).isFile());
       assert.deepEqual((await readdir(output)).sort(), ["linked", "my recipe.mjs", "parts", "recipe.css", "recipe.mjs"]);
       // A server watches these files, which are in none of the directories that it watches.
       const files = [];
-      const [publicDirectory, staticDirectory] = ["public", "static"].map(name => join(site, name));
-      await namedFiles(site, { publicDirectory, staticDirectory, widgetsDirectory: widgets }, path => files.push(path));
+      const [contentDirectory, publicDirectory, staticDirectory] = ["_content", "public", "static"].map(name => join(site, name));
+      await namedFiles(site, { contentDirectory, publicDirectory, staticDirectory, widgetsDirectory: widgets }, path => files.push(path));
       assert.deepEqual(files, [join(widgets, "linked", "far.mjs")]);
       await symlink(join(site, "gone"), join(shared, "gone"), "junction");
       assert.equal(run(["build"]).stderr, `Cannot build with ${join("widgets", "gone")}: this link leads to no file.\nRemove it, or put the file back.\n`);
@@ -158,8 +162,8 @@ describe("a site with widgets", () => {
     }
   });
 
-  test("never writes through a link in static/widgets/", async () => {
-    await write("```{anywidget} /widgets/recipe.mjs\n```\n");
+  test("never writes through a link in static/", async () => {
+    await write("```{anywidget} near.mjs\n```\n");
     const twin = join(site, "static", "widgets");
     const before = await readdir(join(site, "lib"));
     try {
@@ -170,34 +174,40 @@ describe("a site with widgets", () => {
           `both would be published at /widgets${name && `/${name}`}.\nRemove or rename one of them.\n`);
         await rm(join(twin, name));
       }
+      const files = join(site, "static", "components", "blyss-files");
+      await mkdir(join(files, ".."));
+      await symlink(join(site, "lib"), files, "junction");
+      assert.equal(run(["build"]).stderr, `Cannot build with the link ${join("static", "components", "blyss-files")}: ` +
+        "Blyss writes files of its own at /components/blyss-files.\nRemove it, or put a directory in its place.\n");
       assert.deepEqual(await readdir(join(site, "lib")), before);
     } finally {
-      await rm(twin, { recursive: true, force: true });
+      for (const path of [twin, join(site, "static", "components")]) await rm(path, { recursive: true, force: true });
     }
   });
 
   test("starts a relative path where it is set: in a block, in blyss.config.js or in the text of a component", async () => {
     const file = join(site, "blyss.config.js");
     const config = await readFile(file, "utf8");
-    const own = config.replace(/^  components: \{$/m, '$&\n    componentAnywidget: { css: "./widgets/recipe.css" },');
+    const own = config.replace(/^  components: \{$/m, '$&\n    componentAnywidget: { css: "./widgets/recipe.css" },\n    componentCover: { cover: "./nowhere.svg" },');
     assert.notEqual(own, config);
     await writeFile(file, own);
     const cover = join(site, "components", "componentCover");
     await mkdir(cover);
-    await writeFile(join(cover, "componentCover.html"), '<img class="cover" src="{{cover}}" alt="">');
-    await writeFile(join(cover, "componentCover.data.js"),
-      'export default async ({ frontMatter, urlOf }) => ({ cover: await urlOf("cover", frontMatter.cover) });\n');
+    await writeFile(join(cover, "componentCover.html"), '<img class="cover" src="{{cover}}" alt="{{hours}}">');
+    // blyss.config.js sets the cover as well, but the component takes that of its text.
+    await writeFile(join(cover, "componentCover.data.js"), 'export const directives = [{ name: "opening", options: ["hours"] }];\n' +
+      'export default async ({ frontMatter, settings, urlOf }) => ({ cover: await urlOf("cover", frontMatter.cover), hours: (settings.hours ?? []).join(" and ") });\n');
     const texts = ["en", "de"].map(language => join(site, "_content", language, "components", "componentCover.md"));
     for (const path of texts) await writeFile(path, "---\ncover: ../../../static/scripts/still.js\n---\n");
     try {
-      await write("```{anywidget} ./near.mjs\n```\n\n```{componentCover}\n```\n");
+      await write("```{anywidget} ./near.mjs\n```\n\n```{componentCover}\n```\n\n```{opening}\n---\nhours:\n  - nine\n  - ten\n---\n```\n");
       const result = run(["build"]);
       assert.equal(result.status, 0, result.stderr);
       const html = await page("en/pages/widgets");
       const [{ module, css }] = widgetsOf(html);
       assert.equal(css, "/widgets/recipe.css");
       assert.match(module, /^\/components\/blyss-files\/near-/);
-      assert.ok(html.includes('<img class="cover" src="/scripts/still.js" alt="">'));
+      for (const hours of ["", "nine and ten"]) assert.ok(html.includes(`<img class="cover" src="/scripts/still.js" alt="${hours}">`), hours);
     } finally {
       await writeFile(file, config);
       for (const path of [cover, ...texts]) await rm(path, { recursive: true });
@@ -212,17 +222,44 @@ describe("a site with widgets", () => {
     await writeFile(join(site, "src", "small", "own.mjs"), "export default { render() {} };\n");
     await writeFile(file, config.replace('widgets: "widgets"', 'widgets: "src/small"').replace('baseUrl: "https://example.com"', 'baseUrl: "https://example.com/docs"'));
     try {
-      await write("```{anywidget} /widgets/own.mjs\n```\n");
+      const data = { html: "<a href='/about/'>About</a>" };
+      await write(`\`\`\`{anywidget} /widgets/own.mjs\n${JSON.stringify(data)}\n\`\`\`\n`);
       for (const name of ["hero", "overlay"]) await writeFile(join(site, "_content", "en", `${name}.md`), "Text.\n");
       await rm(join(site, "_content", "en", "books", "demo", "components", "widgets.md"));
       await rm(join(site, "_content", "de", "books", "demo", "komponenten", "widgets.md"));
       const result = run(["build"]);
       assert.equal(result.status, 0, result.stderr);
-      assert.equal(widgetsOf(await page("en/pages/widgets"))[0].module, "/docs/widgets/own.mjs");
+      const [widget] = widgetsOf(await page("en/pages/widgets"));
+      assert.deepEqual([widget.module, JSON.parse(widget.data)], ["/docs/widgets/own.mjs", data]);
       assert.deepEqual(await readdir(join(site, "public", "widgets")), ["own.mjs"]);
       const files = [];
       await prepare(site, file, { onFile: path => files.push(path) });
       assert.deepEqual(files, [join(site, "static", "widgets", "own.mjs"), join(site, "src", "small", "own.mjs"), join(site, "widgets", "own.mjs")]);
+      // The directory can also lie in static/, whose files keep their own URLs, or outside the website.
+      const inside = await readFile(file, "utf8");
+      for (const directory of ["static/small", `../${basename(site)}-small`]) {
+        await rename(join(site, "src", "small"), join(site, directory));
+        await writeFile(file, inside.replace('"src/small"', JSON.stringify(directory)));
+        const { status, stderr } = run(["build"]);
+        await rename(join(site, directory), join(site, "src", "small"));
+        assert.equal(status, 0, stderr);
+        assert.equal(widgetsOf(await page("en/pages/widgets"))[0].module, "/docs/widgets/own.mjs");
+        assert.deepEqual(await readdir(join(site, "public", "widgets")), ["own.mjs"]);
+      }
+      // static/widgets/ is published with static/, also as a link.
+      await symlink(join(site, "src", "small"), join(site, "static", "widgets"), "junction");
+      await writeFile(file, inside.replace('"src/small"', '"static/widgets"'));
+      const linked = run(["build"]);
+      await rm(join(site, "static", "widgets"));
+      assert.equal(linked.status, 0, linked.stderr);
+      // A widget beside its text is found wherever the texts are.
+      await write("```{anywidget} near.mjs\n```\n");
+      const content = `../${basename(site)}-content`;
+      await rename(join(site, "_content"), join(site, content));
+      await writeFile(file, inside.replace('content: "_content"', `content: ${JSON.stringify(content)}`));
+      const outside = run(["build"]);
+      await rename(join(site, content), join(site, "_content"));
+      assert.equal(outside.status, 0, outside.stderr);
     } finally {
       await writeFile(file, config);
     }
@@ -414,7 +451,7 @@ describe("the host of the widgets of the starter", () => {
   test("does not show a widget that has gone before its module has loaded", async () => {
     globalThis.shown = 0;
     const file = join(modules, "slow.mjs");
-    await writeFile(file, "await new Promise(resolve => setTimeout(resolve, 20));\nexport default { render() { shown++; } };");
+    await writeFile(file, "await new Promise(resolve => setTimeout(resolve, 20));\nexport default () => { shown++; return { render() { shown++; } }; };");
     const widget = Object.assign(new Host(), { data: "{}", isConnected: true });
     Object.assign(widget.dataset, { module: pathToFileURL(file).href, class: "", css: "", error: "" });
     widget.connectedCallback();

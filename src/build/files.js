@@ -14,13 +14,13 @@ const realOf = path => realpath(path).catch(() => path);
 // directories.widgets, which is published at /widgets/. A file elsewhere, such as one beside the text, is published
 // with a name of its own, which its content gives it. onFile learns each path at which the build looks for a file, so
 // that a server can watch it (see tellServer in watch.js).
-export async function namedFiles(projectDir, { publicDirectory, staticDirectory, widgetsDirectory }, onFile = () => {}) {
+export async function namedFiles(projectDir, { contentDirectory, publicDirectory, staticDirectory, widgetsDirectory }, onFile = () => {}) {
   const root = resolve(projectDir);
   const shown = path => relative(root, path);
   const urlBelow = (directory, path) => relative(directory, path).split(sep).join("/");
   const [realStatic, realWidgets] = await Promise.all([staticDirectory, widgetsDirectory].map(realOf));
   const widgets = new Map(); // the files in directories.widgets that are published, by their paths below it
-  const copies = new Map(); // what is published of the files elsewhere, by its URL
+  const copies = new Map(); // what is published of the files elsewhere, by its path in the output
 
   // Lists a file or directory of directories.widgets, following links, whose files are published, as a link would lead
   // nowhere on a server. What static/widgets/ holds as well would be published twice, and a link there could lead what
@@ -48,9 +48,19 @@ export async function namedFiles(projectDir, { publicDirectory, staticDirectory,
       if (isPublished(entry)) await list(join(path, entry), join(name, entry), [...parents, real], throughLink);
     }
   }
-  // A link to a directory in static/ holds nothing that is not published already.
-  const hasWidgets = await isDirectory(widgetsDirectory) && !within(realStatic, realWidgets);
+  // As a link, it can lead to static/widgets/, whose files are published at /widgets/ already.
+  const hasWidgets = await isDirectory(widgetsDirectory) && widgetsDirectory !== join(staticDirectory, "widgets") && realWidgets !== join(realStatic, "widgets");
   if (hasWidgets) await list(widgetsDirectory);
+
+  // static/ is copied with its links, and what is written through one would land out of the output.
+  async function refuseLink(names) {
+    for (let count = 1; count <= names.length; count++) {
+      const path = join(staticDirectory, ...names.slice(0, count));
+      if (!(await lstat(path).catch(() => undefined))?.isSymbolicLink()) continue;
+      throw new BlyssError(`Cannot build with the link ${shown(path)}: Blyss writes files of its own at /${names.slice(0, count).join("/")}.\n` +
+        "Remove it, or put a directory in its place.");
+    }
+  }
 
   return {
     // The URL of what a text in directory names: that of a file on the website, or a URL that starts with https://.
@@ -69,8 +79,9 @@ export async function namedFiles(projectDir, { publicDirectory, staticDirectory,
       // The files found, each once: a link can lead to static/, as for a text that MyST reads as well.
       const files = new Map();
       for (const candidate of candidates) {
-        // Nothing outside the website is published, and every build deletes the output.
-        if (!within(root, candidate) || within(publicDirectory, candidate) || !await isFile(candidate)) continue;
+        // Nothing outside the website and its directories is published, and every build deletes the output.
+        if (![root, contentDirectory, staticDirectory, widgetsDirectory].some(directory => within(directory, candidate)) || within(publicDirectory, candidate) ||
+          !await isFile(candidate)) continue;
         const real = await realOf(candidate);
         if (!files.has(real)) files.set(real, candidate);
       }
@@ -83,15 +94,18 @@ export async function namedFiles(projectDir, { publicDirectory, staticDirectory,
         : within(realDirectory, real) ? urlBelow(realDirectory, real) : undefined);
       const urlOf = path => encodeURI(path).replace(/[?#]/g, encodeURIComponent) + query;
       const inStatic = published(staticDirectory, realStatic);
-      if (inStatic !== undefined) return { url: urlOf(`/${inStatic}`) };
       const inWidgets = hasWidgets ? published(widgetsDirectory, realWidgets) : undefined;
-      if (inWidgets?.split("/").every(name => isPublished(name))) return { url: urlOf(`/widgets/${inWidgets}`) };
+      const listed = inWidgets !== undefined && widgets.has(join(...inWidgets.split("/")));
+      // directories.widgets can lie in static/: its files then have two URLs, of which the text names one.
+      if (listed && (inStatic === undefined || name.startsWith("/widgets/"))) return { url: urlOf(`/widgets/${inWidgets}`) };
+      if (inStatic !== undefined) return { url: urlOf(`/${inStatic}`) };
       const content = await readFile(file);
       const extension = extname(file);
       const stem = basename(file, extension).replace(/[^\w.-]+/g, "-");
-      const url = `/components/blyss-files/${stem}-${createHash("sha256").update(content).digest("hex").slice(0, 10)}${extension}`;
-      copies.set(url, content);
-      return { url };
+      const names = ["components", "blyss-files", `${stem}-${createHash("sha256").update(content).digest("hex").slice(0, 10)}${extension}`];
+      await refuseLink(names);
+      copies.set(join(...names), content);
+      return { url: urlOf(`/${names.join("/")}`) };
     },
     async publish(output) {
       const write = async (path, put) => {
@@ -99,7 +113,7 @@ export async function namedFiles(projectDir, { publicDirectory, staticDirectory,
         await put(path);
       };
       for (const [name, file] of widgets) await write(join(output, "widgets", name), path => copyFile(file, path));
-      for (const [url, content] of copies) await write(join(output, ...url.split("/")), path => writeFile(path, content));
+      for (const [name, content] of copies) await write(join(output, name), path => writeFile(path, content));
     }
   };
 }

@@ -27,10 +27,10 @@ export default async function ({ settings, source, block, urlOf, escapeHtml, ref
   }
   return {
     // The component as it is shows no widget, unless blyss.config.js names one, but a block needs its module.
-    module: block || module ? await located("module", module) : "",
-    css: css && await located("css", css),
+    module: block || module !== "" ? await located("module", module) : "",
+    css: css === "" ? "" : await located("css", css),
     class: names,
-    // Within <script>, a < could start its end.
-    data: JSON.stringify(data).replaceAll("<", "\\u003c")
+    // Within <script>, a < could start its end, and a website below a path adds it after href='.
+    data: JSON.stringify(data).replaceAll("<", "\\u003c").replaceAll("'", "\\u0027")
   };
 }

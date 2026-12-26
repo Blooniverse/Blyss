@@ -208,12 +208,12 @@ export async function loadComponents(projectDir, config, directory, texts, files
     const { data, code } = components.get(name);
     const { labels } = config.site.languages[languageKey];
     // Where the relative path in a setting starts: at the text that sets it, or at the folder of the website if
-    // blyss.config.js does.
-    const directoryOf = setting => {
-      if (own && Object.hasOwn(own.metadata, setting)) return dirname(file);
-      if (Object.hasOwn(settings[name] ?? {}, setting)) return ".";
-      if (text && Object.hasOwn(text.metadata, setting)) return dirname(text.sourceFile);
-      return own ? dirname(file) : ".";
+    // blyss.config.js does. If several set it, the value tells whose it is.
+    const directoryOf = (setting, value) => {
+      const origins = [[own?.metadata, dirname(file ?? "")], [settings[name], "."], [text?.metadata, dirname(text?.sourceFile ?? "")]]
+        .filter(([values]) => Object.hasOwn(values ?? {}, setting));
+      const [, directory] = origins.find(([values]) => values[setting] === value) ?? origins[0] ?? [undefined, own ? dirname(file) : "."];
+      return directory;
     };
     const refuseSetting = (setting, value, requirement) => (own === undefined
       ? refuse(`components.${name}.${setting}`, value, requirement)
@@ -238,7 +238,7 @@ export async function loadComponents(projectDir, config, directory, texts, files
         // The URL of the file that a setting names, as MyST finds it, or that of another website (see find in files.js).
         // The path of a website that is hosted below one is not part of it.
         async urlOf(setting, value) {
-          const { url, requirement } = await files.find(value, directoryOf(setting));
+          const { url, requirement } = await files.find(value, directoryOf(setting, value));
           if (requirement) throw refuseSetting(setting, value, requirement);
           return url;
         }

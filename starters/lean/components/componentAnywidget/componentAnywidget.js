@@ -106,6 +106,7 @@ customElements.define("component-anywidget", class extends HTMLElement {
       root.prepend(link);
     }
     const { default: exported } = await import(module);
+    if (signal.aborted) return;
     const widget = typeof exported === "function" ? await exported() : exported;
     if (typeof widget?.render !== "function") throw new Error(`${module} exports no widget, whose default export has a function render.`);
     if (signal.aborted) return;
