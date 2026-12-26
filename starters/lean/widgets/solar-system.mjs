@@ -4,16 +4,18 @@
 // optional:
 // - locale: the language of its numbers and dates, such as "de";
 // - start: the first date, such as "2026-12-24", today without it; speed: the days that pass in a second, from 1 to 1000;
-// - moments: a list of dates to jump to, each with a text and a date, with "true": true at true distances, and with a
-//   zoom closer to the Sun, as 3;
+// - moments: a list of dates to jump to, each with a text and a date, with "true": true at true distances, and with a zoom
+//   closer to the Sun, as 3; a date can have a time in UTC, as in "2012-06-06T01:30Z";
 // - names and labels: its words in another language, by the keys of the two objects below.
 const names = {
   all: "All planets", mercury: "Mercury", venus: "Venus", earth: "Earth", mars: "Mars",
   jupiter: "Jupiter", saturn: "Saturn", uranus: "Uranus", neptune: "Neptune"
 };
 const labels = {
-  stage: "Solar system. The arrow keys turn it, plus and minus zoom.", play: "Let time run", pause: "Stop time", speed: "Speed",
-  date: "Date", today: "Today", true: "True distances", closer: "Closer", farther: "Farther", full: "Full screen",
+  stage: "Solar system. The arrow keys turn it, plus and minus zoom. The table below tells the positions.",
+  play: "Let time run", pause: "Stop time", speed: "Speed",
+  date: "Date", today: "Today", true: "True distances", closer: "Closer", farther: "Farther", tilt: "Tilt", full: "Full screen",
+  table: "Positions as a table", planet: "Planet", angle: "Angle around the Sun",
   sun: "From the Sun", earth: "From the Earth", light: "Light takes", orbit: "One orbit"
 };
 
@@ -48,7 +50,7 @@ const planets = {
 };
 const keys = Object.keys(planets);
 const day = 86400000;
-const [first, last] = [Date.UTC(1800, 0, 1), Date.UTC(2050, 11, 31, 12)];
+const [first, last] = [Date.UTC(1800, 0, 1), Date.UTC(2050, 11, 31, 23, 59)];
 const kilometres = 149597870.7; // in an astronomical unit
 const lightMinutes = 8.316746; // which light needs for one
 const farthest = 30.07; // the distance of Neptune, that of the edge of the picture
@@ -78,6 +80,18 @@ export function positionOf(name, time) {
   return pointAt(anomaly);
 }
 
+// The time of a date in the data. One without a time is noon in UTC, so that no time zone turns it into the day before or
+// after.
+export function timeOf(text) {
+  const [, date, clock] = /^(\d{4}-\d\d-\d\d)(T\d\d:\d\dZ)?$/.exec(text) ?? [];
+  const time = date ? Date.parse(date + (clock ?? "T12:00Z")) : NaN;
+  // Browsers read a day that a month lacks, such as 31 June, as one of the next month.
+  if (!(time >= first && time <= last) || new Date(time).toISOString().slice(0, 10) !== date) {
+    throw new Error(`The solar system has no date ${JSON.stringify(text)}: it needs one from 1800 to 2050, such as "2012-06-06" or "2012-06-06T01:30Z".`);
+  }
+  return time;
+}
+
 // The stars, the same at each visit: half of them all over the sky, the others along the Milky Way.
 function starsOf(count) {
   let seed = 7;
@@ -102,19 +116,11 @@ function render({ model, el, signal }) {
   const listen = (target, name, listener, options) => target.addEventListener(name, listener, { signal: over.signal, ...options });
   const format = options => { const { format } = new Intl.NumberFormat(locale, options); return format; };
   const unit = (name, options) => format({ style: "unit", unit: name, unitDisplay: "long", maximumFractionDigits: 0, ...options });
-  const [distance, days, pace] = [unit("kilometer", { notation: "compact", compactDisplay: "long", maximumFractionDigits: undefined, maximumSignificantDigits: 3 }), unit("day"), unit("day-per-second")];
+  const [degrees, distance, days, pace] = [unit("degree"), unit("kilometer", { notation: "compact", compactDisplay: "long", maximumFractionDigits: undefined, maximumSignificantDigits: 3 }), unit("day"), unit("day-per-second")];
   const [years, minutes, hours] = [unit("year", { maximumFractionDigits: 1 }), unit("minute", { maximumFractionDigits: 1 }), unit("hour", { maximumFractionDigits: 1 })];
   const calendar = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" });
-  // Every date is noon in UTC, so that no time zone turns it into the day before or after.
+  // The date of the visitor, at noon in UTC like every other.
   const today = () => { const now = new Date(); return clamp(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), 12), first, last); };
-  const timeOf = text => {
-    const time = /^\d{4}-\d\d-\d\d$/.test(text) ? Date.parse(text) + day / 2 : NaN;
-    // Browsers read a day that a month lacks, such as 31 June, as one of the next month.
-    if (!(time >= first && time <= last) || new Date(time).toISOString().slice(0, 10) !== text) {
-      throw new Error(`The solar system has no date ${JSON.stringify(text)}: it needs one from 1800-01-01 to 2050-12-31.`);
-    }
-    return time;
-  };
 
   // The page of the widget.
   const create = (tag, properties = {}, ...children) => {
@@ -133,13 +139,15 @@ function render({ model, el, signal }) {
   const facts = create("div", { className: "facts" });
   const stage = create("div", { className: "stage", tabIndex: 0, role: "group", ariaLabel: words.stage }, canvas, clock, facts);
   const play = icon("", "", () => {
-    if (!playing && time >= last) time = today(); // time has come to its end: it starts again
+    if (!playing && time > last - day) time = today(); // time has come to its end: it starts again
     run(!playing);
   });
   const speed = create("input", { type: "range", min: 0, max: 100, step: 1 });
   const pacing = create("output");
   const date = create("input", { type: "date", min: "1800-01-01", max: "2050-12-31" });
   const actual = create("input", { type: "checkbox" });
+  // A finger that moves up or down scrolls the page, so that touch screens need this to tilt the picture.
+  const tilt = create("input", { type: "range", min: 2, max: 90, step: 1 });
   const choices = ["all", ...keys].map(key => {
     const element = button(called[key], () => choose(key));
     if (planets[key]) element.prepend(create("span", { className: "dot", style: `background: ${planets[key].bands[1]}` }));
@@ -152,13 +160,20 @@ function render({ model, el, signal }) {
     Object.assign(goal, { spread: moment.true ? 1 : 0, pitch: 1.35, zoom: clamp(Number(moment.zoom) || 1, .5, 60) });
     travel(moment.time);
   }));
+  // What the picture shows, as a table: planets of the same angle stand in the same direction from the Sun.
+  const cells = Object.fromEntries(keys.map(key => [key, [create("td"), create("td"), create("td")]]));
+  const heading = (scope, text) => create("th", { scope, textContent: text });
+  const table = create("details", {}, create("summary", { textContent: words.table }), create("table", {},
+    create("thead", {}, create("tr", {}, ...[words.planet, words.angle, words.sun, words.earth].map(text => heading("col", text)))),
+    create("tbody", {}, ...keys.map(key => create("tr", {}, heading("row", called[key]), ...cells[key])))));
   const root = create("div", { className: "system" }, stage,
     create("div", { className: "row" }, play, create("label", {}, `${words.speed} `, speed), pacing,
       create("label", {}, `${words.date} `, date), button(words.today, () => { run(false); travel(today()); })),
     create("div", { className: "row" }, ...choices),
     ...(moments.length ? [create("div", { className: "row moments" }, ...moments)] : []),
-    create("div", { className: "row" }, create("label", {}, actual, ` ${words.true}`), icon("−", words.farther, () => zoomBy(1 / 1.4)), icon("+", words.closer, () => zoomBy(1.4)),
-      ...(document.fullscreenEnabled ? [button(words.full, () => (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()))] : [])));
+    create("div", { className: "row" }, create("label", {}, actual, ` ${words.true}`), create("label", {}, `${words.tilt} `, tilt),
+      icon("−", words.farther, () => zoomBy(1 / 1.4)), icon("+", words.closer, () => zoomBy(1.4)),
+      ...(document.fullscreenEnabled ? [button(words.full, () => (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()))] : [])), table);
   el.append(root);
 
   // What is shown: the view glides to its goal, and focus is what stands in its centre.
@@ -174,7 +189,8 @@ function render({ model, el, signal }) {
   let spots = []; // where the planets are in the picture
   let paths; // the orbits, as points
   let [width, height, scale, frame, before, told] = [0, 0, 1, 0, 0, 0];
-  let visible = true;
+  let visible = true; // some of the widget is in the window
+  let pictured = true; // and so is its picture
   let family = "sans-serif";
   let daysPerSecond = clamp(Number(model.get("speed") ?? 10) || 10, 1, 1000);
   speed.value = Math.log(daysPerSecond) / Math.log(1000) * 100;
@@ -346,14 +362,31 @@ function render({ model, el, signal }) {
     }
   }
 
-  // Tells the date and, of the chosen planet, its distances. The texts change a few times a second, not with each picture.
+  // The date changes with each picture, as many days can pass between two.
+  let dated;
+  function tellDate() {
+    const text = new Date(time).toISOString().slice(0, 10);
+    if (text !== dated) clock.textContent = calendar.format(time);
+    dated = text;
+    if (date.value !== text && el.getRootNode().activeElement !== date) date.value = text;
+  }
+
+  // Tells the distances of the chosen planet and fills the table if it is open: a few times a second, so that they can be read.
   function tell() {
-    clock.textContent = calendar.format(time);
-    if (el.getRootNode().activeElement !== date) date.value = new Date(time).toISOString().slice(0, 10);
+    const earth = positionOf("earth", time);
+    const fromEarth = here => hypot(...here.map((value, axis) => value - earth[axis]));
+    if (table.open) {
+      for (const key of keys) {
+        const here = positionOf(key, time);
+        const angle = Math.round(Math.atan2(here[1], here[0]) * 180 / pi + 360) % 360;
+        const texts = [degrees(angle), distance(hypot(...here) * kilometres), key === "earth" ? "–" : distance(fromEarth(here) * kilometres)];
+        cells[key].forEach((cell, index) => { cell.textContent = texts[index]; });
+      }
+    }
     facts.hidden = chosen === "all";
     if (facts.hidden) return;
-    const [here, earth] = [positionOf(chosen, time), positionOf("earth", time)];
-    const away = hypot(...here.map((value, axis) => value - earth[axis]));
+    const here = positionOf(chosen, time);
+    const away = fromEarth(here);
     const { years: orbit } = orbitOf(chosen, time);
     const light = away * lightMinutes;
     facts.replaceChildren(create("strong", { textContent: called[chosen] }), create("dl", {}, ...[
@@ -366,7 +399,7 @@ function render({ model, el, signal }) {
   // Draws the next picture, and another one after it as long as anything moves.
   function step(now) {
     frame = 0;
-    const seconds = before ? min(.05, (now - before) / 1000) : 0;
+    const seconds = before ? min(1, (now - before) / 1000) : 0; // no leap after a pause, such as in another tab
     before = now;
     if (journey) {
       journey.part = min(1, journey.part + seconds / 1.8);
@@ -385,7 +418,9 @@ function render({ model, el, signal }) {
     }
     lag = lag.map(value => (Math.abs(value) < .0002 ? 0 : value * (1 - glide)));
     moving ||= lag.some(Boolean);
-    draw();
+    if (pictured) draw();
+    tilt.value = goal.pitch * 180 / pi;
+    tellDate();
     if (!moving || now - told > 200) {
       told = now;
       tell();
@@ -431,14 +466,28 @@ function render({ model, el, signal }) {
 
   const tellPace = () => { pacing.textContent = speed.ariaValueText = pace(daysPerSecond); };
   listen(speed, "input", () => { daysPerSecond = Math.round(1000 ** (speed.valueAsNumber / 100)); tellPace(); });
-  // While a visitor types a year, the browser tells of each digit: a year of fewer than four is not finished.
-  listen(date, "change", () => { if (date.value >= "1000" && date.reportValidity()) { run(false); travel(timeOf(date.value)); } });
+  // While a visitor types a year, the browser tells of each digit, so that a date that is out of the limits may only be
+  // unfinished: its message, which would start the typing anew, waits for a pause. Without one, the field takes the date
+  // of the picture again once the visitor leaves it.
+  let warning;
+  listen(date, "change", () => {
+    clearTimeout(warning);
+    if (date.value && date.checkValidity()) {
+      run(false);
+      travel(timeOf(date.value));
+    } else if (date.value >= "1000") {
+      warning = setTimeout(() => date.reportValidity(), 1500);
+    }
+  });
+  listen(date, "blur", () => { clearTimeout(warning); wake(); });
   listen(actual, "change", () => {
     const part = goal.zoom / zoomOf(chosen);
     goal.spread = actual.checked ? 1 : 0;
     goal.zoom = clamp(zoomOf(chosen) * part, .5, 60); // the sizes change as well
     wake();
   });
+  listen(tilt, "input", () => turnBy(0, tilt.valueAsNumber * pi / 180 - goal.pitch));
+  listen(table, "toggle", tell);
   listen(stage, "keydown", event => {
     const turn = { ArrowLeft: [-.15, 0], ArrowRight: [.15, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[event.key];
     if (event.ctrlKey || event.metaKey || event.altKey) return;
@@ -472,7 +521,8 @@ function render({ model, el, signal }) {
   listen(canvas, "pointerup", event => {
     if (!pointers.delete(event.pointerId) || moved > 6) return;
     const near = ({ x, y, radius }) => hypot(x - event.offsetX, y - event.offsetY) - radius;
-    const [spot] = [...spots].sort((one, other) => near(one) - near(other));
+    // What is drawn last covers the others. Beside them all, the nearest one counts, as some are small.
+    const spot = spots.findLast(spot => near(spot) <= 0) ?? [...spots].sort((one, other) => near(one) - near(other))[0];
     if (spot && near(spot) < 14) choose(spot.key);
   });
   listen(canvas, "pointercancel", event => pointers.delete(event.pointerId));
@@ -496,13 +546,17 @@ function render({ model, el, signal }) {
   resized.observe(stage);
   // The browser may report several changes at once, the oldest first.
   const seen = new IntersectionObserver(entries => {
-    visible = entries.at(-1).isIntersecting;
+    for (const { target, isIntersecting } of entries) {
+      if (target === stage) pictured = isIntersecting;
+      else visible = isIntersecting;
+    }
     before = 0;
     wake();
   });
-  seen.observe(root);
+  for (const element of [root, stage]) seen.observe(element);
   over.signal.addEventListener("abort", () => {
     cancelAnimationFrame(frame);
+    clearTimeout(warning);
     resized.disconnect();
     seen.disconnect();
   });

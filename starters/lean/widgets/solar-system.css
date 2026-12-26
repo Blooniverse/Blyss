@@ -1,6 +1,6 @@
 /* The styles of the widget in solar-system.mjs, which reach nothing else on the page. */
 .system { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6em; padding-bottom: .8em; border-radius: .5em; overflow: hidden; color: #dfe8ff; background: #03050d; font-size: max(.65em, 13px); line-height: 1.3; }
-.system:fullscreen { grid-template-rows: 1fr; border-radius: 0; font-size: max(.6rem, 14px); }
+.system:fullscreen { grid-template-rows: minmax(14em, 1fr); grid-auto-rows: max-content; overflow: hidden auto; border-radius: 0; font-size: max(.6rem, 14px); }
 .stage { position: relative; aspect-ratio: 16 / 10; min-height: 19em; max-height: 62vh; width: 100%; max-width: 100%; }
 .system:fullscreen .stage { aspect-ratio: auto; min-height: 0; max-height: none; }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
@@ -21,6 +21,10 @@ button, input[type="date"] { min-height: 1.9em; padding: .15em .7em; border: 1px
 button:hover, button[aria-pressed="true"] { border-color: #c8d8ff; background: #26365f; }
 input[type="range"] { width: 8em; }
 .icon { min-width: 2.6em; }
+details { padding: 0 .9em; overflow-x: auto; }
+summary { cursor: pointer; }
+table { margin-top: .4em; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .25em .9em .25em 0; border-top: 1px solid #26365f; text-align: start; }
 .moments button { border-style: dashed; }
 .dot { display: inline-block; width: .7em; height: .7em; margin-right: .4em; border-radius: 50%; }
 :focus-visible { outline: 2px solid #ffd27a; outline-offset: -2px; }

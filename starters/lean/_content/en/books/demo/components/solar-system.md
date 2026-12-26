@@ -19,7 +19,7 @@ Drag the picture to turn it, and click a planet to visit it. Saturn is worth the
   "speed": 10,
   "moments": [
     { "text": "1982: all planets on one side of the Sun", "date": "1982-03-10" },
-    { "text": "2012: Venus passes in front of the Sun", "date": "2012-06-06", "zoom": 3 },
+    { "text": "2012: Venus passes in front of the Sun", "date": "2012-06-06T01:30Z", "zoom": 3 },
     { "text": "2020: Jupiter and Saturn meet in the sky", "date": "2020-12-21", "true": true, "zoom": 1.5 }
   ]
 }
@@ -30,8 +30,9 @@ Things to try:
 - **Your birthday**: choose the date, and see where the planets stood.
 - **True distances**: tick the box, and the inner planets shrink to a dot beside the Sun. The picture shows them wider apart at first, and all planets much too large, as you could not see them otherwise.
 - **A moment**: a click on one of the three buttons takes you there. When Jupiter and Saturn met in 2020, the Earth and the two stood on one line.
+- **The figures**: open "Positions as a table" below the picture. Planets of the same angle stand in the same direction from the Sun. The table follows the date and also serves visitors who do not see the picture.
 
-With the keyboard, the arrow keys turn the picture, and + and − zoom. For visitors who prefer less motion, time stands still until they start it.
+With the keyboard, the arrow keys turn the picture, and + and − zoom. On a touch screen, one finger turns it, two fingers zoom, and the slider "Tilt" tilts it, while a finger that moves up or down scrolls the page. For visitors who prefer less motion, time stands still until they start it.
 
 ## The code
 
@@ -46,7 +47,7 @@ The first two lines name the widget and its stylesheet. The data are yours: the 
   "speed": 10,
   "moments": [
     { "text": "1982: all planets on one side of the Sun", "date": "1982-03-10" },
-    { "text": "2012: Venus passes in front of the Sun", "date": "2012-06-06", "zoom": 3 },
+    { "text": "2012: Venus passes in front of the Sun", "date": "2012-06-06T01:30Z", "zoom": 3 },
     { "text": "2020: Jupiter and Saturn meet in the sky", "date": "2020-12-21", "true": true, "zoom": 1.5 }
   ]
 }
@@ -56,11 +57,11 @@ The first two lines name the widget and its stylesheet. The data are yours: the 
 ## How to
 
 1. Copy the block above into a page. The starter has `solar-system.mjs` and `solar-system.css` in `widgets/`.
-2. Write moments of your own: a `text`, a `date` from 1800 to 2050 and, if you like, `"true": true` for true distances or a `zoom`.
+2. Write moments of your own: a `text`, a `date` from 1800 to 2050 and, if you like, `"true": true` for true distances or a `zoom`. A date counts as noon in Coordinated Universal Time (UTC); for an event of a few hours, add the time, as in `"2012-06-06T01:30Z"`.
 3. Set a first date with `"start": "1969-07-20"`; without it, the picture starts today.
 4. For another language, translate the words in `names` and `labels`, as the [German translation](/de/books/demo/komponenten/sonnensystem/) of this doc does.
 
-The widget is one file of under 30 kilobytes, without a library, and it loads only when it comes near the window. The orbits come from the [table of approximate positions](https://ssd.jpl.nasa.gov/planets/approx_pos.html) of the Jet Propulsion Laboratory (JPL), which steers space probes. They are exact enough for a look at the sky, but not for a flight to Mars.
+The widget is one file of about 32 kilobytes, without a library, and it loads only when it comes near the window. The orbits come from the [table of approximate positions](https://ssd.jpl.nasa.gov/planets/approx_pos.html) of the Jet Propulsion Laboratory (JPL), which steers space probes. They are exact enough for a look at the sky, but not for a flight to Mars.
 
 ## Learn more
 

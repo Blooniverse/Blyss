@@ -476,22 +476,50 @@ describe("the host of the widgets of the starter", () => {
 });
 
 describe("the solar system of the starter", () => {
-  test("has the planets where they stood on dates that are known", async () => {
-    const { positionOf } = await import(pathToFileURL(join(starter, "widgets", "solar-system.mjs")).href);
-    const fromEarth = (name, time) => {
-      const earth = positionOf("earth", time);
-      return (name === "sun" ? [0, 0, 0] : positionOf(name, time)).map((value, axis) => value - earth[axis]);
-    };
-    // The angle between two bodies in the sky, in degrees.
-    const between = (one, other, date) => {
-      const [a, b] = [one, other].map(name => fromEarth(name, Date.parse(date)));
-      return Math.acos(a.reduce((sum, value, axis) => sum + value * b[axis], 0) / Math.hypot(...a) / Math.hypot(...b)) * 180 / Math.PI;
-    };
-    assert.ok(between("jupiter", "saturn", "2020-12-21T18:20Z") < .2, "the great conjunction of 2020");
-    assert.ok(between("venus", "sun", "2012-06-06T01:30Z") < .27, "the transit of Venus of 2012");
-    assert.ok(between("mercury", "sun", "2019-11-11T15:20Z") < .27, "the transit of Mercury of 2019");
-    assert.ok(between("neptune", "sun", "2011-08-22T23:00Z") > 179, "the opposition of Neptune of 2011");
+  let positionOf;
+  let timeOf;
+  before(async () => ({ positionOf, timeOf } = await import(pathToFileURL(join(starter, "widgets", "solar-system.mjs")).href)));
+  const fromEarth = (name, time) => {
+    const earth = positionOf("earth", time);
+    return (name === "sun" ? [0, 0, 0] : positionOf(name, time)).map((value, axis) => value - earth[axis]);
+  };
+  // The angle between two bodies in the sky, in degrees.
+  const between = (one, other, time) => {
+    const [a, b] = [one, other].map(name => fromEarth(name, time));
+    return Math.acos(a.reduce((sum, value, axis) => sum + value * b[axis], 0) / Math.hypot(...a) / Math.hypot(...b)) * 180 / Math.PI;
+  };
+
+  test("has the planets where they stood on dates that are known", () => {
+    assert.ok(between("mercury", "sun", Date.parse("2019-11-11T15:20Z")) < .27, "the transit of Mercury of 2019");
+    assert.ok(between("neptune", "sun", Date.parse("2011-08-22T23:00Z")) > 179, "the opposition of Neptune of 2011");
     const mars = Math.hypot(...fromEarth("mars", Date.parse("2003-08-27T10:00Z"))) * 149.5978707;
     assert.ok(Math.abs(mars - 55.76) < .2, `Mars in 2003, ${mars} million kilometres away`);
+  });
+
+  test("shows what the moments of its docs tell, at their very time", async () => {
+    // The Sun is half a degree wide in the sky: Venus is in front of it below about a quarter.
+    const events = { "1982": time => {
+      const angles = ["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune"].map(name => {
+        const [x, y] = positionOf(name, time);
+        return Math.atan2(y, x) * 180 / Math.PI + 360;
+      }).sort((one, other) => one - other);
+      return Math.max(...angles.map((angle, index) => (angles[index + 1] ?? angles[0] + 360) - angle)) > 180;
+    }, "2012": time => between("venus", "sun", time) < .26, "2020": time => between("jupiter", "saturn", time) < .2 };
+    for (const doc of ["en/books/demo/components/solar-system.md", "de/books/demo/komponenten/sonnensystem.md"]) {
+      const markdown = await readFile(join(starter, "_content", doc), "utf8");
+      const blocks = [...markdown.matchAll(/^```\{anywidget\} \/widgets\/solar-system\.mjs\n:css: \S+\n\n([\s\S]*?)\n```$/gm)].map(([, data]) => data);
+      assert.equal(blocks.length, 2, doc);
+      assert.equal(blocks[0], blocks[1], `${doc} shows the code of its widget`);
+      for (const { date } of JSON.parse(blocks[0]).moments) assert.ok(events[date.slice(0, 4)](timeOf(date)), `${doc}: ${date}`);
+    }
+    assert.ok(!events["2012"](timeOf("2012-06-06")), "at noon, the transit was over");
+  });
+
+  test("reads dates with and without a time, and names one that it cannot use", () => {
+    assert.equal(timeOf("1969-07-20"), Date.UTC(1969, 6, 20, 12));
+    assert.equal(timeOf("1969-07-20T20:17Z"), Date.UTC(1969, 6, 20, 20, 17));
+    for (const wrong of ["21.12.2020", "2026-06-31", "2026-13-01", "2012-06-06T25:00Z", "2012-06-06T01:30", "1799-12-31", "2051-01-01", "", undefined]) {
+      assert.throws(() => timeOf(wrong), error => error.message.startsWith(`The solar system has no date ${JSON.stringify(wrong)}`), String(wrong));
+    }
   });
 });
