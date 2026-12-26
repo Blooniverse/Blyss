@@ -5,6 +5,7 @@ import { escapeHtml } from "./html.js";
 import { createJsonLd, renderJsonLd } from "./json-ld.js";
 import { lexDocument, renderInlineTokens, renderTokens } from "./markdown.js";
 import { renderMainNavigation } from "./navigation.js";
+import { isBlank } from "./texts.js";
 import { renderAlternateLinks, renderLanguageSwitcher } from "./translations.js";
 
 export { escapeHtml };
@@ -121,12 +122,16 @@ function renderToc(headings, label) {
 export function componentsIn(texts, file, { names, languages, unknown, former }, region) {
   const found = [];
   const stop = reason => { throw new BlyssError(`Cannot build ${file}: ${reason}`); };
-  const assertCurrent = (written, isParagraph) => {
+  // block is the code block whose language is written: the fence of the directive has to hold the fences in its text.
+  const assertCurrent = (written, block) => {
     const [, name] = /^{{([a-zA-Z][a-zA-Z0-9]*)}}$/.exec(written.trim()) ?? [];
     if (name === undefined) return;
     if (names.has(name)) {
+      const [, fence = "```"] = /(`{3,}|~{3,})[ \t]*\{\{/.exec(block?.raw ?? "") ?? [];
+      const inner = [...(block?.text ?? "").matchAll(/^[ \t]*(`{3,})/gm)].map(match => match[1].length + 1);
+      const ticks = "`".repeat(Math.max(fence.length, ...inner));
       stop(`it shows ${name} with {{${name}}}, but a component is a directive now, as in MyST.\n` +
-        `Write \`\`\`{${name}} instead${isParagraph ? ", and ``` on the line below it" : ""}.`);
+        `Write ${ticks}{${name}} instead${!block ? `, and ${ticks} on the line below it` : ticks === fence ? "" : `, and ${ticks} at its end`}.`);
     }
     if (former(name)) stop(`${former(name)}.`);
     if (region) stop(`${unknown(name)}.`);
@@ -150,13 +155,13 @@ export function componentsIn(texts, file, { names, languages, unknown, former },
         }
         found.push(token);
       } else if (token.type === "code") {
-        assertCurrent(token.lang ?? "");
+        assertCurrent(token.lang ?? "", token);
         assertKnown(token.lang ?? "", "");
       } else if (["paragraph", "heading"].includes(token.type) || (token.type === "text" && token.tokens)) {
         // The text of an item of a list without empty lines is no paragraph. Its words alone count, not its code. A
         // fence of colons with an unknown name and the --- of its options below it are a heading.
         const written = token.tokens.map(part => (part.type === "text" ? part.text : part.type === "br" ? "\n" : "\0")).join("");
-        if (token.type !== "heading") assertCurrent(written, true);
+        if (token.type !== "heading") assertCurrent(written);
         assertKnown(written, ":{3,}");
       } else if (token.type !== "footnote") { // one of the texts, if it is shown
         for (const part of [token, ...token.items ?? []]) if (part.tokens) visit(part.tokens, inLink || token.linked);
@@ -301,17 +306,19 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   // {{hero}} and {{overlay}} show the regions of the page, each rendered by its template, which has the placeholders
   // above, but with {{content}} for the text of the region (see regions.js), whose components count their ids with
   // those of the page. A region that the page lacks is empty. A template without {{content}} would show nothing of
-  // the text: it stops the build, but only after applyTemplate, which names a misspelt {{content}} first.
+  // the text: it stops the build, but only after applyTemplate, which names a misspelt {{content}} first. A region whose
+  // text shows nothing on this page but comments, such as {recentPosts} in a language without posts, is empty as well.
   const regionValues = Object.entries(shown).map(([name, region]) => [name, region ? () => {
+    let text = "";
     const html = applyTemplate(region.template, {
       ...values,
-      content: () => renderTokens(region.tokensFor(show))
+      content: () => (text = renderTokens(region.tokensFor(show)))
     }, templateFile(name));
     if (!region.template.includes("{{content}}")) {
       throw Object.assign(new BlyssError(`Cannot build with ${templateFile(name)}: it lacks {{content}}, so the ${name} would ` +
         `show nothing of ${region.source}.md.\nAdd {{content}} where the ${name} should show that file.`), { file: templateFile(name) });
     }
-    return html;
+    return text.trim() && !isBlank({ type: "html", raw: text }) ? html : "";
   } : ""]);
   const html = applyTemplate(templates.document, { ...values, ...Object.fromEntries(regionValues) }, templateFile("document"));
   return identifyHeadings(html, body.headings, takenIds);

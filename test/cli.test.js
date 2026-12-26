@@ -2656,6 +2656,21 @@ describe("a site with its own hero and overlay", () => {
     assert.ok((await region("en/index.html", "overlay")).includes("<p>Overlay.</p>"));
   });
 
+  test("leaves out an overlay that would show nothing but the newest posts of a language without posts", async () => {
+    const posts = join(site, "_content", "de", "posts");
+    await writeRegions("Hero.\n", `<!-- The newest posts. -->\n\n${block("recentPosts")}`);
+    await mkdir(join(site, "aside"));
+    await rename(posts, join(site, "aside", "posts"));
+    try {
+      await buildWith("");
+      assert.equal(await region("de/pages/about/index.html", "overlay"), "");
+      assert.ok((await region("en/pages/about/index.html", "overlay")).includes('<section aria-label="Recent posts">'));
+    } finally {
+      await rename(join(site, "aside", "posts"), posts);
+      await rm(join(site, "aside"), { recursive: true });
+    }
+  });
+
   test("shows the overlay on every kind of page without settings", async () => {
     await writeRegions("Hero *text*.\n", "Overlay *text*.\n");
     await buildWith("");
@@ -2945,6 +2960,24 @@ export default ({ settings, languageKey, escapeHtml, refuse }) => {
     } finally {
       await rm(join(site, nested));
       await writeFile(footer, written);
+    }
+  });
+
+  test("gets the text of a block as it is written, with the spaces at its ends", async () => {
+    const component = join(site, "components", "probe");
+    const probes = join(site, "_content", "en", "pages", "probes.md");
+    await mkdir(component);
+    await writeFile(join(component, "probe.html"), '<pre id="{{id}}">{{seen}}</pre>\n');
+    await writeFile(join(component, "probe.data.js"), "export default ({ source }) => ({ seen: encodeURIComponent(source) });\n");
+    await writeFile(probes, "---\ntitle: Probes\n---\n\n```{probe}\n---\nlevel: 1\n---\n\n  old  \n \n```\n\n:::{probe}\n:level: 1\nnew  \n:::\n");
+    try {
+      const result = run(["build"], site);
+      assert.equal(result.status, 0, result.stderr);
+      const html = await page("en/pages/probes/index.html");
+      assert.deepEqual([...html.matchAll(/<pre id="probe-\d">([^<]*)</g)].map(match => decodeURIComponent(match[1])), ["\n  old  \n \n", "new  \n"]);
+    } finally {
+      await rm(component, { recursive: true });
+      await rm(probes);
     }
   });
 
@@ -3668,6 +3701,10 @@ describe("invalid content", () => {
       "Write componentSlider instead: a block gives it a text and settings of its own, also in hero.md and overlay.md.\n"],
     ["a post that names a component as before it was a directive", open, "---\ntitle: Old\n---\n\n> - Text\n>\n>   ```{{componentFlower}}\n>   ---\n>   petals: 3\n>   ---\n>   ```\n",
       `Cannot build ${open}: it shows componentFlower with {{componentFlower}}, but a component is a directive now, as in MyST.\nWrite \`\`\`{componentFlower} instead.\n`],
+    ["a component as before whose text holds a fence", open, "---\ntitle: Old\n---\n\n````{{componentLiveDemo}}\n### One\n\n```markdown\nText\n```\n````\n",
+      `Cannot build ${open}: it shows componentLiveDemo with {{componentLiveDemo}}, but a component is a directive now, as in MyST.\nWrite \`\`\`\`{componentLiveDemo} instead.\n`],
+    ["a component as before between tildes", open, "---\ntitle: Old\n---\n\n~~~{{componentLiveDemo}}\n### One\n\n```markdown\nText\n```\n~~~\n",
+      `Cannot build ${open}: it shows componentLiveDemo with {{componentLiveDemo}}, but a component is a directive now, as in MyST.\nWrite \`\`\`\`{componentLiveDemo} instead, and \`\`\`\` at its end.\n`],
     ["a footnote that names the newest posts as before", open, "---\ntitle: Old\n---\n\nText.[^n]\n\n[^n]: {{recentPosts}}\n",
       `Cannot build ${open}: it shows recentPosts with {{recentPosts}}, but a component is a directive now, as in MyST.\n` +
       "Write ```{recentPosts} instead, and ``` on the line below it.\n"],

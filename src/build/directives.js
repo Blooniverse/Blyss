@@ -328,7 +328,7 @@ export const recentPosts = `recentPosts`;
 // as they are written: the component reads them itself (see valuesOf in components.js). own holds them, unless the
 // directive is empty and shows the component as it is. Its token stays where the directive stands, also within a list
 // or another directive, until its html is known (see componentsIn in render.js).
-function component({ name, argument, settings, body, file }) {
+function component({ name, argument, settings, body, text, file }) {
   const posts = name === recentPosts;
   if (argument) {
     throw new BlyssError(`Cannot build ${file}: its {${name}} directive has ${JSON.stringify(argument)} after its name, which shows nowhere.\n` +
@@ -338,7 +338,7 @@ function component({ name, argument, settings, body, file }) {
   if (posts && !isEmpty) {
     throw new BlyssError(`Cannot build ${file}: its {${name}} directive has options or a text, but it lists the newest posts by itself.\nLeave it empty.`);
   }
-  return { type: "component", name, own: isEmpty ? undefined : { ...settings, markdown: body } };
+  return { type: "component", name, own: isEmpty ? undefined : { ...settings, markdown: text } };
 }
 
 export const isDirective = (name, names) => Object.hasOwn(handlers, name) || Boolean(names?.has(name));
@@ -369,7 +369,8 @@ export const directiveFence = (line, names) => openingOf(line, names)?.[2];
 export const hiddenLine = `<!---->`;
 
 // The options at the start of the content of a directive, as they are and as settings of a component, whose values are
-// read as those of a front matter are, and its body: the rest, without the blank lines around it.
+// read as those of a front matter are, and its body: the rest, without the blank lines around it. text is that rest as
+// it is written, which a component gets, such as code whose spaces count.
 // Both pass over the lines that a comment hides (see hiddenLine), so that a comment that hides an option, or all that
 // a directive holds, leaves nothing of them.
 function partsOf(content, name, file) {
@@ -397,7 +398,7 @@ function partsOf(content, name, file) {
   }
   const shows = line => line !== hiddenLine && !/^[ \t]*$/.test(line);
   const first = lines.findIndex(shows);
-  return { options, settings, body: first === -1 ? "" : lines.slice(first, lines.findLastIndex(shows) + 1).join("\n").trimEnd() };
+  return { options, settings, text: lines.join("\n"), body: first === -1 ? "" : lines.slice(first, lines.findLastIndex(shows) + 1).join("\n").trimEnd() };
 }
 
 const titled = html => `<p class="admonition-title">${html}</p>\n`;
