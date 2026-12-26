@@ -343,7 +343,7 @@ export default {
 - `signal` tells that the widget has gone from the page, for what is to be cleaned up. Myst does not give it yet.
 - Beside `render`, a module can export `initialize`, which runs before it, or a function that returns both.
 
-A module whose name ends in `.mjs` is finished: Blyss publishes it as it is, and a browser runs it without further help. A widget can also be written in JSX or Typescript, or use packages of npm, such as React. Blyss then makes the module of it: see [Widgets with packages and React](/en/books/blyss/components/widgets-with-packages/).
+A module in Javascript, `.mjs` or `.js`, is finished: Blyss publishes it as it is, as Myst does, and a browser runs it without further help. A widget can also be written in JSX or Typescript, and use packages of npm, such as React. Blyss then makes the module of it: see [Widgets with packages and React](/en/books/blyss/components/widgets-with-packages/).
 
 ### Files of a widget
 
@@ -351,13 +351,13 @@ Paths mean the same as in Myst:
 
 | Path | File |
 | --- | --- |
-| `/widgets/counter.mjs` | in the folder of the website: here in `widgets/`, which is published at `/widgets/` |
-| `/widgets/counter.js` | the module that Blyss makes of `widgets/counter.jsx`, `.tsx`, `.js` or `.ts` |
+| `/widgets/counter.mjs` or `/widgets/counter.js` | in the folder of the website: here in `widgets/`, which is published at `/widgets/` |
+| `/widgets/counter.js`, if `widgets/` holds `counter.jsx`, `.tsx` or `.ts` instead | the module that Blyss makes of this source |
 | `./counter.mjs` or `counter.mjs` | beside the Markdown file |
 | `https://example.org/counter.mjs` | on another website |
 
 - Beyond Myst, a path that starts with `/` also finds a file in `static/`, as every link of Blyss does.
-- Keep a widget of several files in `widgets/`, and let the names of finished modules end in `.mjs`, also of those that they import. A file elsewhere, such as one beside the text, is published alone and under a name of its own, so it cannot load the files beside it.
+- Keep a widget of several files in `widgets/`. Myst copies only the module that the text names, so for both tools, a module is a single file. A file elsewhere, such as one beside the text, is published alone and under a name of its own, so it cannot load the files beside it.
 - `directories.widgets` in `blyss.config.js` names another directory than `widgets/`. In it, a name that starts with `.` or `_` is not published.
 - In `blyss.config.js`, a relative path starts at the folder of the website.
 - A missing file stops the build, and so does a file that both `widgets/` and `static/widgets/` hold.

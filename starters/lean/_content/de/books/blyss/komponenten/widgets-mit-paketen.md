@@ -30,12 +30,13 @@ Den Rest erledigen `npx blyss build` und `npm run dev`. Eine Website ohne solche
 
 | Datei in `widgets/` | Was Blyss damit macht |
 | --- | --- |
-| `counter.jsx`, `counter.tsx`, `counter.js` oder `counter.ts` | macht daraus das Modul `/widgets/counter.js` |
+| `counter.jsx`, `counter.tsx` oder `counter.ts` | macht daraus das Modul `/widgets/counter.js` |
 | `parts/label.ts`, in einem Verzeichnis darunter | für sich nichts: Sie ist da, damit die anderen Quellen sie importieren |
-| `recipe.mjs` | veröffentlicht sie unverändert: `.mjs` kennzeichnet ein fertiges Modul |
+| `recipe.mjs` oder `recipe.js` | veröffentlicht sie unverändert, wie Myst: Javascript ist ein fertiges Modul |
 | `counter.css` | veröffentlicht sie unverändert oder, wenn `counter.jsx` sie importiert, mit allem, was sie importiert |
 | `types.d.ts` | nichts: Sie enthält nur Typen |
 
+- **Javascript mit Paketen**: Lassen Sie den Namen der Datei auf `.jsx` enden, auch wenn sie kein JSX enthält. Ein Browser findet ein Paket nicht über seinen Namen, und der Build warnt vor einem fertigen Modul, das eines importiert. Der Text nennt in beiden Fällen `/widgets/counter.js`.
 - **Gemeinsame Pakete**: Was mehrere Widgets verwenden, etwa React, wird einmal in `/widgets/blyss-shared/` veröffentlicht und einmal geladen.
 - **Fehler**: Bei einem Fehler in einer Quelle hält der Build an und nennt ihre Datei und Zeile, ebenso `npx blyss check`. Fehlt ein Paket, nennt er den Befehl, der es installiert.
 - **Typen**: esbuild entfernt sie, ohne sie zu prüfen, siehe [Die Typen prüfen](#die-typen-prüfen).
@@ -45,7 +46,7 @@ Den Rest erledigen `npx blyss build` und `npm run dev`. Eine Website ohne solche
 
 ## Mit Paketen, aber ohne React
 
-Viele Bibliotheken bieten *Webkomponenten*, eigene HTML-Elemente, die kein Framework brauchen. Das ist `widgets/drinks.js` mit zweien von [Material Web](https://material-web.dev/), nach `npm install @material/web`:
+Viele Bibliotheken bieten *Webkomponenten*, eigene HTML-Elemente, die kein Framework brauchen. Das ist `widgets/drinks.jsx` mit zweien von [Material Web](https://material-web.dev/), nach `npm install @material/web`:
 
 ```js
 import "@material/web/button/filled-button.js";

@@ -320,7 +320,7 @@ export default {
     public: "public", // generated output: deleted and recreated by every build, so keep it a separate subdirectory
     static: "static",
     templates: "templates",
-    widgets: "widgets" // published at /widgets/: the modules and stylesheets of the widgets that {anywidget} shows, .mjs as it is, and .jsx, .tsx, .js and .ts as the modules that esbuild makes of them
+    widgets: "widgets" // published at /widgets/: the modules and stylesheets of the widgets that {anywidget} shows, .mjs and .js as they are, and .jsx, .tsx and .ts as the modules that esbuild makes of them
   },
 
   // 10. Server

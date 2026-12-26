@@ -44,7 +44,7 @@ Blyss takes no notice of `myst.yml`, the link or `_build/`: `npx blyss build` wo
 
 ### What carries over
 
-- **As it is**: Markdown, callouts, figures, formulae, grids, cards, footnotes, labels, references, diagrams with `{mermaid}`, and widgets that are finished modules, `.mjs`.
+- **As it is**: Markdown, callouts, figures, formulae, grids, cards, footnotes, labels, references, diagrams with `{mermaid}`, and widgets that are finished modules, `.mjs` or `.js`, of a single file.
 - **After one step**: Myst makes no modules of the sources of widgets, such as `widgets/counter.jsx`. Make a finished one yourself, as in [One widget for Blyss and Myst](/en/books/blyss/components/widgets-with-packages/#one-widget-for-blyss-and-myst).
 - **With a message**: Myst leaves out the fields that only Blyss has, such as `translationKey`.
 - **Not at all**: components such as `{componentGallery}`, `{contribution}` and `{recentPosts}`. Myst reports an unknown directive and shows its source. A [plugin](https://mystmd.org/guide/javascript-plugins) of the same name could show them.

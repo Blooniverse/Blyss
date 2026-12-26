@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, posix, sep } from "node:path";
 import { after, before, describe, test } from "node:test";
@@ -29,13 +29,15 @@ describe("the sources of widgets", () => {
     "widgets/one.jsx": 'import { greet } from "tiny";\nimport { who } from "./parts/who";\nimport { far } from "../lib/far.js";\nimport "./one.css";\n' +
       "export default { render: () => <b title={greet(who)}>{far}</b> };\n",
     "widgets/two.ts": 'import { greet } from "tiny";\nexport default { render: (): string => greet("Bob") };\n',
-    "widgets/three.js": 'import { greet } from "tiny";\nexport default { render: () => greet(process.env.NODE_ENV), load: () => import("/assets/js/more.js") };\n',
+    "widgets/three.jsx": 'import { greet } from "tiny";\nexport default { render: () => greet(process.env.NODE_ENV), load: () => import("/assets/js/more.js") };\n',
     "widgets/four.tsx": 'import "tiny/dist/tiny.css";\n' + "type Size = number;\nexport default { render: (size: Size) => <i>{size}</i> };\n",
     "widgets/one.css": '@import "./parts/base.css";\nb { color: red; }\n',
     "widgets/parts/base.css": "b { margin: 0; background: url(/assets/a.svg); }\ni { background: url(../../assets/b.svg?v=1#c); }\nu { background: url(d.png); }\n",
     "widgets/parts/who.ts": 'export const who: string = "Ada";\n',
     "widgets/types.d.ts": 'declare module "tiny";\n',
     "widgets/done.mjs": "export default { render() {} }; // finished\n",
+    "widgets/plain.js": 'import { text } from "./parts/text.js";\nexport default { render: () => text }; // finished as well\n',
+    "widgets/parts/text.js": 'export const text = "plain";\n',
     "lib/far.js": 'export const far = "far";\n'
   };
 
@@ -60,19 +62,21 @@ describe("the sources of widgets", () => {
   });
   after(() => rm(site, { recursive: true, force: true }));
 
-  test("become modules that share what several of them import, and .mjs is published as it is", async () => {
+  test("become modules that share what several of them import, and Javascript is published as it is", async () => {
     await put(sources);
-    await show("/widgets/one.js\n:css: /widgets/one.css", "../../../widgets/two.js?v=1", "/widgets/three.js", "/widgets/four.js", "/widgets/done.mjs");
+    await show("/widgets/one.js\n:css: /widgets/one.css", "../../../widgets/two.js?v=1", "/widgets/three.js", "/widgets/four.js", "/widgets/done.mjs", "/widgets/plain.js");
     const result = run(["build"]);
     assert.equal(result.status, 0, result.stderr);
     assert.deepEqual(urlsOf(await page()), [["/widgets/one.js", "/widgets/one.css"], ["/widgets/two.js?v=1", ""], ["/widgets/three.js", ""],
-      ["/widgets/four.js", ""], ["/widgets/done.mjs", ""]]);
+      ["/widgets/four.js", ""], ["/widgets/done.mjs", ""], ["/widgets/plain.js", ""]]);
     const files = await published();
     const shared = files.filter(file => file.startsWith("blyss-shared/"));
     assert.ok(shared.length > 0);
-    // Neither the sources nor what only they import: the stylesheet of parts/ is a file of its own, which a text can name.
-    assert.deepEqual(files.filter(file => !shared.includes(file)), ["done.mjs", "four.css", "four.js", "one.css", "one.js", "parts/base.css", "three.js", "two.js"]);
-    assert.equal(await readFile(join(site, "public", "widgets", "done.mjs"), "utf8"), sources["widgets/done.mjs"]);
+    // No source, also of those in parts/: its other files are published, as a finished module or a text can name them.
+    assert.deepEqual(files.filter(file => !shared.includes(file)), ["done.mjs", "four.css", "four.js", "one.css", "one.js", "parts/base.css", "parts/text.js", "plain.js", "three.js", "two.js"]);
+    for (const name of ["done.mjs", "plain.js", "parts/text.js"]) {
+      assert.equal(await readFile(join(site, "public", "widgets", name), "utf8"), sources[`widgets/${name}`]);
+    }
     const css = await readFile(join(site, "public", "widgets", "one.css"), "utf8");
     assert.ok(css.includes("margin:0") && css.includes("color:red"), css);
     // Each URL leads from the published stylesheet to where it led from its source.
@@ -115,11 +119,12 @@ describe("the sources of widgets", () => {
       `Cannot build ${join("widgets", "parts", "20.js")}: No loader is configured for ".svg" files: node_modules/tiny/dist/img/dot.svg\n  1 | import "tiny/dist/img/dot.svg";\n` +
         "Put an image or another file that a widget shows into static/, and name it by its URL.\n"],
       [{ "widgets/one.ts": "export default {};\n" }, `Cannot build with ${one} and ${join("widgets", "one.ts")}: both would be published at /widgets/one.js.\nRemove or rename one of them.\n`],
+      [{ "widgets/one.js": "// finished\n" }, `Cannot build with ${one} and ${join("widgets", "one.js")}: both would be published at /widgets/one.js.\nRemove or rename one of them.\n`],
       [{ "static/widgets/one.js": "// taken\n" }, `Cannot build with ${join("static", "widgets", "one.js")}: Blyss writes files of its own at /widgets/one.js.\nRemove or rename it.\n`],
       [{ "widgets/two.css": "i { color: red; }\n", "widgets/two.ts": 'import "./parts/base.css";\nexport default {};\n' },
         `Cannot build with ${join("widgets", "two.css")}: a widget imports a stylesheet, which would be published at /widgets/two.css as well.\nRename the file.\n`],
       // Another widget imports the stylesheet that this one would replace.
-      [{ "widgets/three.css": "i { color: red; }\n", "widgets/three.js": 'import "./parts/base.css";\nexport default {};\n', "widgets/two.ts": 'import "./three.css";\nexport default {};\n' },
+      [{ "widgets/three.css": "i { color: red; }\n", "widgets/three.jsx": 'import "./parts/base.css";\nexport default {};\n', "widgets/two.ts": 'import "./three.css";\nexport default {};\n' },
         `Cannot build with ${join("widgets", "three.css")}: a widget imports a stylesheet, which would be published at /widgets/three.css as well.\nRename the file.\n`],
       [{ "widgets/blyss-shared": "A file in the place of a directory.\n" },
         /^Cannot build with widgets.blyss-shared: Blyss writes a file of its own at \/widgets\/blyss-shared\/.+\.js\.\nRemove or rename it\.\n$/],
@@ -127,10 +132,10 @@ describe("the sources of widgets", () => {
         `Cannot build with ${join("widgets", "one.js", "done.mjs")}: Blyss writes a file of its own at /widgets/one.js.\nRemove or rename it.\n`],
       ...["_content/en/pages/beside.tsx", "static/assets/beside.jsx"].map(file => [{ [file]: "export default {};\n" },
         cannot(`"/${file.replace("static/", "")}", which must be the path of a module that a browser can run, which ${join(...file.split("/"))} is not: ` +
-          "Blyss makes one only of a source in directories.widgets, outside static/"), `/${file.replace("static/", "")}`]),
+          "Blyss makes modules for browsers only of sources in directories.widgets, outside static/"), `/${file.replace("static/", "")}`]),
       [{}, cannot(`"/widgets/one.jsx", which must be the path of the module that Blyss makes of ${one}: "/widgets/one.js"`), "/widgets/one.jsx"],
       [{}, cannot(`"/widgets/parts/who.ts", which must be the path of a widget: ${join("widgets", "parts", "who.ts")} is only for the sources in widgets/ to import. ` +
-        "Move it there, or let the name of a finished module end in .mjs"), "/widgets/parts/who.ts"]
+        "Move it there"), "/widgets/parts/who.ts"]
     ]) {
       await put(files);
       if (block) await show(block);
@@ -144,6 +149,11 @@ describe("the sources of widgets", () => {
       await show("/widgets/one.js");
     }
     await show("/widgets/one.js");
+    // A file of an earlier output, copied into widgets/, is in the place of one that the build makes.
+    assert.equal(run(["build"]).status, 0);
+    await cp(join(site, "public", "widgets", "blyss-shared"), join(site, "widgets", "blyss-shared"), { recursive: true });
+    assert.match(run(["build"]).stderr, /^Cannot build with widgets.blyss-shared.chunk-\w+\.js: Blyss writes a file of its own at \/widgets\/blyss-shared\/chunk-\w+\.js\.\nRemove or rename it\.\n$/);
+    await rm(join(site, "widgets", "blyss-shared"), { recursive: true });
     await put({ "lib/far.js": "export const far = ;\n", "widgets/two.ts": "export default {;\n" });
     const { errors } = JSON.parse(run(["check", "--json"]).stdout);
     assert.deepEqual(errors.map(({ file }) => file).sort(), [join("lib", "far.js"), join("widgets", "two.ts")]);
@@ -165,12 +175,41 @@ registerHooks({ resolve(specifier, context, next) {
     await put(sources);
     await show("/widgets/one.js");
     assert.equal(run(["build"], without).stderr, "Cannot build the widgets in widgets/: esbuild, which makes modules of their sources, is not installed.\n" +
-      `Install it in the website with:\n  npm install --save-exact esbuild@${peerDependencies.esbuild}\nA finished module needs no esbuild: let its name end in .mjs.\n`);
-    for (const file of Object.keys(sources)) if (/^widgets\/[^/]+\.[jt]sx?$/.test(file) && !file.endsWith(".d.ts")) await rm(join(site, file));
-    await show("/widgets/done.mjs");
+      `Install it in the website with:\n  npm install --save-exact esbuild@${peerDependencies.esbuild}\n`);
+    for (const file of Object.keys(sources)) if (/^widgets\/[^/]+\.(?:jsx|tsx?)$/.test(file) && !file.endsWith(".d.ts")) await rm(join(site, file));
+    // Whatever else is wrong is told first, so that nobody installs esbuild in vain.
+    await put({ "widgets/one.jsx": sources["widgets/one.jsx"], "widgets/one.js": "// finished\n" });
+    assert.match(run(["build"], without).stderr, /^Cannot build with widgets.one\.jsx and widgets.one\.js: both /);
+    for (const name of ["one.jsx", "one.js"]) await rm(join(site, "widgets", name));
+    await show("/widgets/done.mjs", "/widgets/plain.js");
     const result = run(["build"], without);
     assert.equal(result.status, 0, result.stderr);
-    assert.deepEqual(await published(), ["done.mjs", "one.css", "parts/base.css"]);
+    assert.deepEqual(await published(), ["done.mjs", "one.css", "parts/base.css", "parts/text.js", "plain.js"]);
+  });
+
+  test("are what a finished module that imports a package should be, which a warning tells", async () => {
+    await put(sources);
+    const packaged = name => `import { a } from "./parts/text.js";\nimport {\n  greet\n} from ${JSON.stringify(name)};\nexport default { render: () => greet("Eve") };\n`;
+    const warned = () => JSON.parse(run(["check", "--json"]).stdout).warnings.filter(({ message }) => message.startsWith("It imports"));
+    const warning = (file, name) => ({ file, message: `It imports "${name}", a package, which a browser cannot find by its name. ` +
+      `Make it ${join("widgets", "packaged.jsx")}, which Blyss builds with its packages, and name /widgets/packaged.js in the text.` });
+    await show("/widgets/packaged.js", "./packaged.mjs", "/widgets/packaged.js");
+    await put({ "widgets/packaged.js": packaged("tiny"), "_content/en/pages/packaged.mjs": 'export const a = 1;import"@scope/tiny/part.js";export default {};\n' });
+    assert.deepEqual(warned(), [warning(join("widgets", "packaged.js"), "tiny"), warning(join("_content", "en", "pages", "packaged.mjs"), "@scope/tiny/part.js")]);
+    // What a browser finds, and what is no import.
+    await put({ "widgets/packaged.js": packaged("https://example.org/tiny.js"), "_content/en/pages/packaged.mjs":
+      'import "/assets/js/a.js";\nexport * from "../b.js";\n// import "tiny";\nexport const from = "tiny";\nexport default { render: () => "import x from" + "tiny" };\n' });
+    assert.deepEqual(warned(), []);
+    await put({ "widgets/packaged.js": 'export default {\n  // The value comes from "value" in the text.\n  render() {}\n};\n', "_content/en/pages/packaged.mjs":
+      'export class Clock {\n  // Adapted from "clock" of the old website\n}\nexport const speed = 3 // taken from "Physics for all"\nexport default {};\n' });
+    assert.deepEqual(warned(), []);
+    // The text stays as it is once the file is a source.
+    await show("/widgets/packaged.js");
+    await put({ "widgets/packaged.jsx": packaged("tiny").replace(/^.*\n/, "") });
+    await rm(join(site, "widgets", "packaged.js"));
+    assert.deepEqual(warned(), []);
+    assert.equal(run(["build"]).status, 0);
+    assert.deepEqual(urlsOf(await page()), [["/widgets/packaged.js", ""]]);
   });
 
   test("can be in another directory, and their URLs get the path of the website", async () => {

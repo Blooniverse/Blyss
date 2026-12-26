@@ -4,10 +4,10 @@ import { dirname, join, posix, relative, resolve, sep } from "node:path";
 import { BlyssError, BlyssErrors } from "../errors.js";
 import { within } from "./paths.js";
 
-// The sources of widgets, which a browser cannot run as they are: JSX, Typescript, and Javascript that imports packages
-// of npm. esbuild makes modules of them. It is an optional peer dependency of Blyss: only a website with such sources
-// installs it. A finished module ends in .mjs, as in the docs of MyST, and is published as it is (see files.js).
-export const isSource = file => /\.[jt]sx?$/.test(file);
+// The sources of widgets, which a browser cannot run as they are: JSX and Typescript, which can import packages of npm.
+// esbuild makes modules of them. It is an optional peer dependency of Blyss: only a website with such sources installs
+// it. Javascript, .js or .mjs, is a finished module and published as it is, as in MyST (see files.js).
+export const isSource = file => /\.(?:jsx|tsx?)$/.test(file);
 
 async function loadEsbuild(directory) {
   try {
@@ -16,8 +16,7 @@ async function loadEsbuild(directory) {
     if (error?.code !== "ERR_MODULE_NOT_FOUND" || !error.message.includes("'esbuild'")) throw error;
     const { peerDependencies } = JSON.parse(await readFile(new URL("../../package.json", import.meta.url), "utf8"));
     throw new BlyssError(`Cannot build the widgets in ${directory}: esbuild, which makes modules of their sources, is not installed.\n` +
-      `Install it in the website with:\n  npm install --save-exact esbuild@${peerDependencies.esbuild}\n` +
-      "A finished module needs no esbuild: let its name end in .mjs.", { cause: error });
+      `Install it in the website with:\n  npm install --save-exact esbuild@${peerDependencies.esbuild}`, { cause: error });
   }
 }
 

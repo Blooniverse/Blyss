@@ -30,12 +30,13 @@ A [widget](/en/books/blyss/components/#widgets) in plain Javascript needs no too
 
 | File in `widgets/` | What Blyss does with it |
 | --- | --- |
-| `counter.jsx`, `counter.tsx`, `counter.js` or `counter.ts` | makes the module `/widgets/counter.js` of it |
+| `counter.jsx`, `counter.tsx` or `counter.ts` | makes the module `/widgets/counter.js` of it |
 | `parts/label.ts`, in a directory below | nothing by itself: it is there for the other sources to import |
-| `recipe.mjs` | publishes it as it is: `.mjs` marks a finished module |
+| `recipe.mjs` or `recipe.js` | publishes it as it is, as Myst does: Javascript is a finished module |
 | `counter.css` | publishes it as it is or, if `counter.jsx` imports it, with all that it imports |
 | `types.d.ts` | nothing: it holds only types |
 
+- **Javascript with packages**: let the name of its file end in `.jsx`, also if it holds no JSX. A browser cannot find a package by its name, and the build warns of a finished module that imports one. The text names `/widgets/counter.js` in both cases.
 - **Shared packages**: what several widgets use, such as React, is published once, in `/widgets/blyss-shared/`, and loaded once.
 - **Mistakes**: the build stops at an error in a source and names its file and its line, and `npx blyss check` does so as well. A package that is missing is named with the command that installs it.
 - **Types**: esbuild removes them without checking them, see [Check the types](#check-the-types).
@@ -45,7 +46,7 @@ A [widget](/en/books/blyss/components/#widgets) in plain Javascript needs no too
 
 ## With packages, but without React
 
-Many libraries offer *web components*, HTML elements of their own, which need no framework. This is `widgets/drinks.js` with two of [Material Web](https://material-web.dev/), after `npm install @material/web`:
+Many libraries offer *web components*, HTML elements of their own, which need no framework. This is `widgets/drinks.jsx` with two of [Material Web](https://material-web.dev/), after `npm install @material/web`:
 
 ```js
 import "@material/web/button/filled-button.js";

@@ -9,6 +9,10 @@ const isFile = path => stat(path).then(info => info.isFile(), () => false);
 const isDirectory = path => stat(path).then(info => info.isDirectory(), () => false);
 const realOf = path => realpath(path).catch(() => path);
 
+// An import of a package by its name, such as "react", at the start of a line or of a statement: enough for a warning.
+// Only names, braces, commas and * can precede its from, so that no comment below an export passes for one.
+const packageImport = /(?:^|;)\s*(?:import|export)\b(?:[\w$\s{},*]*?\bfrom)?\s*(["'])(?![./]|[a-z][a-z\d+.-]*:)([^"'\n]+)\1/im;
+
 // The files that a text names by their paths, such as the module of a widget. A path means the same as in MyST, so that
 // a text can be taken there: a relative one starts at the directory of the text, and one that starts with / at the
 // folder of the website. In Blyss, such a path is also a URL of the website, that of a file in static/ or in
@@ -24,6 +28,12 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
   const widgets = new Map(); // the files in directories.widgets that are published as they are, by their paths below it
   const sources = new Map(); // the sources of widgets directly in it, by the names of their modules without .js
   const copies = new Map(); // what is published of the files elsewhere, by its path in the output
+  const warnings = new Map(); // what an author is warned of, by the file and the message
+  const warn = (file, message) => warnings.set(`${file}\n${message}`, { file, message });
+
+  const onlyThere = "Blyss makes modules for browsers only of sources in directories.widgets, outside static/";
+  const taken = (source, other, module) => new BlyssError(`Cannot build with ${shown(source)} and ${shown(other)}: ` +
+    `both would be published at /widgets/${module}.js.\nRemove or rename one of them.`);
 
   // Lists a file or directory of directories.widgets, following links, whose files are published, as a link would lead
   // nowhere on a server. What static/widgets/ holds as well would be published twice, and a link there could lead what
@@ -39,10 +49,7 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
       // The other sources are only imported by these, and a .d.ts holds nothing but types.
       if (name.includes(sep) || name.endsWith(".d.ts")) return;
       const module = basename(name, extname(name));
-      if (sources.has(module)) {
-        throw new BlyssError(`Cannot build with ${shown(sources.get(module))} and ${shown(path)}: both would be published at /widgets/${module}.js.\n` +
-          "Remove or rename one of them.");
-      }
+      if (sources.has(module)) throw taken(sources.get(module), path, module);
       sources.set(module, path);
       return;
     }
@@ -63,8 +70,10 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
     }
   }
   // As a link, it can lead to static/widgets/, whose files are published at /widgets/ already.
-  const hasWidgets = await isDirectory(widgetsDirectory) && widgetsDirectory !== join(staticDirectory, "widgets") && realWidgets !== join(realStatic, "widgets");
+  const isApart = widgetsDirectory !== join(staticDirectory, "widgets") && realWidgets !== join(realStatic, "widgets");
+  const hasWidgets = isApart && await isDirectory(widgetsDirectory);
   if (hasWidgets) await list(widgetsDirectory);
+  for (const [module, source] of sources) if (widgets.has(`${module}.js`)) throw taken(source, widgets.get(`${module}.js`), module);
 
   // static/ is copied with its links, and what is written through one would land out of the output. A file in the place
   // of a directory would stop the build once the output is gone.
@@ -80,14 +89,15 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
 
   // A server watches the directories of the website, but no other file that a widget imports, unless it learns of it.
   const imported = file => { if (!file.split(sep).includes("node_modules") && !within(widgetsDirectory, file)) onFile(file); };
-  const { outputs, warnings } = sources.size
+  const { outputs, warnings: told } = sources.size
     ? await buildWidgets(root, { directory: realWidgets, shown: `${shown(widgetsDirectory)}/` }, sources, imported) : { outputs: new Map(), warnings: [] };
+  for (const { file, message } of told) warn(file, message);
   for (const [name, { inputs }] of outputs) {
     await refuseTaken(["widgets", ...name.split(sep)]);
     const url = `/widgets/${name.split(sep).join("/")}`;
-    const taken = [...widgets.keys()].find(other => name.startsWith(other + sep) || other.startsWith(name + sep));
-    if (taken !== undefined) {
-      throw new BlyssError(`Cannot build with ${shown(widgets.get(taken))}: Blyss writes a file of its own at ${url}.\nRemove or rename it.`);
+    const other = [...widgets.keys()].find(other => name.startsWith(other + sep) || other.startsWith(name + sep) || (name === other && !name.endsWith(".css")));
+    if (other !== undefined) {
+      throw new BlyssError(`Cannot build with ${shown(widgets.get(other))}: Blyss writes a file of its own at ${url}.\nRemove or rename it.`);
     }
     // A stylesheet that a widget imports is published with what it imports itself, in place of the file.
     if (!widgets.has(name)) continue;
@@ -103,8 +113,8 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
   const isBuilt = path => within(widgetsDirectory, path) && outputs.has(relative(widgetsDirectory, path));
 
   return {
-    // What esbuild warns of, each as { file, message }.
-    warnings,
+    // What esbuild warns of, and the modules found that a browser cannot run, each as { file, message }.
+    get warnings() { return [...warnings.values()]; },
     // The URL of what a text in directory names: that of a file on the website, or a URL that starts with https://.
     // Otherwise, requirement tells what is wrong with the path.
     async find(path, directory) {
@@ -145,21 +155,25 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
       const inStatic = published(staticDirectory, realStatic);
       const inWidgets = hasWidgets ? published(widgetsDirectory, realWidgets) : undefined;
       const listed = inWidgets !== undefined && widgets.has(join(...inWidgets.split("/")));
+      if (isSource(file)) {
+        const [module] = [...sources].find(([, source]) => source === file) ?? [];
+        if (module !== undefined) return { requirement: `the path of the module that Blyss makes of ${shown(file)}: "/widgets/${module}.js"` };
+        if (inWidgets !== undefined) {
+          return { requirement: `the path of a widget: ${shown(file)} is only for the sources in ${shown(widgetsDirectory)}/ to import. Move it there` };
+        }
+        return { requirement: `the path of a module that a browser can run, which ${shown(file)} is not: ${onlyThere}` };
+      }
+      const content = await readFile(file);
+      const [, , imported] = (/\.m?js$/.test(file) && packageImport.exec(content)) || [];
+      if (imported) {
+        const module = basename(file, extname(file));
+        warn(shown(file), `It imports "${imported}", a package, which a browser cannot find by its name. ${isApart
+          ? `Make it ${shown(join(widgetsDirectory, `${module}.jsx`))}, which Blyss builds with its packages, and name /widgets/${module}.js in the text`
+          : onlyThere}.`);
+      }
       // directories.widgets can lie in static/: its files then have two URLs, of which the text names one.
       if (listed && (inStatic === undefined || name.startsWith("/widgets/"))) return { url: urlOf(`/widgets/${inWidgets}`) };
-      const needsBuild = /\.(?:jsx|tsx?)$/.test(file); // Javascript may run in a browser as it is
-      if (inWidgets !== undefined && isSource(file) && (needsBuild || inStatic === undefined)) {
-        const [module] = [...sources].find(([, source]) => source === file) ?? [];
-        return { requirement: module === undefined
-          ? `the path of a widget: ${shown(file)} is only for the sources in ${shown(widgetsDirectory)}/ to import. Move it there, or let the name of a finished module end in .mjs`
-          : `the path of the module that Blyss makes of ${shown(file)}: "/widgets/${module}.js"` };
-      }
-      if (needsBuild) {
-        return { requirement: `the path of a module that a browser can run, which ${shown(file)} is not: ` +
-          "Blyss makes one only of a source in directories.widgets, outside static/" };
-      }
       if (inStatic !== undefined) return { url: urlOf(`/${inStatic}`) };
-      const content = await readFile(file);
       const extension = extname(file);
       const stem = basename(file, extension).replace(/[^\w.-]+/g, "-");
       const names = ["components", "blyss-files", `${stem}-${createHash("sha256").update(content).digest("hex").slice(0, 10)}${extension}`];

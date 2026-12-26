@@ -25,7 +25,7 @@ Stand: 26. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 | 2.0.0 | Widgets mit `{anywidget}`, Diagramme mit `{mermaid}` und Pfade wie in Myst | [165](https://github.com/Blooniverse/Blyss/pull/165) |
 | 2.0.0 | Ein Vergleich der Begriffe, in [Terminologie](/de/books/blyss/terminologie/) | [166](https://github.com/Blooniverse/Blyss/pull/166) |
 | 2.0.0 | Ein [Sonnensystem](/de/books/demo/komponenten/sonnensystem/), das zeigt, wie weit ein Widget gehen kann | [168](https://github.com/Blooniverse/Blyss/pull/168) |
-| 2.0.0 | [Widgets in JSX und Typescript](/de/books/blyss/komponenten/widgets-mit-paketen/), mit React und anderen Paketen von npm; fertige Module, `.mjs`, werden unverändert veröffentlicht, wie in Myst | [170](https://github.com/Blooniverse/Blyss/pull/170) |
+| 2.0.0 | [Widgets in JSX und Typescript](/de/books/blyss/komponenten/widgets-mit-paketen/), mit React und anderen Paketen von npm; fertige Module, `.mjs` und `.js`, werden unverändert veröffentlicht, wie in Myst | [170](https://github.com/Blooniverse/Blyss/pull/170) |
 
 ## Was als Nächstes kommt
 
