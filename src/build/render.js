@@ -139,7 +139,7 @@ export function componentsIn(texts, file, { names, languages, unknown, former },
   const assertCurrent = (written, block) => {
     const [, name] = new RegExp(`^\\{\\{(${braced})\\}\\}$`, "u").exec(written.trim()) ?? [];
     if (name === undefined) return;
-    if (names.has(name)) {
+    if (names.get(name)?.component === name) {
       const [, fence = "```"] = /(`{3,}|~{3,})[ \t]*\{\{/.exec(block?.raw ?? "") ?? [];
       const inner = [...(block?.text ?? "").matchAll(/^[ \t]*(`{3,})/gm)].map(match => match[1].length + 1);
       const ticks = "`".repeat(Math.max(fence.length, ...inner));

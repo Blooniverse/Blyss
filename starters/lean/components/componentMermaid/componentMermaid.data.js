@@ -3,6 +3,11 @@
 // the component's script loads it from library: a URL that starts with https:// or, for a copy in static/, with /.
 // Such a copy lies below the path of a website that is hosted below one.
 export const languages = ["mermaid"];
+// The directive {mermaid} of MyST shows a diagram as well. The options of MyST that change nothing here are ignored.
+export const directives = [{
+  name: "mermaid", options: ["title", "theme", "library"],
+  ignores: ["class", "label", "name", "enumerated", "numbered", "enumerator", "number"]
+}];
 
 const themes = ["default", "neutral", "dark", "forest", "base"];
 

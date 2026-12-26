@@ -51,7 +51,7 @@ Die Befehle nehmen diese Argumente entgegen:
 - `blyss build --drafts` erstellt auch die [Entwürfe](/de/books/blyss/verfassen/seiten-und-beitraege/#entwürfe), die jeder andere Build auslässt.
 - `blyss --help` listet die Befehle auf, und `blyss --version` zeigt die Version von Blyss.
 - `blyss serve --hostbind <adresse> --port <zahl>` liefert auf einer anderen Adresse oder einem anderen Port aus.
-- `blyss serve --watch` erstellt die Website und danach bei jeder Änderung der Inhalte, Templates, Komponenten, statischen Dateien, von `blyss.config.js` oder eines Moduls, das sie oder die Datendatei einer Komponente importiert, neu und lädt die geöffneten Seiten neu. Ein gescheiterter Build zeigt seine Meldung auf der Seite. `--drafts` erstellt auch die Entwürfe, und `--poll` sieht jede halbe Sekunde nach Änderungen, statt auf eine Nachricht von ihnen zu warten; siehe [den Server in einem Container](#adresse-und-port-des-servers). Eine geänderte Konfiguration gilt ab dem nächsten gelungenen Build, auch für die Verzeichnisse, die der Server überwacht und ausliefert; nur Adresse und Port verlangen einen Neustart des Servers.
+- `blyss serve --watch` erstellt die Website und danach bei jeder Änderung der Inhalte, Templates, Komponenten, Widgets, statischen Dateien, von `blyss.config.js` oder eines Moduls, das sie oder die Datendatei einer Komponente importiert, neu und lädt die geöffneten Seiten neu. Ein gescheiterter Build zeigt seine Meldung auf der Seite. `--drafts` erstellt auch die Entwürfe, und `--poll` sieht jede halbe Sekunde nach Änderungen, statt auf eine Nachricht von ihnen zu warten; siehe [den Server in einem Container](#adresse-und-port-des-servers). Eine geänderte Konfiguration gilt ab dem nächsten gelungenen Build, auch für die Verzeichnisse, die der Server überwacht und ausliefert; nur Adresse und Port verlangen einen Neustart des Servers.
 - Jedes andere Argument beendet einen Befehl mit einer Meldung.
 
 Ohne `blyss.config.js` brechen `build` und `serve` ab und empfehlen `init`. `serve` erstellt die Website nicht: Fehlt `public/`, meldet der Server das und beantwortet jede Anfrage mit "404 Not Found". Der abhängigkeitsfreie Server beantwortet `GET`- und `HEAD`-Anfragen:
@@ -93,12 +93,13 @@ Unter Macos und Windows läuft ein Container von Docker oder Podman in einer vir
 | --- | --- |
 | `_content/<Sprache>/` | Markdown für `pages/`, `posts/`, `books/`, Komponententexte und Fragmente |
 | `components/` | Komponenten mit Vorlagen und gegebenenfalls Skripten und Stylesheets |
+| `widgets/` | Module und Stylesheets von [Widgets](/de/books/blyss/komponenten/#widgets), veröffentlicht unter `/widgets/` |
 | `templates/` | HTML-Vorlagen der Website |
 | `static/` | Unverändert kopierte Dateien, etwa Bilder, CSS und `robots.txt` |
 | `blyss.config.js` | Einstellungen der Website |
 | `public/` | Generierte Ausgabe, die der Starter aus Git ausschließt: nicht von Hand bearbeiten |
 
-Eine Website ohne `components/` oder `static/` hat keine Komponenten oder keine solchen Dateien.
+Eine Website ohne `components/`, `widgets/` oder `static/` hat keine Komponenten oder keine solchen Dateien.
 
 Blyss übergeht die Dateien, die Betriebssysteme selbst in die angezeigten Ordner schreiben: `.DS_Store` und `._<Name>` von Macos, `Thumbs.db` und `desktop.ini` von Windows. Es veröffentlicht sie nicht und erstellt die Website ihretwegen nicht neu.
 

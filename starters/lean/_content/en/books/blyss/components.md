@@ -19,6 +19,7 @@ The starter includes these components. Each doc of the [Demo Book](/en/books/dem
 | `componentMermaid` | Mermaid diagrams; see [Diagrams and code blocks](#diagrams-and-code-blocks) | [Mermaid diagrams](/en/books/demo/components/mermaid-diagrams/) |
 | `componentFlowchart` | flowcharts drawn by flowchart.js | [Flowcharts](/en/books/demo/components/flowcharts/) |
 | `componentVegaLite` | Vega-Lite charts | [Vega-Lite charts](/en/books/demo/components/vega-lite-charts/) |
+| `componentAnywidget` | widgets, small interactive programs of your own; see [Widgets](#widgets) | [Widgets](/en/books/demo/components/widgets/) |
 | `componentLiveDemo` | Markdown that visitors edit beside its result; see [Markdown in the browser](#markdown-in-the-browser) | [Live demo](/en/books/demo/components/live-demo/) |
 | `componentFlower` | an experimental flower that loses a petal at each click | [Flower](/en/books/demo/components/flower/) |
 
@@ -171,8 +172,24 @@ The function receives, among others:
 - `labels`: the labels of the language.
 - `renderDocument`: a function that returns the HTML of a Markdown text, read like that of a page, a post or a doc.
 - `refuse`: creates a setting error naming the component.
+- `urlOf`: an asynchronous function that returns the URL of the file that a setting names, as in `await urlOf("cover", cover)`. It finds the file as [widgets](#files-of-a-widget) find theirs, publishes it if need be and stops the build if it is missing.
+- `block`: whether a block in a text shows the component, and not the component as it is, which each build prepares.
 
 The data file receives block overrides in the same way as ordinary settings and text.
+
+Beside this function, a data file can export:
+
+- `code`: with `true`, the text of the component is code or data, which it gets as it is written, and no Markdown.
+- `languages`: the languages of the [code blocks](#diagrams-and-code-blocks) that the component shows.
+- `directives`: further directives that show the component, such as those of Myst. As in a plugin of Myst, each has a `name`. `arg` is the setting that the text after the name sets, `options` lists the settings that the directive can have, and `ignores` those options of Myst that change nothing, of which the build warns. Any other option stops the build; without `options`, a directive can have any setting.
+- `renderer`: see [Markdown in the browser](#markdown-in-the-browser).
+
+This is how the starter's widgets do it:
+
+```js
+export const directives = [{ name: "anywidget", arg: "module", options: ["css", "class"] }];
+export const code = true;
+```
 
 ### Markdown in the browser
 
@@ -255,7 +272,7 @@ Most browsers play these streams only with hls.js and dash.js, which a player lo
 
 The starter includes three diagram components, each for the fenced code blocks of its languages:
 
-- Mermaid: `mermaid`.
+- Mermaid: `mermaid`. The directive `{mermaid}` of Myst shows such a diagram too, and can have a `title` and a `theme`.
 - flowchart.js: `flowchart` or `flow`.
 - Vega-Lite: `vega-lite`.
 
@@ -285,3 +302,66 @@ By default the libraries come from Jsdelivr, exposing the visitor's IP address t
 | `libraryDash` of the players | npm `dashjs@5.3.0`: `dist/modern/esm/dash.mediaplayer.min.js` | `/assets/dash/dash.mediaplayer.min.js` |
 
 `npm pack mermaid@12.3.0` downloads an archive without installing it: unpack it, and copy the chunks of Mermaid with the same relative path. Keep the paired Vega/Vega-Lite and Raphaël/flowchart.js versions compatible when updating. Library URLs must start with `https://` or `/`. On a website below a path, the components put that path before a URL that starts with `/`.
+
+## Widgets
+
+A *widget* is a module of Javascript that fills its place on a page with something of its own, such as a form, a game or a calculator. It follows the [specification of anywidget](https://anywidget.dev/en/afm/), as widgets in [Myst](https://mystmd.org/guide/widgets), in Jupyter Book 2 and in Jupyter notebooks do, so that one module can serve them all. The directive `{anywidget}` of Myst shows it:
+
+````markdown
+```{anywidget} /widgets/counter.mjs
+:css: /widgets/counter.css
+
+{ "label": "Guests", "value": 3 }
+```
+````
+
+- The text after the name is the path of the module.
+- `css` is the path of a stylesheet, and `class` names classes for the element that holds the widget.
+- The text is the data of the widget, an object in JSON. Without it, the widget starts without data.
+
+The browser loads the module when the widget comes near the window. If the widget cannot be shown, a message tells why, and without Javascript, a text takes its place: both are in `_content/<language>/components/componentAnywidget.md`. As with other components, a widget cannot stand in a card with a URL.
+
+### Write a widget
+
+This is the whole of `widgets/counter.mjs`:
+
+```js
+export default {
+  render({ model, el, signal }) {
+    const button = document.createElement("button");
+    const show = () => { button.textContent = `${model.get("label")}: ${model.get("value")}`; };
+    button.addEventListener("click", () => model.set("value", model.get("value") + 1), { signal });
+    model.on("change:value", show);
+    show();
+    el.append(button);
+  }
+};
+```
+
+- `model` holds the data: `get` reads a value, `set` changes it, and `on` and `off` start and stop listening to its changes, as in `change:value`. A page keeps no change: it starts with the data of its text each time it loads. `save_changes` and `send`, which reach Python in a notebook, do nothing here.
+- `el` is the element to fill. It stands in a *shadow root*: the styles of the widget do not reach the page, and those of the page do not reach the widget, except for its font and its colours.
+- `signal` tells that the widget has gone from the page, for what is to be cleaned up. Myst does not give it yet.
+- Beside `render`, a module can export `initialize`, which runs before it, or a function that returns both.
+
+A module is finished Javascript: Blyss publishes it as it is, and a browser cannot find the packages of npm by their names. A widget that uses some needs a bundler, such as [esbuild](https://esbuild.github.io/), which makes one file of all.
+
+### Files of a widget
+
+Paths mean the same as in Myst:
+
+| Path | File |
+| --- | --- |
+| `/widgets/counter.mjs` | in the folder of the website: here in `widgets/`, which is published at `/widgets/` |
+| `./counter.mjs` or `counter.mjs` | beside the Markdown file |
+| `https://example.org/counter.mjs` | on another website |
+
+- Beyond Myst, a path that starts with `/` also finds a file in `static/`, as every link of Blyss does.
+- Keep a widget of several files in `widgets/`. A file elsewhere, such as one beside the text, is published alone and under a name of its own, so it cannot load the files beside it.
+- `directories.widgets` in `blyss.config.js` names another directory than `widgets/`. In it, a name that starts with `.` or `_` is not published.
+- In `blyss.config.js`, a relative path starts at the folder of the website.
+- A missing file stops the build, and so does a file that both `widgets/` and `static/widgets/` hold.
+
+Blyss differs from Myst in two points:
+
+- **Data**: Myst also reads JSON5, such as data with comments. Blyss would need a further dependency for it, so any other text than JSON stops the build. Plain JSON works in both.
+- **Other websites**: Myst copies a module from another website when it builds. With Blyss, the browser of a visitor loads it from there, which tells that website the visitor's IP address, and that website has to allow it. A copy in `widgets/` avoids both.

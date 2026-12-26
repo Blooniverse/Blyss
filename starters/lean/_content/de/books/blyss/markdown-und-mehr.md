@@ -68,11 +68,19 @@ Die Fußnoten von Github, ein Name in eckigen Klammern nach einem Zirkumflex, ge
 
 [Myst](https://mystmd.org/), kurz für Markedly Structured Text, bringt die Struktur wissenschaftlichen Schreibens nach Markdown. Es hat sie von reStructuredText und Sphinx übernommen, den Werkzeugen der Python-Dokumentation. Blyss liest drei seiner Ideen:
 
-- **Direktiven**: ein umzäunter Block, der eine Direktive in einfachen geschweiften Klammern nennt, mit Optionen unter dem öffnenden Zaun. Blyss kennt die Hinweisboxen, etwa `{note}` und `{warning}`, sowie `{image}`, `{figure}`, `{math}`, `{grid}` und `{card}`. Ein Zaun aus Doppelpunkten enthält Markdown, das andere Werkzeuge als Text zeigen.
+- **Direktiven**: ein umzäunter Block, der eine Direktive in einfachen geschweiften Klammern nennt, mit Optionen unter dem öffnenden Zaun. Blyss kennt die Hinweisboxen, etwa `{note}` und `{warning}`, sowie `{image}`, `{figure}`, `{math}`, `{grid}` und `{card}`; die Komponenten des Starters ergänzen `{mermaid}` und [`{anywidget}`](/de/books/blyss/komponenten/#widgets). Ein Zaun aus Doppelpunkten enthält Markdown, das andere Werkzeuge als Text zeigen.
 - **Rollen**: ein Wort in geschweiften Klammern vor einem Code-Abschnitt, etwa `{math}`, `{ref}`, `{eq}` und `{numref}`.
 - **Labels und Referenzen**: Eine Zeile `(label)=` über einem Block, oder die Option `label`, benennt ein Element. Ein Link ohne Text zu diesem Label, etwa `[](#fig-rings)`, zeigt seine Nummer oder seinen Namen.
 
 Jeder andere Name in geschweiften Klammern bleibt, was er in Markdown ist, sodass ein Myst-Text mit Direktiven, die Blyss nicht kennt, trotzdem gebaut wird.
+
+Umgekehrt können Myst und [Jupyter Book 2](https://jupyterbook.org/), das darauf aufbaut, das Markdown einer Website von Blyss lesen, die dann eine `myst.yml` neben `blyss.config.js` braucht. Myst sucht eine Datei wie `/assets/img/hafen.jpg` im Ordner der Website, während Blyss sie in `static/` ablegt. Mit einem Link dort finden beide sie, unter Linux und Macos:
+
+```bash
+ln -s static/assets assets
+```
+
+Komponenten der Website und `{recentPosts}` brauchen in Myst gleichnamige Plugins.
 
 #### Mit myst-parser lesen
 

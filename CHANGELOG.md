@@ -124,6 +124,19 @@
   where the build stops. Settings can also stand as lines of
   `:key: value`, and `{recentPosts}` works in fragments, the hero and the
   overlay too.
+- **Widgets**: the Myst directive `{anywidget}` shows an interactive module
+  of Javascript that follows the specification of anywidget, with a
+  stylesheet and data in JSON, as in
+  `` ```{anywidget} /widgets/recipe.mjs ``. Paths mean the same as in Myst,
+  and `widgets/`, which `directories.widgets` can rename, is published at
+  `/widgets/`. To use it in a website, copy
+  `components/componentAnywidget/` and its text in each language from the
+  starter.
+- **Directives of components**: the data file of a component can name
+  further directives that show it, with `export const directives`, and tell
+  with `export const code = true` that its text is no Markdown; it can find
+  a file of the website with `urlOf`. The starter's `componentMermaid`
+  shows the Myst directive `{mermaid}` in this way.
 - **Components in fragments**: a fragment, such as `footer.md`, shows
   components as a page does, and a line `<!--` and the next line that ends
   in `-->` hide what stands between them, as in `hero.md`.

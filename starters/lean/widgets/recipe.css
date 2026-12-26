@@ -1,0 +1,4 @@
+/* The styles of the widget in recipe.mjs, which reach nothing else on the page. */
+.title { margin: 0 0 .4em; font-weight: 700; }
+input { width: 4em; padding: .2em .4em; border: 1px solid; border-radius: .3em; font: inherit; color: inherit; background: none; }
+ul { margin: .6em 0 0; padding-left: 1.2em; }
