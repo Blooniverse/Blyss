@@ -4576,6 +4576,13 @@ describe("co-authoring with agents", () => {
         await until(() => written().includes('Could not resolve "@/later"'), () => `the failure without the file of a short name, which wrote: ${written()}`);
         await writeFile(join(directory, "later.ts"), "export const count: number = 10;\n");
         await until(shows(base, 10), () => `the file of a short name, which wrote: ${written()}`);
+        // The stylesheet names an image that is missing, together with its directory.
+        await writeFile(join(directory, "look.css"), "b { background: url(img/dot.svg?v=1); }\n");
+        await writeFile(source, 'import "../lib/look.css";\nexport default { render: (): string => `count ${11}` };\n');
+        await until(() => written().includes('Could not resolve "img/dot.svg?v=1"'), () => `the failure without the image, which wrote: ${written()}`);
+        await mkdir(join(directory, "img"));
+        await writeFile(join(directory, "img", "dot.svg"), '<svg xmlns="http://www.w3.org/2000/svg"/>\n');
+        await until(shows(base, 11), () => `the image, which wrote: ${written()}`);
         // Once npm has installed a package, it writes package.json.
         await writeFile(source, 'import { count } from "counted";\nexport default { render: (): string => `count ${count}` };\n');
         await until(() => written().includes("npm install counted"), () => `the failure without the package, which wrote: ${written()}`);
@@ -4588,6 +4595,39 @@ describe("co-authoring with agents", () => {
       for (const file of [source, configuration]) await rm(file, { force: true });
       for (const path of [directory, installed]) await rm(path, { recursive: true, force: true });
       await writeFile(join(site, "package.json"), manifest);
+    }
+  });
+
+  test("blyss serve --watch builds the widgets once npm has installed esbuild, also by polling", async () => {
+    const source = join(site, "widgets", "late.ts");
+    const installed = join(site, "node_modules", ".package-lock.json");
+    // Node.js finds esbuild only once npm has written its file, as in a website that had not installed it.
+    const hide = `import { existsSync } from "node:fs";
+import { registerHooks } from "node:module";
+registerHooks({ resolve(specifier, context, next) {
+  if (specifier === "esbuild" && !existsSync(${JSON.stringify(installed)})) {
+    throw Object.assign(new Error("Cannot find package 'esbuild' imported from " + context.parentURL), { code: "ERR_MODULE_NOT_FOUND" });
+  }
+  return next(specifier, context);
+} });`;
+    const NODE_OPTIONS = `--import=data:text/javascript,${encodeURIComponent(hide)}`;
+    for (const env of [{ NODE_OPTIONS }, { NODE_OPTIONS, BLYSS_POLL: "1" }]) {
+      try {
+        await whileWatching(site, async (base, written) => {
+          await writeFile(source, "export default { render: (): string => `late` };\n");
+          await until(() => written().includes("npm install --save-exact esbuild@"), () => `the failure without esbuild, which wrote: ${written()}`);
+          await mkdir(join(site, "node_modules"), { recursive: true });
+          await writeFile(installed, "{}\n");
+          await until(async () => (await fetch(`${base}/widgets/late.js`)).ok, () => `the widget, which wrote: ${written()}`);
+          // The build of the start and this one: neither causes a further one.
+          const builds = () => written().split("Rebuilt:").length - 1;
+          await until(() => builds() === 2, () => `the end of the build, which wrote: ${written()}`);
+          await new Promise(resolve => setTimeout(resolve, 1500));
+          assert.equal(builds(), 2, written());
+        }, env);
+      } finally {
+        for (const file of [source, installed]) await rm(file, { force: true });
+      }
     }
   });
 

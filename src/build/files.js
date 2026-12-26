@@ -111,6 +111,8 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
       `/${place.join("/")}${inCase(join(...place), relative(staticDirectory, path))}.\nRemove or rename it.`);
   }
 
+  // What the sources lack, such as esbuild or a package, is there once npm has written these.
+  if (sources.size) for (const file of ["package.json", join("node_modules", ".package-lock.json")]) onFile(join(root, file));
   // A server watches the directories of the website, but no other file that a widget imports, unless it learns of it.
   const imported = file => { if (!file.split(sep).includes("node_modules") && !within(widgetsDirectory, file)) onFile(file); };
   const { outputs, warnings: told } = sources.size

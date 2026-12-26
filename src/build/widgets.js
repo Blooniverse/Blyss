@@ -149,7 +149,11 @@ export async function buildWidgets(root, { directory, shown }, sources, onFile) 
     const errors = error.errors.map(problem => {
       const file = problem.location ? fileOf(problem.location) : shown;
       const [, missing] = /^Could not resolve "([^"]+)"/.exec(problem.text) ?? [];
-      for (const path of !missing || !problem.location ? [] : missing.startsWith(".") ? [resolve(root, dirname(file), missing)] : configured.pathsOf(missing)) {
+      // In a stylesheet, a path need not start with a dot, and can end in a query.
+      const inStylesheet = /\.css$/.test(file);
+      const beside = missing && resolve(root, dirname(file), inStylesheet ? missing.replace(/[?#].*$/, "") : missing);
+      const paths = !missing || !problem.location ? [] : missing.startsWith(".") ? [beside] : [...(inStylesheet ? [beside] : []), ...configured.pathsOf(missing)];
+      for (const path of paths) {
         for (const stem of new Set([path, path.replace(/\.jsx?$/, ""), join(path, "index")])) {
           for (const extension of ["", ".tsx", ".ts", ".jsx", ".js", ".css", ".json"]) onFile(stem + extension);
         }

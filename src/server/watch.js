@@ -310,9 +310,10 @@ export function rebuildOnChange(projectDir, served, configFile, { drafts = false
 
   // The modules that are watched, each with its version as the last build has read it: the file of the
   // configuration and those that a build has told, but none in the output directory, nor that directory itself, and
-  // none in node_modules of the website. Every build deletes the output directory and writes it anew, so that each
-  // build would cause the next.
-  const watchable = file => !within(output, file) && !relative(projectDir, file).split(sep).includes("node_modules");
+  // none in node_modules of the website but the file that npm writes there once it has installed something. Every build
+  // deletes the output directory and writes it anew, so that each build would cause the next.
+  const installed = resolve(projectDir, "node_modules", ".package-lock.json");
+  const watchable = file => !within(output, file) && (file === installed || !relative(projectDir, file).split(sep).includes("node_modules"));
   const modulesOf = told => new Map([[configuration, versionOf(configuration)], ...told.filter(([file]) => watchable(file))]);
   let files = modulesOf([]);
   // True for a module that is no longer what the last build has read.
