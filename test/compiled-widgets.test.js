@@ -122,6 +122,16 @@ describe("the sources of widgets", () => {
         "Put an image or another file that a widget shows into static/, and name it by its URL.\n"],
       [{ "widgets/one.ts": "export default {};\n" }, `Cannot build with ${one} and ${join("widgets", "one.ts")}: both would be published at /widgets/one.js.\nRemove or rename one of them.\n`],
       [{ "widgets/one.js": "// finished\n" }, `Cannot build with ${one} and ${join("widgets", "one.js")}: both would be published at /widgets/one.js.\nRemove or rename one of them.\n`],
+      // Names that differ only in case are one file on macOS and Windows.
+      ...["ONE.js", "one.JS", "One.ts"].map(other => [{ [`widgets/${other}`]: "export default {};\n" },
+        new RegExp(`^Cannot build with (?:${[[one, join("widgets", other)], [join("widgets", other), one]].map(pair => pair.map(RegExp.escape).join(" and ")).join("|")}): ` +
+          "both would be published at /widgets/one\\.js, as macOS and Windows ignore the case of a name\\.\\nRemove or rename one of them\\.\\n$", "i")]),
+      [{ "widgets/TWO.css": "i { color: red; }\n", "widgets/two.ts": 'import "./parts/base.css";\nexport default {};\n' },
+        `Cannot build with ${join("widgets", "TWO.css")}: a widget imports a stylesheet, which would be published at /widgets/two.css as well, ` +
+          "as macOS and Windows ignore the case of a name.\nRename the file.\n"],
+      [{ "widgets/Two.css": "i { color: red; }\n", "widgets/two.ts": 'import "./Two.css";\nexport default {};\n' },
+        `Cannot build with ${join("widgets", "Two.css")}: a widget imports a stylesheet, which would be published at /widgets/two.css as well, ` +
+          "as macOS and Windows ignore the case of a name.\nRename the file.\n"],
       [{ "static/widgets/one.js": "// taken\n" }, `Cannot build with ${join("static", "widgets", "one.js")}: Blyss writes files of its own at /widgets/one.js.\nRemove or rename it.\n`],
       [{ "widgets/two.css": "i { color: red; }\n", "widgets/two.ts": 'import "./parts/base.css";\nexport default {};\n' },
         `Cannot build with ${join("widgets", "two.css")}: a widget imports a stylesheet, which would be published at /widgets/two.css as well.\nRename the file.\n`],

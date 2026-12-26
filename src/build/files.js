@@ -8,6 +8,9 @@ import { buildWidgets, isSource } from "./widgets.js";
 const isFile = path => stat(path).then(info => info.isFile(), () => false);
 const isDirectory = path => stat(path).then(info => info.isDirectory(), () => false);
 const realOf = path => realpath(path).catch(() => path);
+// macOS and Windows take names that differ only in case for one file. Such a website is refused everywhere, rather than
+// built on Linux and broken there.
+const folded = name => name.toLowerCase();
 
 // The first package that a module imports by its name, such as "react". Only the imports at its start count, with the
 // comments among them: the search ends at any other statement, so that no text or comment further on passes for an import.
@@ -35,8 +38,11 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
   const warn = (file, message) => warnings.set(`${file}\n${message}`, { file, message });
 
   const onlyThere = "Blyss makes modules for browsers only of sources in directories.widgets, outside static/";
-  const taken = (source, other, module) => new BlyssError(`Cannot build with ${shown(source)} and ${shown(other)}: ` +
-    `both would be published at /widgets/${module}.js.\nRemove or rename one of them.`);
+  const moduleOf = path => basename(path, extname(path));
+  const publishedAs = path => (isSource(path) ? `${moduleOf(path)}.js` : basename(path));
+  const inCase = (name, other) => (name === other ? "" : ", as macOS and Windows ignore the case of a name");
+  const taken = (source, other) => new BlyssError(`Cannot build with ${shown(source)} and ${shown(other)}: both would be published at ` +
+    `/widgets/${publishedAs(source)}${inCase(publishedAs(source), publishedAs(other))}.\nRemove or rename one of them.`);
 
   // Lists a file or directory of directories.widgets, following links, whose files are published, as a link would lead
   // nowhere on a server. What static/widgets/ holds as well would be published twice, and a link there could lead what
@@ -51,8 +57,9 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
     if (!info.isDirectory() && isSource(name)) {
       // The other sources are only imported by these, and a .d.ts holds nothing but types.
       if (name.includes(sep) || name.endsWith(".d.ts")) return;
-      const module = basename(name, extname(name));
-      if (sources.has(module)) throw taken(sources.get(module), path, module);
+      const module = moduleOf(name);
+      const other = [...sources.keys()].find(other => folded(other) === folded(module));
+      if (other !== undefined) throw taken(sources.get(other), path);
       sources.set(module, path);
       return;
     }
@@ -76,7 +83,10 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
   const isApart = widgetsDirectory !== join(staticDirectory, "widgets") && realWidgets !== join(realStatic, "widgets");
   const hasWidgets = isApart && await isDirectory(widgetsDirectory);
   if (hasWidgets) await list(widgetsDirectory);
-  for (const [module, source] of sources) if (widgets.has(`${module}.js`)) throw taken(source, widgets.get(`${module}.js`), module);
+  for (const [module, source] of sources) {
+    const other = [...widgets.keys()].find(other => folded(other) === folded(`${module}.js`));
+    if (other !== undefined) throw taken(source, widgets.get(other));
+  }
 
   // static/ is copied with its links, and what is written through one would land out of the output. A file in the place
   // of a directory would stop the build once the output is gone.
@@ -98,16 +108,20 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
   for (const [name, { inputs }] of outputs) {
     await refuseTaken(["widgets", ...name.split(sep)]);
     const url = `/widgets/${name.split(sep).join("/")}`;
-    const other = [...widgets.keys()].find(other => name.startsWith(other + sep) || other.startsWith(name + sep) || (name === other && !name.endsWith(".css")));
-    if (other !== undefined) {
-      throw new BlyssError(`Cannot build with ${shown(widgets.get(other))}: Blyss writes a file of its own at ${url}.\nRemove or rename it.`);
+    const place = folded(name);
+    const alike = [...widgets.keys()].filter(other => folded(other) === place);
+    const inTheWay = [...widgets.keys()].find(other => place.startsWith(folded(other + sep)) || folded(other).startsWith(place + sep)) ??
+      (name.endsWith(".css") ? undefined : alike[0]);
+    if (inTheWay !== undefined) {
+      throw new BlyssError(`Cannot build with ${shown(widgets.get(inTheWay))}: Blyss writes a file of its own at ${url}.\nRemove or rename it.`);
     }
-    // A stylesheet that a widget imports is published with what it imports itself, in place of the file.
-    if (!widgets.has(name)) continue;
-    const real = await realOf(widgets.get(name));
-    if (!(await Promise.all(inputs.map(realOf))).includes(real)) {
-      throw new BlyssError(`Cannot build with ${shown(widgets.get(name))}: a widget imports a stylesheet, which would be published at ` +
-        `${url} as well.\nRename the file.`);
+    // A stylesheet that a widget imports is published with what it imports itself, in place of the file. If their names
+    // differ in case, macOS and Windows would keep that of the file, which a text does not name.
+    const reals = await Promise.all(inputs.map(realOf));
+    for (const other of alike) {
+      if (other === name && reals.includes(await realOf(widgets.get(other)))) continue;
+      throw new BlyssError(`Cannot build with ${shown(widgets.get(other))}: a widget imports a stylesheet, which would be published at ` +
+        `${url} as well${inCase(name, other)}.\nRename the file.`);
     }
     widgets.delete(name);
   }
