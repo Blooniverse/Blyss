@@ -9,12 +9,13 @@ Some subjects need more than a page: a user guide, a handbook, a course in chapt
 
 ## See it
 
-You are reading one. This website has two books side by side:
+You are reading one. This website has three books side by side:
 
 - The [Documentation](/en/books/blyss/), for those who build and configure a website.
 - This [Demo Book](/en/books/demo/), a tour for authors and readers.
+- [The Myst Compass](/en/books/myst/), on the language that Blyss shares with Myst and Jupyter Book.
 
-The "Books" menu in the top bar lists them both. Each has its own start page, its own navigation, its own links to the previous and the next doc, which never stray into the other book, and its own feed for feed readers: this one is [`/en/books/demo/feed.xml`](/en/books/demo/feed.xml).
+The "Books" menu in the top bar lists them all. Each has its own start page, its own navigation, its own links to the previous and the next doc, which never stray into another book, and its own feed for feed readers: this one is [`/en/books/demo/feed.xml`](/en/books/demo/feed.xml).
 
 ## The code
 

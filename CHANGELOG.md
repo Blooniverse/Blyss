@@ -159,7 +159,9 @@
   a chapter of its own, and the menu of the books takes the new label
   `books`. Its new first chapter, "Terminology", sums up the terms of Blyss
   and compares them with those of Myst, Drupal, Wordpress and Astro, such
-  as plugin, module, widget and island.
+  as plugin, module, widget and island. A third book, The Myst Compass,
+  tells why Blyss follows Myst, what it reads of it, what is planned, and
+  how to take texts to Myst and Jupyter Book and back.
 - **Starter look**: Fira Sans Condensed and Fira Mono, a favicon, a flat
   footer behind the bar of the overlay, a brush stroke behind headings,
   quieter underlines of links, centred code blocks in centred text and

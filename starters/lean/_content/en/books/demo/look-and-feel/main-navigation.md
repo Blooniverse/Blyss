@@ -20,7 +20,7 @@ The top bar with the menu of the books open.
 ```
 
 - **Home**, **Posts**, **Tags** and **About** each link a page of this website in English; switch to German, and they lead to the German pages.
-- **Books** is a menu, since this website has two books: the Documentation and this Demo Book. It is in bold while you read a doc of either. A click elsewhere or Escape closes it.
+- **Books** is a menu, since this website has several books, such as the Documentation and this Demo Book. It is in bold while you read a doc of any of them. A click elsewhere or Escape closes it.
 - **The Github mark** is a link to another website, shown as an icon. Screen readers read its label, "Blyss on Github".
 
 ## The code

@@ -15,6 +15,7 @@ The terms of the website in each of its languages. Add a column for each further
 | brief | Briefing | A task for an agent in `_authoring/briefs/` |
 | tag | Schlagwort | A `tags` entry of a post |
 | directive | Direktive | A block that names its kind in braces, such as `{figure}`, `{card}` or `{contribution}` |
+| role | Rolle | A word in braces before a code span, such as `{ref}` |
 | callout | Hinweisbox | `{note}`, `{tip}` and the other kinds |
 | figure | Abbildung | `{figure}` |
 | formula | Formel | LaTeX in `$…$` or `$$…$$` |

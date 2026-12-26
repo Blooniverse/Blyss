@@ -20,7 +20,7 @@ Die Kopfleiste mit geöffnetem Menü der Bücher.
 ```
 
 - **Startseite**, **Beiträge**, **Schlagwörter** und **Über uns** verlinken je eine deutsche Seite dieser Website; wechseln Sie zu Englisch, führen sie zu den englischen.
-- **Bücher** ist ein Menü, weil diese Website zwei Bücher hat: die Dokumentation und dieses Demo-Buch. Solange Sie ein Dokument eines der beiden lesen, ist es fett. Ein Klick daneben oder Escape schließt es.
+- **Bücher** ist ein Menü, weil diese Website mehrere Bücher hat, etwa die Dokumentation und dieses Demo-Buch. Solange Sie ein Dokument in einem davon lesen, ist es fett. Ein Klick daneben oder Escape schließt es.
 - **Das Github-Zeichen** ist ein Link zu einer anderen Website, als Symbol dargestellt. Screenreader lesen sein Label vor: "Blyss auf Github".
 
 ## Der Code

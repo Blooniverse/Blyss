@@ -72,7 +72,7 @@ The footnotes of Github, a name in square brackets after a caret, go back to [PH
 - **Roles**: a word in braces before a code span, such as `{math}`, `{ref}`, `{eq}` and `{numref}`.
 - **Labels and references**: a line `(label)=` above a block, or the option `label`, names an element. A link without a text to that label, such as `[](#fig-rings)`, shows its number or its name.
 
-Any other name in braces stays what it is in Markdown, so a Myst text with directives that Blyss does not know still builds.
+Any other name in braces stays what it is in Markdown, so a Myst text with directives that Blyss does not know still builds. [The Myst Compass](/en/books/myst/) lists what Blyss reads of Myst and what is planned, and tells why it follows Myst.
 
 The other way round, Myst and [Jupyter Book 2](https://jupyterbook.org/), which builds on it, can read the Markdown of a website of Blyss, which then needs a `myst.yml` beside `blyss.config.js`. Myst looks for a file such as `/assets/img/harbour.jpg` in the folder of the website, while Blyss keeps it in `static/`. A link there makes both find it, on Linux and Macos:
 

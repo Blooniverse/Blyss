@@ -9,12 +9,13 @@ Manche Themen brauchen mehr als eine Seite: ein Handbuch, eine Anleitung, einen 
 
 ## So sieht es aus
 
-Sie lesen gerade eines. Diese Website hat zwei Bücher nebeneinander:
+Sie lesen gerade eines. Diese Website hat drei Bücher nebeneinander:
 
 - Die [Dokumentation](/de/books/blyss/), für alle, die eine Website aufbauen und einstellen.
 - Dieses [Demo-Buch](/de/books/demo/), ein Rundgang für Autorinnen, Autoren und Lesende.
+- [Der Myst-Kompass](/de/books/myst/), über die Sprache, die Blyss mit Myst und Jupyter Book teilt.
 
-Das Menü "Bücher" in der oberen Leiste führt beide. Jedes hat seine eigene Startseite, seine eigene Navigation, seine eigenen Links zum vorigen und zum nächsten Dokument, die nie ins andere Buch abschweifen, und seinen eigenen Feed für Feedreader: Der dieses Buchs ist [`/de/books/demo/feed.xml`](/de/books/demo/feed.xml).
+Das Menü "Bücher" in der oberen Leiste führt alle. Jedes hat seine eigene Startseite, seine eigene Navigation, seine eigenen Links zum vorigen und zum nächsten Dokument, die nie in ein anderes Buch abschweifen, und seinen eigenen Feed für Feedreader: Der dieses Buchs ist [`/de/books/demo/feed.xml`](/de/books/demo/feed.xml).
 
 ## Der Code
 

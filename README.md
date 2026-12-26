@@ -175,6 +175,7 @@ npm run start   # preview public/ locally at http://localhost:3000 - via `blyss 
 
 ## Documentation
 
+- [The Myst Compass](starters/lean/_content/en/books/myst/index.md) ([Deutsch](starters/lean/_content/de/books/myst/index.md)): why and how Blyss follows Myst & Jupyter Book, with roadmap & tables.
 - [Documentation book](starters/lean/_content/en/books/blyss/index.md) ([Deutsch](starters/lean/_content/de/books/blyss/index.md)): setup, authoring & deployment.
 > [!TIP]
 > In a built starter, visit `/en/books/blyss/` or `/de/books/blyss/`.
