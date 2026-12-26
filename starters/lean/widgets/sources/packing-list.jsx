@@ -32,7 +32,7 @@ SOFTWARE.
 // - packed and done: how many are packed, with {count} and {total}, and what stands there once all are;
 // - add and button: the texts of the field for a further thing and of its button;
 // - remove: what a screen reader calls the button that removes a thing, with {item}.
-// Each can be left out: signs and numbers then take the place of the texts.
+// Each can be left out: signs and numbers then take the place of the texts, and the title names the field.
 import { render } from "preact";
 import { useRef, useState } from "preact/hooks";
 
@@ -66,7 +66,7 @@ function PackingList({ title, items = [], packed = "{count} / {total}", done = p
       </li>)}
     </ul>
     <form onSubmit={addThing}>
-      <label>{add} <input ref={field} maxLength={60} autocomplete="off" /></label>
+      <label>{add} <input ref={field} aria-label={add ? undefined : title ?? "+"} maxLength={60} autocomplete="off" /></label>
       <button>{button}</button>
     </form>
     <progress value={count} max={total || 1} aria-hidden="true" />
