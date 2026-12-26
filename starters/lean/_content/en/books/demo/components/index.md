@@ -30,4 +30,5 @@ heightOverall: 5rem
 9. [Live demo](/en/books/demo/components/live-demo/): visitors edit Markdown and watch the result change as they type.
 10. [Flower](/en/books/demo/components/flower/): an experimental, playful component that loses a petal at each click.
 11. [Widgets](/en/books/demo/components/widgets/): small interactive programs of your own, such as a recipe that scales with your guests.
-12. [One component, many faces](/en/books/demo/components/one-component-many-faces/): the same component twice on one page, and in the hero and the overlay.
+12. [A solar system to explore](/en/books/demo/components/solar-system/): a large widget, with the planets in three dimensions on any date.
+13. [One component, many faces](/en/books/demo/components/one-component-many-faces/): the same component twice on one page, and in the hero and the overlay.
