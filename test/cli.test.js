@@ -4527,6 +4527,9 @@ describe("co-authoring with agents", () => {
     const source = join(site, "widgets", "counted.ts");
     const directory = join(site, "lib");
     const file = join(directory, "count.ts");
+    const configuration = join(site, "tsconfig.json");
+    const installed = join(site, "node_modules", "counted");
+    const manifest = await readFile(join(site, "package.json"), "utf8");
     await mkdir(directory);
     await writeFile(source, 'import { count } from "../lib/count";\nexport default { render: (): string => `count ${count}` };\n');
     await writeFile(file, "export const count: number = 1;\n");
@@ -4555,10 +4558,29 @@ describe("co-authoring with agents", () => {
         await mkdir(join(directory, "count"));
         await writeFile(join(directory, "count", "index.ts"), "export const count: number = 6;\n");
         await until(shows(base, 6), () => `the directory, which wrote: ${written()}`);
+        // esbuild reads the configurations of Typescript by itself, also what one of them extends.
+        const paths = path => JSON.stringify({ compilerOptions: { paths: { "@/*": [path] } } });
+        await writeFile(join(directory, "seven.ts"), "export const count: number = 7;\n");
+        await writeFile(join(directory, "eight.ts"), "export const count: number = 8;\n");
+        await writeFile(source, 'import { count } from "@/count";\nexport default { render: (): string => `count ${count}` };\n');
+        await until(() => written().includes('Could not resolve "@/count"'), () => `the failure without a configuration, which wrote: ${written()}`);
+        await writeFile(join(directory, "base.json"), paths("./seven.ts"));
+        await writeFile(configuration, '{ "extends": "./lib/base" }');
+        await until(shows(base, 7), () => `the configuration, which wrote: ${written()}`);
+        await writeFile(join(directory, "base.json"), paths("./eight.ts"));
+        await until(shows(base, 8), () => `the change of what it extends, which wrote: ${written()}`);
+        // Once npm has installed a package, it writes package.json.
+        await writeFile(source, 'import { count } from "counted";\nexport default { render: (): string => `count ${count}` };\n');
+        await until(() => written().includes("npm install counted"), () => `the failure without the package, which wrote: ${written()}`);
+        await mkdir(installed, { recursive: true });
+        await writeFile(join(installed, "index.js"), "export const count = 9;\n");
+        await writeFile(join(site, "package.json"), `${manifest}\n`);
+        await until(shows(base, 9), () => `the package, which wrote: ${written()}`);
       });
     } finally {
-      await rm(source, { force: true });
-      await rm(directory, { recursive: true, force: true });
+      for (const file of [source, configuration]) await rm(file, { force: true });
+      for (const path of [directory, installed]) await rm(path, { recursive: true, force: true });
+      await writeFile(join(site, "package.json"), manifest);
     }
   });
 

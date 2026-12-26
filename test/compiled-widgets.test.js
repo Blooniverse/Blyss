@@ -194,14 +194,19 @@ registerHooks({ resolve(specifier, context, next) {
     const warning = (file, name) => ({ file, message: `It imports "${name}", a package, which a browser cannot find by its name. ` +
       `Make it ${join("widgets", "packaged.jsx")}, which Blyss builds with its packages, and name /widgets/packaged.js in the text.` });
     await show("/widgets/packaged.js", "./packaged.mjs", "/widgets/packaged.js");
-    await put({ "widgets/packaged.js": packaged("tiny"), "_content/en/pages/packaged.mjs": 'export const a = 1;import"@scope/tiny/part.js";export default {};\n' });
+    await put({ "widgets/packaged.js": packaged("tiny"), "_content/en/pages/packaged.mjs": '/* A library */"use client";export{a}from"./a.js";import"@scope/tiny/part.js";export default {};\n' });
     assert.deepEqual(warned(), [warning(join("widgets", "packaged.js"), "tiny"), warning(join("_content", "en", "pages", "packaged.mjs"), "@scope/tiny/part.js")]);
+    await put({ "widgets/packaged.js": `// A widget\n${packaged("tiny")}`.replaceAll("\n", "\r\n"), "_content/en/pages/packaged.mjs": "export default {};\n" });
+    assert.deepEqual(warned(), [warning(join("widgets", "packaged.js"), "tiny")]);
     // What a browser finds, and what is no import.
     await put({ "widgets/packaged.js": packaged("https://example.org/tiny.js"), "_content/en/pages/packaged.mjs":
       'import "/assets/js/a.js";\nexport * from "../b.js";\n// import "tiny";\nexport const from = "tiny";\nexport default { render: () => "import x from" + "tiny" };\n' });
     assert.deepEqual(warned(), []);
     await put({ "widgets/packaged.js": 'export default {\n  // The value comes from "value" in the text.\n  render() {}\n};\n', "_content/en/pages/packaged.mjs":
       'export class Clock {\n  // Adapted from "clock" of the old website\n}\nexport const speed = 3 // taken from "Physics for all"\nexport default {};\n' });
+    assert.deepEqual(warned(), []);
+    await put({ "widgets/packaged.js": '/*\nimport { useState } from "react";\n*/\nimport {\n  a // from "tiny"\n} from "./parts/text.js";\nexport default {};\n',
+      "_content/en/pages/packaged.mjs": 'const sample = `\nimport { html } from "lit";\n`;\nexport default { sample };\n' });
     assert.deepEqual(warned(), []);
     // The text stays as it is once the file is a source.
     await show("/widgets/packaged.js");

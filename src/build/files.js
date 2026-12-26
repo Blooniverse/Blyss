@@ -9,9 +9,11 @@ const isFile = path => stat(path).then(info => info.isFile(), () => false);
 const isDirectory = path => stat(path).then(info => info.isDirectory(), () => false);
 const realOf = path => realpath(path).catch(() => path);
 
-// An import of a package by its name, such as "react", at the start of a line or of a statement: enough for a warning.
-// Only names, braces, commas and * can precede its from, so that no comment below an export passes for one.
-const packageImport = /(?:^|;)\s*(?:import|export)\b(?:[\w$\s{},*]*?\bfrom)?\s*(["'])(?![./]|[a-z][a-z\d+.-]*:)([^"'\n]+)\1/im;
+// The first package that a module imports by its name, such as "react". Only the imports at its start count, with the
+// comments among them: the search ends at any other statement, so that no text or comment further on passes for an import.
+const comment = /\/\/.*(?:[\r\n]|$)|\/\*(?:[^*]|\*(?!\/))*\*\//.source;
+const atStart = new RegExp(`\\s+|;|${comment}|(["'])use [a-z ]+\\1|(?:import|export)\\b\\s*(?:(?:[^"'\`;()=:./]|${comment})*?\\bfrom\\s*)?(["'])([^"'\\n]+)\\2`, "gy");
+const packageIn = text => text.matchAll(atStart).map(([, , , name]) => name).find(name => name && !/^(?:[./]|[a-z][a-z\d+.-]*:)/i.test(name));
 
 // The files that a text names by their paths, such as the module of a widget. A path means the same as in MyST, so that
 // a text can be taken there: a relative one starts at the directory of the text, and one that starts with / at the
@@ -28,6 +30,7 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
   const widgets = new Map(); // the files in directories.widgets that are published as they are, by their paths below it
   const sources = new Map(); // the sources of widgets directly in it, by the names of their modules without .js
   const copies = new Map(); // what is published of the files elsewhere, by its path in the output
+  const checked = new Set(); // the modules whose imports have been looked at
   const warnings = new Map(); // what an author is warned of, by the file and the message
   const warn = (file, message) => warnings.set(`${file}\n${message}`, { file, message });
 
@@ -163,8 +166,8 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
         }
         return { requirement: `the path of a module that a browser can run, which ${shown(file)} is not: ${onlyThere}` };
       }
-      const content = await readFile(file);
-      const [, , imported] = (/\.m?js$/.test(file) && packageImport.exec(content)) || [];
+      const imported = /\.m?js$/.test(file) && !checked.has(file) && packageIn(await readFile(file, "utf8"));
+      checked.add(file);
       if (imported) {
         const module = basename(file, extname(file));
         warn(shown(file), `It imports "${imported}", a package, which a browser cannot find by its name. ${isApart
@@ -174,6 +177,7 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
       // directories.widgets can lie in static/: its files then have two URLs, of which the text names one.
       if (listed && (inStatic === undefined || name.startsWith("/widgets/"))) return { url: urlOf(`/widgets/${inWidgets}`) };
       if (inStatic !== undefined) return { url: urlOf(`/${inStatic}`) };
+      const content = await readFile(file);
       const extension = extname(file);
       const stem = basename(file, extension).replace(/[^\w.-]+/g, "-");
       const names = ["components", "blyss-files", `${stem}-${createHash("sha256").update(content).digest("hex").slice(0, 10)}${extension}`];

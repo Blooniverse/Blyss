@@ -172,6 +172,8 @@ Typescript itself checks the types, apart from the build:
 3. If a source imports a stylesheet, add the file `widgets/types.d.ts` with the line `declare module "*.css";`.
 4. Run `npx tsc`. It writes nothing, and tells each mistake with its file and line.
 
+The build reads `tsconfig.json` as well. Short names that you set in its `paths` therefore work in widgets too, but keep the value of `jsx`: with `react`, a widget lacks React and cannot be shown.
+
 ## One widget for Blyss and Myst
 
 Myst publishes finished modules only. A widget for both tools is therefore made once by hand, and its name ends in `.mjs`:

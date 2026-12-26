@@ -172,6 +172,8 @@ Die Typen prüft Typescript selbst, getrennt vom Build:
 3. Wenn eine Quelle ein Stylesheet importiert, legen Sie die Datei `widgets/types.d.ts` mit der Zeile `declare module "*.css";` an.
 4. Führen Sie `npx tsc` aus. Der Befehl schreibt nichts und nennt jeden Fehler mit Datei und Zeile.
 
+Auch der Build liest `tsconfig.json`. Kurze Namen, die Sie darin unter `paths` festlegen, funktionieren deshalb auch in Widgets. Behalten Sie aber den Wert von `jsx` bei: Mit `react` fehlt einem Widget React, und es lässt sich nicht anzeigen.
+
 ## Ein Widget für Blyss und Myst
 
 Myst veröffentlicht nur fertige Module. Ein Widget für beide Werkzeuge wird deshalb einmal von Hand gemacht, und sein Name endet auf `.mjs`:

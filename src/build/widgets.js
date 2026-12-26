@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, realpath, stat } from "node:fs/promises";
 import { isBuiltin } from "node:module";
 import { dirname, join, posix, relative, resolve, sep } from "node:path";
 import { BlyssError, BlyssErrors } from "../errors.js";
@@ -29,6 +29,31 @@ function adviceOn({ text, location }) {
   return isBuiltin(missing) ? "\nIt is a module of Node.js, which a browser lacks." : `\nIf it is a package of npm, install it in the website: npm install ${missing}`;
 }
 
+// What esbuild reads for a source and names nowhere: package.json, tsconfig.json and jsconfig.json in the directories
+// above it, and the files that these extend. onFile learns of them, and within the website also where one may appear.
+function configurations(root, onFile) {
+  const known = new Set();
+  const tell = async file => {
+    if (known.has(file)) return;
+    known.add(file);
+    onFile(file);
+    const [, extended = ""] = /"extends"\s*:\s*("[^"]*"|\[[^\]]*\])/.exec(await readFile(file, "utf8").catch(() => "")) ?? [];
+    const directory = dirname(await realpath(file).catch(() => file));
+    for (const [, path] of extended.matchAll(/"([./][^"]*)"/g)) {
+      for (const ending of path.endsWith(".json") ? [""] : ["", ".json"]) await tell(resolve(directory, path) + ending);
+    }
+  };
+  return async source => {
+    for (let at = dirname(source); !known.has(at); at = dirname(at)) {
+      known.add(at);
+      for (const name of ["package.json", "tsconfig.json", "jsconfig.json"]) {
+        const file = join(at, name);
+        if (within(root, at) || await stat(file).catch(() => undefined)) await tell(file);
+      }
+    }
+  };
+}
+
 const asked = "asked"; // marks what the plugin itself asks esbuild to resolve
 const named = "blyss-named"; // the namespace of the files that stylesheets name: esbuild reads a file once in each
 
@@ -37,7 +62,7 @@ const named = "blyss-named"; // the namespace of the files that stylesheets name
 // relative one in a stylesheet of directories.widgets, whose files are published, is a URL as well: it gets the place at
 // which the stylesheet of the widget is published, /widgets/. What the stylesheet of a package names, such as the images
 // of a map, is published beside what the widgets share.
-const websitePaths = (widgetsDirectory, onFile) => ({
+const websitePaths = (widgetsDirectory, onFile, tellConfigurations) => ({
   name: "blyss",
   setup(build) {
     build.onResolve({ filter: /./ }, async ({ path, kind, importer, resolveDir, pluginData }) => {
@@ -50,7 +75,10 @@ const websitePaths = (widgetsDirectory, onFile) => ({
       }
       return { path: posix.join(dirname(relative(widgetsDirectory, importer)).split(sep).join("/"), path), external: true };
     });
-    build.onLoad({ filter: /./, namespace: "file" }, ({ path }) => { onFile(path); });
+    build.onLoad({ filter: /./, namespace: "file" }, async ({ path }) => {
+      onFile(path);
+      if (!path.split(sep).includes("node_modules")) await tellConfigurations(path);
+    });
     build.onLoad({ filter: /./, namespace: named }, async ({ path }) => {
       onFile(path);
       return { contents: await readFile(path), loader: "file" };
@@ -77,7 +105,7 @@ export async function buildWidgets(root, { directory, shown }, sources, onFile) 
       chunkNames: "blyss-shared/[name]-[hash]", assetNames: "blyss-shared/[name]-[hash]",
       bundle: true, splitting: true, format: "esm", target: "es2022", jsx: "automatic", minify: true, charset: "utf8",
       define: { "process.env.NODE_ENV": '"production"' },
-      plugins: [websitePaths(directory, onFile)],
+      plugins: [websitePaths(directory, onFile, configurations(root, onFile))],
       write: false, metafile: true, logLevel: "silent"
     });
     const inputsOf = path => Object.keys(metafile.outputs[relative(root, path).split(sep).join("/")].inputs).map(name => resolve(root, name));
