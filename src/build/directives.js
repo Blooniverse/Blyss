@@ -353,6 +353,9 @@ function component(directive) {
   return { type: "component", name: shown, own: posts ? undefined : own };
 }
 
+// The directives of Blyss itself, which the tables of the book on Myst are compared with (see test/myst-book.test.js).
+export const ownDirectives = [...Object.keys(handlers), recentPosts];
+
 export const isDirective = (name, names) => Object.hasOwn(handlers, name) || Boolean(names?.has(name));
 
 // The token of a directive: content is what stands between its fences, reading what the text is read with, and lexer

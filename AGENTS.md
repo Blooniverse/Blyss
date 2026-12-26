@@ -11,7 +11,7 @@ Blyss is a lean multilingual (bilingual by default) static site generator for No
 | `src/build/` | The build and `blyss check`: Markdown, front matter, templates, components, JSON-LD, the sitemap and the files of the hosts |
 | `src/server/` | `blyss serve` and its `--watch` |
 | `src/init/`, `src/new/` | `blyss init` and `blyss new` |
-| `starters/lean/` | The bundled starter, a complete website; its book in `_content/<language>/books/blyss/` documents Blyss |
+| `starters/lean/` | The bundled starter, a complete website; its book in `_content/<language>/books/blyss/` documents Blyss, and the one in `books/myst/` its way to Myst |
 | `test/` | The tests, run with `node:test` |
 | `scripts/local-testing-package.sh` | A test of the packed npm package, as its users get it |
 | `scripts/compare-markdown.sh` | Builds a website with marked and with the experimental myst-parser, and compares the output |
@@ -54,6 +54,11 @@ Blyss follows [Myst](https://mystmd.org/) and [Jupyter Book 2](https://jupyterbo
 - Keep to these limits: Myst is a source of ideas and syntax, not a dependency, and the other principles here take precedence, such as those on a small engine, dependencies, languages, URLs and static output. Skip what serves only notebooks, kernels or print, unless the maintainer asks for it.
 - Warn of an option that Myst knows but Blyss does not use, and stop the build at an unknown one.
 - Document each deliberate difference from Myst with its reason, in the starter's book where authors meet it.
+- Keep the starter's book on Myst, `starters/lean/_content/en/books/myst/` and `de/books/myst/`, true in both languages alike:
+  - **A pull request** that changes what Blyss reads of Myst, or how far a text carries over, updates the book itself: the status in `specs.md`, the step in `roadmap.md`, from "What comes next" to "What is done" with its version and pull request, and, where they are concerned, `to-myst-and-back.md` and `differences.md`. Try what the book says about Myst with the real `mystmd`. `test/myst-book.test.js` fails if the tables of directives, roles and fields do not match Blyss.
+  - **An issue** that plans, changes or drops a part of Myst gets its line in `roadmap.md` and its status in `specs.md`: in the pull request that works on it or, if none is due, in a small one of its own, which whoever writes the issue opens or proposes to the maintainer.
+  - **The status**: such a change sets the date after "Status" in `index.md`, `specs.md` and `roadmap.md` to its own.
+  - **Before a release**, compare the roadmap with the issues, `gh issue list --state all --search "myst in:title,body"`, and with the merged pull requests since the last version.
 
 ### Languages
 
