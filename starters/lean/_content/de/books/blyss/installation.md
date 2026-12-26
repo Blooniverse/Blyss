@@ -1,7 +1,7 @@
 ---
 title: Installation und Einstieg
 description: Eine Website sicher anlegen, erstellen und lokal ansehen.
-order: 6
+order: 7
 translationKey: blyss-installation
 ---
 

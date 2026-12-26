@@ -11,6 +11,7 @@ exceptions:
   - BLYSS SSG
   - Azure Static Web Apps
   - Apache
+  - Astro
   - Blyss
   - Caddy
   - Cloudflare
@@ -18,12 +19,14 @@ exceptions:
   - Commonmark
   - Demo Book
   - Docker
+  - Drupal
   - English
   - German
   - Github
   - Google
   - I
   - Javascript
+  - Jupyter Book
   - Linux
   - Macos
   - Markdown
@@ -34,3 +37,4 @@ exceptions:
   - Schema.org
   - Vercel
   - Windows
+  - Wordpress

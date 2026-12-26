@@ -1,7 +1,7 @@
 ---
 title: Authoring
 description: Write docs, pages and posts, translate them and spice up their Markdown.
-order: 1
+order: 2
 translationKey: blyss-authoring
 ---
 

@@ -8,17 +8,18 @@ Blyss is a lean static-site generator: it turns Markdown into a multilingual web
 
 ## Chapters
 
-1. [Markdown and more](/en/books/blyss/markdown-and-more/): the syntax of Markdown, and what Blyss adds to it.
-2. [Authoring](/en/books/blyss/authoring/): docs, pages and posts, their translations, Markdown beyond plain text, labels and references.
-3. [Agentic co-authoring](/en/books/blyss/agentic-co-authoring/): the turns of a text that a human and an AI agent write together, and the workflow behind them.
-4. [Components](/en/books/blyss/components/): reusable elements such as the slider, the gallery and the diagrams.
-5. [Templates and the lean theme](/en/books/blyss/templates/): the HTML around the content, the layout, the hero and the overlay.
-6. [Configuration and languages](/en/books/blyss/configuration/): the settings of `blyss.config.js`, among them the languages.
-7. [Installation and commands](/en/books/blyss/installation/): create, build and serve a website.
-8. [Deployment and SEO](/en/books/blyss/deployment/): what to replace before publishing, and how to host the website.
-9. [Developing Blyss](/en/books/blyss/development/): work on the engine and on its starter.
+1. [Terminology](/en/books/blyss/terminology/): the terms of Blyss, compared with those of other programs, such as Myst, Drupal and Astro.
+2. [Markdown and more](/en/books/blyss/markdown-and-more/): the syntax of Markdown, and what Blyss adds to it.
+3. [Authoring](/en/books/blyss/authoring/): docs, pages and posts, their translations, Markdown beyond plain text, labels and references.
+4. [Agentic co-authoring](/en/books/blyss/agentic-co-authoring/): the turns of a text that a human and an AI agent write together, and the workflow behind them.
+5. [Components](/en/books/blyss/components/): reusable elements such as the slider, the gallery and the diagrams.
+6. [Templates and the lean theme](/en/books/blyss/templates/): the HTML around the content, the layout, the hero and the overlay.
+7. [Configuration and languages](/en/books/blyss/configuration/): the settings of `blyss.config.js`, among them the languages.
+8. [Installation and commands](/en/books/blyss/installation/): create, build and serve a website.
+9. [Deployment and SEO](/en/books/blyss/deployment/): what to replace before publishing, and how to host the website.
+10. [Developing Blyss](/en/books/blyss/development/): work on the engine and on its starter.
 
-Chapters 1 to 3 serve the authors of a website, chapters 4 to 8 those who design it, install it and publish it, and chapter 9 the contributors to Blyss.
+Chapter 1 serves everyone, chapters 2 to 4 the authors of a website, chapters 5 to 9 those who design it, install it and publish it, and chapter 10 the contributors to Blyss.
 
 ## About this documentation
 
