@@ -2658,7 +2658,7 @@ describe("a site with its own hero and overlay", () => {
 
   test("leaves out an overlay that would show nothing but the newest posts of a language without posts", async () => {
     const posts = join(site, "_content", "de", "posts");
-    await writeRegions("Hero.\n", `<!-- The newest posts. -->\n\n${block("recentPosts")}`);
+    await writeRegions("Hero.\n", `<!-- The newest posts. -->\n\n::::{grid}\n:::{grid-item}\n${block("recentPosts")}:::\n::::\n\n${block("recentPosts")}`);
     await mkdir(join(site, "aside"));
     await rename(posts, join(site, "aside", "posts"));
     try {
@@ -2768,6 +2768,9 @@ export default ({ languageKey }) => { appendFileSync(${JSON.stringify(calls)}, l
       ["", "Text.\n\n{{componentSlyder}}\n", /overlay\.md: there is no component "componentSlyder" in components\/\.\n$/],
       ["{{componentSlider}}\n", "", /hero\.md: it shows componentSlider with {{componentSlider}}, but a component is a directive now, as in MyST\.\nWrite ```{componentSlider} instead, and ``` on the line below it\.\n$/],
       ["```{componentSlyder}\n```\n", "", /hero\.md: there is no component "componentSlyder" in components\/, and {componentSlyder} is no directive of Blyss\.\n$/],
+      ["```{component_slider}\n```\n", "", /hero\.md: there is no component "component_slider" in components\/, and {component_slider} is no directive of Blyss\.\n$/],
+      ["{{component_slider}}\n", "", /hero\.md: there is no component "component_slider" in components\/\.\n$/],
+      [":::{prf:theorem} Title\n:::\n", "", /hero\.md: there is no component "prf:theorem" in components\/, and {prf:theorem} is no directive of Blyss\.\n$/],
       ["Try it:\n:::{grid-itm}\n:::\n", "", /hero\.md: there is no component "grid-itm" in components\/, and {grid-itm} is no directive of Blyss\.\n$/],
       [":::{componentSlyder}\n---\ntitle: Misspelt\n---\n:::\n", "", /hero\.md: there is no component "componentSlyder" in components\/, and {componentSlyder} is no directive of Blyss\.\n$/],
       ["", "- :::{componentSlyder}\n  :::\n\n- Text\n", /overlay\.md: there is no component "componentSlyder" in components\/, and {componentSlyder} is no directive of Blyss\.\n$/],

@@ -39,7 +39,17 @@ export function newestFirst(posts) {
   return [...posts].sort((left, right) => compare(date(right), date(left)) || compare(left.url, right.url));
 }
 
+// The list of the newest posts of each language. A fragment can show it on every page, so it is made once for the posts
+// of a build, which records holds.
+const recentLists = new WeakMap();
 export function renderRecentPosts(record, records) {
+  if (!recentLists.has(records)) recentLists.set(records, new Map());
+  const lists = recentLists.get(records);
+  if (!lists.has(record.languageKey)) lists.set(record.languageKey, listRecentPosts(record, records));
+  return lists.get(record.languageKey);
+}
+
+function listRecentPosts(record, records) {
   const posts = newestFirst(records.filter(item => item.type === "post" && item.languageKey === record.languageKey)).slice(0, 3);
 
   if (!posts.length) return "";
@@ -110,6 +120,9 @@ function renderToc(headings, label) {
   return `<nav aria-label="${escapeHtml(label)}">\n<p>${escapeHtml(label)}</p>\n<ul>\n${list.join("\n")}\n</ul>\n</nav>\n`;
 }
 
+// A name in braces, also one of MyST, such as prf:theorem, or a misspelt one.
+const braced = "\\p{L}[\\p{L}\\p{N}_:.-]*";
+
 // The blocks of a text that show a component of the website or its newest posts, in the order in which the text shows
 // them, wherever they stand: also in a list, a quotation, a directive or a footnote. texts are the tokens of the text
 // and of its footnotes. Each such block is a token of a directive (see component in directives.js) or a fenced code
@@ -124,7 +137,7 @@ export function componentsIn(texts, file, { names, languages, unknown, former },
   const stop = reason => { throw new BlyssError(`Cannot build ${file}: ${reason}`); };
   // block is the code block whose language is written: the fence of the directive has to hold the fences in its text.
   const assertCurrent = (written, block) => {
-    const [, name] = /^{{([a-zA-Z][a-zA-Z0-9]*)}}$/.exec(written.trim()) ?? [];
+    const [, name] = new RegExp(`^\\{\\{(${braced})\\}\\}$`, "u").exec(written.trim()) ?? [];
     if (name === undefined) return;
     if (names.has(name)) {
       const [, fence = "```"] = /(`{3,}|~{3,})[ \t]*\{\{/.exec(block?.raw ?? "") ?? [];
@@ -139,7 +152,7 @@ export function componentsIn(texts, file, { names, languages, unknown, former },
   // The name in braces that starts a line of written, after a fence of colons or as the language of a code block.
   const assertKnown = (written, fence) => {
     if (!region) return;
-    for (const [, name] of written.matchAll(new RegExp(`^ {0,3}${fence}[ \\t]*\\{[ \\t]*([a-zA-Z][a-zA-Z0-9-]*)[ \\t]*\\}`, "gm"))) {
+    for (const [, name] of written.matchAll(new RegExp(`^ {0,3}${fence}[ \\t]*\\{[ \\t]*(${braced})[ \\t]*\\}`, "gmu"))) {
       // Between tildes, a name that Blyss knows is code all the same.
       if (!isDirective(name, names)) stop(`${unknown(name)}, and {${name}} is no directive of Blyss.`);
     }
@@ -309,16 +322,20 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   // the text: it stops the build, but only after applyTemplate, which names a misspelt {{content}} first. A region whose
   // text shows nothing on this page but comments, such as {recentPosts} in a language without posts, is empty as well.
   const regionValues = Object.entries(shown).map(([name, region]) => [name, region ? () => {
-    let text = "";
+    let blank;
     const html = applyTemplate(region.template, {
       ...values,
-      content: () => (text = renderTokens(region.tokensFor(show)))
+      content() {
+        const tokens = region.tokensFor(show);
+        blank = tokens.every(isBlank);
+        return renderTokens(tokens);
+      }
     }, templateFile(name));
     if (!region.template.includes("{{content}}")) {
       throw Object.assign(new BlyssError(`Cannot build with ${templateFile(name)}: it lacks {{content}}, so the ${name} would ` +
         `show nothing of ${region.source}.md.\nAdd {{content}} where the ${name} should show that file.`), { file: templateFile(name) });
     }
-    return text.trim() && !isBlank({ type: "html", raw: text }) ? html : "";
+    return blank ? "" : html;
   } : ""]);
   const html = applyTemplate(templates.document, { ...values, ...Object.fromEntries(regionValues) }, templateFile("document"));
   return identifyHeadings(html, body.headings, takenIds);
