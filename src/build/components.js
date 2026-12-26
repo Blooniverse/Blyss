@@ -50,7 +50,7 @@ async function importData(file, location) {
   let directives;
   let renderer;
   try {
-    ({ default: data, languages = [], code = languages.length > 0, directives = [], renderer = false } = await import(url));
+    ({ default: data, languages = [], code = languages?.length > 0, directives = [], renderer = false } = await import(url));
   } catch (error) {
     // Only the data file itself may be missing, not a module it imports.
     if (error?.code === "ERR_MODULE_NOT_FOUND" && error.url === url) {

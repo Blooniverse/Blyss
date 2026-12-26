@@ -52,13 +52,15 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
   const hasWidgets = await isDirectory(widgetsDirectory) && widgetsDirectory !== join(staticDirectory, "widgets") && realWidgets !== join(realStatic, "widgets");
   if (hasWidgets) await list(widgetsDirectory);
 
-  // static/ is copied with its links, and what is written through one would land out of the output.
-  async function refuseLink(names) {
+  // static/ is copied with its links, and what is written through one would land out of the output. A file in the place
+  // of a directory would stop the build once the output is gone.
+  async function refuseTaken(names) {
     for (let count = 1; count <= names.length; count++) {
       const path = join(staticDirectory, ...names.slice(0, count));
-      if (!(await lstat(path).catch(() => undefined))?.isSymbolicLink()) continue;
-      throw new BlyssError(`Cannot build with the link ${shown(path)}: Blyss writes files of its own at /${names.slice(0, count).join("/")}.\n` +
-        "Remove it, or put a directory in its place.");
+      const info = await lstat(path).catch(() => undefined);
+      if (!info || (info.isDirectory() && count < names.length)) continue;
+      throw new BlyssError(`Cannot build with ${shown(path)}: Blyss writes files of its own at /${names.slice(0, count).join("/")}.\n` +
+        "Remove or rename it.");
     }
   }
 
@@ -70,20 +72,26 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
       if (typeof path !== "string" || !path.trim() || path.startsWith("//") || /^[a-z][a-z\d+.-]*:/i.test(path)) {
         return { requirement: "the path of a file, or a URL that starts with https://" };
       }
-      // A URL of the website can have a query, such as the version of a file.
-      const [, name, query] = /^([^?#]*)([\s\S]*)$/.exec(path);
-      const candidates = [...new Set(name.startsWith("/")
-        ? [join(staticDirectory, name), ...(name.startsWith("/widgets/") ? [join(widgetsDirectory, name.slice(9))] : []), join(root, name)]
-        : [resolve(root, directory, name)])];
-      candidates.forEach(candidate => onFile(candidate));
-      // The files found, each once: a link can lead to static/, as for a text that MyST reads as well.
+      // The files found, each once: a link can lead to static/, as for a text that MyST reads as well. As a URL of the
+      // website, a path can end in a query, such as the version of a file, unless a file has that very name.
       const files = new Map();
-      for (const candidate of candidates) {
-        // Nothing outside the website and its directories is published, and every build deletes the output.
-        if (![root, contentDirectory, staticDirectory, widgetsDirectory].some(directory => within(directory, candidate)) || within(publicDirectory, candidate) ||
-          !await isFile(candidate)) continue;
-        const real = await realOf(candidate);
-        if (!files.has(real)) files.set(real, candidate);
+      const parts = /^([^?#]*)([\s\S]*)$/.exec(path).slice(1);
+      let candidates;
+      let name;
+      let query;
+      for ([name, query] of parts[1] ? [[path, ""], parts] : [parts]) {
+        candidates = [...new Set(name.startsWith("/")
+          ? [join(staticDirectory, name), ...(name.startsWith("/widgets/") ? [join(widgetsDirectory, name.slice(9))] : []), join(root, name)]
+          : [resolve(root, directory, name)])];
+        for (const candidate of candidates) {
+          onFile(candidate);
+          // Nothing outside the website and its directories is published, and every build deletes the output.
+          if (![root, contentDirectory, staticDirectory, widgetsDirectory].some(directory => within(directory, candidate)) ||
+            within(publicDirectory, candidate) || !await isFile(candidate)) continue;
+          const real = await realOf(candidate);
+          if (!files.has(real)) files.set(real, candidate);
+        }
+        if (files.size) break;
       }
       const found = [...files.values()];
       if (!found.length) return { requirement: `the path of a file: there is no ${candidates.map(shown).join(" and no ")}` };
@@ -103,7 +111,7 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
       const extension = extname(file);
       const stem = basename(file, extension).replace(/[^\w.-]+/g, "-");
       const names = ["components", "blyss-files", `${stem}-${createHash("sha256").update(content).digest("hex").slice(0, 10)}${extension}`];
-      await refuseLink(names);
+      await refuseTaken(names);
       copies.set(join(...names), content);
       return { url: urlOf(`/${names.join("/")}`) };
     },

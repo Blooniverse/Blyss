@@ -74,7 +74,7 @@ customElements.define("component-anywidget", class extends HTMLElement {
     const life = this.#life = new AbortController();
     // The browser may report several changes at once, the oldest first.
     const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
+      if (life.signal.aborted || !entries.some(entry => entry.isIntersecting)) return;
       observer.disconnect();
       this.#show(life.signal).catch(error => this.#fail(error, life));
     }, { rootMargin: "50%" });

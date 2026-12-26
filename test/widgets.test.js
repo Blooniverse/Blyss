@@ -42,14 +42,14 @@ describe("a site with widgets", () => {
       "- Item\n\n  :::{anywidget} ../../../widgets/recipe.mjs\n  :::\n\n```{anywidget} ./near.mjs\n```\n\n```{anywidget} near.mjs?theme=dark\n{}\n```\n\n" +
       "```{anywidget} /lib/far.mjs\n```\n\n```{anywidget} /scripts/still.js?v=2\n```\n\n```{anywidget} ../../../static/scripts/still.js\n```\n\n" +
       "```{anywidget} https://example.org/remote.mjs\n:css: https://example.org/remote.css\n```\n\n" +
-      '```{componentAnywidget}\n---\nmodule: /widgets/recipe.mjs\n---\n{ "value": 1 }\n```\n\n```{anywidget} /widgets/my recipe.mjs\n```\n');
+      '```{componentAnywidget}\n---\nmodule: /widgets/recipe.mjs\n---\n{ "value": 1 }\n```\n\n```{anywidget} /widgets/my recipe.mjs\n```\n\n```{anywidget} /widgets/parts/my part#1.mjs\n```\n');
     const result = run(["build"]);
     assert.equal(result.status, 0, result.stderr);
     const widgets = widgetsOf(await page("en/pages/widgets"));
     const [near, dark, far] = [["near"], ["near", "\\?theme=dark"], ["far"]].map(([name, query = ""]) =>
       new RegExp(`^/components/blyss-files/${name}-[0-9a-f]{10}\\.mjs${query}$`));
     const expected = ["/widgets/recipe.mjs", "/widgets/recipe.mjs", near, dark, far, "/scripts/still.js?v=2", "/scripts/still.js",
-      "https://example.org/remote.mjs", "/widgets/recipe.mjs", "/widgets/my%20recipe.mjs"];
+      "https://example.org/remote.mjs", "/widgets/recipe.mjs", "/widgets/my%20recipe.mjs", "/widgets/parts/my%20part%231.mjs"];
     assert.equal(widgets.length, expected.length);
     for (const [index, module] of expected.entries()) {
       if (typeof module === "string") assert.equal(widgets[index].module, module);
@@ -176,9 +176,12 @@ describe("a site with widgets", () => {
       }
       const files = join(site, "static", "components", "blyss-files");
       await mkdir(join(files, ".."));
-      await symlink(join(site, "lib"), files, "junction");
-      assert.equal(run(["build"]).stderr, `Cannot build with the link ${join("static", "components", "blyss-files")}: ` +
-        "Blyss writes files of its own at /components/blyss-files.\nRemove it, or put a directory in its place.\n");
+      for (const put of [() => symlink(join(site, "lib"), files, "junction"), () => writeFile(files, "A file.\n")]) {
+        await put();
+        assert.equal(run(["build"]).stderr, `Cannot build with ${join("static", "components", "blyss-files")}: ` +
+          "Blyss writes files of its own at /components/blyss-files.\nRemove or rename it.\n");
+        await rm(files);
+      }
       assert.deepEqual(await readdir(join(site, "lib")), before);
     } finally {
       for (const path of [twin, join(site, "static", "components")]) await rm(path, { recursive: true, force: true });
@@ -302,6 +305,8 @@ describe("a site with widgets", () => {
         await writeFile(file, source.replace(/export const directives = \[[\s\S]*?\n\}\];/, `export const directives = ${directives};`));
         assert.equal(run(["build"]).stderr, message, directives);
       }
+      await writeFile(file, source.replace(/export const languages = .*;/, "export const languages = null;"));
+      assert.match(run(["build"]).stderr, /^Cannot build .*: its languages must be a list/);
     } finally {
       await writeFile(file, source);
     }
@@ -457,8 +462,11 @@ describe("the host of the widgets of the starter", () => {
     widget.connectedCallback();
     observers.at(-1).callback([{ isIntersecting: true }]);
     await leave(widget);
+    // A report that was under way when the widget went changes nothing.
+    const content = widget.shadowRoot.children;
+    observers.at(-1).callback([{ isIntersecting: true }]);
     await new Promise(resolve => setTimeout(resolve, 40));
-    assert.equal(shown, 0);
+    assert.deepEqual([shown, widget.shadowRoot.children === content], [0, true]);
     delete globalThis.shown;
   });
 });
