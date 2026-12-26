@@ -19,7 +19,7 @@ Blyss ist ein schlanker Static-Site-Generator: Er macht aus Markdown eine mehrsp
 9. [Veröffentlichung](/de/books/blyss/bereitstellung/): was vor der Veröffentlichung zu ersetzen ist und wie die Website gehostet wird.
 10. [Blyss entwickeln](/de/books/blyss/entwicklung/): an der Engine und an ihrem Starter arbeiten.
 
-Kapitel 1 richtet sich an alle, die Kapitel 2 bis 4 an die Autorinnen und Autoren einer Website, die Kapitel 5 bis 9 an alle, die sie gestalten, installieren und veröffentlichen, und Kapitel 10 an alle, die an Blyss mitarbeiten.
+Kapitel 1 richtet sich an alle. Die Kapitel 2 bis 4 richten sich an die Autorinnen und Autoren einer Website, die Kapitel 5 bis 9 an alle, die sie gestalten, installieren und veröffentlichen, und Kapitel 10 an alle, die an Blyss mitarbeiten.
 
 ## Über diese Dokumentation
 
