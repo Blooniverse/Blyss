@@ -7,7 +7,7 @@ translationKey: myst-roadmap
 
 Dieser Fahrplan nennt eine Reihenfolge, keine Termine. Die Einzelheiten stehen in den Issues auf Github: [Issue 145](https://github.com/Blooniverse/Blyss/issues/145) plant die Bausteine und Rollen, [Issue 161](https://github.com/Blooniverse/Blyss/issues/161) das Front Matter, die Komponenten und die Widgets.
 
-Stand: 26. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/de/books/myst/fahrplan.md) steht auf Github.
+Stand: 27. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/de/books/myst/fahrplan.md) steht auf Github.
 
 ## Was getan ist
 
@@ -36,7 +36,7 @@ Stand: 26. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 
 Bei Bedarf, sobald eine Website es braucht:
 
-- **Widgets als Pakete** von npm, mit einer stabilen Schnittstelle für Komponenten ([Issue 92](https://github.com/Blooniverse/Blyss/issues/92)).
+- **Komponenten als Pakete** von npm, sobald ihre Schnittstelle stabil ist ([Issue 92](https://github.com/Blooniverse/Blyss/issues/92)). [Widgets](/de/books/blyss/komponenten/widgets-mit-paketen/) können schon heute aus Paketen stammen.
 - **Ganz YAML** im Front Matter, etwa Texte aus mehreren Zeilen, durch ein weiteres Paket. (Issue 161)
 - **Kleine interaktive Erklärungen**, etwa ein Rezept in einem Text, dessen Zahlen einem Schieberegler folgen. (Issue 145)
 
