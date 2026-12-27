@@ -26,7 +26,7 @@ body {
 article > :first-child { margin-top: 0; }
 article > :last-child { margin-bottom: 0; }
 h1, h2, h3 { color: #f4f7fb; }
-code { background: rgb(255 255 255 / .08); }
+code, kbd { background: rgb(255 255 255 / .08); }
 pre { background: #0c1728; }
 pre code { background: none; }
 .footnote-ref a, .footnotes [role="doc-backlink"] { color: #62dec4; }

@@ -118,6 +118,16 @@
   `:link:` makes a whole card a link to a URL; a `:link-type:` other than
   `url` stops the build. To style them, copy the starter's rules from
   `.grid-container` to `.card-link` of `main.css`.
+- **Small roles**: the Myst roles `{abbr}`, `{kbd}`, `{sub}`, `{sup}`,
+  `{del}`, `{u}` and `{sc}`, also by their long names, such as `{keyboard}`,
+  write abbreviations with their meaning, keys, lowered and raised, deleted
+  and underlined text, and small capitals, as in `` H{sub}`2`O ``. To style
+  them, copy the starter's rules of `kbd`, `sub, sup` and `.smallcaps` from
+  `main.css`.
+- **Timelines**: a Markdown list within `<div class="timeline">` shows its
+  items along a line, with dots for a bulleted and numbers for a numbered
+  list, as in the roadmap of the starter's book on Myst. To use it, copy the
+  starter's rules of `.timeline` from `main.css`.
 - **Components anywhere**: a component, a diagram and `{recentPosts}` show
   also within a list, a quotation, a grid, a callout, a contribution and a
   footnote, where they used to stay code, but not in a card with a URL,
@@ -229,6 +239,9 @@
   update a website, copy `static/assets/js/book-navigation.js` and add
   `<script src="/assets/js/book-navigation.js" defer></script>` to
   `templates/book.html`.
+- **Server**: `blyss serve` no longer stops with `ERR_HTTP_HEADERS_SENT` when
+  a browser breaks off a request, as when a visitor leaves a page while it
+  loads.
 - **Output written into during a build**: a build no longer fails with
   `ENOTEMPTY` when another program writes into `public/` meanwhile. Add
   `.blyss.deleting/` to the `.gitignore` of an existing website.

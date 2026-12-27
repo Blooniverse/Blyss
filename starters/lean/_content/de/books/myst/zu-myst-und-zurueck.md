@@ -89,7 +89,7 @@ Mit wenigen Gewohnheiten bleibt ein Text in beiden Werkzeugen zu Hause:
 | Statt | Schreiben Sie | Weil |
 | --- | --- | --- |
 | `Kostet $5 und $10.` | `Kostet \$5 und \$10.` | Myst hält den Text zwischen den Dollarzeichen für eine Formel |
-| `~~alt~~` | `<del>alt</del>` | Myst streicht Text zwischen Tilden nicht durch |
+| `~~alt~~` | `` {del}`alt` `` | Myst streicht Text zwischen Tilden nicht durch |
 | ein Link zu der `id`, die eine Überschrift von selbst bekommt | ein Label über der Überschrift, wie in `(mein-label)=` | die beiden Werkzeuge bilden verschiedene IDs, vor allem aus Buchstaben wie ä und é |
 | ein Label wie `(größe)=` | `(groesse)=`, mit einfachen Buchstaben | Myst liest das Label nicht |
 | `% Bemerkung` | `<!-- Bemerkung -->` | Blyss zeigt die erste Form |

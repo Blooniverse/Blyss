@@ -11,28 +11,43 @@ Stand: 27. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 
 ## Was getan ist
 
-| Version | Schritt | Pull Request |
-| --- | --- | --- |
-| 1.0.0 | Hinweisboxen, Abbildungen und Formeln wie in Myst | [32](https://github.com/Blooniverse/Blyss/pull/32) |
-| 1.0.0 | Labels, Nummern, `{admonition}`, Hinweisboxen zum Aufklappen und Abbildungen mit mehreren Bildern | [33](https://github.com/Blooniverse/Blyss/pull/33) |
-| 1.0.0 | Verweise auf Labels (auch mit den Rollen `{ref}`, `{numref}` und `{eq}`) | [34](https://github.com/Blooniverse/Blyss/pull/34) |
-| 1.0.0 | Optionen, die nur Myst verwendet, stoppen den Build nicht mehr: Er warnt und fährt fort | [84](https://github.com/Blooniverse/Blyss/pull/84) |
-| 2.0.0 | Raster und Karten | [153](https://github.com/Blooniverse/Blyss/pull/153) |
-| 2.0.0 | Der Parser von Myst als experimentelle Option, nach einem [Versuch](https://github.com/Blooniverse/Blyss/issues/159) | [160](https://github.com/Blooniverse/Blyss/pull/160) |
-| 2.0.0 | Myst zu folgen wird zur Regel für alle, die an Blyss arbeiten | [162](https://github.com/Blooniverse/Blyss/pull/162) |
-| 2.0.0 | Front Matter mit den Namen von Myst: `date`, `subtitle`, `authors` und `tags` | [163](https://github.com/Blooniverse/Blyss/pull/163) |
-| 2.0.0 | Komponenten sind Direktiven, etwa `{componentSlider}` | [164](https://github.com/Blooniverse/Blyss/pull/164) |
-| 2.0.0 | Widgets mit `{anywidget}`, Diagramme mit `{mermaid}` und Pfade wie in Myst | [165](https://github.com/Blooniverse/Blyss/pull/165) |
-| 2.0.0 | Ein Vergleich der Begriffe, in [Terminologie](/de/books/blyss/terminologie/) | [166](https://github.com/Blooniverse/Blyss/pull/166) |
-| 2.0.0 | Ein [Sonnensystem](/de/books/demo/komponenten/sonnensystem/), das zeigt, wie weit ein Widget gehen kann | [168](https://github.com/Blooniverse/Blyss/pull/168) |
-| 2.0.0 | [Widgets in JSX und Typescript](/de/books/blyss/komponenten/widgets-mit-paketen/), mit React und anderen Paketen von npm. Fertige Module (`.mjs` und `.js`) werden unverändert veröffentlicht, wie in Myst | [170](https://github.com/Blooniverse/Blyss/pull/170) |
+### Blyss 1.0.0
+
+<div class="timeline">
+
+- Hinweisboxen, Abbildungen und Formeln wie in Myst ([#32](https://github.com/Blooniverse/Blyss/pull/32))
+- Labels, Nummern, `{admonition}`, Hinweisboxen zum Aufklappen und Abbildungen mit mehreren Bildern ([#33](https://github.com/Blooniverse/Blyss/pull/33))
+- Verweise auf Labels, auch mit den Rollen `{ref}`, `{numref}` und `{eq}` ([#34](https://github.com/Blooniverse/Blyss/pull/34))
+- Optionen, die nur Myst verwendet, stoppen den Build nicht mehr: Er warnt und fährt fort ([#84](https://github.com/Blooniverse/Blyss/pull/84))
+
+</div>
+
+### Blyss 2.0.0
+
+<div class="timeline">
+
+- Raster und Karten ([#153](https://github.com/Blooniverse/Blyss/pull/153))
+- Der Parser von Myst als experimentelle Option, nach einem [Versuch](https://github.com/Blooniverse/Blyss/issues/159) ([#160](https://github.com/Blooniverse/Blyss/pull/160))
+- Myst zu folgen wird zur Regel für alle, die an Blyss arbeiten ([#162](https://github.com/Blooniverse/Blyss/pull/162))
+- Front Matter mit den Namen von Myst: `date`, `subtitle`, `authors` und `tags` ([#163](https://github.com/Blooniverse/Blyss/pull/163))
+- Komponenten sind Direktiven, etwa `{componentSlider}` ([#164](https://github.com/Blooniverse/Blyss/pull/164))
+- Widgets mit `{anywidget}`, Diagramme mit `{mermaid}` und Pfade wie in Myst ([#165](https://github.com/Blooniverse/Blyss/pull/165))
+- Ein Vergleich der Begriffe, in [Terminologie](/de/books/blyss/terminologie/) ([#166](https://github.com/Blooniverse/Blyss/pull/166))
+- Ein [Sonnensystem](/de/books/demo/komponenten/sonnensystem/), das zeigt, wie weit ein Widget gehen kann ([#168](https://github.com/Blooniverse/Blyss/pull/168))
+- [Widgets in JSX und Typescript](/de/books/blyss/komponenten/widgets-mit-paketen/), mit React und anderen Paketen von npm; fertige Module, `.mjs` und `.js`, werden unverändert veröffentlicht, wie in Myst ([#170](https://github.com/Blooniverse/Blyss/pull/170))
+- [Kleine Rollen](/de/books/blyss/verfassen/markdown-wuerze/#rollen): Abkürzungen, Tasten, tief- und hochgestellter, gelöschter und unterstrichener Text sowie Kapitälchen ([#179](https://github.com/Blooniverse/Blyss/pull/179))
+
+</div>
 
 ## Was als Nächstes kommt
 
+<div class="timeline">
+
 1. **Weitere Bausteine**: Tabs, Aufklapptexte, Randnotizen und Buttons. (Issue 145)
-2. **Rat zu den Bausteinen**: welcher wann hilft und wie eigenes HTML zu ihnen passt. Der Rat richtet sich an Autorinnen, Autoren und KI-Agenten. (Issue 145)
-3. **Kleine Rollen**: Abkürzungen, Tasten, tief- und hochgestellter, gelöschter und unterstrichener Text sowie Kapitälchen. (Issue 145)
-4. **Weitere Direktiven**: Tabellen mit Beschriftung sowie Tabellen aus Listen und aus kommagetrennten Werten (CSV). Dazu kommen Code mit Beschriftung und Dateinamen, Zitate mit ihrer Quelle, Glossare und ein Inhaltsverzeichnis. (Issue 145)
+2. **Rat zu den Bausteinen**: welcher wann hilft, für Autorinnen, Autoren und KI-Agenten, und wie eigenes HTML zu ihnen passt. (Issue 145)
+3. **Weitere Direktiven**: Tabellen mit Beschriftung, Tabellen aus Listen und aus kommagetrennten Werten (CSV), Code mit Beschriftung und Dateinamen, Zitate mit ihrer Quelle, Glossare und ein Inhaltsverzeichnis. (Issue 145)
+
+</div>
 
 Bei Bedarf, sobald eine Website es braucht:
 

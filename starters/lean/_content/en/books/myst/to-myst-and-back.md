@@ -89,7 +89,7 @@ A few habits keep a text at home in both tools:
 | Instead of | Write | Because |
 | --- | --- | --- |
 | `Costs $5 and $10.` | `Costs \$5 and \$10.` | Myst takes the text between the dollar signs for a formula |
-| `~~old~~` | `<del>old</del>` | Myst does not strike text through between tildes |
+| `~~old~~` | `` {del}`old` `` | Myst does not strike text through between tildes |
 | a link to the `id` that a heading gets by itself | a label above the heading, as in `(my-label)=` | the two tools make different ids, above all from letters such as ä and é |
 | a label such as `(größe)=` | `(size)=`, with plain letters | Myst does not read the label |
 | `% remark` | `<!-- remark -->` | Blyss shows the first one |

@@ -211,6 +211,10 @@ function picture(directive, lexer) {
   };
 }
 
+// The description of an image as plain text, in which what is no text, such as a formula, stays as it is written.
+const describe = tokens => tokens.map(token => (token.type === "role" || token.tokens?.length ? describe(token.tokens)
+  : ["codespan", "escape"].includes(token.type) ? token.text : token.raw)).join("");
+
 // The images of a figure without a URL, which are the paragraphs of its body that hold nothing but images, and its
 // caption, the rest of its body.
 function picturesOf({ url, tokens, file }) {
@@ -223,7 +227,10 @@ function picturesOf({ url, tokens, file }) {
     throw new BlyssError(`Cannot build ${file}: its {figure} directive lacks its image: the URL of one follows its name, ` +
       "as in {figure} /assets/img/harbour.jpg, or its body holds images, each as ![description](URL).");
   }
-  return { images, caption: tokens.filter(token => !holdsImages(token)) };
+  return {
+    images: images.map(image => ({ ...image, text: image.description ?? describe(image.tokens) })),
+    caption: tokens.filter(token => !holdsImages(token))
+  };
 }
 
 // A formula on lines of its own, like one between $$ and $$ (see markdown.js).
@@ -432,6 +439,11 @@ function titleOf({ ownKind, tokens }) {
 }
 
 const renderers = {
+  // A role that is a single element (see elements below).
+  role({ element, title, tokens }) {
+    const named = `${element === "span" ? ' class="smallcaps"' : ""}${title === undefined ? "" : ` title="${escapeHtml(title)}"`}`;
+    return `<${element}${named}>${this.parser.parseInline(tokens)}</${element}>`;
+  },
   // A dropdown is a <details>, which opens at a click without a script.
   admonition(token) {
     const { classes, open, label, title } = token;
@@ -682,13 +694,33 @@ export const roleOf = names => new RegExp(`^${nameOf(names)}${codeSpan}`);
 
 // As in MyST, {ref}, {numref} and {eq} write a reference as well: {ref}`fig-harbour` is [](#fig-harbour), and
 // {numref}`Fig. %s <fig-harbour>` is [Fig. %s](#fig-harbour).
-const references = ["ref", "numref", "eq"];
-const reference = roleOf(references);
-const opensReference = new RegExp(`${nameOf(references)}\``);
+export const references = ["ref", "numref", "eq"];
+
+// The roles of MyST that are a single element of HTML each, by all their names there. HTML has none for small capitals:
+// theirs is a <span> with the class smallcaps, which the stylesheet of the website styles.
+const elements = {
+  abbreviation: "abbr", abbr: "abbr", keyboard: "kbd", kbd: "kbd",
+  subscript: "sub", sub: "sub", superscript: "sup", sup: "sup", delete: "del", del: "del", strike: "del",
+  underline: "u", u: "u", smallcaps: "span", sc: "span"
+};
+export const elementOf = name => elements[name];
+
+// As in MyST, {abbr} and {kbd} hold plain text and the others Markdown. The text of an abbreviation can end with its
+// meaning in brackets, as in {abbr}`HTML (HyperText Markup Language)`.
+export const isPlain = name => ["abbr", "kbd"].includes(elements[name]);
+export function plainRole(name, text, raw) {
+  const [, short, title] = (elements[name] === "abbr" && /^([\s\S]+?)\(([^()]+)\)$/.exec(text)) || [undefined, text];
+  const shown = short.trim();
+  return { type: "role", raw, element: elements[name], title: title?.trim(), tokens: [{ ...words(escapeHtml(shown), true), raw: shown }] };
+}
+
+const inlineRoles = [...references, ...Object.keys(elements)];
+const inlineRole = roleOf(inlineRoles);
+const opensRole = new RegExp(`${nameOf(inlineRoles)}\``);
 
 // The roles that Blyss knows, all of MyST, which the tables of the book on Myst are compared with as well. {math} writes a
 // formula (see markdown.js).
-export const ownRoles = ["math", ...references];
+export const ownRoles = ["math", ...inlineRoles];
 
 // The extension of marked that reads the directives. reading holds the file of the text that is being read, which
 // the errors name, the labels of its language, whether it is the text of a page, of a post or of a doc, and the names
@@ -737,13 +769,18 @@ export function directives(reading, interrupts) {
         if (match) return { type: "target", raw: match[0], label: match[1] };
       }
     }, {
-      name: "reference",
+      name: "inlineRole",
       level: "inline",
-      start: src => src.search(opensReference),
-      // The code span holds the label, or a text and the label in angle brackets. The text of a link holds no link.
+      start: src => src.search(opensRole),
+      // The code span of a reference holds the label, or a text and the label in angle brackets. The text of a link
+      // holds no link.
       tokenizer(src) {
-        const match = reading.document && !this.lexer.state.inLink && reference.exec(src);
+        const match = inlineRole.exec(src);
         if (!match) return undefined;
+        const [raw, name, , written] = match;
+        if (isPlain(name)) return plainRole(name, written, raw);
+        if (elementOf(name)) return { type: "role", raw, element: elementOf(name), tokens: this.lexer.inlineTokens(written.trim()) };
+        if (!reading.document || this.lexer.state.inLink) return undefined;
         const [, text = "", label = match[3].trim()] = /^([\s\S]*?)\s*<([^<>\s]+)>$/.exec(match[3].trim()) ?? [];
         return { type: "link", raw: match[0], href: `#${label}`, title: null, text, reference: true, tokens: text ? [words(text)] : [] };
       }

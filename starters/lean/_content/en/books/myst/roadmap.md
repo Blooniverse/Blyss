@@ -11,28 +11,43 @@ Status: 27 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 
 ## What is done
 
-| Version | Step | Pull request |
-| --- | --- | --- |
-| 1.0.0 | Callouts, figures and formulae as in Myst | [32](https://github.com/Blooniverse/Blyss/pull/32) |
-| 1.0.0 | Labels, numbers, `{admonition}`, figures with several images, and callouts that open at a click | [33](https://github.com/Blooniverse/Blyss/pull/33) |
-| 1.0.0 | References to labels (also with the roles `{ref}`, `{numref}` and `{eq}`) | [34](https://github.com/Blooniverse/Blyss/pull/34) |
-| 1.0.0 | Options that only Myst uses no longer stop the build: it warns and goes on | [84](https://github.com/Blooniverse/Blyss/pull/84) |
-| 2.0.0 | Grids and cards | [153](https://github.com/Blooniverse/Blyss/pull/153) |
-| 2.0.0 | Myst's own parser as an experimental option, after a [trial](https://github.com/Blooniverse/Blyss/issues/159) | [160](https://github.com/Blooniverse/Blyss/pull/160) |
-| 2.0.0 | Following Myst becomes a rule for everyone who works on Blyss | [162](https://github.com/Blooniverse/Blyss/pull/162) |
-| 2.0.0 | Front matter with the names of Myst: `date`, `subtitle`, `authors` and `tags` | [163](https://github.com/Blooniverse/Blyss/pull/163) |
-| 2.0.0 | Components are directives, such as `{componentSlider}` | [164](https://github.com/Blooniverse/Blyss/pull/164) |
-| 2.0.0 | Widgets with `{anywidget}`, diagrams with `{mermaid}`, and paths as in Myst | [165](https://github.com/Blooniverse/Blyss/pull/165) |
-| 2.0.0 | A comparison of terms, in [Terminology](/en/books/blyss/terminology/) | [166](https://github.com/Blooniverse/Blyss/pull/166) |
-| 2.0.0 | A [solar system](/en/books/demo/components/solar-system/), which shows how far a widget can go | [168](https://github.com/Blooniverse/Blyss/pull/168) |
-| 2.0.0 | [Widgets in JSX and Typescript](/en/books/blyss/components/widgets-with-packages/), with React and other packages of npm. Finished modules (`.mjs` and `.js`) are published as they are, as in Myst | [170](https://github.com/Blooniverse/Blyss/pull/170) |
+### Blyss 1.0.0
+
+<div class="timeline">
+
+- Callouts, figures and formulae as in Myst ([#32](https://github.com/Blooniverse/Blyss/pull/32))
+- Labels, numbers, `{admonition}`, callouts that open at a click, and figures with several images ([#33](https://github.com/Blooniverse/Blyss/pull/33))
+- References to labels, also with the roles `{ref}`, `{numref}` and `{eq}` ([#34](https://github.com/Blooniverse/Blyss/pull/34))
+- Options that only Myst uses no longer stop the build: it warns and goes on ([#84](https://github.com/Blooniverse/Blyss/pull/84))
+
+</div>
+
+### Blyss 2.0.0
+
+<div class="timeline">
+
+- Grids and cards ([#153](https://github.com/Blooniverse/Blyss/pull/153))
+- Myst's own parser as an experimental option, after a [trial](https://github.com/Blooniverse/Blyss/issues/159) ([#160](https://github.com/Blooniverse/Blyss/pull/160))
+- Following Myst becomes a rule for everyone who works on Blyss ([#162](https://github.com/Blooniverse/Blyss/pull/162))
+- Front matter with the names of Myst: `date`, `subtitle`, `authors` and `tags` ([#163](https://github.com/Blooniverse/Blyss/pull/163))
+- Components are directives, such as `{componentSlider}` ([#164](https://github.com/Blooniverse/Blyss/pull/164))
+- Widgets with `{anywidget}`, diagrams with `{mermaid}`, and paths as in Myst ([#165](https://github.com/Blooniverse/Blyss/pull/165))
+- A comparison of terms, in [Terminology](/en/books/blyss/terminology/) ([#166](https://github.com/Blooniverse/Blyss/pull/166))
+- A [solar system](/en/books/demo/components/solar-system/), which shows how far a widget can go ([#168](https://github.com/Blooniverse/Blyss/pull/168))
+- [Widgets in JSX and Typescript](/en/books/blyss/components/widgets-with-packages/), with React and other packages of npm; finished modules, `.mjs` and `.js`, are published as they are, as in Myst ([#170](https://github.com/Blooniverse/Blyss/pull/170))
+- [Small roles](/en/books/blyss/authoring/markdown-spice/#roles): abbreviations, keys, subscript and superscript, deleted and underlined text, and small capitals ([#179](https://github.com/Blooniverse/Blyss/pull/179))
+
+</div>
 
 ## What comes next
 
+<div class="timeline">
+
 1. **More building blocks**: tabs, dropdowns, asides and buttons. (Issue 145)
-2. **Advice on the building blocks**: which one helps when, and how HTML of one's own can match them. The advice is for authors and for AI agents. (Issue 145)
-3. **Small roles**: abbreviations, keys, subscript and superscript, deleted and underlined text, and small capitals. (Issue 145)
-4. **More directives**: tables with captions, and tables from lists and from comma-separated values (CSV). Also code with a caption and a file name, quotations with their source, glossaries, and a table of contents. (Issue 145)
+2. **Advice on the building blocks**: which one helps when, for authors and for AI agents, and how HTML of one's own can match them. (Issue 145)
+3. **More directives**: tables with captions, tables from lists and from comma-separated values (CSV), code with a caption and a file name, quotations with their source, glossaries, and a table of contents. (Issue 145)
+
+</div>
 
 On demand, once a website needs them:
 

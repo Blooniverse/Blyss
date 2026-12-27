@@ -31,6 +31,7 @@ It ships with a versatile and dependency-free Node.js server.
     - **Widgets**: Interactive Javascript modules, as in [Myst](https://mystmd.org/guide/widgets) and Jupyter Book 2 — via [anywidget](https://anywidget.dev/); optionally in JSX & Typescript, with React, Preact and other npm packages.
     - **Task lists**: `- [x]` and `- [ ]` as checkboxes.
     - **Labels, numbers & references**: Numbered figures & formulae, plus refs that fill in their own text.
+    - **Small roles**: Keys, abbreviations, sub- & superscript and more as in [Myst](https://mystmd.org/guide/roles).
     - **Footnotes**: `[^footnote]`
     - **Compatibility**: [Marktext.me](https://marktext.me), [Obsidian.md](https://obsidian.md), etc.
 - **Authoring with 3 content types**: doc, page, post.

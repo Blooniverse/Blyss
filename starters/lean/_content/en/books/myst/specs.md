@@ -90,10 +90,10 @@ Myst lists them in its [reference of roles](https://mystmd.org/guide/roles).
 | --- | --- | --- | --- |
 | `{math}` | Works | a formula within a text | also between dollar signs |
 | `{ref}`, `{numref}`, `{eq}` | Works | [references](https://mystmd.org/guide/cross-references) to labels | see [References](/en/books/blyss/authoring/labels-numbers-references/#references) |
-| `{abbreviation}`, `{abbr}` | Planned | an abbreviation with its meaning | issue 145; the HTML element `<abbr>` works |
-| `{keyboard}`, `{kbd}` | Planned | a key | issue 145; `<kbd>` works |
-| `{subscript}`, `{sub}`, `{superscript}`, `{sup}` | Planned | lowered and raised text | issue 145; `<sub>` and `<sup>` work |
-| `{delete}`, `{del}`, `{underline}`, `{u}`, `{smallcaps}`, `{sc}` | Planned | deleted and underlined text, and small capitals | issue 145; `<del>` and `<u>` work |
+| `{abbreviation}`, `{abbr}` | Works | an abbreviation with its meaning | [Roles](/en/books/blyss/authoring/markdown-spice/#roles) |
+| `{keyboard}`, `{kbd}` | Works | a key | |
+| `{subscript}`, `{sub}`, `{superscript}`, `{sup}` | Works | lowered and raised text | |
+| `{delete}`, `{del}`, `{strike}`, `{underline}`, `{u}`, `{smallcaps}`, `{sc}` | Works | deleted and underlined text, and small capitals | small capitals need the starter's rule for the class `smallcaps` |
 | `{button}` | Planned | a link that looks like a button | issue 145 |
 | `{term}` | Planned | a reference to a glossary | issue 145 |
 | `{cite}`, `{cite:p}`, `{cite:t}` and their kind | Considered | [citations](https://mystmd.org/guide/citations) | |
