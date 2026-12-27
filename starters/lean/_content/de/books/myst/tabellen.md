@@ -7,7 +7,7 @@ translationKey: myst-specs
 
 Diese Tabellen fassen zusammen, was Myst Schreibenden bietet und was Blyss daraus macht. Sie sind ein Überblick: Die [Spezifikation](https://mystmd.org/spec) und der [Leitfaden von Myst](https://mystmd.org/guide), beide auf Englisch, enthalten die Einzelheiten, der [Fahrplan](/de/books/myst/fahrplan/) die Pläne.
 
-Stand: 26. Dezember 2026, mit Blyss 2.0.0, das noch nicht erschienen ist, und `mystmd` 1.15.0. Myst nennt seine Spezifikation unfertig, also kann sich auch seine Seite ändern.
+Stand: 27. Dezember 2026, mit Blyss 2.0.0, das noch nicht erschienen ist, und `mystmd` 1.15.0. Myst nennt seine Spezifikation unfertig, also kann sich auch seine Seite ändern.
 
 ## Der Stand
 

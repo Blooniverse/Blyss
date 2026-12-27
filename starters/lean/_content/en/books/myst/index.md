@@ -20,6 +20,6 @@ New to directives and roles? [Markdown and more](/en/books/blyss/markdown-and-mo
 
 ## About this book
 
-- **Status**: 26 December 2026, with Blyss 2.0.0, which is not yet released, Myst's tool `mystmd` 1.15.0 and Jupyter Book 2.2.0.
+- **Status**: 27 December 2026, with Blyss 2.0.0, which is not yet released, Myst's tool `mystmd` 1.15.0 and Jupyter Book 2.2.0.
 - **Your copy**: this book is part of the starter, so your website holds the status of the version of Blyss that created it. The [latest version](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/en/books/myst/index.md) is on Github. Delete the book if you do not need it: it lies in `_content/<language>/books/myst/`, and `books` in `blyss.config.js` names it.
 - **Tests**: what this book says about taking texts to Myst and back was tried with the real tools. A test compares the directives, roles and fields in [Myst specs](/en/books/myst/specs/) with Blyss itself, so that these tables cannot fall behind unnoticed.

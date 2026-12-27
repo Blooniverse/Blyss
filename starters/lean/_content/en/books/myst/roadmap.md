@@ -7,7 +7,7 @@ translationKey: myst-roadmap
 
 This roadmap gives an order, not dates. The issues on Github hold the details: [issue 145](https://github.com/Blooniverse/Blyss/issues/145) plans the building blocks and roles, [issue 161](https://github.com/Blooniverse/Blyss/issues/161) the front matter, the components and the widgets.
 
-Status: 26 December 2026. The [latest version](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/en/books/myst/roadmap.md) is on Github.
+Status: 27 December 2026. The [latest version](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/en/books/myst/roadmap.md) is on Github.
 
 ## What is done
 
@@ -36,7 +36,7 @@ Status: 26 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 
 On demand, once a website needs them:
 
-- **Widgets as packages** of npm, with a stable interface for components ([issue 92](https://github.com/Blooniverse/Blyss/issues/92)).
+- **Components as packages** of npm, once their interface is stable ([issue 92](https://github.com/Blooniverse/Blyss/issues/92)). [Widgets](/en/books/blyss/components/widgets-with-packages/) can come from packages already.
 - **All of YAML** in the front matter, such as texts of several lines, through a further package. (Issue 161)
 - **Little interactive explanations**, such as a recipe in a text whose numbers follow a slider. (Issue 145)
 
