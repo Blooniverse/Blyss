@@ -281,6 +281,45 @@ details.admonition.commands { padding: .35em .6em; color: var(--color202grey); b
 .card-link :is(a, button, summary, label, input, select, textarea, iframe, embed, audio[controls], video[controls],
   [tabindex]):not(.card-link > .card-title > a) { position: relative; z-index: 1; }
 
+/* Timelines, <div class="timeline"> around a Markdown list: its items stand along a line, those of a bulleted list at
+   filled dots, those of a numbered one at rings with their numbers. The dots have borders as wide as they are, which
+   forced colours and print keep; the empty marker, unlike none, lets Safari still announce a list. */
+.timeline { margin-bottom: 1rem; text-align: start; }
+.timeline > :is(ul, ol) { --dot: .8em; --list-indent: 0em; margin: 0; padding-left: 2.1em; list-style-type: ""; }
+.timeline > ol { --dot: 1.6em; }
+.timeline > * > li { position: relative; padding-bottom: .6em; }
+.timeline > * > li:last-child { padding-bottom: 0; }
+.timeline > * > li::before {
+  content: "";
+  position: absolute;
+  top: calc(.7em - var(--dot) / 2); /* the middle of the first line */
+  left: calc(-1.3em - var(--dot) / 2);
+  width: var(--dot);
+  height: var(--dot);
+  border: calc(var(--dot) / 2) solid var(--color202);
+  border-radius: 50%;
+  background: var(--color202); /* fills the gap that rounded borders leave in the middle */
+}
+.timeline > ol > li::before {
+  content: counter(list-item);
+  display: grid;
+  place-content: center;
+  border-width: 2px;
+  color: var(--color202);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap; /* a number of two digits stays whole in a wide font */
+  background: none;
+}
+.timeline > * > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(.7em + var(--dot) / 2);
+  bottom: calc(var(--dot) / 2 - .7em);
+  left: calc(-1.3em - 1px);
+  border-left: 2px solid var(--color202border);
+}
+
 /* Images and figures, ```{image} and ```{figure}: their align sets one of these classes, without which they stand
    like the text around them. A figure shows its caption below its image, in smaller type. */
 .align-left { text-align: left; }
