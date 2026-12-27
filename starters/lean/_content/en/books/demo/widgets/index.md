@@ -1,8 +1,8 @@
 ---
 title: Widgets
 description: Put a small interactive program on a page with Myst's directive {anywidget}, such as a recipe that scales with your guests.
-order: 11
-translationKey: demo-components-widgets
+order: 3
+translationKey: demo-widgets
 ---
 
 Sometimes a page should do something of its own: scale a recipe, convert a price, roll the dice. A *widget* is such a small program, a file of Javascript that you or someone else has written. Your text names the file and gives it the data, and the page brings it to life.
@@ -60,9 +60,12 @@ The same widget serves every recipe and every language, since all its words are 
 
 The widget loads when it comes near the window. Without Javascript, a short text takes its place.
 
+## In this chapter
+
+1. [A packing list with Preact](/en/books/demo/widgets/packing-list/): a widget built with a package of npm; your website needs none.
+2. [A solar system to explore](/en/books/demo/widgets/solar-system/): a large widget, with the planets in three dimensions on any date.
+
 ## Learn more
 
-- [A packing list with Preact](/en/books/demo/components/packing-list/), a widget built with a package
-- [A solar system to explore](/en/books/demo/components/solar-system/), a large widget
 - [Widgets in the Documentation](/en/books/blyss/components/#widgets), with a widget to write yourself
 - [Widgets in Myst](https://mystmd.org/guide/widgets), which reads the same directive

@@ -19,7 +19,7 @@ Der Starter enthält diese Komponenten. Jedes Dokument des [Demo-Buchs](/de/book
 | `componentMermaid` | Mermaid-Diagramme; siehe [Diagramme und Codeblöcke](#diagramme-und-codeblöcke) | [Mermaid-Diagramme](/de/books/demo/komponenten/mermaid-diagramme/) |
 | `componentFlowchart` | Flussdiagramme, gezeichnet von flowchart.js | [Flussdiagramme](/de/books/demo/komponenten/flussdiagramme/) |
 | `componentVegaLite` | Vega-Lite-Diagramme | [Vega-Lite-Diagramme](/de/books/demo/komponenten/vega-lite-diagramme/) |
-| `componentAnywidget` | Widgets, kleine eigene interaktive Programme; siehe [Widgets](#widgets) | [Widgets](/de/books/demo/komponenten/widgets/) |
+| `componentAnywidget` | Widgets, kleine eigene interaktive Programme; siehe [Widgets](#widgets) | [Widgets](/de/books/demo/widgets/) |
 | `componentLiveDemo` | Markdown, das Besuchende neben seinem Ergebnis bearbeiten; siehe [Markdown im Browser](#markdown-im-browser) | [Live-Demo](/de/books/demo/komponenten/live-demo/) |
 | `componentFlower` | eine experimentelle Blume, die bei jedem Klick ein Blütenblatt verliert | [Blume](/de/books/demo/komponenten/blume/) |
 

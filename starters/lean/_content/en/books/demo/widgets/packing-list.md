@@ -1,8 +1,8 @@
 ---
 title: A packing list with Preact
 description: A small widget that comes ready-built with the npm package Preact, so your website needs neither package nor build tool.
-order: 12
-translationKey: demo-components-packing-list
+order: 1
+translationKey: demo-widgets-packing-list
 ---
 
 Thousands of ready-made packages of Javascript are free to use, and a widget can build on them. This one uses [Preact](https://preactjs.com/), a small relative of React. Preact redraws a list whenever something on it changes. The package is already in the file of the widget: you install nothing.
@@ -51,7 +51,7 @@ All words are in the data. `{count}`, `{total}` and `{item}` stand for what the 
 
 1. Copy the block above into a page. The starter has `packing-list.mjs` and `packing-list.css` in `widgets/`.
 2. Write a `title` and `items` of your own.
-3. Translate the other texts too for another language, as the [German translation](/de/books/demo/komponenten/packliste/) of this doc does.
+3. Translate the other texts too for another language, as the [German translation](/de/books/demo/widgets/packliste/) of this doc does.
 
 The page keeps no changes: when it loads again, the list starts afresh. Compressed and with Preact in it, the widget takes about 7 kilobytes.
 
@@ -66,5 +66,5 @@ npx esbuild widgets/sources/packing-list.jsx --bundle --format=esm --jsx=automat
 
 ## Learn more
 
-- [Widgets](/en/books/demo/components/widgets/), with a recipe that needs no package
+- [Widgets](/en/books/demo/widgets/), with a recipe that needs no package
 - [Widgets with packages and React](/en/books/blyss/components/widgets-with-packages/), on how Blyss can build such widgets for you

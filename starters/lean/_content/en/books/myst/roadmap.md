@@ -24,7 +24,7 @@ Status: 27 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 | 2.0.0 | Components are directives, such as `{componentSlider}` | [164](https://github.com/Blooniverse/Blyss/pull/164) |
 | 2.0.0 | Widgets with `{anywidget}`, diagrams with `{mermaid}`, and paths as in Myst | [165](https://github.com/Blooniverse/Blyss/pull/165) |
 | 2.0.0 | A comparison of terms, in [Terminology](/en/books/blyss/terminology/) | [166](https://github.com/Blooniverse/Blyss/pull/166) |
-| 2.0.0 | A [solar system](/en/books/demo/components/solar-system/), which shows how far a widget can go | [168](https://github.com/Blooniverse/Blyss/pull/168) |
+| 2.0.0 | A [solar system](/en/books/demo/widgets/solar-system/), which shows how far a widget can go | [168](https://github.com/Blooniverse/Blyss/pull/168) |
 | 2.0.0 | [Widgets in JSX and Typescript](/en/books/blyss/components/widgets-with-packages/), with React and other packages of npm. Finished modules (`.mjs` and `.js`) are published as they are, as in Myst | [170](https://github.com/Blooniverse/Blyss/pull/170) |
 
 ## What comes next

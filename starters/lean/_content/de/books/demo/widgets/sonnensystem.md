@@ -1,11 +1,11 @@
 ---
 title: Ein Sonnensystem zum Erkunden
 description: Mit wenigen Zeilen Markdown zeigt ein Widget die Planeten in drei Dimensionen dort, wo sie am gewählten Datum wirklich stehen.
-order: 13
-translationKey: demo-components-solar-system
+order: 2
+translationKey: demo-widgets-solar-system
 ---
 
-Wie viel passt in ein einziges [Widget](/de/books/demo/komponenten/widgets/)? Ein ganzes Sonnensystem. Die Planeten umkreisen die Sonne in drei Dimensionen, jeder dort, wo er am angezeigten Datum wirklich steht.
+Wie viel passt in ein einziges [Widget](/de/books/demo/widgets/)? Ein ganzes Sonnensystem. Die Planeten umkreisen die Sonne in drei Dimensionen, jeder dort, wo er am angezeigten Datum wirklich steht.
 
 ## So sieht es aus
 
@@ -79,11 +79,11 @@ Die ersten beiden Zeilen nennen das Widget und sein Stylesheet. Die Daten gehör
 1. Kopieren Sie den Block oben in eine Seite. Der Starter hat `solar-system.mjs` und `solar-system.css` in `widgets/`.
 2. Schreiben Sie eigene Momente, jeden mit einem `text` und einem `date` von 1800 bis 2050. Bei Bedarf kommt `"true": true` für wahre Abstände oder ein `zoom` hinzu. Ein Datum gilt als Mittag in koordinierter Weltzeit (UTC). Für ein Ereignis von wenigen Stunden ergänzen Sie die Uhrzeit, wie in `"2012-06-06T01:30Z"`.
 3. Legen Sie mit `"start": "1969-07-20"` ein erstes Datum fest; ohne es beginnt das Bild heute.
-4. Übersetzen Sie für eine weitere Sprache die Wörter in `names` und `labels`. Ohne die beiden spricht das Widget Englisch, wie in der [englischen Übersetzung](/en/books/demo/components/solar-system/) dieses Dokuments.
+4. Übersetzen Sie für eine weitere Sprache die Wörter in `names` und `labels`. Ohne die beiden spricht das Widget Englisch, wie in der [englischen Übersetzung](/en/books/demo/widgets/solar-system/) dieses Dokuments.
 
 Das Widget ist eine Datei von rund 32 Kilobyte und kommt ohne Bibliothek aus. Es lädt erst, wenn es in die Nähe des Fensters kommt. Die Bahnen stammen aus der [Tabelle der ungefähren Positionen](https://ssd.jpl.nasa.gov/planets/approx_pos.html) des Jet Propulsion Laboratory (JPL), das Raumsonden steuert. Sie sind genau genug für einen Blick an den Himmel, aber nicht für einen Flug zum Mars.
 
 ## Mehr erfahren
 
-- [Widgets](/de/books/demo/komponenten/widgets/), mit einem kleinen Widget für den Anfang
+- [Widgets](/de/books/demo/widgets/), mit einem kleinen Widget für den Anfang
 - [Widgets in der Dokumentation](/de/books/blyss/komponenten/#widgets), zum Selbstschreiben

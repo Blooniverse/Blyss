@@ -1,7 +1,7 @@
 ---
 title: Agentic co-authoring
 description: Write with an AI agent in turns, and let every reader see who wrote what, and when.
-order: 4
+order: 5
 translationKey: demo-agentic
 ---
 
