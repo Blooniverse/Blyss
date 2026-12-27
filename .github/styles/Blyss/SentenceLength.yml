@@ -1,8 +1,10 @@
-extends: occurrence
-message: "Try to keep a sentence to 20 words at most: split it, or cut what the reader does not need."
+extends: existence
+message: "Try to keep a sentence to 20 words, or about 25 if it reads better whole: split it, or cut what the reader does not need."
 link: https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md#writing
 level: suggestion
 scope: sentence
-max: 20
+nonword: true
+# 26 words or more without a colon between them: a colon before a space ends a sentence for this count.
 # A word may hold an apostrophe, a hyphen or a dot, as in don't, open-source and Node.js.
-token: "[\\p{L}\\p{N}]+(?:['’.\\-/][\\p{L}\\p{N}]+)*"
+tokens:
+  - "(?>[\\p{L}\\p{N}]+(?:['’.\\-/][\\p{L}\\p{N}]+)*)(?:(?:[^\\p{L}\\p{N}:]|:(?!\\s|$))+(?>[\\p{L}\\p{N}]+(?:['’.\\-/][\\p{L}\\p{N}]+)*)){25,}"

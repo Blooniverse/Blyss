@@ -146,7 +146,14 @@ These rules apply to the texts of `README.md`, `AGENTS.md` and the starter, `sta
 - Let a link's text name its target, never "here" or "hier", and link a page in its own language.
 - Spell out an abbreviation where a text first uses it, followed by the abbreviation in parentheses: "Azure Static Web Apps (Azure SWA)". Later mentions use the abbreviation. It needs neither if every reader knows it, such as HTML or URL. The same goes for a compact list whose items each sum up a subject in a few words, such as the features in `README.md`: "AIO & SEO: Semantic RDF graph as JSON-LD".
 - Keep punctuation simple: write "eg" and "ie" without full stops and without a comma after them, never `e.g.` or `i.e.,`.
-- Keep sentences short in both languages: 15 to 20 words at most. This applies to regular prose and, as far as feasible, to technical and scientific prose. Vale suggests a change from 21 words on.
+- Keep sentences short in both languages: aim for 20 words at most. This applies to regular prose and, as far as feasible, to technical and scientific prose.
+  - Up to about 25 words are fine if the sentence reads better whole. A longer one is a rare, deliberate exception. Vale suggests a change from 26 words on.
+  - A colon that a full stop could replace ends a sentence for this count: each side counts separately. Use only one such colon per sentence.
+  - Keep the colon before a list or an explanation; don't start a new sentence with "This is" or "Das sind" instead.
+  - Keep a semicolon between two clauses that belong together, such as a rule and its constraint, condition or exception.
+  - Attach a short afterthought with an en dash, at most one per sentence: "Blyss depends on three packages – none of which has dependencies of its own". A pair of dashes around an insertion counts as one.
+  - Avoid runs of short sentences, and don't start an English sentence with "So". In German, "So" is fine.
+  - Keep the meaning when you split a sentence. Add no emphasis, leave no unclear "it" or "them", and let nothing sound like a fault.
 - Try to avoid several commas in one sentence, except in a short list. Use parentheses, a semicolon, an en dash or a new sentence instead:
   - **Before**: "Today is a wonderful day, and I am going to do this and that, but without a hat, and that's how I like it!"
   - **After**: "Today is a wonderful day, and I am going to do this and that; but without a hat – and that's how I like it!"
@@ -154,6 +161,7 @@ These rules apply to the texts of `README.md`, `AGENTS.md` and the starter, `sta
 - Check a text with [Vale](https://vale.sh/): `vale sync` once, then `vale README.md AGENTS.md starters/lean`. `.vale.ini` and the style in `.github/styles/Blyss/` check most of these rules; `ci-dev-lint-prose.yml` annotates the lines that a pull request adds. Check yourself what Vale cannot:
   - It cannot judge a term or a gender form without a star. Nor can it judge a translated piece of code or a link into the other language.
   - It checks that a paragraph spells out an abbreviation but not that it does so before the first use. It skips the abbreviations in lists.
+  - It counts the words of a sentence, up to a colon and from there on. It does not notice choppy runs, a second colon or dash, or a changed meaning.
   - It suggests fewer commas only where five or more words stand between two of them. It does not know which commas German grammar requires. A suggestion may stay if the sentence reads best as it is.
   - It skips the texts inside a fenced directive such as `{contribution}`, in the settings of a component and in `blyss.config.js`.
 

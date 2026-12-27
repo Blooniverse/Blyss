@@ -6,6 +6,8 @@ Adapt this guide to your website: an agent follows it for every text it writes.
 
 - Write for <the readers of the website, such as "developers who build small websites">.
 - Be clear and concrete: short sentences, active voice, one idea per paragraph.
+- Aim for 20 words per sentence at most; up to about 25 are fine if it reads better whole. A colon ends a sentence for this count.
+- Prefer a colon before an explanation, a semicolon before a condition and an en dash before an afterthought to a run of very short sentences.
 - Address the reader as "you" in English and as "Sie" in German.
 
 ## Structure
