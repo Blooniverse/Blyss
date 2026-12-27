@@ -19,7 +19,7 @@ Open the [English not-found page](/en/404.html). On your published website, a ho
 A not-found page shows the way back.
 ```
 
-The page has the top bar, the footer and the overlay of every other page. So readers can carry on from there.
+The page has the top bar, the footer and the overlay of every other page, so readers can carry on from there.
 
 ## The code
 
@@ -42,7 +42,7 @@ The page you requested does not exist. It may have been moved or deleted.
 
 1. Write `pages/404.md` in each language, in the tone of your website.
 2. Link with paths from the root, such as `/en/`, since the page can appear at any address.
-3. Rely on Blyss for the rest. It publishes the page as `/<language>/404.html`, and the one of the default language as `/404.html` too. The page stays out of the sitemap, and the starter's template asks search engines not to index it.
+3. Rely on Blyss for the rest: it publishes the page as `/<language>/404.html`, and the one of the default language as `/404.html` too. The page stays out of the sitemap, and the starter's template asks search engines not to index it.
 4. Name your host in `hosting` in `blyss.config.js`, and the build writes the file that makes it show the page.
 
 ## Learn more

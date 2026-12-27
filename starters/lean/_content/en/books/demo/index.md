@@ -4,9 +4,9 @@ description: A tour of everything Blyss does for authors and readers – each fe
 translationKey: demo
 ---
 
-Welcome to the tour. Each doc of this book shows one thing that Blyss does for you. First comes the feature itself, live on the page. The few lines of Markdown or settings behind it follow, then a short how-to. Where you want the full story, a link leads into the [Documentation](/en/books/blyss/).
+Welcome to the tour. Each doc of this book shows one thing that Blyss does for you: first comes the feature itself, live on the page. The few lines of Markdown or settings behind it follow, then a short how-to. Where you want the full story, a link leads into the [Documentation](/en/books/blyss/).
 
-This book is itself a demonstration. A website can hold several books, and the top bar lists them in a menu. Each book has its own navigation, its own previous and next links and its own feed. Replace or delete this one in your website: it lies in `_content/<language>/books/demo/`, and `books` in `blyss.config.js` names it.
+This book is itself a demonstration: a website can hold several books, and the top bar lists them in a menu. Each book has its own navigation, its own previous and next links and its own feed. Replace or delete this one in your website: it lies in `_content/<language>/books/demo/`, and `books` in `blyss.config.js` names it.
 
 ## Chapters
 

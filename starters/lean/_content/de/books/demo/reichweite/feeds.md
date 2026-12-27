@@ -5,7 +5,7 @@ order: 3
 translationKey: demo-reach-feeds
 ---
 
-Wer Ihre Website schätzt, möchte Ihre Neuigkeiten mitbekommen, ohne täglich nachzusehen. Dafür schreibt Blyss Feeds im Format Really Simple Syndication (RSS). Ein Feedreader zeigt dann jeden neuen Beitrag und jedes neue Dokument an.
+Wer Ihre Website schätzt, möchte Ihre Neuigkeiten mitbekommen, ohne täglich nachzusehen. Dafür schreibt Blyss Feeds im Format Really Simple Syndication (RSS): Ein Feedreader zeigt dann jeden neuen Beitrag und jedes neue Dokument an.
 
 ## So sieht es aus
 

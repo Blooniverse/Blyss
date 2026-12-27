@@ -5,7 +5,7 @@ order: 1
 translationKey: demo-languages-equal
 ---
 
-In einer Website mit Blyss liegt keine Sprache als Übersetzungsschicht über einer anderen. Jede hat ihre eigenen Inhalte und ihre eigenen Adressen. Für Ihr deutschsprachiges Publikum schreiben Sie daher so frei wie für das englischsprachige.
+In einer Website mit Blyss liegt keine Sprache als Übersetzungsschicht über einer anderen. Jede hat ihre eigenen Inhalte und ihre eigenen Adressen: Für Ihr deutschsprachiges Publikum schreiben Sie daher so frei wie für das englischsprachige.
 
 ## So sieht es aus
 

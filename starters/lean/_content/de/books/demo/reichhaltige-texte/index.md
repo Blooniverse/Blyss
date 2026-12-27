@@ -5,7 +5,7 @@ order: 2
 translationKey: demo-rich-texts
 ---
 
-Blyss ergänzt Markdown um das, was ein Text braucht, um zu informieren und zu überzeugen. Dazu gehören auffällige Boxen, nummerierte Abbildungen, echte Formeln und mehr. Sie schreiben weiterhin einfache Textdateien; Blyss macht daraus eine ansprechende Seite. Markdown selbst behandelt das Dokument [Markdown und mehr](/de/books/blyss/markdown-und-mehr/) der Dokumentation; dieses Kapitel zeigt, was Blyss hinzufügt.
+Blyss ergänzt Markdown um das, was ein Text braucht, um zu informieren und zu überzeugen: auffällige Boxen, nummerierte Abbildungen, echte Formeln und mehr. Sie schreiben weiterhin einfache Textdateien; Blyss macht daraus eine ansprechende Seite. Markdown selbst behandelt das Dokument [Markdown und mehr](/de/books/blyss/markdown-und-mehr/) der Dokumentation; dieses Kapitel zeigt, was Blyss hinzufügt.
 
 ```{tip} Jedes Dokument dieses Kapitels führt sich selbst vor
 Jedes Dokument zeigt die Funktion zuerst in Aktion, dann das Markdown dahinter, bereit zum Kopieren.

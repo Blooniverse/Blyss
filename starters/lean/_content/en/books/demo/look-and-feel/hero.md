@@ -5,7 +5,7 @@ order: 4
 translationKey: demo-look-hero
 ---
 
-The *hero* is the showcase of your home page. It stands below the text and shows what you want every visitor to see. That may be a gallery, a diagram or a few cards that make your case. On a large screen, the hero slides up over the page as the reader scrolls.
+The *hero* is the showcase of your home page. It stands below the text and shows what you want every visitor to see: a gallery, a diagram or a few cards that make your case. On a large screen, the hero slides up over the page as the reader scrolls.
 
 ## See it
 
@@ -21,7 +21,7 @@ The home page with its hero below the text.
 
 ## The code
 
-`_content/en/hero.md` holds all of the hero, in its order. It is Markdown as in a page, with text, [cards](/en/books/demo/look-and-feel/cards/) and components. Each component has a block with its own settings and text. Here a slider above two cards:
+`_content/en/hero.md` holds all of the hero, in its order: Markdown as in a page, with text, [cards](/en/books/demo/look-and-feel/cards/) and components. Each component has a block with its own settings and text. Here a slider above two cards:
 
 ````markdown
 ```{componentSlider}

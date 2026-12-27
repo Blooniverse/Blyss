@@ -5,7 +5,7 @@ order: 4
 translationKey: demo-rich-texts-code
 ---
 
-Code is easier to read in colour. Name the language of a code block, and Blyss highlights it with highlight.js while it builds the website. The page needs no script for it, and readers see the colours at once.
+Code is easier to read in colour. Name the language of a code block, and Blyss highlights it with highlight.js while it builds the website: the page needs no script for it, and readers see the colours at once.
 
 ## See it
 
@@ -84,7 +84,7 @@ tar -czf "backup-$(date +%F).tar.gz" photos/
 ## How to
 
 - Write the language after the three backticks that open a code block, such as `python`, `js`, `css`, `bash`, `yaml` or `sql`.
-- Use any of the many languages that highlight.js knows. A block without a language or with an unknown one stays plain.
+- Use any of the many languages that highlight.js knows; a block without a language or with an unknown one stays plain.
 - Give a code block a title, such as the name of a file: put it in a callout between colons.
 - Let long lines be: a code block scrolls sideways, also with the keyboard.
 

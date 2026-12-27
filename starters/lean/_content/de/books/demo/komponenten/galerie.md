@@ -9,7 +9,7 @@ Erzählen Sie eine Geschichte in Bildern: Die Galerie reiht Ihre Bilder auf und 
 
 ## So sieht es aus
 
-Ein Tag am See, vom Morgengrauen bis zur Nacht. Blättern Sie mit den Pfeilen oder den Pfeiltasten weiter. Klicken oder tippen Sie auf das Bild in der Mitte, um es größer zu sehen. Auch dort blättern die Pfeiltasten weiter.
+Ein Tag am See, vom Morgengrauen bis zur Nacht. Blättern Sie mit den Pfeilen oder den Pfeiltasten weiter. Klicken oder tippen Sie auf das Bild in der Mitte, um es größer zu sehen: Auch dort blättern die Pfeiltasten weiter.
 
 ```{componentGallery}
 ---
@@ -74,7 +74,7 @@ animationSpeedScrolling: 800ms
 ## So geht's
 
 - Legen Sie Ihre Bilder in `static/` ab, zum Beispiel in `static/assets/img/`, und verlinken Sie sie mit `/assets/img/…`.
-- Schreiben Sie einen Listenpunkt pro Bild: das Bild mit seinem Alternativtext, dann seinen Bildtext. Der Bildtext darf Markdown wie *Hervorhebungen* enthalten.
+- Schreiben Sie einen Listenpunkt pro Bild: das Bild mit seinem Alternativtext, dann seinen Bildtext; der Bildtext darf Markdown wie *Hervorhebungen* enthalten.
 - Setzen Sie `title` und jede Einstellung der Galerie im Block. `heightOverall` etwa ist die Höhe des Streifens, `heightExpanded` die des vergrößerten Bildes.
 - Lassen Sie eine Einstellung weg, behält die Galerie die aus `components.componentGallery` in `blyss.config.js`.
 

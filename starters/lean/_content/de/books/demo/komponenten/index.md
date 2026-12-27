@@ -5,7 +5,7 @@ order: 4
 translationKey: demo-components
 ---
 
-Eine *Komponente* ist ein fertiger Baustein, etwa eine Galerie oder ein Schieberegler. Sie setzen ihn mit einem Block aus zwei Zeilen in eine Seite, einen Beitrag oder ein Dokument. Mit eigenen Einstellungen und eigenem Text zeigt dieselbe Komponente an jeder Stelle andere Bilder, Texte und Einstellungen. Ihre Vorgaben bleiben dabei unverändert.
+Eine *Komponente* ist ein fertiger Baustein, etwa eine Galerie oder ein Schieberegler. Sie setzen ihn mit einem Block aus zwei Zeilen in eine Seite, einen Beitrag oder ein Dokument. Mit eigenen Einstellungen und eigenem Text zeigt dieselbe Komponente an jeder Stelle andere Bilder, Texte und Einstellungen; ihre Vorgaben bleiben dabei unverändert.
 
 ```{componentGallery}
 ---

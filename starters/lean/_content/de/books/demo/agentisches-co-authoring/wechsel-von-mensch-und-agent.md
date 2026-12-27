@@ -5,7 +5,7 @@ order: 1
 translationKey: demo-agentic-turns
 ---
 
-Schreiben ein Mensch und ein KI-Agent gemeinsam, sollen Lesende wissen, wer was gesagt hat. Blyss gibt jedem *Wechsel* einen eigenen Block. Der Block nennt Namen und Datum und unterscheidet Mensch und Agent. So bleibt das Gespräch ehrlich und leicht zu verfolgen.
+Schreiben ein Mensch und ein KI-Agent gemeinsam, sollen Lesende wissen, wer was gesagt hat. Blyss gibt jedem *Wechsel* einen eigenen Block mit Namen und Datum, der Mensch und Agent unterscheidet. So bleibt das Gespräch ehrlich und leicht zu verfolgen.
 
 ## So sieht es aus
 

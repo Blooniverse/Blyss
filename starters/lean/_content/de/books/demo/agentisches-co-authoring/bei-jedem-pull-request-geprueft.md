@@ -57,7 +57,7 @@ jobs:
 
 - Legen Sie Ihre Website in einem Github-Repository ab: Der Workflow läuft bei jedem Pull Request und jedem Push auf `main`.
 - Lassen Sie den Agenten nach jeder Änderung `npx blyss check --json` ausführen und jeden Eintrag in `errors` beheben.
-- Lesen Sie auch die `warnings`, etwa zu einer fehlenden Übersetzung. Sie halten den Build nicht auf, zeigen aber, was einer Seite noch fehlt.
+- Lesen Sie auch die `warnings`, etwa zu einer fehlenden Übersetzung: Sie halten den Build nicht auf, zeigen aber, was einer Seite noch fehlt.
 - Verlassen Sie sich auch bei Entwürfen auf die Prüfung, denn sie schließt diese ein. Würde ein Entwurf den Build brechen, fällt das lange vor der Veröffentlichung auf.
 
 ## Mehr erfahren

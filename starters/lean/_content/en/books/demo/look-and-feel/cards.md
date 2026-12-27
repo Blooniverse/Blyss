@@ -9,7 +9,7 @@ translationKey: demo-look-cards
 
 ## See it
 
-Open the overlay with the button **Overlay** at the bottom of this window. Its three cards "Good to know" stand side by side below the slider. The hero of the [home page](/en/) shows the cards "Why Blyss" with lists, links and a callout.
+Open the overlay with the button **Overlay** at the bottom of this window: its three cards "Good to know" stand side by side below the slider. The hero of the [home page](/en/) shows the cards "Why Blyss" with lists, links and a callout.
 
 ```{figure} /assets/img/demo/look/cards.svg
 :alt: A sketch of three cards side by side under a dark heading. Each has a blue title and a list, and one has a callout.
@@ -29,7 +29,7 @@ The cards of the overlay stand in `_content/en/overlay.md`, below a `###` headin
 ::::{grid} 1 1 2 3
 
 :::{card} On the pages you choose
-The overlay waits as a bar at the bottom of the window. `overlay.showOn` in `blyss.config.js` switches it on or off for each kind of page. The kinds are pages, posts, docs, home pages, lists and "not found" pages.
+The overlay waits as a bar at the bottom of the window. `overlay.showOn` in `blyss.config.js` switches it on or off for each kind of page: pages, posts, docs, home pages, lists and "not found" pages.
 :::
 
 :::{card} Its own content

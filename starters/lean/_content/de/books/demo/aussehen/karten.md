@@ -9,7 +9,7 @@ translationKey: demo-look-cards
 
 ## So sieht es aus
 
-Öffnen Sie das Overlay mit der Schaltfläche **Overlay** unten in diesem Fenster. Seine drei Karten "Gut zu wissen" stehen nebeneinander unter dem Schieberegler. Auf der [Startseite](/de/) zeigt der Hero die Karten "Warum Blyss" mit Listen, Links und einer Hinweisbox.
+Öffnen Sie das Overlay mit der Schaltfläche **Overlay** unten in diesem Fenster: Seine drei Karten "Gut zu wissen" stehen nebeneinander unter dem Schieberegler. Auf der [Startseite](/de/) zeigt der Hero die Karten "Warum Blyss" mit Listen, Links und einer Hinweisbox.
 
 ```{figure} /assets/img/demo/look/cards.svg
 :alt: Skizze von drei Karten nebeneinander unter einer dunklen Überschrift. Jede hat einen blauen Titel und eine Liste, eine auch eine Hinweisbox.

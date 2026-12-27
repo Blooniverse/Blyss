@@ -65,7 +65,7 @@ Jeder Block kann ein Label haben, wie dieser Absatz, und ein Link mit eigenem Te
 - Vergeben Sie jedes Label nur einmal pro Seite, aus Buchstaben, Ziffern und Bindestrichen, etwa `abb-baum`.
 - Verweisen Sie darauf mit einem leeren Link, `[](#abb-baum)`, oder mit `{ref}`, `{numref}` oder `{eq}` vor dem Label in Backticks.
 - Schreiben Sie `%s` in den Text eines `{numref}` oder `{number}` in einen Linktext, wo die Nummer stehen soll.
-- Verlassen Sie sich auf den Build: Er stoppt bei einem Verweis auf ein Label, das der Seite fehlt. So bricht kein Verweis unbemerkt.
+- Verlassen Sie sich auf den Build: Er stoppt bei einem Verweis auf ein Label, das der Seite fehlt; so bricht kein Verweis unbemerkt.
 
 ## Mehr erfahren
 

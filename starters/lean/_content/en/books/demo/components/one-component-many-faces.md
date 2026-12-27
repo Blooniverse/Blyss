@@ -5,7 +5,7 @@ order: 11
 translationKey: demo-components-many-faces
 ---
 
-Set a component up once and use it wherever it helps. Each block gives it a title, a text and settings of its own. So one slider can rate a spice and another beside it can set a temperature, without touching the defaults.
+Set a component up once and use it wherever it helps: each block gives it a title, a text and settings of its own. One slider can rate a spice while another beside it sets a temperature, without touching the defaults.
 
 ## See it
 
@@ -45,7 +45,7 @@ Degrees Celsius for each kind of tea.
 
 Components also live outside the text:
 
-- The *overlay* is the bar at the bottom of this page. Open it, and it shows a slider with a title and a text of its own.
+- The *overlay* is the bar at the bottom of this page: open it, and it shows a slider with a title and a text of its own.
 - The *hero* is the region below the content of the [home page](/en/). It can show any component as well, such as a gallery or a diagram.
 
 ## The code

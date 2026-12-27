@@ -11,7 +11,7 @@ Every piece of software that a website relies on needs updates, and each update 
 
 - **Three dependencies**: marked reads Markdown, highlight.js colours code and Temml turns formulae into MathML. Everything else is Node.js itself.
 - **A server with none**: `blyss serve` (for previews on your computer) uses nothing but Node.js and serves only the files in `public/`.
-- **Nothing to patch at night**: the published website is plain files. It has no database, no login and no code on the server that an attacker could exploit.
+- **Nothing to patch at night**: the published website is plain files – with no database, no login and no code on the server that an attacker could exploit.
 - **Safe links**: a link to another website opens in a new tab. From there, that website cannot reach back into your page. Try it with [Blyss on Github](https://github.com/Blooniverse/Blyss).
 
 That link, as the build writes it:
@@ -22,7 +22,7 @@ That link, as the build writes it:
 
 ## The code
 
-You write the link as usual. The build itself adds `target=_blank` and `rel=noopener` to every link that leads away from `site.baseUrl`. It does so in the texts, the templates, the navigation and the components alike.
+You write the link as usual: the build itself adds `target=_blank` and `rel=noopener` to every link that leads away from `site.baseUrl`. It does so in the texts, the templates, the navigation and the components alike.
 
 ```markdown
 Try it with [Blyss on Github](https://github.com/Blooniverse/Blyss).

@@ -43,7 +43,7 @@ books: ["blyss", "demo"],
 1. Wählen Sie einen kurzen Namen für das Buch, etwa `handbuch`.
 2. Legen Sie seine Startseite an: `npx blyss new doc --book handbuch --slug index --lang de "Handbuch"`.
 3. Fügen Sie Dokumente hinzu: `npx blyss new doc --book handbuch --lang de "Erste Schritte"`.
-4. Nehmen Sie `"handbuch"` in `books` in `blyss.config.js` auf, um seinen Platz im Menü festzulegen. Ohne diesen Eintrag folgt das Buch den anderen nach seinem Namen.
+4. Nehmen Sie `"handbuch"` in `books` in `blyss.config.js` auf, um seinen Platz im Menü festzulegen; ohne diesen Eintrag folgt das Buch den anderen nach seinem Namen.
 
 ## Mehr erfahren
 

@@ -51,7 +51,7 @@ de: {
 ## So geht's
 
 - Suchen Sie das Label in `site.languages` von `blyss.config.js`, etwa `previous`, und ändern Sie seinen Text in jeder Sprache.
-- Geben Sie jeder Sprache dieselben Labels. Fehlt einer Sprache ein Label, stoppt der Build und nennt es in seiner Meldung.
+- Geben Sie jeder Sprache dieselben Labels: Fehlt einer Sprache ein Label, stoppt der Build und nennt es in seiner Meldung.
 - Ergänzen Sie eigene Labels, wie `github` im Starter. Nutzen Sie sie als Text eines Links in der Hauptnavigation.
 - Ein Label, das Blyss erzeugt (etwa `note`), erscheint auf Englisch, wenn Sie es in allen Sprachen weglassen.
 

@@ -4,9 +4,9 @@ description: Ein Rundgang durch alles, was Blyss für Autorinnen, Autoren und Le
 translationKey: demo
 ---
 
-Willkommen zum Rundgang. Jedes Dokument dieses Buchs zeigt eine Sache, die Blyss für Sie erledigt. Zuerst kommt die Funktion selbst, live auf der Seite. Es folgen die wenigen Zeilen Markdown oder Einstellungen dahinter, dann eine kurze Anleitung. Wo Sie mehr wissen möchten, führt ein Link in die [Dokumentation](/de/books/blyss/).
+Willkommen zum Rundgang. Jedes Dokument dieses Buchs zeigt eine Sache, die Blyss für Sie erledigt: Zuerst kommt die Funktion selbst, live auf der Seite. Es folgen die wenigen Zeilen Markdown oder Einstellungen dahinter, dann eine kurze Anleitung. Wo Sie mehr wissen möchten, führt ein Link in die [Dokumentation](/de/books/blyss/).
 
-Dieses Buch ist selbst eine Vorführung. Eine Website kann mehrere Bücher haben, und die obere Leiste führt sie in einem Menü. Jedes Buch hat seine eigene Navigation, seine eigenen Links zum vorigen und zum nächsten Dokument und seinen eigenen Feed. Ersetzen oder löschen Sie dieses hier in Ihrer Website: Es liegt in `_content/<Sprache>/books/demo/`, und `books` in `blyss.config.js` nennt es.
+Dieses Buch ist selbst eine Vorführung: Eine Website kann mehrere Bücher haben, und die obere Leiste führt sie in einem Menü. Jedes Buch hat seine eigene Navigation, seine eigenen Links zum vorigen und zum nächsten Dokument und seinen eigenen Feed. Ersetzen oder löschen Sie dieses hier in Ihrer Website: Es liegt in `_content/<Sprache>/books/demo/`, und `books` in `blyss.config.js` nennt es.
 
 ## Kapitel
 

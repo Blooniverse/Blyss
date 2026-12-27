@@ -5,7 +5,7 @@ order: 8
 translationKey: demo-look-own-theme
 ---
 
-The lean theme is a starting point, not a cage. Its templates, styles and components are files of your website. Change them, replace them or keep several themes side by side. Your texts stay as they are, and no update of Blyss overwrites your design.
+The lean theme is a starting point, not a cage. Its templates, styles and components are files of your website: change them, replace them or keep several themes side by side. Your texts stay as they are, and no update of Blyss overwrites your design.
 
 ## See it
 
@@ -17,7 +17,7 @@ The lean theme is a starting point, not a cage. Its templates, styles and compon
 Your text, your template and your colours make your page.
 ```
 
-Every page of this website is plain HTML from a template. This is the starter's `templates/hero.html`, which frames the [hero](/en/books/demo/look-and-feel/hero/) and the content after it. Blyss fills each placeholder in double braces.
+Every page of this website is plain HTML from a template. This is the starter's `templates/hero.html`, which frames the [hero](/en/books/demo/look-and-feel/hero/) and the content after it: Blyss fills each placeholder in double braces.
 
 ```html
 <aside class="hero" aria-label="{{heroLabel}}">

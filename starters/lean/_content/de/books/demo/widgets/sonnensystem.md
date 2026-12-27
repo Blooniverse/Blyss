@@ -5,7 +5,7 @@ order: 2
 translationKey: demo-widgets-solar-system
 ---
 
-Wie viel passt in ein einziges [Widget](/de/books/demo/widgets/)? Ein ganzes Sonnensystem. Die Planeten umkreisen die Sonne in drei Dimensionen, jeder dort, wo er am angezeigten Datum wirklich steht.
+Wie viel passt in ein einziges [Widget](/de/books/demo/widgets/)? Ein ganzes Sonnensystem: Die Planeten umkreisen die Sonne in drei Dimensionen, jeder dort, wo er am angezeigten Datum wirklich steht.
 
 ## So sieht es aus
 
@@ -38,7 +38,7 @@ Ziehen Sie am Bild, um es zu drehen, und klicken Sie auf einen Planeten, um ihn 
 Zum Ausprobieren:
 
 - **Ihr Geburtstag**: Wählen Sie das Datum, und sehen Sie, wo die Planeten standen.
-- **Wahre Abstände**: Setzen Sie das Häkchen, und die inneren Planeten schrumpfen zu einem Punkt neben der Sonne. Das Bild zeigt sie zunächst weiter auseinander und alle Planeten viel zu groß. Sonst könnten Sie sie nicht sehen.
+- **Wahre Abstände**: Setzen Sie das Häkchen, und die inneren Planeten schrumpfen zu einem Punkt neben der Sonne. Das Bild zeigt sie zunächst weiter auseinander und alle Planeten viel zu groß – sonst könnten Sie sie nicht sehen.
 - **Ein Moment**: Ein Klick auf einen der drei Buttons bringt Sie dorthin. Als sich Jupiter und Saturn 2020 trafen, standen die Erde und die beiden auf einer Linie.
 - **Die Zahlen**: Öffnen Sie "Positionen als Tabelle" unter dem Bild. Planeten mit demselben Winkel stehen von der Sonne aus in derselben Richtung. Die Tabelle folgt dem Datum und dient auch Besuchenden, die das Bild nicht sehen.
 
@@ -77,7 +77,7 @@ Die ersten beiden Zeilen nennen das Widget und sein Stylesheet. Die Daten gehör
 ## So geht's
 
 1. Kopieren Sie den Block oben in eine Seite. Der Starter hat `solar-system.mjs` und `solar-system.css` in `widgets/`.
-2. Schreiben Sie eigene Momente, jeden mit einem `text` und einem `date` von 1800 bis 2050. Bei Bedarf kommt `"true": true` für wahre Abstände oder ein `zoom` hinzu. Ein Datum gilt als Mittag in koordinierter Weltzeit (UTC). Für ein Ereignis von wenigen Stunden ergänzen Sie die Uhrzeit, wie in `"2012-06-06T01:30Z"`.
+2. Schreiben Sie eigene Momente, jeden mit einem `text` und einem `date` von 1800 bis 2050. Bei Bedarf kommt `"true": true` für wahre Abstände oder ein `zoom` hinzu. Ein Datum gilt als Mittag in koordinierter Weltzeit (UTC); für ein Ereignis von wenigen Stunden ergänzen Sie die Uhrzeit, wie in `"2012-06-06T01:30Z"`.
 3. Legen Sie mit `"start": "1969-07-20"` ein erstes Datum fest; ohne es beginnt das Bild heute.
 4. Übersetzen Sie für eine weitere Sprache die Wörter in `names` und `labels`. Ohne die beiden spricht das Widget Englisch, wie in der [englischen Übersetzung](/en/books/demo/widgets/solar-system/) dieses Dokuments.
 

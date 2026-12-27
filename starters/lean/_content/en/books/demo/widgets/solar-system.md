@@ -5,7 +5,7 @@ order: 2
 translationKey: demo-widgets-solar-system
 ---
 
-How much fits into one [widget](/en/books/demo/widgets/)? A whole solar system. The planets circle the Sun in three dimensions, each where it really stands on the date shown.
+How much fits into one [widget](/en/books/demo/widgets/)? A whole solar system: the planets circle the Sun in three dimensions, each where it really stands on the date shown.
 
 ## See it
 
@@ -28,7 +28,7 @@ Drag the picture to turn it, and click a planet to visit it. Saturn is worth the
 Things to try:
 
 - **Your birthday**: choose the date, and see where the planets stood.
-- **True distances**: tick the box, and the inner planets shrink to a dot beside the Sun. At first, the picture shows them wider apart and all planets much too large. You could not see them otherwise.
+- **True distances**: tick the box, and the inner planets shrink to a dot beside the Sun. At first, the picture shows them wider apart and all planets much too large – you could not see them otherwise.
 - **A moment**: a click on one of the three buttons takes you there. When Jupiter and Saturn met in 2020, the Earth and the two stood on one line.
 - **The figures**: open "Positions as a table" below the picture. Planets of the same angle stand in the same direction from the Sun. The table follows the date and also serves visitors who do not see the picture.
 
@@ -57,11 +57,11 @@ The first two lines name the widget and its stylesheet. The data are yours: the 
 ## How to
 
 1. Copy the block above into a page. The starter has `solar-system.mjs` and `solar-system.css` in `widgets/`.
-2. Write moments of your own, each with a `text` and a `date` from 1800 to 2050. If you like, add `"true": true` for true distances or a `zoom`. A date counts as noon in Coordinated Universal Time (UTC). For an event of a few hours, add the time, as in `"2012-06-06T01:30Z"`.
+2. Write moments of your own, each with a `text` and a `date` from 1800 to 2050. If you like, add `"true": true` for true distances or a `zoom`. A date counts as noon in Coordinated Universal Time (UTC); for an event of a few hours, add the time, as in `"2012-06-06T01:30Z"`.
 3. Set a first date with `"start": "1969-07-20"`; without it, the picture starts today.
 4. Translate the words in `names` and `labels` for another language, as the [German translation](/de/books/demo/widgets/sonnensystem/) of this doc does.
 
-The widget is one file of about 32 kilobytes, without a library. It loads only when it comes near the window. The orbits come from the [table of approximate positions](https://ssd.jpl.nasa.gov/planets/approx_pos.html) of the Jet Propulsion Laboratory (JPL), which steers space probes. They are exact enough for a look at the sky, but not for a flight to Mars.
+The widget is one file of about 32 kilobytes, without a library; it loads only when it comes near the window. The orbits come from the [table of approximate positions](https://ssd.jpl.nasa.gov/planets/approx_pos.html) of the Jet Propulsion Laboratory (JPL), which steers space probes. They are exact enough for a look at the sky, but not for a flight to Mars.
 
 ## Learn more
 

@@ -5,7 +5,7 @@ order: 5
 translationKey: demo-agentic
 ---
 
-Schreiben Sie einen Text gemeinsam mit einem KI-Agenten, und jede Stimme bleibt erkennbar. Jeder *Wechsel* nennt, wer ihn verfasst hat (Mensch oder Agent), und trägt sein Datum. So ist ein Beitrag über ein Repair-Café entstanden, Wechsel für Wechsel.
+Schreiben Sie einen Text gemeinsam mit einem KI-Agenten, und jede Stimme bleibt erkennbar: Jeder *Wechsel* nennt, wer ihn verfasst hat (Mensch oder Agent), und trägt sein Datum. So ist ein Beitrag über ein Repair-Café entstanden, Wechsel für Wechsel.
 
 :::{contribution}
 :by: human
@@ -21,7 +21,7 @@ Lass uns die Nachbarschaft zum Repair-Café am 12. Dezember einladen. Herzlich u
 :date: 2026-12-02
 Hier ein erster Entwurf:
 
-> Bringen Sie Ihren wackligen Stuhl, Ihre zerrissene Jacke oder Ihr verstummtes Radio mit. Am Samstag, dem 12. Dezember, reparieren unsere Ehrenamtlichen sie gemeinsam mit Ihnen bei Kaffee und Kuchen. Kinder sind willkommen und dürfen selbst zum Schraubenzieher greifen.
+> Bringen Sie Ihren wackligen Stuhl, Ihre zerrissene Jacke oder Ihr verstummtes Radio mit: Am Samstag, dem 12. Dezember, reparieren unsere Ehrenamtlichen sie gemeinsam mit Ihnen bei Kaffee und Kuchen. Kinder sind willkommen und dürfen selbst zum Schraubenzieher greifen.
 
 Ob das Café auch Elektrogeräte annimmt, weiß ich nicht sicher; ich habe sie weggelassen, bis du es bestätigst.
 :::

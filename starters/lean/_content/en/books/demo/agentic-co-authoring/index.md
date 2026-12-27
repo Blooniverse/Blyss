@@ -5,7 +5,7 @@ order: 5
 translationKey: demo-agentic
 ---
 
-Write a text together with an AI agent and keep every voice visible. Each *turn* names its author, says whether a human or an agent wrote it and carries its date. Here is how a post about a repair café came about, turn by turn.
+Write a text together with an AI agent and keep every voice visible: each *turn* names its author, says whether a human or an agent wrote it and carries its date. Here is how a post about a repair café came about, turn by turn.
 
 :::{contribution}
 :by: human
@@ -21,7 +21,7 @@ Let's invite our neighbours to the repair café on 12 December. Keep it warm and
 :date: 2026-12-02
 Here is a first draft:
 
-> Bring your wobbly chair, your torn jacket or your silent radio. On Saturday, 12 December, our volunteers repair them with you over coffee and cake. Children are welcome and can try a screwdriver themselves.
+> Bring your wobbly chair, your torn jacket or your silent radio: on Saturday, 12 December, our volunteers repair them with you over coffee and cake. Children are welcome and can try a screwdriver themselves.
 
 I was unsure whether the café takes electrical appliances, so I left them out until you confirm.
 :::

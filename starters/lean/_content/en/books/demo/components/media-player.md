@@ -22,7 +22,7 @@ imageDuration: 4s
 - [Dusk](/assets/media/demo/dusk.mp4) ![The lake at dusk below a violet sky](/assets/img/demo/components/dusk.svg) Violet light over dark water
 ```
 
-Click into the player and use its keys. Space plays and pauses; the arrows seek and change the volume. F is full screen, and C switches the subtitles from English to German and off. N and P go to the next and the previous item.
+Click into the player and use its keys: space plays and pauses; the arrows seek and change the volume. F is full screen, and C switches the subtitles from English to German and off. N and P go to the next and the previous item.
 
 ## The code
 

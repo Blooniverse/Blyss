@@ -79,7 +79,7 @@ title: Sonnenstunden am See
 
 ## So geht's
 
-- Schreiben Sie die Beschreibung des Diagramms in JSON in einen Codeblock in der Sprache `vega-lite`. Ist das JSON ungültig, stoppt der Build mit einer Meldung.
+- Schreiben Sie die Beschreibung des Diagramms in JSON in einen Codeblock in der Sprache `vega-lite`; ist das JSON ungültig, stoppt der Build mit einer Meldung.
 - `"width": "container"` macht das Diagramm so breit wie den Text.
 - Setzen Sie die Zahlen in `"data": { "values": [...] }`, oder verlinken Sie eine Datei mit `"data": { "url": "..." }`.
 - Nennen Sie den Block `{componentVegaLite}`, um dem Diagramm wie oben einen `title` darunter zu geben.

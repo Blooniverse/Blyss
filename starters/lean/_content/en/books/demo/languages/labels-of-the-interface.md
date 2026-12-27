@@ -5,7 +5,7 @@ order: 5
 translationKey: demo-languages-labels
 ---
 
-A page is more than its text. There are also buttons, the headings of lists and the links to the next doc. Blyss writes them in the language of each page, from texts that you can change in one place.
+A page is more than its text: there are also buttons, the headings of lists and the links to the next doc. Blyss writes them in the language of each page, from texts that you can change in one place.
 
 ## See it
 
@@ -51,7 +51,7 @@ de: {
 ## How to
 
 - Find the label in `site.languages` of `blyss.config.js`, such as `previous`, and change its text in each language.
-- Give every language the same labels. A label that one language lacks stops the build, with a message that names it.
+- Give every language the same labels: a label that one language lacks stops the build, with a message that names it.
 - Add a label of your own, such as `github` in the starter. Use it as the text of a link in the main navigation.
 - A label that Blyss generates, such as `note`, reads in English if you leave it out in every language.
 

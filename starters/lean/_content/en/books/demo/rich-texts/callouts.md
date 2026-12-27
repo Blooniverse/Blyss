@@ -57,8 +57,8 @@ We open from ten until two, except on New Year's Day.
 
 ## How to
 
-- Open a block with three backticks or three colons and the kind in braces, such as `{note}`. Close it with the same fence.
-- Choose among ten kinds in four colours. `note` and `important` inform; `hint`, `seealso` and `tip` advise. `attention`, `caution` and `warning` caution; `danger` and `error` warn of harm.
+- Open a block with three backticks or three colons and the kind in braces, such as `{note}`, and close it with the same fence.
+- Choose among ten kinds in four colours: `note` and `important` inform; `hint`, `seealso` and `tip` advise. `attention`, `caution` and `warning` caution; `danger` and `error` warn of harm.
 - Write a title after the kind, or leave it out. A callout without a title takes the name of its kind in the language of the page, such as "Note".
 - Prefer colons for a callout with several paragraphs or a code block in it.
 - Add `:class: dropdown` to make a callout open at a click on its title.

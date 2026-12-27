@@ -5,7 +5,7 @@ order: 1
 translationKey: demo-languages-equal
 ---
 
-In a Blyss website, no language is a translation layer on top of another. Each one has its own content and its own addresses. So you can write for your German readers as freely as for your English ones.
+In a Blyss website, no language is a translation layer on top of another. Each one has its own content and its own addresses, so you can write for your German readers as freely as for your English ones.
 
 ## See it
 

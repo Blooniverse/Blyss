@@ -5,7 +5,7 @@ order: 1
 translationKey: demo-writing
 ---
 
-Mit Blyss schreiben Sie einfache Textdateien und erhalten eine ganze Website. Dazu gehören bleibende Seiten, Beiträge mit Datum und Schlagwörtern sowie Bücher wie dieses. Jede Änderung sehen Sie im Browser, sobald Sie speichern. Ein einziger Befehl prüft alles, bevor es online geht.
+Mit Blyss schreiben Sie einfache Textdateien und erhalten eine ganze Website: bleibende Seiten, Beiträge mit Datum und Schlagwörtern sowie Bücher wie dieses. Jede Änderung sehen Sie im Browser, sobald Sie speichern. Ein einziger Befehl prüft alles, bevor es online geht.
 
 ```{image} /assets/img/demo/writing/writing.svg
 :alt: Ein beschriebenes Blatt neben einem Bleistift

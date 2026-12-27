@@ -5,7 +5,7 @@ order: 2
 translationKey: demo-agentic-workflow
 ---
 
-Working with an AI agent stays relaxed when every step has its place. You set the direction, and the agent proposes in a branch of its own. Nothing reaches your website before you have seen it.
+Working with an AI agent stays relaxed when every step has its place: you set the direction, and the agent proposes in a branch of its own. Nothing reaches your website before you have seen it.
 
 ## See it
 
@@ -14,7 +14,7 @@ Working with an AI agent stays relaxed when every step has its place. You set th
 :width: 80%
 :align: center
 
-A brief, the human's turn, the agent's checked turn, the review in the preview and the merge. For changes, there is a way back.
+A brief, the human's turn, the agent's checked turn, the review in the preview and the merge – with a way back for changes.
 ```
 
 The same cycle in words:
@@ -38,7 +38,7 @@ flowchart LR
 :width: 80%
 :align: center
 
-A brief, the human's turn, the agent's checked turn, the review in the preview and the merge. For changes, there is a way back.
+A brief, the human's turn, the agent's checked turn, the review in the preview and the merge – with a way back for changes.
 ```
 
 ```mermaid

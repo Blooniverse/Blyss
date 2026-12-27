@@ -5,7 +5,7 @@ order: 5
 translationKey: demo-writing-navigation
 ---
 
-A long book needs good signposts. Blyss sets them up from what you write anyway: your folders and your headings. So your readers always know where they are and where to go next.
+A long book needs good signposts. Blyss sets them up from what you write anyway: your folders and your headings, so your readers always know where they are and where to go next.
 
 ## See it
 
@@ -13,7 +13,7 @@ Look around this doc: everything that helps you find your way here was made by B
 
 ### The side navigation
 
-On a wide screen, the navigation stays beside the text while you scroll. On a narrow one, it sits above the text. It lists the start page of the book, followed by its chapters and docs. It also highlights the doc you are reading. However long the book, the navigation keeps that doc in view. It opens where you left it and never makes you scroll back down to find your place.
+On a wide screen, the navigation stays beside the text while you scroll; on a narrow one, it sits above the text. It lists the start page of the book, followed by its chapters and docs; it also highlights the doc you are reading. However long the book, the navigation keeps that doc in view: it opens where you left it and never makes you scroll back down to find your place.
 
 ### On this page
 

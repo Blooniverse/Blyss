@@ -5,7 +5,7 @@ order: 2
 translationKey: demo-agentic-workflow
 ---
 
-Die Arbeit mit einem KI-Agenten bleibt entspannt, wenn jeder Schritt seinen Platz hat. Sie geben die Richtung vor, und der Agent macht seinen Vorschlag in einem eigenen Branch. Nichts erreicht Ihre Website, bevor Sie es gesehen haben.
+Die Arbeit mit einem KI-Agenten bleibt entspannt, wenn jeder Schritt seinen Platz hat: Sie geben die Richtung vor, und der Agent macht seinen Vorschlag in einem eigenen Branch. Nichts erreicht Ihre Website, bevor Sie es gesehen haben.
 
 ## So sieht es aus
 
@@ -14,7 +14,7 @@ Die Arbeit mit einem KI-Agenten bleibt entspannt, wenn jeder Schritt seinen Plat
 :width: 80%
 :align: center
 
-Ein Briefing, der Wechsel des Menschen, der geprüfte Wechsel des Agenten, die Durchsicht in der Vorschau und der Merge. Für Änderungen führt ein Weg zurück.
+Ein Briefing, der Wechsel des Menschen, der geprüfte Wechsel des Agenten, die Durchsicht in der Vorschau und der Merge – mit einem Weg zurück für Änderungen.
 ```
 
 Derselbe Ablauf in Worten:
@@ -38,7 +38,7 @@ flowchart LR
 :width: 80%
 :align: center
 
-Ein Briefing, der Wechsel des Menschen, der geprüfte Wechsel des Agenten, die Durchsicht in der Vorschau und der Merge. Für Änderungen führt ein Weg zurück.
+Ein Briefing, der Wechsel des Menschen, der geprüfte Wechsel des Agenten, die Durchsicht in der Vorschau und der Merge – mit einem Weg zurück für Änderungen.
 ```
 
 ```mermaid

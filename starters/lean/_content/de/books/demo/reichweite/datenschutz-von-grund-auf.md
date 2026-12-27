@@ -20,7 +20,7 @@ Was eine Blyss-Website ohne fremde Hilfe erledigt:
 - Das Suchfeld der oberen Leiste sendet nichts.
 - Was Besuchende in die Live-Demo tippen, bleibt in ihrem Browser.
 
-Zwei Dinge des Starters kommen standardmäßig von außen, und beide können Sie zu sich holen. Die Schriften stammen von Google Fonts, die Diagrammbibliotheken aus dem Content Delivery Network (CDN) Jsdelivr. Eine Seite lädt eine Diagrammbibliothek nur, wenn sie ein Diagramm zeigt. Dann sieht das CDN die IP-Adresse Ihrer Besuchenden, es sei denn, Sie hosten die Bibliotheken selbst.
+Zwei Dinge des Starters kommen standardmäßig von außen, und beide können Sie zu sich holen: Die Schriften stammen von Google Fonts, die Diagrammbibliotheken aus dem Content Delivery Network (CDN) Jsdelivr. Eine Seite lädt eine Diagrammbibliothek nur, wenn sie ein Diagramm zeigt. Dann sieht das CDN die IP-Adresse Ihrer Besuchenden, es sei denn, Sie hosten die Bibliotheken selbst.
 
 ## Der Code
 

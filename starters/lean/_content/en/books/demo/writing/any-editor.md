@@ -17,7 +17,7 @@ There is no special program to learn and no database to log in to. Every page, p
 
 This very doc is the file `_content/en/books/demo/writing/any-editor.md`. Open it in a plain text editor, a code editor or a Markdown app: you see the same text. Markdown apps such as [Marktext](https://marktext.me) and [Obsidian](https://obsidian.md) open such files directly; with Obsidian, the folder `_content/` can be your vault.
 
-Blyss's additions to Markdown (such as callouts and component blocks) are plain text as well. An editor that does not know them shows them as text or as code, and nothing gets lost.
+Blyss's additions to Markdown (such as callouts and component blocks) are plain text as well: an editor that does not know them shows them as text or as code, and nothing gets lost.
 
 ## The code
 

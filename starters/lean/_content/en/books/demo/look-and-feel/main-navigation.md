@@ -19,7 +19,7 @@ Look at the top of this page:
 The top bar with the menu of the books open.
 ```
 
-- **Home**, **Posts**, **Tags** and **About** each link a page of this website in English. Switch to German, and they lead to the German pages.
+- **Home**, **Posts**, **Tags** and **About** each link a page of this website in English; switch to German, and they lead to the German pages.
 - **Books** is a menu because this website has several books, such as the Documentation and this Demo Book. It is in bold while you read a doc of any of them. A click elsewhere or Escape closes it.
 - **The Github mark** is a link to another website, shown as an icon. Screen readers read its label, "Blyss on Github".
 
@@ -40,7 +40,7 @@ mainNavigation: [
 
 ## How to
 
-1. Link a page, a post or a doc by its `translationKey`. `blyss:posts` links the archive of the posts, `blyss:tags` the tags.
+1. Link a page, a post or a doc by its `translationKey`; `blyss:posts` links the archive of the posts, `blyss:tags` the tags.
 2. Add `blyss:books` for the books: one book makes a link, several make a menu.
 3. Link another website with `href`, and give it a `label`.
 4. Name a label of `site.languages` in `label` for the text of a link in every language. Without one, a link to a page shows the page's title.

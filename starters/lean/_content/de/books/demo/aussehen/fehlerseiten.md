@@ -42,7 +42,7 @@ Die angeforderte Seite existiert nicht. Vielleicht wurde sie verschoben oder gel
 
 1. Schreiben Sie `pages/404.md` in jeder Sprache, im Ton Ihrer Website.
 2. Verlinken Sie mit Pfaden ab der Wurzel, etwa `/de/`, denn die Seite kann unter jeder Adresse erscheinen.
-3. Den Rest erledigt Blyss. Es veröffentlicht die Seite als `/<Sprache>/404.html`, die der Standardsprache zusätzlich als `/404.html`. In der Sitemap fehlt die Seite; die Vorlage des Starters bittet Suchmaschinen, sie nicht zu indexieren.
+3. Den Rest erledigt Blyss: Es veröffentlicht die Seite als `/<Sprache>/404.html`, die der Standardsprache zusätzlich als `/404.html`. Blyss nimmt die Seite nicht in die Sitemap auf; die Vorlage des Starters bittet Suchmaschinen, sie nicht zu indexieren.
 4. Nennen Sie Ihren Hoster in `hosting` in `blyss.config.js`. Der Build schreibt dann die Datei, mit der der Hoster die Seite zeigt.
 
 ## Mehr erfahren

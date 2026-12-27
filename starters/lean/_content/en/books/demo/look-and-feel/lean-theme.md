@@ -22,7 +22,7 @@ The parts of every page of the lean theme.
 - **A coloured frame** runs around every page, from warm amber to light blue.
 - **The top bar** stays at the top while you scroll. It holds the logo, the [main navigation](/en/books/demo/look-and-feel/main-navigation/), a place for a search field and the language switcher. On a narrow screen it wraps into several rows.
 - **Fonts**: Fira Sans Condensed for the text and Fira Mono for code. The text grows a little with the window, but never becomes too small to read on a phone.
-- **The home page** greets readers with a soft glow behind its title and the [hero](/en/books/demo/look-and-feel/hero/) below its text. The hero holds the [cards](/en/books/demo/look-and-feel/cards/) and components you choose. See it on the [home page](/en/).
+- **The home page** greets readers with a soft glow behind its title and the [hero](/en/books/demo/look-and-feel/hero/) below its text: the hero holds the [cards](/en/books/demo/look-and-feel/cards/) and components you choose. See it on the [home page](/en/).
 - **Docs** like this one get the navigation of their book and a table of contents. They also have links to the previous and the next doc and a button that copies their Markdown.
 - **The footer** ends every page in a flat strip, with your links side by side.
 - **The overlay** waits as a bar at the bottom of the window; its button opens a [panel](/en/books/demo/look-and-feel/overlay/).
@@ -51,7 +51,7 @@ title: Footer
 1. Replace the logo (`static/assets/img/logo.svg`) and the favicon (`static/assets/img/favicon.svg`) with your own.
 2. Write your footer in `_content/<language>/footer.md` for each language; a short one stays a single line.
 3. Choose the links of the top bar with `mainNavigation` in `blyss.config.js`.
-4. For privacy, host the two fonts yourself instead of loading them from Google Fonts. The Documentation describes how.
+4. For privacy, host the two fonts yourself instead of loading them from Google Fonts; the Documentation describes how.
 5. Change colours and spacing in `static/assets/css/main.css`.
 
 ## Learn more

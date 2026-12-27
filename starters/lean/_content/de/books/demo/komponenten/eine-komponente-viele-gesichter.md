@@ -5,7 +5,7 @@ order: 11
 translationKey: demo-components-many-faces
 ---
 
-Richten Sie eine Komponente einmal ein und setzen Sie sie überall ein, wo sie hilft. Jeder Block gibt ihr einen eigenen Titel, einen eigenen Text und eigene Einstellungen. So bewertet ein Schieberegler die Schärfe und ein zweiter daneben die Temperatur, ohne dass sich die Vorgaben ändern.
+Richten Sie eine Komponente einmal ein und setzen Sie sie überall ein, wo sie hilft: Jeder Block gibt ihr einen eigenen Titel, einen eigenen Text und eigene Einstellungen. So bewertet ein Schieberegler die Schärfe und ein zweiter daneben die Temperatur, ohne dass sich die Vorgaben ändern.
 
 ## So sieht es aus
 
@@ -45,7 +45,7 @@ Grad Celsius für jede Teesorte.
 
 Komponenten stehen auch außerhalb des Textes:
 
-- Das *Overlay* ist die Leiste am unteren Rand dieser Seite. Öffnen Sie es, und es zeigt einen Schieberegler mit eigenem Titel und eigenem Text.
+- Das *Overlay* ist die Leiste am unteren Rand dieser Seite: Öffnen Sie es, und es zeigt einen Schieberegler mit eigenem Titel und eigenem Text.
 - Der *Hero* ist der Bereich unter dem Inhalt der [Startseite](/de/). Auch er kann jede Komponente zeigen, etwa eine Galerie oder ein Diagramm.
 
 ## Der Code

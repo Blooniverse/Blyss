@@ -5,14 +5,14 @@ order: 5
 translationKey: demo-look-overlay
 ---
 
-Das *Overlay* hält auf jeder Seite etwas Nützliches einen Klick entfernt bereit, ohne Ihrem Text Platz zu nehmen. Eine Leiste wartet am unteren Fensterrand, und ihre Schaltfläche öffnet ein Panel mit den Komponenten und Karten Ihrer Wahl.
+Das *Overlay* hält auf jeder Seite etwas Nützliches einen Klick entfernt bereit, ohne Ihrem Text Platz zu nehmen: Eine Leiste wartet am unteren Fensterrand, und ihre Schaltfläche öffnet ein Panel mit den Komponenten und Karten Ihrer Wahl.
 
 ## So sieht es aus
 
 Probieren Sie es gleich aus: Die Schaltfläche **Overlay** sitzt unten rechts in diesem Fenster. Klicken Sie darauf, und ein Panel öffnet sich. Es zeigt den Medienplayer "Blyss in unter einer Minute", einen Schieberegler und die Karten "Gut zu wissen". Schließen Sie das Panel mit seiner Schaltfläche **Schließen**, mit Escape oder mit einem Klick daneben.
 
 ```{figure} /assets/img/demo/look/overlay.svg
-:alt: Zwei Skizzen einer Seite. Links ist das Overlay geschlossen: eine Leiste mit Schaltfläche am unteren Fensterrand. Rechts ist das Panel mit einer Komponente und drei Karten geöffnet.
+:alt: Zwei Skizzen einer Seite. Links ist das Overlay geschlossen: eine Leiste mit Schaltfläche am unteren Fensterrand; rechts ist das Panel mit einer Komponente und drei Karten geöffnet.
 :width: 80%
 :align: center
 

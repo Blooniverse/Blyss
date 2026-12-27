@@ -5,7 +5,7 @@ order: 4
 translationKey: demo-look-hero
 ---
 
-Der *Hero* ist das Schaufenster Ihrer Startseite. Er steht unter ihrem Text und zeigt, was alle Besuchenden sehen sollen. Das können eine Galerie, ein Diagramm oder ein paar Karten sein, die für Ihr Anliegen werben. Auf großen Bildschirmen gleitet der Hero beim Scrollen über die Seite.
+Der *Hero* ist das Schaufenster Ihrer Startseite. Er steht unter ihrem Text und zeigt, was alle Besuchenden sehen sollen: eine Galerie, ein Diagramm oder ein paar Karten, die für Ihr Anliegen werben. Auf großen Bildschirmen gleitet der Hero beim Scrollen über die Seite.
 
 ## So sieht es aus
 
@@ -21,7 +21,7 @@ Die Startseite mit ihrem Hero unter dem Text.
 
 ## Der Code
 
-`_content/de/hero.md` enthält den ganzen Hero in seiner Reihenfolge. Darin steht Markdown wie in einer Seite, mit Text, [Karten](/de/books/demo/aussehen/karten/) und Komponenten. Jede Komponente hat einen Block mit eigenen Einstellungen und eigenem Text. Hier ein Schieberegler über zwei Karten:
+`_content/de/hero.md` enthält den ganzen Hero in seiner Reihenfolge: Markdown wie in einer Seite, mit Text, [Karten](/de/books/demo/aussehen/karten/) und Komponenten. Jede Komponente hat einen Block mit eigenen Einstellungen und eigenem Text. Hier ein Schieberegler über zwei Karten:
 
 ````markdown
 ```{componentSlider}

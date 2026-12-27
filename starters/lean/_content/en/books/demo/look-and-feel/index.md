@@ -5,7 +5,7 @@ order: 6
 translationKey: demo-look
 ---
 
-A Blyss website looks finished from its first build. The lean theme gives it a calm frame, a clear top bar, readable text and a few touches of colour. Everything you see is a setting or a file of your website. So you can shape it to your taste without touching Blyss itself.
+A Blyss website looks finished from its first build: the lean theme gives it a calm frame, a clear top bar, readable text and a few touches of colour. Everything you see is a setting or a file of your website, so you can shape it to your taste without touching Blyss itself.
 
 ```{figure} /assets/img/demo/look/lean-theme.svg
 :alt: A sketch of a page of the lean theme with its coloured frame and its top bar. Below are a centred text column, the footer and the button of the overlay.

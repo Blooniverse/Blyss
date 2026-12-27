@@ -57,8 +57,8 @@ Wir öffnen von zehn bis vierzehn Uhr, außer an Neujahr.
 
 ## So geht's
 
-- Öffnen Sie einen Block mit drei Backticks oder drei Doppelpunkten und der Art in geschweiften Klammern, etwa `{note}`. Schließen Sie ihn mit derselben Begrenzung.
-- Wählen Sie aus zehn Arten in vier Farben. `note` und `important` informieren; `hint`, `seealso` und `tip` raten. `attention`, `caution` und `warning` mahnen zur Vorsicht; `danger` und `error` warnen vor Schaden.
+- Öffnen Sie einen Block mit drei Backticks oder drei Doppelpunkten und der Art in geschweiften Klammern, etwa `{note}`, und schließen Sie ihn mit derselben Begrenzung.
+- Wählen Sie aus zehn Arten in vier Farben: `note` und `important` informieren; `hint`, `seealso` und `tip` raten. `attention`, `caution` und `warning` mahnen zur Vorsicht; `danger` und `error` warnen vor Schaden.
 - Schreiben Sie einen Titel hinter die Art, oder lassen Sie ihn weg. Ohne Titel trägt die Hinweisbox den Namen ihrer Art in der Sprache der Seite, etwa "Anmerkung".
 - Nehmen Sie Doppelpunkte für eine Hinweisbox mit mehreren Absätzen oder einem Codeblock.
 - Ergänzen Sie `:class: dropdown`, damit sich eine Hinweisbox erst bei einem Klick auf ihren Titel öffnet.

@@ -5,7 +5,7 @@ order: 6
 translationKey: demo-components-mermaid
 ---
 
-Beschreiben Sie ein Diagramm in Worten, und die Seite zeichnet es. Mermaid macht aus wenigen Zeilen Text ein Flussdiagramm, ein Tortendiagramm oder eine Zeitleiste. Ändern Sie eine Zeile, und das Diagramm folgt, ganz ohne Zeichenprogramm.
+Beschreiben Sie ein Diagramm in Worten, und die Seite zeichnet es: Mermaid macht aus wenigen Zeilen Text ein Flussdiagramm, ein Tortendiagramm oder eine Zeitleiste. Ändern Sie eine Zeile, und das Diagramm folgt, ganz ohne Zeichenprogramm.
 
 ## So sieht es aus
 
@@ -60,7 +60,7 @@ pie
 - Schreiben Sie das Diagramm in einen Codeblock in der Sprache `mermaid`; die [Dokumentation von Mermaid](https://mermaid.js.org/) nennt alle Diagrammarten.
 - Die Direktive `{mermaid}` von Myst zeigt ein Diagramm ebenso.
 - Für einen eigenen Titel oder ein eigenes Theme nennen Sie den Block `{componentMermaid}`. Setzen Sie `title` und `theme` zwischen zwei Zeilen `---` über den Code.
-- Der Browser zeichnet ein Diagramm, sobald es in die Nähe des Fensters kommt. Bis dahin und ohne Javascript ist der Code zu sehen.
+- Der Browser zeichnet ein Diagramm, sobald es in die Nähe des Fensters kommt; bis dahin und ohne Javascript ist der Code zu sehen.
 - Mermaid kommt standardmäßig aus einem Content Delivery Network; Sie können die [Diagrammbibliotheken auch selbst hosten](/de/books/blyss/komponenten/#diagrammbibliotheken-selbst-hosten).
 
 ## Mehr erfahren

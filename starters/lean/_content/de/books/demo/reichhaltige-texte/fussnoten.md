@@ -32,7 +32,7 @@ Der Leuchtturm von Alexandria stand mehr als ein Jahrtausend lang[^pharos]. Sein
 - Markieren Sie die Stelle mit einem Zirkumflex und einem Namen in eckigen Klammern, etwa `[^pharos]`.
 - Schreiben Sie die Fußnote auf eine eigene Zeile irgendwo in der Datei: denselben Namen, einen Doppelpunkt, dann den Text.
 - Wählen Sie einen beliebigen Namen ohne Leerzeichen: Blyss nummeriert die Fußnoten in der Reihenfolge ihrer ersten Verweise.
-- Verweisen Sie so oft auf eine Fußnote, wie Sie möchten. Jeder Verweis führt zu ihr, und sie führt zu jedem zurück.
+- Verweisen Sie so oft auf eine Fußnote, wie Sie möchten; jeder Verweis führt zu ihr, und sie führt zu jedem zurück.
 
 ## Mehr erfahren
 

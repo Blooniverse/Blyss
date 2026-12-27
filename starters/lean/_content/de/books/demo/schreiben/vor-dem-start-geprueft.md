@@ -32,7 +32,7 @@ Es meldet alle fehlerhaften Dateien auf einmal, nicht nur die erste. Über Fehle
 Warning: _content/de/posts/261220-mein-erster-beitrag.md: Its translationKey "261220-mein-erster-beitrag" has no page in en: create the translation with the same translationKey, as in blyss new post --lang en --key 261220-mein-erster-beitrag "<title>".
 ````
 
-Die Meldungen von Blyss sind englisch, aber eindeutig. Jede nennt die Datei und (wo es hilft) den Befehl, der das Problem löst.
+Die Meldungen von Blyss sind englisch, aber eindeutig: Jede nennt die Datei und (wo es hilft) den Befehl, der das Problem löst.
 
 ## Der Code
 
@@ -60,7 +60,7 @@ Die Meldungen von Blyss sind englisch, aber eindeutig. Jede nennt die Datei und 
 1. Führen Sie `npx blyss check` oder `npm run check` im Ordner Ihrer Website aus.
 2. Beheben Sie jedes genannte Problem in der genannten Datei.
 3. Lesen Sie die Warnungen, etwa zu einer fehlenden Übersetzung oder einer überzähligen `#`-Überschrift unter dem Titel. Die letzte Zeile zählt die Entwürfe, die noch nicht veröffentlicht sind.
-4. Wiederholen Sie die Prüfung, bis sie keine Probleme mehr meldet. Dann folgt `npm run build`.
+4. Wiederholen Sie die Prüfung, bis sie keine Probleme mehr meldet; dann folgt `npm run build`.
 
 ## Mehr erfahren
 

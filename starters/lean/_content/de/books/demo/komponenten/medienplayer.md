@@ -22,7 +22,7 @@ imageDuration: 4s
 - [Abenddämmerung](/assets/media/demo/dusk.mp4) ![Der See in der Abenddämmerung unter einem violetten Himmel](/assets/img/demo/components/dusk.svg) Violettes Licht über dunklem Wasser
 ```
 
-Klicken Sie in den Player und nutzen Sie seine Tasten. Die Leertaste startet und pausiert; die Pfeiltasten spulen und ändern die Lautstärke. F schaltet das Vollbild, C die Untertitel von Deutsch auf Englisch und aus. N und P springen zum nächsten und zum vorigen Element.
+Klicken Sie in den Player und nutzen Sie seine Tasten: Die Leertaste startet und pausiert; die Pfeiltasten spulen und ändern die Lautstärke. F schaltet das Vollbild, C die Untertitel von Deutsch auf Englisch und aus. N und P springen zum nächsten und zum vorigen Element.
 
 ## Der Code
 

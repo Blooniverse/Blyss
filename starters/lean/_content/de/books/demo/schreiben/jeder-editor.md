@@ -5,7 +5,7 @@ order: 11
 translationKey: demo-writing-editors
 ---
 
-Kein Spezialprogramm zum Lernen, keine Datenbank zum Anmelden. Jede Seite, jeder Beitrag und jedes Dokument einer Blyss-Website ist eine einfache Markdown-Datei in einem Ordner. Sie schreiben also mit dem Editor, der Ihnen gefällt. Und Ihre Texte bleiben Ihre, auch in vielen Jahren noch in jedem Editor lesbar.
+Kein Spezialprogramm zum Lernen, keine Datenbank zum Anmelden: Jede Seite, jeder Beitrag und jedes Dokument einer Blyss-Website ist eine einfache Markdown-Datei in einem Ordner. Sie schreiben also mit dem Editor, der Ihnen gefällt. Und Ihre Texte bleiben Ihre, auch in vielen Jahren noch in jedem Editor lesbar.
 
 ## So sieht es aus
 
@@ -17,7 +17,7 @@ Kein Spezialprogramm zum Lernen, keine Datenbank zum Anmelden. Jede Seite, jeder
 
 Dieses Dokument ist die Datei `_content/de/books/demo/schreiben/jeder-editor.md`. Öffnen Sie sie in einem einfachen Texteditor, einem Code-Editor oder einer Markdown-App: Sie sehen denselben Text. Markdown-Apps wie [Marktext](https://marktext.me) und [Obsidian](https://obsidian.md) öffnen solche Dateien direkt; in Obsidian kann der Ordner `_content/` Ihr Vault sein.
 
-Was Blyss zu Markdown hinzufügt (etwa Hinweisboxen und Komponentenblöcke), ist ebenfalls reiner Text. Ein Editor, der es nicht kennt, zeigt es als Text oder als Code; nichts geht verloren.
+Was Blyss zu Markdown hinzufügt (etwa Hinweisboxen und Komponentenblöcke), ist ebenfalls reiner Text: Ein Editor, der es nicht kennt, zeigt es als Text oder als Code; nichts geht verloren.
 
 ## Der Code
 

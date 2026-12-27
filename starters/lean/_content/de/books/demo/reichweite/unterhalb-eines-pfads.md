@@ -5,7 +5,7 @@ order: 5
 translationKey: demo-reach-below-a-path
 ---
 
-Nicht jede Website erhält eine eigene Domain. Ihre Dokumentation liegt vielleicht unter `https://example.com/docs/`, eine Github-Pages-Projektseite unter `https://user.github.io/repository/`. Blyss erledigt das mit einer einzigen Einstellung. Ihre Texte, Vorlagen und Komponenten bleiben unverändert.
+Nicht jede Website erhält eine eigene Domain. Ihre Dokumentation liegt vielleicht unter `https://example.com/docs/`, eine Github-Pages-Projektseite unter `https://user.github.io/repository/`. Blyss erledigt das mit einer einzigen Einstellung: Ihre Texte, Vorlagen und Komponenten bleiben unverändert.
 
 ## So sieht es aus
 
@@ -42,7 +42,7 @@ site: {
 1. Setzen Sie `site.baseUrl` auf die vollständige öffentliche URL der Website, einschließlich des Pfads.
 2. Schreiben Sie Links und Bilder weiterhin von der Wurzel aus, etwa `/de/posts/` und `/assets/img/logo.svg`.
 3. Erstellen Sie die Website. Laden Sie `public/` dann in das Verzeichnis des Pfads hoch oder zu einem Host, dessen Proxy den Pfad ergänzt.
-4. Schreiben Sie in einer eigenen Vorlage `{{basePath}}` vor eine URL in einem Skript oder einem `data-`-Attribut. Diese URLs sieht der Build nicht.
+4. Schreiben Sie in einer eigenen Vorlage `{{basePath}}` vor eine URL in einem Skript oder einem `data-`-Attribut: Diese URLs sieht der Build nicht.
 
 ## Mehr erfahren
 

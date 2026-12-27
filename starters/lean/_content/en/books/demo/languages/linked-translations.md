@@ -9,7 +9,7 @@ Readers who arrive in the wrong language reach the right one in a single click. 
 
 ## See it
 
-In the language switcher of the top bar, choose Deutsch. You land on the German version of this very doc, not on the German home page. Both versions share one key, and Blyss does the rest.
+In the language switcher of the top bar, choose Deutsch: you land on the German version of this very doc, not on the German home page. Both versions share one key, and Blyss does the rest.
 
 ![Two versions of one page, side by side, with arrows that lead from each to the other](/assets/img/demo/languages/linked-pages.svg)
 

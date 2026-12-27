@@ -20,7 +20,7 @@ What a Blyss website does without outside help:
 - The search field of the top bar sends nothing.
 - What a visitor types into the live demo stays in their browser.
 
-Two things of the starter come from elsewhere by default, and you can bring both home. Its fonts come from Google Fonts, its diagram libraries from the content delivery network (CDN) Jsdelivr. A page loads a diagram library only when it shows a diagram. The CDN then sees your visitor's IP address, unless you host the libraries yourself.
+Two things of the starter come from elsewhere by default, and you can bring both home: its fonts come from Google Fonts, its diagram libraries from the content delivery network (CDN) Jsdelivr. A page loads a diagram library only when it shows a diagram. The CDN then sees your visitor's IP address, unless you host the libraries yourself.
 
 ## The code
 

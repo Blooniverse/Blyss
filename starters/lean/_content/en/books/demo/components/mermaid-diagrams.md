@@ -5,7 +5,7 @@ order: 6
 translationKey: demo-components-mermaid
 ---
 
-Describe a diagram in words, and the page draws it. Mermaid turns a few lines of text into a flowchart, a pie chart or a timeline. Change a line, and the diagram follows; no drawing program needed.
+Describe a diagram in words, and the page draws it: Mermaid turns a few lines of text into a flowchart, a pie chart or a timeline. Change a line, and the diagram follows; no drawing program needed.
 
 ## See it
 
@@ -59,7 +59,7 @@ pie
 
 - Write the diagram in a fenced code block in the language `mermaid`; the [Mermaid documentation](https://mermaid.js.org/) lists its kinds. The directive `{mermaid}` of Myst does the same.
 - For a title or a theme of its own, name the block `{componentMermaid}`. Put `title` and `theme` between two lines of `---` above the code.
-- The browser draws a diagram when it comes near the window. Until then, and without Javascript, the code is shown.
+- The browser draws a diagram when it comes near the window; until then, and without Javascript, the code is shown.
 - Mermaid comes from a content delivery network by default; you can also [host the diagram libraries yourself](/en/books/blyss/components/#host-diagram-libraries-yourself).
 
 ## Learn more

@@ -51,7 +51,7 @@ title: Fußzeile
 1. Ersetzen Sie das Logo (`static/assets/img/logo.svg`) und das Favicon (`static/assets/img/favicon.svg`) durch Ihre eigenen.
 2. Schreiben Sie Ihre Fußzeile für jede Sprache in `_content/<Sprache>/footer.md`; eine kurze bleibt einzeilig.
 3. Wählen Sie die Links der Kopfleiste mit `mainNavigation` in `blyss.config.js`.
-4. Hosten Sie die beiden Schriften für den Datenschutz selbst, statt sie von Google Fonts zu laden. Die Dokumentation beschreibt, wie.
+4. Hosten Sie die beiden Schriften für den Datenschutz selbst, statt sie von Google Fonts zu laden; die Dokumentation beschreibt, wie.
 5. Ändern Sie Farben und Abstände in `static/assets/css/main.css`.
 
 ## Mehr erfahren

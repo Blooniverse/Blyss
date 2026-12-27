@@ -5,7 +5,7 @@ order: 2
 translationKey: demo-components-video-player
 ---
 
-Zeigen Sie Ihre Videos nacheinander in einem einfachen Player. Er spielt Dateien von Ihrer Website oder von anderswo ab, ebenso Videos auf Youtube und Vimeo. Auch Streams in HTTP Live Streaming (HLS) und Dynamic Adaptive Streaming over HTTP (DASH) versteht er. Besuchende starten, pausieren, springen weiter und wählen ein Element aus der Wiedergabeliste darunter.
+Zeigen Sie Ihre Videos nacheinander in einem einfachen Player: Er spielt Dateien von Ihrer Website oder von anderswo ab, ebenso Videos auf Youtube und Vimeo. Auch Streams in HTTP Live Streaming (HLS) und Dynamic Adaptive Streaming over HTTP (DASH) versteht er. Besuchende starten, pausieren, springen weiter und wählen ein Element aus der Wiedergabeliste darunter.
 
 ## So sieht es aus
 
@@ -21,7 +21,7 @@ title: Vom Morgen bis zum Abend
 - [Big Buck Bunny auf Youtube](https://www.youtube.com/watch?v=aqz-KE-bpKQ) Der offene Film der Blender Foundation
 ```
 
-Das Video auf Youtube spielt erst, wenn Sie zustimmen, den Player von Youtube zu laden. Bis dahin sendet die Seite nichts an Youtube.
+Das Video auf Youtube spielt erst, wenn Sie zustimmen, den Player von Youtube zu laden: Bis dahin sendet die Seite nichts an Youtube.
 
 ### In einem Overlay
 

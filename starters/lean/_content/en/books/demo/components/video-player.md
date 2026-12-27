@@ -5,7 +5,7 @@ order: 2
 translationKey: demo-components-video-player
 ---
 
-Show your videos one after another in one simple player. It plays files from your website or from elsewhere, and videos on Youtube and Vimeo. It also plays streams in HTTP Live Streaming (HLS) and Dynamic Adaptive Streaming over HTTP (DASH). Visitors play, pause, skip and pick an item from the playlist below.
+Show your videos one after another in one simple player: it plays files from your website or from elsewhere, and videos on Youtube and Vimeo. It also plays streams in HTTP Live Streaming (HLS) and Dynamic Adaptive Streaming over HTTP (DASH). Visitors play, pause, skip and pick an item from the playlist below.
 
 ## See it
 
@@ -21,7 +21,7 @@ title: From dawn to dusk
 - [Big Buck Bunny on Youtube](https://www.youtube.com/watch?v=aqz-KE-bpKQ) The open film of the Blender Foundation
 ```
 
-The video on Youtube plays only once you agree to load Youtube's player. Until then, the page sends nothing to Youtube.
+The video on Youtube plays only once you agree to load Youtube's player: until then, the page sends nothing to Youtube.
 
 ### In an overlay
 
