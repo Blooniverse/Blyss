@@ -1,0 +1,9 @@
+extends: existence
+message: "Try to do without the commas in '%s': use parentheses, a semicolon, an en dash or a new sentence."
+link: https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md#writing
+level: suggestion
+nonword: true
+scope: [paragraph, list, table.cell]
+# At least five words between two commas: the items of a short list have fewer.
+tokens:
+  - ',\s(?:[^\s,;:()–]*[^\s,;:()–.!?]\s+){4,}[^\s,;:()–]*[^\s,;:()–.!?],(?=\s)'

@@ -50,7 +50,7 @@ It ships with a versatile and dependency-free Node.js server.
 > - **Cybersecurity**:
 >     - 0 (ZERO) dependencies in the Node.js server!
 >     - 3 (THREE) dependencies in the build engine: `highlight.js`, `marked`, `temml` (nor any further dependencies)!
->     - Optional and experimental: `myst-parser` reads the Markdown in place of `marked`, with dependencies of its own, only if a website installs it – see [Reading with myst-parser](starters/lean/_content/en/books/blyss/markdown-and-more.md#reading-with-myst-parser).
+>     - Optional and experimental: `myst-parser` (with dependencies of its own) reads the Markdown in place of `marked`; if a website installs it. See [Reading with myst-parser](starters/lean/_content/en/books/blyss/markdown-and-more.md#reading-with-myst-parser).
 >     - Optional: `esbuild` builds widgets from JSX, Typescript & npm packages, only if a website installs it – see [Widgets with packages and React](starters/lean/_content/en/books/blyss/components/widgets-with-packages.md).
 - **Library API**: `import { build, check, createContent } from "blyss-ssg"`.
 - **Server**: Live preview & checks: 
