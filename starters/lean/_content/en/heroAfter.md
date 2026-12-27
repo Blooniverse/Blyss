@@ -19,7 +19,7 @@ One command creates your website from this starter: `npx blyss-ssg init my-site`
 
 :::{card} Github
 :link: https://github.com/Blooniverse/Blyss
-The code, the issues and the releases of Blyss, open to everyone.
+The code, the issues and the releases of Blyss – open to everyone.
 :::
 
 :::{card} npm

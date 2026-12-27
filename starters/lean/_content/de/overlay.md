@@ -79,7 +79,7 @@ Das Overlay wartet als Leiste am unteren Fensterrand. `overlay.showOn` in `blyss
 :::
 
 :::{card} Eigene Inhalte
-Die Datei `_content/de/overlay.md` enthält alles in ihrer Reihenfolge: den Schieberegler oben, diese Karten und jedes weitere Markdown, dazu jede Komponente mit ihren Einstellungen und ihrem Text. Der Hero der Startseiten hat eine eigene Datei, `hero.md`.
+Die Datei `_content/de/overlay.md` enthält alles in ihrer Reihenfolge: den Schieberegler oben, diese Karten und jedes weitere Markdown. Jede Komponente steht dort mit ihren Einstellungen und ihrem Text. Der Hero der Startseiten hat eine eigene Datei, `hero.md`.
 :::
 
 :::{card} Oder eine Kopie des Heros

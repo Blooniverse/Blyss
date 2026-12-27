@@ -33,4 +33,4 @@ A fallen petal fades within `animationSpeedFading`, but only down to `opacityFal
 
 ### See-through
 
-The flower has no background, so it fits into the hero, the overlay, a page or a post.
+The flower has no background and so fits into the hero, the overlay, a page or a post.

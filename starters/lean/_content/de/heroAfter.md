@@ -19,7 +19,7 @@ Ein Befehl erstellt Ihre Website aus diesem Starter: `npx blyss-ssg init meine-w
 
 :::{card} Github
 :link: https://github.com/Blooniverse/Blyss
-Der Code, die Issues und die Releases von Blyss, offen für alle.
+Der Code, die Issues und die Releases von Blyss – offen für alle.
 :::
 
 :::{card} npm

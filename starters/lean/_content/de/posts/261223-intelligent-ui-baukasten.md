@@ -8,23 +8,23 @@ translationKey: 261223-intelligent-ui-building-blocks
 tags: [Blyss, KI, Markdown]
 ---
 
-Was wäre, wenn sich eine Seite weniger wie ein Haus von Grund auf bauen ließe, sondern eher wie ein Modell aus Lego? Das ist die Idee hinter [Intelligent UI in Chatgpt](https://openai.com/index/how-we-built-intelligent-ui/): kleine Bausteine, die sich zu einer Antwort zusammensetzen lassen.
+Was wäre, wenn eine Seite weniger wie ein Haus von Grund auf entstünde und mehr wie ein Modell aus Lego? Das ist die Idee hinter [Intelligent UI in Chatgpt](https://openai.com/index/how-we-built-intelligent-ui/): kleine Bausteine, die sich zu einer Antwort zusammensetzen lassen.
 
 Dieser Beitrag beschrieb zunächst einen Plan. Inzwischen gehören das Fundament und die ersten Bausteine zu Blyss 2.0.0, und Sie können sie weiter unten in Aktion sehen.
 
 ## Idee
 
-Bisher konnte Chatgpt mit reinem Text, einer fertigen Karte wie einem Wetterbericht oder einer eigenen Webseite antworten. Text war schnell, aber schlicht; eine Karte sah gut aus, erfüllte aber nur einen Zweck; eine ganze Seite bot Freiheit, brauchte jedoch länger und konnte fremd wirken. Nun lassen sich die Bausteine neu kombinieren und behalten dabei ein vertrautes Aussehen.
+Bisher konnte Chatgpt mit reinem Text, einer fertigen Karte wie einem Wetterbericht oder einer eigenen Webseite antworten. Text war schnell, aber schlicht; eine Karte sah gut aus, erfüllte aber nur einen Zweck. Eine ganze Seite bot Freiheit, brauchte jedoch länger und konnte fremd wirken. Nun lassen sich die Bausteine neu kombinieren und behalten dabei ein vertrautes Aussehen.
 
-Blyss, das Markdown-Texte in Websites verwandelt, kennt eine ähnliche Wahl. Markdown ist einfach zu schreiben, Komponenten wie ein Slider sind ausgereift und HTML lässt viel Freiheit. Doch für ein neues Layout braucht es oft eine neue Komponente oder viel HTML. Ein Kasten mit kleineren Bausteinen schließt diese Lücke, für Autorinnen und Autoren ebenso wie für KI-Agenten.
+Blyss verwandelt Markdown-Texte in Websites und kennt eine ähnliche Wahl. Markdown ist einfach zu schreiben, Komponenten wie ein Slider sind ausgereift und HTML lässt viel Freiheit. Doch für ein neues Layout braucht es oft eine neue Komponente oder viel HTML. Ein Kasten mit kleineren Bausteinen schließt diese Lücke, für Autorinnen und Autoren ebenso wie für KI-Agenten.
 
-![Eine Person schreibt ein Raster mit zwei Wetterkarten; in einer breiten Ansicht stehen sie nebeneinander, auf einem Telefon untereinander. Zu sehen sind sechs Bausteine: Raster, Karte, Tabs, Aufklapptext, Randnotiz und Schaltfläche.](/assets/img/intelligent-ui-bricks.svg)
+![Eine Person schreibt ein Raster mit zwei Wetterkarten. In einer breiten Ansicht stehen sie nebeneinander, auf einem Telefon untereinander. Zu sehen sind sechs Bausteine: Raster, Karte, Tabs, Aufklapptext, Randnotiz und Schaltfläche.](/assets/img/intelligent-ui-bricks.svg)
 
 Die englisch beschriftete Abbildung zeigt den ganzen Baukasten. Raster und Karten sind fertig; Tabs, Aufklapptexte, Randnotizen und Schaltflächen sind noch geplant.
 
 ## Zuerst eine gemeinsame Sprache
 
-Bausteine nützen nur, wenn Menschen und KI-Agenten wissen, wie man sie schreibt. Blyss erfindet deshalb so wenig Eigenes wie möglich: Es folgt [Myst](https://mystmd.org/), einer Erweiterung von Markdown für wissenschaftliche und technische Texte, auf der auch Jupyter Book 2 aufbaut.
+Bausteine nützen nur, wenn Menschen und KI-Agenten wissen, wie man sie schreibt. Blyss erfindet deshalb so wenig Eigenes wie möglich. Es folgt [Myst](https://mystmd.org/), einer Erweiterung von Markdown für wissenschaftliche und technische Texte. Auch Jupyter Book 2 baut darauf auf.
 
 Das brauchte einige Vorbereitung, und alles Weitere beruht darauf:
 
@@ -84,15 +84,15 @@ Raster und Karten ordnen einen Text an. Mit `{anywidget}` kann eine Seite auch a
 }
 ```
 
-Der Text nennt das Programm und enthält das Rezept; [Widgets](/de/books/demo/komponenten/widgets/) zeigt den Code. Ein Widget kann so klein sein wie dieses oder so groß wie ein [Sonnensystem](/de/books/demo/komponenten/sonnensystem/), und wer entwickelt, kann es [mit Paketen wie React](/de/books/blyss/komponenten/widgets-mit-paketen/) bauen.
+Der Text nennt das Programm und enthält das Rezept; [Widgets](/de/books/demo/komponenten/widgets/) zeigt den Code. Ein Widget kann so klein sein wie dieses oder so groß wie ein [Sonnensystem](/de/books/demo/komponenten/sonnensystem/). Wer entwickelt, kann Widgets [mit Paketen wie React](/de/books/blyss/komponenten/widgets-mit-paketen/) bauen.
 
 ## Was Blyss anders macht
 
 ![Markdown ist einfach zu schreiben, Komponenten sind ausgereift und HTML ist flexibel. Die vorgeschlagenen Bausteine verbinden ihre Stärken. Chatgpt erstellt Antworten live; Blyss würde Seiten im Voraus erstellen.](/assets/img/intelligent-ui-assessment.svg)
 
-Chatgpt erstellt eine Antwort, während Sie zusehen. Blyss baut eine Seite im Voraus und liefert dann allen die fertige Seite aus. Raster und Karten sind deshalb einfaches HTML und CSS, ohne Skript. Ein Widget braucht sein Programm, das nur auf einer Seite lädt, die es zeigt.
+Chatgpt erstellt eine Antwort, während Sie zusehen. Blyss baut eine Seite im Voraus und liefert dann allen die fertige Seite aus. Raster und Karten sind deshalb einfaches HTML und CSS, ohne Skript. Ein Widget braucht sein Programm. Dieses lädt nur auf Seiten, die das Widget zeigen.
 
-Live für einzelne Lesende erstellte Seiten, personalisierte Layouts und das Ausführen von Code, den ein Agent für einen einzelnen Besuch schreibt, gehören nicht zum Plan.
+Live für einzelne Lesende erstellte Seiten und personalisierte Layouts gehören nicht zum Plan. Das gilt auch für das Ausführen von Code, den ein Agent für einen einzelnen Besuch schreibt.
 
 ## Was als Nächstes kommt
 
@@ -101,6 +101,6 @@ Live für einzelne Lesende erstellte Seiten, personalisierte Layouts und das Aus
 3. **HTML, das dazu passt**: eine Beschreibung der Farben und Größen des Starters, damit ein eigenes Layout sich einfügt.
 4. **Mehr von Myst**: nach und nach weitere Möglichkeiten für Tabellen, Zitate und andere nützliche Elemente.
 
-Eine Idee bleibt für später: Zahlen innerhalb eines Satzes, die einem Schieberegler folgen, ohne ein Programm der Autorin oder des Autors.
+Eine Idee bleibt für später: Zahlen innerhalb eines Satzes, die einem Schieberegler folgen, ohne Programm der Autorin oder des Autors.
 
-Der [Fahrplan](/de/books/myst/fahrplan/) zeigt den aktuellen Stand, und das [Issue auf Github](https://github.com/Blooniverse/Blyss/issues/145) enthält die Einzelheiten, offenen Fragen und Quellen. Die Abbildungen stammen aus diesem Issue.
+Der [Fahrplan](/de/books/myst/fahrplan/) zeigt den aktuellen Stand. Das [Issue auf Github](https://github.com/Blooniverse/Blyss/issues/145) enthält die Einzelheiten, offenen Fragen und Quellen. Die Abbildungen stammen aus diesem Issue.
