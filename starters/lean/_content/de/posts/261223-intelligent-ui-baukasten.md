@@ -1,64 +1,106 @@
 ---
 title: "Intelligent UI: Ein Baukasten für das Web"
-description: Was die Bausteine von Chatgpt für Blyss anregen und wie sie das Gestalten und Lesen von Seiten erleichtern könnten.
+description: Was die Bausteine von Chatgpt für Blyss anregen, welche Sie schon heute nutzen können und warum alles mit Myst begann.
 date: 2026-12-23
+dateModified: 2026-12-27
 authors: Blyss SSG
 translationKey: 261223-intelligent-ui-building-blocks
 tags: [Blyss, KI, Markdown]
 ---
 
-## Idee
-
 Was wäre, wenn sich eine Seite weniger wie ein Haus von Grund auf bauen ließe, sondern eher wie ein Modell aus Lego? Das ist die Idee hinter [Intelligent UI in Chatgpt](https://openai.com/index/how-we-built-intelligent-ui/): kleine Bausteine, die sich zu einer Antwort zusammensetzen lassen.
+
+Dieser Beitrag beschrieb zunächst einen Plan. Inzwischen gehören das Fundament und die ersten Bausteine zu Blyss 2.0.0, und Sie können sie weiter unten in Aktion sehen.
+
+## Idee
 
 Bisher konnte Chatgpt mit reinem Text, einer fertigen Karte wie einem Wetterbericht oder einer eigenen Webseite antworten. Text war schnell, aber schlicht; eine Karte sah gut aus, erfüllte aber nur einen Zweck; eine ganze Seite bot Freiheit, brauchte jedoch länger und konnte fremd wirken. Nun lassen sich die Bausteine neu kombinieren und behalten dabei ein vertrautes Aussehen.
 
-Blyss, das Markdown-Texte in Websites verwandelt, kennt eine ähnliche Wahl. Markdown ist einfach zu schreiben, Komponenten wie ein Slider sind ausgereift und HTML lässt viel Freiheit. Doch für ein neues Layout braucht es oft eine neue Komponente oder viel HTML. Was wäre, wenn Autorinnen und Autoren sowie KI-Agenten stattdessen einen Kasten mit kleineren Bausteinen hätten?
+Blyss, das Markdown-Texte in Websites verwandelt, kennt eine ähnliche Wahl. Markdown ist einfach zu schreiben, Komponenten wie ein Slider sind ausgereift und HTML lässt viel Freiheit. Doch für ein neues Layout braucht es oft eine neue Komponente oder viel HTML. Ein Kasten mit kleineren Bausteinen schließt diese Lücke, für Autorinnen und Autoren ebenso wie für KI-Agenten.
 
-Zum Beispiel könnten sie zwei Wetterkarten schreiben:
+![Eine Person schreibt ein Raster mit zwei Wetterkarten; in einer breiten Ansicht stehen sie nebeneinander, auf einem Telefon untereinander. Zu sehen sind sechs Bausteine: Raster, Karte, Tabs, Aufklapptext, Randnotiz und Schaltfläche.](/assets/img/intelligent-ui-bricks.svg)
+
+Die englisch beschriftete Abbildung zeigt den ganzen Baukasten. Raster und Karten sind fertig; Tabs, Aufklapptexte, Randnotizen und Schaltflächen sind noch geplant.
+
+## Zuerst eine gemeinsame Sprache
+
+Bausteine nützen nur, wenn Menschen und KI-Agenten wissen, wie man sie schreibt. Blyss erfindet deshalb so wenig Eigenes wie möglich: Es folgt [Myst](https://mystmd.org/), einer Erweiterung von Markdown für wissenschaftliche und technische Texte, auf der auch Jupyter Book 2 aufbaut.
+
+Das brauchte einige Vorbereitung, und alles Weitere beruht darauf:
+
+- **Die wichtigsten Angaben am Anfang eines Textes**, etwa Datum und Verfassende, heißen wie in Myst.
+- **Komponenten** werden wie die Bausteine von Myst geschrieben und funktionieren auch in Listen, Rastern und Karten.
+- **Widgets**, kleine interaktive Programme, nutzen denselben Baustein wie in Myst: `{anywidget}`.
+
+So lassen sich Texte leichter zwischen Blyss, Myst und Jupyter Book austauschen. [Der Myst-Kompass](/de/books/myst/) zeigt, wie weit das heute reicht und wo es endet.
+
+## Was Sie heute schon nutzen können
+
+### Raster und Karten
+
+Zwei Karten, die zwei Städte vergleichen, brauchen nur wenige Zeilen:
 
 ```markdown
 ::::{grid} 1 2 2 2
 :::{card} Seattle
-53 °F, Nebel, später Sonne
+12 °C, Nebel, später Sonne
 :::
 :::{card} Portland
-56 °F, überwiegend sonnig
+13 °C, überwiegend sonnig
 :::
 ::::
 ```
 
-Die Karten könnten nebeneinander stehen, wo Platz ist, und sonst untereinander. Die originale englische Abbildung zeigt diese Idee und den vorgeschlagenen Baukasten:
+So sehen sie aus, ganz ohne weitere Einstellungen:
 
-![Eine Person schreibt ein Raster mit zwei Wetterkarten; in einer breiten Ansicht stehen sie nebeneinander, auf einem Telefon untereinander. Zu sehen sind sechs Bausteine: Raster, Karte, Tabs, aufklappbarer Text, Randnotiz und Schaltfläche.](/assets/img/intelligent-ui-bricks.svg)
+::::{grid} 1 2 2 2
+:::{card} Seattle
+12 °C, Nebel, später Sonne
+:::
+:::{card} Portland
+13 °C, überwiegend sonnig
+:::
+::::
 
-Die Abbildung zeigt einen Vorschlag, keine Liste fertiger Funktionen. An den ersten beiden Bausteinen, Rastern und Karten, wird in [Pull Request #153](https://github.com/Blooniverse/Blyss/pull/153) gearbeitet; sie sind noch nicht in einer veröffentlichten Version. Seine Raster richten sich nach dem Platz, der ihnen zur Verfügung steht, nicht allein nach der Bildschirmbreite.
+Die Karten stehen nebeneinander, wo Platz ist, und sonst untereinander. [Raster und Karten](/de/books/blyss/verfassen/markdown-wuerze/#raster-und-karten) erklärt die Zahlen und Optionen.
 
-## Einschätzung
+### Widgets: Bausteine, die reagieren
+
+Raster und Karten ordnen einen Text an. Mit `{anywidget}` kann eine Seite auch auf ihre Leserinnen und Leser reagieren. Ein Beispiel aus dem Artikel über Chatgpt ist ein Rezept, das sich der Zahl der Bagels anpasst. Probieren Sie es mit Pfannkuchen aus und ändern Sie die Zahl der Portionen:
+
+```{anywidget} /widgets/recipe.mjs
+:css: /widgets/recipe.css
+
+{
+  "title": "Pfannkuchen",
+  "label": "Portionen",
+  "servings": 4,
+  "ingredients": [
+    { "name": "Mehl", "amount": 250, "unit": "g" },
+    { "name": "Milch", "amount": 0.5, "unit": "l" },
+    { "name": "Eier", "amount": 3 },
+    { "name": "eine Prise Salz" }
+  ]
+}
+```
+
+Der Text nennt das Programm und enthält das Rezept; [Widgets](/de/books/demo/komponenten/widgets/) zeigt den Code. Ein Widget kann so klein sein wie dieses oder so groß wie ein [Sonnensystem](/de/books/demo/komponenten/sonnensystem/), und wer entwickelt, kann es [mit Paketen wie React](/de/books/blyss/komponenten/widgets-mit-paketen/) bauen.
+
+## Was Blyss anders macht
 
 ![Markdown ist einfach zu schreiben, Komponenten sind ausgereift und HTML ist flexibel. Die vorgeschlagenen Bausteine verbinden ihre Stärken. Chatgpt erstellt Antworten live; Blyss würde Seiten im Voraus erstellen.](/assets/img/intelligent-ui-assessment.svg)
 
-### Was Chatgpts Lehre für Blyss bedeutet
+Chatgpt erstellt eine Antwort, während Sie zusehen. Blyss baut eine Seite im Voraus und liefert dann allen die fertige Seite aus. Raster und Karten sind deshalb einfaches HTML und CSS, ohne Skript. Ein Widget braucht sein Programm, das nur auf einer Seite lädt, die es zeigt.
 
-Eine vertraute Sprache nutzen, wenige Bausteine leicht kombinierbar machen und jedem ohne weitere Einstellungen ein gutes Aussehen geben: Das ist die Idee. Blyss lässt sich von [Myst](https://mystmd.org/guide/dropdowns-cards-and-tabs) anregen, einer Erweiterung von Markdown. Vertraute Namen können helfen, Texte zwischen Werkzeugen auszutauschen. Wer mehr Freiheit braucht, kann weiterhin HTML schreiben.
+Live für einzelne Lesende erstellte Seiten, personalisierte Layouts und das Ausführen von Code, den ein Agent für einen einzelnen Besuch schreibt, gehören nicht zum Plan.
 
-### Was sich nicht übertragen lässt
+## Was als Nächstes kommt
 
-Chatgpt erstellt eine Antwort, während Sie zusehen. Blyss baut eine Seite im Voraus und liefert dann allen die fertige Seite aus. Es vertraut seinen Autorinnen und Autoren und braucht daher nicht dieselbe Technik, um erzeugten Code auszuführen. Das Ziel sind einfaches HTML und CSS; ob Tabs ein kleines Skript brauchen, ist noch offen.
+1. **Mehr Bausteine**: Tabs, Aufklapptexte, Randnotizen und Schaltflächen. Ob Tabs ein kleines Skript brauchen, ist noch offen.
+2. **Rat bei der Auswahl**: Karten können einige Dinge vergleichen, Tabs verschiedene Wege zu einer Aufgabe zeigen. Manchmal ist ein Absatz, eine Liste oder eine Tabelle besser.
+3. **HTML, das dazu passt**: eine Beschreibung der Farben und Größen des Starters, damit ein eigenes Layout sich einfügt.
+4. **Mehr von Myst**: nach und nach weitere Möglichkeiten für Tabellen, Zitate und andere nützliche Elemente.
 
-## Vorschlag
+Eine Idee bleibt für später: Zahlen innerhalb eines Satzes, die einem Schieberegler folgen, ohne ein Programm der Autorin oder des Autors.
 
-Jede Phase kann für sich nützlich sein:
-
-1. **Bausteine schaffen.** Raster und Karten kommen zuerst. Danach sind Tabs, aufklappbare Details, Randnotizen und Schaltflächen vorgeschlagen. Sie sollen zum Design des Starters passen und sich leicht kombinieren lassen.
-2. **Den passenden Baustein wählen.** Karten können einige Dinge vergleichen, Tabs verschiedene Wege zu einer Aufgabe zeigen. Manchmal ist ein Absatz, eine Liste oder eine Tabelle besser.
-3. **HTML einfügen.** Die Farben und Größen des Starters dokumentieren, damit ein eigenes Layout dazu passt.
-4. **Mehr Myst lesen.** Nach und nach weitere Möglichkeiten für Tabellen, Zitate und andere nützliche Elemente ergänzen.
-
-Später könnte ein Rezept einen Schieberegler haben, der beim Bewegen die Mengen ändert. Das ist eine Idee für eine eigene Arbeit, kein Versprechen für die erste Phase.
-
-## Hinweise
-
-Blyss möchte Myst als Quelle für Namen und Ideen nutzen, nicht dessen Parser als Abhängigkeit hinzufügen. Live für einzelne Lesende erstellte Seiten, personalisierte Layouts und das Ausführen von Code eines Agenten gehören nicht zu diesem Vorschlag.
-
-Das [ursprüngliche Issue](https://github.com/Blooniverse/Blyss/issues/145) enthält die Einzelheiten, offenen Fragen und Quellen. Die Abbildungen stammen aus diesem Issue und sind auf Englisch beschriftet.
+Der [Fahrplan](/de/books/myst/fahrplan/) zeigt den aktuellen Stand, und das [Issue auf Github](https://github.com/Blooniverse/Blyss/issues/145) enthält die Einzelheiten, offenen Fragen und Quellen. Die Abbildungen stammen aus diesem Issue.

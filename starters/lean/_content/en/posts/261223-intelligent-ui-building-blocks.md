@@ -1,21 +1,44 @@
 ---
 title: "Intelligent UI: A box of building blocks for the web"
-description: What Chatgpt's building blocks inspire for Blyss, and how they could make pages easier to create and read.
+description: What Chatgpt's building blocks inspire for Blyss, which of them you can use today, and why it all began with Myst.
 date: 2026-12-23
+dateModified: 2026-12-27
 authors: Blyss SSG
 translationKey: 261223-intelligent-ui-building-blocks
 tags: [Blyss, AI, Markdown]
 ---
 
-## Idea
-
 What if making a page felt less like building a house from scratch and more like playing with Lego? That is the idea behind [Intelligent UI in Chatgpt](https://openai.com/index/how-we-built-intelligent-ui/): small building blocks that can be combined into an answer.
+
+This post first described a plan. Since then, its foundation and the first blocks have become part of Blyss 2.0.0, so you can now see them at work below.
+
+## Idea
 
 Before, Chatgpt could answer with plain text, a ready-made card such as a weather report, or a web page of its own. Text was quick but plain; a card looked good but did one job; a whole page offered freedom but took longer and could look out of place. Now its blocks can be combined in new ways while keeping a familiar look.
 
-Blyss, which turns Markdown text into websites, faces a similar choice. Markdown is easy to write, components such as a slider are polished, and HTML gives authors freedom. But a new layout can mean a new component or a lot of HTML. What if authors and AI agents had a box of smaller blocks instead?
+Blyss, which turns Markdown text into websites, faces a similar choice. Markdown is easy to write, components such as a slider are polished, and HTML gives authors freedom. But a new layout can mean a new component or a lot of HTML. A box of smaller blocks closes that gap, for authors and AI agents alike.
 
-For example, an author could write two weather cards:
+![An author writes a grid with two weather cards; a wide view shows them side by side and a phone stacks them. Six blocks are pictured: grid, card, tabs, dropdown, aside and button.](/assets/img/intelligent-ui-bricks.svg)
+
+The illustration shows the whole box. Grids and cards are ready; tabs, dropdowns, asides and buttons are still planned.
+
+## First, a common language
+
+Blocks are only useful if people and AI agents know how to write them. Blyss therefore invents as little of its own as it can: it follows [Myst](https://mystmd.org/), an extension of Markdown for scientific and technical texts. Jupyter Book 2 builds on it too.
+
+That took some preparation, and everything else rests on it:
+
+- **The main details at the top of a text**, such as its date and authors, have the same names as in Myst.
+- **Components** are written like the blocks of Myst, and also work inside lists, grids and cards.
+- **Widgets**, small interactive programs, use the same block as in Myst: `{anywidget}`.
+
+Texts can thus travel between Blyss, Myst and Jupyter Book more easily. [The Myst Compass](/en/books/myst/) shows how far that goes today, and where it ends.
+
+## What you can use today
+
+### Grids and cards
+
+Two cards that compare two cities take a few lines:
 
 ```markdown
 ::::{grid} 1 2 2 2
@@ -28,37 +51,56 @@ For example, an author could write two weather cards:
 ::::
 ```
 
-The cards could sit side by side where there is room and one above the other where there is not. The original illustration shows that idea and the proposed box of blocks:
+This is what they look like, without any further settings:
 
-![An author writes a grid with two weather cards; a wide view shows them side by side and a phone stacks them. Six blocks are pictured: grid, card, tabs, dropdown, aside and button.](/assets/img/intelligent-ui-bricks.svg)
+::::{grid} 1 2 2 2
+:::{card} Seattle
+53 °F, fog, then sun
+:::
+:::{card} Portland
+56 °F, mostly sunny
+:::
+::::
 
-The illustration is a proposal, not a list of finished features. The first two blocks, grids and cards, are being developed in [pull request #153](https://github.com/Blooniverse/Blyss/pull/153); they are not yet in a released version. Its grids respond to the width available to the grid, not simply the screen size.
+The cards stand side by side where there is room, and one above the other where there is not. [Grids and cards](/en/books/blyss/authoring/markdown-spice/#grids-and-cards) explains the numbers and options.
 
-## Assessment
+### Widgets: blocks that react
+
+Grids and cards arrange a text. With `{anywidget}`, a page can also respond to its readers. One example from the article on Chatgpt is a recipe that adapts to the number of bagels. Try it with pancakes, and change the number of servings:
+
+```{anywidget} /widgets/recipe.mjs
+:css: /widgets/recipe.css
+
+{
+  "title": "Pancakes",
+  "label": "Servings",
+  "servings": 4,
+  "ingredients": [
+    { "name": "flour", "amount": 250, "unit": "g" },
+    { "name": "milk", "amount": 0.5, "unit": "l" },
+    { "name": "eggs", "amount": 3 },
+    { "name": "a pinch of salt" }
+  ]
+}
+```
+
+The text names the program and holds the recipe; [Widgets](/en/books/demo/components/widgets/) shows the code. A widget can be as small as this one or as large as a [solar system](/en/books/demo/components/solar-system/), and developers can build it [with packages such as React](/en/books/blyss/components/widgets-with-packages/).
+
+## What Blyss does differently
 
 ![Markdown is easy to write, components are polished and HTML is flexible. The proposed blocks combine their strengths. Chatgpt creates answers live; Blyss would build pages ahead of time.](/assets/img/intelligent-ui-assessment.svg)
 
-### What Chatgpt's lesson means for Blyss
+Chatgpt creates an answer while you watch. Blyss builds a page ahead of time, then serves the finished page to everyone. Grids and cards are therefore simple HTML and CSS, without a script. A widget needs its program, which loads only on a page that shows it.
 
-Use a language people already know, make a few blocks easy to combine, and give each a good look without extra settings. Blyss takes inspiration from [Myst](https://mystmd.org/guide/dropdowns-cards-and-tabs), an extension of Markdown: familiar names can help texts travel between tools. Authors who need more freedom can still write HTML.
+Pages made live for each reader, personalised layouts and running code that an agent writes for a single visitor are not part of the plan.
 
-### What does not carry over
+## What comes next
 
-Chatgpt creates an answer while you watch. Blyss builds a page ahead of time, then serves the finished page to everyone. It trusts its authors, so it does not need the same machinery to run generated code. The goal is simple HTML and CSS; whether tabs need a little script is still an open question.
+1. **More blocks**: tabs, dropdowns, asides and buttons. Whether tabs need a little script is still open.
+2. **Advice on choosing**: cards can compare a few things, and tabs can show different ways to do a task. Sometimes a paragraph, list or table is better.
+3. **HTML that fits in**: a description of the starter's colours and sizes, so that a custom layout can match.
+4. **More of Myst**: further ways to write tables, quotations and other useful elements, in small steps.
 
-## Proposal
+One idea remains for later: numbers within a sentence that follow a slider, without a program by the author.
 
-Each phase can be useful on its own:
-
-1. **Build the blocks.** Grids and cards come first. Tabs, expandable details, side notes and buttons are proposed next. They should fit the starter's design and be easy to combine.
-2. **Choose the right block.** Cards can compare a few things; tabs can show different ways to do a task. Sometimes a paragraph, list or table is better.
-3. **Make HTML fit in.** Document the starter's colours and sizes so that a custom layout can match.
-4. **Read more of Myst.** Add more ways to write tables, quotations and other useful elements in small steps.
-
-Later, a recipe might have a slider that changes its quantities as you move it. That is an idea for separate work, not a promise of this first phase.
-
-## Notes
-
-Blyss aims to use Myst as a source of names and ideas, not add its parser as a dependency. Pages made live for each reader, personalised layouts and running code written by an agent are outside this proposal.
-
-The [original issue](https://github.com/Blooniverse/Blyss/issues/145) holds the details, open questions and sources. The illustrations come from that issue.
+The [roadmap](/en/books/myst/roadmap/) shows the current state, and the [issue on Github](https://github.com/Blooniverse/Blyss/issues/145) holds the details, open questions and sources. The illustrations come from that issue.
