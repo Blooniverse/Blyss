@@ -1,11 +1,11 @@
 ---
 title: One component, many faces
-description: Use the same component several times on one page, each with its own texts and settings, and in the hero and the overlay.
-order: 14
+description: Use a component several times on one page and in the hero and overlay, each with its own texts and settings.
+order: 11
 translationKey: demo-components-many-faces
 ---
 
-Set a component up once and use it wherever it helps: each block gives it a title, a text and settings of its own, so one slider can rate a spice and another can set a temperature, side by side, without touching the defaults.
+Set a component up once and use it wherever it helps: each block gives it a title, a text and settings of its own. One slider can rate a spice while another beside it sets a temperature, without touching the defaults.
 
 ## See it
 
@@ -91,8 +91,8 @@ Degrees Celsius for each kind of tea.
 ## How to
 
 - Write one block per occurrence: each is independent, with its own title, text and settings.
-- A setting that a block leaves out is the default of `blyss.config.js`, and a block without a text shows the default text of the component.
-- For the hero and the overlay, write the same blocks in `_content/<language>/hero.md` and `overlay.md`, where each shows in its place in the file.
+- A setting that a block leaves out takes the default of `blyss.config.js`. A block without a text shows the default text of the component.
+- For the hero and the overlay, write the same blocks in `_content/<language>/hero.md` and `overlay.md`. Each shows in its place in the file.
 - Hide a component there without deleting it: put a line `<!--` above its block and a line `-->` below it.
 
 ## Learn more

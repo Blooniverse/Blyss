@@ -5,7 +5,7 @@ order: 11
 translationKey: demo-writing-editors
 ---
 
-There is no special program to learn and no database to log in to. Every page, post and doc of a Blyss website is a plain Markdown file in a folder, so you can write with whatever editor you enjoy, and your texts stay yours, readable in any of them for years to come.
+There is no special program to learn and no database to log in to. Every page, post and doc of a Blyss website is a plain Markdown file in a folder. That lets you write with whatever editor you enjoy. And your texts stay yours, readable in any editor for years to come.
 
 ## See it
 
@@ -15,9 +15,9 @@ There is no special program to learn and no database to log in to. Every page, p
 :align: center
 ```
 
-This very doc is the file `_content/en/books/demo/writing/any-editor.md`. Open it in a plain text editor, in a code editor or in a Markdown app, and you see the same text. Markdown apps such as [Marktext](https://marktext.me) and [Obsidian](https://obsidian.md) open such files directly; with Obsidian, the folder `_content/` can be your vault.
+This very doc is the file `_content/en/books/demo/writing/any-editor.md`. Open it in a plain text editor, a code editor or a Markdown app: you see the same text. Markdown apps such as [Marktext](https://marktext.me) and [Obsidian](https://obsidian.md) open such files directly; with Obsidian, the folder `_content/` can be your vault.
 
-Blyss's additions to Markdown, such as callouts and component blocks, are plain text as well: an editor that does not know them shows them as text or as code, and nothing gets lost.
+Blyss's additions to Markdown (such as callouts and component blocks) are plain text as well: an editor that does not know them shows them as text or as code, and nothing gets lost.
 
 ## The code
 
@@ -40,7 +40,7 @@ _content/
 1. Open the folder of your website, or just `_content/`, in your editor.
 2. Edit and save; with the [live preview](/en/books/demo/writing/live-preview/) running, your browser shows the change.
 3. Keep your website in Git to track every change, and to work on it from several computers or with others.
-4. Prefer to edit in the browser? Content management systems that edit Markdown files in a Git repository, such as [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/), can work on these files too; you set them up yourself, as Blyss brings no configuration for them.
+4. Prefer to edit in the browser? Content management systems that edit Markdown files in a Git repository can work on these files too. Two examples are [Decap CMS](https://decapcms.org/) and [Tina](https://tina.io/). You set up such a system yourself, as Blyss brings no configuration for it.
 
 ## Learn more
 

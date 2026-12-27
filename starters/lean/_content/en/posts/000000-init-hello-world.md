@@ -15,6 +15,6 @@ This post lives in `_content/en/posts/000000-init-hello-world.md` and appears at
 
 ## One story, many languages
 
-Give translated pages or posts the same `translationKey`. Their filenames and clean URLs can differ: this post's German counterpart is `000000-init-hallo-welt.md`, at `/de/posts/000000-init-hallo-welt/`. Blyss links the available versions in the language switcher, adds `hreflang` for search engines, and declares each page's language in its JSON-LD graph. No translation? Only the available language appears.
+Give translated pages or posts the same `translationKey`. Their filenames and clean URLs can differ: this post's German counterpart is `000000-init-hallo-welt.md`, at `/de/posts/000000-init-hallo-welt/`. Blyss links the available versions in the language switcher and adds `hreflang` for search engines. It also declares each page's language in its JSON-LD graph. No translation? Only the available language appears.
 
 English and German are the defaults, not the limit. [Add the languages you need](/en/books/blyss/configuration/#languages).

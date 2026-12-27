@@ -79,7 +79,7 @@ The overlay waits as a bar at the bottom of the window. `overlay.showOn` in `bly
 :::
 
 :::{card} Its own content
-`_content/en/overlay.md` holds all of it, in its order: the slider above, these cards and any other Markdown, and each component with its settings and its text. The hero of the home pages has a file of its own, `hero.md`.
+`_content/en/overlay.md` holds all of it, in its order: the slider above, these cards and any other Markdown. Each component stands there with its settings and its text. The hero of the home pages has a file of its own, `hero.md`.
 :::
 
 :::{card} Or a copy of the hero

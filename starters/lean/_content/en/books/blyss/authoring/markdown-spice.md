@@ -5,7 +5,7 @@ order: 4
 translationKey: blyss-markdown-spice
 ---
 
-Beyond plain Markdown, Blyss renders task lists, callouts and highlighted code as well as formulae, figures, cards, diagrams, small roles and footnotes.
+Blyss renders more than plain Markdown: task lists, callouts, highlighted code, formulae, figures, cards, diagrams, small roles and footnotes.
 
 
 
@@ -77,8 +77,8 @@ npm run build
 A callout has three further forms:
 
 - **Dropdown**: the class `dropdown` makes a callout one that opens at a click on its title. The option `open` shows it open from the start.
-- **`{admonition}`**: a callout without a kind of its own. It has the title that it is given, or none, and the colour of the kind that one of its classes names.
-- **Alerts**: as on Github, a quotation that starts with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` is a callout of that kind. Each of its lines starts with `>`.
+- **`{admonition}`**: a callout without a kind of its own. It has the title that it is given, or none. Its colour is that of the kind that one of its classes names.
+- **Alerts**: as on Github, a quotation that starts with a kind is a callout of that kind: `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]`. Each of its lines starts with `>`.
 
 ````markdown
 :::{admonition} Why is `public/` not in Git?
@@ -98,7 +98,7 @@ It is generated output: every build recreates it.
 > [!IMPORTANT]
 > Replace the placeholder values before you publish.
 
-A callout is a `div` with the classes `admonition` and its kind, and its title a paragraph with the class `admonition-title`; a dropdown is a `details` with its title as its `summary`. The starter's `static/assets/css/main.css` styles them, and any further class of the option `class` is yours to style. The starter styles one such class itself, `commands`, which makes a dropdown a code block of commands, as on the home page: its title, a command in code such as `` `npx …` ``, stands alone until a click shows the code block of the others below it. The option `label` names a callout; see [Labels and numbers](/en/books/blyss/authoring/labels-numbers-references/#labels).
+A callout is a `div` with the classes `admonition` and its kind. Its title is a paragraph with the class `admonition-title`; a dropdown is a `details` with its title as its `summary`. The starter's `static/assets/css/main.css` styles both forms, and any further class of the option `class` is yours to style. The starter styles one such class itself: `commands` makes a dropdown a code block of commands, as on the home page. The title of such a dropdown is a command in code, such as `` `npx …` ``. It stands alone until a click shows the code block of the other commands below it. The option `label` names a callout; see [Labels and numbers](/en/books/blyss/authoring/labels-numbers-references/#labels).
 
 
 
@@ -112,7 +112,7 @@ const greet = name => `Hello, ${name}!`;
 console.log(greet("Blyss"));
 ```
 
-A block without a language, or in one that the highlighter does not know, stays plain.
+A block stays plain if it names no language, or one that the highlighter does not know.
 
 The starter's `static/assets/css/main.css` colours the `hljs-…` classes; preserve a contrast of at least 4.5:1 against the code background when changing them.
 
@@ -120,7 +120,7 @@ The starter's `static/assets/css/main.css` colours the `hljs-…` classes; prese
 
 ## Formulae
 
-A *formula* is LaTeX between dollar signs. Within a text, one dollar sign stands on each side, as in $e^{i\pi} + 1 = 0$. A formula on lines of its own stands between two dollar signs on each side:
+A *formula* is LaTeX between dollar signs. Within a text, one dollar sign stands on each side: $e^{i\pi} + 1 = 0$. A formula on lines of its own stands between two dollar signs on each side:
 
 $$
 x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
@@ -128,9 +128,9 @@ $$
 
 Blyss turns each formula into MathML during the build, which browsers show without a script. The build stops and names a formula that is not valid LaTeX.
 
-No space follows the first dollar sign of a formula, none precedes its second one, and no digit follows that one, so prices such as $5 and $10 stay text. Write `\$` for any other dollar sign that starts no formula. Dollar signs in code remain text; a formula ends before a code span and is not rendered in an image description. Inline `$$…$$` is also supported. [Temml](https://temml.org/docs/en/supported.html) lists supported LaTeX.
+No space follows the first dollar sign of a formula, and none precedes its second one. No digit follows the second one either. Prices such as $5 and $10 therefore stay text. Write `\$` for any other dollar sign that starts no formula. Dollar signs in code remain text; a formula ends before a code span and is not rendered in an image description. Inline `$$…$$` is also supported. [Temml](https://temml.org/docs/en/supported.html) lists supported LaTeX.
 
-As in [Myst](https://mystmd.org/guide/math), a formula needs no dollar signs, which suits a text about prices:
+As in [Myst](https://mystmd.org/guide/math), a formula can do without dollar signs. This form suits a text about prices:
 
 - Within a text, `{math}` precedes the LaTeX in backticks: `` {math}`a^2 + b^2 = c^2` `` gives {math}`a^2 + b^2 = c^2`.
 - On lines of its own, a formula is the body of a `{math}` [directive](#directives):
@@ -153,7 +153,7 @@ Formulas also work in component texts, fragments and the cards of the regions. T
 
 ## Images and figures
 
-`![description](url)` shows an image within a text. As in [Myst](https://mystmd.org/guide/figures), two [directives](#directives) show an image on lines of its own, each with the URL of the image after its name:
+`![description](url)` shows an image within a text. As in [Myst](https://mystmd.org/guide/figures), two [directives](#directives) show an image on lines of its own. Both take the URL of the image after their name:
 
 - `{image}` shows the image alone.
 - `{figure}` shows it with a caption, the body of the directive.
@@ -183,9 +183,9 @@ Both have these options:
 - `align`: `left`, `center` or `right`. Without it, the image stands like the text around it.
 - `label`, and `enumerated` for a figure: they name and number it; see [Labels and numbers](/en/books/blyss/authoring/labels-numbers-references/#figures).
 
-An aligned image has the class `align-left`, `align-center` or `align-right` on its paragraph or on its `figure`, by which the stylesheet places it.
+The stylesheet places an aligned image by its class: `align-left`, `align-center` or `align-right`. The class stands on the paragraph of the image or on its `figure`.
 
-A figure without a URL shows the images of its body side by side, each with a letter and its description below it. The rest of its body is the caption of them all:
+A figure without a URL shows the images of its body side by side. Each has a letter and its description below it. The rest of the body is the caption of them all:
 
 ````markdown
 :::{figure}
@@ -209,8 +209,8 @@ Two images of the gallery.
 
 As in [Myst](https://mystmd.org/guide/dropdowns-cards-and-tabs#grids), two [directives](#directives) lay out a text in boxes and columns:
 
-- `{grid}` puts the blocks that it holds in columns. Its argument gives their number, from the narrowest grid to the widest, as up to four whole numbers from 1 to 12, such as `1 1 2 3`. A missing number repeats the one before it; without them, a grid has one column, and two once it is wide enough. The columns follow the width of the grid, not that of the window, so a grid fits the text of a page and the full width of the hero alike.
-- `{card}` is a box with a title, its argument, and a text, its body. The title is no heading, so it shows in no list "On this page".
+- `{grid}` puts the blocks that it holds in columns. Its argument gives the number of columns as up to four whole numbers from 1 to 12, such as `1 1 2 3`. They run from the narrowest grid to the widest. A missing number repeats the one before it; without any numbers, a grid has one column – and two once it is wide enough. The columns follow the width of the grid, not that of the window. A grid therefore fits the text of a page and the full width of the hero alike.
+- `{card}` is a box with a title (its argument) and a text (its body). The title is no heading, so it shows in no list "On this page".
 
 ````markdown
 ::::{grid} 1 1 3
@@ -249,10 +249,10 @@ Static files for any web server.
 A card has these options:
 
 - `header` and `footer`: a line above the title and one below the text.
-- `url`, or `link` as in Sphinx Design: it makes the whole card a link to that URL, with the title as the text of the link. A card with a URL therefore needs a title, and links in that title show as text.
-- `link-type` as in Sphinx Design, but only with its default, `url`: Blyss takes `link` for a URL, so any other type, such as `ref`, stops the build.
+- `url`, or `link` as in Sphinx Design: it makes the whole card a link to that URL. The title is the text of the link. A card with a URL therefore needs a title, and links in that title show as text.
+- `link-type` as in Sphinx Design, but only with its default `url`: Blyss takes `link` for a URL. Any other type such as `ref` therefore stops the build.
 
-The fence of a grid is longer than those of its cards, so that it holds them. `{grid-item}` holds anything else in a column, such as an image or a grid with a fence longer still, and `{grid-item-card}` is another name for `{card}`.
+The fence of a grid is longer than those of its cards, so that it holds them. `{grid-item}` holds anything else in a column, such as an image or a grid with a fence longer still. `{grid-item-card}` is another name for `{card}`.
 
 
 
@@ -282,7 +282,7 @@ A bulleted list shows a filled dot at each item, for what is done. A numbered li
 
 ## Diagrams
 
-A fenced code block in the language of a diagram component shows that diagram instead of its code. The browser draws it once it comes near the window, with a library that it loads then; until that moment, and without Javascript, the code is shown.
+A fenced code block in the language of a diagram component shows that diagram instead of its code. The browser draws the diagram once it comes near the window. Only then does it load the library for it. Until that moment the code is shown, as it is without Javascript.
 
 
 ### Mermaid
@@ -397,22 +397,22 @@ The language `vega-lite` shows a [Vega-Lite](https://vega.github.io/vega-lite/) 
 
 ### Settings
 
-`components.componentMermaid`, `components.componentFlowchart` and `components.componentVegaLite` in `blyss.config.js` hold the settings of the diagrams, among them the URLs of their libraries. A block of the component gives a single diagram a title and settings of its own: its front matter holds them, and the code follows it.
+`blyss.config.js` holds the settings of the diagrams, among them the URLs of their libraries. They stand under `components.componentMermaid`, `components.componentFlowchart` and `components.componentVegaLite`. A block of the component gives a single diagram a title and settings of its own. The front matter of the block holds them, and the code follows it.
 
 
 
 ## Directives
 
-Callouts, `{image}`, `{figure}`, `{math}` and the [grids and cards](#grids-and-cards) are directives of [Myst](https://mystmd.org/guide/syntax-overview), and, with Blyss's own [`{contribution}`](/en/books/blyss/agentic-co-authoring/#turns-of-humans-and-agents), the only ones that Blyss itself brings. The [components](/en/books/blyss/components/#blocks) of a website are directives too, such as `{componentSlider}`, and so is [`{recentPosts}`](/en/books/blyss/authoring/pages-and-posts/#posts-and-lists). The starter's components also serve two more directives of Myst: `{mermaid}` for [diagrams](#diagrams) and [`{anywidget}`](/en/books/blyss/components/#widgets) for widgets. They share one form:
+Callouts and the [grids and cards](#grids-and-cards) are directives of [Myst](https://mystmd.org/guide/syntax-overview), as are `{image}`, `{figure}` and `{math}`. Together with Blyss's own [`{contribution}`](/en/books/blyss/agentic-co-authoring/#turns-of-humans-and-agents), they are the only ones that Blyss itself brings. The [components](/en/books/blyss/components/#blocks) of a website are directives too, such as `{componentSlider}`; so is [`{recentPosts}`](/en/books/blyss/authoring/pages-and-posts/#posts-and-lists). The starter's components also serve two more directives of Myst: `{mermaid}` for [diagrams](#diagrams) and [`{anywidget}`](/en/books/blyss/components/#widgets) for widgets. All directives share one form:
 
 - **Name**: the opening fence names the directive in braces. The text after the name is its *argument*, such as a title or a URL.
-- **Fences**: a directive stands between two lines of at least three backticks or of at least three colons, which mean the same. Colons suit a body of Markdown, such as that of a callout: another tool, such as Github, then shows the body as text rather than as code. Backticks suit a formula. Leave an empty line between a fence of colons and a list, a quotation or a table above it, which would take it in otherwise.
-- **Nesting**: the closing fence is at least as long as the opening one. A directive therefore holds a directive or a code block with a shorter fence, or with the other kind of fence.
-- **Options**: they follow the opening fence at once, as lines of `:key: value` or as lines of `key: value` between two lines of `---`. A line of text that starts like an option follows an empty line.
-- **Strictness**: an option that Myst knows but Blyss does not use, such as the `icon` of a callout or the `height` of an image, changes nothing; the build and `blyss check` warn of it, so that texts written for Myst build as they are. Any other option, such as a misspelt one, stops the build with a message that names the file. So do an image without a URL, a `width`, an `align` or the columns of a grid that are not valid, and a card with a URL but no title. The options of a component are its settings: it checks the values of those that it knows and ignores any other name, so check the spelling of a setting that has no effect.
-- **Other names**: a fence with any other name in braces stays what it is in Markdown, a code block between backticks and text between colons.
+- **Fences**: a directive stands between two lines of at least three backticks or of at least three colons. Both mean the same. Colons suit a body of Markdown, such as that of a callout: other tools such as Github then show the body as text rather than as code. Backticks suit a formula. Leave an empty line above a fence of colons if a list, a quotation or a table precedes it. Otherwise, they would take the fence in.
+- **Nesting**: the closing fence is at least as long as the opening one. A directive therefore holds a directive or a code block whose fence is shorter or of the other kind.
+- **Options**: they follow the opening fence at once. Their lines have the form `:key: value`, or `key: value` between two lines of `---`. A line of text that starts like an option follows an empty line.
+- **Strictness**: an option that Myst knows but Blyss does not use changes nothing. Examples are the `icon` of a callout and the `height` of an image. The build and `blyss check` warn of such an option, so that texts written for Myst build as they are. Any other option (such as a misspelt one) stops the build with a message that names the file. The same goes for an image without a URL and for an invalid `width` or `align`. Invalid columns of a grid and a card with a URL but no title stop the build too. The options of a component are its settings: the component checks the values of those that it knows and ignores any other name. If a setting has no effect, check its spelling.
+- **Other names**: a fence with any other name in braces stays what it is in Markdown: a code block between backticks and text between colons.
 
-Directives work in every Markdown text, also within a list, a quotation or another directive. So do diagrams and components, except in the text of a component, where they stay code, and in a card with a URL, where the build stops.
+Directives work in every Markdown text, also within a list, a quotation or another directive. Diagrams and components do so too, with two exceptions. In the text of a component, they stay code. In a card with a URL, they stop the build.
 
 
 
@@ -442,7 +442,7 @@ These roles work in every Markdown text, also in headings and links. The role `{
 
 ## Footnotes
 
-A footnote has a name in square brackets after a caret[^name], and its text follows that name and a colon on a line of its own, anywhere in the file. Blyss numbers the footnotes in the order of their first references[^order] and lists them below the text, each with a link back.
+A footnote has a name in square brackets after a caret[^name]. Its text follows that name and a colon on a line of its own, anywhere in the file. Blyss numbers the footnotes in the order of their first references[^order]. It lists them below the text, each with a link back.
 
 [^name]: This footnote is written as `[^name]: This footnote …`. Its name can be a word or a number.
 [^order]: The names do not matter for the numbers, and a footnote can be referred to several times.
@@ -451,4 +451,4 @@ A footnote has a name in square brackets after a caret[^name], and its text foll
 
 Pages, posts and docs have footnotes; the texts of the components, of the hero and of the overlay have none.
 
-Names contain no spaces. An unreferenced definition is omitted; an undefined reference, or one in link text or an image description, stays as written. The `footnotes` and `backToText` labels provide screen-reader text.
+Names contain no spaces. An unreferenced definition is omitted; an undefined reference stays as written, and so does one in link text or an image description. The `footnotes` and `backToText` labels provide screen-reader text.

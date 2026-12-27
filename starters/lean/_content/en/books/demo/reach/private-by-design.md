@@ -10,7 +10,7 @@ Your visitors come to read, not to be watched. Blyss adds no tracking, no analyt
 ## See it
 
 ```{tip}
-This page sets no cookie. To check, open the developer tools of your browser, look up the cookies of this website in its storage, and find the list empty, unless your host sets some of its own.
+This page sets no cookie. To check, open the developer tools of your browser. Look up the cookies of this website in its storage: the list is empty, unless your host sets some of its own.
 ```
 
 What a Blyss website does without outside help:
@@ -20,7 +20,7 @@ What a Blyss website does without outside help:
 - The search field of the top bar sends nothing.
 - What a visitor types into the live demo stays in their browser.
 
-Two things of the starter come from elsewhere by default, and you can bring both home: its fonts come from Google Fonts, and its diagram libraries from the content delivery network (CDN) Jsdelivr. A page loads a diagram library only when it shows a diagram, but then the CDN sees your visitor's IP address. Host the libraries yourself, and it does not.
+Two things of the starter come from elsewhere by default, and you can bring both home: its fonts come from Google Fonts, its diagram libraries from the content delivery network (CDN) Jsdelivr. A page loads a diagram library only when it shows a diagram. The CDN then sees your visitor's IP address, unless you host the libraries yourself.
 
 ## The code
 
@@ -38,7 +38,7 @@ componentMermaid: {
 1. Copy the diagram libraries into `static/assets/`, as the Documentation lists them.
 2. Point `library` and the other library settings of the diagram components in `blyss.config.js` at those copies.
 3. Place the font files in `static/assets/fonts/`, declare them in `static/assets/css/main.css`, and remove the Google Fonts links from `templates/document.html`.
-4. Build, open a page with a diagram, and check in the network panel of your browser that every request goes to your own website.
+4. Build the website and open a page with a diagram. Then check in the network panel of your browser that every request goes to your own website.
 
 ## Learn more
 

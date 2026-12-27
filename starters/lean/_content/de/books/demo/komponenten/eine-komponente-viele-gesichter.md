@@ -1,7 +1,7 @@
 ---
 title: Eine Komponente, viele Gesichter
-description: Verwenden Sie dieselbe Komponente mehrmals auf einer Seite, jede mit eigenen Texten und Einstellungen, und dazu im Hero und im Overlay.
-order: 14
+description: Verwenden Sie dieselbe Komponente mehrmals auf einer Seite und dazu in Hero und Overlay, jeweils mit eigenen Texten und Einstellungen.
+order: 11
 translationKey: demo-components-many-faces
 ---
 
@@ -91,8 +91,8 @@ Grad Celsius für jede Teesorte.
 ## So geht's
 
 - Schreiben Sie einen Block pro Verwendung: Jeder ist eigenständig, mit eigenem Titel, Text und eigenen Einstellungen.
-- Eine Einstellung, die ein Block weglässt, stammt aus `blyss.config.js`, und ein Block ohne Text zeigt den Standardtext der Komponente.
-- Für Hero und Overlay schreiben Sie dieselben Blöcke in `_content/<Sprache>/hero.md` und `overlay.md`, wo jeder an seiner Stelle in der Datei erscheint.
+- Eine Einstellung, die ein Block weglässt, stammt aus `blyss.config.js`. Ein Block ohne Text zeigt den Standardtext der Komponente.
+- Für Hero und Overlay schreiben Sie dieselben Blöcke in `_content/<Sprache>/hero.md` und `overlay.md`. Jeder erscheint an der Stelle, an der er in der Datei steht.
 - Blenden Sie eine Komponente dort aus, ohne sie zu löschen: mit einer Zeile `<!--` über ihrem Block und einer Zeile `-->` darunter.
 
 ## Mehr erfahren

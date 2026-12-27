@@ -17,7 +17,7 @@ npm run build
 npm run start
 ```
 
-`npx` lädt die neueste Version von Blyss, außer Blyss ist im aktuellen Projekt oder global installiert: Dann führt es diese Version aus, und `npx blyss-ssg@latest init meine-website` lädt die neueste.
+`npx` lädt die neueste Version von Blyss, außer Blyss ist im aktuellen Projekt oder global installiert. In diesem Fall führt es die installierte Version aus; `npx blyss-ssg@latest init meine-website` lädt die neueste.
 
 Öffnen Sie `http://localhost:3000/`, um sie zu sehen.
 
@@ -34,7 +34,7 @@ Stellen Sie sich eine Küche vor:
 | 3. `npm run build` | das Gericht: die fertige Website in `public/` | sie mit `npm run start` ansehen und [veröffentlichen](/de/books/blyss/bereitstellung/) |
 | Nur bei Bedarf: [esbuild](/de/books/blyss/komponenten/widgets-mit-paketen/) | ein zusätzliches Gerät | Widgets in JSX oder Typescript oder mit Paketen wie React verwenden |
 
-- **Wie oft**: Schritt 1 einmal für jede Website, Schritt 2 einmal für jede Kopie davon, Schritt 3 nach jeder Änderung. `npm run dev` wiederholt Schritt 3 von selbst, während Sie schreiben.
+- **Wie oft**: Schritt 1 einmal für jede Website und Schritt 2 einmal für jede Kopie davon. Schritt 3 folgt auf jede Änderung; `npm run dev` wiederholt Schritt 3 von selbst, während Sie schreiben.
 - **Was Sie ändern können**: alles im Ordner, wie der [Aufbau](#aufbau) der Website zeigt: Texte, Bilder, Gestaltung, Einstellungen, Komponenten und Widgets. Nur `node_modules/`, das Blyss enthält, und `public/` sind nicht zum Bearbeiten da.
 
 ### Häufige Missverständnisse
@@ -48,7 +48,7 @@ Stellen Sie sich eine Küche vor:
 | Eine Kopie aus Git ist sofort einsatzbereit | Git lässt `node_modules/` und `public/` weg: Führen Sie in jeder neuen Kopie `npm install` und `npm run build` aus. |
 | Besuchende oder der Webhost brauchen Blyss | Nur der Computer, der die Website erstellt, braucht es. `public/` enthält fertige Dateien für jeden Browser. Der Webhost muss nur `/` zur Standardsprache leiten: siehe [Statisches Hosting](/de/books/blyss/bereitstellung/#statisches-hosting). |
 
-`npm install blyss-ssg` ist für einen Ordner gedacht, der schon eine Website von Blyss enthält, dessen `package.json` Blyss aber noch nicht nennt.
+`npm install blyss-ssg` ist für einen Ordner gedacht, der schon eine Website von Blyss enthält – aber eine, deren `package.json` Blyss noch nicht nennt.
 
 ### So arbeitet init
 
@@ -58,8 +58,8 @@ Stellen Sie sich eine Küche vor:
 - Jedes andere nicht leere Verzeichnis weist es zurück, und es überschreibt nie vorhandene Dateien; ein `--force` gibt es nicht.
 - Scheitert das Kopieren, entfernt es nur, was es selbst angelegt hat.
 - Es installiert keine Pakete, initialisiert kein Git, erstellt oder startet die Website nicht und verwendet selbst kein Netzwerk. `npx` und `npm install` können hingegen Pakete herunterladen.
-- `--starter <name>` kopiert einen anderen mit Blyss gebündelten Starter; derzeit gibt es nur `lean`, den Standard. `--starter <pfad>`, etwa `./meine-website`, kopiert ein eigenes Verzeichnis mit einer `blyss.config.js`, etwa eine Website mit [eigenem Theme](/de/books/blyss/vorlagen/#eigenes-theme). Ihre Verzeichnisse `.git/`, `node_modules/` und `public/` und Verknüpfungen bleiben zurück; ohne `package.json` erhält sie die des Lean-Starters. Die neue Website muss außerhalb davon liegen.
-- Die erzeugte `package.json` trägt den Namen des Verzeichnisses, hängt von der ausgeführten Blyss-Version ab und bietet `npm run build`, `npm run build:drafts`, `npm run check`, `npm run dev` und `npm run start`.
+- `--starter <name>` kopiert einen anderen mit Blyss gebündelten Starter; derzeit gibt es nur `lean`, den Standard. `--starter <pfad>` (etwa `./meine-website`) kopiert ein eigenes Verzeichnis mit einer `blyss.config.js`. Ein Beispiel ist eine Website mit [eigenem Theme](/de/books/blyss/vorlagen/#eigenes-theme). Aus dem Verzeichnis bleiben `.git/`, `node_modules/`, `public/` und Verknüpfungen zurück. Enthält es keine `package.json`, erhält die neue Website die des Lean-Starters. Die neue Website muss außerhalb des kopierten Verzeichnisses liegen.
+- Die erzeugte `package.json` trägt den Namen des Verzeichnisses und hängt von der ausgeführten Blyss-Version ab. Sie bietet `npm run build`, `npm run build:drafts`, `npm run check`, `npm run dev` und `npm run start`.
 
 ## Befehle
 
@@ -73,16 +73,16 @@ npm run check                                     # blyss check: alles prüfen, 
 npx blyss new post --lang de "Ein Titel"          # einen Entwurf anlegen: Seite, Beitrag oder Dokument
 ```
 
-Führen Sie diese Befehle im Wurzelverzeichnis der Website aus, in dem `blyss.config.js` liegt: Sie rufen das Blyss auf, das `npm install` in die Website gelegt hat. Schreiben Sie für `init` den Namen des Pakets, `npx blyss-ssg`: Außerhalb einer solchen Website lädt `npx blyss` ein fremdes npm-Paket namens `blyss`.
+Führen Sie diese Befehle im Wurzelverzeichnis der Website aus, in dem `blyss.config.js` liegt. Die Befehle rufen das Blyss auf, das `npm install` in die Website gelegt hat. Schreiben Sie für `init` den Namen des Pakets, `npx blyss-ssg`: Außerhalb einer solchen Website lädt `npx blyss` ein fremdes npm-Paket namens `blyss`.
 
 Die Befehle nehmen diese Argumente entgegen:
 
-- `blyss new <page|post|doc> "<titel>"` legt einen [Entwurf](/de/books/blyss/verfassen/seiten-und-beitraege/#entwürfe) in der Standardsprache an, mit einem Front Matter, den der Build annimmt, und ersetzt nie eine Datei. `--lang <schlüssel>` wählt eine andere Sprache, `--slug <slug>` einen anderen Dateinamen, und `--key <translationKey>` macht ihn zur Übersetzung einer Seite in einer anderen Sprache; ohne diese Option weist er einen translationKey zurück, den schon eine andere Datei trägt. `--book <name>` legt ein Dokument in einem der anderen [Bücher](/de/books/blyss/verfassen/buecher/#mehrere-bücher) an oder beginnt mit `--slug index` ein neues Buch mit seiner Startseite; ohne diese Option kommt es ins erste. Beiträge tragen ihr Datum im Namen, etwa `261126-ein-titel.md`.
-- `blyss check` erstellt alles samt Entwürfen, ohne zu schreiben: Es meldet jede fehlerhafte Datei auf einmal, dann die Seiten ohne `translationKey` oder ohne Übersetzung, jede `#`-Überschrift im Text einer Seite, eines Beitrags oder eines Dokuments, da die Vorlagen schon den Titel als Überschrift zeigen, jedes Feld eines Front Matters, das Blyss nicht kennt, und die [Optionen aus Myst](/de/books/blyss/verfassen/markdown-wuerze/), die Blyss ignoriert. `--json` gibt den Bericht für ein Skript oder einen KI-Agenten aus. Es endet mit dem Exit-Code 1, wenn ein Build scheitern würde.
+- `blyss new <page|post|doc> "<titel>"` legt einen [Entwurf](/de/books/blyss/verfassen/seiten-und-beitraege/#entwürfe) in der Standardsprache an, mit einem Front Matter, das der Build annimmt. Der Befehl ersetzt nie eine Datei. `--lang <schlüssel>` wählt eine andere Sprache und `--slug <slug>` einen anderen Dateinamen. `--key <translationKey>` macht den Entwurf zur Übersetzung einer Seite in einer anderen Sprache. Ohne diese Option weist der Befehl einen translationKey zurück, den schon eine andere Datei trägt. `--book <name>` legt ein Dokument in einem der anderen [Bücher](/de/books/blyss/verfassen/buecher/#mehrere-bücher) an; zusammen mit `--slug index` beginnt es ein neues Buch mit seiner Startseite. Ohne diese Option kommt ein Dokument ins erste Buch. Beiträge tragen ihr Datum im Namen, etwa `261126-ein-titel.md`.
+- `blyss check` erstellt alles samt Entwürfen, ohne zu schreiben: Es meldet jede fehlerhafte Datei auf einmal, dann die Seiten ohne `translationKey` oder ohne Übersetzung. Danach folgen die `#`-Überschriften im Text einer Seite, eines Beitrags oder eines Dokuments. Der Grund ist, dass die Vorlagen schon den Titel als Überschrift zeigen. Der Bericht nennt auch jedes Feld eines Front Matters, das Blyss nicht kennt. Zuletzt kommen die [Optionen aus Myst](/de/books/blyss/verfassen/markdown-wuerze/), die Blyss ignoriert. `--json` gibt den Bericht für ein Skript oder einen KI-Agenten aus. Der Befehl endet mit dem Exit-Code 1, wenn ein Build scheitern würde.
 - `blyss build --drafts` erstellt auch die [Entwürfe](/de/books/blyss/verfassen/seiten-und-beitraege/#entwürfe), die jeder andere Build auslässt.
 - `blyss --help` listet die Befehle auf, und `blyss --version` zeigt die Version von Blyss.
 - `blyss serve --hostbind <adresse> --port <zahl>` liefert auf einer anderen Adresse oder einem anderen Port aus.
-- `blyss serve --watch` erstellt die Website und danach bei jeder Änderung der Inhalte, Templates, Komponenten, Widgets, statischen Dateien, von `blyss.config.js` oder eines Moduls, das sie oder die Datendatei einer Komponente importiert, neu und lädt die geöffneten Seiten neu. Ein gescheiterter Build zeigt seine Meldung auf der Seite. `--drafts` erstellt auch die Entwürfe, und `--poll` sieht jede halbe Sekunde nach Änderungen, statt auf eine Nachricht von ihnen zu warten; siehe [den Server in einem Container](#adresse-und-port-des-servers). Eine geänderte Konfiguration gilt ab dem nächsten gelungenen Build, auch für die Verzeichnisse, die der Server überwacht und ausliefert; nur Adresse und Port verlangen einen Neustart des Servers.
+- `blyss serve --watch` erstellt die Website. Bei jeder Änderung ihrer Quellen erstellt es sie erneut und lädt die geöffneten Seiten neu. Die Quellen sind die Inhalte, Vorlagen, Komponenten, Widgets, statischen Dateien und `blyss.config.js`. Dazu zählt auch jedes Modul, das diese Datei oder die Datendatei einer Komponente importiert. Ein gescheiterter Build zeigt seine Meldung auf der Seite. `--drafts` erstellt auch die Entwürfe. `--poll` sieht jede halbe Sekunde nach Änderungen, statt auf eine Nachricht von ihnen zu warten; siehe [den Server in einem Container](#adresse-und-port-des-servers). Eine geänderte Konfiguration gilt ab dem nächsten gelungenen Build, auch für die Verzeichnisse, die der Server überwacht und ausliefert. Nur Adresse und Port verlangen einen Neustart des Servers.
 - Jedes andere Argument beendet einen Befehl mit einer Meldung.
 
 Ohne `blyss.config.js` brechen `build` und `serve` ab und empfehlen `init`. `serve` erstellt die Website nicht: Fehlt `public/`, meldet der Server das und beantwortet jede Anfrage mit "404 Not Found". Der abhängigkeitsfreie Server beantwortet `GET`- und `HEAD`-Anfragen:
@@ -104,7 +104,7 @@ Ohne `blyss.config.js` brechen `build` und `serve` ab und empfehlen `init`. `ser
 
 Eine leere Umgebungsvariable gilt als nicht gesetzt. `0.0.0.0` lauscht in allen Netzen, sodass auch andere Geräte den Server erreichen.
 
-In einem Container, etwa von Docker oder Podman, ist `127.0.0.1` der Container selbst: Anfragen des Hosts bleiben dann ohne Antwort ("Empty reply from server"). Setzen Sie im Container `BLYSS_HOSTBIND=0.0.0.0` und überlassen Sie es der Portzuordnung, wer sich verbindet; `127.0.0.1:3000:3000` in `compose.yaml` lässt nur den Host zu:
+In einem Container (etwa von Docker oder Podman) ist `127.0.0.1` der Container selbst: Anfragen des Hosts bleiben dann ohne Antwort ("Empty reply from server"). Setzen Sie im Container `BLYSS_HOSTBIND=0.0.0.0` und überlassen Sie es der Portzuordnung, wer sich verbindet; `127.0.0.1:3000:3000` in `compose.yaml` lässt nur den Host zu:
 
 ```yaml
 services:
@@ -116,7 +116,7 @@ services:
       - "127.0.0.1:3000:3000"
 ```
 
-Unter Macos und Windows läuft ein Container von Docker oder Podman in einer virtuellen Maschine, die den Ordner der Website mit dem Host teilt. Eine Änderung, die ein Editor auf dem Host dort speichert, erreicht die Dateien des Containers, doch dessen System teilt sie `blyss serve --watch` nicht mit: Die Website wird nicht neu erstellt. `BLYSS_POLL=1` oder `--poll` auf der Befehlszeile lässt den Server stattdessen jede halbe Sekunde nach den Dateien sehen. Jeder Wert außer einem leeren, `0` oder `false` schaltet das ein.
+Unter Macos und Windows läuft ein Container von Docker oder Podman in einer virtuellen Maschine. Diese teilt den Ordner der Website mit dem Host. Speichert ein Editor auf dem Host dort eine Änderung, erreicht sie die Dateien des Containers. Dessen System teilt sie `blyss serve --watch` jedoch nicht mit, sodass die Website nicht neu erstellt wird. `BLYSS_POLL=1` oder `--poll` auf der Befehlszeile lässt den Server stattdessen jede halbe Sekunde nach den Dateien sehen. Jeder Wert außer einem leeren, `0` oder `false` schaltet das ein.
 
 ## Aufbau
 
@@ -124,7 +124,7 @@ Unter Macos und Windows läuft ein Container von Docker oder Podman in einer vir
 | --- | --- |
 | `_content/<Sprache>/` | Markdown für `pages/`, `posts/`, `books/`, Komponententexte und Fragmente |
 | `components/` | Komponenten mit Vorlagen und gegebenenfalls Skripten und Stylesheets |
-| `widgets/` | Module, Quellen und Stylesheets von [Widgets](/de/books/blyss/komponenten/#widgets), veröffentlicht unter `/widgets/` |
+| `widgets/` | Module, Quellen und Stylesheets von [Widgets](/de/books/blyss/komponenten/#widgets) (veröffentlicht unter `/widgets/`) |
 | `templates/` | HTML-Vorlagen der Website |
 | `static/` | Unverändert kopierte Dateien, etwa Bilder, CSS und `robots.txt` |
 | `blyss.config.js` | Einstellungen der Website |
@@ -134,4 +134,4 @@ Eine Website ohne `components/`, `widgets/` oder `static/` hat keine Komponenten
 
 Blyss übergeht die Dateien, die Betriebssysteme selbst in die angezeigten Ordner schreiben: `.DS_Store` und `._<Name>` von Macos, `Thumbs.db` und `desktop.ini` von Windows. Es veröffentlicht sie nicht und erstellt die Website ihretwegen nicht neu.
 
-Jeder Build löscht `public/` und erzeugt es neu: Bearbeiten Sie die Quelldateien, nicht `public/`. Blyss weigert sich, in die Wurzel der Website zu erstellen oder in ein Verzeichnis, das ein Quellverzeichnis enthält oder in einem liegt. Der mitgelieferte Starter bleibt unverändert, wenn `init` ihn kopiert; die neue Website gehört Ihnen. Weiter geht es mit der [Konfiguration](/de/books/blyss/konfiguration/).
+Jeder Build löscht `public/` und erzeugt es neu: Bearbeiten Sie die Quelldateien, nicht `public/`. Blyss weigert sich, in die Wurzel der Website zu erstellen. Das gilt auch für ein Verzeichnis, das ein Quellverzeichnis enthält oder in einem liegt. Der mitgelieferte Starter bleibt unverändert, wenn `init` ihn kopiert; die neue Website gehört Ihnen. Weiter geht es mit der [Konfiguration](/de/books/blyss/konfiguration/).

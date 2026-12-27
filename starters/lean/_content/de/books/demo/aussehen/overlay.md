@@ -1,6 +1,6 @@
 ---
 title: Das Overlay
-description: Eine Leiste am unteren Fensterrand, deren Schaltfläche ein Panel mit Komponenten und Karten öffnet, auf den Seitentypen Ihrer Wahl.
+description: Auf den Seitentypen Ihrer Wahl öffnet eine Leiste am unteren Fensterrand ein Panel mit Komponenten und Karten.
 order: 5
 translationKey: demo-look-overlay
 ---
@@ -9,10 +9,10 @@ Das *Overlay* hält auf jeder Seite etwas Nützliches einen Klick entfernt berei
 
 ## So sieht es aus
 
-Probieren Sie es gleich aus: Die Schaltfläche **Overlay** sitzt unten rechts in diesem Fenster. Klicken Sie darauf, und ein Panel öffnet sich mit dem Medienplayer "Blyss in unter einer Minute", einem Schieberegler und den Karten "Gut zu wissen". Schließen Sie es mit seiner Schaltfläche **Schließen**, mit Escape oder mit einem Klick daneben.
+Probieren Sie es gleich aus: Die Schaltfläche **Overlay** sitzt unten rechts in diesem Fenster. Klicken Sie darauf, und ein Panel öffnet sich. Es zeigt den Medienplayer "Blyss in unter einer Minute", einen Schieberegler und die Karten "Gut zu wissen". Schließen Sie das Panel mit seiner Schaltfläche **Schließen**, mit Escape oder mit einem Klick daneben.
 
 ```{figure} /assets/img/demo/look/overlay.svg
-:alt: Zwei Skizzen einer Seite: links das geschlossene Overlay, eine Leiste mit Schaltfläche am unteren Fensterrand; rechts das geöffnete Panel mit einer Komponente und drei Karten
+:alt: Zwei Skizzen einer Seite. Links ist das Overlay geschlossen: eine Leiste mit Schaltfläche am unteren Fensterrand; rechts ist das Panel mit einer Komponente und drei Karten geöffnet.
 :width: 80%
 :align: center
 

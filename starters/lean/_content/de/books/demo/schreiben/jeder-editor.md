@@ -5,7 +5,7 @@ order: 11
 translationKey: demo-writing-editors
 ---
 
-Kein Spezialprogramm zum Lernen, keine Datenbank zum Anmelden: Jede Seite, jeder Beitrag und jedes Dokument einer Blyss-Website ist eine einfache Markdown-Datei in einem Ordner. Sie schreiben also mit dem Editor, der Ihnen gefällt, und Ihre Texte bleiben Ihre, lesbar in jedem davon, auch in vielen Jahren.
+Kein Spezialprogramm zum Lernen, keine Datenbank zum Anmelden: Jede Seite, jeder Beitrag und jedes Dokument einer Blyss-Website ist eine einfache Markdown-Datei in einem Ordner. Sie schreiben also mit dem Editor, der Ihnen gefällt. Und Ihre Texte bleiben Ihre, auch in vielen Jahren noch in jedem Editor lesbar.
 
 ## So sieht es aus
 
@@ -15,9 +15,9 @@ Kein Spezialprogramm zum Lernen, keine Datenbank zum Anmelden: Jede Seite, jeder
 :align: center
 ```
 
-Dieses Dokument ist die Datei `_content/de/books/demo/schreiben/jeder-editor.md`. Öffnen Sie sie in einem einfachen Texteditor, einem Code-Editor oder einer Markdown-App, und Sie sehen denselben Text. Markdown-Apps wie [Marktext](https://marktext.me) und [Obsidian](https://obsidian.md) öffnen solche Dateien direkt; in Obsidian kann der Ordner `_content/` Ihr Vault sein.
+Dieses Dokument ist die Datei `_content/de/books/demo/schreiben/jeder-editor.md`. Öffnen Sie sie in einem einfachen Texteditor, einem Code-Editor oder einer Markdown-App: Sie sehen denselben Text. Markdown-Apps wie [Marktext](https://marktext.me) und [Obsidian](https://obsidian.md) öffnen solche Dateien direkt; in Obsidian kann der Ordner `_content/` Ihr Vault sein.
 
-Was Blyss zu Markdown hinzufügt, etwa Hinweisboxen und Komponentenblöcke, ist ebenfalls reiner Text: Ein Editor, der es nicht kennt, zeigt es als Text oder als Code, und nichts geht verloren.
+Was Blyss zu Markdown hinzufügt (etwa Hinweisboxen und Komponentenblöcke), ist ebenfalls reiner Text: Ein Editor, der es nicht kennt, zeigt es als Text oder als Code; nichts geht verloren.
 
 ## Der Code
 
@@ -40,7 +40,7 @@ _content/
 1. Öffnen Sie den Ordner Ihrer Website, oder nur `_content/`, in Ihrem Editor.
 2. Bearbeiten und speichern Sie; läuft die [Live-Vorschau](/de/books/demo/schreiben/live-vorschau/), zeigt Ihr Browser die Änderung.
 3. Verwalten Sie Ihre Website mit Git, um jede Änderung nachzuverfolgen und an mehreren Rechnern oder mit anderen daran zu arbeiten.
-4. Lieber im Browser bearbeiten? Content-Management-Systeme, die Markdown-Dateien in einem Git-Repository bearbeiten, etwa [Decap CMS](https://decapcms.org/) oder [Tina](https://tina.io/), kommen auch mit diesen Dateien zurecht; Sie richten sie selbst ein, denn Blyss bringt keine Konfiguration für sie mit.
+4. Lieber im Browser bearbeiten? Content-Management-Systeme für Markdown-Dateien in einem Git-Repository kommen auch mit diesen Dateien zurecht. Zwei Beispiele sind [Decap CMS](https://decapcms.org/) und [Tina](https://tina.io/). Ein solches System richten Sie selbst ein, denn Blyss bringt keine Konfiguration dafür mit.
 
 ## Mehr erfahren
 

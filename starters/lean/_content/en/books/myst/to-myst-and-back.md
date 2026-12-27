@@ -44,17 +44,17 @@ Blyss takes no notice of `myst.yml`, the link or `_build/`: `npx blyss build` wo
 
 ### What carries over
 
-- **As it is**: Markdown, callouts, figures, formulae, grids, cards, footnotes, labels, references, diagrams with `{mermaid}`, and widgets that are finished modules, `.mjs` or `.js`, of a single file.
+- **As it is**: Markdown, callouts, figures, formulae, grids, cards, footnotes, labels, references and diagrams with `{mermaid}`. Widgets carry over as well if they are finished modules (`.mjs` or `.js`) of a single file.
 - **After one step**: Myst makes no modules of the sources of widgets, such as `widgets/counter.jsx`. Make a finished one yourself, as in [One widget for Blyss and Myst](/en/books/blyss/components/widgets-with-packages/#one-widget-for-blyss-and-myst).
 - **With a message**: Myst leaves out the fields that only Blyss has, such as `translationKey`.
 - **Not at all**: components such as `{componentGallery}`, `{contribution}` and `{recentPosts}`. Myst reports an unknown directive and shows its source. A [plugin](https://mystmd.org/guide/javascript-plugins) of the same name could show them.
-- **Links between docs**: Blyss writes `/en/books/demo/writing/`, but Myst gives its pages addresses of its own, so such a link leads nowhere there. Rewrite them as links to files, as in `[Writing](./writing/index.md)`, if the text moves for good.
-- **The order of the docs**: Myst sorts them by file name. For your own order, list the files in `toc`, one `file` each.
+- **Links between docs**: Blyss writes `/en/books/demo/writing/`, but Myst gives its pages addresses of its own. Such a link therefore leads nowhere in Myst. If the text moves for good, rewrite the links as links to files – as in `[Writing](./writing/index.md)`.
+- **The order of the docs**: Myst sorts them by file name. For your own order, list the files in `toc` with one `file` each.
 
 ## Bring a text from Myst to Blyss
 
 1. Copy the file into the website, such as into `_content/en/pages/` or into a [book](/en/books/blyss/authoring/books/).
-2. Copy its images into `static/assets/img/`, and name them by their path from there, such as `/assets/img/harbour.jpg`.
+2. Copy its images into `static/assets/img/` and name them by their path from there, such as `/assets/img/harbour.jpg`.
 3. Adapt what Blyss reads in another way:
 
    | In Myst | In Blyss |

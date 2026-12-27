@@ -33,7 +33,7 @@ Stand: 27. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 - Komponenten sind Direktiven, etwa `{componentSlider}` ([#164](https://github.com/Blooniverse/Blyss/pull/164))
 - Widgets mit `{anywidget}`, Diagramme mit `{mermaid}` und Pfade wie in Myst ([#165](https://github.com/Blooniverse/Blyss/pull/165))
 - Ein Vergleich der Begriffe, in [Terminologie](/de/books/blyss/terminologie/) ([#166](https://github.com/Blooniverse/Blyss/pull/166))
-- Ein [Sonnensystem](/de/books/demo/komponenten/sonnensystem/), das zeigt, wie weit ein Widget gehen kann ([#168](https://github.com/Blooniverse/Blyss/pull/168))
+- Ein [Sonnensystem](/de/books/demo/widgets/sonnensystem/), das zeigt, wie weit ein Widget gehen kann ([#168](https://github.com/Blooniverse/Blyss/pull/168))
 - [Widgets in JSX und Typescript](/de/books/blyss/komponenten/widgets-mit-paketen/), mit React und anderen Paketen von npm; fertige Module, `.mjs` und `.js`, werden unverändert veröffentlicht, wie in Myst ([#170](https://github.com/Blooniverse/Blyss/pull/170))
 - [Kleine Rollen](/de/books/blyss/verfassen/markdown-wuerze/#rollen): Abkürzungen, Tasten, tief- und hochgestellter, gelöschter und unterstrichener Text sowie Kapitälchen ([#179](https://github.com/Blooniverse/Blyss/pull/179))
 
@@ -52,8 +52,8 @@ Stand: 27. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 Bei Bedarf, sobald eine Website es braucht:
 
 - **Komponenten als Pakete** von npm, sobald ihre Schnittstelle stabil ist ([Issue 92](https://github.com/Blooniverse/Blyss/issues/92)). [Widgets](/de/books/blyss/komponenten/widgets-mit-paketen/) können schon heute aus Paketen stammen.
-- **Ganz YAML** im Front Matter, etwa Texte aus mehreren Zeilen, durch ein weiteres Paket. (Issue 161)
-- **Kleine interaktive Erklärungen**, etwa ein Rezept in einem Text, dessen Zahlen einem Schieberegler folgen. (Issue 145)
+- **Ganz YAML** im Front Matter (etwa Texte aus mehreren Zeilen), durch ein weiteres Paket. (Issue 161)
+- **Kleine interaktive Erklärungen** – etwa ein Rezept in einem Text, dessen Zahlen einem Schieberegler folgen. (Issue 145)
 
 ## Was erwogen wird
 
@@ -62,7 +62,7 @@ Diese Teile von Myst würden zu Blyss passen, aber kein Issue plant sie. Ein Pla
 - **Links über die Datei**, wie in `[das nächste Dokument](./naechstes.md)`. Das würde die größte Lücke zwischen den beiden Werkzeugen schließen.
 - **Zitate mit Quellenangabe und Literaturverzeichnisse**, ein Kern des wissenschaftlichen Schreibens.
 - **Verborgene Bemerkungen**: Zeilen, die mit `%` beginnen und die Blyss heute zeigt.
-- **Mehr Warnungen**: vor Direktiven und Rollen von Myst, die Blyss noch nicht kennt, und vor Links auf Labels, die einer Seite fehlen. Beides bleibt heute unbemerkt.
+- **Mehr Warnungen**: vor Direktiven und Rollen von Myst, die Blyss noch nicht kennt. Auch Links auf Labels, die einer Seite fehlen, könnten eine Warnung auslösen. Beides bleibt heute unbemerkt.
 - **Bilder neben dem Text**, genannt mit einem relativen Pfad.
 - **Definitionslisten**, Verweise mit `@`, Optionen in den Klammern wie in `{tip .dropdown}` und die Zeilen `^^^` und `+++` in Karten.
 - **Nummerierte Überschriften** und Verweise von einer Seite auf eine andere.
@@ -74,4 +74,4 @@ Diese Teile von Myst würden zu Blyss passen, aber kein Issue plant sie. Ein Pla
 
 ## Wie sich der Fahrplan ändert
 
-Aus einer Idee wird ein Plan, sobald ein Issue sie beschreibt. Wer ändert, was Blyss von Myst liest, aktualisiert dieses Buch im selben Pull Request, und ein Issue, das einen Schritt plant, bekommt hier seine Zeile. Fehlt etwas? [Eröffnen Sie ein Issue](https://github.com/Blooniverse/Blyss/issues) und schreiben Sie, wofür Sie es brauchen.
+Aus einer Idee wird ein Plan, sobald ein Issue sie beschreibt. Wer ändert, was Blyss von Myst liest, aktualisiert dieses Buch im selben Pull Request. Ein Issue, das einen Schritt plant, bekommt hier seine Zeile. Fehlt etwas? [Eröffnen Sie ein Issue](https://github.com/Blooniverse/Blyss/issues) und schreiben Sie, wofür Sie es brauchen.

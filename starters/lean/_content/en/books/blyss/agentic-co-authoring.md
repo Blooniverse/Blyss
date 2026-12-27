@@ -44,8 +44,8 @@ One that keeps each language in Markdown files of its own.
 :::
 
 - `:by:` is required: `human` or `agent`. The labels `contributionHuman` and `contributionAgent` of the language name the kind.
-- `:author:` names the author and `:date:` dates the turn, as in `2026-11-26`, or with its time and time zone, as in `2026-11-26T09:30:00+01:00` or `2026-11-26T08:30:00Z`.
-- A label, `(name)=` on the line above, lets another turn link to it; see [Labels and numbers](/en/books/blyss/authoring/labels-numbers-references/#labels).
+- `:author:` names the author and `:date:` dates the turn, as in `2026-11-26`. The date may include the time and time zone, as in `2026-11-26T09:30:00+01:00` or `2026-11-26T08:30:00Z`.
+- A label on the line above, `(name)=`, lets another turn link to it; see [Labels and numbers](/en/books/blyss/authoring/labels-numbers-references/#labels).
 - The JSON-LD of the page names the authors as its `contributor`: a human as a `Person`, an agent as a `SoftwareApplication`. A human without a name is the publisher of the website.
 
 
@@ -54,15 +54,15 @@ One that keeps each language in Markdown files of its own.
 
 The starter prepares a website for writing with agents, with files that Blyss neither reads nor publishes:
 
-- `AGENTS.md` tells an agent how to work on the website: to add its turns below the last one and never to change another, to keep a new page a [draft](/en/books/blyss/authoring/pages-and-posts/#drafts) and to finish once [`npx blyss check --json`](/en/books/blyss/installation/#commands) reports `"ok": true`.
-- `_authoring/` holds the material behind the pages: the style guide `style-guide.md`, the glossary `glossary.md` with the terms in every language, and in `briefs/` one *brief* per piece of content, the task that a human gives an agent.
+- `AGENTS.md` tells an agent how to work on the website. The agent adds its turns below the last one and never changes another. It keeps a new page a [draft](/en/books/blyss/authoring/pages-and-posts/#drafts) and finishes only once [`npx blyss check --json`](/en/books/blyss/installation/#commands) reports `"ok": true`.
+- `_authoring/` holds the material behind the pages: the style guide `style-guide.md` and the glossary `glossary.md` with the terms in every language. In `briefs/`, it holds one *brief* per piece of content: the task that a human gives an agent.
 - `.github/workflows/ci-dev-check-content.yml` runs `blyss check` on every pull request, so that a turn that would break the build shows up there.
 
 A text then grows in turns:
 
-1. A human writes a brief, or starts a post with `npx blyss new post "A title"` and writes the first turn, with `:by: human`.
-2. An agent, in a Git branch of its own, adds a turn with `:by: agent`, runs `npx blyss check --json` and opens a pull request.
-3. The human reviews the changes and the preview of `npm run dev`, which shows the drafts, then answers in a turn of their own or asks for changes.
+1. A human writes a brief or starts a post with `npx blyss new post "A title"` and writes the first turn, with `:by: human`.
+2. An agent adds a turn with `:by: agent` in a Git branch of its own, runs `npx blyss check --json` and opens a pull request.
+3. The human reviews the changes and the preview of `npm run dev`, which shows the drafts. The human then answers in a turn of their own or asks for changes.
 4. Once the text is done, the human removes `draft: true` and merges: the page shows every turn, attributed to its author.
 
 Git keeps who changed what and when, and each pull request keeps the discussion of a turn.

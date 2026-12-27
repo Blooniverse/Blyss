@@ -5,7 +5,7 @@ order: 5
 translationKey: demo-rich-texts-formulae
 ---
 
-Write mathematics as you would on paper, and readers see it typeset, sharp at any size. Blyss turns LaTeX into MathML while it builds the website, so the page needs no script to show a formula.
+Write mathematics as you would on paper: readers see it typeset, sharp at any size. Blyss turns LaTeX into MathML while it builds the website, so the page needs no script to show a formula.
 
 ## See it
 
@@ -52,10 +52,10 @@ $$ (eq-integral)
 ## How to
 
 - Put LaTeX between single dollar signs for a formula within a sentence: `$\pi r^2$`.
-- Put it between double dollar signs, on lines of their own, for a formula set apart.
+- Put it between double dollar signs on lines of their own for a formula set apart.
 - Add a label in brackets after the closing `$$`, such as `(eq-sum)`, to number the formula.
 - Write prices such as $5 and $10 freely: they stay text.
-- A formula that is not valid LaTeX stops the build, which names it, so no broken formula goes online.
+- A formula that is not valid LaTeX stops the build, which names it; so no broken formula goes online.
 
 ## Learn more
 

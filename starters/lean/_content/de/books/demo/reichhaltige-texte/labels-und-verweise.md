@@ -5,7 +5,7 @@ order: 8
 translationKey: demo-rich-texts-references
 ---
 
-Sie verschieben eine Abbildung nach oben oder fügen eine Formel vor einer anderen ein: Die Nummern ändern sich, und Ihre Verweise ziehen mit. Ein *Label* benennt ein Element einer Seite; ein *Verweis* darauf zeigt seine Nummer oder seinen Titel, den Blyss bei jedem Erstellen der Website einsetzt.
+Sie verschieben eine Abbildung nach oben oder fügen eine Formel vor einer anderen ein? Die Nummern ändern sich, und Ihre Verweise ziehen mit. Ein *Label* benennt ein Element einer Seite; ein *Verweis* darauf zeigt seine Nummer oder seinen Titel. Die richtige Angabe setzt Blyss bei jedem Erstellen der Website ein.
 
 ## So sieht es aus
 
@@ -61,7 +61,7 @@ Jeder Block kann ein Label haben, wie dieser Absatz, und ein Link mit eigenem Te
 
 ## So geht's
 
-- Benennen Sie eine Abbildung, eine Formel oder eine Hinweisbox mit `:label:`, eine nummerierte Formel mit ihrem Label in Klammern hinter `$$` und jeden anderen Block mit einer Zeile `(label)=` darüber.
+- Benennen Sie eine Abbildung, eine Formel oder eine Hinweisbox mit `:label:`. Oder geben Sie einer nummerierten Formel ihr Label in Klammern hinter `$$` und jedem anderen Block eine Zeile `(label)=` darüber.
 - Vergeben Sie jedes Label nur einmal pro Seite, aus Buchstaben, Ziffern und Bindestrichen, etwa `abb-baum`.
 - Verweisen Sie darauf mit einem leeren Link, `[](#abb-baum)`, oder mit `{ref}`, `{numref}` oder `{eq}` vor dem Label in Backticks.
 - Schreiben Sie `%s` in den Text eines `{numref}` oder `{number}` in einen Linktext, wo die Nummer stehen soll.

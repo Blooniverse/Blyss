@@ -5,7 +5,7 @@ order: 2
 translationKey: demo-rich-texts-callouts
 ---
 
-A *callout* sets a note, a tip or a warning apart from the text around it, so that readers see what matters at a glance. You pick its kind and, if you like, its title; Blyss picks the colour.
+A *callout* sets a note, a tip or a warning apart from the text around it. That way, readers see what matters at a glance. You pick its kind and, if you like, its title; Blyss picks the colour.
 
 ## See it
 
@@ -57,9 +57,9 @@ We open from ten until two, except on New Year's Day.
 
 ## How to
 
-- Open a block with three backticks or three colons and the kind in braces, such as `{note}`, then close it with the same fence.
-- Choose among ten kinds in four colours: `note` and `important` inform, `hint`, `seealso` and `tip` advise, `attention`, `caution` and `warning` caution, `danger` and `error` warn of harm.
-- Write a title after the kind, or leave it out: the callout then takes the name of its kind in the language of the page, such as "Note".
+- Open a block with three backticks or three colons and the kind in braces, such as `{note}`, and close it with the same fence.
+- Choose among ten kinds in four colours: `note` and `important` inform; `hint`, `seealso` and `tip` advise. `attention`, `caution` and `warning` caution; `danger` and `error` warn of harm.
+- Write a title after the kind, or leave it out. A callout without a title takes the name of its kind in the language of the page, such as "Note".
 - Prefer colons for a callout with several paragraphs or a code block in it.
 - Add `:class: dropdown` to make a callout open at a click on its title.
 

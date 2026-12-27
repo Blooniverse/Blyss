@@ -5,7 +5,7 @@ order: 0
 translationKey: blyss-terminology
 ---
 
-Viele Programme verwenden dieselben Wörter für Verschiedenes. Dieses Dokument fasst die Begriffe von Blyss zusammen und vergleicht sie dann mit denen von Myst, Jupyter Book, Drupal, Wordpress und Astro. Es behandelt auch Wörter, die Blyss selbst nicht verwendet.
+Viele Programme verwenden dieselben Wörter für Verschiedenes. Dieses Dokument fasst zuerst die Begriffe von Blyss zusammen. Dann vergleicht es sie mit denen von Myst, Jupyter Book, Drupal, Wordpress und Astro. Es behandelt auch Wörter, die Blyss selbst nicht verwendet.
 
 ## Die Begriffe von Blyss
 
@@ -18,7 +18,7 @@ Viele Programme verwenden dieselben Wörter für Verschiedenes. Dieses Dokument 
 | *Front Matter* | die Felder am Anfang einer Markdown-Datei, etwa `title` | [Front Matter](/de/books/blyss/markdown-und-mehr/#front-matter) |
 | *Fragment* | ein Text, den eine Vorlage zeigt, etwa `footer.md` auf jeder Seite | [Fragmente](/de/books/blyss/verfassen/seiten-und-beitraege/#fragmente-und-komponenten) |
 | *Bereich* | der Hero oder das Overlay | [Hero und Overlay](/de/books/blyss/vorlagen/#hero-und-overlay) |
-| *Direktive* | ein Teil eines Textes, der seine Art in geschweiften Klammern nennt, etwa `{note}` | [Direktiven](/de/books/blyss/verfassen/markdown-wuerze/#direktiven) |
+| *Direktive* | ein Teil eines Textes, der seine Art in geschweiften Klammern nennt (etwa `{note}`) | [Direktiven](/de/books/blyss/verfassen/markdown-wuerze/#direktiven) |
 | *Komponente* | ein wiederverwendbares Element in `components/`: eine Vorlage und bei Bedarf ein Stylesheet, ein Skript und eine Datendatei | [Komponenten](/de/books/blyss/komponenten/) |
 | *Block* | eine Direktive, die eine Komponente zeigt, etwa `{componentSlider}` | [Blöcke pro Verwendung](/de/books/blyss/komponenten/#blöcke-pro-verwendung) |
 | *Datendatei* | das Javascript, das eine Komponente beim Erstellen der Website vorbereitet | [Vorlagen und Daten der Komponenten](/de/books/blyss/komponenten/#vorlagen-und-daten-der-komponenten) |
@@ -34,9 +34,9 @@ Diese Wörter überschneiden sich, und jedes Programm grenzt sie anders voneinan
 
 | Begriff | Übliche Bedeutung | In Blyss |
 | --- | --- | --- |
-| Erweiterung | alles, was ein Programm ergänzt: das allgemeinste dieser Wörter. Sphinx, auf dem Jupyter Book 1 aufbaut, nennt so, was in Myst ein Plugin ist. | kein eigener Begriff |
-| Plugin, auch Plug-in | eine Erweiterung, die ein Programm über eine feste Schnittstelle lädt, während es selbst unverändert bleibt | eine Komponente: Sie zeigt etwas und kann Direktiven hinzufügen, aber nicht ändern, wie Blyss Markdown liest oder Seiten erstellt |
-| Modul | ein Teil mit einer eigenen Aufgabe: in Javascript eine Datei, die etwas exportiert, in Drupal ein Paket, das fast alles ändern kann | nur die Bedeutung in Javascript: Jedes Widget ist ein Modul |
+| Erweiterung | alles, was ein Programm ergänzt: das allgemeinste dieser Wörter. Sphinx (auf dem Jupyter Book 1 aufbaut) nennt so, was in Myst ein Plugin ist. | kein eigener Begriff |
+| Plugin, auch Plug-in | eine Erweiterung, die ein Programm über eine feste Schnittstelle lädt; das Programm selbst bleibt dabei unverändert | eine Komponente: Sie zeigt etwas und kann Direktiven hinzufügen, aber nicht ändern, wie Blyss Markdown liest oder Seiten erstellt |
+| Modul | ein Teil mit einer eigenen Aufgabe: In Javascript ist es eine Datei, die etwas exportiert; in Drupal ein Paket, das fast alles ändern kann. | nur die Bedeutung in Javascript: Jedes Widget ist ein Modul |
 | Widget | ein kleines Element einer Seite, oft ein interaktives | ein interaktives Modul, das `{anywidget}` zeigt |
 | Webkomponente | ein eigenes HTML-Element, das ein Skript definiert | die Bauweise der interaktiven Komponenten des Starters |
 | Paket | was ein Paketmanager wie npm installiert | Blyss selbst; Komponenten und Widgets sind Dateien der Website |
@@ -96,7 +96,7 @@ Ein Modul von Drupal kann fast alles, deshalb hat es keine einzelne Entsprechung
 
 ## Umstieg von Astro
 
-Astro nennt seine Architektur *Inseln*: Eine Seite ist statisches HTML, und nur einige ihrer Teile, die Inseln, laden Javascript, jede für sich. Die Seiten von Blyss funktionieren ebenso, aber Blyss hat kein Wort dafür:
+Astro nennt seine Architektur *Inseln*: Eine Seite ist statisches HTML, und nur einige ihrer Teile laden Javascript. Diese Teile sind die Inseln; jede lädt ihr Javascript für sich. Die Seiten von Blyss funktionieren ebenso, aber Blyss hat kein Wort dafür:
 
 | Astro | Blyss |
 | --- | --- |

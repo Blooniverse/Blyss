@@ -5,7 +5,7 @@ order: 7
 translationKey: demo-writing-drafts
 ---
 
-Gute Texte brauchen Zeit. Markieren Sie einen als *Entwurf*, und Sie können tagelang daran arbeiten und ihn in Ihrer Vorschau ansehen, während die veröffentlichte Website weiterläuft, als gäbe es ihn nicht.
+Gute Texte brauchen Zeit. Markieren Sie einen als *Entwurf*, und Sie können tagelang daran arbeiten und ihn in Ihrer Vorschau ansehen. Die veröffentlichte Website läuft währenddessen weiter, als gäbe es ihn nicht.
 
 ## So sieht es aus
 
@@ -15,13 +15,13 @@ Ein Entwurf erreicht nie die veröffentlichte Website. Dieses Dokument kann Ihne
 Rebuilt: Blyss built 63 localized page(s), including 1 draft(s).
 ````
 
-`npm run build`, das die Website zum Veröffentlichen erstellt, lässt ihn aus und sagt es:
+`npm run build` erstellt die Website zum Veröffentlichen. Der Befehl lässt den Entwurf aus und sagt es:
 
 ````text
 Left out the draft _content/de/posts/261220-mein-naechster-beitrag.md
 ````
 
-Bis dahin hat der Entwurf keine Seite, erscheint in keiner Liste, auf keiner Schlagwortseite, in keiner Navigation und in keiner Sitemap.
+Bis dahin hat der Entwurf keine Seite. Er erscheint in keiner Liste, Navigation oder Sitemap und auf keiner Schlagwortseite.
 
 ## Der Code
 

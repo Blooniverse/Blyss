@@ -1,8 +1,8 @@
 ---
 title: Widgets
-description: Put a small interactive program of your own on a page, such as a recipe that scales with your guests, with the directive {anywidget} of Myst.
-order: 11
-translationKey: demo-components-widgets
+description: Put a small interactive program on a page with Myst's directive {anywidget}, such as a recipe that scales with your guests.
+order: 3
+translationKey: demo-widgets
 ---
 
 Sometimes a page should do something of its own: scale a recipe, convert a price, roll the dice. A *widget* is such a small program, a file of Javascript that you or someone else has written. Your text names the file and gives it the data, and the page brings it to life.
@@ -29,7 +29,7 @@ How many guests are coming? Change the number, and the amounts follow:
 
 ## The code
 
-The first line names the file of the widget, `:css:` its stylesheet, and the text holds its data in JSON:
+The first line names the file of the widget and `:css:` its stylesheet; the text holds its data in JSON:
 
 ````markdown
 ```{anywidget} /widgets/recipe.mjs
@@ -54,15 +54,18 @@ The same widget serves every recipe and every language, since all its words are 
 ## How to
 
 1. Put the files of the widget into `widgets/`, such as the starter's `recipe.mjs` and `recipe.css`.
-2. Name the file after `{anywidget}`, and its stylesheet, if it has one, in `:css:`.
-3. Write the data that the widget asks for below an empty line, in JSON: names and texts in double quotes, no comma after the last entry.
+2. Name the file after `{anywidget}` and its stylesheet (if it has one) in `:css:`.
+3. Write the data that the widget asks for below an empty line, in JSON. Put names and texts in double quotes, and no comma after the last entry.
 4. Run `npx blyss check`: it tells if a file is missing or the data is not valid JSON.
 
 The widget loads when it comes near the window. Without Javascript, a short text takes its place.
 
+## In this chapter
+
+1. [A packing list with Preact](/en/books/demo/widgets/packing-list/): a widget built with a package of npm; your website needs none.
+2. [A solar system to explore](/en/books/demo/widgets/solar-system/): a large widget, with the planets in three dimensions on any date.
+
 ## Learn more
 
-- [A packing list with Preact](/en/books/demo/components/packing-list/), a widget built with a package
-- [A solar system to explore](/en/books/demo/components/solar-system/), a large widget
 - [Widgets in the Documentation](/en/books/blyss/components/#widgets), with a widget to write yourself
 - [Widgets in Myst](https://mystmd.org/guide/widgets), which reads the same directive

@@ -5,14 +5,14 @@ order: 4
 translationKey: demo-look-hero
 ---
 
-The *hero* is the showcase of your home page: below its text, it shows what you want every visitor to see, such as a gallery, a diagram or a few cards that make your case. On a large screen it slides up over the page as the reader scrolls.
+The *hero* is the showcase of your home page. It stands below the text and shows what you want every visitor to see: a gallery, a diagram or a few cards that make your case. On a large screen, the hero slides up over the page as the reader scrolls.
 
 ## See it
 
-The hero lives on the home page only. Open the [home page](/en/) and scroll down: the hero follows the text, with the three cards "Why Blyss" and the media player "Blyss in under a minute", with simple controls and its playlist behind its button. Below it, "Start now" is the content after the hero.
+The hero lives on the home page only. Open the [home page](/en/) and scroll down: the hero follows the text. It shows the three cards "Why Blyss" and the media player "Blyss in under a minute". The player has simple controls, and its playlist waits behind its button. Further down, "Start now" is the content after the hero.
 
 ```{figure} /assets/img/demo/look/hero.svg
-:alt: A sketch of a home page: the title and the text at the top, below them the hero in a tinted panel with its heading, a component and three cards
+:alt: A sketch of a home page with the title and the text at the top. Below them, the hero is a tinted panel with its heading, a component and three cards.
 :width: 60%
 :align: center
 
@@ -21,7 +21,7 @@ The home page with its hero below the text.
 
 ## The code
 
-`_content/en/hero.md` holds all of the hero, in its order: Markdown as in a page, with text, [cards](/en/books/demo/look-and-feel/cards/) and components, each component in a block with its own settings and text. Here a slider above two cards:
+`_content/en/hero.md` holds all of the hero, in its order: Markdown as in a page, with text, [cards](/en/books/demo/look-and-feel/cards/) and components. Each component has a block with its own settings and text. Here a slider above two cards:
 
 ````markdown
 ```{componentSlider}
@@ -61,8 +61,8 @@ Until ten, every day.
 1. Write the hero in `_content/<language>/hero.md`: text, cards and components, in the order it should show them.
 2. Add a component in a block; the starter's file holds all of them, hidden in comments, ready to show.
 3. Move a component above or below the cards by moving its block.
-4. Leave the file empty, or delete it, and the home page of that language has no hero at all.
-5. Write `_content/<language>/heroAfter.md` to show more below the hero, as "Start now" does: its title as the heading, then its text.
+4. Leave the file empty or delete it, and the home page of that language has no hero at all.
+5. Write `_content/<language>/heroAfter.md` to show more below the hero, as "Start now" does. The title of the file becomes the heading, and its text follows.
 
 ## Learn more
 

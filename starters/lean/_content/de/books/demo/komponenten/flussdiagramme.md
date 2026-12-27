@@ -1,11 +1,11 @@
 ---
 title: Flussdiagramme
-description: Zeichnen Sie Entscheidungen und Schritte als klassisches Flussdiagramm, aus einer kurzen Liste von Kästen und Pfeilen, mit flowchart.js.
+description: Zeichnen Sie Entscheidungen und Schritte als klassisches Flussdiagramm mit flowchart.js, aus einer kurzen Liste von Kästen und Pfeilen.
 order: 7
 translationKey: demo-components-flowcharts
 ---
 
-Machen Sie eine Entscheidung leicht nachvollziehbar: Zählen Sie die Kästen auf, dann die Pfeile dazwischen, und flowchart.js zeichnet ein klassisches Flussdiagramm mit Ja und Nein an den Abzweigungen.
+Machen Sie eine Entscheidung leicht nachvollziehbar: Zählen Sie erst die Kästen auf, dann die Pfeile dazwischen. Daraus zeichnet flowchart.js ein klassisches Flussdiagramm mit Ja und Nein an den Abzweigungen.
 
 ## So sieht es aus
 
@@ -53,8 +53,8 @@ rain(no)->go
 
 - Schreiben Sie das Flussdiagramm in einen Codeblock in der Sprache `flowchart` oder `flow`.
 - Benennen Sie zuerst jeden Kasten: `name=>start:`, `operation:`, `condition:` oder `end:`, gefolgt von seinem Text.
-- Verbinden Sie dann die Kästen mit `->`; eine Bedingung verzweigt mit `(yes)` und `(no)`, die die Seite in ihrer Sprache beschriftet, hier mit "ja" und "nein".
-- Nennen Sie den Block `{componentFlowchart}`, um einen eigenen `title` oder eine eigene `lineWidth` zu setzen, wie oben.
+- Verbinden Sie dann die Kästen mit `->`. Eine Bedingung verzweigt mit `(yes)` und `(no)`; die Seite beschriftet beide in ihrer Sprache, hier mit "ja" und "nein".
+- Nennen Sie den Block `{componentFlowchart}`, um wie oben einen eigenen `title` oder eine eigene `lineWidth` zu setzen.
 - flowchart.js kommt standardmäßig aus einem Content Delivery Network; Sie können die [Diagrammbibliotheken auch selbst hosten](/de/books/blyss/komponenten/#diagrammbibliotheken-selbst-hosten).
 
 ## Mehr erfahren

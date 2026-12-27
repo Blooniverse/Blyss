@@ -5,7 +5,7 @@ order: 2
 translationKey: demo-writing-posts
 ---
 
-Neuigkeiten, Versionshinweise, eine Geschichte aus Ihrer Woche: Ein *Beitrag* ist ein Text mit Datum. Blyss sortiert Ihre Beiträge danach, listet sie in einem Archiv und zeigt die neuesten überall dort, wo Sie sie haben möchten.
+Neuigkeiten, Versionshinweise, eine Geschichte aus Ihrer Woche: Ein *Beitrag* ist ein Text mit Datum. Blyss sortiert Ihre Beiträge danach und listet sie in einem Archiv auf. Die neuesten zeigt es überall dort, wo Sie sie haben möchten.
 
 ## So sieht es aus
 
@@ -14,7 +14,7 @@ Die Liste unten hat niemand von Hand getippt. Blyss füllt sie bei jedem Build m
 ```{recentPosts}
 ```
 
-Veröffentlichen Sie einen neuen Beitrag, und er rückt von selbst an die Spitze dieser Liste, des Archivs und seines Feeds.
+Veröffentlichen Sie einen neuen Beitrag: Er rückt von selbst an die Spitze dieser Liste, des Archivs und seines Feeds.
 
 ## Der Code
 
@@ -39,10 +39,10 @@ Die Liste oben ist eine Direktive, die leer bleibt:
 
 ## So geht's
 
-1. Führen Sie `npx blyss new post --lang de "Mein erster Beitrag"` aus: Es legt eine Datei an, die nach dem heutigen Datum benannt ist, etwa `261220-mein-erster-beitrag.md`, mit ausgefülltem `date`.
+1. Führen Sie `npx blyss new post --lang de "Mein erster Beitrag"` aus: Es legt eine Datei an, etwa `261220-mein-erster-beitrag.md`. Sie ist nach dem heutigen Datum benannt, und ihr `date` ist schon ausgefüllt.
 2. Schreiben Sie eine `description`: Sie ist der Anreißer des Beitrags in jeder Liste.
 3. Vergeben Sie ein paar Schlagwörter, etwa `tags: [Reisen, Fotografie]`.
-4. Setzen Sie die Direktive `{recentPosts}`, wie oben, überall dorthin, wo die neuesten Beiträge hingehören, etwa auf Ihre Startseite.
+4. Setzen Sie die Direktive `{recentPosts}` (wie oben) überall dorthin, wo die neuesten Beiträge hingehören – etwa auf Ihre Startseite.
 
 ## Mehr erfahren
 

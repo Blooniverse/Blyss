@@ -5,7 +5,7 @@ order: 7
 translationKey: demo-rich-texts-footnotes
 ---
 
-Eine Fußnote hält eine Quelle oder eine Randbemerkung aus dem Weg, ohne sie zu verlieren. Blyss nummeriert Ihre Fußnoten, listet sie unter dem Text auf und verlinkt jede zurück zu der Stelle, an der sie steht.
+Eine Fußnote hält eine Quelle oder eine Randbemerkung aus dem Weg, ohne sie zu verlieren. Blyss nummeriert Ihre Fußnoten und listet sie unter dem Text auf. Jede führt per Link zurück zu der Stelle, an der sie steht.
 
 ## So sieht es aus
 

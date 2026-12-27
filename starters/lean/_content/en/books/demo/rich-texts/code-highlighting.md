@@ -84,8 +84,8 @@ tar -czf "backup-$(date +%F).tar.gz" photos/
 ## How to
 
 - Write the language after the three backticks that open a code block, such as `python`, `js`, `css`, `bash`, `yaml` or `sql`.
-- Use any of the many languages that highlight.js knows; a block without a language, or with one that it does not know, stays plain.
-- Put a code block in a callout between colons to give it a title, such as the name of a file.
+- Use any of the many languages that highlight.js knows; a block without a language or with an unknown one stays plain.
+- Give a code block a title, such as the name of a file: put it in a callout between colons.
 - Let long lines be: a code block scrolls sideways, also with the keyboard.
 
 ## Learn more

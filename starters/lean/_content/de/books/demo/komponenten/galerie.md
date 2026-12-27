@@ -5,11 +5,11 @@ order: 4
 translationKey: demo-components-gallery
 ---
 
-Erzählen Sie eine Geschichte in Bildern: Die Galerie reiht Ihre Bilder auf, holt jeweils eines mit seinem Bildtext in die Mitte und vergrößert es per Klick oder Fingertipp. Sie schreiben eine einfache Liste von Bildern, um den Rest kümmert sich Blyss.
+Erzählen Sie eine Geschichte in Bildern: Die Galerie reiht Ihre Bilder auf und holt jeweils eines in die Mitte. Dort zeigt das Bild seinen Bildtext, und ein Klick oder Fingertipp vergrößert es. Sie schreiben eine einfache Liste von Bildern, um den Rest kümmert sich Blyss.
 
 ## So sieht es aus
 
-Ein Tag am See, vom Morgengrauen bis zur Nacht. Blättern Sie mit den Pfeilen oder den Pfeiltasten weiter, und klicken oder tippen Sie auf das Bild in der Mitte, um es größer zu sehen: Auch dort blättern die Pfeiltasten weiter.
+Ein Tag am See, vom Morgengrauen bis zur Nacht. Blättern Sie mit den Pfeilen oder den Pfeiltasten weiter. Klicken oder tippen Sie auf das Bild in der Mitte, um es größer zu sehen: Auch dort blättern die Pfeiltasten weiter.
 
 ```{componentGallery}
 ---
@@ -24,7 +24,7 @@ title: Ein Tag am See
 - ![Der See bei Nacht unter einer Mondsichel und Sternen](/assets/img/demo/components/night.svg) Nacht: Mondlicht auf dem See
 ```
 
-Dieselbe Galerie kann ganz anders aussehen. Diese zeigt nur den Abend, mit höheren Bildern, einer Mitte, die kaum wächst, und langsamerem Blättern:
+Dieselbe Galerie kann ganz anders aussehen. Diese zeigt nur den Abend, mit höheren Bildern, einer kaum wachsenden Mitte und langsamerem Blättern:
 
 ```{componentGallery}
 ---
@@ -74,8 +74,8 @@ animationSpeedScrolling: 800ms
 ## So geht's
 
 - Legen Sie Ihre Bilder in `static/` ab, zum Beispiel in `static/assets/img/`, und verlinken Sie sie mit `/assets/img/…`.
-- Schreiben Sie einen Listenpunkt pro Bild: das Bild mit seinem Alternativtext, dann seinen Bildtext, der Markdown wie *Hervorhebungen* enthalten darf.
-- Setzen Sie `title` und jede Einstellung der Galerie im Block, etwa `heightOverall` für die Höhe des Streifens oder `heightExpanded` für das vergrößerte Bild.
+- Schreiben Sie einen Listenpunkt pro Bild: das Bild mit seinem Alternativtext, dann seinen Bildtext; der Bildtext darf Markdown wie *Hervorhebungen* enthalten.
+- Setzen Sie `title` und jede Einstellung der Galerie im Block. `heightOverall` etwa ist die Höhe des Streifens, `heightExpanded` die des vergrößerten Bildes.
 - Lassen Sie eine Einstellung weg, behält die Galerie die aus `components.componentGallery` in `blyss.config.js`.
 
 ## Mehr erfahren

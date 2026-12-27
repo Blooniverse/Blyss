@@ -5,11 +5,11 @@ order: 1
 translationKey: demo-reach-search-engines
 ---
 
-Search engines and assistants based on artificial intelligence (AI) understand a page better when it tells them what it is. Blyss writes that description into every page for you: what kind of text it is, who publishes it, which website and book it belongs to, and the path that leads to it.
+Search engines and assistants based on artificial intelligence (AI) understand a page better when it tells them what it is. Blyss writes that description into every page for you. It says what kind of text the page holds and who publishes it. It also names the page's website, its book and the path that leads there.
 
 ## See it
 
-This very doc carries Schema.org JSON-LD, a small graph of facts in a `<script>` element of its HTML, which visitors do not see. An excerpt of its graph, with the publisher, the website and the start pages above the doc left out:
+This very doc carries Schema.org JSON-LD, a small graph of facts. It stands in a `<script>` element of the doc's HTML, where visitors do not see it. An excerpt, without the publisher, the website and the start pages above the doc:
 
 ```json
 {
@@ -83,7 +83,7 @@ site: {
 1. Set `site.name`, `site.baseUrl` and `site.publisher` in `blyss.config.js` to your real values.
 2. Give every page a `title` and a `description`: they become its name and its description in the graph.
 3. Date your posts with `date`, and `dateModified` after a later edit.
-4. Build, and test a page with a validator for structured data, such as that of Schema.org.
+4. Build, then test a page with a validator for structured data (such as that of Schema.org).
 
 ## Learn more
 

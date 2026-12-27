@@ -33,7 +33,7 @@ Jede Seite dieser Website ist schlichtes HTML aus einer Vorlage. Das ist `templa
 
 ## Der Code
 
-Eine eigene Inhaltsvorlage für die Seiten, `templates/page.html`, mit einer Zeile unter dem Titel:
+Eine eigene Inhaltsvorlage für die Seiten (`templates/page.html`), mit einer Zeile unter dem Titel:
 
 ```html
 <main>

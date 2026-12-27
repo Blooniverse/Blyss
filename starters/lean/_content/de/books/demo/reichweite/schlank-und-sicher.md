@@ -5,14 +5,14 @@ order: 7
 translationKey: demo-reach-lean-and-secure
 ---
 
-Jede Software, auf die sich eine Website stützt, braucht Updates, und jedes Update kann etwas zerbrechen. Blyss stützt sich auf sehr wenig, und die Website, die es erstellt, braucht auf ihrem Server keinerlei Pflege.
+Jede Software, die eine Website nutzt, braucht Updates, und jedes Update kann etwas zerbrechen. Blyss stützt sich auf sehr wenig, und die damit erstellte Website braucht auf ihrem Server keinerlei Pflege.
 
 ## So sieht es aus
 
 - **Drei Abhängigkeiten**: marked liest Markdown, highlight.js färbt Code ein und Temml macht aus Formeln MathML. Alles andere bringt Node.js selbst mit.
-- **Ein Server ohne jede**: `blyss serve`, für die Vorschau auf Ihrem Rechner, nutzt nichts als Node.js und liefert nur die Dateien in `public/` aus.
-- **Nichts, was nachts gepatcht werden muss**: Die veröffentlichte Website besteht aus einfachen Dateien, ohne Datenbank, ohne Anmeldung und ohne Code auf dem Server, den jemand ausnutzen könnte.
-- **Sichere Links**: Ein Link zu einer anderen Website öffnet sich in einem neuen Tab, und die andere Website kann nicht in Ihre Seite zurückgreifen. Probieren Sie es mit [Blyss auf Github](https://github.com/Blooniverse/Blyss).
+- **Ein Server ohne jede**: `blyss serve` (für die Vorschau auf Ihrem Rechner) nutzt allein Node.js und liefert nur die Dateien in `public/` aus.
+- **Nichts, was nachts gepatcht werden muss**: Die veröffentlichte Website besteht aus einfachen Dateien – ohne Datenbank, ohne Anmeldung und ohne Code auf dem Server, den jemand ausnutzen könnte.
+- **Sichere Links**: Ein Link zu einer anderen Website öffnet sich in einem neuen Tab. Von dort kann die andere Website nicht in Ihre Seite zurückgreifen. Probieren Sie es mit [Blyss auf Github](https://github.com/Blooniverse/Blyss).
 
 Dieser Link, wie der Build ihn schreibt:
 
@@ -22,7 +22,7 @@ Dieser Link, wie der Build ihn schreibt:
 
 ## Der Code
 
-Sie schreiben den Link wie gewohnt: Der Build ergänzt `target=_blank` und `rel=noopener` selbst, bei jedem Link, der von `site.baseUrl` wegführt, in den Texten, den Vorlagen, der Navigation und den Komponenten gleichermaßen.
+Sie schreiben den Link wie gewohnt: Bei jedem Link, der von `site.baseUrl` wegführt, ergänzt der Build `target=_blank` und `rel=noopener` selbst. Das gilt für die Texte, die Vorlagen, die Navigation und die Komponenten gleichermaßen.
 
 ```markdown
 Probieren Sie es mit [Blyss auf Github](https://github.com/Blooniverse/Blyss).

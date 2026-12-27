@@ -5,7 +5,7 @@ order: 2
 translationKey: demo-look-layout
 ---
 
-Centred like a magazine cover or left-aligned like a report: seven settings decide how much room your content gets and where it stands. The home page, the other pages, the hero and the overlay each have their own alignment, so every part can find its tone.
+Centred like a magazine cover or left-aligned like a report? Seven settings decide how much room your content gets and where it stands. The home page, the other pages, the hero and the overlay each have their own alignment. That way, every part can find its tone.
 
 ## See it
 
@@ -40,8 +40,8 @@ layout: {
 
 ## How to
 
-- `margin` is the space between the coloured frame and the content; `paddingHero` and `paddingOverlay` are the space above and below the content of the hero and of the opened overlay. Each is a length in `px`, `rem`, `vw`, `vh`, `vmin` or `vmax`.
-- `alignHome` aligns the home pages, `alignOther` all other pages, posts, docs, lists and not-found pages: `left`, `center` or `centerLeft`.
+- `margin` is the space between the coloured frame and the content. `paddingHero` and `paddingOverlay` are the space above and below the content of the hero and of the opened overlay. Each is a length in `px`, `rem`, `vw`, `vh`, `vmin` or `vmax`.
+- `alignHome` aligns the home pages; `alignOther` aligns all other pages, posts, docs, lists and not-found pages. Both take `left`, `center` or `centerLeft`.
 - `alignHero` and `alignOverlay` align the hero and the overlay: `left`, `center` or `centerExtra`, which centres everything but the cards. In the starter, the content after the hero takes `paddingHero` and `alignHero` too.
 - The footer always starts on the left, whatever the alignment of the page.
 

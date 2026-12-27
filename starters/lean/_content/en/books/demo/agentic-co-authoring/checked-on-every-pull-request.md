@@ -5,7 +5,7 @@ order: 4
 translationKey: demo-agentic-check
 ---
 
-A turn that would break your website never goes live unnoticed. Every new Blyss website comes with a check that runs on each pull request, and a report that an AI agent can read and act on by itself.
+A turn that would break your website never goes live unnoticed. Every new Blyss website comes with a check that runs on each pull request. An AI agent can read the check's report and act on it by itself.
 
 ## See it
 
@@ -58,7 +58,7 @@ jobs:
 - Keep your website in a Github repository: the workflow runs on every pull request and every push to `main`.
 - Let the agent run `npx blyss check --json` after each change and fix every entry in `errors`.
 - Read the `warnings` too, such as a missing translation: they don't stop the build, but they point to what a page still lacks.
-- Rely on it for drafts as well: the check includes them, so a draft that would break the build shows up long before you publish it.
+- Rely on the check for drafts as well, since it includes them. A draft that would break the build shows up long before you publish it.
 
 ## Learn more
 

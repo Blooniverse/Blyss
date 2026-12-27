@@ -10,7 +10,7 @@ Ihre Besuchenden kommen zum Lesen, nicht um beobachtet zu werden. Blyss fügt Ih
 ## So sieht es aus
 
 ```{tip}
-Diese Seite setzt kein Cookie. Zur Probe öffnen Sie die Entwicklertools Ihres Browsers und sehen sich im Speicherbereich die Cookies dieser Website an: Die Liste ist leer, es sei denn, Ihr Host setzt eigene.
+Diese Seite setzt kein Cookie. Zur Probe öffnen Sie die Entwicklertools Ihres Browsers. Sehen Sie sich im Speicherbereich die Cookies dieser Website an: Die Liste ist leer, es sei denn, Ihr Host setzt eigene.
 ```
 
 Was eine Blyss-Website ohne fremde Hilfe erledigt:
@@ -20,7 +20,7 @@ Was eine Blyss-Website ohne fremde Hilfe erledigt:
 - Das Suchfeld der oberen Leiste sendet nichts.
 - Was Besuchende in die Live-Demo tippen, bleibt in ihrem Browser.
 
-Zwei Dinge des Starters kommen standardmäßig von außen, und beide können Sie zu sich holen: seine Schriften von Google Fonts und seine Diagrammbibliotheken aus dem Content Delivery Network (CDN) Jsdelivr. Eine Seite lädt eine Diagrammbibliothek nur, wenn sie ein Diagramm zeigt, doch dann sieht das CDN die IP-Adresse Ihrer Besuchenden. Hosten Sie die Bibliotheken selbst, und es sieht sie nicht.
+Zwei Dinge des Starters kommen standardmäßig von außen, und beide können Sie zu sich holen: Die Schriften stammen von Google Fonts, die Diagrammbibliotheken aus dem Content Delivery Network (CDN) Jsdelivr. Eine Seite lädt eine Diagrammbibliothek nur, wenn sie ein Diagramm zeigt. Dann sieht das CDN die IP-Adresse Ihrer Besuchenden, es sei denn, Sie hosten die Bibliotheken selbst.
 
 ## Der Code
 
@@ -38,7 +38,7 @@ componentMermaid: {
 1. Kopieren Sie die Diagrammbibliotheken nach `static/assets/`, wie die Dokumentation sie aufführt.
 2. Lassen Sie `library` und die übrigen Bibliothekseinstellungen der Diagrammkomponenten in `blyss.config.js` auf diese Kopien zeigen.
 3. Legen Sie die Schriftdateien in `static/assets/fonts/` ab, deklarieren Sie sie in `static/assets/css/main.css` und entfernen Sie die Google-Fonts-Links aus `templates/document.html`.
-4. Erstellen Sie die Website, öffnen Sie eine Seite mit Diagramm und prüfen Sie im Netzwerkbereich Ihres Browsers, dass jede Anfrage an Ihre eigene Website geht.
+4. Erstellen Sie die Website und öffnen Sie eine Seite mit Diagramm. Prüfen Sie dann im Netzwerkbereich Ihres Browsers, dass jede Anfrage an Ihre eigene Website geht.
 
 ## Mehr erfahren
 

@@ -5,7 +5,7 @@ order: 1
 translationKey: blyss-widgets-packages
 ---
 
-A [widget](/en/books/blyss/components/#widgets) in plain Javascript needs no tools: Blyss publishes it as it is. This doc is for widgets that a browser cannot run by itself, as they are written in JSX or Typescript, or use packages of npm. Blyss makes finished modules of them, with [esbuild](https://esbuild.github.io/), a fast *bundler*, which puts a source and all that it imports together.
+A [widget](/en/books/blyss/components/#widgets) in plain Javascript needs no tools: Blyss publishes it as it is. This doc is for widgets that a browser cannot run by itself. The reason: they are written in JSX or Typescript, or use packages of npm. Blyss makes finished modules of them with [esbuild](https://esbuild.github.io/), a fast *bundler*. It puts a source together with all that it imports.
 
 ## Set it up
 
@@ -38,15 +38,15 @@ A [widget](/en/books/blyss/components/#widgets) in plain Javascript needs no too
 
 - **Javascript with packages**: let the name of its file end in `.jsx`, also if it holds no JSX. A browser cannot find a package by its name, and the build warns of a finished module that imports one. The text names `/widgets/counter.js` in both cases.
 - **Shared packages**: what several widgets use, such as React, is published once, in `/widgets/blyss-shared/`, and loaded once.
-- **Mistakes**: the build stops at an error in a source and names its file and its line, and `npx blyss check` does so as well. A package that is missing is named with the command that installs it.
-- **Types**: esbuild removes them without checking them, see [Check the types](#check-the-types).
+- **Mistakes**: the build stops at an error in a source and names its file and its line, as does `npx blyss check`. A package that is missing is named with the command that installs it.
+- **Types**: esbuild removes them without checking them; see [Check the types](#check-the-types).
 - **Styles**: name the stylesheet in `:css:`, as in `:css: /widgets/counter.css`, also if the source imports it.
-- **Images**: keep them in `static/`, and name them by their URL, as in `url(../assets/img/cup.svg)` in a stylesheet. For a website [below a path](/en/books/blyss/deployment/#below-a-path), a relative URL such as this one is needed. Those that the stylesheet of a package names are published with it.
+- **Images**: keep them in `static/` and name them by their URL, as in `url(../assets/img/cup.svg)` in a stylesheet. For a website [below a path](/en/books/blyss/deployment/#below-a-path), a relative URL such as this one is needed. Images that the stylesheet of a package names are published with it.
 - **Fonts**: declare them with `@font-face` in the stylesheet of the website, as browsers ignore it in that of a widget.
 
 ## With packages, but without React
 
-Many libraries offer *web components*, HTML elements of their own, which need no framework. This is `widgets/drinks.jsx` with two of [Material Web](https://material-web.dev/), after `npm install @material/web`:
+Many libraries offer *web components*: HTML elements of their own, which need no framework. This is `widgets/drinks.jsx` with two of [Material Web](https://material-web.dev/), after `npm install @material/web`:
 
 ```js
 import "@material/web/button/filled-button.js";
@@ -99,11 +99,11 @@ export default { render: createRender(() => <Boundary><Counter /></Boundary>) };
 
 - **Data**: `useModel` gives the data of the text. Keep what changes in `useState`, as the counter does: a page saves no change anyway, and the widget then runs in Myst as well.
 - **Errors**: React does not pass an error on, so that a widget would vanish without a word. The class `Boundary` shows its message instead.
-- **Styles**: a widget stands in a *shadow root*, which the styles of the page do not reach. This also holds for libraries that write their styles into the page, see [MUI](#a-library-that-brings-its-styles-mui).
+- **Styles**: a widget stands in a *shadow root*, which the styles of the page do not reach. This also holds for libraries that write their styles into the page; see [MUI](#a-library-that-brings-its-styles-mui).
 
 ### Smaller with Preact
 
-[Preact](https://preactjs.com/) does the same as React for most widgets, with about 8 kilobytes instead of 70, compressed. The source stays as it is; only the packages differ:
+[Preact](https://preactjs.com/) does the same as React for most widgets, with about 8 kilobytes instead of 70 (compressed). The source stays as it is; only the packages differ:
 
 ```bash
 npm install preact react@npm:@preact/compat react-dom@npm:@preact/compat @anywidget/react
@@ -111,7 +111,7 @@ npm install preact react@npm:@preact/compat react-dom@npm:@preact/compat @anywid
 
 ### A library that brings its styles: MUI
 
-[MUI](https://mui.com/) writes its styles into the head of the page and opens its menus at the end of it, both outside the widget. A few lines keep them within. This is `widgets/sizes.jsx`, after `npm install @mui/material @emotion/react @emotion/styled @emotion/cache`, with a list `sizes` and a `label` as its data:
+[MUI](https://mui.com/) writes its styles into the head of the page and opens its menus at the page's end. Both lie outside the widget, but a few lines keep them within. This is `widgets/sizes.jsx`, after `npm install @mui/material @emotion/react @emotion/styled @emotion/cache`, with a list `sizes` and a `label` as its data:
 
 ```jsx
 import createCache from "@emotion/cache";
@@ -146,7 +146,7 @@ export default {
 };
 ```
 
-The variable `styles` holds the element for the styles, and `menus` the one for the menus. MUI adds about 70 kilobytes to React, compressed: look at a smaller library first, or at a few lines of HTML.
+The variable `styles` holds the element for the styles, and `menus` the one for the menus. MUI adds about 70 kilobytes (compressed) to React. Look at a smaller library first, or at a few lines of HTML.
 
 ## Check the types
 
@@ -172,7 +172,7 @@ Typescript itself checks the types, apart from the build:
 3. If a source imports a stylesheet, add the file `widgets/types.d.ts` with the line `declare module "*.css";`.
 4. Run `npx tsc`. It writes nothing, and tells each mistake with its file and line.
 
-The build reads `tsconfig.json` as well. Short names that you set in its `paths` therefore work in widgets too, but keep the value of `jsx`: with `react`, a widget lacks React and cannot be shown.
+The build reads `tsconfig.json` as well. Short names that you set in its `paths` therefore work in widgets too. Keep the value of `jsx`, however: with `react`, a widget lacks React and cannot be shown.
 
 ## One widget for Blyss and Myst
 
@@ -188,6 +188,6 @@ Myst publishes finished modules only. A widget for both tools is therefore made 
 
 3. Name `/widgets/counter.mjs` in the text.
 
-The starter shows a widget made in this way, a [packing list with Preact](/en/books/demo/components/packing-list/), with its source in `widgets/sources/`.
+The starter shows a widget made in this way: a [packing list with Preact](/en/books/demo/widgets/packing-list/). Its source is in `widgets/sources/`.
 
-Repeat the second step after each change of the source. Such a module holds all that it needs, also React, which two of them on one page therefore load twice. Two modules that hold the same web component cannot stand on one page, as a browser takes each name only once.
+Repeat the second step after each change of the source. Such a module holds all that it needs, also React. Two of them on one page therefore load React twice. A browser takes each name only once, so two modules with the same web component cannot stand on one page.

@@ -5,7 +5,7 @@ order: 2
 translationKey: demo-reach-sitemap
 ---
 
-A search engine that knows all your pages and how they belong together shows each reader the right one: your German readers the German page, your English readers the English one. Blyss tells it both, with every build.
+A search engine shows each reader the right page if it knows all your pages and how they belong together. Your German readers get the German page, your English readers the English one. With every build, Blyss tells the search engine what it needs to know for that.
 
 ## See it
 

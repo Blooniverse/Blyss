@@ -5,7 +5,7 @@ order: 1
 translationKey: demo-languages-equal
 ---
 
-In einer Website mit Blyss liegt keine Sprache als Übersetzungsschicht über einer anderen. Jede hat ihre eigenen Inhalte und ihre eigenen Adressen: Für Ihr deutschsprachiges Publikum schreiben Sie so frei wie für das englischsprachige.
+In einer Website mit Blyss liegt keine Sprache als Übersetzungsschicht über einer anderen. Jede hat ihre eigenen Inhalte und ihre eigenen Adressen: Für Ihr deutschsprachiges Publikum schreiben Sie daher so frei wie für das englischsprachige.
 
 ## So sieht es aus
 
@@ -47,7 +47,7 @@ site: {
 - Schreiben Sie jeden Text in `_content/<Sprache>/`, etwa `_content/de/` und `_content/en/`.
 - Benennen Sie die Dateien jeder Sprache so, wie ihr Publikum es erwartet: Aus dem Namen einer Datei wird ihre URL.
 - Wählen Sie mit `site.defaultLanguage` die Sprache, zu der `/` führt; ohne diese Einstellung ist es die erste Sprache.
-- Veröffentlichen Sie bei einem Host, für den Blyss die Weiterleitung schreibt, oder richten Sie sie selbst ein.
+- Veröffentlichen Sie bei einem Host, für den Blyss die Weiterleitung schreibt. Bei jedem anderen richten Sie sie selbst ein.
 
 ## Mehr erfahren
 

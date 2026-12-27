@@ -5,7 +5,7 @@ order: 3
 translationKey: demo-writing-tags
 ---
 
-Wer einen Beitrag mag, möchte oft mehr davon lesen. Blyss bietet Ihren Leserinnen und Lesern ein Archiv aller Beiträge und eine Seite für jedes Schlagwort, gebaut aus den Schlagwörtern in Ihrem Front Matter, ohne dass Sie etwas von Hand pflegen.
+Wer einen Beitrag mag, möchte oft mehr davon lesen. Blyss bietet Ihren Leserinnen und Lesern ein Archiv aller Beiträge und eine Seite für jedes Schlagwort. Die Schlagwortseiten entstehen aus den Schlagwörtern in Ihrem Front Matter, ohne dass Sie etwas von Hand pflegen.
 
 ## So sieht es aus
 
@@ -15,7 +15,7 @@ Wer einen Beitrag mag, möchte oft mehr davon lesen. Blyss bietet Ihren Leserinn
 - [Schlagwörter](/de/tags/): eine *Schlagwortwolke*, in der ein Schlagwort umso größer erscheint, je mehr Beiträge es hat.
 - [Schlagwort: Blyss](/de/tags/blyss/): alle Beiträge mit dem Schlagwort "Blyss".
 
-Jede Liste zeigt ihre Beiträge als Karten, mit Titel, Datum, Beschreibung, Schlagwörtern und einem Link "Weiterlesen". Daneben fasst ein Index alle Beiträge nach Jahren zusammen. Scrollen Lesende nach unten, kommen die nächsten Karten von selbst hinzu, und danach bringt ein Klick auf "Ältere Beiträge" weitere:
+Jede Liste zeigt ihre Beiträge als Karten, mit Titel, Datum, Beschreibung, Schlagwörtern und einem Link "Weiterlesen". Daneben fasst ein Index alle Beiträge nach Jahren zusammen. Scrollen Lesende nach unten, kommen die nächsten Karten von selbst hinzu. Danach bringt ein Klick auf "Ältere Beiträge" weitere:
 
 ```{image} /assets/img/demo/writing/post-stream.svg
 :alt: Karten von Beiträgen in einer Spalte, von unten kommen weitere hinzu
@@ -23,7 +23,7 @@ Jede Liste zeigt ihre Beiträge als Karten, mit Titel, Datum, Beschreibung, Schl
 :align: center
 ```
 
-Ohne Javascript funktionieren dieselben Listen als einfache Seiten, `/de/posts/page/2/` und so weiter.
+Ohne Javascript funktionieren dieselben Listen als einfache Seiten (`/de/posts/page/2/` und so weiter).
 
 ## Der Code
 

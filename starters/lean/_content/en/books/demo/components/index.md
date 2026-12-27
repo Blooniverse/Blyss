@@ -1,11 +1,11 @@
 ---
 title: Components
-description: Galleries, sliders, diagrams, charts, players and a live Markdown editor, each placed on a page with one block of its own.
-order: 3
+description: Galleries, sliders, diagrams, charts, players and a live Markdown editor, each placed on a page with its own block.
+order: 4
 translationKey: demo-components
 ---
 
-A *component* is a ready-made building block, such as a gallery or a slider, that you place in a page, a post or a doc with a block of two lines. Give the block settings and a text, and the same component shows other images, other texts and other settings wherever it stands, while its defaults stay as they are.
+A *component* is a ready-made building block, such as a gallery or a slider. You place it in a page, a post or a doc with a block of two lines. Give the block settings and a text; the same component then shows other images, texts and settings wherever it stands. Its defaults stay as they are.
 
 ```{componentGallery}
 ---
@@ -29,7 +29,4 @@ heightOverall: 5rem
 8. [Vega-Lite charts](/en/books/demo/components/vega-lite-charts/): bar and line charts from your own figures.
 9. [Live demo](/en/books/demo/components/live-demo/): visitors edit Markdown and watch the result change as they type.
 10. [Flower](/en/books/demo/components/flower/): an experimental, playful component that loses a petal at each click.
-11. [Widgets](/en/books/demo/components/widgets/): small interactive programs of your own, such as a recipe that scales with your guests.
-12. [A packing list with Preact](/en/books/demo/components/packing-list/): a widget that is built with a package of npm, but needs none on your website.
-13. [A solar system to explore](/en/books/demo/components/solar-system/): a large widget, with the planets in three dimensions on any date.
-14. [One component, many faces](/en/books/demo/components/one-component-many-faces/): the same component twice on one page, and in the hero and the overlay.
+11. [One component, many faces](/en/books/demo/components/one-component-many-faces/): the same component twice on one page, and in the hero and the overlay.

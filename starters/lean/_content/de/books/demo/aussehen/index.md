@@ -1,7 +1,7 @@
 ---
 title: Aussehen
 description: Das Lean-Theme, sein Layout, die Navigation, der Hero, das Overlay, die Karten und ein Theme ganz nach Ihrem Geschmack.
-order: 5
+order: 6
 translationKey: demo-look
 ---
 

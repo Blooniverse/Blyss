@@ -9,34 +9,34 @@ A static-site generator could do well with a Markdown dialect of its own. Many d
 
 ## Texts that outlast their tool
 
-A text often lives longer than the software that shows it. If its callouts, figures and references are written in a language that several tools read, a change of tool is a matter of settings, not of rewriting. This holds in both directions: a text from Myst should feel at home in Blyss, and one from Blyss in Myst.
+A text often lives longer than the software that shows it. Suppose its callouts, figures and references are written in a language that several tools read. A change of tool is then a matter of settings, not of rewriting. This holds in both directions: a text from Myst should feel at home in Blyss, and one from Blyss in Myst.
 
 It also means that nobody has to trust Blyss for ever. A tool that is easy to leave is easier to choose.
 
 ## More than a website
 
-Blyss builds websites, but it sees them as one use of a text among several. The Markdown file is the source, and it says what things *are*: this is a warning, this is a figure with a number, this sentence refers to that formula. Such a *structured text* can be used again and again:
+Blyss builds websites, but it sees them as one use of a text among several. The Markdown file is the source, and it says what things *are*: this is a warning, this is a numbered figure, and this sentence refers to that formula. Such a *structured text* can be used again and again:
 
 - **A website**, in every language and with any theme.
 - **A book** in Jupyter Book, from the same files.
-- **AI agents**, which read and write the same plain text as people do, and find its structure without guessing. See [Agentic co-authoring](/en/books/blyss/agentic-co-authoring/).
-- **Later uses**, such as snapshots of a page that stay readable on their own, or formats that do not exist yet.
+- **AI agents**, which read and write the same plain text as people do. They find its structure without guessing. See [Agentic co-authoring](/en/books/blyss/agentic-co-authoring/).
+- **Later uses** – such as page snapshots that stay readable on their own, or formats that do not exist yet.
 
-This is what goes beyond a static-site generator: Blyss cares for the text first, and for the website because of it.
+This goes beyond a static-site generator: Blyss cares for the text first, and for the website because of it.
 
 ## A standard instead of a dialect
 
-Myst builds on [Commonmark](https://commonmark.org/), the common standard of Markdown, and adds two forms to it, directives and roles, through which everything else enters. It has a written [specification](https://mystmd.org/spec) with test cases, and changes to it are discussed in public. Its makers call the specification unfinished, and parts of it may still change. Yet a shared language that is still growing serves authors better than a private one that nobody else reads.
+Myst builds on [Commonmark](https://commonmark.org/), the common standard of Markdown. It adds two forms to it, directives and roles, through which everything else enters. There is a written [specification](https://mystmd.org/spec) with test cases, and changes to it are discussed in public. The makers of Myst call the specification unfinished, and parts of it may still change. Yet a shared language that is still growing serves authors better than a private one that nobody else reads.
 
 ## The high standards of science
 
 Myst comes from scientific and technical writing, which asks more of a text than most websites do. Figures and formulae have numbers that stay right when their order changes. References name their target, so that a wrong one is found. Images have alternative texts, authors have names, and formulae are formulae, not pictures.
 
-What helps a dissertation also helps a manual, a course and a blog. Blyss takes these standards over and is stricter in places: where Myst shows "??" for a missing number, it stops, so that the mistake is found before a reader finds it.
+What helps a dissertation also helps a manual, a course and a blog. Blyss takes these standards over and is stricter in places: where Myst shows "??" for a missing number, Blyss stops. The mistake is thus found before a reader finds it.
 
 ## Ideas from research
 
-The people behind Myst and Jupyter Book do research, teach, and publish what they learn about publishing. Their work began with a grant of the Sloan Foundation and is now part of Project Jupyter. New ideas are tried there early, such as [widgets](https://mystmd.org/guide/widgets), small interactive programs that run in a notebook as well as on a page. Blyss can take over what has proved itself, instead of inventing it a second time.
+The people behind Myst and Jupyter Book do research, teach, and publish what they learn about publishing. Their work began with a grant of the Sloan Foundation and is now part of Project Jupyter. New ideas are tried there early. One example is [widgets](https://mystmd.org/guide/widgets), small interactive programs that run in a notebook as well as on a page. Blyss can take over what has proved itself, instead of inventing it a second time.
 
 ## Less to invent, less to learn
 

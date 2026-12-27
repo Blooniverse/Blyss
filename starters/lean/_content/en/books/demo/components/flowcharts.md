@@ -1,11 +1,11 @@
 ---
 title: Flowcharts
-description: Draw decisions and steps as a classic flowchart, from a short list of boxes and arrows, with flowchart.js.
+description: Draw decisions and steps as a classic flowchart with flowchart.js, from a short list of boxes and arrows.
 order: 7
 translationKey: demo-components-flowcharts
 ---
 
-Make a decision easy to follow: list the boxes, then the arrows between them, and flowchart.js draws a classic flowchart with yes and no on its branches.
+Make a decision easy to follow: list the boxes first, then the arrows between them. From your list, flowchart.js draws a classic flowchart with yes and no on its branches.
 
 ## See it
 

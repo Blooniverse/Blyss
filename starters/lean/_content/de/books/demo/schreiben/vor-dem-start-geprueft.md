@@ -5,7 +5,7 @@ order: 10
 translationKey: demo-writing-check
 ---
 
-Bevor Sie veröffentlichen, lassen Sie Blyss noch einmal alles lesen. `npx blyss check` geht jede Seite, jeden Beitrag und jedes Dokument durch, Entwürfe inklusive, schreibt nichts und sagt Ihnen klar, was wo zu beheben ist.
+Bevor Sie veröffentlichen, lassen Sie Blyss noch einmal alles lesen. `npx blyss check` geht jede Seite, jeden Beitrag und jedes Dokument durch, auch die Entwürfe. Der Befehl schreibt nichts und sagt Ihnen klar, was wo zu beheben ist.
 
 ## So sieht es aus
 
@@ -26,13 +26,13 @@ Write a date as 2026-11-10, or with its time as 2026-11-10T09:30:00+01:00.
 Blyss found 1 problem(s).
 ````
 
-Es meldet alle fehlerhaften Dateien auf einmal, nicht nur die erste. Über Fehler hinaus warnt es vor dem, was dem Inhalt noch fehlt, etwa einer Übersetzung:
+Es meldet alle fehlerhaften Dateien auf einmal, nicht nur die erste. Über Fehler hinaus warnt es vor dem, was dem Inhalt noch fehlt (etwa einer Übersetzung):
 
 ````text
 Warning: _content/de/posts/261220-mein-erster-beitrag.md: Its translationKey "261220-mein-erster-beitrag" has no page in en: create the translation with the same translationKey, as in blyss new post --lang en --key 261220-mein-erster-beitrag "<title>".
 ````
 
-Die Meldungen von Blyss sind englisch, aber eindeutig: Jede nennt die Datei und, wo es hilft, den Befehl, der das Problem löst.
+Die Meldungen von Blyss sind englisch, aber eindeutig: Jede nennt die Datei und (wo es hilft) den Befehl, der das Problem löst.
 
 ## Der Code
 
@@ -53,14 +53,14 @@ Die Meldungen von Blyss sind englisch, aber eindeutig: Jede nennt die Datei und,
 }
 ````
 
-`ok` ist `false`, sobald ein Problem den Build stoppen würde; der Befehl endet dann mit dem Exit-Code 1, der auch ein Skript oder eine automatische Veröffentlichung anhält.
+`ok` ist `false`, sobald ein Problem den Build stoppen würde. Der Befehl endet dann mit dem Exit-Code 1, der auch ein Skript oder eine automatische Veröffentlichung anhält.
 
 ## So geht's
 
 1. Führen Sie `npx blyss check` oder `npm run check` im Ordner Ihrer Website aus.
 2. Beheben Sie jedes genannte Problem in der genannten Datei.
-3. Lesen Sie die Warnungen, etwa zu einer fehlenden Übersetzung oder einer überzähligen `#`-Überschrift unter dem Titel; die letzte Zeile zählt die Entwürfe, die noch nicht veröffentlicht sind.
-4. Wiederholen Sie die Prüfung, bis sie keine Probleme mehr meldet, dann `npm run build`.
+3. Lesen Sie die Warnungen, etwa zu einer fehlenden Übersetzung oder einer überzähligen `#`-Überschrift unter dem Titel. Die letzte Zeile zählt die Entwürfe, die noch nicht veröffentlicht sind.
+4. Wiederholen Sie die Prüfung, bis sie keine Probleme mehr meldet; dann folgt `npm run build`.
 
 ## Mehr erfahren
 

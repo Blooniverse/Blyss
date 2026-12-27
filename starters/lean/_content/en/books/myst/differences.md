@@ -21,17 +21,17 @@ Blyss follows Myst wherever it can. This doc names the places where it does not,
 | Paths that start with `/` | the folder of the project | also `static/` | every link of a website of Blyss works like this |
 | Theme and template | two words for one thing | two things | a [theme](/en/books/blyss/templates/#your-own-theme) is all that makes the look, a template one file |
 
-Some things are not a matter of Myst at all. Languages, translations, posts, tags and feeds belong to a website, and Blyss arranges them in its own way.
+Some things are not a matter of Myst at all. Languages, translations, posts, tags and feeds belong to a website; Blyss arranges them in its own way.
 
 ## Limits
 
 These rules decide what Blyss takes over:
 
 - **The language, not the software.** Blyss has three dependencies, none of which has any of its own. The parser of Myst alone brings about 60 packages. It stays an [experimental option](/en/books/blyss/markdown-and-more/#reading-with-myst-parser).
-- **Text, not computing.** Blyss runs no code of a text, neither when it builds a website nor in the browser of a visitor, except for components and widgets.
+- **Text, not computing.** Blyss runs no code of a text: neither when it builds a website nor in the browser of a visitor – except for components and widgets.
 - **The web, not print.** PDF files, Word documents and LaTeX are the business of Myst.
 - **Plain pages.** What Blyss publishes is HTML that can be read without Javascript.
-- **One step at a time.** Each part of Myst that Blyss reads needs tests, docs in every language of the starter, and a look that fits.
+- **One step at a time.** Each part of Myst that Blyss reads needs tests and a look that fits. It also needs docs in every language of the starter.
 
 ## When Jupyter Book is the better choice
 

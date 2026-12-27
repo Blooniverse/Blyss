@@ -1,11 +1,11 @@
 ---
 title: Live demo
-description: Let visitors edit Markdown in the page and see what Blyss makes of it at once, with examples that you choose.
+description: Let visitors edit Markdown in the page and see what Blyss makes of it at once, with examples you choose.
 order: 9
 translationKey: demo-components-live-demo
 ---
 
-Show, don't tell: the live demo puts an editor beside its result, so visitors try Markdown for themselves and watch the page change as they type. You choose the examples it offers, and what visitors write stays in their browser.
+Show, don't tell: the live demo puts an editor beside its result. Visitors try Markdown for themselves and watch the page change as they type. You choose the examples it offers, and what visitors write stays in their browser.
 
 ## See it
 
@@ -48,7 +48,7 @@ Pick an example, change it and see the result. **Reset** brings the example back
 
 ## The code
 
-The block holds a short note, then one example per `###` heading, each in a fenced code block. Since the block contains fenced code itself, its own fence is longer, with four backticks:
+The block holds a short note, followed by one example per `###` heading (each in a fenced code block). The block itself contains fenced code, so its own fence is longer and has four backticks:
 
 `````markdown
 ````{componentLiveDemo}
@@ -92,7 +92,7 @@ Pick an example, change it and see the result. **Reset** brings the example back
 ## How to
 
 - Write a block named `{componentLiveDemo}` with a fence longer than those of its examples.
-- Start with a note, if you like, then give each example a `###` heading and a fenced code block with its Markdown.
+- Start with a note, if you like. Then give each example a `###` heading and a fenced code block with its Markdown.
 - Set `rows` for the height of the editor, from 2 to 40 lines.
 - The demo reads what a page reads: tables, task lists, code, formulae, callouts, footnotes and Mermaid diagrams. Other components and front matter stay as written.
 

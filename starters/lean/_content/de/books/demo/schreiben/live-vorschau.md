@@ -5,7 +5,7 @@ order: 8
 translationKey: demo-writing-live-preview
 ---
 
-Schreiben fällt leichter, wenn Sie das Ergebnis sehen. Mit der Live-Vorschau läuft Ihre Website auf Ihrem eigenen Rechner, und jedes Mal, wenn Sie eine Datei speichern, erstellt Blyss sie neu, und Ihr Browser lädt die Seite von selbst neu.
+Schreiben fällt leichter, wenn Sie das Ergebnis sehen. Mit der Live-Vorschau läuft Ihre Website auf Ihrem eigenen Rechner. Nach jedem Speichern einer Datei erstellt Blyss die Website neu, und Ihr Browser lädt die Seite von selbst neu.
 
 ## So sieht es aus
 
@@ -29,7 +29,7 @@ Speichern Sie dann eine Änderung: Das Terminal bestätigt sie, und der Browser 
 Rebuilt: Blyss built 63 localized page(s), including 1 draft(s).
 ````
 
-Stimmt etwas nicht, etwa ein Datum, das keines ist, zeigt die Seite im Browser stattdessen die Meldung von Blyss, bis Ihr nächstes Speichern den Fehler behebt.
+Stimmt etwas nicht, etwa ein Datum, das keines ist? Dann zeigt die Seite im Browser stattdessen die Meldung von Blyss, bis Ihr nächstes Speichern den Fehler behebt.
 
 ## Der Code
 

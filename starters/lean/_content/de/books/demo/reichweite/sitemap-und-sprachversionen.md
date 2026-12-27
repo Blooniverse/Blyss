@@ -5,7 +5,7 @@ order: 2
 translationKey: demo-reach-sitemap
 ---
 
-Eine Suchmaschine, die alle Ihre Seiten kennt und weiß, wie sie zusammengehören, zeigt allen Lesenden die passende: der deutschsprachigen Leserschaft die deutsche Seite, der englischsprachigen die englische. Blyss sagt ihr beides, bei jedem Build.
+Eine Suchmaschine zeigt allen Lesenden die passende Seite, wenn sie alle Ihre Seiten und deren Zusammenhang kennt. Die deutschsprachige Leserschaft bekommt die deutsche Seite, die englischsprachige die englische. Bei jedem Build sagt Blyss der Suchmaschine, was sie dafür wissen muss.
 
 ## So sieht es aus
 

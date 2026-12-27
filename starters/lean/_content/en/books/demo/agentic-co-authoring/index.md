@@ -1,7 +1,7 @@
 ---
 title: Agentic co-authoring
 description: Write with an AI agent in turns, and let every reader see who wrote what, and when.
-order: 4
+order: 5
 translationKey: demo-agentic
 ---
 
@@ -21,7 +21,7 @@ Let's invite our neighbours to the repair café on 12 December. Keep it warm and
 :date: 2026-12-02
 Here is a first draft:
 
-> Bring your wobbly chair, your torn jacket or your silent radio: on Saturday, 12 December, our volunteers repair them with you, over coffee and cake. Children are welcome and can try a screwdriver themselves.
+> Bring your wobbly chair, your torn jacket or your silent radio: on Saturday, 12 December, our volunteers repair them with you over coffee and cake. Children are welcome and can try a screwdriver themselves.
 
 I was unsure whether the café takes electrical appliances, so I left them out until you confirm.
 :::
@@ -37,7 +37,7 @@ I was unsure whether the café takes electrical appliances, so I left them out u
 :by: agent
 :author: Claude
 :date: 2026-12-03
-I've added a line: "Lamps and toasters are welcome too; microwaves stay at home, for safety." `npx blyss check --json` reports `"ok": true`, so the post is ready for your review.
+I've added a line: "Lamps and toasters are welcome too; microwaves stay at home for safety." `npx blyss check --json` reports `"ok": true`, so the post is ready for your review.
 :::
 
 Each turn stays on the page as it was written: no turn rewrites another, it answers it. Search engines learn the authors too, from the page's structured data.

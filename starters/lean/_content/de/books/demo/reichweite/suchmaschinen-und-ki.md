@@ -5,11 +5,11 @@ order: 1
 translationKey: demo-reach-search-engines
 ---
 
-Suchmaschinen und Assistenten auf Basis künstlicher Intelligenz (KI) verstehen eine Seite besser, wenn sie ihnen sagt, was sie ist. Blyss schreibt diese Beschreibung für Sie in jede Seite: welche Art Text sie enthält, wer sie veröffentlicht, zu welcher Website und welchem Buch sie gehört und auf welchem Weg man zu ihr gelangt.
+Suchmaschinen und Assistenten auf Basis künstlicher Intelligenz (KI) verstehen eine Seite besser, wenn sie ihnen sagt, was sie ist. Blyss schreibt diese Beschreibung für Sie in jede Seite. Sie sagt, welche Art Text die Seite enthält und wer sie veröffentlicht. Außerdem nennt sie die zugehörige Website, das Buch und den Weg zur Seite.
 
 ## So sieht es aus
 
-Dieses Dokument selbst trägt Schema.org-JSON-LD, einen kleinen Graphen von Angaben in einem `<script>`-Element seines HTML, den Besuchende nicht sehen. Ein Auszug daraus, ohne den Publisher, die Website und die Startseiten oberhalb des Dokuments:
+Dieses Dokument selbst trägt Schema.org-JSON-LD, einen kleinen Graphen von Angaben. Er steht in einem `<script>`-Element im HTML des Dokuments, wo Besuchende ihn nicht sehen. Ein Auszug daraus, ohne den Publisher, die Website und die Startseiten oberhalb des Dokuments:
 
 ```json
 {
@@ -45,7 +45,7 @@ Jede Art von Seite erhält den passenden Typ:
 
 - Ein Beitrag ist ein `BlogPosting`, mit seinen Daten und Schlagwörtern.
 - Ein Dokument ist ein `TechArticle`, Teil der Startseiten seines Kapitels und seines Buchs.
-- Das Archiv, die Schlagwörter und die Seite eines Schlagworts sind jeweils eine `CollectionPage` mit der Liste dessen, was sie zeigen.
+- Das Archiv, die Schlagwörter und die Seite eines Schlagworts sind jeweils eine `CollectionPage` mit der Liste ihrer Inhalte.
 - Jede andere Seite ist eine `WebPage`.
 
 Den ganzen Graphen sehen Sie im Quelltext dieser Seite: Suchen Sie dort nach `application/ld+json`.

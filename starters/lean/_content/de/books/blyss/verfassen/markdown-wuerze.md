@@ -5,13 +5,13 @@ order: 4
 translationKey: blyss-markdown-spice
 ---
 
-Über reines Markdown hinaus rendert Blyss Aufgabenlisten, Hinweisboxen und hervorgehobenen Code sowie Formeln, Abbildungen, Karten, Diagramme, kleine Rollen und Fußnoten.
+Blyss rendert mehr als reines Markdown: Aufgabenlisten, Hinweisboxen, hervorgehobenen Code, Formeln, Abbildungen, Karten, Diagramme, kleine Rollen und Fußnoten.
 
 
 
 ## Aufgabenlisten
 
-Ein Listenpunkt, der mit `[ ]` oder `[x]` beginnt, zeigt ein Kontrollkästchen, wie auf Github und in Editoren wie Marktext:
+Ein Listenpunkt mit `[ ]` oder `[x]` am Anfang zeigt ein Kontrollkästchen, wie auf Github und in Editoren wie Marktext:
 
 ```markdown
 - [x] Text schreiben
@@ -77,8 +77,8 @@ npm run build
 Eine Hinweisbox hat drei weitere Formen:
 
 - **Aufklappbar**: Die Klasse `dropdown` macht eine Hinweisbox aufklappbar; ein Klick auf ihren Titel öffnet sie. Die Option `open` zeigt sie von Anfang an geöffnet.
-- **`{admonition}`**: eine Hinweisbox ohne eigene Art. Sie hat den Titel, den sie erhält, oder keinen, und die Farbe der Art, die eine ihrer Klassen nennt.
-- **Alerts**: Wie auf Github ist ein Zitat, das mit `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` oder `[!CAUTION]` beginnt, eine Hinweisbox dieser Art. Jede seiner Zeilen beginnt mit `>`.
+- **`{admonition}`**: eine Hinweisbox ohne eigene Art. Sie hat den Titel, den sie erhält, oder keinen. Ihre Farbe ist die der Art, die eine ihrer Klassen nennt.
+- **Alerts**: Wie auf Github ist ein Zitat mit einer Art am Anfang eine Hinweisbox dieser Art: `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` oder `[!CAUTION]`. Jede seiner Zeilen beginnt mit `>`.
 
 ````markdown
 :::{admonition} Warum liegt `public/` nicht in Git?
@@ -98,7 +98,7 @@ Es ist generierte Ausgabe: Jeder Build legt es neu an.
 > [!IMPORTANT]
 > Ersetzen Sie die Platzhalterwerte, bevor Sie veröffentlichen.
 
-Eine Hinweisbox ist ein `div` mit den Klassen `admonition` und ihrer Art, ihr Titel ein Absatz mit der Klasse `admonition-title`; eine aufklappbare ist ein `details` mit ihrem Titel als `summary`. `static/assets/css/main.css` gestaltet sie im Starter, und jede weitere Klasse der Option `class` können Sie selbst gestalten. Eine solche Klasse gestaltet der Starter selbst, `commands`: Sie macht eine aufklappbare Hinweisbox zu einem Codeblock aus Befehlen, wie auf der Startseite. Ihr Titel, ein Befehl als Code wie `` `npx …` ``, steht allein, bis ein Klick den Codeblock mit den übrigen darunter zeigt. Die Option `label` benennt eine Hinweisbox; siehe [Labels und Nummern](/de/books/blyss/verfassen/labels-nummern-referenzen/#labels).
+Eine Hinweisbox ist ein `div` mit den Klassen `admonition` und ihrer Art. Ihr Titel ist ein Absatz mit der Klasse `admonition-title`; eine aufklappbare Hinweisbox ist ein `details` mit ihrem Titel als `summary`. `static/assets/css/main.css` gestaltet im Starter beide Formen, und jede weitere Klasse der Option `class` können Sie selbst gestalten. Eine solche Klasse gestaltet der Starter selbst: `commands` macht eine aufklappbare Hinweisbox zu einem Codeblock aus Befehlen, wie auf der Startseite. Der Titel einer solchen Hinweisbox ist ein Befehl als Code, etwa `` `npx …` ``. Er steht allein, bis ein Klick den Codeblock mit den übrigen Befehlen darunter zeigt. Die Option `label` benennt eine Hinweisbox; siehe [Labels und Nummern](/de/books/blyss/verfassen/labels-nummern-referenzen/#labels).
 
 
 
@@ -112,7 +112,7 @@ const greet = name => `Hallo, ${name}!`;
 console.log(greet("Blyss"));
 ```
 
-Ein Block ohne Sprache oder in einer, die der Hervorheber nicht kennt, bleibt schlicht.
+Ein Block bleibt schlicht, wenn er keine Sprache nennt oder eine, die der Hervorheber nicht kennt.
 
 `static/assets/css/main.css` färbt im Starter die `hljs-…`-Klassen. Erhalten Sie beim Ändern der Farben einen Kontrast von mindestens 4,5:1 zum Codehintergrund.
 
@@ -128,9 +128,9 @@ $$
 
 Blyss wandelt jede Formel beim Erstellen der Website in MathML um, das Browser ohne Skript anzeigen. Ist eine Formel kein gültiges LaTeX, bricht Blyss ab und nennt sie.
 
-Auf das erste Dollarzeichen einer Formel folgt kein Leerzeichen, vor dem zweiten steht keines, und auf das zweite folgt keine Ziffer; Preise wie 5 $ und 10 $ oder `$5 and $10` bleiben deshalb Text. Schreiben Sie `\$` für jedes andere Dollarzeichen, das keine Formel beginnt. Dollarzeichen in Code bleiben Text; eine Formel endet vor einem Codeabschnitt und wird in einer Bildbeschreibung nicht gerendert. Auch `$$…$$` innerhalb eines Textes wird unterstützt. [Temml](https://temml.org/docs/en/supported.html) listet das unterstützte LaTeX auf.
+Auf das erste Dollarzeichen einer Formel folgt kein Leerzeichen, und vor dem zweiten steht keines. Auf das zweite folgt auch keine Ziffer; Preise wie 5 $ und 10 $ oder `$5 and $10` bleiben deshalb Text. Schreiben Sie `\$` für jedes andere Dollarzeichen, das keine Formel beginnt. Dollarzeichen in Code bleiben Text; eine Formel endet vor einem Codeabschnitt und wird in einer Bildbeschreibung nicht gerendert. Auch `$$…$$` innerhalb eines Textes wird unterstützt. [Temml](https://temml.org/docs/en/supported.html) listet das unterstützte LaTeX auf.
 
-Wie in [Myst](https://mystmd.org/guide/math) kommt eine Formel auch ohne Dollarzeichen aus, was sich für Texte über Preise eignet:
+Wie in [Myst](https://mystmd.org/guide/math) kommt eine Formel auch ohne Dollarzeichen aus. Diese Form eignet sich für Texte über Preise:
 
 - Im Text steht `{math}` vor dem LaTeX in Backticks: `` {math}`a^2 + b^2 = c^2` `` ergibt {math}`a^2 + b^2 = c^2`.
 - Auf eigenen Zeilen ist eine Formel der Inhalt einer `{math}`-[Direktive](#direktiven):
@@ -153,7 +153,7 @@ Formeln funktionieren auch in Komponententexten, Fragmenten und den Karten der B
 
 ## Bilder und Abbildungen
 
-`![Beschreibung](URL)` zeigt ein Bild im Text. Wie in [Myst](https://mystmd.org/guide/figures) zeigen zwei [Direktiven](#direktiven) ein Bild auf eigenen Zeilen, jeweils mit der URL des Bildes hinter ihrem Namen:
+`![Beschreibung](URL)` zeigt ein Bild im Text. Wie in [Myst](https://mystmd.org/guide/figures) zeigen zwei [Direktiven](#direktiven) ein Bild auf eigenen Zeilen. Bei beiden steht die URL des Bildes hinter dem Namen:
 
 - `{image}` zeigt das Bild allein.
 - `{figure}` zeigt es mit einer Bildunterschrift, dem Inhalt der Direktive.
@@ -183,9 +183,9 @@ Beide haben diese Optionen:
 - `align`: `left`, `center` oder `right`. Ohne diese Option steht das Bild wie der Text um es herum.
 - `label` und, für eine Abbildung, `enumerated`: Sie benennen und nummerieren sie; siehe [Labels und Nummern](/de/books/blyss/verfassen/labels-nummern-referenzen/#abbildungen).
 
-Ein ausgerichtetes Bild trägt die Klasse `align-left`, `align-center` oder `align-right` an seinem Absatz oder an seinem `figure`, nach der das Stylesheet es platziert.
+Das Stylesheet platziert ein ausgerichtetes Bild nach seiner Klasse: `align-left`, `align-center` oder `align-right`. Die Klasse steht am Absatz des Bildes oder an seinem `figure`.
 
-Eine Abbildung ohne URL zeigt die Bilder ihres Inhalts nebeneinander, jedes mit einem Buchstaben und seiner Beschreibung darunter. Der Rest ihres Inhalts ist die gemeinsame Bildunterschrift:
+Eine Abbildung ohne URL zeigt die Bilder ihres Inhalts nebeneinander. Jedes hat darunter einen Buchstaben und seine Beschreibung. Der Rest des Inhalts ist die gemeinsame Bildunterschrift:
 
 ````markdown
 :::{figure}
@@ -209,8 +209,8 @@ Zwei Bilder der Galerie.
 
 Wie in [Myst](https://mystmd.org/guide/dropdowns-cards-and-tabs#grids) ordnen zwei [Direktiven](#direktiven) einen Text in Kästen und Spalten an:
 
-- `{grid}` setzt die Blöcke in seinem Inhalt in Spalten. Sein Argument gibt ihre Zahl an, vom schmalsten Raster bis zum breitesten, als bis zu vier ganze Zahlen von 1 bis 12, etwa `1 1 2 3`. Eine fehlende Zahl wiederholt die vorige; ohne sie hat ein Raster eine Spalte und zwei, sobald es breit genug ist. Die Spalten folgen der Breite des Rasters, nicht der des Fensters, sodass ein Raster in den Text einer Seite ebenso passt wie in die volle Breite des Heros.
-- `{card}` ist ein Kasten mit einem Titel, seinem Argument, und einem Text, seinem Inhalt. Der Titel ist keine Überschrift und erscheint daher in keiner Liste "Auf dieser Seite".
+- `{grid}` setzt die Blöcke in seinem Inhalt in Spalten. Sein Argument gibt die Zahl der Spalten mit bis zu vier ganzen Zahlen von 1 bis 12 an, etwa `1 1 2 3`. Sie gelten der Reihe nach vom schmalsten Raster bis zum breitesten. Eine fehlende Zahl wiederholt die vorige. Ganz ohne Zahlen hat ein Raster eine Spalte – und zwei, sobald es breit genug ist. Die Spalten folgen der Breite des Rasters, nicht der des Fensters. Ein Raster passt deshalb in den Text einer Seite ebenso wie in die volle Breite des Heros.
+- `{card}` ist ein Kasten mit einem Titel (seinem Argument) und einem Text (seinem Inhalt). Der Titel ist keine Überschrift und erscheint daher in keiner Liste "Auf dieser Seite".
 
 ````markdown
 ::::{grid} 1 1 3
@@ -249,10 +249,10 @@ Statische Dateien für jeden Webserver.
 Eine Karte hat diese Optionen:
 
 - `header` und `footer`: eine Zeile über dem Titel und eine unter dem Text.
-- `url` oder, wie in Sphinx Design, `link`: Sie machen die ganze Karte zu einem Link auf diese URL, mit dem Titel als Linktext. Eine Karte mit URL braucht deshalb einen Titel, und Links in diesem Titel erscheinen als Text.
-- `link-type` wie in Sphinx Design, aber nur mit dem Standard `url`: Blyss nimmt `link` als URL, daher stoppt jeder andere Typ, etwa `ref`, den Build.
+- `url` oder, wie in Sphinx Design, `link`: Sie machen die ganze Karte zu einem Link auf diese URL. Der Titel ist der Linktext. Eine Karte mit URL braucht deshalb einen Titel, und Links in diesem Titel erscheinen als Text.
+- `link-type` wie in Sphinx Design, aber nur mit dem Standard `url`: Blyss nimmt `link` als URL. Jeder andere Typ wie `ref` stoppt daher den Build.
 
-Die Begrenzung eines Rasters ist länger als die seiner Karten, damit es sie enthält. `{grid-item}` enthält alles andere in einer Spalte, etwa ein Bild oder ein Raster mit einer noch längeren Begrenzung, und `{grid-item-card}` ist ein anderer Name für `{card}`.
+Die Begrenzung eines Rasters ist länger als die seiner Karten, damit es sie enthält. `{grid-item}` enthält alles andere in einer Spalte, etwa ein Bild oder ein Raster mit einer noch längeren Begrenzung. `{grid-item-card}` ist ein anderer Name für `{card}`.
 
 
 
@@ -282,7 +282,7 @@ Eine Aufzählung zeigt an jedem Punkt einen gefüllten Kreis, für Erledigtes. E
 
 ## Diagramme
 
-Ein Codeblock in der Sprache einer Diagramm-Komponente zeigt statt seines Codes das Diagramm. Der Browser zeichnet es, sobald es in die Nähe des Fensters kommt, mit einer Bibliothek, die er dann lädt; bis dahin und ohne Javascript ist der Code zu sehen.
+Ein Codeblock in der Sprache einer Diagramm-Komponente zeigt statt seines Codes das Diagramm. Der Browser zeichnet das Diagramm, sobald es in die Nähe des Fensters kommt. Erst dann lädt er die Bibliothek dafür. Bis dahin ist der Code zu sehen, ebenso ohne Javascript.
 
 
 ### Mermaid
@@ -316,7 +316,7 @@ check(no)->fix->write
 ### Komplexe Charts
 
 Die Sprache `vega-lite` zeigt eine Grafik von [Vega-Lite](https://vega.github.io/vega-lite/) aus ihrer Spezifikation in JSON.
-In diesem interaktiven Beispiel zum Wetter in Seattle wird eine CSV-Datei geladen: Ziehen Sie den Mauszeiger über die Datumsangaben, um die Balken zu filtern, oder klicken Sie auf eine Wetterart, um die Punkte zu filtern.
+In diesem interaktiven Beispiel zum Wetter in Seattle wird eine CSV-Datei geladen: Ziehen Sie den Mauszeiger über die Datumsangaben, um die Balken zu filtern. Oder klicken Sie auf eine Wetterart, um die Punkte zu filtern.
 
 ```vega-lite
 {
@@ -398,22 +398,22 @@ In diesem interaktiven Beispiel zum Wetter in Seattle wird eine CSV-Datei gelade
 
 ### Einstellungen
 
-`components.componentMermaid`, `components.componentFlowchart` und `components.componentVegaLite` in `blyss.config.js` enthalten die Einstellungen der Diagramme, darunter die URLs ihrer Bibliotheken. Ein Block der Komponente gibt einem einzelnen Diagramm einen eigenen Titel und eigene Einstellungen: Sein Front Matter enthält sie, und der Code folgt darauf.
+`blyss.config.js` enthält die Einstellungen der Diagramme, darunter die URLs ihrer Bibliotheken. Sie stehen unter `components.componentMermaid`, `components.componentFlowchart` und `components.componentVegaLite`. Ein Block der Komponente gibt einem einzelnen Diagramm einen eigenen Titel und eigene Einstellungen. Das Front Matter des Blocks enthält sie, und der Code folgt darauf.
 
 
 
 ## Direktiven
 
-Hinweisboxen, `{image}`, `{figure}`, `{math}` sowie die [Raster und Karten](#raster-und-karten) sind Direktiven von [Myst](https://mystmd.org/guide/syntax-overview), und mit Blyss' eigenem [`{contribution}`](/de/books/blyss/agentisches-co-authoring/#wechsel-von-mensch-und-agent) die einzigen, die Blyss selbst mitbringt. Auch die [Komponenten](/de/books/blyss/komponenten/#blöcke-pro-verwendung) einer Website sind Direktiven, etwa `{componentSlider}`, ebenso [`{recentPosts}`](/de/books/blyss/verfassen/seiten-und-beitraege/#beiträge-und-listen). Die Komponenten des Starters dienen zudem zwei weiteren Direktiven von Myst: `{mermaid}` für [Diagramme](#diagramme) und [`{anywidget}`](/de/books/blyss/komponenten/#widgets) für Widgets. Sie haben dieselbe Form:
+Hinweisboxen sowie die [Raster und Karten](#raster-und-karten) sind Direktiven von [Myst](https://mystmd.org/guide/syntax-overview), ebenso `{image}`, `{figure}` und `{math}`. Zusammen mit Blyss' eigenem [`{contribution}`](/de/books/blyss/agentisches-co-authoring/#wechsel-von-mensch-und-agent) sind sie die einzigen, die Blyss selbst mitbringt. Auch die [Komponenten](/de/books/blyss/komponenten/#blöcke-pro-verwendung) einer Website sind Direktiven, etwa `{componentSlider}`. Das gilt auch für [`{recentPosts}`](/de/books/blyss/verfassen/seiten-und-beitraege/#beiträge-und-listen). Die Komponenten des Starters dienen zudem zwei weiteren Direktiven von Myst: `{mermaid}` für [Diagramme](#diagramme) und [`{anywidget}`](/de/books/blyss/komponenten/#widgets) für Widgets. Alle Direktiven haben dieselbe Form:
 
 - **Name**: Die öffnende Zeile nennt die Direktive in geschweiften Klammern. Der Text hinter dem Namen ist ihr *Argument*, etwa ein Titel oder eine URL.
-- **Begrenzung**: Eine Direktive steht zwischen zwei Zeilen aus mindestens drei Backticks oder aus mindestens drei Doppelpunkten; beides bedeutet dasselbe. Doppelpunkte eignen sich für einen Inhalt aus Markdown, etwa den einer Hinweisbox: Andere Werkzeuge wie Github zeigen ihn dann als Text statt als Code. Backticks eignen sich für eine Formel. Lassen Sie eine Leerzeile zwischen einer Begrenzung aus Doppelpunkten und einer Liste, einem Zitat oder einer Tabelle darüber, die sie sonst aufnähme.
+- **Begrenzung**: Eine Direktive steht zwischen zwei Zeilen aus mindestens drei Backticks oder aus mindestens drei Doppelpunkten. Beides bedeutet dasselbe. Doppelpunkte eignen sich für einen Inhalt aus Markdown, etwa den einer Hinweisbox: Andere Werkzeuge wie Github zeigen ihn dann als Text statt als Code. Backticks eignen sich für eine Formel. Lassen Sie eine Leerzeile über einer Begrenzung aus Doppelpunkten, wenn ihr eine Liste, ein Zitat oder eine Tabelle vorausgeht. Sonst nähmen diese die Begrenzung auf.
 - **Verschachtelung**: Die schließende Zeile ist mindestens so lang wie die öffnende. Eine Direktive enthält deshalb eine Direktive oder einen Codeblock mit kürzerer Begrenzung oder mit der anderen Art von Begrenzung.
-- **Optionen**: Sie folgen unmittelbar auf die öffnende Zeile, als Zeilen der Form `:key: value` oder als Zeilen der Form `key: value` zwischen zwei Zeilen aus `---`. Eine Textzeile, die wie eine Option beginnt, folgt auf eine Leerzeile.
-- **Strenge**: Eine Option, die Myst kennt, Blyss aber nicht nutzt, etwa `icon` einer Hinweisbox oder `height` eines Bildes, ändert nichts; der Build und `blyss check` warnen davor, damit für Myst geschriebene Texte unverändert bauen. Jede andere Option, etwa eine falsch geschriebene, stoppt den Build mit einer Meldung, die die Datei nennt. Dasselbe gilt für ein Bild ohne URL, für ein ungültiges `width` oder `align`, für ungültige Spalten eines Rasters und für eine Karte mit URL, aber ohne Titel. Die Optionen einer Komponente sind ihre Einstellungen: Sie prüft die Werte derer, die sie kennt, und ignoriert jeden anderen Namen. Prüfen Sie also die Schreibweise einer Einstellung, die nichts bewirkt.
-- **Andere Namen**: Eine Begrenzung mit einem anderen Namen in geschweiften Klammern bleibt, was sie in Markdown ist: ein Codeblock zwischen Backticks und Text zwischen Doppelpunkten.
+- **Optionen**: Sie folgen unmittelbar auf die öffnende Zeile. Ihre Zeilen haben die Form `:key: value` oder stehen in der Form `key: value` zwischen zwei Zeilen aus `---`. Beginnt eine Textzeile wie eine Option, folgt sie auf eine Leerzeile.
+- **Strenge**: Eine Option, die Myst kennt, Blyss aber nicht nutzt, ändert nichts. Beispiele sind `icon` einer Hinweisbox und `height` eines Bildes. Der Build und `blyss check` warnen vor einer solchen Option, damit für Myst geschriebene Texte unverändert bauen. Jede andere Option (etwa eine falsch geschriebene) stoppt den Build mit einer Meldung, die die Datei nennt. Dasselbe gilt für ein Bild ohne URL und für ein ungültiges `width` oder `align`. Auch ungültige Spalten eines Rasters und eine Karte mit URL, aber ohne Titel stoppen den Build. Die Optionen einer Komponente sind ihre Einstellungen: Die Komponente prüft die Werte derer, die sie kennt, und ignoriert jeden anderen Namen. Prüfen Sie also die Schreibweise einer Einstellung, die nichts bewirkt.
+- **Andere Namen**: Eine Begrenzung mit einem anderen Namen in geschweiften Klammern bleibt, was sie in Markdown ist: zwischen Backticks ein Codeblock, zwischen Doppelpunkten Text.
 
-Direktiven funktionieren in jedem Markdown-Text, auch in einer Liste, einem Zitat oder einer anderen Direktive. Das gilt auch für Diagramme und Komponenten, außer im Text einer Komponente, wo sie Code bleiben, und in einer Karte mit einer URL, bei der der Build stoppt.
+Direktiven funktionieren in jedem Markdown-Text, auch in einer Liste, einem Zitat oder einer anderen Direktive. Das gilt auch für Diagramme und Komponenten, mit zwei Ausnahmen. Im Text einer Komponente bleiben sie Code. In einer Karte mit einer URL stoppen sie den Build.
 
 
 
@@ -443,7 +443,7 @@ Diese Rollen funktionieren in jedem Markdown-Text, auch in Überschriften und Li
 
 ## Fußnoten
 
-Eine Fußnote hat einen Namen in eckigen Klammern hinter einem Zirkumflex[^name], und ihr Text folgt diesem Namen und einem Doppelpunkt auf einer eigenen Zeile, irgendwo in der Datei. Blyss nummeriert die Fußnoten in der Reihenfolge ihrer ersten Verweise[^reihenfolge] und listet sie unter dem Text auf, jede mit einem Link zurück.
+Eine Fußnote hat einen Namen in eckigen Klammern hinter einem Zirkumflex[^name]. Ihr Text folgt diesem Namen und einem Doppelpunkt auf einer eigenen Zeile, irgendwo in der Datei. Blyss nummeriert die Fußnoten in der Reihenfolge ihrer ersten Verweise[^reihenfolge]. Unter dem Text listet es sie auf, jede mit einem Link zurück.
 
 [^name]: Diese Fußnote ist als `[^name]: Diese Fußnote …` geschrieben. Ihr Name kann ein Wort oder eine Zahl sein.
 [^reihenfolge]: Die Namen spielen für die Nummern keine Rolle, und auf eine Fußnote können mehrere Stellen verweisen.
@@ -452,4 +452,4 @@ Eine Fußnote hat einen Namen in eckigen Klammern hinter einem Zirkumflex[^name]
 
 Seiten, Beiträge und Dokumente haben Fußnoten; die Texte der Komponenten, des Heros und des Overlays haben keine.
 
-Namen enthalten keine Leerzeichen. Eine Definition ohne Verweis entfällt; ein Verweis ohne Definition sowie ein Verweis in einem Linktext oder einer Bildbeschreibung bleibt unverändert. Die Labels `footnotes` und `backToText` stellen die Beschriftungen für Screenreader bereit.
+Namen enthalten keine Leerzeichen. Eine Definition ohne Verweis entfällt; ein Verweis ohne Definition bleibt unverändert, ebenso ein Verweis in einem Linktext oder einer Bildbeschreibung. Die Labels `footnotes` und `backToText` stellen die Beschriftungen für Screenreader bereit.

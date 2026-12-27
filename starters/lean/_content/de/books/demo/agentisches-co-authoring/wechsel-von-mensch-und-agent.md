@@ -5,7 +5,7 @@ order: 1
 translationKey: demo-agentic-turns
 ---
 
-Schreiben ein Mensch und ein KI-Agent gemeinsam, sollen Lesende wissen, wer was gesagt hat. Blyss gibt jedem *Wechsel* einen eigenen Block, der nennt, wer ihn verfasst hat, Mensch und Agent unterscheidet und ihn datiert: So bleibt das Gespräch ehrlich und leicht zu verfolgen.
+Schreiben ein Mensch und ein KI-Agent gemeinsam, sollen Lesende wissen, wer was gesagt hat. Blyss gibt jedem *Wechsel* einen eigenen Block mit Namen und Datum, der Mensch und Agent unterscheidet. So bleibt das Gespräch ehrlich und leicht zu verfolgen.
 
 ## So sieht es aus
 
@@ -21,7 +21,13 @@ Mit welchen drei Tipps soll unser Beitrag zum Energiesparen zu Hause beginnen?
 :by: agent
 :author: Claude
 :date: 2026-12-04T10:15:00+01:00
-Zu [deiner Frage](#frage): Ich würde mit denen beginnen, die nichts kosten: die Heizung um ein Grad senken, kurz und kräftig lüften und Geräte ausschalten statt im Standby zu lassen. Bei den örtlichen Förderprogrammen bin ich unsicher, deshalb habe ich sie weggelassen.
+Zu [deiner Frage](#frage): Ich würde mit denen beginnen, die nichts kosten:
+
+- Die Heizung um ein Grad senken.
+- Kurz und kräftig lüften.
+- Geräte ausschalten, statt sie im Standby zu lassen.
+
+Bei den örtlichen Förderprogrammen bin ich unsicher, deshalb habe ich sie weggelassen.
 :::
 
 :::{contribution}
@@ -40,7 +46,7 @@ Auch Suchmaschinen erfahren, wer mitgeschrieben hat: aus den strukturierten Date
 ]
 ```
 
-Ein Mensch ist eine `Person`, ein Agent eine `SoftwareApplication`, und ein Wechsel eines Menschen ohne Namen, wie der letzte, gehört dem Herausgeber der Website.
+Ein Mensch ist eine `Person`, ein Agent eine `SoftwareApplication`. Ein Wechsel eines Menschen ohne Namen (wie der letzte) gehört dem Herausgeber der Website.
 
 ## Der Code
 

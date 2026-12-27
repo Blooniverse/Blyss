@@ -5,7 +5,7 @@ order: 3
 translationKey: demo-components-audio-player
 ---
 
-Give your sounds a compact player: a podcast, a piece of music or the sound of a place. It plays audio files from your website or from elsewhere and streams in HTTP Live Streaming (HLS) and Dynamic Adaptive Streaming over HTTP (DASH), one after another.
+Give your sounds a compact player: a podcast, a piece of music or the sound of a place. It plays a list of items one after another: audio files from your website or from elsewhere, and streams. For streams, it reads HTTP Live Streaming (HLS) and Dynamic Adaptive Streaming over HTTP (DASH).
 
 ## See it
 
@@ -39,8 +39,8 @@ repeat: all
 
 - Put your audio files in `static/`, for instance in `static/assets/media/`, or link them on another website.
 - Write one list item per file: a link with its title, then its caption.
-- Set `repeat` to `all` to play the list round and round, or to `one` to repeat each item; `autoplayNext: false` stops after each item.
-- Set `controls: full` to add the speed, shuffle and repeat to the settings menu, and `showPlaylist: false` to hide the playlist behind its button at the start.
+- Set `repeat` to `all` to play the list round and round, or to `one` to repeat each item. With `autoplayNext: false`, the player stops after each item.
+- Set `controls: full` to add the speed, shuffle and repeat to the settings menu. With `showPlaylist: false`, the playlist starts hidden behind its button.
 
 ## Learn more
 

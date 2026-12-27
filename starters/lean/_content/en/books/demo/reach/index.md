@@ -1,11 +1,11 @@
 ---
 title: Reach your readers
 description: How search engines, feed readers and any web host find, follow and serve your Blyss website, with your visitors' privacy intact.
-order: 7
+order: 8
 translationKey: demo-reach
 ---
 
-A good text deserves readers. With every build, Blyss writes what search engines, feed readers and web hosts need to find your website, follow it and serve it, while it keeps your visitors' privacy and the website itself lean.
+A good text deserves readers. Each build writes what search engines, feed readers and web hosts need. They can then find your website, follow it and serve it. Your visitors keep their privacy, and the website itself stays lean.
 
 ```{figure} /assets/img/demo/reach/graph.svg
 :alt: A page beside a graph of linked dots, the structured facts that it carries for search engines
@@ -23,4 +23,4 @@ Each page carries a small graph of facts about itself.
 4. [Publish anywhere](/en/books/demo/reach/publish-anywhere/): plain files for any web server, and ready-made settings for popular hosts.
 5. [Below a path](/en/books/demo/reach/below-a-path/): a website at `https://example.com/docs/` works just as well.
 6. [Private by design](/en/books/demo/reach/private-by-design/): no tracking and no cookies.
-7. [Lean and secure](/en/books/demo/reach/lean-and-secure/): three dependencies, nothing to patch at night, and safe links.
+7. [Lean and secure](/en/books/demo/reach/lean-and-secure/): three dependencies, safe links and nothing to patch at night.

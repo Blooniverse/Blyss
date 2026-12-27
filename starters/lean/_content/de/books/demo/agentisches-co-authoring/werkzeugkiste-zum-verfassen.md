@@ -5,7 +5,7 @@ order: 3
 translationKey: demo-agentic-kit
 ---
 
-Ein KI-Agent schreibt besser, wenn er Ihre Regeln kennt. Jede neue Blyss-Website bringt eine kleine Werkzeugkiste aus einfachen Dateien mit: Sie sagen dem Agenten, wie er arbeitet, welchen Ton er trifft und was jeder Inhalt braucht. Blyss veröffentlicht sie nie.
+Ein KI-Agent schreibt besser, wenn er Ihre Regeln kennt. Jede neue Blyss-Website bringt eine kleine Werkzeugkiste aus einfachen Dateien mit. Die Dateien sagen dem Agenten, wie er arbeitet, welchen Ton er trifft und was jeder Inhalt braucht. Blyss veröffentlicht sie nie.
 
 ## So sieht es aus
 
@@ -21,14 +21,14 @@ _authoring/
 ```
 
 :::{tip} Was AGENTS.md von einem Agenten verlangt
-- Fügen Sie Ihren Wechsel unter dem letzten an, und ändern, kürzen oder verschieben Sie nie den Wechsel eines anderen Menschen oder Agenten.
+- Fügen Sie Ihren Wechsel unter dem letzten an. Ändern, kürzen oder verschieben Sie nie den Wechsel eines anderen Menschen oder Agenten.
 - Lassen Sie einen neuen Beitrag oder eine neue Seite als Entwurf, und überlassen Sie das Veröffentlichen dem Menschen.
 - Sie sind fertig, sobald `npx blyss check --json` `"ok": true` meldet.
 :::
 
 ## Der Code
 
-Ein *Briefing* ist die Aufgabe, die ein Mensch einem Agenten gibt, eines pro Inhalt. Dieses, nach der Vorlage `_authoring/briefs/_template.md` geschrieben, stand am Anfang des Beitrags über das Repair-Café in der [Einführung in dieses Kapitel](/de/books/demo/agentisches-co-authoring/):
+Ein *Briefing* ist die Aufgabe eines Menschen an einen Agenten, eines pro Inhalt. Dieses folgt der Vorlage `_authoring/briefs/_template.md`. Es stand am Anfang des Beitrags über das Repair-Café in der [Einführung in dieses Kapitel](/de/books/demo/agentisches-co-authoring/):
 
 ```markdown
 # Briefing: Repair-Café im Dezember

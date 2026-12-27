@@ -1,6 +1,6 @@
 ---
 title: Rich texts
-description: Task lists, callouts, highlighted code, formulae, figures, footnotes and references, all written in plain Markdown.
+description: Task lists, callouts, highlighted code, formulae, figures, footnotes and references – all written in plain Markdown.
 order: 2
 translationKey: demo-rich-texts
 ---

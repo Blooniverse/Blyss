@@ -1,11 +1,11 @@
 ---
 title: Komponenten
 description: Galerien, Schieberegler, Diagramme, Player und ein Markdown-Editor zum Ausprobieren, jeweils mit einem eigenen Block in die Seite gesetzt.
-order: 3
+order: 4
 translationKey: demo-components
 ---
 
-Eine *Komponente* ist ein fertiger Baustein, etwa eine Galerie oder ein Schieberegler, den Sie mit einem Block aus zwei Zeilen in eine Seite, einen Beitrag oder ein Dokument setzen. Mit eigenen Einstellungen und einem eigenen Text zeigt dieselbe Komponente an jeder Stelle andere Bilder, andere Texte und andere Einstellungen, während ihre Vorgaben unverändert bleiben.
+Eine *Komponente* ist ein fertiger Baustein, etwa eine Galerie oder ein Schieberegler. Sie setzen ihn mit einem Block aus zwei Zeilen in eine Seite, einen Beitrag oder ein Dokument. Mit eigenen Einstellungen und eigenem Text zeigt dieselbe Komponente an jeder Stelle andere Bilder, Texte und Einstellungen; ihre Vorgaben bleiben dabei unverändert.
 
 ```{componentGallery}
 ---
@@ -29,7 +29,4 @@ heightOverall: 5rem
 8. [Vega-Lite-Diagramme](/de/books/demo/komponenten/vega-lite-diagramme/): Balken- und Liniendiagramme aus Ihren eigenen Zahlen.
 9. [Live-Demo](/de/books/demo/komponenten/live-demo/): Besuchende bearbeiten Markdown und sehen das Ergebnis, während sie tippen.
 10. [Blume](/de/books/demo/komponenten/blume/): eine experimentelle, verspielte Komponente, die bei jedem Klick ein Blütenblatt verliert.
-11. [Widgets](/de/books/demo/komponenten/widgets/): kleine interaktive Programme von Ihnen, etwa ein Rezept, das mit der Zahl Ihrer Gäste wächst.
-12. [Eine Packliste mit Preact](/de/books/demo/komponenten/packliste/): ein Widget, das mit einem Paket von npm gebaut ist, auf Ihrer Website aber keines braucht.
-13. [Ein Sonnensystem zum Erkunden](/de/books/demo/komponenten/sonnensystem/): ein großes Widget mit den Planeten in drei Dimensionen an jedem Datum.
-14. [Eine Komponente, viele Gesichter](/de/books/demo/komponenten/eine-komponente-viele-gesichter/): dieselbe Komponente zweimal auf einer Seite und dazu im Hero und im Overlay.
+11. [Eine Komponente, viele Gesichter](/de/books/demo/komponenten/eine-komponente-viele-gesichter/): dieselbe Komponente zweimal auf einer Seite und dazu im Hero und im Overlay.

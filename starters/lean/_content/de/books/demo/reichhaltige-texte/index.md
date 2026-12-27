@@ -1,6 +1,6 @@
 ---
 title: Reichhaltige Texte
-description: Aufgabenlisten, Hinweisboxen, hervorgehobener Code, Formeln, Abbildungen, Fußnoten und Verweise, alles in schlichtem Markdown.
+description: Aufgabenlisten, Hinweisboxen, hervorgehobener Code, Formeln, Abbildungen, Fußnoten und Verweise – alles in schlichtem Markdown.
 order: 2
 translationKey: demo-rich-texts
 ---

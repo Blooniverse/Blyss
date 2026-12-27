@@ -1,11 +1,11 @@
 ---
 title: Navigation im Buch
-description: Die Navigation am Rand, "Auf dieser Seite" und die Links zum vorigen und zum nächsten Dokument, alles aus Ihren Ordnern und Überschriften.
+description: Die Navigation am Rand, "Auf dieser Seite" und die Links zum vorigen und zum nächsten Dokument – alles aus Ihren Ordnern und Überschriften.
 order: 5
 translationKey: demo-writing-navigation
 ---
 
-Ein langes Buch braucht gute Wegweiser. Blyss stellt sie aus dem auf, was Sie ohnehin schreiben, Ihren Ordnern und Überschriften. So wissen Ihre Leserinnen und Leser immer, wo sie sind und wohin es weitergeht.
+Ein langes Buch braucht gute Wegweiser. Blyss stellt sie aus dem auf, was Sie ohnehin schreiben: Ihren Ordnern und Überschriften. So wissen Ihre Leserinnen und Leser immer, wo sie sind und wohin es weitergeht.
 
 ## So sieht es aus
 
@@ -13,7 +13,7 @@ Sehen Sie sich in diesem Dokument um: Alles, was Ihnen hier den Weg weist, hat B
 
 ### Die Navigation am Rand
 
-Auf einem breiten Bildschirm bleibt die Navigation beim Scrollen neben dem Text stehen, auf einem schmalen steht sie darüber. Sie führt die Startseite des Buchs, dann seine Kapitel und Dokumente, und hebt das Dokument hervor, das Sie gerade lesen. Wie lang das Buch auch ist, die Navigation behält dieses Dokument im Blick: Sie öffnet sich dort, wo Sie sie verlassen haben, und Sie müssen nie wieder nach unten scrollen, um Ihre Stelle zu finden.
+Auf einem breiten Bildschirm bleibt die Navigation beim Scrollen neben dem Text stehen, auf einem schmalen steht sie darüber. Sie führt die Startseite des Buchs auf, danach seine Kapitel und Dokumente; das Dokument, das Sie gerade lesen, hebt sie hervor. Wie lang das Buch auch ist, die Navigation behält dieses Dokument im Blick: Sie öffnet sich dort, wo Sie sie verlassen haben. So müssen Sie nie wieder nach unten scrollen, um Ihre Stelle zu finden.
 
 ### Auf dieser Seite
 
@@ -53,7 +53,7 @@ Ein langes Buch braucht gute Wegweiser.
 
 ## So geht's
 
-1. Fassen Sie die Dokumente eines Kapitels in einem Ordner zusammen und geben Sie dem Ordner eine `index.md` mit dem Titel des Kapitels.
+1. Fassen Sie die Dokumente eines Kapitels in einem Ordner zusammen. Geben Sie dem Ordner eine `index.md` mit dem Titel des Kapitels.
 2. Nummerieren Sie die Dokumente mit `order`, ab `1`: Niedrigere Zahlen kommen zuerst.
 3. Gliedern Sie mit `##`- und `###`-Überschriften: Aus ihnen entsteht "Auf dieser Seite".
 4. Halten Sie Überschriften kurz, denn "Auf dieser Seite" listet sie auf.

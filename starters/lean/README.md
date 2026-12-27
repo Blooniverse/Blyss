@@ -21,6 +21,6 @@ See [installation and commands](_content/en/books/blyss/installation.md) and [au
 
 Edit `_content/` for pages, posts, docs and texts; `templates/`, `components/` and `static/` for the theme; `widgets/` for widgets; and the commented `blyss.config.js` for settings. The book covers [templates](_content/en/books/blyss/templates.md), [components](_content/en/books/blyss/components/index.md) and [languages](_content/en/books/blyss/configuration.md#languages). Component blocks can give each occurrence its own text and settings.
 
-Replace the values marked `CHANGE BEFORE PRODUCTION`, the sitemap URL in `static/robots.txt`, the placeholder logo and gallery images before publishing. See [deployment and SEO](_content/en/books/blyss/deployment.md) for privacy, hosting, the root redirect and 404 configuration.
+Before publishing, replace the values marked `CHANGE BEFORE PRODUCTION` and the sitemap URL in `static/robots.txt`. Replace the placeholder logo and gallery images too. See [deployment and SEO](_content/en/books/blyss/deployment.md) for privacy, hosting, the root redirect and 404 configuration.
 
 The starter's documentation is also example content: adapt or replace it for your own website.

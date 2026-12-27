@@ -5,7 +5,7 @@ order: 1
 translationKey: demo-components-media-player
 ---
 
-Tell a story with every kind of media: the media player plays videos and sounds and shows images and texts, each for a time, in one playlist. By default, its controls go further than those of the video player: shuffle, repeat, speed, subtitles, picture in picture, full screen and keys.
+Tell a story with every kind of media: the media player plays videos and sounds and shows images and texts. All of them share one playlist, which shows each image and text for a time. By default, the player's controls include shuffle, repeat, speed, subtitles, picture in picture, full screen and keys. With these, they go further than those of the video player.
 
 ## See it
 
@@ -22,7 +22,7 @@ imageDuration: 4s
 - [Dusk](/assets/media/demo/dusk.mp4) ![The lake at dusk below a violet sky](/assets/img/demo/components/dusk.svg) Violet light over dark water
 ```
 
-Click into the player and use its keys: space plays and pauses, the arrows seek and change the volume, F is full screen, C switches the subtitles from English to German and off, N and P the next and the previous item.
+Click into the player and use its keys: space plays and pauses; the arrows seek and change the volume. F is full screen, and C switches the subtitles from English to German and off. N and P go to the next and the previous item.
 
 ## The code
 
@@ -43,12 +43,12 @@ imageDuration: 4s
 
 ## How to
 
-- Write one list item per item: a link to a video, a sound, a stream or a video on Youtube or Vimeo; an image; or a text.
-- Link a Webvtt file per language as subtitles, the name of each ending in its language, such as `dawn.de.vtt`.
+- Write one list item per item: a link, an image or a text. A link leads to a video, a sound, a stream or a video on Youtube or Vimeo.
+- Link a Webvtt file per language as subtitles. The name of each ends in its language, such as `dawn.de.vtt`.
 - Set `imageDuration` and `textDuration` for the time an image and a text show, such as `4s`.
 - Set `shuffle: true` for a random order and `repeat` for the start; visitors change both with the buttons.
-- Set `textStyle: statement` to show the texts as statements: centred, in letters that grow with the screen, on the theme's gradient.
-- Set `controls: simple` for the controls that the video player shows by default, and `showPlaylist: false` to hide the playlist behind its button at the start.
+- Set `textStyle: statement` to show the texts as statements. They stand centred on the theme's gradient, in letters that grow with the screen.
+- Set `controls: simple` for the controls that the video player shows by default. With `showPlaylist: false`, the playlist starts hidden behind its button.
 
 ## Learn more
 

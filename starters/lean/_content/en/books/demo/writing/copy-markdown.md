@@ -11,7 +11,7 @@ Want to quote a doc in your notes, adapt it for your own website or ask an AI as
 
 The button sits right below the title of this doc. Click it, then paste into any editor: you get the title as a heading and the text below it, with its headings, lists and code intact. The front matter and the navigation stay behind.
 
-The button appears on every doc of every book, not on pages or posts. Copying needs a secure connection, HTTPS or your own computer during the [live preview](/en/books/demo/writing/live-preview/), and a browser that allows it; otherwise the button says so.
+The button appears on every doc of every book, not on pages or posts. Copying needs a secure connection (HTTPS or your own computer during the [live preview](/en/books/demo/writing/live-preview/)) and a browser that allows it; otherwise, the button says so.
 
 ## The code
 

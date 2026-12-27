@@ -1,6 +1,6 @@
 ---
 title: Books
-description: As many books as you like, such as a user guide or a course, each with its own navigation, start page and feed.
+description: As many books as you like (such as a user guide or a course), each with its own navigation, start page and feed.
 order: 4
 translationKey: demo-writing-books
 ---
@@ -15,7 +15,7 @@ You are reading one. This website has three books side by side:
 - This [Demo Book](/en/books/demo/), a tour for authors and readers.
 - [The Myst Compass](/en/books/myst/), on the language that Blyss shares with Myst and Jupyter Book.
 
-The "Books" menu in the top bar lists them all. Each has its own start page, its own navigation, its own links to the previous and the next doc, which never stray into another book, and its own feed for feed readers: this one is [`/en/books/demo/feed.xml`](/en/books/demo/feed.xml).
+The "Books" menu in the top bar lists them all. Each has its own start page, its own navigation and its own links to the previous and the next doc. These links never stray into another book. Each book also has a feed of its own for feed readers: this book's feed is [`/en/books/demo/feed.xml`](/en/books/demo/feed.xml).
 
 ## The code
 

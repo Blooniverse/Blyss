@@ -5,7 +5,7 @@ order: 3
 translationKey: demo-components-audio-player
 ---
 
-Geben Sie Ihren Klängen einen kompakten Player: einem Podcast, einem Musikstück oder dem Klang eines Ortes. Er spielt Audiodateien von Ihrer Website oder von anderswo und Streams in HTTP Live Streaming (HLS) und Dynamic Adaptive Streaming over HTTP (DASH) nacheinander ab.
+Geben Sie Ihren Klängen einen kompakten Player: einem Podcast, einem Musikstück oder dem Klang eines Ortes. Er spielt eine Liste von Elementen nacheinander ab: Audiodateien von Ihrer Website oder von anderswo und auch Streams. Bei Streams versteht er HTTP Live Streaming (HLS) und Dynamic Adaptive Streaming over HTTP (DASH).
 
 ## So sieht es aus
 
@@ -39,8 +39,8 @@ repeat: all
 
 - Legen Sie Ihre Audiodateien in `static/` ab, zum Beispiel in `static/assets/media/`, oder verlinken Sie sie auf einer anderen Website.
 - Schreiben Sie einen Listenpunkt pro Datei: einen Link mit ihrem Titel, dann ihren Bildtext.
-- Setzen Sie `repeat` auf `all`, um die Liste immer wieder abzuspielen, oder auf `one`, um jedes Element zu wiederholen; `autoplayNext: false` hält nach jedem Element an.
-- Setzen Sie `controls: full`, um dem Einstellungsmenü Geschwindigkeit, zufällige Reihenfolge und Wiederholung hinzuzufügen, und `showPlaylist: false`, um die Wiedergabeliste anfangs hinter ihrer Schaltfläche zu verbergen.
+- Setzen Sie `repeat` auf `all`, um die Liste immer wieder abzuspielen. Mit `one` wiederholt der Player jedes Element, mit `autoplayNext: false` hält er nach jedem Element an.
+- `controls: full` erweitert das Einstellungsmenü um Geschwindigkeit, zufällige Reihenfolge und Wiederholung. Mit `showPlaylist: false` ist die Wiedergabeliste anfangs hinter ihrer Schaltfläche verborgen.
 
 ## Mehr erfahren
 

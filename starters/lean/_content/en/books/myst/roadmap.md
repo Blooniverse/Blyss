@@ -33,7 +33,7 @@ Status: 27 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 - Components are directives, such as `{componentSlider}` ([#164](https://github.com/Blooniverse/Blyss/pull/164))
 - Widgets with `{anywidget}`, diagrams with `{mermaid}`, and paths as in Myst ([#165](https://github.com/Blooniverse/Blyss/pull/165))
 - A comparison of terms, in [Terminology](/en/books/blyss/terminology/) ([#166](https://github.com/Blooniverse/Blyss/pull/166))
-- A [solar system](/en/books/demo/components/solar-system/), which shows how far a widget can go ([#168](https://github.com/Blooniverse/Blyss/pull/168))
+- A [solar system](/en/books/demo/widgets/solar-system/), which shows how far a widget can go ([#168](https://github.com/Blooniverse/Blyss/pull/168))
 - [Widgets in JSX and Typescript](/en/books/blyss/components/widgets-with-packages/), with React and other packages of npm; finished modules, `.mjs` and `.js`, are published as they are, as in Myst ([#170](https://github.com/Blooniverse/Blyss/pull/170))
 - [Small roles](/en/books/blyss/authoring/markdown-spice/#roles): abbreviations, keys, subscript and superscript, deleted and underlined text, and small capitals ([#179](https://github.com/Blooniverse/Blyss/pull/179))
 
@@ -52,7 +52,7 @@ Status: 27 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 On demand, once a website needs them:
 
 - **Components as packages** of npm, once their interface is stable ([issue 92](https://github.com/Blooniverse/Blyss/issues/92)). [Widgets](/en/books/blyss/components/widgets-with-packages/) can come from packages already.
-- **All of YAML** in the front matter, such as texts of several lines, through a further package. (Issue 161)
+- **All of YAML** in the front matter (such as texts of several lines), through a further package. (Issue 161)
 - **Little interactive explanations**, such as a recipe in a text whose numbers follow a slider. (Issue 145)
 
 ## Under consideration
@@ -62,11 +62,11 @@ These parts of Myst would suit Blyss, but no issue plans them. A place on this l
 - **Links by file**, as in `[the next doc](./next.md)`. This would close the largest gap between the two tools.
 - **Citations and bibliographies**, a core of scientific writing.
 - **Hidden remarks**: lines that start with `%`, which Blyss shows today.
-- **More warnings**: for directives and roles of Myst that Blyss does not know yet, and for links to labels that a page lacks. Today, both pass without a word.
+- **More warnings**: for directives and roles of Myst that Blyss does not know yet. Links to labels that a page lacks could cause a warning, too. Today, both pass without a word.
 - **Images beside the text**, named by a relative path.
-- **Definition lists**, references with `@`, options in the braces as in `{tip .dropdown}`, and the lines `^^^` and `+++` in cards.
+- **Definition lists**, references with `@`, options in the braces (as in `{tip .dropdown}`), and the lines `^^^` and `+++` in cards.
 - **Numbered headings**, and references from one page to another.
-- **Including** other files, embedding parts of other pages, theorems, proofs and exercises.
+- **Including** other files and embedding parts of other pages, as well as theorems, proofs and exercises.
 - **More about authors and texts** in the front matter, such as affiliations, a licence, keywords and abbreviations.
 - **Myst's official test cases** as tests of Blyss.
 
@@ -74,4 +74,4 @@ These parts of Myst would suit Blyss, but no issue plans them. A place on this l
 
 ## How the roadmap changes
 
-An idea becomes a plan once an issue describes it. Whoever changes what Blyss reads of Myst updates this book in the same pull request, and an issue that plans a step gets its line here. Is something missing? [Open an issue](https://github.com/Blooniverse/Blyss/issues) and tell what you would use it for.
+An idea becomes a plan once an issue describes it. Whoever changes what Blyss reads of Myst updates this book in the same pull request. An issue that plans a step gets its line here. Is something missing? [Open an issue](https://github.com/Blooniverse/Blyss/issues) and tell what you would use it for.

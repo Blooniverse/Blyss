@@ -5,16 +5,16 @@ order: 2
 translationKey: demo-writing-posts
 ---
 
-News, release notes, a story from your week: a *post* is a text with a date. Blyss sorts your posts by it, lists them in an archive and shows the newest ones wherever you ask for them.
+News, release notes, a story from your week: a *post* is a text with a date. Blyss sorts your posts by this date and lists them in an archive. It also shows the newest ones wherever you ask for them.
 
 ## See it
 
-The list below is not typed by hand. Blyss fills it with the three newest posts of this website, in the language of this page, each time it builds:
+The list below is not typed by hand. At each build, Blyss fills it with the three newest posts of this website in the language of this page:
 
 ```{recentPosts}
 ```
 
-Publish a new post, and it moves to the top of this list, of the archive and of its feed by itself.
+Publish a new post: it moves by itself to the top of this list, the archive and its feed.
 
 ## The code
 
@@ -42,7 +42,7 @@ The list above is a directive that stands empty:
 1. Run `npx blyss new post "My first post"`: it creates a file named after today's date, such as `261220-my-first-post.md`, with `date` filled in.
 2. Write a `description`: it is the teaser of the post in every list.
 3. Add a few `tags`, such as `tags: [Travel, Photography]`.
-4. Put the directive `{recentPosts}`, as above, wherever the newest posts belong, eg on your home page.
+4. Put the directive `{recentPosts}` (as above) wherever the newest posts belong, eg on your home page.
 
 ## Learn more
 

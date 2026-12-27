@@ -1,8 +1,8 @@
 ---
 title: Widgets
-description: Ein kleines interaktives Programm auf einer Seite, etwa ein Rezept, das mit der Zahl Ihrer Gäste wächst, mit der Direktive {anywidget} von Myst.
-order: 11
-translationKey: demo-components-widgets
+description: Ein kleines interaktives Programm auf einer Seite mit der Direktive {anywidget} von Myst, etwa ein Rezept, das mit Ihrer Gästezahl wächst.
+order: 3
+translationKey: demo-widgets
 ---
 
 Manchmal soll eine Seite selbst etwas tun: ein Rezept umrechnen, einen Preis umwandeln, würfeln. Ein *Widget* ist ein solches kleines Programm, eine Datei mit Javascript, die Sie oder andere geschrieben haben. Ihr Text nennt die Datei und gibt ihr die Daten, und die Seite erweckt sie zum Leben.
@@ -29,7 +29,7 @@ Wie viele Gäste kommen? Ändern Sie die Zahl, und die Mengen folgen:
 
 ## Der Code
 
-Die erste Zeile nennt die Datei des Widgets, `:css:` sein Stylesheet, und der Text enthält seine Daten in JSON:
+Die erste Zeile nennt die Datei des Widgets und `:css:` sein Stylesheet; der Text enthält seine Daten in JSON:
 
 ````markdown
 ```{anywidget} /widgets/recipe.mjs
@@ -54,15 +54,18 @@ Dasselbe Widget dient jedem Rezept und jeder Sprache, denn alle seine Wörter st
 ## So geht's
 
 1. Legen Sie die Dateien des Widgets in `widgets/` ab, wie `recipe.mjs` und `recipe.css` des Starters.
-2. Nennen Sie die Datei hinter `{anywidget}` und ihr Stylesheet, falls sie eines hat, in `:css:`.
-3. Schreiben Sie die Daten, die das Widget erwartet, unter eine Leerzeile, in JSON: Namen und Texte in doppelten Anführungszeichen, kein Komma nach dem letzten Eintrag.
+2. Nennen Sie die Datei hinter `{anywidget}` und ihr Stylesheet (falls sie eines hat) in `:css:`.
+3. Schreiben Sie unter eine Leerzeile in JSON die Daten, die das Widget erwartet. Namen und Texte stehen in doppelten Anführungszeichen, und nach dem letzten Eintrag steht kein Komma.
 4. Führen Sie `npx blyss check` aus: Es meldet, wenn eine Datei fehlt oder die Daten kein gültiges JSON sind.
 
 Das Widget lädt, wenn es in die Nähe des Fensters kommt. Ohne Javascript steht ein kurzer Text an seiner Stelle.
 
+## In diesem Kapitel
+
+1. [Eine Packliste mit Preact](/de/books/demo/widgets/packliste/): ein Widget, gebaut mit einem Paket von npm; Ihre Website braucht keines.
+2. [Ein Sonnensystem zum Erkunden](/de/books/demo/widgets/sonnensystem/): ein großes Widget mit den Planeten in drei Dimensionen an jedem Datum.
+
 ## Mehr erfahren
 
-- [Eine Packliste mit Preact](/de/books/demo/komponenten/packliste/), ein Widget, das mit einem Paket gebaut ist
-- [Ein Sonnensystem zum Erkunden](/de/books/demo/komponenten/sonnensystem/), ein großes Widget
 - [Widgets in der Dokumentation](/de/books/blyss/komponenten/#widgets), mit einem Widget zum Selbstschreiben
 - [Widgets in Myst](https://mystmd.org/guide/widgets), das dieselbe Direktive liest

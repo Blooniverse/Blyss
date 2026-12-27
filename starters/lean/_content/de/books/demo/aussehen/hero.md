@@ -5,14 +5,14 @@ order: 4
 translationKey: demo-look-hero
 ---
 
-Der *Hero* ist das Schaufenster Ihrer Startseite: Unter ihrem Text zeigt er, was alle Besuchenden sehen sollen, etwa eine Galerie, ein Diagramm oder ein paar Karten, die für Ihr Anliegen werben. Auf großen Bildschirmen gleitet er beim Scrollen über die Seite.
+Der *Hero* ist das Schaufenster Ihrer Startseite. Er steht unter ihrem Text und zeigt, was alle Besuchenden sehen sollen: eine Galerie, ein Diagramm oder ein paar Karten, die für Ihr Anliegen werben. Auf großen Bildschirmen gleitet der Hero beim Scrollen über die Seite.
 
 ## So sieht es aus
 
-Der Hero gehört allein zur Startseite. Öffnen Sie die [Startseite](/de/) und scrollen Sie nach unten: Auf den Text folgt der Hero mit den drei Karten "Warum Blyss" und dem Medienplayer "Blyss in unter einer Minute", mit einfachen Bedienelementen und seiner Wiedergabeliste hinter ihrer Schaltfläche. Darunter steht "Jetzt starten", der Inhalt nach dem Hero.
+Der Hero gehört allein zur Startseite. Öffnen Sie die [Startseite](/de/) und scrollen Sie nach unten: Auf den Text folgt der Hero. Er zeigt die drei Karten "Warum Blyss" und den Medienplayer "Blyss in unter einer Minute". Der Player hat einfache Bedienelemente, und seine Wiedergabeliste wartet hinter ihrer Schaltfläche. Weiter unten steht "Jetzt starten", der Inhalt nach dem Hero.
 
 ```{figure} /assets/img/demo/look/hero.svg
-:alt: Skizze einer Startseite: oben Titel und Text, darunter der Hero in einem getönten Feld mit Überschrift, einer Komponente und drei Karten
+:alt: Skizze einer Startseite mit Titel und Text. Darunter steht der Hero in einem getönten Feld mit Überschrift, einer Komponente und drei Karten.
 :width: 60%
 :align: center
 
@@ -21,7 +21,7 @@ Die Startseite mit ihrem Hero unter dem Text.
 
 ## Der Code
 
-`_content/de/hero.md` enthält den ganzen Hero in seiner Reihenfolge: Markdown wie in einer Seite, mit Text, [Karten](/de/books/demo/aussehen/karten/) und Komponenten, jede Komponente in einem Block mit eigenen Einstellungen und eigenem Text. Hier ein Schieberegler über zwei Karten:
+`_content/de/hero.md` enthält den ganzen Hero in seiner Reihenfolge: Markdown wie in einer Seite, mit Text, [Karten](/de/books/demo/aussehen/karten/) und Komponenten. Jede Komponente hat einen Block mit eigenen Einstellungen und eigenem Text. Hier ein Schieberegler über zwei Karten:
 
 ````markdown
 ```{componentSlider}
@@ -62,7 +62,7 @@ Bis zehn Uhr, jeden Tag.
 2. Fügen Sie eine Komponente als Block ein; die Datei des Starters enthält alle, in Kommentaren verborgen und bereit zum Einblenden.
 3. Verschieben Sie eine Komponente über oder unter die Karten, indem Sie ihren Block verschieben.
 4. Bleibt die Datei leer oder fehlt sie, hat die Startseite dieser Sprache keinen Hero.
-5. Schreiben Sie `_content/<Sprache>/heroAfter.md`, um unter dem Hero mehr zu zeigen, wie "Jetzt starten": seinen Titel als Überschrift, dann seinen Text.
+5. Mit `_content/<Sprache>/heroAfter.md` zeigen Sie unter dem Hero mehr, wie "Jetzt starten". Der Titel der Datei wird zur Überschrift, dann folgt ihr Text.
 
 ## Mehr erfahren
 

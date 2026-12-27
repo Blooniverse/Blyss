@@ -5,14 +5,14 @@ order: 5
 translationKey: demo-languages-labels
 ---
 
-A page is more than its text: there are buttons, the headings of lists and the links to the next doc. Blyss writes them in the language of each page, from texts that you can change in one place.
+A page is more than its text: there are also buttons, the headings of lists and the links to the next doc. Blyss writes them in the language of each page, from texts that you can change in one place.
 
 ## See it
 
-The callout below has a title that nobody wrote into this doc: Blyss takes it from the labels of the language, "Note" in English and "Anmerkung" in German.
+The callout below has a title that nobody wrote into this doc. Blyss takes it from the labels of the language: "Note" in English and "Anmerkung" in German.
 
 ```{note}
-Look around this doc: the button "Copy Markdown" below its title, the heading "On this page" of its table of contents, and the word "Previous" in the link to the doc before it, at its end, all come from the labels. Switch to Deutsch, and they read "Markdown kopieren", "Auf dieser Seite" and "Zurück".
+Look around this doc. Below its title is the button "Copy Markdown", and above its table of contents the heading "On this page". At its end, the link to the doc before it says "Previous". All of these come from the labels. Switch to Deutsch, and they read "Markdown kopieren", "Auf dieser Seite" and "Zurück".
 ```
 
 ## The code
@@ -21,7 +21,7 @@ The callout in this doc's Markdown, shortened:
 
 ````markdown
 ```{note}
-Look around this doc: the button "Copy Markdown" below its title, …
+Look around this doc. Below its title is the button "Copy Markdown", …
 ```
 ````
 
@@ -52,8 +52,8 @@ de: {
 
 - Find the label in `site.languages` of `blyss.config.js`, such as `previous`, and change its text in each language.
 - Give every language the same labels: a label that one language lacks stops the build, with a message that names it.
-- Add a label of your own, such as `github` in the starter, and use it as the text of a link in the main navigation.
-- Leave out a label that Blyss generates, such as `note`, in every language, and it reads in English.
+- Add a label of your own, such as `github` in the starter. Use it as the text of a link in the main navigation.
+- A label that Blyss generates, such as `note`, reads in English if you leave it out in every language.
 
 ## Learn more
 

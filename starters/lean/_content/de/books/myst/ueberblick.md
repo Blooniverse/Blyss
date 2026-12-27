@@ -7,11 +7,11 @@ translationKey: myst-overview
 
 ## Was Myst ist
 
-Myst, gesprochen wie das englische "mist" für Nebel, steht für Markedly Structured Text. Der Name meint drei Dinge:
+Myst (gesprochen wie das englische "mist" für Nebel) steht für Markedly Structured Text. Der Name meint drei Dinge:
 
-- **Eine Sprache**: eine Obermenge von Commonmark. Sie fügt *Direktiven* hinzu, Blöcke wie eine Hinweisbox oder eine Abbildung, und *Rollen*, die dasselbe innerhalb einer Zeile tun. Siehe [Direktiven](/de/books/blyss/verfassen/markdown-wuerze/#direktiven).
-- **Eine [Spezifikation](https://mystmd.org/spec)**: Sie beschreibt die Sprache, den *abstrakten Syntaxbaum* (AST), also die Struktur, die ein Programm aus einem Text liest, und Testfälle, an denen sich ein Programm prüfen lässt.
-- **Eine Reihe von Werkzeugen**: `mystmd`, die *Myst Document Engine*, liest solche Texte und macht daraus Websites, PDF-Dateien, Word-Dokumente und mehr.
+- **Eine Sprache**: eine Obermenge von Commonmark. Sie fügt *Direktiven* hinzu (Blöcke wie eine Hinweisbox oder eine Abbildung) und *Rollen*, die dasselbe innerhalb einer Zeile tun. Siehe [Direktiven](/de/books/blyss/verfassen/markdown-wuerze/#direktiven).
+- **Eine [Spezifikation](https://mystmd.org/spec)**: Sie beschreibt die Sprache und den *abstrakten Syntaxbaum* (AST), also die Struktur, die Programme aus einem Text lesen. Außerdem enthält sie Testfälle, an denen sich ein Programm prüfen lässt.
+- **Eine Reihe von Werkzeugen**: Die *Myst Document Engine* (`mystmd`) liest solche Texte. Sie macht daraus Websites, PDF-Dateien, Word-Dokumente und mehr.
 
 Ein kurzes Beispiel, das Blyss und Myst gleich lesen:
 
@@ -31,7 +31,7 @@ Die Ringe der Galerie.
 
 ## Was Jupyter Book 2 ist
 
-[Jupyter Book](https://jupyterbook.org/) macht Bücher und Websites aus Texten und *Notebooks*, Dokumenten, die Text, Code und die Ergebnisse dieses Codes enthalten. Version 2 ist ein Neuanfang: Sie baut auf der Myst Document Engine auf und ist deren fertige Zusammenstellung für Bücher. Nach eigenen Angaben tun beide dasselbe, und nur der Name des Befehls ist ein anderer.
+[Jupyter Book](https://jupyterbook.org/) macht Bücher und Websites aus Texten und *Notebooks*. Notebooks sind Dokumente, die Text, Code und die Ergebnisse dieses Codes enthalten. Version 2 ist ein Neuanfang: Sie baut auf der Myst Document Engine auf und ist deren fertige Zusammenstellung für Bücher. Nach eigenen Angaben tun beide dasselbe, und nur der Name des Befehls ist ein anderer.
 
 Drei Namen werden leicht verwechselt:
 
@@ -84,4 +84,4 @@ Einer gehört nicht dazu: Für Myst ist das Rechnen gleichrangig mit dem Text, m
 | einfache Dateien veröffentlichen, die im Browser kein Framework brauchen | ja | die Seiten sind eine Anwendung in React |
 | jede Vorlage selbst ändern | ja, in einfachem HTML | Themes in React |
 
-Sie schließen einander nicht aus: Dasselbe Markdown kann heute eine Website mit Blyss sein und morgen ein Buch mit Jupyter Book. Wie das geht, zeigt [Zu Myst und zurück](/de/books/myst/zu-myst-und-zurueck/).
+Die beiden schließen einander nicht aus: Dasselbe Markdown kann heute eine Website mit Blyss sein und morgen ein Buch mit Jupyter Book. Wie das geht, zeigt [Zu Myst und zurück](/de/books/myst/zu-myst-und-zurueck/).
