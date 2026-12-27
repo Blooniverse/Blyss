@@ -41,6 +41,11 @@ async function sendFile(response, status, filePath, rangeHeader) {
   try {
     const info = await file.stat();
     if (!info.isFile()) throw new Error("Requested path is not a file.");
+    // A visitor who has left meanwhile gets nothing: pipeline throws if the response is closed before it starts.
+    if (response.destroyed) {
+      await file.close();
+      return;
+    }
     range = status === 200 ? rangeOf(rangeHeader, info.size) : undefined;
     const headers = { "Content-Type": contentTypeFor(extname(filePath)), "X-Content-Type-Options": "nosniff" };
     if (status === 200) headers["Accept-Ranges"] = "bytes";
