@@ -1,18 +1,18 @@
 ---
 title: Demo Book
-description: A tour of everything Blyss does for authors and readers, each feature shown live, with its code and a short how-to.
+description: A tour of everything Blyss does for authors and readers – each feature shown live, with its code and a short how-to.
 translationKey: demo
 ---
 
-Welcome to the tour. Each doc of this book shows one thing that Blyss does for you: first the feature itself, live on the page, then the few lines of Markdown or settings behind it, then a short how-to. Where you want the full story, a link leads into the [Documentation](/en/books/blyss/).
+Welcome to the tour. Each doc of this book shows one thing that Blyss does for you. First comes the feature itself, live on the page. The few lines of Markdown or settings behind it follow, then a short how-to. Where you want the full story, a link leads into the [Documentation](/en/books/blyss/).
 
-This book is itself a demonstration: a website can hold several books, which the top bar lists in a menu, and each has its own navigation, its own previous and next links and its own feed. Replace or delete it in your website: it lies in `_content/<language>/books/demo/`, and `books` in `blyss.config.js` names it.
+This book is itself a demonstration. A website can hold several books, and the top bar lists them in a menu. Each book has its own navigation, its own previous and next links and its own feed. Replace or delete this one in your website: it lies in `_content/<language>/books/demo/`, and `books` in `blyss.config.js` names it.
 
 ## Chapters
 
-1. [Write with ease](/en/books/demo/writing/): pages, posts, books, drafts and a live preview, from the first word to the finished text.
+1. [Write with ease](/en/books/demo/writing/): pages, posts, books, drafts and a live preview – from the first word to the finished text.
 2. [Rich texts](/en/books/demo/rich-texts/): task lists, callouts, code, formulae, figures, footnotes and cross-references that number themselves.
-3. [Components](/en/books/demo/components/): galleries, sliders, diagrams, charts and a live Markdown editor, placed with one block.
+3. [Components](/en/books/demo/components/): galleries, sliders, diagrams, charts and a live Markdown editor – each placed with one block.
 4. [Agentic co-authoring](/en/books/demo/agentic-co-authoring/): write with an AI agent in turns, each signed and dated.
 5. [Look and feel](/en/books/demo/look-and-feel/): the lean theme, its layout, the hero, the overlay and a theme of your own.
 6. [Every language first](/en/books/demo/languages/): a website whose languages are equals, linked page by page.

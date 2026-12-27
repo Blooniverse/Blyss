@@ -5,16 +5,16 @@ order: 2
 translationKey: demo-agentic-workflow
 ---
 
-Working with an AI agent stays relaxed when every step has its place: you set the direction, the agent proposes in a branch of its own, and nothing reaches your website before you have seen it.
+Working with an AI agent stays relaxed when every step has its place. You set the direction, and the agent proposes in a branch of its own. Nothing reaches your website before you have seen it.
 
 ## See it
 
 ```{figure} /assets/img/demo/agentic/turns-cycle.svg
-:alt: Five round icons in a row, joined by arrows: a document, a person, a robot with a tick, a browser window with an eye, and two branches that join; a dashed arrow leads from the window back to the robot.
+:alt: Five round icons in a row, joined by arrows. They are a document, a person, a robot with a tick, a browser window with an eye and two branches that join. A dashed arrow leads from the window back to the robot.
 :width: 80%
 :align: center
 
-A brief, the human's turn, the agent's checked turn, the review in the preview and the merge, with a way back for changes.
+A brief, the human's turn, the agent's checked turn, the review in the preview and the merge. For changes, there is a way back.
 ```
 
 The same cycle in words:
@@ -34,11 +34,11 @@ flowchart LR
 
 ````markdown
 ```{figure} /assets/img/demo/agentic/turns-cycle.svg
-:alt: Five round icons in a row, joined by arrows: …
+:alt: Five round icons in a row, joined by arrows. …
 :width: 80%
 :align: center
 
-A brief, the human's turn, the agent's checked turn, the review in the preview and the merge, with a way back for changes.
+A brief, the human's turn, the agent's checked turn, the review in the preview and the merge. For changes, there is a way back.
 ```
 
 ```mermaid
@@ -57,7 +57,7 @@ flowchart LR
 
 1. Write a brief, or start a post with `npx blyss new post "A title"` and write the first turn with `:by: human`. The new post is a draft.
 2. Let the agent add its turn with `:by: agent` in a Git branch of its own, run `npx blyss check --json` and open a pull request.
-3. Review the changes and the preview of `npm run dev`, which shows drafts, then answer in a turn of your own or ask for changes.
+3. Review the changes and the preview of `npm run dev`, which shows drafts. Then answer in a turn of your own or ask for changes.
 4. Once the text is done, remove `draft: true` and merge: the page shows every turn with its author.
 
 ## Learn more

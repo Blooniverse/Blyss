@@ -5,7 +5,7 @@ order: 10
 translationKey: demo-writing-check
 ---
 
-Before you publish, let Blyss read everything once more. `npx blyss check` goes through every page, post and doc, drafts included, writes nothing, and tells you in plain words what to fix and where.
+Before you publish, let Blyss read everything once more. `npx blyss check` goes through every page, post and doc, drafts included. It writes nothing and tells you in plain words what to fix and where.
 
 ## See it
 
@@ -26,7 +26,7 @@ Write a date as 2026-11-10, or with its time as 2026-11-10T09:30:00+01:00.
 Blyss found 1 problem(s).
 ````
 
-It reports every broken file at once, not just the first. Beyond errors, it warns of what the content still lacks, such as a translation:
+It reports every broken file at once, not just the first. Beyond errors, it warns of what the content still lacks (such as a translation):
 
 ````text
 Warning: _content/en/posts/261220-my-first-post.md: Its translationKey "261220-my-first-post" has no page in de: create the translation with the same translationKey, as in blyss new post --lang de --key 261220-my-first-post "<title>".
@@ -51,13 +51,13 @@ Warning: _content/en/posts/261220-my-first-post.md: Its translationKey "261220-m
 }
 ````
 
-`ok` is `false` as soon as a problem would stop the build; the command then ends with the exit code 1, which stops a script or an automated deployment, too.
+`ok` is `false` as soon as a problem would stop the build. The command then ends with the exit code 1, which also stops a script or an automated deployment.
 
 ## How to
 
 1. Run `npx blyss check`, or `npm run check`, in the folder of your website.
 2. Fix each problem it names, in the file it names.
-3. Read the warnings, such as a missing translation or a stray `#` heading below the title; the last line counts the drafts that are not published yet.
+3. Read the warnings, such as a missing translation or a stray `#` heading below the title. The last line counts the drafts that are not published yet.
 4. Run it again until it reports no problems, then `npm run build`.
 
 ## Learn more

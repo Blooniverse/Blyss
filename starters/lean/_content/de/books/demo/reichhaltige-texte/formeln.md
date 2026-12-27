@@ -5,7 +5,7 @@ order: 5
 translationKey: demo-rich-texts-formulae
 ---
 
-Schreiben Sie Mathematik wie auf Papier, und Ihre Leserinnen und Leser sehen sie gesetzt, scharf in jeder Größe. Blyss wandelt LaTeX beim Erstellen der Website in MathML um, sodass die Seite kein Skript braucht, um eine Formel zu zeigen.
+Schreiben Sie Mathematik wie auf Papier: Ihre Leserinnen und Leser sehen sie gesetzt, scharf in jeder Größe. Blyss wandelt LaTeX beim Erstellen der Website in MathML um. Die Seite braucht daher kein Skript, um eine Formel zu zeigen.
 
 ## So sieht es aus
 
@@ -55,7 +55,7 @@ $$ (gl-integral)
 - Setzen Sie es zwischen doppelte Dollarzeichen auf eigenen Zeilen für eine abgesetzte Formel.
 - Ergänzen Sie hinter dem schließenden `$$` ein Label in Klammern, etwa `(gl-summe)`, um die Formel zu nummerieren.
 - Schreiben Sie Preise wie 5 $ und 10 $ unbesorgt: Sie bleiben Text.
-- Eine Formel, die kein gültiges LaTeX ist, stoppt den Build und wird genannt; so geht keine kaputte Formel online.
+- Eine Formel mit ungültigem LaTeX stoppt den Build und wird genannt; so geht keine kaputte Formel online.
 
 ## Mehr erfahren
 

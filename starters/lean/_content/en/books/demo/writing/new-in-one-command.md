@@ -5,7 +5,7 @@ order: 9
 translationKey: demo-writing-new
 ---
 
-No copying of old files, no forgotten fields: `npx blyss new` creates a page, a post or a doc for you, in the right folder, with the right name and a front matter that Blyss accepts. You only need a title.
+No copying of old files, no forgotten fields: `npx blyss new` creates a page, a post or a doc for you. The file lands in the right folder, with the right name and a front matter that Blyss accepts. You only need a title.
 
 ## See it
 
@@ -32,7 +32,7 @@ A post is named after today's date. A new text is always a [draft](/en/books/dem
 
 ## The code
 
-The command takes the kind of text, `page`, `post` or `doc`, its title and a few options:
+The command takes the kind of text (`page`, `post` or `doc`), its title and a few options:
 
 ````text
 npx blyss new page "Contact"

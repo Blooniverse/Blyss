@@ -24,7 +24,7 @@ Becomes, in the built page:
 <p><img src="/docs/assets/img/demo/reach/anywhere.svg" alt="A folder of files with arrows to three web servers"></p>
 ```
 
-The canonical URLs, the sitemap, the feeds, the structured data and the files of the hosts take the path as well. `blyss serve` serves the website below it too, at `http://localhost:3000/docs/`, so that you see it locally as your visitors will.
+Canonical URLs, sitemap, feeds, structured data and the files of the hosts take the path as well. `blyss serve` serves the website below it too, at `http://localhost:3000/docs/`. So you see it locally just as your visitors will.
 
 ## The code
 
@@ -41,8 +41,8 @@ site: {
 
 1. Set `site.baseUrl` to the full public URL of the website, path included.
 2. Keep writing links and images from the root, as in `/en/posts/` and `/assets/img/logo.svg`.
-3. Build, and upload `public/` to the directory of the path, or to a host whose proxy adds it.
-4. In a template of your own, write `{{basePath}}` before a URL in a script or a `data-` attribute: the build cannot see those.
+3. Build the website. Then upload `public/` to the directory of the path or to a host whose proxy adds the path.
+4. In a template of your own, write `{{basePath}}` before a URL in a script or a `data-` attribute. The build cannot see those URLs.
 
 ## Learn more
 

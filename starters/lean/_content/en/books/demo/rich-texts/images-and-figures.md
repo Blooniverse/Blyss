@@ -5,7 +5,7 @@ order: 6
 translationKey: demo-rich-texts-figures
 ---
 
-A picture says more with a caption. A *figure* gives an image a caption, a size and a place on the page, and Blyss numbers it for you when you give it a label.
+A picture says more with a caption. A *figure* gives an image a caption, a size and a place on the page. Give the figure a label, and Blyss numbers it for you.
 
 ## See it
 
@@ -53,8 +53,8 @@ Two days outdoors: one on the hills, one on the sea.
 
 - Write `{figure}` and the URL of the image after the fence, then its caption as the body.
 - Describe the image for readers who cannot see it with `:alt:`.
-- Set its size with `:width:`, such as `35%` or `300px`, and its place with `:align:` `left`, `center` or `right`.
-- Give it a `:label:` and Blyss numbers it, "Figure 1", "Figure 2" and so on.
+- Set its size with `:width:` (such as `35%` or `300px`) and its place with `:align:` `left`, `center` or `right`.
+- Give it a `:label:` and Blyss numbers it: "Figure 1", "Figure 2" and so on.
 - Leave out the URL and put several images in the body: they stand side by side, each with a letter.
 
 ## Learn more

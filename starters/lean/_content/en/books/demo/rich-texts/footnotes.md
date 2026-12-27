@@ -30,9 +30,9 @@ The first lighthouse of Alexandria stood for more than a millennium[^pharos]. It
 ## How to
 
 - Mark the place with a caret and a name in square brackets, such as `[^pharos]`.
-- Write the footnote on a line of its own anywhere in the file: the same name, a colon, then the text.
+- Write the footnote on a line of its own anywhere in the file. Give it the same name, a colon, then the text.
 - Choose any name without spaces: Blyss numbers the footnotes in the order of their first references.
-- Refer to one footnote as often as you like; each reference links to it, and it links back to each of them.
+- Refer to one footnote as often as you like. Each reference links to it, and it links back to each of them.
 
 ## Learn more
 

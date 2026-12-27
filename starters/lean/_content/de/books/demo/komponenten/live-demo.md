@@ -1,6 +1,6 @@
 ---
 title: Live-Demo
-description: Lassen Sie Besuchende Markdown direkt in der Seite bearbeiten und sofort sehen, was Blyss daraus macht, mit Beispielen Ihrer Wahl.
+description: Lassen Sie Besuchende Markdown mit Beispielen Ihrer Wahl direkt in der Seite bearbeiten und sofort sehen, was Blyss daraus macht.
 order: 9
 translationKey: demo-components-live-demo
 ---
@@ -48,7 +48,7 @@ Wählen Sie ein Beispiel, ändern Sie es und sehen Sie das Ergebnis. **Zurückse
 
 ## Der Code
 
-Der Block enthält eine kurze Notiz, dann ein Beispiel pro `###`-Überschrift, jedes in einem eigenen Codeblock. Weil der Block selbst Codeblöcke enthält, ist sein eigener Zaun länger, mit vier Backticks:
+Der Block enthält eine kurze Notiz, gefolgt von einem Beispiel pro `###`-Überschrift (jedes in einem eigenen Codeblock). Weil der Block selbst Codeblöcke enthält, ist sein eigener Zaun länger und hat vier Backticks:
 
 `````markdown
 ````{componentLiveDemo}
@@ -92,7 +92,7 @@ Wählen Sie ein Beispiel, ändern Sie es und sehen Sie das Ergebnis. **Zurückse
 ## So geht's
 
 - Schreiben Sie einen Block namens `{componentLiveDemo}`, dessen Zaun länger ist als die seiner Beispiele.
-- Beginnen Sie nach Belieben mit einer Notiz, und geben Sie dann jedem Beispiel eine `###`-Überschrift und einen Codeblock mit seinem Markdown.
+- Beginnen Sie nach Belieben mit einer Notiz. Geben Sie dann jedem Beispiel eine `###`-Überschrift und einen Codeblock mit seinem Markdown.
 - Setzen Sie mit `rows` die Höhe des Editors, von 2 bis 40 Zeilen.
 - Die Demo liest, was eine Seite liest: Tabellen, Aufgabenlisten, Code, Formeln, Hinweisboxen, Fußnoten und Mermaid-Diagramme. Andere Komponenten und Front Matter bleiben, wie sie geschrieben sind.
 

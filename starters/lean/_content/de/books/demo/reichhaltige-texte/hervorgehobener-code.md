@@ -5,7 +5,7 @@ order: 4
 translationKey: demo-rich-texts-code
 ---
 
-In Farbe liest sich Code leichter. Nennen Sie die Sprache eines Codeblocks, und Blyss hebt ihn beim Erstellen der Website mit highlight.js hervor: Die Seite braucht dafür kein Skript, und Lesende sehen die Farben sofort.
+In Farbe liest sich Code leichter. Nennen Sie die Sprache eines Codeblocks, und Blyss hebt ihn beim Erstellen der Website mit highlight.js hervor. Die Seite braucht dafür kein Skript, und Lesende sehen die Farben sofort.
 
 ## So sieht es aus
 
@@ -84,8 +84,8 @@ tar -czf "backup-$(date +%F).tar.gz" fotos/
 ## So geht's
 
 - Schreiben Sie die Sprache hinter die drei Backticks, die einen Codeblock öffnen, etwa `python`, `js`, `css`, `bash`, `yaml` oder `sql`.
-- Nutzen Sie jede der vielen Sprachen, die highlight.js kennt; ein Block ohne Sprache oder mit einer, die es nicht kennt, bleibt schlicht.
-- Setzen Sie einen Codeblock in eine Hinweisbox zwischen Doppelpunkten, um ihm einen Titel zu geben, etwa den Namen einer Datei.
+- Nutzen Sie jede der vielen Sprachen, die highlight.js kennt. Ein Block ohne Sprache oder mit einer unbekannten bleibt schlicht.
+- Geben Sie einem Codeblock einen Titel, etwa den Namen einer Datei: Setzen Sie ihn in eine Hinweisbox zwischen Doppelpunkten.
 - Lassen Sie lange Zeilen ruhig stehen: Ein Codeblock lässt sich seitwärts scrollen, auch mit der Tastatur.
 
 ## Mehr erfahren

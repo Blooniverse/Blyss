@@ -1,15 +1,15 @@
 ---
 title: Freundliche Fehlerseiten
-description: Eine hilfreiche Seite in der Sprache der Lesenden für jede Adresse, die ins Leere führt, in Markdown geschrieben wie jede andere Seite.
+description: Eine hilfreiche Seite in der Sprache der Lesenden für jede Adresse, die ins Leere führt, in Markdown wie alle Seiten.
 order: 7
 translationKey: demo-look-not-found
 ---
 
-Eine vertippte Adresse oder ein veralteter Link soll niemanden im Regen stehen lassen. Blyss gibt jeder Sprache ihre eigene Fehlerseite, in Markdown geschrieben wie jede andere, die zurück zu Ihren Inhalten führt.
+Eine vertippte Adresse oder ein veralteter Link soll niemanden im Regen stehen lassen. Blyss gibt jeder Sprache ihre eigene Fehlerseite, die zurück zu Ihren Inhalten führt. Sie ist in Markdown geschrieben wie jede andere.
 
 ## So sieht es aus
 
-Öffnen Sie die [deutsche Fehlerseite](/de/404.html). Auf Ihrer veröffentlichten Website zeigt der Hoster bei jeder Adresse, die es nicht gibt, die Fehlerseite der Standardsprache mit dem Status 404, und die lokale Vorschau von Blyss tut es ebenso.
+Öffnen Sie die [deutsche Fehlerseite](/de/404.html). Auf Ihrer veröffentlichten Website zeigt der Hoster bei jeder nicht vorhandenen Adresse die Fehlerseite der Standardsprache mit dem Status 404. Die lokale Vorschau von Blyss tut es ebenso.
 
 ```{figure} /assets/img/demo/look/not-found.svg
 :alt: Skizze einer Seite mit einem Wegweiser, dessen Pfeile zurück zur Startseite und zu den Beiträgen zeigen
@@ -19,7 +19,7 @@ Eine vertippte Adresse oder ein veralteter Link soll niemanden im Regen stehen l
 Eine Fehlerseite zeigt den Weg zurück.
 ```
 
-Die Seite hat die Kopfleiste, die Fußzeile und das Overlay jeder anderen Seite, sodass Besuchende von dort aus weiterkommen.
+Die Seite hat die Kopfleiste, die Fußzeile und das Overlay jeder anderen Seite. So kommen Besuchende von dort aus weiter.
 
 ## Der Code
 
@@ -42,8 +42,8 @@ Die angeforderte Seite existiert nicht. Vielleicht wurde sie verschoben oder gel
 
 1. Schreiben Sie `pages/404.md` in jeder Sprache, im Ton Ihrer Website.
 2. Verlinken Sie mit Pfaden ab der Wurzel, etwa `/de/`, denn die Seite kann unter jeder Adresse erscheinen.
-3. Den Rest erledigt Blyss: Es veröffentlicht die Seite als `/<Sprache>/404.html`, die der Standardsprache zusätzlich als `/404.html`, lässt sie aus der Sitemap heraus, und die Vorlage des Starters bittet Suchmaschinen, sie nicht zu indexieren.
-4. Nennen Sie Ihren Hoster in `hosting` in `blyss.config.js`, und der Build schreibt die Datei, mit der er die Seite zeigt.
+3. Den Rest erledigt Blyss. Es veröffentlicht die Seite als `/<Sprache>/404.html`, die der Standardsprache zusätzlich als `/404.html`. In der Sitemap fehlt die Seite; die Vorlage des Starters bittet Suchmaschinen, sie nicht zu indexieren.
+4. Nennen Sie Ihren Hoster in `hosting` in `blyss.config.js`. Der Build schreibt dann die Datei, mit der der Hoster die Seite zeigt.
 
 ## Mehr erfahren
 

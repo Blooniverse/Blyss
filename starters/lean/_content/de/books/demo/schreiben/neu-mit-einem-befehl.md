@@ -1,11 +1,11 @@
 ---
 title: Ein neuer Text mit einem Befehl
-description: Ein Befehl legt eine Seite, einen Beitrag oder ein Dokument als Entwurf an, mit einem Front Matter, das nur noch ausgefüllt werden will.
+description: Ein Befehl legt eine Seite, einen Beitrag oder ein Dokument als Entwurf an – mit einem Front Matter, das bereit zum Ausfüllen ist.
 order: 9
 translationKey: demo-writing-new
 ---
 
-Keine alten Dateien kopieren, keine vergessenen Felder: `npx blyss new` legt eine Seite, einen Beitrag oder ein Dokument für Sie an, im richtigen Ordner, mit dem richtigen Namen und einem Front Matter, das Blyss annimmt. Sie brauchen nur einen Titel.
+Keine alten Dateien kopieren, keine vergessenen Felder: `npx blyss new` legt eine Seite, einen Beitrag oder ein Dokument für Sie an. Die Datei landet mit dem richtigen Namen im richtigen Ordner, samt einem Front Matter, das Blyss annimmt. Sie brauchen nur einen Titel.
 
 ## So sieht es aus
 
@@ -28,11 +28,11 @@ draft: true
 ---
 ````
 
-Ein Beitrag trägt das heutige Datum im Namen. Ein neuer Text ist immer ein [Entwurf](/de/books/demo/schreiben/entwuerfe/), und Blyss ersetzt nie eine Datei, die es schon gibt.
+Ein Beitrag trägt das heutige Datum im Namen. Ein neuer Text ist immer ein [Entwurf](/de/books/demo/schreiben/entwuerfe/). Eine Datei, die es schon gibt, ersetzt Blyss nie.
 
 ## Der Code
 
-Der Befehl nimmt die Art des Texts, `page`, `post` oder `doc`, seinen Titel und ein paar Optionen entgegen:
+Der Befehl nimmt die Art des Texts (`page`, `post` oder `doc`), seinen Titel und ein paar Optionen entgegen:
 
 ````text
 npx blyss new page --lang de "Kontakt"
@@ -41,7 +41,7 @@ npx blyss new doc --book handbuch --lang de "Erste Schritte"
 npx blyss new post --lang de --key 261220-my-first-post "Mein erster Beitrag"
 ````
 
-- `--lang` wählt eine andere Sprache als die Standardsprache; auf dieser Website ist das Englisch, darum steht hier überall `--lang de`.
+- `--lang` wählt eine andere Sprache als die Standardsprache. Auf dieser Website ist das Englisch, darum steht hier überall `--lang de`.
 - `--slug` legt den Namen der Datei und das Ende der Adresse fest.
 - `--key` macht den neuen Text zur Übersetzung eines Texts in einer anderen Sprache, über dessen `translationKey`.
 - `--book` legt ein Dokument in einem anderen Buch als dem ersten an; mit `--slug index` beginnt es ein neues Buch.

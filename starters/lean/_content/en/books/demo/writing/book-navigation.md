@@ -1,11 +1,11 @@
 ---
 title: Book navigation
-description: The side navigation, "On this page" and the links to the previous and the next doc, all made from your folders and headings.
+description: The side navigation, "On this page" and the links to the previous and the next doc – all made from your folders and headings.
 order: 5
 translationKey: demo-writing-navigation
 ---
 
-A long book needs good signposts. Blyss sets them up from what you write anyway, your folders and your headings, so your readers always know where they are and where to go next.
+A long book needs good signposts. Blyss sets them up from what you write anyway: your folders and your headings. So your readers always know where they are and where to go next.
 
 ## See it
 
@@ -13,15 +13,15 @@ Look around this doc: everything that helps you find your way here was made by B
 
 ### The side navigation
 
-On a wide screen, the navigation stays beside the text while you scroll; on a narrow one, it sits above it. It lists the start page of the book, then its chapters and docs, and highlights the doc you are reading. However long the book, the navigation keeps that doc in view: it opens where you left it and never makes you scroll back down to find your place.
+On a wide screen, the navigation stays beside the text while you scroll. On a narrow one, it sits above the text. It lists the start page of the book, followed by its chapters and docs. It also highlights the doc you are reading. However long the book, the navigation keeps that doc in view. It opens where you left it and never makes you scroll back down to find your place.
 
 ### On this page
 
-The box at the top of this doc lists its `##` headings, each with its `###` headings, such as this one. Each entry leads straight to its heading.
+The box at the top of this doc lists its `##` headings, each with its `###` headings (such as this one). Each entry leads straight to its heading.
 
 ### Previous and next
 
-At the bottom, two links lead to the previous and the next doc, in the order of the navigation, so a reader can go through the whole book from cover to cover.
+At the bottom, two links lead to the previous and the next doc in the order of the navigation. That way, a reader can go through the whole book from cover to cover.
 
 ## The code
 

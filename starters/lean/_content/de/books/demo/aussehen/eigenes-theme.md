@@ -5,7 +5,7 @@ order: 8
 translationKey: demo-look-own-theme
 ---
 
-Das Lean-Theme ist ein Ausgangspunkt, kein Korsett. Seine Vorlagen, Stylesheets und Komponenten sind Dateien Ihrer Website: Ändern Sie sie, ersetzen Sie sie oder halten Sie mehrere Themes nebeneinander bereit. Ihre Texte bleiben, wie sie sind, und kein Update von Blyss überschreibt Ihre Gestaltung.
+Das Lean-Theme ist ein Ausgangspunkt, kein Korsett. Seine Vorlagen, Stylesheets und Komponenten sind Dateien Ihrer Website. Ändern Sie sie, ersetzen Sie sie oder halten Sie mehrere Themes nebeneinander bereit. Ihre Texte bleiben, wie sie sind, und kein Update von Blyss überschreibt Ihre Gestaltung.
 
 ## So sieht es aus
 
@@ -17,7 +17,7 @@ Das Lean-Theme ist ein Ausgangspunkt, kein Korsett. Seine Vorlagen, Stylesheets 
 Ihr Text, Ihre Vorlage und Ihre Farben ergeben Ihre Seite.
 ```
 
-Jede Seite dieser Website ist schlichtes HTML aus einer Vorlage. Das ist `templates/hero.html` des Starters, die den [Hero](/de/books/demo/aussehen/hero/) und den Inhalt danach einrahmt: Blyss füllt jeden Platzhalter in doppelten geschweiften Klammern.
+Jede Seite dieser Website ist schlichtes HTML aus einer Vorlage. Das ist `templates/hero.html` des Starters, die den [Hero](/de/books/demo/aussehen/hero/) und den Inhalt danach einrahmt. Blyss füllt jeden Platzhalter in doppelten geschweiften Klammern.
 
 ```html
 <aside class="hero" aria-label="{{heroLabel}}">
@@ -33,7 +33,7 @@ Jede Seite dieser Website ist schlichtes HTML aus einer Vorlage. Das ist `templa
 
 ## Der Code
 
-Eine eigene Inhaltsvorlage für die Seiten, `templates/page.html`, mit einer Zeile unter dem Titel:
+Eine eigene Inhaltsvorlage für die Seiten (`templates/page.html`), mit einer Zeile unter dem Titel:
 
 ```html
 <main>

@@ -16,11 +16,11 @@ Warning: _content/en/posts/261220-winter-opening-hours.md: Its translationKey "2
 Blyss checked 98 localized page(s): no problems, 1 warning(s).
 ```
 
-The warning names the file, the language it lacks and the command that creates the translation, already linked by its `translationKey`. Only the title is yours to write. A missing translation never stops the build: the page simply shows only its own language in the language switcher until its translation arrives.
+The warning names the file, the language it lacks and the command that creates the translation. This command already holds the right `translationKey`; only the title is yours to write. A missing translation never stops the build. Until it arrives, the page simply shows only its own language in the language switcher.
 
 ## The code
 
-The check, and the command it suggests, with a German title:
+The check and the command it suggests, with a German title:
 
 ```text
 npx blyss check
@@ -34,7 +34,7 @@ npx blyss new post --lang de --key 261220-winter-opening-hours "Öffnungszeiten 
 1. Run `npx blyss check` in your website.
 2. Copy the command of a warning, and replace `<title>` with the title in the other language.
 3. Write the new page, then remove `draft: true`.
-4. Run the check again until no translation is missing. `npx blyss check --json` gives the same report to a script or an AI agent, with a list of every `translationKey` and the languages it lacks.
+4. Run the check again until no translation is missing. `npx blyss check --json` gives the same report to a script or an AI agent. The report also lists every `translationKey` and the languages it lacks.
 
 ## Learn more
 

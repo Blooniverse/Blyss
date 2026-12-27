@@ -5,7 +5,7 @@ order: 1
 translationKey: demo-writing-pages
 ---
 
-Some texts are meant to stay: who you are, how to reach you, how you handle data. In Blyss, each of them is a *page*, one Markdown file with a few lines on top, and it gets a short, readable address of its own.
+Some texts are meant to stay: who you are, how to reach you, how you handle data. In Blyss, each of them is a *page*: one Markdown file with a few lines on top. It gets a short, readable address of its own.
 
 ## See it
 

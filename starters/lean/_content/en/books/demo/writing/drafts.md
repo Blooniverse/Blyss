@@ -5,7 +5,7 @@ order: 7
 translationKey: demo-writing-drafts
 ---
 
-Good texts take time. Mark one as a *draft*, and you can work on it for days and look at it in your preview, while the published website carries on as if it did not exist.
+Good texts take time. Mark one as a *draft*, and you can work on it for days and look at it in your preview. Meanwhile, the published website carries on as if the draft did not exist.
 
 ## See it
 
@@ -15,13 +15,13 @@ A draft never reaches the live website, so this doc can only show you what Blyss
 Rebuilt: Blyss built 63 localized page(s), including 1 draft(s).
 ````
 
-`npm run build`, which makes the website that you publish, leaves it out and says so:
+`npm run build` makes the website that you publish. It leaves the draft out and says so:
 
 ````text
 Left out the draft _content/en/posts/261220-my-next-post.md
 ````
 
-Until then, the draft has no page, appears in no list, on no tag page, in no navigation and in no sitemap.
+Until then, the draft has no page. It appears in no list, navigation or sitemap, nor on any tag page.
 
 ## The code
 

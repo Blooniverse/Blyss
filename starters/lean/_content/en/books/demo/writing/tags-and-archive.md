@@ -5,7 +5,7 @@ order: 3
 translationKey: demo-writing-tags
 ---
 
-Readers who like one of your posts want more of the same. Blyss gives them an archive of all your posts and a page for each tag, built from the tags you write in the front matter, with nothing to maintain by hand.
+Readers who like one of your posts want more of the same. Blyss gives them an archive of all your posts and a page for each tag. The tag pages come from the tags you write in the front matter, with nothing to maintain by hand.
 
 ## See it
 
@@ -15,7 +15,7 @@ Open the lists of this website:
 - [Tags](/en/tags/): a *tag cloud*, in which a tag looks the larger the more posts it has.
 - [Tag: Blyss](/en/tags/blyss/): every post tagged "Blyss".
 
-Each list shows its posts as cards, with the title, the date, the description, the tags and a "Read more" link. Beside them, an index folds all posts by year. As your readers scroll down, the next cards join by themselves, and a click on "Older posts" brings more after that:
+Each list shows its posts as cards. Each card has the title, the date, the description, the tags and a "Read more" link. Beside the cards, an index folds all posts by year. As your readers scroll down, the next cards join by themselves. A click on "Older posts" brings more after that:
 
 ```{image} /assets/img/demo/writing/post-stream.svg
 :alt: Cards of posts in a column, with more cards joining from below
@@ -23,7 +23,7 @@ Each list shows its posts as cards, with the title, the date, the description, t
 :align: center
 ```
 
-Without Javascript, the same lists work as plain pages, `/en/posts/page/2/` and so on.
+Without Javascript, the same lists work as plain pages (`/en/posts/page/2/` and so on).
 
 ## The code
 

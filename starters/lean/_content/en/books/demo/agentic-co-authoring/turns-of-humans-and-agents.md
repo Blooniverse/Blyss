@@ -5,7 +5,7 @@ order: 1
 translationKey: demo-agentic-turns
 ---
 
-When a human and an AI agent write together, readers deserve to know who said what. Blyss gives each *turn* a block of its own that names its author, tells a human from an agent and dates it, so the conversation stays honest and easy to follow.
+When a human and an AI agent write together, readers deserve to know who said what. Blyss gives each *turn* a block of its own. The block names the author, tells a human from an agent and dates the turn. That keeps the conversation honest and easy to follow.
 
 ## See it
 
@@ -21,7 +21,13 @@ Which three tips should our post on saving energy at home start with?
 :by: agent
 :author: Claude
 :date: 2026-12-04T10:15:00+01:00
-For [your question](#question), I'd start with the ones that cost nothing: lower the heating by one degree, air rooms briefly and fully, and switch devices off rather than to standby. I'm not sure about local subsidies, so I left them out.
+For [your question](#question), I'd start with the ones that cost nothing:
+
+- Lower the heating by one degree.
+- Air rooms briefly and fully.
+- Switch devices off rather than to standby.
+
+I'm not sure about local subsidies, so I left them out.
 :::
 
 :::{contribution}
@@ -40,7 +46,7 @@ The page also tells search engines who contributed, in its structured data, JSON
 ]
 ```
 
-A human is a `Person`, an agent is a `SoftwareApplication`, and a human turn without an author, such as the last one, belongs to the publisher of the website.
+A human is a `Person`, an agent is a `SoftwareApplication`. A human turn without an author (such as the last one) belongs to the publisher of the website.
 
 ## The code
 

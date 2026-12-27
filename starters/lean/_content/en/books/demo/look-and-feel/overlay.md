@@ -1,18 +1,18 @@
 ---
 title: The overlay
-description: A bar at the bottom of the window whose button opens a panel of components and cards, on the kinds of pages you choose.
+description: On the kinds of pages you choose, a bar at the bottom of the window opens a panel of components and cards.
 order: 5
 translationKey: demo-look-overlay
 ---
 
-The *overlay* keeps something useful one click away on every page, without taking room from your text: a bar waits at the bottom of the window, and its button opens a panel with the components and cards you choose.
+The *overlay* keeps something useful one click away on every page, without taking room from your text. A bar waits at the bottom of the window. Its button opens a panel with the components and cards you choose.
 
 ## See it
 
-Try it now: the button **Overlay** sits at the bottom right of this window. Click it, and a panel opens with the media player "Blyss in under a minute", a slider and the cards "Good to know". Close it with its button **Close**, with Escape or with a click outside.
+Try it now: the button **Overlay** sits at the bottom right of this window. Click it, and a panel opens. It shows the media player "Blyss in under a minute", a slider and the cards "Good to know". Close the panel with its button **Close**, with Escape or with a click outside.
 
 ```{figure} /assets/img/demo/look/overlay.svg
-:alt: Two sketches of a page: on the left the closed overlay, a bar with a button at the bottom of the window; on the right the opened panel with a component and three cards
+:alt: Two sketches of a page. On the left, the overlay is closed: a bar with a button at the bottom of the window. On the right, the panel with a component and three cards is open.
 :width: 80%
 :align: center
 

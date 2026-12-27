@@ -5,7 +5,7 @@ order: 6
 translationKey: demo-rich-texts-figures
 ---
 
-Mit einer Bildunterschrift sagt ein Bild mehr. Eine *Abbildung* gibt einem Bild eine Bildunterschrift, eine Größe und einen Platz auf der Seite, und mit einem Label nummeriert Blyss sie für Sie.
+Mit einer Bildunterschrift sagt ein Bild mehr. Eine *Abbildung* gibt einem Bild eine Bildunterschrift, eine Größe und einen Platz auf der Seite. Mit einem Label nummeriert Blyss sie für Sie.
 
 ## So sieht es aus
 
@@ -53,7 +53,7 @@ Zwei Tage draußen: einer in den Hügeln, einer auf dem Meer.
 
 - Schreiben Sie `{figure}` und die URL des Bildes hinter die Begrenzung, darunter die Bildunterschrift als Inhalt.
 - Beschreiben Sie das Bild mit `:alt:` für alle, die es nicht sehen können.
-- Legen Sie mit `:width:` die Größe fest, etwa `35%` oder `300px`, und mit `:align:` den Platz: `left`, `center` oder `right`.
+- Legen Sie mit `:width:` die Größe fest (etwa `35%` oder `300px`) und mit `:align:` den Platz: `left`, `center` oder `right`.
 - Geben Sie der Abbildung ein `:label:`, und Blyss nummeriert sie: "Abbildung 1", "Abbildung 2" und so weiter.
 - Lassen Sie die URL weg und setzen Sie mehrere Bilder in den Inhalt: Sie stehen nebeneinander, jedes mit einem Buchstaben.
 

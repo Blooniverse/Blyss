@@ -5,7 +5,7 @@ order: 4
 translationKey: demo-agentic
 ---
 
-Schreiben Sie einen Text gemeinsam mit einem KI-Agenten, und jede Stimme bleibt erkennbar: Jeder *Wechsel* nennt, wer ihn verfasst hat, ob Mensch oder Agent, und trägt sein Datum. So ist ein Beitrag über ein Repair-Café entstanden, Wechsel für Wechsel.
+Schreiben Sie einen Text gemeinsam mit einem KI-Agenten, und jede Stimme bleibt erkennbar. Jeder *Wechsel* nennt, wer ihn verfasst hat (Mensch oder Agent), und trägt sein Datum. So ist ein Beitrag über ein Repair-Café entstanden, Wechsel für Wechsel.
 
 :::{contribution}
 :by: human
@@ -21,7 +21,7 @@ Lass uns die Nachbarschaft zum Repair-Café am 12. Dezember einladen. Herzlich u
 :date: 2026-12-02
 Hier ein erster Entwurf:
 
-> Bringen Sie Ihren wackligen Stuhl, Ihre zerrissene Jacke oder Ihr verstummtes Radio mit: Am Samstag, dem 12. Dezember, reparieren unsere Ehrenamtlichen sie gemeinsam mit Ihnen, bei Kaffee und Kuchen. Kinder sind willkommen und dürfen selbst zum Schraubenzieher greifen.
+> Bringen Sie Ihren wackligen Stuhl, Ihre zerrissene Jacke oder Ihr verstummtes Radio mit. Am Samstag, dem 12. Dezember, reparieren unsere Ehrenamtlichen sie gemeinsam mit Ihnen bei Kaffee und Kuchen. Kinder sind willkommen und dürfen selbst zum Schraubenzieher greifen.
 
 Ob das Café auch Elektrogeräte annimmt, weiß ich nicht sicher; ich habe sie weggelassen, bis du es bestätigst.
 :::
@@ -47,4 +47,4 @@ Jeder Wechsel bleibt so auf der Seite, wie er geschrieben wurde: Kein Wechsel sc
 1. [Wechsel von Mensch und Agent](/de/books/demo/agentisches-co-authoring/wechsel-von-mensch-und-agent/): ein Block pro Wechsel, mit Namen, Datum und einem Label, um darauf zu antworten.
 2. [Der Ablauf in Wechseln](/de/books/demo/agentisches-co-authoring/der-ablauf-in-wechseln/): vom Briefing bis zum veröffentlichten Beitrag, mit Prüfung und Vorschau unterwegs.
 3. [Werkzeugkiste zum Verfassen](/de/books/demo/agentisches-co-authoring/werkzeugkiste-zum-verfassen/): Anweisungen, Styleguide, Glossar und Briefings, die einen Agenten auf Kurs halten.
-4. [Bei jedem Pull Request geprüft](/de/books/demo/agentisches-co-authoring/bei-jedem-pull-request-geprueft/): ein Workflow, der einen fehlerhaften Wechsel abfängt, bevor er Ihre Website erreicht.
+4. [Bei jedem Pull Request geprüft](/de/books/demo/agentisches-co-authoring/bei-jedem-pull-request-geprueft/): Ein Workflow fängt einen fehlerhaften Wechsel ab, bevor er Ihre Website erreicht.

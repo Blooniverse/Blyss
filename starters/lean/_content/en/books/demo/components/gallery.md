@@ -5,11 +5,11 @@ order: 4
 translationKey: demo-components-gallery
 ---
 
-Tell a story in pictures: the gallery lines up your images, brings one to the centre at a time with its caption, and enlarges it with a click or a touch. You write a plain list of images, and Blyss does the rest.
+Tell a story in pictures: the gallery lines up your images and brings one at a time to the centre. There the image shows its caption, and a click or a touch enlarges it. You write a plain list of images, and Blyss does the rest.
 
 ## See it
 
-A day at the lake, from dawn to night. Use the arrows or the arrow keys to move along, and click or touch the image in the centre to see it larger: the arrow keys move along there too.
+A day at the lake, from dawn to night. Use the arrows or the arrow keys to move along. Click or touch the image in the centre to see it larger. The arrow keys move along there too.
 
 ```{componentGallery}
 ---
@@ -74,8 +74,8 @@ animationSpeedScrolling: 800ms
 ## How to
 
 - Put your images in `static/`, for instance in `static/assets/img/`, and link them from `/assets/img/…`.
-- Write one list item per image: the image with its alt text, then its caption, which may hold Markdown such as *emphasis*.
-- Set `title` and any setting of the gallery in the block, such as `heightOverall` for the height of the strip or `heightExpanded` for the enlarged image.
+- Write one list item per image: the image with its alt text, then its caption. The caption may hold Markdown such as *emphasis*.
+- Set `title` and any setting of the gallery in the block. For instance, `heightOverall` is the height of the strip and `heightExpanded` that of the enlarged image.
 - Leave a setting out, and the gallery keeps the one of `components.componentGallery` in `blyss.config.js`.
 
 ## Learn more

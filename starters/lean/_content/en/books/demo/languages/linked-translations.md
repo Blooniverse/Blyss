@@ -5,15 +5,15 @@ order: 2
 translationKey: demo-languages-linked
 ---
 
-Readers who arrive in the wrong language reach the right one in a single click, on the very page they were reading. Search engines learn about every version too, so each language finds its own audience.
+Readers who arrive in the wrong language reach the right one in a single click. They stay on the very page they were reading. Search engines learn about every version too, so each language finds its own audience.
 
 ## See it
 
-In the language switcher of the top bar, choose Deutsch: you land on the German version of this very doc, not on the German home page. Both versions share one key, and Blyss does the rest.
+In the language switcher of the top bar, choose Deutsch. You land on the German version of this very doc, not on the German home page. Both versions share one key, and Blyss does the rest.
 
 ![Two versions of one page, side by side, with arrows that lead from each to the other](/assets/img/demo/languages/linked-pages.svg)
 
-For search engines, Blyss names each version in the head of the page as an `hreflang` alternate, and in `sitemap.xml` as well. The version in the default language also stands in for every other language, as `x-default`:
+Blyss names each version as an `hreflang` alternate for search engines, both in the head of the page and in `sitemap.xml`. The version in the default language also stands in for every other language, as `x-default`:
 
 ```html
 <link rel="alternate" hreflang="en" href="https://example.com/en/books/demo/languages/linked-translations/">

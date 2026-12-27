@@ -5,7 +5,7 @@ order: 1
 translationKey: demo-components-media-player
 ---
 
-Erzählen Sie eine Geschichte mit jeder Art von Medien: Der Medienplayer spielt Videos und Klänge ab und zeigt Bilder und Texte, jeweils eine Weile, in einer Wiedergabeliste. Standardmäßig gehen seine Bedienelemente weiter als die des Videoplayers: Zufallswiedergabe, Wiederholung, Tempo, Untertitel, Bild im Bild, Vollbild und Tasten.
+Erzählen Sie eine Geschichte mit Medien jeder Art: Der Medienplayer spielt Videos und Klänge ab und zeigt Bilder und Texte. Alle stehen in einer Wiedergabeliste, die jedes Bild und jeden Text eine Weile zeigt. Zu den Bedienelementen des Players gehören standardmäßig Zufallswiedergabe, Wiederholung, Tempo, Untertitel, Bild im Bild, Vollbild und Tasten. Damit gehen sie weiter als die des Videoplayers.
 
 ## So sieht es aus
 
@@ -22,7 +22,7 @@ imageDuration: 4s
 - [Abenddämmerung](/assets/media/demo/dusk.mp4) ![Der See in der Abenddämmerung unter einem violetten Himmel](/assets/img/demo/components/dusk.svg) Violettes Licht über dunklem Wasser
 ```
 
-Klicken Sie in den Player und nutzen Sie seine Tasten: Die Leertaste startet und pausiert, die Pfeiltasten spulen und ändern die Lautstärke, F schaltet das Vollbild, C die Untertitel von Deutsch auf Englisch und aus, N und P springen zum nächsten und zum vorigen Element.
+Klicken Sie in den Player und nutzen Sie seine Tasten. Die Leertaste startet und pausiert; die Pfeiltasten spulen und ändern die Lautstärke. F schaltet das Vollbild, C die Untertitel von Deutsch auf Englisch und aus. N und P springen zum nächsten und zum vorigen Element.
 
 ## Der Code
 
@@ -43,12 +43,12 @@ imageDuration: 4s
 
 ## So geht's
 
-- Schreiben Sie einen Listenpunkt pro Element: einen Link auf ein Video, einen Klang, einen Stream oder ein Video auf Youtube oder Vimeo; ein Bild; oder einen Text.
-- Verlinken Sie pro Sprache eine Webvtt-Datei als Untertitel, deren Name auf ihre Sprache endet, etwa `dawn.de.vtt`.
-- Setzen Sie mit `imageDuration` und `textDuration` die Zeit, die ein Bild und ein Text zu sehen sind, etwa `4s`.
+- Schreiben Sie einen Listenpunkt pro Element: einen Link, ein Bild oder einen Text. Ein Link führt zu einem Video, einem Klang, einem Stream oder einem Video auf Youtube oder Vimeo.
+- Verlinken Sie pro Sprache eine Webvtt-Datei als Untertitel. Der Name jeder Datei endet auf ihre Sprache, etwa `dawn.de.vtt`.
+- Setzen Sie mit `imageDuration` und `textDuration` die Anzeigedauer von Bildern und Texten, etwa `4s`.
 - Setzen Sie `shuffle: true` für eine zufällige Reihenfolge und `repeat` für den Anfang; Besuchende ändern beides mit den Schaltflächen.
-- Setzen Sie `textStyle: statement`, um die Texte als Aussagen zu zeigen: zentriert, in Buchstaben, die mit dem Bildschirm wachsen, auf dem Farbverlauf des Themes.
-- Setzen Sie `controls: simple` für die Bedienelemente, die der Videoplayer standardmäßig zeigt, und `showPlaylist: false`, um die Wiedergabeliste anfangs hinter ihrer Schaltfläche zu verbergen.
+- Setzen Sie `textStyle: statement`, um die Texte als Aussagen zu zeigen. Zentriert stehen sie dann auf dem Farbverlauf des Themes, in Buchstaben, die mit dem Bildschirm wachsen.
+- Setzen Sie `controls: simple` für die Bedienelemente, die der Videoplayer standardmäßig zeigt. Mit `showPlaylist: false` ist die Wiedergabeliste anfangs hinter ihrer Schaltfläche verborgen.
 
 ## Mehr erfahren
 

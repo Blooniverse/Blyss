@@ -1,6 +1,6 @@
 ---
 title: Widgets
-description: Put a small interactive program of your own on a page, such as a recipe that scales with your guests, with the directive {anywidget} of Myst.
+description: Put a small interactive program on a page with Myst's directive {anywidget}, such as a recipe that scales with your guests.
 order: 11
 translationKey: demo-components-widgets
 ---
@@ -29,7 +29,7 @@ How many guests are coming? Change the number, and the amounts follow:
 
 ## The code
 
-The first line names the file of the widget, `:css:` its stylesheet, and the text holds its data in JSON:
+The first line names the file of the widget and `:css:` its stylesheet; the text holds its data in JSON:
 
 ````markdown
 ```{anywidget} /widgets/recipe.mjs
@@ -54,8 +54,8 @@ The same widget serves every recipe and every language, since all its words are 
 ## How to
 
 1. Put the files of the widget into `widgets/`, such as the starter's `recipe.mjs` and `recipe.css`.
-2. Name the file after `{anywidget}`, and its stylesheet, if it has one, in `:css:`.
-3. Write the data that the widget asks for below an empty line, in JSON: names and texts in double quotes, no comma after the last entry.
+2. Name the file after `{anywidget}` and its stylesheet (if it has one) in `:css:`.
+3. Write the data that the widget asks for below an empty line, in JSON. Put names and texts in double quotes, and no comma after the last entry.
 4. Run `npx blyss check`: it tells if a file is missing or the data is not valid JSON.
 
 The widget loads when it comes near the window. Without Javascript, a short text takes its place.

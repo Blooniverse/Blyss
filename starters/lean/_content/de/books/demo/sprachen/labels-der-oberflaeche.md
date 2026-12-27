@@ -9,10 +9,10 @@ Eine Seite ist mehr als ihr Text: Es gibt Schaltflächen, Überschriften von Lis
 
 ## So sieht es aus
 
-Die Hinweisbox unten trägt einen Titel, den niemand in dieses Dokument geschrieben hat: Blyss nimmt ihn aus den Labels der Sprache, "Anmerkung" auf Deutsch und "Note" auf Englisch.
+Die Hinweisbox unten trägt einen Titel, den niemand in dieses Dokument geschrieben hat. Blyss nimmt ihn aus den Labels der Sprache: "Anmerkung" auf Deutsch und "Note" auf Englisch.
 
 ```{note}
-Sehen Sie sich in diesem Dokument um: Die Schaltfläche "Markdown kopieren" unter seinem Titel, die Überschrift "Auf dieser Seite" seines Inhaltsverzeichnisses und das Wort "Zurück" im Link zum Dokument davor, an seinem Ende, stammen alle aus den Labels. Wechseln Sie zu English, und dort steht "Copy Markdown", "On this page" und "Previous".
+Sehen Sie sich in diesem Dokument um. Unter seinem Titel steht die Schaltfläche "Markdown kopieren", über seinem Inhaltsverzeichnis "Auf dieser Seite". An seinem Ende steht "Zurück" im Link zum Dokument davor. All das stammt aus den Labels. Wechseln Sie zu English, und dort steht "Copy Markdown", "On this page" und "Previous".
 ```
 
 ## Der Code
@@ -21,7 +21,7 @@ Die Hinweisbox im Markdown dieses Dokuments, gekürzt:
 
 ````markdown
 ```{note}
-Sehen Sie sich in diesem Dokument um: Die Schaltfläche "Markdown kopieren" unter seinem Titel, …
+Sehen Sie sich in diesem Dokument um. Unter seinem Titel steht die Schaltfläche "Markdown kopieren", …
 ```
 ````
 
@@ -51,9 +51,9 @@ de: {
 ## So geht's
 
 - Suchen Sie das Label in `site.languages` von `blyss.config.js`, etwa `previous`, und ändern Sie seinen Text in jeder Sprache.
-- Geben Sie jeder Sprache dieselben Labels: Fehlt einer Sprache ein Label, stoppt der Build mit einer Meldung, die es nennt.
-- Ergänzen Sie eigene Labels, wie `github` im Starter, und nutzen Sie sie als Text eines Links in der Hauptnavigation.
-- Fehlt ein Label, das Blyss erzeugt, etwa `note`, in allen Sprachen, erscheint es auf Englisch.
+- Geben Sie jeder Sprache dieselben Labels. Fehlt einer Sprache ein Label, stoppt der Build und nennt es in seiner Meldung.
+- Ergänzen Sie eigene Labels, wie `github` im Starter. Nutzen Sie sie als Text eines Links in der Hauptnavigation.
+- Ein Label, das Blyss erzeugt (etwa `note`), erscheint auf Englisch, wenn Sie es in allen Sprachen weglassen.
 
 ## Mehr erfahren
 

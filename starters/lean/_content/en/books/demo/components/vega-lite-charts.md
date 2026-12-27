@@ -5,7 +5,7 @@ order: 8
 translationKey: demo-components-vega-lite
 ---
 
-Let your figures speak: describe a chart in a few lines, and Vega-Lite draws it, with axes, colours and a tooltip for every bar. The data can stand right in the page.
+Let your figures speak: describe a chart in a few lines, and Vega-Lite draws it. The chart gets axes, colours and a tooltip for every bar. The data can stand right in the page.
 
 ## See it
 
@@ -79,7 +79,7 @@ title: Hours of sunshine at the lake
 
 ## How to
 
-- Write the chart's specification in JSON, in a fenced code block in the language `vega-lite`; the build stops with a message if the JSON is invalid.
+- Write the chart's specification in JSON, in a fenced code block in the language `vega-lite`. The build stops with a message if the JSON is invalid.
 - `"width": "container"` makes the chart as wide as the text.
 - Put the figures in `"data": { "values": [...] }`, or link a file with `"data": { "url": "..." }`.
 - Name the block `{componentVegaLite}` to give the chart a `title` below it, as above.

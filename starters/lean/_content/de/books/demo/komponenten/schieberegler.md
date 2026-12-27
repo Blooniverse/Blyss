@@ -1,11 +1,11 @@
 ---
 title: Schieberegler
-description: Lassen Sie Besuchende durch einen Wertebereich gleiten, mit Schritten, die Sie benennen, etwa den Phasen eines Projekts.
+description: Lassen Sie Besuchende durch einen Wertebereich mit selbst benannten Schritten gleiten, etwa den Phasen eines Projekts.
 order: 5
 translationKey: demo-components-slider
 ---
 
-Machen Sie einen Ablauf greifbar: Der Schieberegler reicht von einem Anfang bis zu einem Ende und markiert die Schritte dazwischen, jeden mit einem Namen Ihrer Wahl. Er passt zu den Phasen eines Projekts, den Stufen eines Kurses oder den Etappen eines Plans.
+Machen Sie einen Ablauf greifbar: Der Schieberegler reicht von einem Anfang bis zu einem Ende. Er markiert die Schritte dazwischen, jeden mit einem Namen Ihrer Wahl. Gut passt er zu den Phasen eines Projekts, den Stufen eines Kurses oder den Etappen eines Plans.
 
 ## So sieht es aus
 

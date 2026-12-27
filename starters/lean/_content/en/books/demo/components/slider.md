@@ -1,11 +1,11 @@
 ---
 title: Slider
-description: Let visitors slide through a range of values, with steps that you name, such as the stages of a project.
+description: Let visitors slide through a range of values with steps that you name, such as the stages of a project.
 order: 5
 translationKey: demo-components-slider
 ---
 
-Turn a sequence into something visitors can touch: the slider runs from a start to an end and marks the steps on the way, each with a name of yours. It suits the stages of a project, the levels of a course or the phases of a plan.
+Turn a sequence into something visitors can touch: the slider runs from a start to an end. It marks the steps on the way, each with a name of yours. The slider suits the stages of a project, the levels of a course or the phases of a plan.
 
 ## See it
 

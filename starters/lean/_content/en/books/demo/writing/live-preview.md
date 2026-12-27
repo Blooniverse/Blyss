@@ -5,7 +5,7 @@ order: 8
 translationKey: demo-writing-live-preview
 ---
 
-Writing is easier when you see the result. With the live preview, your website runs on your own computer, and each time you save a file, Blyss rebuilds it and your browser reloads the page by itself.
+Writing is easier when you see the result. With the live preview, your website runs on your own computer. Each time you save a file, Blyss rebuilds the website and your browser reloads the page by itself.
 
 ## See it
 
@@ -29,7 +29,7 @@ Then save a change, and the terminal confirms it while the browser shows it:
 Rebuilt: Blyss built 63 localized page(s), including 1 draft(s).
 ````
 
-If something is wrong, such as a date that is not one, the page in your browser shows the message of Blyss instead, until your next save fixes it.
+Is something wrong, such as a date that is not one? Then the page in your browser shows the message of Blyss instead, until your next save fixes it.
 
 ## The code
 

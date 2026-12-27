@@ -5,19 +5,19 @@ order: 8
 translationKey: demo-look-own-theme
 ---
 
-The lean theme is a starting point, not a cage. Its templates, styles and components are files of your website: change them, replace them or keep several themes side by side. Your texts stay as they are, and no update of Blyss overwrites your design.
+The lean theme is a starting point, not a cage. Its templates, styles and components are files of your website. Change them, replace them or keep several themes side by side. Your texts stay as they are, and no update of Blyss overwrites your design.
 
 ## See it
 
 ```{figure} /assets/img/demo/look/own-theme.svg
-:alt: A sketch: a text and a template with placeholders, with a palette of colours, together make a page in a look of its own
+:alt: A sketch of a text, a template with placeholders and a palette of colours. Together, they make a page in a look of its own.
 :width: 80%
 :align: center
 
 Your text, your template and your colours make your page.
 ```
 
-Every page of this website is plain HTML from a template. This is the starter's `templates/hero.html`, which frames the [hero](/en/books/demo/look-and-feel/hero/) and the content after it: Blyss fills each placeholder in double braces.
+Every page of this website is plain HTML from a template. This is the starter's `templates/hero.html`, which frames the [hero](/en/books/demo/look-and-feel/hero/) and the content after it. Blyss fills each placeholder in double braces.
 
 ```html
 <aside class="hero" aria-label="{{heroLabel}}">
@@ -33,7 +33,7 @@ Every page of this website is plain HTML from a template. This is the starter's 
 
 ## The code
 
-A content template of your own for the pages, `templates/page.html`, with a line below the title:
+A content template of your own for the pages (`templates/page.html`), with a line below the title:
 
 ```html
 <main>

@@ -1,6 +1,6 @@
 ---
 title: Widgets
-description: Ein kleines interaktives Programm auf einer Seite, etwa ein Rezept, das mit der Zahl Ihrer Gäste wächst, mit der Direktive {anywidget} von Myst.
+description: Ein kleines interaktives Programm auf einer Seite mit der Direktive {anywidget} von Myst, etwa ein Rezept, das mit Ihrer Gästezahl wächst.
 order: 11
 translationKey: demo-components-widgets
 ---
@@ -29,7 +29,7 @@ Wie viele Gäste kommen? Ändern Sie die Zahl, und die Mengen folgen:
 
 ## Der Code
 
-Die erste Zeile nennt die Datei des Widgets, `:css:` sein Stylesheet, und der Text enthält seine Daten in JSON:
+Die erste Zeile nennt die Datei des Widgets und `:css:` sein Stylesheet; der Text enthält seine Daten in JSON:
 
 ````markdown
 ```{anywidget} /widgets/recipe.mjs
@@ -54,8 +54,8 @@ Dasselbe Widget dient jedem Rezept und jeder Sprache, denn alle seine Wörter st
 ## So geht's
 
 1. Legen Sie die Dateien des Widgets in `widgets/` ab, wie `recipe.mjs` und `recipe.css` des Starters.
-2. Nennen Sie die Datei hinter `{anywidget}` und ihr Stylesheet, falls sie eines hat, in `:css:`.
-3. Schreiben Sie die Daten, die das Widget erwartet, unter eine Leerzeile, in JSON: Namen und Texte in doppelten Anführungszeichen, kein Komma nach dem letzten Eintrag.
+2. Nennen Sie die Datei hinter `{anywidget}` und ihr Stylesheet (falls sie eines hat) in `:css:`.
+3. Schreiben Sie unter eine Leerzeile in JSON die Daten, die das Widget erwartet. Namen und Texte stehen in doppelten Anführungszeichen, und nach dem letzten Eintrag steht kein Komma.
 4. Führen Sie `npx blyss check` aus: Es meldet, wenn eine Datei fehlt oder die Daten kein gültiges JSON sind.
 
 Das Widget lädt, wenn es in die Nähe des Fensters kommt. Ohne Javascript steht ein kurzer Text an seiner Stelle.

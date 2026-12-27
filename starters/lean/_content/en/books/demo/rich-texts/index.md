@@ -1,11 +1,11 @@
 ---
 title: Rich texts
-description: Task lists, callouts, highlighted code, formulae, figures, footnotes and references, all written in plain Markdown.
+description: Task lists, callouts, highlighted code, formulae, figures, footnotes and references – all written in plain Markdown.
 order: 2
 translationKey: demo-rich-texts
 ---
 
-Blyss adds to Markdown what a text needs to inform and persuade: boxes that stand out, numbered figures, real formulae and more. You keep writing plain text files; Blyss turns them into a polished page. Markdown itself is the subject of the Documentation's [Markdown and more](/en/books/blyss/markdown-and-more/); this chapter shows what Blyss adds to it.
+Blyss adds to Markdown what a text needs to inform and persuade. That means boxes that stand out, numbered figures, real formulae and more. You keep writing plain text files; Blyss turns them into a polished page. Markdown itself is the subject of the Documentation's [Markdown and more](/en/books/blyss/markdown-and-more/); this chapter shows what Blyss adds to it.
 
 ```{tip} Every doc of this chapter is its own demo
 Each doc shows the feature live first, then the Markdown behind it, ready to copy.

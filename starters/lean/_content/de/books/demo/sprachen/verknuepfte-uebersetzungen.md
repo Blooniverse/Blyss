@@ -5,11 +5,11 @@ order: 2
 translationKey: demo-languages-linked
 ---
 
-Wer in der falschen Sprache ankommt, wechselt mit einem Klick zur richtigen, und zwar auf genau der Seite, die er oder sie gerade liest. Auch Suchmaschinen erfahren von jeder Fassung, sodass jede Sprache ihr eigenes Publikum findet.
+Wer in der falschen Sprache ankommt, wechselt mit einem Klick zur richtigen. Der Klick führt zu genau der Seite, die man gerade liest. Auch Suchmaschinen erfahren von jeder Fassung, sodass jede Sprache ihr eigenes Publikum findet.
 
 ## So sieht es aus
 
-Wählen Sie im Sprachwechsler der oberen Leiste English: Sie landen auf der englischen Fassung genau dieses Dokuments, nicht auf der englischen Startseite. Beide Fassungen teilen einen Schlüssel, den Rest erledigt Blyss.
+Wählen Sie im Sprachwechsler der oberen Leiste English. Sie landen dann auf der englischen Fassung genau dieses Dokuments, nicht auf der englischen Startseite. Beide Fassungen teilen einen Schlüssel, den Rest erledigt Blyss.
 
 ![Zwei Fassungen einer Seite nebeneinander, mit Pfeilen, die von jeder zur anderen führen](/assets/img/demo/languages/linked-pages.svg)
 

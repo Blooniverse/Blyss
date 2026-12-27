@@ -5,11 +5,11 @@ order: 4
 translationKey: demo-agentic-check
 ---
 
-Ein Wechsel, der Ihre Website brechen würde, geht nie unbemerkt online. Jede neue Blyss-Website bringt eine Prüfung mit, die bei jedem Pull Request läuft, und einen Bericht, den ein KI-Agent selbst lesen und umsetzen kann.
+Ein Wechsel geht nie unbemerkt online, wenn er Ihre Website brechen würde. Jede neue Blyss-Website bringt eine Prüfung mit, die bei jedem Pull Request läuft. Den Bericht der Prüfung kann ein KI-Agent selbst lesen und umsetzen.
 
 ## So sieht es aus
 
-Angenommen, ein Agent vertippt sich in seinem Wechsel bei der Angabe, wer ihn geschrieben hat: `:by: robot`. Dann meldet `npx blyss check --json` das Problem mit seiner Datei, und der Pull Request zeigt eine fehlgeschlagene Prüfung:
+Angenommen, ein Agent gibt in seinem Wechsel die Urheberschaft falsch an: `:by: robot`. Dann meldet `npx blyss check --json` das Problem mit seiner Datei, und der Pull Request zeigt eine fehlgeschlagene Prüfung:
 
 ```json
 {
@@ -27,7 +27,7 @@ Angenommen, ein Agent vertippt sich in seinem Wechsel bei der Angabe, wer ihn ge
 }
 ```
 
-Der Agent korrigiert seinen Wechsel, prüft erneut und ist fertig, sobald die Prüfung `"ok": true` meldet.
+Der Agent korrigiert seinen Wechsel und prüft erneut. Er ist fertig, sobald die Prüfung `"ok": true` meldet.
 
 ## Der Code
 
@@ -57,8 +57,8 @@ jobs:
 
 - Legen Sie Ihre Website in einem Github-Repository ab: Der Workflow läuft bei jedem Pull Request und jedem Push auf `main`.
 - Lassen Sie den Agenten nach jeder Änderung `npx blyss check --json` ausführen und jeden Eintrag in `errors` beheben.
-- Lesen Sie auch die `warnings`, etwa zu einer fehlenden Übersetzung: Sie halten den Build nicht auf, zeigen aber, was einer Seite noch fehlt.
-- Verlassen Sie sich auch bei Entwürfen darauf: Die Prüfung schließt sie ein, sodass ein Entwurf, der den Build brechen würde, lange vor der Veröffentlichung auffällt.
+- Lesen Sie auch die `warnings`, etwa zu einer fehlenden Übersetzung. Sie halten den Build nicht auf, zeigen aber, was einer Seite noch fehlt.
+- Verlassen Sie sich auch bei Entwürfen auf die Prüfung, denn sie schließt diese ein. Würde ein Entwurf den Build brechen, fällt das lange vor der Veröffentlichung auf.
 
 ## Mehr erfahren
 

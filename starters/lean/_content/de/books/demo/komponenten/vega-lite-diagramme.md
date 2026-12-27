@@ -5,7 +5,7 @@ order: 8
 translationKey: demo-components-vega-lite
 ---
 
-Lassen Sie Ihre Zahlen sprechen: Beschreiben Sie ein Diagramm in wenigen Zeilen, und Vega-Lite zeichnet es, mit Achsen, Farben und einem Tooltip für jeden Balken. Die Daten können direkt in der Seite stehen.
+Lassen Sie Ihre Zahlen sprechen: Beschreiben Sie ein Diagramm in wenigen Zeilen, und Vega-Lite zeichnet es. Das Diagramm erhält Achsen, Farben und einen Tooltip für jeden Balken. Die Daten können direkt in der Seite stehen.
 
 ## So sieht es aus
 
@@ -79,10 +79,10 @@ title: Sonnenstunden am See
 
 ## So geht's
 
-- Schreiben Sie die Beschreibung des Diagramms in JSON in einen Codeblock in der Sprache `vega-lite`; ist das JSON ungültig, stoppt der Build mit einer Meldung.
+- Schreiben Sie die Beschreibung des Diagramms in JSON in einen Codeblock in der Sprache `vega-lite`. Ist das JSON ungültig, stoppt der Build mit einer Meldung.
 - `"width": "container"` macht das Diagramm so breit wie den Text.
 - Setzen Sie die Zahlen in `"data": { "values": [...] }`, oder verlinken Sie eine Datei mit `"data": { "url": "..." }`.
-- Nennen Sie den Block `{componentVegaLite}`, um dem Diagramm einen `title` darunter zu geben, wie oben.
+- Nennen Sie den Block `{componentVegaLite}`, um dem Diagramm wie oben einen `title` darunter zu geben.
 - Vega-Lite kommt standardmäßig aus einem Content Delivery Network; Sie können die [Diagrammbibliotheken auch selbst hosten](/de/books/blyss/komponenten/#diagrammbibliotheken-selbst-hosten).
 
 ## Mehr erfahren

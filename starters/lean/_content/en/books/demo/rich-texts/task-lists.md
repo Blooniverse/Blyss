@@ -5,7 +5,7 @@ order: 1
 translationKey: demo-rich-texts-task-lists
 ---
 
-Show what is done and what is still to come. A *task list* is a list whose items start with a checkbox, ticked or not, as on Github and in many Markdown editors.
+Show what is done and what is still to come. A *task list* is a list whose items start with a checkbox, ticked or not. You may know it from Github and many Markdown editors.
 
 ## See it
 
