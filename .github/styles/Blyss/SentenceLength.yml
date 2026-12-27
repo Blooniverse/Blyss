@@ -1,0 +1,8 @@
+extends: occurrence
+message: "Try to keep a sentence to 20 words at most: split it, or cut what the reader does not need."
+link: https://github.com/Blooniverse/Blyss/blob/main/AGENTS.md#writing
+level: suggestion
+scope: sentence
+max: 20
+# A word may hold an apostrophe, a hyphen or a dot, as in don't, open-source and Node.js.
+token: "[\\p{L}\\p{N}]+(?:['’.\\-/][\\p{L}\\p{N}]+)*"

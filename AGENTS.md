@@ -146,7 +146,16 @@ These rules apply to the texts of `README.md`, `AGENTS.md` and the starter, `sta
 - Let a link's text name its target, never "here" or "hier", and link a page in its own language.
 - Spell out an abbreviation where a text first uses it, followed by the abbreviation in parentheses, which later mentions use: "Azure Static Web Apps (Azure SWA)". An abbreviation needs neither if every reader knows it, such as HTML or URL, or if it is in a compact list, whose items each sum up a subject in a few words, such as the features in `README.md`: "AIO & SEO: Semantic RDF graph as JSON-LD".
 - Keep punctuation simple: write "eg" and "ie" without full stops and without a comma after them, never `e.g.` or `i.e.,`.
-- Check a text with [Vale](https://vale.sh/): `vale sync` once, then `vale README.md AGENTS.md starters/lean`. `.vale.ini` and the style in `.github/styles/Blyss/` check most of these rules; `ci-dev-lint-prose.yml` annotates the lines that a pull request adds. Vale cannot judge a term, a gender form without a star, a translated piece of code or a link into the other language, it checks that a paragraph spells out an abbreviation, not that it does so before the first use, and it skips the texts inside a fenced directive such as `{contribution}`, in the settings of a component and in `blyss.config.js`, and the abbreviations in lists: check those yourself.
+- Keep sentences short in both languages: 15 to 20 words at most. This applies to regular prose and, as far as feasible, to technical and scientific prose. Vale suggests a change from 21 words on.
+- Try to avoid several commas in one sentence, except in a short list. Use parentheses, a semicolon, an en dash or a new sentence instead:
+  - **Before**: "Today is a wonderful day, and I am going to do this and that, but without a hat, and that's how I like it!"
+  - **After**: "Today is a wonderful day, and I am going to do this and that; but without a hat – and that's how I like it!"
+  - This applies to both languages: varied punctuation shows the parts of a sentence at a glance. Use it in moderation. In German, keep the commas that the grammar requires.
+- Check a text with [Vale](https://vale.sh/): `vale sync` once, then `vale README.md AGENTS.md starters/lean`. `.vale.ini` and the style in `.github/styles/Blyss/` check most of these rules; `ci-dev-lint-prose.yml` annotates the lines that a pull request adds. Check yourself what Vale cannot:
+  - It cannot judge a term or a gender form without a star. Nor can it judge a translated piece of code or a link into the other language.
+  - It checks that a paragraph spells out an abbreviation but not that it does so before the first use. It skips the abbreviations in lists.
+  - It suggests fewer commas only where five or more words stand between two of them. It does not know which commas German grammar requires. A suggestion may stay if the sentence reads best as it is.
+  - It skips the texts inside a fenced directive such as `{contribution}`, in the settings of a component and in `blyss.config.js`.
 
 ## Release posts
 
