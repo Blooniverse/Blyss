@@ -17,7 +17,7 @@ npm run build
 npm run start
 ```
 
-`npx` fetches the newest release of Blyss, unless Blyss is installed in the current project or globally: it then runs that version, and `npx blyss-ssg@latest init my-site` fetches the newest.
+`npx` fetches the newest release of Blyss, unless Blyss is installed in the current project or globally. In that case, it runs the installed version; `npx blyss-ssg@latest init my-site` fetches the newest.
 
 Open `http://localhost:3000` to see it.
 
@@ -34,7 +34,7 @@ Think of a kitchen:
 | 3. `npm run build` | the meal: the finished website in `public/` | look at it with `npm run start`, and [publish it](/en/books/blyss/deployment/) |
 | Only if needed: [esbuild](/en/books/blyss/components/widgets-with-packages/) | an extra appliance | use widgets in JSX or Typescript, or with packages such as React |
 
-- **How often**: step 1 once for each website, step 2 once for each copy of it, step 3 after each change. `npm run dev` repeats step 3 by itself while you write.
+- **How often**: step 1 once for each website, and step 2 once for each copy of it. Step 3 follows each change; `npm run dev` repeats step 3 by itself while you write.
 - **What you can change**: everything in the folder, as the [website structure](#website-structure) shows: texts, images, design, settings, components and widgets. Only `node_modules/`, which holds Blyss, and `public/` are not for editing.
 
 ### Common misunderstandings
@@ -58,8 +58,8 @@ Think of a kitchen:
 - It refuses any other non-empty directory and never overwrites existing files; it has no `--force`.
 - If copying fails, it removes only what it created.
 - It does not install dependencies, initialise Git, build, serve or use the network. `npx` and `npm install` may download packages, however.
-- `--starter <name>` copies another starter bundled with Blyss; today that is only `lean`, the default. `--starter <path>`, such as `./my-site`, copies a directory of your own that has a `blyss.config.js`, such as a website with [a theme of your own](/en/books/blyss/templates/#your-own-theme). Its `.git/`, `node_modules/`, `public/` and links stay behind; without a `package.json` file, it gets that of the lean starter. The new website must lie outside it.
-- The `package.json` it writes names the package after the directory, depends on the running Blyss version and offers `npm run build`, `npm run build:drafts`, `npm run check`, `npm run dev` and `npm run start`.
+- `--starter <name>` copies another starter bundled with Blyss; today that is only `lean`, the default. `--starter <path>` (such as `./my-site`) copies a directory of your own that has a `blyss.config.js`. An example is a website with [a theme of your own](/en/books/blyss/templates/#your-own-theme). The directory's `.git/`, `node_modules/`, `public/` and links stay behind. If the directory has no `package.json` file, the new website gets that of the lean starter. The new website must lie outside the copied directory.
+- The `package.json` it writes names the package after the directory and depends on the running Blyss version. It offers `npm run build`, `npm run build:drafts`, `npm run check`, `npm run dev` and `npm run start`.
 
 ## Commands
 
@@ -77,12 +77,12 @@ Run these commands from the website root, where `blyss.config.js` lives: they ca
 
 The commands take these arguments:
 
-- `blyss new <page|post|doc> "<title>"` creates a [draft](/en/books/blyss/authoring/pages-and-posts/#drafts) in the default language, with a front matter that the build accepts, and never replaces a file. `--lang <key>` chooses another language, `--slug <slug>` another file name and `--key <translationKey>` makes it the translation of a page in another language; without it, a translationKey that another file has already is refused. `--book <name>` puts a doc into one of the other [books](/en/books/blyss/authoring/books/#several-books), or with `--slug index` starts a new book by its start page; without it, a doc goes into the first. Posts are named after their date, as in `261126-a-title.md`.
-- `blyss check` builds everything, the drafts included, without writing: it reports every broken file at once, then the pages that lack a `translationKey` or a translation, each `#` heading in the text of a page, post or doc, since the templates already show its title as its heading, each field of a front matter that Blyss does not know, and the [options of Myst](/en/books/blyss/authoring/markdown-spice/) that Blyss ignores. `--json` prints the report for a script or an AI agent. It ends with the exit code 1 if a build would fail.
+- `blyss new <page|post|doc> "<title>"` creates a [draft](/en/books/blyss/authoring/pages-and-posts/#drafts) in the default language, with a front matter that the build accepts. It never replaces a file. `--lang <key>` chooses another language and `--slug <slug>` another file name. `--key <translationKey>` makes the draft the translation of a page in another language. Without this option, a translationKey that another file has already is refused. `--book <name>` puts a doc into one of the other [books](/en/books/blyss/authoring/books/#several-books); together with `--slug index`, it starts a new book by its start page. Without this option, a doc goes into the first book. Posts are named after their date, as in `261126-a-title.md`.
+- `blyss check` builds everything, the drafts included, without writing. It reports every broken file at once, then the pages that lack a `translationKey` or a translation. Next come the `#` headings in the text of a page, post or doc. The reason is that the templates already show the title as the heading. The report also names each field of a front matter that Blyss does not know. Last come the [options of Myst](/en/books/blyss/authoring/markdown-spice/) that Blyss ignores. `--json` prints the report for a script or an AI agent. The command ends with the exit code 1 if a build would fail.
 - `blyss build --drafts` builds the [drafts](/en/books/blyss/authoring/pages-and-posts/#drafts) as well, which every other build leaves out.
 - `blyss --help` lists the commands and `blyss --version` shows the version of Blyss.
 - `blyss serve --hostbind <address> --port <number>` serves on another address or port.
-- `blyss serve --watch` builds, then rebuilds on each change of the content, the templates, the components, the widgets, the static files, `blyss.config.js` or a module that it or the data file of a component imports, and reloads the open pages. A failed build shows its message on the page. `--drafts` builds the drafts as well, and `--poll` looks for changes every half second instead of waiting to be told of them; see [the server in a container](#address-and-port-of-the-server). A changed configuration applies from the next build that succeeds, also to the directories that the server watches and serves; only the address and the port need the server to start anew.
+- `blyss serve --watch` builds the website, then rebuilds it on each change of its sources and reloads the open pages. The sources are the content, the templates, the components, the widgets, the static files and `blyss.config.js`. A module that this file or the data file of a component imports counts as well. A failed build shows its message on the page. `--drafts` builds the drafts as well. `--poll` looks for changes every half second instead of waiting to be told of them; see [the server in a container](#address-and-port-of-the-server). A changed configuration applies from the next build that succeeds, also to the directories that the server watches and serves. Only the address and the port need the server to start anew.
 - Any other argument ends a command with a message.
 
 Without `blyss.config.js`, `build` and `serve` stop and recommend `init`. `serve` does not build: for a website without `public/`, it says so and answers every request with "404 Not Found". The dependency-free server answers `GET` and `HEAD` requests:
@@ -104,7 +104,7 @@ Without `blyss.config.js`, `build` and `serve` stop and recommend `init`. `serve
 
 An empty environment variable counts as unset. `0.0.0.0` listens on every network, so other devices can reach the server.
 
-In a container, such as one of Docker or Podman, `127.0.0.1` is the container itself: the host's requests then get no answer ("Empty reply from server"). Set `BLYSS_HOSTBIND=0.0.0.0` in the container and let its port mapping decide who connects; `127.0.0.1:3000:3000` in `compose.yaml` admits only the host:
+In a container (such as one of Docker or Podman), `127.0.0.1` is the container itself. The host's requests then get no answer ("Empty reply from server"). Set `BLYSS_HOSTBIND=0.0.0.0` in the container and let its port mapping decide who connects; `127.0.0.1:3000:3000` in `compose.yaml` admits only the host:
 
 ```yaml
 services:
@@ -116,7 +116,7 @@ services:
       - "127.0.0.1:3000:3000"
 ```
 
-On Macos and Windows, a container of Docker or Podman runs in a virtual machine, which shares the folder of the website with the host. A change that an editor on the host saves there reaches the files of the container, but the container's system does not tell `blyss serve --watch` of it: the website is not rebuilt. `BLYSS_POLL=1`, or `--poll` on the command line, makes the server look at the files every half second instead. Any value but an empty one, `0` or `false` turns polling on.
+On Macos and Windows, a container of Docker or Podman runs in a virtual machine. This machine shares the folder of the website with the host. A change that an editor on the host saves there reaches the files of the container. But the container's system does not tell `blyss serve --watch` of it, so the website is not rebuilt. `BLYSS_POLL=1` (or `--poll` on the command line) makes the server look at the files every half second instead. Any value but an empty one, `0` or `false` turns polling on.
 
 ## Website structure
 
@@ -124,7 +124,7 @@ On Macos and Windows, a container of Docker or Podman runs in a virtual machine,
 | --- | --- |
 | `_content/<language>/` | Markdown of `pages/`, `posts/` and `books/`, the texts of the components and fragments |
 | `components/` | components, with their templates and, where needed, their scripts and stylesheets |
-| `widgets/` | the modules, sources and stylesheets of [widgets](/en/books/blyss/components/#widgets), published at `/widgets/` |
+| `widgets/` | the modules, sources and stylesheets of [widgets](/en/books/blyss/components/#widgets) (published at `/widgets/`) |
 | `templates/` | the HTML templates of the website |
 | `static/` | files copied unchanged, such as images, CSS and `robots.txt` |
 | `blyss.config.js` | the settings of the website |

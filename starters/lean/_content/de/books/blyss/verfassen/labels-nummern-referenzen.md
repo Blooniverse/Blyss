@@ -5,7 +5,7 @@ order: 5
 translationKey: blyss-labels-nbrs-refs
 ---
 
-Ein *Label* benennt ein Element einer Seite, eines Beitrags oder eines Dokuments. Blyss nummeriert die Abbildungen und die Formeln, die ein Label haben, sowie die Fußnoten: jede Art für sich, in der Reihenfolge, in der die Seite sie zeigt, und auf jeder Seite ab 1. Ein Verweis auf ein Label zeigt dann die Nummer oder den Namen seines Elements.
+Ein *Label* benennt ein Element einer Seite, eines Beitrags oder eines Dokuments. Blyss nummeriert die Abbildungen und die Formeln, die ein Label haben, sowie die Fußnoten. Jede Art zählt für sich und beginnt auf jeder Seite bei 1. Die Nummern folgen der Reihenfolge, in der die Seite die Elemente zeigt. Ein Verweis auf ein Label zeigt dann die Nummer oder den Namen seines Elements.
 
 
 
@@ -27,8 +27,8 @@ Dieser Absatz hat das Label `anmerkung`.
 
 Für ein Label gelten diese Regeln:
 
-- **Form**: Es besteht aus Buchstaben, Ziffern, Bindestrichen, Unterstrichen, Punkten und Doppelpunkten und beginnt mit einem Buchstaben oder einer Ziffer, wie in `abb-ringe` oder `gl:flaeche`.
-- **Ein Element**: Es benennt ein Element seiner Seite. Der Build stoppt bei einem Label, das zweimal vorkommt, und bei einem, das die `id` eines Elements der Vorlagen oder einer Fußnote ist.
+- **Form**: Es besteht aus Buchstaben, Ziffern, Bindestrichen, Unterstrichen, Punkten und Doppelpunkten. Am Anfang steht ein Buchstabe oder eine Ziffer, wie in `abb-ringe` oder `gl:flaeche`.
+- **Ein Element**: Es benennt ein Element seiner Seite. Der Build stoppt bei einem Label, das zweimal vorkommt. Er stoppt auch bei einem, das die `id` eines Elements der Vorlagen oder einer Fußnote ist.
 - **Überschriften**: Eine Überschrift hat ihr Label als `id`, in einem Dokument anstelle [der ID aus ihrem Text](/de/books/blyss/verfassen/buecher/navigation/#überschriften).
 
 
@@ -58,11 +58,11 @@ Ringe aus der Galerie des Starters.
 ```
 
 - **Wort**: Das Label `figure` der Sprache der Seite steht vor der Nummer, etwa `figure: "Abbildung"` in `blyss.config.js`.
-- **`enumerated`**: Diese Option, oder `numbered`, nummeriert eine Abbildung ohne Label, und `:enumerated: false` lässt eine mit Label ohne Nummer.
+- **`enumerated`**: Diese Option (oder `numbered`) nummeriert eine Abbildung ohne Label. Mit `:enumerated: false` bleibt eine Abbildung mit Label ohne Nummer.
 - **`{image}`**: Ein Bild hat keine Bildunterschrift und deshalb keine Nummer, kann aber ein Label haben.
 - **Gestaltung**: Die Nummer ist ein `span` mit der Klasse `caption-number`, die `static/assets/css/main.css` im Starter fett setzt.
 
-Die Bilder einer [Abbildung ohne URL](/de/books/blyss/verfassen/markdown-wuerze/#bilder-und-abbildungen) haben Buchstaben. Hat die Abbildung ein Label, so hat jedes Bild dieses Label und seinen Buchstaben als `id`, etwa `abb-ansichten-b`:
+Die Bilder einer [Abbildung ohne URL](/de/books/blyss/verfassen/markdown-wuerze/#bilder-und-abbildungen) haben Buchstaben. Hat die Abbildung ein Label, so hat jedes Bild dieses Label und seinen Buchstaben als `id` (etwa `abb-ansichten-b`):
 
 ````markdown
 :::{figure}
@@ -88,7 +88,7 @@ Zwei Ansichten aus der Galerie.
 
 ## Formeln
 
-Eine Formel auf eigenen Zeilen mit Label wird nummeriert, und ihre Nummer steht am Ende ihrer Zeile:
+Eine Formel auf eigenen Zeilen wird nummeriert, wenn sie ein Label hat. Ihre Nummer steht am Ende ihrer Zeile:
 
 ````markdown
 $$
@@ -100,7 +100,7 @@ $$
 A = \pi r^2
 $$ (gl-flaeche)
 
-- **Direktive**: Eine `{math}`-Direktive hat ihr Label als Option `label` oder `name`. Ihre Option `enumerated`, oder `numbered`, nummeriert eine Formel ohne Label, und `:enumerated: false` lässt eine mit Label ohne Nummer.
+- **Direktive**: Eine `{math}`-Direktive hat ihr Label als Option `label` (oder `name`). Ihre Option `enumerated` (oder `numbered`) nummeriert eine Formel ohne Label. Mit `:enumerated: false` bleibt eine Formel mit Label ohne Nummer.
 - **Tags**: Eine Formel mit `\tag{…}` zeigt diesen Tag anstelle einer Nummer.
 - **Im Text**: Eine Formel im Text hat keine Nummer.
 - **Gestaltung**: Die Nummer hat die Klasse `tml-tag`, über die das Stylesheet des Starters sie an das Ende der Zeile setzt.
@@ -123,20 +123,20 @@ $$
 \end{align}
 $$
 
-`\nonumber` lässt eine Zeile ohne Nummer, ebenso eine Umgebung mit Stern, etwa `align*`.
+`\nonumber` lässt eine Zeile ohne Nummer. Dasselbe gilt für eine Umgebung mit Stern, etwa `align*`.
 
 
 
 ## Fußnoten
 
-Blyss nummeriert die Fußnoten einer Seite in der Reihenfolge ihrer ersten Verweise, unabhängig von ihren Namen; siehe [Fußnoten](/de/books/blyss/verfassen/markdown-wuerze/#fußnoten). Da die Fußnoten auf den Text folgen, wird eine Abbildung oder eine Formel in einer Fußnote nach denen des Textes nummeriert.
+Blyss nummeriert die Fußnoten einer Seite in der Reihenfolge ihrer ersten Verweise, unabhängig von ihren Namen; siehe [Fußnoten](/de/books/blyss/verfassen/markdown-wuerze/#fußnoten). Die Fußnoten folgen auf den Text. Eine Abbildung oder eine Formel in einer Fußnote wird deshalb nach denen des Textes nummeriert.
 
 
 
 (verweise)=
 ## Verweise
 
-Ein *Verweis* ist ein Link ohne Text zu einem Label seiner Seite. Wie in [Myst](https://mystmd.org/guide/cross-references) füllt Blyss aus, was das Label benennt, und hält es aktuell, wenn sich die Reihenfolge der Seite ändert:
+Ein *Verweis* ist ein Link ohne Text zu einem Label seiner Seite. Wie in [Myst](https://mystmd.org/guide/cross-references) füllt Blyss aus, was das Label benennt. Es hält dies auch aktuell, wenn sich die Reihenfolge der Seite ändert:
 
 - `[](#abb-ringe)` ergibt [](#abb-ringe), und `[](#abb-ansichten-b)` ergibt [](#abb-ansichten-b), das zweite Bild seiner Abbildung.
 - `[](#gl-flaeche)` ergibt [](#gl-flaeche).
@@ -146,15 +146,15 @@ Was ein Verweis zeigt, hängt von seinem Element ab:
 
 - **Nummerierte Abbildung**: das Label `figure` der Sprache und ihre Nummer, wie in "Abbildung 1". Ein Bild von ihr ergänzt seinen Buchstaben, wie in "Abbildung 2b".
 - **Nummerierte Formel**: ihre Nummer in Klammern, wie in "(1)", oder ihr `\tag{…}`.
-- **Name**: der Text einer Überschrift, der Titel einer Hinweisbox und, bei einer Abbildung ohne Nummer, der erste Absatz ihrer Bildunterschrift.
-- **Alles andere**, etwa ein Absatz, eine Liste oder ein `{image}`, hat weder Nummer noch Namen. Ein Link dorthin braucht einen Text: `[diese Anmerkung](#anmerkung)` ergibt [diese Anmerkung](#anmerkung).
+- **Name**: der Text einer Überschrift oder der Titel einer Hinweisbox. Bei einer Abbildung ohne Nummer ist es der erste Absatz ihrer Bildunterschrift.
+- **Alles andere** hat weder Nummer noch Namen, etwa ein Absatz, eine Liste oder ein `{image}`. Ein Link dorthin braucht einen Text: `[diese Anmerkung](#anmerkung)` ergibt [diese Anmerkung](#anmerkung).
 
-Ein Link mit Text behält ihn. In diesem Text steht `{number}` für die Nummer seines Elements und `{name}` für dessen Namen, außer in Code:
+Ein Link mit Text behält ihn. In diesem Text steht `{number}` für die Nummer seines Elements und `{name}` für dessen Namen (außer in Code):
 
 - `[Abb. {number}](#abb-ringe)` ergibt [Abb. {number}](#abb-ringe), und `[Formel {number}](#gl-flaeche)` ergibt [Formel {number}](#gl-flaeche).
 - `[der Abschnitt "{name}"](#verweise)` ergibt [der Abschnitt "{name}"](#verweise).
 
-Auch drei Rollen von Myst schreiben einen Verweis, jeweils vor dem Label in Backticks oder vor einem Text und dem Label in spitzen Klammern:
+Auch drei Rollen von Myst schreiben einen Verweis. Jede steht vor dem Label in Backticks oder vor einem Text und dem Label in spitzen Klammern:
 
 - `` {ref}`abb-ringe` `` ergibt {ref}`abb-ringe`, und `` {eq}`gl-flaeche` `` ergibt {eq}`gl-flaeche`.
 - `` {numref}`Abb. %s <abb-ringe>` `` ergibt {numref}`Abb. %s <abb-ringe>`: `%s` steht für die Nummer, wie `{number}`.
@@ -162,14 +162,14 @@ Auch drei Rollen von Myst schreiben einen Verweis, jeweils vor dem Label in Back
 Blyss ist hier strenger als Myst:
 
 - **Fehlendes Label**: Der Build stoppt bei einem Verweis auf ein Label, das seine Seite nicht hat. Geben Sie dem Element ein Label oder dem Link einen Text.
-- **Fehlende Nummer oder fehlender Name**: Der Build stoppt bei einem Verweis, der eine Nummer oder einen Namen verlangt, die sein Element nicht hat. Myst zeigt dann "??" oder das Label.
-- **Andere Links**: Nur ein Verweis zeigt einen Text, ohne einen zu haben. Jeder andere Link ohne Text stoppt den Build, auch einer zu einem Label einer anderen Seite, wie in `[](/de/books/blyss/verfassen/labels-nummern-referenzen/#abb-ringe)`. Schreiben Sie den Text eines solchen Links selbst, denn die Nummern beginnen auf jeder Seite neu.
+- **Fehlende Nummer oder fehlender Name**: Der Build stoppt, wenn dem Element die verlangte Nummer oder der verlangte Name fehlt. Myst zeigt dann "??" oder das Label.
+- **Andere Links**: Nur ein Verweis zeigt einen Text, ohne einen zu haben. Jeder andere Link ohne Text stoppt den Build. Das gilt auch für einen Link zu einem Label einer anderen Seite, wie in `[](/de/books/blyss/verfassen/labels-nummern-referenzen/#abb-ringe)`. Schreiben Sie den Text eines solchen Links selbst, denn die Nummern beginnen auf jeder Seite neu.
 
 
 
 ## Andere Texte
 
-Nur Seiten, Beiträge und Dokumente haben Labels, Nummern und Verweise. Jeder andere Text, etwa der einer Komponente, des Heros oder des Overlays, kann auf einer Seite mehrmals stehen, eine `id` aber nicht. In einem solchen Text gilt:
+Nur Seiten, Beiträge und Dokumente haben Labels, Nummern und Verweise. Jeder andere Text kann auf einer Seite mehrmals stehen, eine `id` aber nicht. Beispiele sind die Texte einer Komponente, des Heros und des Overlays. In einem solchen Text gilt:
 
 - Ein Label oder die Option `enumerated` stoppt den Build.
 - Eine Zeile `(label)=` und eine Rolle wie `{ref}` bleiben Text, und ein Link ohne Text bleibt leer.

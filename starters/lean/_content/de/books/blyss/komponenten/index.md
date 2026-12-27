@@ -31,16 +31,16 @@ Eine *Komponente* liegt in `components/<name>/`; ihr Name beginnt mit einem late
 - `<name>.data.js`: optional; sie prüft Einstellungen und bereitet Werte für die Vorlage vor.
 - Weitere Dateien, die unter `/components/<name>/` veröffentlicht werden.
 
-Ein Name, der mit `.` oder `_` beginnt, bleibt außen vor: Eine solche Datei oder ein solches Verzeichnis einer Komponente wird nicht veröffentlicht, wo immer es im Verzeichnis der Komponente liegt, und ein solches Verzeichnis in `components/` ist keine Komponente. Verwenden Sie diese Namen für alles, was der Browser nicht braucht: ein Modul, das eine Datendatei importiert, etwa `_helpers.js` neben ihr oder in `components/_shared/` für mehrere Komponenten, oder Notizen wie `_README.md`.
+Namen mit `.` oder `_` am Anfang bleiben außen vor. Solche Dateien und Verzeichnisse einer Komponente werden nicht veröffentlicht, wo immer sie in deren Verzeichnis liegen. Ein solches Verzeichnis in `components/` ist keine Komponente. Verwenden Sie diese Namen für alles, was der Browser nicht braucht. Beispiele sind Notizen wie `_README.md` und ein Modul, das eine Datendatei importiert. Legen Sie ein solches Modul als `_helpers.js` neben die Datendatei oder für mehrere Komponenten in `components/_shared/`.
 
-Auch `components/shared/` ist keine Komponente: Es enthält die Browserdateien, die sich mehrere Komponenten teilen, etwa das Skript und das Stylesheet der Player. Der Build veröffentlicht es unter `/components/shared/`, ohne Namen, die mit `.` oder `_` beginnen, und eine Vorlage bindet seine Dateien ein wie ihre eigenen. Eine eigene Komponente kann nicht `shared` heißen.
+Auch `components/shared/` ist keine Komponente. Das Verzeichnis enthält gemeinsame Browserdateien mehrerer Komponenten, etwa das Skript und das Stylesheet der Player. Der Build veröffentlicht es unter `/components/shared/`, lässt aber Namen mit `.` oder `_` am Anfang aus. Eine Vorlage bindet die veröffentlichten Dateien ein wie ihre eigenen. Eine eigene Komponente kann nicht `shared` heißen.
 
 Eine Komponente erhält ihre Werte und erscheint so:
 
 - `_content/<Sprache>/components/<name>.md` liefert sprachabhängiges Front Matter und Markdown.
 - `components.<name>` in `blyss.config.js` liefert die Standardeinstellungen, die ein Block für ein einzelnes Vorkommen überschreibt.
 - Eine Vorlage kann `{{<name>}}` verwenden; in Code bleibt der Platzhalter Text.
-- In einer Seite, einem Beitrag, einem Dokument oder einem [Fragment](/de/books/blyss/verfassen/seiten-und-beitraege/#fragmente-und-komponenten) zeigt ein [Block](#blöcke-pro-verwendung) die Komponente und kann diesem Vorkommen eigene Werte geben.
+- Ein [Block](#blöcke-pro-verwendung) zeigt die Komponente in einer Seite, einem Beitrag, einem Dokument oder einem [Fragment](/de/books/blyss/verfassen/seiten-und-beitraege/#fragmente-und-komponenten). Er kann diesem Vorkommen eigene Werte geben.
 - Eine Komponente kann mehrfach auf einer Seite vorkommen.
 
 Die Komponenten des Starters halten ihre sprachabhängigen Standardtexte in `_content/<Sprache>/components/`; `blyss.config.js` erklärt ihre Einstellungen. Die Bilder der Galerie liegen in `static/assets/img/gallery/`. Jedes Vorkommen ist ein eigenständiges Custom Element.
@@ -52,9 +52,9 @@ Die Komponenten des Starters halten ihre sprachabhängigen Standardtexte in `_co
 - Jede Komponente der Website kann dort stehen, auch die Diagramme und die Live-Demo.
 - Ein leerer [Block](#blöcke-pro-verwendung) zeigt eine Komponente unverändert; Optionen und ein Inhalt geben ihr eigene Einstellungen und einen eigenen Text.
 - Der Text einer Komponente eines Bereichs steht in ihrem Block: `title` unter den Einstellungen und der Text unter dem zweiten `---`. Ein Block ohne beides zeigt Titel und Text aus `components/<name>.md`, wie jede andere Verwendung der Komponente.
-- Die Komponenten erscheinen dort, wo die Datei sie nennt, zwischen ihrem Text und ihren Karten.
-- Ein Name in Klammern, der weder eine Komponente noch eine Direktive ist, etwa ein falsch geschriebener, stoppt hier den Build; anderswo bleibt sein Block Code oder Text.
-- Eine Zeile `<!--` über einer Komponente und eine Zeile `-->` darunter blenden sie aus, was immer sie enthält: Die Pfeile innerhalb der Zeilen eines Diagramms beenden einen solchen Kommentar nicht, nur eine Zeile, die auf `-->` endet, und ein Kommentar ohne sie stoppt den Build. Die Dateien des Starters enthalten so jede seiner Komponenten mit ihren Einstellungen, den Slider und die Blume mit eigenem Text.
+- Die Komponenten erscheinen an ihrer Stelle in der Datei, zwischen deren Text und Karten.
+- Ein Name in Klammern stoppt hier den Build, wenn er weder eine Komponente noch eine Direktive nennt. Das gilt etwa für einen falsch geschriebenen Namen. Anderswo bleibt der Block eines solchen Namens Code oder Text.
+- Eine Zeile `<!--` über einer Komponente und eine Zeile `-->` darunter blenden sie aus, was immer sie enthält. Ein solcher Kommentar endet nur an einer Zeile, die auf `-->` endet. Die Pfeile innerhalb der Zeilen eines Diagramms beenden ihn nicht. Ein Kommentar ohne eine solche Zeile stoppt den Build. Die Dateien des Starters enthalten so jede seiner Komponenten mit ihren Einstellungen. Der Slider und die Blume haben dort auch einen eigenen Text.
 - Jede Sprache hat eigene Dateien; ein Bereich kann sich also zwischen den Sprachen unterscheiden.
 
 Zum Beispiel ein Slider am Ende des deutschen Overlays, mit eigenem Titel und Text:
@@ -74,14 +74,14 @@ Wie weit sind Sie?
 ```
 ````
 
-Eine Einstellung, die ein Block auslässt, stammt aus `components.componentSlider` in `blyss.config.js`; die Blöcke des Starters überlassen ihr die Bibliotheken der Diagramme. Die Beschreibung eines Schritts ist hier ein Text, weil die Datei zu einer Sprache gehört; in `blyss.config.js` ist sie ein Objekt mit einem Text für jede Sprache.
+Eine Einstellung, die ein Block auslässt, stammt aus `components.componentSlider` in `blyss.config.js`. Die Blöcke des Starters überlassen dieser Datei die Bibliotheken der Diagramme. Die Beschreibung eines Schritts ist hier ein Text, weil die Datei des Bereichs zu einer Sprache gehört. In `blyss.config.js` ist die Beschreibung ein Objekt mit einem Text für jede Sprache.
 
-Mit 1.0.0 erstellte Websites stellten einen Block mit `regionPosition` über oder unter die Karten seines Bereichs. Der Build stoppt bei der Einstellung: Verschieben Sie den Block an die Stelle, an der der Bereich ihn zeigen soll, und entfernen Sie die Einstellung.
+Mit 1.0.0 erstellte Websites stellten einen Block mit `regionPosition` über oder unter die Karten seines Bereichs. Der Build stoppt bei dieser Einstellung. Verschieben Sie den Block an die gewünschte Stelle im Bereich und entfernen Sie die Einstellung.
 
 Frühere Websites schalteten die Komponenten eines Bereichs mit `hero.components` und `overlay.components` ein und aus und nannten sie `<name>Hero` und `<name>Overlay`. Der Build stoppt bei jedem dieser Namen und nennt, was stattdessen zu schreiben ist:
 
 1. Nennen Sie jede Komponente eines Bereichs in `hero.md` oder `overlay.md`, in einem Block mit den Einstellungen und dem Text ihrer früheren Variante.
-2. Benennen Sie die Einstellungen und Texte, die Seiten weiterhin zeigen, in `components.<name>` und `components/<name>.md` um, und nennen Sie die Komponente `<name>` statt `<name>Hero` und `<name>Overlay`.
+2. Benennen Sie die Einstellungen und Texte, die Seiten weiterhin zeigen, in `components.<name>` und `components/<name>.md` um. Nennen Sie die Komponente `<name>` statt `<name>Hero` und `<name>Overlay`.
 3. Zeigen Sie in eigenen Bereichsvorlagen die Datei des Bereichs mit `{{content}}`, wie [Hero und Overlay](/de/books/blyss/vorlagen/#hero-und-overlay) erklärt.
 
 ## Blöcke pro Verwendung
@@ -100,20 +100,20 @@ heightOverall: 12rem
 ```
 ````
 
-Der Text, der in der Galerie einem Bild in seinem Listenpunkt folgt, hier "Ankunft im Morgengrauen", ist der Text dieses Bildes: Die Galerie zeigt ihn unter ihrem Bildstreifen, solange das Bild in der Mitte steht, und unter dem vergrößerten Bild.
+In der Galerie gehört der Text nach einem Bild in dessen Listenpunkt zu diesem Bild, hier "Ankunft im Morgengrauen". Die Galerie zeigt ihn unter ihrem Bildstreifen, solange das Bild in der Mitte steht. Auch unter dem vergrößerten Bild ist er zu sehen.
 
 Für einen Block gilt:
 
-- Optionen stehen zwischen zwei Zeilen aus `---`, wie oben, oder als Zeilen der Form `:key: value`, etwa `:heightOverall: 12rem`; sie dürfen fehlen, ebenso der Inhalt.
+- Optionen stehen zwischen zwei Zeilen aus `---` (wie oben) oder als Zeilen der Form `:key: value`, etwa `:heightOverall: 12rem`. Sie dürfen fehlen, ebenso der Inhalt.
 - Sie ergänzen die Felder der Textdatei und ersetzen gleichnamige Felder; zugleich überschreiben sie gleichnamige Einstellungen aus `blyss.config.js`.
 - JSON-Werte wie `5`, `true`, `"5"` und `[1, 2]` behalten ihren Typ; andere Werte sind Text.
-- Zwischen zwei Zeilen aus `---` enthält eine Option ohne Wert die Liste oder die Gruppe von Feldern in den Zeilen darunter, wie die `steps` des Sliders oben; siehe [Front Matter](/de/books/blyss/verfassen/seiten-und-beitraege/#front-matter-und-urls).
+- Zwischen zwei Zeilen aus `---` enthält eine Option ohne Wert die Zeilen darunter: eine Liste oder eine Gruppe von Feldern. Ein Beispiel sind die `steps` des Sliders oben; siehe [Front Matter](/de/books/blyss/verfassen/seiten-und-beitraege/#front-matter-und-urls).
 - Der Markdown-Text ersetzt den der Textdatei; fehlt er, bleibt dieser erhalten.
 - Ein leerer Block, nur seine zwei Begrenzungen, zeigt die Komponente unverändert.
 - Ein Block hat kein Argument: Ein Text hinter dem Namen in Klammern stoppt den Build.
 - Ungültige Einstellungen stoppen den Build und nennen die Quelldatei.
 
-Blöcke funktionieren überall, wo andere Direktiven es tun, auch in einer Liste, einem Zitat, einem Raster, einer Hinweisbox oder einer Fußnote:
+Blöcke funktionieren überall dort, wo andere Direktiven es tun. Das gilt auch in einer Liste, einem Zitat, einem Raster, einer Hinweisbox oder einer Fußnote:
 
 ````markdown
 ::::{grid} 1 1 2
@@ -133,9 +133,9 @@ Es gibt zwei Ausnahmen:
 - Eine Karte mit einer URL ist als Ganzes ein Link, der die Bedienelemente einer Komponente verdecken würde. Deshalb stoppt der Build dort.
 - Der Text einer Komponente zeigt keine andere Komponente: Ein Block darin bleibt Code.
 
-Für einen Block, der selbst einen Codeblock enthält, verwenden Sie außen mehr Backticks. Eine Komponente kann nicht heißen wie eine Direktive von Blyss, etwa `card`.
+Enthält ein Block selbst einen Codeblock, verwenden Sie außen mehr Backticks. Eine Komponente kann nicht heißen wie eine Direktive von Blyss, etwa `card`.
 
-Myst kennt keine Komponenten einer Website, aber seine Plugins ergänzen Direktiven auf dieselbe Weise. Die Syntax ist deshalb dieselbe, während ein Text, den Sie nach Myst mitnehmen, ein Plugin mit einer Direktive dieses Namens braucht.
+Myst kennt keine Komponenten einer Website, aber seine Plugins ergänzen Direktiven auf dieselbe Weise. Die Syntax ist deshalb dieselbe. Nehmen Sie einen Text nach Myst mit, braucht er dort aber ein Plugin mit einer Direktive vom Namen der Komponente.
 
 Mit 1.0.0 erstellte Websites nannten eine Komponente in doppelten geschweiften Klammern, wie es die Vorlagen weiterhin tun. In Markdown stoppt der Build bei einem solchen Block und nennt, was stattdessen zu schreiben ist.
 
@@ -143,16 +143,16 @@ Mit 1.0.0 erstellte Websites nannten eine Komponente in doppelten geschweiften K
 
 Die Platzhalter der Vorlage erhalten ihre Werte in dieser Reihenfolge; bei gleichen Namen ersetzen spätere Werte frühere:
 
-1. `{{baseUrl}}`, die URL der Website, `site.baseUrl`, und `{{basePath}}`, den Pfad einer Website [unterhalb eines Pfads](/de/books/blyss/bereitstellung/#unterhalb-eines-pfads).
+1. `{{baseUrl}}`, die URL der Website (`site.baseUrl`), und `{{basePath}}`, den Pfad einer Website [unterhalb eines Pfads](/de/books/blyss/bereitstellung/#unterhalb-eines-pfads).
 2. Sprachlabels als `{{<key>Label}}`.
 3. Einfache Einstellungen als `{{<einstellung>}}`.
 4. Front-Matter-Felder wie `{{title}}` und `{{content}}` für den gerenderten Text.
 5. Werte der Datendatei.
 6. `{{id}}`, eindeutig pro Vorkommen, etwa `componentSlider-1`.
 
-Labels, Einstellungen und Front Matter werden HTML-escaped; Rückgabewerte der Datendatei werden unverändert eingesetzt und müssen bei Bedarf selbst escaped werden. Ein Platzhalter ohne Wert ist leer, etwa für ein Feld, das einem Text fehlt.
+Labels, Einstellungen und Front Matter werden HTML-escaped. Rückgabewerte der Datendatei werden unverändert eingesetzt und müssen bei Bedarf selbst escaped werden. Ein Platzhalter ohne Wert ist leer, etwa für ein Feld, das einem Text fehlt.
 
-Die optionale Datendatei exportiert eine Funktion, die für jede Sprache und jeden Block aufgerufen wird, bevor die vorige Ausgabe gelöscht wird:
+Die optionale Datendatei exportiert eine Funktion. Der Build ruft sie für jede Sprache und jeden Block auf, bevor er die vorige Ausgabe löscht:
 
 ```js
 export default function ({ settings, languageKey, content, texts, source, frontMatter, escapeHtml, refuse }) {
@@ -170,18 +170,18 @@ Die Funktion erhält unter anderem:
 - `texts`: die durch `###` eingeleiteten Textabschnitte.
 - `basePath`: den Pfad einer Website unterhalb eines Pfads, für URLs, die die Datendatei schreibt.
 - `labels`: die Labels der Sprache.
-- `renderDocument`: eine Funktion, die das HTML eines Markdown-Texts liefert, gelesen wie der Text einer Seite, eines Beitrags oder eines Dokuments.
+- `renderDocument`: eine Funktion, die das HTML eines Markdown-Texts liefert. Sie liest ihn wie den Text einer Seite, eines Beitrags oder eines Dokuments.
 - `refuse`: erzeugt einen Fehler zu einer Einstellung, der die Komponente nennt.
-- `urlOf`: eine asynchrone Funktion, die die URL der Datei liefert, die eine Einstellung nennt, wie in `await urlOf("cover", cover)`. Sie findet die Datei so, wie [Widgets](#dateien-eines-widgets) ihre finden, veröffentlicht sie bei Bedarf und stoppt den Build, wenn sie fehlt. Mit `{ module: true }` als drittem Argument weist sie auch JSX und Typescript ab, die kein Browser ausführen kann, und warnt vor einem Modul, das ein Paket über seinen Namen importiert.
+- `urlOf`: eine asynchrone Funktion, wie in `await urlOf("cover", cover)`. Sie liefert die URL der Datei, die eine Einstellung nennt. Dabei findet sie die Datei so, wie [Widgets](#dateien-eines-widgets) ihre finden, und veröffentlicht sie bei Bedarf. Fehlt die Datei, stoppt die Funktion den Build. Mit `{ module: true }` als drittem Argument weist sie auch JSX und Typescript ab, die kein Browser ausführen kann. Außerdem warnt sie dann vor einem Modul, das ein Paket über seinen Namen importiert.
 - `block`: ob ein Block in einem Text die Komponente zeigt und nicht die unveränderte Komponente, die jeder Build vorbereitet.
 
 Die Datendatei erhält die Überschreibungen eines Blocks wie gewöhnliche Einstellungen und Texte.
 
 Neben dieser Funktion kann eine Datendatei exportieren:
 
-- `code`: Mit `true` besteht der Text der Komponente aus Code oder Daten, die sie so erhält, wie sie geschrieben sind, und nicht aus Markdown.
+- `code`: Mit `true` besteht der Text der Komponente aus Code oder Daten und nicht aus Markdown. Die Komponente erhält ihn so, wie er geschrieben ist.
 - `languages`: die Sprachen der [Codeblöcke](#diagramme-und-codeblöcke), die die Komponente zeigt.
-- `directives`: weitere Direktiven, die die Komponente zeigen, etwa solche von Myst. Wie in einem Plugin von Myst hat jede einen `name`. `arg` ist die Einstellung, die der Text hinter dem Namen setzt, `options` nennt die Einstellungen, die die Direktive haben kann, und `ignores` jene Optionen von Myst, die nichts ändern und vor denen der Build warnt. Jede andere Option stoppt den Build; ohne `options` kann eine Direktive jede Einstellung haben.
+- `directives`: weitere Direktiven, die die Komponente zeigen, etwa solche von Myst. Wie in einem Plugin von Myst hat jede einen `name`. `arg` ist die Einstellung, die der Text hinter dem Namen setzt. `options` nennt die Einstellungen, die die Direktive haben kann. `ignores` nennt jene Optionen von Myst, die nichts ändern; der Build warnt vor ihnen. Jede andere Option stoppt den Build; ohne `options` kann eine Direktive jede Einstellung haben.
 - `renderer`: siehe [Markdown im Browser](#markdown-im-browser).
 
 So machen es die Widgets des Starters:
@@ -207,7 +207,7 @@ Wer eine Komponente entwickelt, fordert den Renderer mit einer Zeile in der Date
 export const renderer = true;
 ```
 
-Der Build veröffentlicht dann die Module, mit denen er selbst Markdown liest, samt ihren Bibliotheken unter `/components/blyss-renderer/`. Ein Skript der Komponente importiert den Renderer von dort:
+Der Build veröffentlicht dann seine eigenen Module zum Lesen von Markdown samt ihren Bibliotheken unter `/components/blyss-renderer/`. Ein Skript der Komponente importiert den Renderer von dort:
 
 ```js
 const { renderDocument, withBasePath, withExternalLinks } = await import("../blyss-renderer/renderer.js");
@@ -217,9 +217,9 @@ const html = withBasePath(withExternalLinks(renderDocument(markdown, "this text"
 - `renderDocument(markdown, name, labels)` liefert dasselbe HTML wie die gleichnamige Funktion der Datendatei. `name` benennt den Text in einer Fehlermeldung, `labels` sind die einer Sprache.
 - `withExternalLinks(html, baseUrl)` öffnet Links zu anderen Websites in einem neuen Tab, wie der Build es auf jeder Seite tut.
 - `withBasePath(html, basePath)` ergänzt URLs, die mit `/` beginnen, um den Pfad einer Website unterhalb eines Pfads.
-- Ein Text, der sich nicht lesen lässt, wirft einen Fehler mit der Meldung des Builds.
+- Ein nicht lesbarer Text wirft einen Fehler mit der Meldung des Builds.
 
-Importieren Sie den Renderer erst, wenn das Skript ihn braucht, wie die Live-Demo es tut, da er groß ist. Er wird unter der Lizenz von Blyss, der GPL-3.0, veröffentlicht, zusammen mit den Lizenzen von marked, Temml und highlight.js.
+Der Renderer ist groß. Importieren Sie ihn deshalb erst bei Bedarf, wie die Live-Demo es tut. Er wird unter der Lizenz von Blyss, der GPL-3.0, veröffentlicht. Die Lizenzen von marked, Temml und highlight.js liegen ihm bei.
 
 ## Player
 
@@ -231,9 +231,9 @@ Der Starter enthält drei Player, die eine Wiedergabeliste Element für Element 
 
 Die [Demo](/de/books/demo/komponenten/medienplayer/) zeigt jeden von ihnen. Der Block eines Players enthält seine Wiedergabeliste: die erste Liste seines Textes, ein Element pro Zeile. Der Text vor der Liste leitet den Player ein.
 
-- Ein Link spielt sein Ziel ab, sein Text ist der Titel des Elements: eine Video- oder Audiodatei, ein Stream in HTTP Live Streaming (HLS) oder Dynamic Adaptive Streaming over HTTP (DASH), deren Dateien auf `.m3u8` und `.mpd` enden, oder ein Video auf Youtube oder Vimeo.
-- Nach dem Link ist ein Bild das Vorschaubild des Elements, ein Link auf eine Webvtt-Datei (`.vtt`) seine Untertitel, mit dem Linktext als Namen, und der Rest seine Bildunterschrift. Der Name der Datei kann die Sprache der Untertitel angeben, wie `dawn.de.vtt`; sonst sind sie in der Sprache der Seite. Hat ein Element Untertitel in mehreren Sprachen, schaltet die Schaltfläche für Untertitel von einer zur nächsten. Untertitel von einer anderen Website brauchen deren Erlaubnis für Cross-Origin Resource Sharing (CORS), dann auch das Video.
-- Im Medienplayer zeigt ein Bild sich selbst, sein Alternativtext ist sein Titel, und ein Element ohne Link und Bild ist ein Text, der sich selbst zeigt; seine ersten Wörter sind sein Titel, mit höchstens 40 Zeichen. Ein Text darf mehrere Absätze haben: Rücken Sie jeden weiteren nach einer Leerzeile unter seinem Element ein. Die Wiedergabeliste des Medienplayers nennt vor dem Titel jedes Elements dessen Typ: Video, Audio, Stream bei HLS und DASH, Bild oder Text. Unter seinem Bildschirm nennt der Medienplayer das Element, das gerade läuft, mit seiner Bildunterschrift, außer bei einem Text, den der Bildschirm vollständig zeigt.
+- Ein Link spielt sein Ziel ab, und sein Text ist der Titel des Elements. Das Ziel ist eine Video- oder Audiodatei, ein Stream oder ein Video auf Youtube oder Vimeo. Ein Stream nutzt HTTP Live Streaming (HLS) oder Dynamic Adaptive Streaming over HTTP (DASH). Dateien von HLS enden auf `.m3u8`, Dateien von DASH auf `.mpd`.
+- Ein Bild nach dem Link ist das Vorschaubild des Elements, ein weiterer Link auf eine Webvtt-Datei (`.vtt`) liefert seine Untertitel. Der Text dieses Links ist der Name der Untertitel. Der Rest des Elements ist seine Bildunterschrift. Der Name der Datei kann die Sprache der Untertitel angeben, wie `dawn.de.vtt`; sonst sind sie in der Sprache der Seite. Hat ein Element Untertitel in mehreren Sprachen, schaltet die Schaltfläche für Untertitel von einer zur nächsten. Untertitel von einer anderen Website brauchen deren Erlaubnis für Cross-Origin Resource Sharing (CORS), dann auch das Video.
+- Im Medienplayer zeigt ein Bild sich selbst, und sein Alternativtext ist sein Titel. Ein Element ohne Link und Bild ist ein Text, der sich selbst zeigt. Seine ersten Wörter sind sein Titel, mit höchstens 40 Zeichen. Ein Text darf mehrere Absätze haben: Rücken Sie jeden weiteren nach einer Leerzeile unter seinem Element ein. Die Wiedergabeliste des Medienplayers nennt vor jedem Titel den Typ: Video, Audio, Stream (HLS und DASH), Bild oder Text. Unter seinem Bildschirm nennt der Medienplayer das laufende Element mit seiner Bildunterschrift. Eine Ausnahme ist ein Text, da ihn der Bildschirm vollständig zeigt.
 
 ```markdown
 - [Morgengrauen](/assets/media/dawn.mp4) ![Ein See im Morgengrauen](/assets/img/dawn.jpg) Der Himmel wird blau [Deutsch](/assets/media/dawn.de.vtt) [Englisch](/assets/media/dawn.en.vtt)
@@ -241,30 +241,30 @@ Die [Demo](/de/books/demo/komponenten/medienplayer/) zeigt jeden von ihnen. Der 
 - [Ein Video auf Youtube](https://www.youtube.com/watch?v=aqz-KE-bpKQ)
 ```
 
-Ein Player lehnt ein Element ab, das er nicht abspielen kann, wie der Audioplayer ein Video auf Youtube, und hält den Build an. Ohne Javascript bleibt die Wiedergabeliste eine Liste von Links. Eine Datei einer anderen Website oder einen Stream lädt ein Player erst, wenn Besuchende ihn abspielen.
+Kann ein Player ein Element nicht abspielen, lehnt er es ab und hält den Build an. So lehnt der Audioplayer ein Video auf Youtube ab. Ohne Javascript bleibt die Wiedergabeliste eine Liste von Links. Eine Datei einer anderen Website oder einen Stream lädt ein Player erst, wenn Besuchende ihn abspielen.
 
-Jeder Player zeigt einfache oder vollständige Bedienelemente, stets in einer Zeile. Einfache Bedienelemente spielen ab und halten an, springen zum nächsten oder vorigen Element, setzen die Position, schalten stumm und regeln die Lautstärke; im Video- und im Medienplayer zeigen sie auch Untertitel und Vollbild. Vollständige Bedienelemente fügen Geschwindigkeit, zufällige Reihenfolge, Wiederholung und Bild im Bild hinzu, dazu eine Schaltfläche, die die Wiedergabeliste zeigt und verbirgt. Untertitel, Wiederholung, zufällige Reihenfolge, Geschwindigkeit und Bild im Bild liegen im Einstellungsmenü, das die Schaltfläche mit dem Zahnrad am rechten Ende der Zeile öffnet, vor dem Vollbild; bei einfachen Bedienelementen erscheint das Zahnrad nur für ein Element mit Untertiteln. Ist die Zeile zu schmal, etwa auf einem Smartphone, verschwinden die Zeit, der Ton und die Schaltfläche der Wiedergabeliste hinter einer Schaltfläche mit einem Pfeil, die sie anstelle der übrigen Bedienelemente zeigt.
+Jeder Player zeigt einfache oder vollständige Bedienelemente, stets in einer Zeile. Einfache Bedienelemente spielen ab, halten an und springen zum nächsten oder vorigen Element. Sie setzen auch die Position, schalten stumm und regeln die Lautstärke. Im Video- und im Medienplayer zeigen sie zudem Untertitel und Vollbild. Vollständige Bedienelemente fügen Geschwindigkeit, zufällige Reihenfolge, Wiederholung und Bild im Bild hinzu. Dazu kommt eine Schaltfläche, die die Wiedergabeliste zeigt und verbirgt. Untertitel, Wiederholung, zufällige Reihenfolge, Geschwindigkeit und Bild im Bild liegen im Einstellungsmenü. Die Schaltfläche mit dem Zahnrad öffnet dieses Menü; sie steht am rechten Ende der Zeile, vor dem Vollbild. Bei einfachen Bedienelementen erscheint das Zahnrad nur für ein Element mit Untertiteln. Ist die Zeile zu schmal (etwa auf einem Smartphone), verschwinden die Zeit, der Ton und die Schaltfläche der Wiedergabeliste. Eine Schaltfläche mit einem Pfeil zeigt sie dann anstelle der übrigen Bedienelemente.
 
 Diese Einstellungen gelten im Block für einen Player und in `blyss.config.js` für alle:
 
 | Einstellung | Werte |
 | --- | --- |
-| `mode` | `inline`, der Standard, zeigt den Player in der Seite; `modal` zeigt an seiner Stelle eine Schaltfläche, mit dem ersten Vorschaubild, falls ein Element eines hat, die den Player in einem Overlay öffnet |
-| `controls` | `simple`, der Standard des Video- und des Audioplayers, oder `full`, der des Medienplayers |
-| `showPlaylist` | ob die Wiedergabeliste zu Beginn zu sehen ist; mit `false` ist sie anfangs verborgen, und die Schaltfläche der Wiedergabeliste zeigt sie, auch bei einfachen Bedienelementen |
-| `width` | `auto`, der Standard, oder eine CSS-Länge wie `40rem` oder `80%`: die Breite des Players in der Seite oder seines Overlays |
-| `height` | `auto`, der Standard, oder eine CSS-Länge ohne `%`: die Höhe des Bildschirms in der Seite und im Overlay; nicht für den Audioplayer |
+| `mode` | `inline` (der Standard) zeigt den Player in der Seite. `modal` zeigt an seiner Stelle eine Schaltfläche, die den Player in einem Overlay öffnet. Hat ein Element ein Vorschaubild, zeigt die Schaltfläche das erste. |
+| `controls` | `simple` (der Standard des Video- und des Audioplayers) oder `full` (der des Medienplayers) |
+| `showPlaylist` | ob die Wiedergabeliste zu Beginn zu sehen ist. Mit `false` ist sie anfangs verborgen; die Schaltfläche der Wiedergabeliste zeigt sie, auch bei einfachen Bedienelementen. |
+| `width` | `auto` (der Standard) oder eine CSS-Länge wie `40rem` oder `80%`. Das ist die Breite des Players in der Seite oder seines Overlays. |
+| `height` | `auto` (der Standard) oder eine CSS-Länge ohne `%`. Das ist die Höhe des Bildschirms in der Seite und im Overlay (nicht für den Audioplayer). |
 | `aspectRatio` | Breite und Höhe des Bildschirms, etwa `16/9`, solange `height` `auto` ist; nicht für den Audioplayer |
-| `repeat` | `off`, `all`, um die Wiedergabeliste nach ihrem letzten Element neu zu beginnen, oder `one`, um jedes Element zu wiederholen |
+| `repeat` | `off`, `all` (die Wiedergabeliste nach ihrem letzten Element neu beginnen) oder `one` (jedes Element wiederholen) |
 | `autoplayNext` | ob das nächste Element spielt, sobald eines endet |
 | `shuffle` | ob ein Player seine Elemente in zufälliger Reihenfolge spielt |
 | `imageDuration`, `textDuration` | wie lange der Medienplayer ein Bild oder einen Text zeigt, etwa `6s` |
-| `textStyle` | `plain`, der Standard, oder `statement`: Der Medienplayer zeigt einen Text zentriert, in Buchstaben, die mit dem Bildschirm wachsen, auf dem Farbverlauf des Themes |
+| `textStyle` | `plain` (der Standard) oder `statement`. Mit Letzterem zeigt der Medienplayer einen zentrierten Text auf dem Farbverlauf des Themes; seine Buchstaben wachsen mit dem Bildschirm. |
 | `libraryHls`, `libraryDash` | die URLs von hls.js und dash.js |
 
-Mit `width: auto` füllt ein Player seinen Platz in der Seite, und sein Overlay passt sich dem Fenster an. Besuchende schließen das Overlay mit seiner Schaltfläche oder Esc, was den Player anhält. Ebenso hält das Schließen des Overlays der Website die Player darin an. Liegt der Fokus im Medienplayer, spielt die Leertaste oder `k` ab und hält an, die Pfeiltasten nach links und rechts springen fünf Sekunden zurück und vor, die nach oben und unten ändern die Lautstärke, `m` schaltet stumm, `f` zeigt Vollbild, `c` die Untertitel, und `n` und `p` springen zum nächsten und vorigen Element.
+Mit `width: auto` füllt ein Player seinen Platz in der Seite, und sein Overlay passt sich dem Fenster an. Besuchende schließen das Overlay mit seiner Schaltfläche oder Esc, was den Player anhält. Ebenso hält das Schließen des Overlays der Website die Player darin an. Der Medienplayer hat Tastenkürzel, solange der Fokus in ihm liegt. Die Leertaste oder `k` spielt ab und hält an, `m` schaltet stumm. Die Pfeiltasten nach links und rechts springen fünf Sekunden zurück und vor, die nach oben und unten ändern die Lautstärke. `f` zeigt Vollbild und `c` die Untertitel, `n` und `p` springen zum nächsten und vorigen Element.
 
-Ein Video auf Youtube oder Vimeo zeigt statt seines Players einen Hinweis: Die Seite sendet nichts an Youtube oder Vimeo, bis Besuchende dem Laden zustimmen. Ein Bild von Youtube oder Vimeo, etwa deren Bild eines Videos, stoppt den Build: Nehmen Sie eine Kopie auf Ihrer Website als Vorschaubild. Der Player von Youtube kommt von `youtube-nocookie.com`. Die Texte jedes Players, darunter seine Beschriftungen und dieser Hinweis, stehen in `_content/<Sprache>/components/`.
+Ein Video auf Youtube oder Vimeo zeigt statt seines Players einen Hinweis. Die Seite sendet nichts an Youtube oder Vimeo, bis Besuchende dem Laden des Videos zustimmen. Ein Bild von Youtube oder Vimeo (etwa deren Bild eines Videos) stoppt den Build. Nehmen Sie stattdessen eine Kopie auf Ihrer Website als Vorschaubild des Videos. Der Player von Youtube kommt von `youtube-nocookie.com`. Die Texte jedes Players (darunter seine Beschriftungen und der Hinweis) stehen in `_content/<Sprache>/components/`.
 
 Die meisten Browser spielen diese Streams nur mit hls.js und dash.js ab, die ein Player lädt, wenn ein Stream spielt. Sie kommen standardmäßig von Jsdelivr; wie Sie sie selbst hosten, steht unter [Diagrammbibliotheken selbst hosten](#diagrammbibliotheken-selbst-hosten).
 
@@ -276,16 +276,16 @@ Der Starter enthält drei Diagrammkomponenten, jede für die freistehenden Codeb
 - flowchart.js: `flowchart` oder `flow`.
 - Vega-Lite: `vega-lite`.
 
-Beispiele stehen unter [Markdown-Würze](/de/books/blyss/verfassen/markdown-wuerze/#diagramme). Der Browser lädt jede Bibliothek erst, wenn ein Diagramm nahe am Fenster ist oder sein Overlay geöffnet wird; ohne Javascript oder wenn das Zeichnen scheitert, bleibt der Code sichtbar. Die Fehlermeldung und bei Flussdiagrammen `yes` und `no` stehen in den sprachabhängigen Komponententexten.
+Beispiele stehen unter [Markdown-Würze](/de/books/blyss/verfassen/markdown-wuerze/#diagramme). Der Browser lädt jede Bibliothek erst, wenn ein Diagramm nahe am Fenster ist oder sein Overlay geöffnet wird. Ohne Javascript oder wenn das Zeichnen scheitert, bleibt der Code sichtbar. Die Fehlermeldung und bei Flussdiagrammen `yes` und `no` stehen in den sprachabhängigen Komponententexten.
 
 Die Einstellungen und Bibliotheks-URLs jedes Diagramms erklärt `blyss.config.js`. Ein Block namens `{componentMermaid}` etwa gibt einem Diagramm einen Titel und Einstellungen, gefolgt von seinem Code. Vega-Lite erwartet JSON und stoppt den Build, wenn es ungültig ist; `"width": "container"` macht ein Diagramm so breit wie den Text. Diagramme übernehmen die Schrift ihrer Umgebung; die Farbe der Flussdiagramme steht in `components/componentFlowchart/componentFlowchart.css`.
 
-Eine Komponente kann Sprachen von Codeblöcken beanspruchen, indem ihre Datendatei `languages` exportiert, etwa `export const languages = ["mermaid"];`:
+Eine Komponente kann Sprachen von Codeblöcken beanspruchen. Dazu exportiert ihre Datendatei `languages`, etwa `export const languages = ["mermaid"];`:
 
 - Der Code kommt unverändert als `source` und escaped als `{{content}}`; `texts` ist leer.
 - Der gewöhnliche Codeblock verwendet die Einstellungen und den Text der Komponente; ein benannter Block liefert Überschreibungen.
 - Eine Sprache kann nur einer Komponente gehören, und `languages` muss eine Liste von Wörtern sein.
-- Ein solcher Codeblock zeigt seine Komponente auch in einer Liste, einem Zitat oder einer Direktive, aber nicht in einer Karte mit einer URL, bei der der Build stoppt.
+- Ein solcher Codeblock zeigt seine Komponente auch in einer Liste, einem Zitat oder einer Direktive. In einer Karte mit einer URL stoppt dagegen der Build.
 
 ### Diagrammbibliotheken selbst hosten
 
@@ -305,7 +305,7 @@ Standardmäßig kommen die Bibliotheken von Jsdelivr, das dabei die IP-Adresse d
 
 ## Widgets
 
-Ein *Widget* ist ein Modul in Javascript, das seinen Platz auf einer Seite mit etwas Eigenem füllt, etwa einem Formular, einem Spiel oder einem Rechner. Es folgt der [Spezifikation von anywidget](https://anywidget.dev/en/afm/), wie Widgets in [Myst](https://mystmd.org/guide/widgets), in Jupyter Book 2 und in Jupyter-Notebooks, sodass ein Modul ihnen allen dienen kann. Die Direktive `{anywidget}` von Myst zeigt es:
+Ein *Widget* ist ein Modul in Javascript, das seinen Platz auf einer Seite mit etwas Eigenem füllt. Beispiele sind ein Formular, ein Spiel oder ein Rechner. Ein Widget folgt der [Spezifikation von anywidget](https://anywidget.dev/en/afm/), wie Widgets in [Myst](https://mystmd.org/guide/widgets), Jupyter Book 2 und Jupyter-Notebooks. Deshalb kann ein Modul ihnen allen dienen. Die Direktive `{anywidget}` von Myst zeigt es:
 
 ````markdown
 ```{anywidget} /widgets/counter.mjs
@@ -316,10 +316,10 @@ Ein *Widget* ist ein Modul in Javascript, das seinen Platz auf einer Seite mit e
 ````
 
 - Der Text hinter dem Namen ist der Pfad des Moduls.
-- `css` ist der Pfad eines Stylesheets, und `class` nennt Klassen für das Element, das das Widget enthält.
+- `css` ist der Pfad eines Stylesheets. `class` nennt Klassen für das Element, das das Widget enthält.
 - Der Text enthält die Daten des Widgets, ein Objekt in JSON. Ohne ihn beginnt das Widget ohne Daten.
 
-Der Browser lädt das Modul, wenn das Widget in die Nähe des Fensters kommt. Lässt sich das Widget nicht anzeigen, nennt eine Meldung den Grund, und ohne Javascript steht ein Text an seiner Stelle: Beide stehen in `_content/<Sprache>/components/componentAnywidget.md`. Wie andere Komponenten kann ein Widget nicht in einer Karte mit einer URL stehen.
+Der Browser lädt das Modul, wenn das Widget in die Nähe des Fensters kommt. Lässt sich das Widget nicht anzeigen, nennt eine Meldung den Grund. Ohne Javascript steht ein Text an seiner Stelle. Die Meldung und der Text liegen in `_content/<Sprache>/components/componentAnywidget.md`. Wie andere Komponenten kann ein Widget nicht in einer Karte mit einer URL stehen.
 
 ### Ein Widget schreiben
 
@@ -338,12 +338,12 @@ export default {
 };
 ```
 
-- `model` enthält die Daten: `get` liest einen Wert, `set` ändert ihn, und `on` und `off` beginnen und beenden das Lauschen auf Änderungen, wie in `change:value`. Eine Seite behält keine Änderung: Sie beginnt bei jedem Laden mit den Daten ihres Textes. `save_changes` und `send`, die in einem Notebook Python erreichen, bewirken hier nichts.
-- `el` ist das Element, das zu füllen ist. Es steht in einem *Shadow Root*: Die Stile des Widgets erreichen die Seite nicht und die der Seite nicht das Widget, bis auf Schrift und Farben.
-- `signal` meldet, dass das Widget von der Seite verschwunden ist, für alles, was dann aufzuräumen ist. Myst übergibt es noch nicht.
+- `model` enthält die Daten: `get` liest einen Wert, und `set` ändert ihn. `on` und `off` beginnen und beenden das Lauschen auf Änderungen, wie in `change:value`. Eine Seite behält keine Änderung: Sie beginnt bei jedem Laden mit den Daten ihres Textes. `save_changes` und `send` erreichen in einem Notebook Python, bewirken hier aber nichts.
+- `el` ist das Element, das zu füllen ist. Es steht in einem *Shadow Root*: Die Stile des Widgets erreichen die Seite nicht. Auch die der Seite erreichen das Widget nicht, bis auf Schrift und Farben.
+- `signal` meldet, dass das Widget von der Seite verschwunden ist. Nutzen Sie `signal` für alles, was dann aufzuräumen ist. Myst übergibt es noch nicht.
 - Neben `render` kann ein Modul `initialize` exportieren, das davor läuft, oder eine Funktion, die beide zurückgibt.
 
-Ein Modul in Javascript, `.mjs` oder `.js`, ist fertig: Blyss veröffentlicht es unverändert, wie Myst, und ein Browser führt es ohne weitere Hilfe aus. Ein Widget kann auch in JSX oder Typescript geschrieben sein und Pakete von npm wie React verwenden. Dann macht Blyss das Modul daraus: siehe [Widgets mit Paketen und React](/de/books/blyss/komponenten/widgets-mit-paketen/).
+Ein Modul in Javascript (`.mjs` oder `.js`) ist fertig. Blyss veröffentlicht es unverändert, wie Myst, und ein Browser führt es ohne weitere Hilfe aus. Ein Widget kann auch in JSX oder Typescript geschrieben sein und Pakete von npm wie React verwenden. Dann macht Blyss das Modul daraus: siehe [Widgets mit Paketen und React](/de/books/blyss/komponenten/widgets-mit-paketen/).
 
 ### Dateien eines Widgets
 
@@ -356,9 +356,9 @@ Pfade bedeuten dasselbe wie in Myst:
 | `./counter.mjs` oder `counter.mjs` | neben der Markdown-Datei |
 | `https://example.org/counter.mjs` | auf einer anderen Website |
 
-- Über Myst hinaus findet ein Pfad, der mit `/` beginnt, auch eine Datei in `static/`, wie jeder Link in Blyss.
-- Legen Sie ein Widget aus mehreren Dateien in `widgets/` ab. Myst kopiert nur das Modul, das der Text nennt, deshalb ist ein Modul für beide Werkzeuge eine einzige Datei. Eine Datei an einem anderen Ort, etwa neben dem Text, wird allein und unter einem eigenen Namen veröffentlicht und kann deshalb die Dateien neben ihr nicht laden.
-- `directories.widgets` in `blyss.config.js` nennt ein anderes Verzeichnis als `widgets/`. Darin wird ein Name, der mit `.` oder `_` beginnt, nicht veröffentlicht.
+- Auch eine Datei in `static/` findet ein Pfad, der mit `/` beginnt, wie jeder Link in Blyss. Das geht über Myst hinaus.
+- Legen Sie ein Widget aus mehreren Dateien in `widgets/` ab. Myst kopiert nur das Modul, das der Text nennt. Deshalb ist ein Modul für beide Werkzeuge eine einzige Datei. Eine Datei an einem anderen Ort (etwa neben dem Text) wird allein und unter einem eigenen Namen veröffentlicht. Sie kann deshalb die Dateien neben ihr nicht laden.
+- `directories.widgets` in `blyss.config.js` nennt ein anderes Verzeichnis als `widgets/`. Darin werden Namen mit `.` oder `_` am Anfang nicht veröffentlicht.
 - In `blyss.config.js` beginnt ein relativer Pfad im Ordner der Website.
 - Eine fehlende Datei stoppt den Build, ebenso eine Datei, die sowohl `widgets/` als auch `static/widgets/` enthalten.
 

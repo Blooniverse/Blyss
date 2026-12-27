@@ -8,9 +8,9 @@ translationKey: blyss-authoring
 Alle Inhalte sind Markdown in `_content/<Sprache>/`, mit einem Verzeichnis für jede Art von Inhalt:
 
 - [Seiten und Beiträge](/de/books/blyss/verfassen/seiten-und-beitraege/): einzelne Seiten in `pages/` und datierte Beiträge mit Schlagwörtern in `posts/`, mit ihrem Front Matter und ihren URLs.
-- [Bücher](/de/books/blyss/verfassen/buecher/): die Dokumente einer Dokumentation wie dieser, im Verzeichnis jedes Buchs in `books/`, mit ihren [Abschnitten](/de/books/blyss/verfassen/buecher/dokumente/) und ihrer [Navigation](/de/books/blyss/verfassen/buecher/navigation/).
+- [Bücher](/de/books/blyss/verfassen/buecher/): die Dokumente einer Dokumentation wie dieser. Sie liegen im Verzeichnis jedes Buchs in `books/` und haben ihre [Abschnitte](/de/books/blyss/verfassen/buecher/dokumente/) und ihre [Navigation](/de/books/blyss/verfassen/buecher/navigation/).
 - [Übersetzungen](/de/books/blyss/verfassen/uebersetzungen/): wie Blyss die Fassungen einer Seite in mehreren Sprachen verknüpft.
-- [Markdown-Würze](/de/books/blyss/verfassen/markdown-wuerze/): Aufgabenlisten, Hinweisboxen und hervorgehobener Code sowie Formeln, Abbildungen, Diagramme und Fußnoten.
-- [Labels und Nummern](/de/books/blyss/verfassen/labels-nummern-referenzen/): Labels für die Elemente eines Textes, die Nummern seiner Abbildungen, Formeln und Fußnoten sowie Verweise auf sie.
+- [Markdown-Würze](/de/books/blyss/verfassen/markdown-wuerze/): Aufgabenlisten, Hinweisboxen, hervorgehobener Code, Formeln, Abbildungen, Diagramme und Fußnoten.
+- [Labels und Nummern](/de/books/blyss/verfassen/labels-nummern-referenzen/): Labels für die Elemente eines Textes und Verweise auf sie. Dazu kommen die Nummern von Abbildungen, Formeln und Fußnoten.
 
 Dieser Abschnitt liegt in `_content/de/books/blyss/verfassen/`; `index.md` ist seine Startseite.

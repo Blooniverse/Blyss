@@ -7,7 +7,7 @@ translationKey: blyss-navigation
 
 ## Navigation
 
-The navigation lists the start page of the documentation first, then its docs and sections, each section with its own docs and sections, sorted by `order` and title. It highlights the current doc. On wide screens, where it scrolls on its own beside the doc, the starter's `static/assets/js/book-navigation.js` keeps the current doc in view: each doc opens the navigation where the doc before in the same book left it, and scrolls it only as far as needed. The links below each doc lead to the previous and the next doc in the navigation.
+The navigation lists the start page of the documentation first. Its docs and sections follow, sorted by `order` and title. Each section lists its own docs and sections in the same way. The navigation highlights the current doc. On wide screens, it scrolls on its own beside the doc. There, the starter's `static/assets/js/book-navigation.js` keeps the current doc in view. Each doc opens the navigation where the doc before in the same book left it. The script then scrolls it only as far as needed. The links below each doc lead to the previous and the next doc in the navigation.
 
 ## Headings
 
@@ -20,4 +20,4 @@ Each heading of a doc gets an id from its text, as on Github: this one is `#head
 
 ## Templates
 
-`templates/book.html` arranges the docs: the navigation, the title, the table of contents, the text and the links to the previous and the next doc. Its placeholders are named `bookNavigation`, `bookToc` and `bookPager`, each in double curly braces. Without this template, docs use `templates/page.html`.
+`templates/book.html` arranges the docs: navigation, title, table of contents, text and the links to the previous and the next doc. Its placeholders are named `bookNavigation`, `bookToc` and `bookPager`, each in double curly braces. Without this template, docs use `templates/page.html`.

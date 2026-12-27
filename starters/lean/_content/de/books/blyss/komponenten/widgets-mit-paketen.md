@@ -5,7 +5,7 @@ order: 1
 translationKey: blyss-widgets-packages
 ---
 
-Ein [Widget](/de/books/blyss/komponenten/#widgets) in einfachem Javascript braucht kein Werkzeug: Blyss veröffentlicht es unverändert. Dieses Dokument ist für Widgets, die ein Browser nicht von selbst ausführen kann, weil sie in JSX oder Typescript geschrieben sind oder Pakete von npm verwenden. Blyss macht daraus fertige Module, mit [esbuild](https://esbuild.github.io/), einem schnellen *Bundler*, der eine Quelle und alles, was sie importiert, zusammenfügt.
+Ein [Widget](/de/books/blyss/komponenten/#widgets) in einfachem Javascript braucht kein Werkzeug: Blyss veröffentlicht es unverändert. Dieses Dokument ist für Widgets, die ein Browser nicht von selbst ausführen kann. Der Grund: Sie sind in JSX oder Typescript geschrieben oder verwenden Pakete von npm. Blyss macht daraus fertige Module mit [esbuild](https://esbuild.github.io/), einem schnellen *Bundler*. Er fügt eine Quelle mit allem zusammen, was sie importiert.
 
 ## Einrichten
 
@@ -36,17 +36,17 @@ Den Rest erledigen `npx blyss build` und `npm run dev`. Eine Website ohne solche
 | `counter.css` | veröffentlicht sie unverändert oder, wenn `counter.jsx` sie importiert, mit allem, was sie importiert |
 | `types.d.ts` | nichts: Sie enthält nur Typen |
 
-- **Javascript mit Paketen**: Lassen Sie den Namen der Datei auf `.jsx` enden, auch wenn sie kein JSX enthält. Ein Browser findet ein Paket nicht über seinen Namen, und der Build warnt vor einem fertigen Modul, das eines importiert. Der Text nennt in beiden Fällen `/widgets/counter.js`.
+- **Javascript mit Paketen**: Lassen Sie den Namen der Datei auf `.jsx` enden, auch wenn sie kein JSX enthält. Ein Browser findet ein Paket nicht über seinen Namen. Der Build warnt vor einem fertigen Modul, das eines importiert. Der Text nennt in beiden Fällen `/widgets/counter.js`.
 - **Gemeinsame Pakete**: Was mehrere Widgets verwenden, etwa React, wird einmal in `/widgets/blyss-shared/` veröffentlicht und einmal geladen.
 - **Fehler**: Bei einem Fehler in einer Quelle hält der Build an und nennt ihre Datei und Zeile, ebenso `npx blyss check`. Fehlt ein Paket, nennt er den Befehl, der es installiert.
-- **Typen**: esbuild entfernt sie, ohne sie zu prüfen, siehe [Die Typen prüfen](#die-typen-prüfen).
+- **Typen**: esbuild entfernt sie, ohne sie zu prüfen; siehe [Die Typen prüfen](#die-typen-prüfen).
 - **Stile**: Nennen Sie das Stylesheet in `:css:`, wie in `:css: /widgets/counter.css`, auch wenn die Quelle es importiert.
-- **Bilder**: Bewahren Sie sie in `static/` auf, und nennen Sie sie mit ihrer URL, in einem Stylesheet etwa mit `url(../assets/img/cup.svg)`. Für eine Website [unterhalb eines Pfads](/de/books/blyss/bereitstellung/#unterhalb-eines-pfads) ist eine solche relative URL nötig. Bilder, die das Stylesheet eines Pakets nennt, werden mit ihm veröffentlicht.
+- **Bilder**: Bewahren Sie sie in `static/` auf und nennen Sie sie mit ihrer URL, in einem Stylesheet etwa mit `url(../assets/img/cup.svg)`. Für eine Website [unterhalb eines Pfads](/de/books/blyss/bereitstellung/#unterhalb-eines-pfads) ist eine solche relative URL nötig. Nennt das Stylesheet eines Pakets Bilder, werden sie mit ihm veröffentlicht.
 - **Schriften**: Deklarieren Sie sie mit `@font-face` im Stylesheet der Website, denn in dem eines Widgets beachten Browser es nicht.
 
 ## Mit Paketen, aber ohne React
 
-Viele Bibliotheken bieten *Webkomponenten*, eigene HTML-Elemente, die kein Framework brauchen. Das ist `widgets/drinks.jsx` mit zweien von [Material Web](https://material-web.dev/), nach `npm install @material/web`:
+Viele Bibliotheken bieten *Webkomponenten*: eigene HTML-Elemente, die kein Framework brauchen. Das ist `widgets/drinks.jsx` mit zweien von [Material Web](https://material-web.dev/), nach `npm install @material/web`:
 
 ```js
 import "@material/web/button/filled-button.js";
@@ -97,13 +97,13 @@ class Boundary extends Component {
 export default { render: createRender(() => <Boundary><Counter /></Boundary>) };
 ```
 
-- **Daten**: `useModel` liefert die Daten des Textes. Bewahren Sie auf, was sich ändert, in `useState`, wie der Zähler es tut: Eine Seite speichert ohnehin keine Änderung, und das Widget läuft dann auch in Myst.
+- **Daten**: `useModel` liefert die Daten des Textes. Bewahren Sie in `useState` auf, was sich ändert, wie der Zähler es tut. Eine Seite speichert ohnehin keine Änderung, und das Widget läuft dann auch in Myst.
 - **Fehler**: React gibt einen Fehler nicht weiter, sodass ein Widget wortlos verschwinden würde. Die Klasse `Boundary` zeigt stattdessen seine Meldung.
-- **Stile**: Ein Widget steht in einem *Shadow Root*, den die Stile der Seite nicht erreichen. Das gilt auch für Bibliotheken, die ihre Stile in die Seite schreiben, siehe [MUI](#eine-bibliothek-die-ihre-stile-mitbringt-mui).
+- **Stile**: Ein Widget steht in einem *Shadow Root*, den die Stile der Seite nicht erreichen. Das gilt auch für Bibliotheken, die ihre Stile in die Seite schreiben; siehe [MUI](#eine-bibliothek-die-ihre-stile-mitbringt-mui).
 
 ### Kleiner mit Preact
 
-[Preact](https://preactjs.com/) leistet für die meisten Widgets dasselbe wie React, mit rund 8 statt 70 Kilobyte, komprimiert. Die Quelle bleibt, wie sie ist; nur die Pakete sind andere:
+[Preact](https://preactjs.com/) leistet für die meisten Widgets dasselbe wie React, mit rund 8 statt 70 Kilobyte (komprimiert). Die Quelle bleibt, wie sie ist; nur die Pakete sind andere:
 
 ```bash
 npm install preact react@npm:@preact/compat react-dom@npm:@preact/compat @anywidget/react
@@ -111,7 +111,7 @@ npm install preact react@npm:@preact/compat react-dom@npm:@preact/compat @anywid
 
 ### Eine Bibliothek, die ihre Stile mitbringt: MUI
 
-[MUI](https://mui.com/) schreibt seine Stile in den Kopf der Seite und öffnet seine Menüs an deren Ende, beides außerhalb des Widgets. Wenige Zeilen halten sie darin. Das ist `widgets/sizes.jsx`, nach `npm install @mui/material @emotion/react @emotion/styled @emotion/cache`, mit einer Liste `sizes` und einem `label` als Daten:
+[MUI](https://mui.com/) schreibt seine Stile in den Kopf der Seite und öffnet seine Menüs an deren Ende. Beides liegt außerhalb des Widgets, doch wenige Zeilen halten es darin. Das ist `widgets/sizes.jsx`, nach `npm install @mui/material @emotion/react @emotion/styled @emotion/cache`, mit einer Liste `sizes` und einem `label` als Daten:
 
 ```jsx
 import createCache from "@emotion/cache";
@@ -146,7 +146,7 @@ export default {
 };
 ```
 
-Die Variable `styles` enthält das Element für die Stile und `menus` das für die Menüs. MUI fügt React rund 70 Kilobyte hinzu, komprimiert: Sehen Sie sich zuerst eine kleinere Bibliothek an, oder ein paar Zeilen HTML.
+Die Variable `styles` enthält das Element für die Stile und `menus` das für die Menüs. MUI fügt React rund 70 Kilobyte hinzu (komprimiert). Sehen Sie sich zuerst eine kleinere Bibliothek an, oder ein paar Zeilen HTML.
 
 ## Die Typen prüfen
 
@@ -172,7 +172,7 @@ Die Typen prüft Typescript selbst, getrennt vom Build:
 3. Wenn eine Quelle ein Stylesheet importiert, legen Sie die Datei `widgets/types.d.ts` mit der Zeile `declare module "*.css";` an.
 4. Führen Sie `npx tsc` aus. Der Befehl schreibt nichts und nennt jeden Fehler mit Datei und Zeile.
 
-Auch der Build liest `tsconfig.json`. Kurze Namen, die Sie darin unter `paths` festlegen, funktionieren deshalb auch in Widgets. Behalten Sie aber den Wert von `jsx` bei: Mit `react` fehlt einem Widget React, und es lässt sich nicht anzeigen.
+Auch der Build liest `tsconfig.json`. Ihre kurzen Namen unter `paths` funktionieren deshalb auch in Widgets. Behalten Sie aber den Wert von `jsx` bei: Mit `react` fehlt einem Widget React, und es lässt sich nicht anzeigen.
 
 ## Ein Widget für Blyss und Myst
 
@@ -188,6 +188,6 @@ Myst veröffentlicht nur fertige Module. Ein Widget für beide Werkzeuge wird de
 
 3. Nennen Sie im Text `/widgets/counter.mjs`.
 
-Der Starter zeigt ein so gemachtes Widget, eine [Packliste mit Preact](/de/books/demo/komponenten/packliste/), mit seiner Quelle in `widgets/sources/`.
+Der Starter zeigt ein so gemachtes Widget: eine [Packliste mit Preact](/de/books/demo/komponenten/packliste/). Seine Quelle liegt in `widgets/sources/`.
 
-Wiederholen Sie den zweiten Schritt nach jeder Änderung der Quelle. Ein solches Modul enthält alles, was es braucht, auch React, das zwei davon auf einer Seite deshalb zweimal laden. Zwei Module mit derselben Webkomponente können nicht auf einer Seite stehen, da ein Browser jeden Namen nur einmal annimmt.
+Wiederholen Sie den zweiten Schritt nach jeder Änderung der Quelle. Ein solches Modul enthält alles, was es braucht, auch React. Zwei davon auf einer Seite laden React deshalb zweimal. Ein Browser nimmt jeden Namen nur einmal an, deshalb können zwei Module mit derselben Webkomponente nicht auf einer Seite stehen.
