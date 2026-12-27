@@ -5,7 +5,7 @@ order: 3
 translationKey: myst-roadmap
 ---
 
-Dieser Fahrplan nennt eine Reihenfolge, keine Termine. Die Einzelheiten stehen in den Issues auf Github: [Issue 145](https://github.com/Blooniverse/Blyss/issues/145) plant die Bausteine und Rollen, [Issue 161](https://github.com/Blooniverse/Blyss/issues/161) das Front Matter, die Komponenten und die Widgets.
+Dieser Fahrplan nennt eine Reihenfolge, keine Termine. Die Einzelheiten stehen in den Issues auf Github. [Issue 145](https://github.com/Blooniverse/Blyss/issues/145) plant die Bausteine und Rollen. In [Issue 161](https://github.com/Blooniverse/Blyss/issues/161) stehen die Pläne für das Front Matter, die Komponenten und die Widgets.
 
 Stand: 27. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/de/books/myst/fahrplan.md) steht auf Github.
 
@@ -15,7 +15,7 @@ Stand: 27. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 | --- | --- | --- |
 | 1.0.0 | Hinweisboxen, Abbildungen und Formeln wie in Myst | [32](https://github.com/Blooniverse/Blyss/pull/32) |
 | 1.0.0 | Labels, Nummern, `{admonition}`, Hinweisboxen zum Aufklappen und Abbildungen mit mehreren Bildern | [33](https://github.com/Blooniverse/Blyss/pull/33) |
-| 1.0.0 | Verweise auf Labels, auch mit den Rollen `{ref}`, `{numref}` und `{eq}` | [34](https://github.com/Blooniverse/Blyss/pull/34) |
+| 1.0.0 | Verweise auf Labels (auch mit den Rollen `{ref}`, `{numref}` und `{eq}`) | [34](https://github.com/Blooniverse/Blyss/pull/34) |
 | 1.0.0 | Optionen, die nur Myst verwendet, stoppen den Build nicht mehr: Er warnt und fährt fort | [84](https://github.com/Blooniverse/Blyss/pull/84) |
 | 2.0.0 | Raster und Karten | [153](https://github.com/Blooniverse/Blyss/pull/153) |
 | 2.0.0 | Der Parser von Myst als experimentelle Option, nach einem [Versuch](https://github.com/Blooniverse/Blyss/issues/159) | [160](https://github.com/Blooniverse/Blyss/pull/160) |
@@ -25,20 +25,20 @@ Stand: 27. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 | 2.0.0 | Widgets mit `{anywidget}`, Diagramme mit `{mermaid}` und Pfade wie in Myst | [165](https://github.com/Blooniverse/Blyss/pull/165) |
 | 2.0.0 | Ein Vergleich der Begriffe, in [Terminologie](/de/books/blyss/terminologie/) | [166](https://github.com/Blooniverse/Blyss/pull/166) |
 | 2.0.0 | Ein [Sonnensystem](/de/books/demo/komponenten/sonnensystem/), das zeigt, wie weit ein Widget gehen kann | [168](https://github.com/Blooniverse/Blyss/pull/168) |
-| 2.0.0 | [Widgets in JSX und Typescript](/de/books/blyss/komponenten/widgets-mit-paketen/), mit React und anderen Paketen von npm; fertige Module, `.mjs` und `.js`, werden unverändert veröffentlicht, wie in Myst | [170](https://github.com/Blooniverse/Blyss/pull/170) |
+| 2.0.0 | [Widgets in JSX und Typescript](/de/books/blyss/komponenten/widgets-mit-paketen/), mit React und anderen Paketen von npm. Fertige Module (`.mjs` und `.js`) werden unverändert veröffentlicht, wie in Myst | [170](https://github.com/Blooniverse/Blyss/pull/170) |
 
 ## Was als Nächstes kommt
 
 1. **Weitere Bausteine**: Tabs, Aufklapptexte, Randnotizen und Buttons. (Issue 145)
-2. **Rat zu den Bausteinen**: welcher wann hilft, für Autorinnen, Autoren und KI-Agenten, und wie eigenes HTML zu ihnen passt. (Issue 145)
+2. **Rat zu den Bausteinen**: welcher wann hilft und wie eigenes HTML zu ihnen passt. Der Rat richtet sich an Autorinnen, Autoren und KI-Agenten. (Issue 145)
 3. **Kleine Rollen**: Abkürzungen, Tasten, tief- und hochgestellter, gelöschter und unterstrichener Text sowie Kapitälchen. (Issue 145)
-4. **Weitere Direktiven**: Tabellen mit Beschriftung, Tabellen aus Listen und aus kommagetrennten Werten (CSV), Code mit Beschriftung und Dateinamen, Zitate mit ihrer Quelle, Glossare und ein Inhaltsverzeichnis. (Issue 145)
+4. **Weitere Direktiven**: Tabellen mit Beschriftung sowie Tabellen aus Listen und aus kommagetrennten Werten (CSV). Dazu kommen Code mit Beschriftung und Dateinamen, Zitate mit ihrer Quelle, Glossare und ein Inhaltsverzeichnis. (Issue 145)
 
 Bei Bedarf, sobald eine Website es braucht:
 
 - **Komponenten als Pakete** von npm, sobald ihre Schnittstelle stabil ist ([Issue 92](https://github.com/Blooniverse/Blyss/issues/92)). [Widgets](/de/books/blyss/komponenten/widgets-mit-paketen/) können schon heute aus Paketen stammen.
-- **Ganz YAML** im Front Matter, etwa Texte aus mehreren Zeilen, durch ein weiteres Paket. (Issue 161)
-- **Kleine interaktive Erklärungen**, etwa ein Rezept in einem Text, dessen Zahlen einem Schieberegler folgen. (Issue 145)
+- **Ganz YAML** im Front Matter (etwa Texte aus mehreren Zeilen), durch ein weiteres Paket. (Issue 161)
+- **Kleine interaktive Erklärungen** – etwa ein Rezept in einem Text, dessen Zahlen einem Schieberegler folgen. (Issue 145)
 
 ## Was erwogen wird
 
@@ -47,7 +47,7 @@ Diese Teile von Myst würden zu Blyss passen, aber kein Issue plant sie. Ein Pla
 - **Links über die Datei**, wie in `[das nächste Dokument](./naechstes.md)`. Das würde die größte Lücke zwischen den beiden Werkzeugen schließen.
 - **Zitate mit Quellenangabe und Literaturverzeichnisse**, ein Kern des wissenschaftlichen Schreibens.
 - **Verborgene Bemerkungen**: Zeilen, die mit `%` beginnen und die Blyss heute zeigt.
-- **Mehr Warnungen**: vor Direktiven und Rollen von Myst, die Blyss noch nicht kennt, und vor Links auf Labels, die einer Seite fehlen. Beides bleibt heute unbemerkt.
+- **Mehr Warnungen**: vor Direktiven und Rollen von Myst, die Blyss noch nicht kennt. Auch Links auf Labels, die einer Seite fehlen, könnten eine Warnung auslösen. Beides bleibt heute unbemerkt.
 - **Bilder neben dem Text**, genannt mit einem relativen Pfad.
 - **Definitionslisten**, Verweise mit `@`, Optionen in den Klammern wie in `{tip .dropdown}` und die Zeilen `^^^` und `+++` in Karten.
 - **Nummerierte Überschriften** und Verweise von einer Seite auf eine andere.
@@ -59,4 +59,4 @@ Diese Teile von Myst würden zu Blyss passen, aber kein Issue plant sie. Ein Pla
 
 ## Wie sich der Fahrplan ändert
 
-Aus einer Idee wird ein Plan, sobald ein Issue sie beschreibt. Wer ändert, was Blyss von Myst liest, aktualisiert dieses Buch im selben Pull Request, und ein Issue, das einen Schritt plant, bekommt hier seine Zeile. Fehlt etwas? [Eröffnen Sie ein Issue](https://github.com/Blooniverse/Blyss/issues) und schreiben Sie, wofür Sie es brauchen.
+Aus einer Idee wird ein Plan, sobald ein Issue sie beschreibt. Wer ändert, was Blyss von Myst liest, aktualisiert dieses Buch im selben Pull Request. Ein Issue, das einen Schritt plant, bekommt hier seine Zeile. Fehlt etwas? [Eröffnen Sie ein Issue](https://github.com/Blooniverse/Blyss/issues) und schreiben Sie, wofür Sie es brauchen.

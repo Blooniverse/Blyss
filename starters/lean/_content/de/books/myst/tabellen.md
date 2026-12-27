@@ -5,9 +5,9 @@ order: 5
 translationKey: myst-specs
 ---
 
-Diese Tabellen fassen zusammen, was Myst Schreibenden bietet und was Blyss daraus macht. Sie sind ein Überblick: Die [Spezifikation](https://mystmd.org/spec) und der [Leitfaden von Myst](https://mystmd.org/guide), beide auf Englisch, enthalten die Einzelheiten, der [Fahrplan](/de/books/myst/fahrplan/) die Pläne.
+Diese Tabellen fassen zusammen, was Myst Schreibenden bietet und was Blyss daraus macht. Sie sind ein Überblick. Die Einzelheiten stehen in der [Spezifikation](https://mystmd.org/spec) und im [Leitfaden von Myst](https://mystmd.org/guide) (beide auf Englisch), die Pläne im [Fahrplan](/de/books/myst/fahrplan/).
 
-Stand: 27. Dezember 2026, mit Blyss 2.0.0, das noch nicht erschienen ist, und `mystmd` 1.15.0. Myst nennt seine Spezifikation unfertig, also kann sich auch seine Seite ändern.
+Stand: 27. Dezember 2026, mit `mystmd` 1.15.0 und Blyss 2.0.0 (noch nicht erschienen). Myst nennt seine Spezifikation unfertig, also kann sich auch seine Seite ändern.
 
 ## Der Stand
 
@@ -17,14 +17,14 @@ Stand: 27. Dezember 2026, mit Blyss 2.0.0, das noch nicht erschienen ist, und `m
 | Teilweise | Blyss liest einen Teil davon |
 | Geplant | ein Issue plant es, ohne Termin |
 | Erwogen | es würde zu Blyss passen, aber kein Issue plant es |
-| Nicht geplant | es dient Notebooks, dem Druck oder den Werkzeugen von Myst, oder Blyss hat einen anderen Weg |
+| Nicht geplant | es dient Notebooks, dem Druck oder den Werkzeugen von Myst; oder Blyss hat einen anderen Weg |
 
 Was mit einem Text geschieht, der etwas verwendet, das Blyss nicht kennt:
 
 - **Eine Direktive oder eine Rolle** bleibt im Text, wie sie geschrieben ist. Die Website wird erstellt, aber ohne Warnung.
 - **Eine Option**, die nur Myst verwendet, ändert nichts, und der Build warnt. Jede andere unbekannte Option stoppt den Build, da sie höchstwahrscheinlich ein Tippfehler ist.
 - **Ein Feld** des Front Matters ändert nichts, und der Build warnt.
-- **Ein Link mit Text** auf ein Label, das seiner Seite fehlt, wie in `[text](#label)`, wird ohne Warnung veröffentlicht und führt ins Leere. Ohne Text stoppt er den Build.
+- **Ein Link mit Text** kann ein Label nennen, das seiner Seite fehlt, wie in `[text](#label)`. Er wird dann ohne Warnung veröffentlicht und führt ins Leere. Ein solcher Link ohne Text stoppt den Build.
 
 ## Text und Struktur
 
@@ -78,7 +78,7 @@ Myst führt sie in seinem [Verzeichnis der Direktiven](https://mystmd.org/guide/
 | `{prf:theorem}`, `{prf:proof}`, `{prf:definition}` und Verwandte | Erwogen | [Sätze und Beweise](https://mystmd.org/guide/proofs-and-theorems) | |
 | `{exercise}`, `{solution}` | Erwogen | [Übungen](https://mystmd.org/guide/exercises) | |
 | `{code-cell}` | Nicht geplant | [Code, der läuft](https://mystmd.org/guide/notebooks-with-markdown) | Blyss führt keine Notebooks aus |
-| `{raw}`, `{div}` | Nicht geplant | HTML, LaTeX oder Typst, wie es ist, und eine Gruppe mit einer Klasse | HTML im Text funktioniert |
+| `{raw}`, `{div}` | Nicht geplant | HTML, LaTeX oder Typst, wie es ist; eine Gruppe mit einer Klasse | HTML im Text funktioniert |
 | `{index}`, `{show-index}` | Nicht geplant | ein Register wie am Ende eines gedruckten Buchs | |
 | `{myst}`, `{mdast}` | Nicht geplant | der Live-Editor von Myst und seine innere Struktur | die Komponente `componentLiveDemo` zeigt Markdown live |
 
@@ -121,7 +121,7 @@ Myst führt seine Felder unter [Frontmatter](https://mystmd.org/guide/frontmatte
 | `kernelspec`, `jupyter`, `execute`, `binder` | Nicht geplant | die Einstellungen von Notebooks | |
 | `venue`, `volume`, `issue`, `funding`, `arxiv` | Nicht geplant | Angaben zu einer Veröffentlichung in einer Zeitschrift | |
 
-Von YAML, der Sprache des Front Matters, liest Blyss Felder, Listen und Gruppen von Feldern. Ein Text aus mehreren Zeilen, der mit `|` oder `>` beginnt, stoppt den Build.
+Von YAML (der Sprache des Front Matters) liest Blyss Felder, Listen und Gruppen von Feldern. Ein Text aus mehreren Zeilen, der mit `|` oder `>` beginnt, stoppt den Build.
 
 ## Projekt und Ausgabe
 

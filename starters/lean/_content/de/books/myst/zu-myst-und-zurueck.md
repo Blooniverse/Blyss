@@ -44,17 +44,17 @@ Blyss beachtet weder `myst.yml` noch den Link oder `_build/`: `npx blyss build` 
 
 ### Was mitkommt
 
-- **Wie es ist**: Markdown, Hinweisboxen, Abbildungen, Formeln, Raster, Karten, Fußnoten, Labels, Verweise, Diagramme mit `{mermaid}` und Widgets, die fertige Module aus einer einzigen Datei sind, `.mjs` oder `.js`.
+- **Wie es ist**: Markdown, Hinweisboxen, Abbildungen, Formeln, Raster, Karten, Fußnoten, Labels, Verweise und Diagramme mit `{mermaid}`. Auch Widgets kommen mit, wenn sie fertige Module (`.mjs` oder `.js`) aus einer einzigen Datei sind.
 - **Nach einem Schritt**: Aus den Quellen von Widgets, etwa `widgets/counter.jsx`, macht Myst keine Module. Machen Sie selbst ein fertiges, wie in [Ein Widget für Blyss und Myst](/de/books/blyss/komponenten/widgets-mit-paketen/#ein-widget-für-blyss-und-myst).
 - **Mit einer Meldung**: Myst lässt die Felder weg, die nur Blyss hat, etwa `translationKey`.
 - **Gar nicht**: Komponenten wie `{componentGallery}`, `{contribution}` und `{recentPosts}`. Myst meldet eine unbekannte Direktive und zeigt ihren Quelltext. Ein [Plugin](https://mystmd.org/guide/javascript-plugins) desselben Namens könnte sie zeigen.
-- **Links zwischen Dokumenten**: Blyss schreibt `/de/books/demo/schreiben/`, aber Myst gibt seinen Seiten eigene Adressen, sodass ein solcher Link dort ins Leere führt. Schreiben Sie sie zu Links auf Dateien um, wie in `[Schreiben](./schreiben/index.md)`, wenn der Text für immer umzieht.
+- **Links zwischen Dokumenten**: Blyss schreibt `/de/books/demo/schreiben/`, aber Myst gibt seinen Seiten eigene Adressen. Ein solcher Link führt deshalb in Myst ins Leere. Wenn der Text für immer umzieht, verlinken Sie stattdessen die Dateien – wie in `[Schreiben](./schreiben/index.md)`.
 - **Die Reihenfolge der Dokumente**: Myst sortiert sie nach Dateinamen. Für Ihre eigene Reihenfolge zählen Sie die Dateien in `toc` auf, jede mit einem eigenen `file`.
 
 ## Einen Text von Myst zu Blyss bringen
 
 1. Kopieren Sie die Datei in die Website, etwa in `_content/de/pages/` oder in ein [Buch](/de/books/blyss/verfassen/buecher/).
-2. Kopieren Sie ihre Bilder nach `static/assets/img/`, und nennen Sie sie mit ihrem Pfad von dort, etwa `/assets/img/hafen.jpg`.
+2. Kopieren Sie ihre Bilder nach `static/assets/img/`. Nennen Sie die Bilder mit ihrem Pfad von dort, etwa `/assets/img/hafen.jpg`.
 3. Passen Sie an, was Blyss anders liest:
 
    | In Myst | In Blyss |
@@ -74,7 +74,7 @@ Blyss beachtet weder `myst.yml` noch den Link oder `_build/`: `npx blyss build` 
    npx blyss check
    ```
 
-   Sie nennt jede Datei, die den Build stoppen würde, und jede Option und jedes Feld, das Blyss nicht kennt.
+   Sie nennt jede Datei, die den Build stoppen würde. Außerdem nennt sie jede Option und jedes Feld, das Blyss nicht kennt.
 
 5. Sehen Sie die Seite durch, denn dies bleibt ohne Warnung:
 

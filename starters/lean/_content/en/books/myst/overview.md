@@ -9,9 +9,9 @@ translationKey: myst-overview
 
 Myst, pronounced like "mist", is short for Markedly Structured Text. The name stands for three things:
 
-- **A language**: a superset of Commonmark. It adds *directives*, blocks such as a callout or a figure, and *roles*, which do the same within a line. See [Directives](/en/books/blyss/authoring/markdown-spice/#directives).
-- **A [specification](https://mystmd.org/spec)**: it describes the language, the *abstract syntax tree* (AST), which is the structure that a program reads from a text, and test cases that a program can be checked against.
-- **A set of tools**: `mystmd`, the *Myst document engine*, reads such texts and makes websites, PDF files, Word documents and more from them.
+- **A language**: a superset of Commonmark. It adds *directives* (blocks such as a callout or a figure) and *roles*, which do the same within a line. See [Directives](/en/books/blyss/authoring/markdown-spice/#directives).
+- **A [specification](https://mystmd.org/spec)**: it describes the language and the *abstract syntax tree* (AST), the structure that programs read from a text. It also contains test cases that a program can be checked against.
+- **A set of tools**: the *Myst document engine* (`mystmd`) reads such texts. It makes websites, PDF files, Word documents and more from them.
 
 A short example, which Blyss and Myst read alike:
 
@@ -31,7 +31,7 @@ The rings of the gallery.
 
 ## What Jupyter Book 2 is
 
-[Jupyter Book](https://jupyterbook.org/) makes books and websites from texts and *notebooks*, documents that hold text, code and the results of that code. Version 2 is a new start: it is built on the Myst document engine, of which it is a ready-made configuration for books. By its own account, both do the same, and only the name of the command differs.
+[Jupyter Book](https://jupyterbook.org/) makes books and websites from texts and *notebooks*. Notebooks are documents that hold text, code and the results of that code. Version 2 is a new start, built on the Myst document engine. It is a ready-made configuration of that engine for books. By its own account, both do the same, and only the name of the command differs.
 
 Three names are easily confused:
 
@@ -47,8 +47,8 @@ Three names are easily confused:
 | --- | --- |
 | 2018 | Jupyter Book starts as a collection of scripts for textbooks. |
 | 2020 | Jupyter Book is rebuilt on Sphinx, and Myst is created to give Markdown the powers of Sphinx. A grant of the Sloan Foundation pays for the work. |
-| 2022 | The specification of Myst begins, and so does the document engine, a joint work of the Executable Books team with Curvenote and 2i2c. |
-| 2024 | Jupyter Book, with the Myst document engine, becomes a part of Project Jupyter. |
+| 2022 | The specification of Myst begins, and so does the document engine. The engine is a joint work of the Executable Books team with Curvenote and 2i2c. |
+| 2024 | Jupyter Book becomes a part of Project Jupyter, together with the Myst document engine. |
 | 2025 | Jupyter Book 2.0.0 is released in November. |
 
 The sources are the [history of Myst](https://mystmd.org/guide/background), the [history of Jupyter Book](https://jupyterbook.org/community/history) and its [releases](https://pypi.org/project/jupyter-book/#history).
@@ -62,7 +62,7 @@ The community has written down its [guiding principles](https://mystmd.org/guide
 - Extension points instead of special solutions.
 - A community leads the project, not a single company.
 
-One of them is not: for Myst, computing is a first-class citizen, with code that runs in the document. Blyss leaves that to Jupyter Book.
+One of them is not: Myst treats computing as a first-class citizen, with code that runs in the document. Blyss leaves that to Jupyter Book.
 
 ## Who else reads Myst
 
@@ -84,4 +84,4 @@ One of them is not: for Myst, computing is a first-class citizen, with code that
 | publish plain files that need no framework in the browser | yes | its pages are an application in React |
 | change every template yourself | yes, in plain HTML | themes in React |
 
-They do not exclude each other: the same Markdown can be a website with Blyss today and a book with Jupyter Book tomorrow. [To Myst and back](/en/books/myst/to-myst-and-back/) shows how.
+The two do not exclude each other. The same Markdown can be a website with Blyss today and a book with Jupyter Book tomorrow. [To Myst and back](/en/books/myst/to-myst-and-back/) shows how.

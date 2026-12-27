@@ -5,15 +5,15 @@ order: 1
 translationKey: myst-abstract
 ---
 
-**The idea.** A text should outlast the tool that publishes it. Blyss therefore invents as little syntax of its own as it can and follows [Myst](https://mystmd.org/), an open language for structured Markdown from the world of science. One Markdown file can then serve a website of Blyss, a book in Jupyter Book, an AI agent, and uses that nobody has thought of yet. [The reason why](/en/books/myst/reasons/) tells more.
+**The idea.** A text should outlast the tool that publishes it. Blyss therefore invents as little syntax of its own as it can. It follows [Myst](https://mystmd.org/), an open language for structured Markdown from the world of science. One Markdown file can then serve a website of Blyss, a book in Jupyter Book and an AI agent. It can even serve uses that nobody has thought of yet. [The reason why](/en/books/myst/reasons/) tells more.
 
-**Where Blyss stands.** Callouts, figures, formulae, grids, cards, diagrams, widgets, labels and references are written as in Myst, and so are the main fields of the front matter. Myst's own tool reads every Markdown file of the starter, more than 200. The only directives that it does not know are Blyss's own additions, such as the components of the website.
+**Where Blyss stands.** Callouts, figures, formulae, grids, cards, diagrams, widgets, labels and references are written as in Myst. So are the main fields of the front matter. Myst's own tool reads every Markdown file of the starter, more than 200. The only directives that it does not know are Blyss's own additions, such as the components of the website.
 
-**What comes next.** Tabs, dropdowns and asides, then small roles such as `{kbd}` and `{abbr}`, tables with captions, and glossaries. The [roadmap](/en/books/myst/roadmap/) gives an order, but no dates.
+**What comes next.** Tabs, dropdowns and asides come first. Then follow small roles such as `{kbd}` and `{abbr}`, tables with captions, and glossaries. The [roadmap](/en/books/myst/roadmap/) gives an order, but no dates.
 
-**What Myst is.** A language, a specification and a set of tools, made by the community of Project Jupyter. Jupyter Book 2 is a ready-made configuration of these tools. [Myst at a glance](/en/books/myst/overview/) introduces them.
+**What Myst is.** A language, a specification and a set of tools. The community of Project Jupyter makes them. Jupyter Book 2 is a ready-made configuration of these tools. [Myst at a glance](/en/books/myst/overview/) introduces them.
 
-**The details.** [Myst specs](/en/books/myst/specs/) lists the directives, roles and fields of Myst in tables, each with its status in Blyss.
+**The details.** [Myst specs](/en/books/myst/specs/) lists the directives, roles and fields of Myst in tables. Each comes with its status in Blyss.
 
 **In practice.** Four steps open a book of Blyss in Myst, and a short checklist brings a text from Myst to Blyss. The largest gap today is links from one doc to another, which each tool writes in its own way. See [To Myst and back](/en/books/myst/to-myst-and-back/).
 

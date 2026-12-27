@@ -5,7 +5,7 @@ order: 3
 translationKey: myst-roadmap
 ---
 
-This roadmap gives an order, not dates. The issues on Github hold the details: [issue 145](https://github.com/Blooniverse/Blyss/issues/145) plans the building blocks and roles, [issue 161](https://github.com/Blooniverse/Blyss/issues/161) the front matter, the components and the widgets.
+This roadmap gives an order, not dates. The issues on Github hold the details. The plans for the building blocks and roles are in [issue 145](https://github.com/Blooniverse/Blyss/issues/145). Those for the front matter, the components and the widgets are in [issue 161](https://github.com/Blooniverse/Blyss/issues/161).
 
 Status: 27 December 2026. The [latest version](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/en/books/myst/roadmap.md) is on Github.
 
@@ -14,8 +14,8 @@ Status: 27 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 | Version | Step | Pull request |
 | --- | --- | --- |
 | 1.0.0 | Callouts, figures and formulae as in Myst | [32](https://github.com/Blooniverse/Blyss/pull/32) |
-| 1.0.0 | Labels, numbers, `{admonition}`, callouts that open at a click, and figures with several images | [33](https://github.com/Blooniverse/Blyss/pull/33) |
-| 1.0.0 | References to labels, also with the roles `{ref}`, `{numref}` and `{eq}` | [34](https://github.com/Blooniverse/Blyss/pull/34) |
+| 1.0.0 | Labels, numbers, `{admonition}`, figures with several images, and callouts that open at a click | [33](https://github.com/Blooniverse/Blyss/pull/33) |
+| 1.0.0 | References to labels (also with the roles `{ref}`, `{numref}` and `{eq}`) | [34](https://github.com/Blooniverse/Blyss/pull/34) |
 | 1.0.0 | Options that only Myst uses no longer stop the build: it warns and goes on | [84](https://github.com/Blooniverse/Blyss/pull/84) |
 | 2.0.0 | Grids and cards | [153](https://github.com/Blooniverse/Blyss/pull/153) |
 | 2.0.0 | Myst's own parser as an experimental option, after a [trial](https://github.com/Blooniverse/Blyss/issues/159) | [160](https://github.com/Blooniverse/Blyss/pull/160) |
@@ -25,19 +25,19 @@ Status: 27 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 | 2.0.0 | Widgets with `{anywidget}`, diagrams with `{mermaid}`, and paths as in Myst | [165](https://github.com/Blooniverse/Blyss/pull/165) |
 | 2.0.0 | A comparison of terms, in [Terminology](/en/books/blyss/terminology/) | [166](https://github.com/Blooniverse/Blyss/pull/166) |
 | 2.0.0 | A [solar system](/en/books/demo/components/solar-system/), which shows how far a widget can go | [168](https://github.com/Blooniverse/Blyss/pull/168) |
-| 2.0.0 | [Widgets in JSX and Typescript](/en/books/blyss/components/widgets-with-packages/), with React and other packages of npm; finished modules, `.mjs` and `.js`, are published as they are, as in Myst | [170](https://github.com/Blooniverse/Blyss/pull/170) |
+| 2.0.0 | [Widgets in JSX and Typescript](/en/books/blyss/components/widgets-with-packages/), with React and other packages of npm. Finished modules (`.mjs` and `.js`) are published as they are, as in Myst | [170](https://github.com/Blooniverse/Blyss/pull/170) |
 
 ## What comes next
 
 1. **More building blocks**: tabs, dropdowns, asides and buttons. (Issue 145)
-2. **Advice on the building blocks**: which one helps when, for authors and for AI agents, and how HTML of one's own can match them. (Issue 145)
+2. **Advice on the building blocks**: which one helps when, and how HTML of one's own can match them. The advice is for authors and for AI agents. (Issue 145)
 3. **Small roles**: abbreviations, keys, subscript and superscript, deleted and underlined text, and small capitals. (Issue 145)
-4. **More directives**: tables with captions, tables from lists and from comma-separated values (CSV), code with a caption and a file name, quotations with their source, glossaries, and a table of contents. (Issue 145)
+4. **More directives**: tables with captions, and tables from lists and from comma-separated values (CSV). Also code with a caption and a file name, quotations with their source, glossaries, and a table of contents. (Issue 145)
 
 On demand, once a website needs them:
 
 - **Components as packages** of npm, once their interface is stable ([issue 92](https://github.com/Blooniverse/Blyss/issues/92)). [Widgets](/en/books/blyss/components/widgets-with-packages/) can come from packages already.
-- **All of YAML** in the front matter, such as texts of several lines, through a further package. (Issue 161)
+- **All of YAML** in the front matter (such as texts of several lines), through a further package. (Issue 161)
 - **Little interactive explanations**, such as a recipe in a text whose numbers follow a slider. (Issue 145)
 
 ## Under consideration
@@ -47,11 +47,11 @@ These parts of Myst would suit Blyss, but no issue plans them. A place on this l
 - **Links by file**, as in `[the next doc](./next.md)`. This would close the largest gap between the two tools.
 - **Citations and bibliographies**, a core of scientific writing.
 - **Hidden remarks**: lines that start with `%`, which Blyss shows today.
-- **More warnings**: for directives and roles of Myst that Blyss does not know yet, and for links to labels that a page lacks. Today, both pass without a word.
+- **More warnings**: for directives and roles of Myst that Blyss does not know yet. Links to labels that a page lacks could cause a warning, too. Today, both pass without a word.
 - **Images beside the text**, named by a relative path.
-- **Definition lists**, references with `@`, options in the braces as in `{tip .dropdown}`, and the lines `^^^` and `+++` in cards.
+- **Definition lists**, references with `@`, options in the braces (as in `{tip .dropdown}`), and the lines `^^^` and `+++` in cards.
 - **Numbered headings**, and references from one page to another.
-- **Including** other files, embedding parts of other pages, theorems, proofs and exercises.
+- **Including** other files and embedding parts of other pages, as well as theorems, proofs and exercises.
 - **More about authors and texts** in the front matter, such as affiliations, a licence, keywords and abbreviations.
 - **Myst's official test cases** as tests of Blyss.
 
@@ -59,4 +59,4 @@ These parts of Myst would suit Blyss, but no issue plans them. A place on this l
 
 ## How the roadmap changes
 
-An idea becomes a plan once an issue describes it. Whoever changes what Blyss reads of Myst updates this book in the same pull request, and an issue that plans a step gets its line here. Is something missing? [Open an issue](https://github.com/Blooniverse/Blyss/issues) and tell what you would use it for.
+An idea becomes a plan once an issue describes it. Whoever changes what Blyss reads of Myst updates this book in the same pull request. An issue that plans a step gets its line here. Is something missing? [Open an issue](https://github.com/Blooniverse/Blyss/issues) and tell what you would use it for.

@@ -7,7 +7,7 @@ translationKey: myst-specs
 
 These tables sum up what Myst offers to authors and what Blyss does with it. They are an outline: the [specification](https://mystmd.org/spec) and the [guide of Myst](https://mystmd.org/guide) have the details, and the [roadmap](/en/books/myst/roadmap/) has the plans.
 
-Status: 27 December 2026, with Blyss 2.0.0, which is not yet released, and `mystmd` 1.15.0. Myst calls its specification unfinished, so its side can change as well.
+Status: 27 December 2026, with `mystmd` 1.15.0 and Blyss 2.0.0 (not yet released). Myst calls its specification unfinished, so its side can change as well.
 
 ## The status
 
@@ -17,14 +17,14 @@ Status: 27 December 2026, with Blyss 2.0.0, which is not yet released, and `myst
 | Partly | Blyss reads a part of it |
 | Planned | an issue plans it, without a date |
 | Considered | it would suit Blyss, but no issue plans it |
-| Not planned | it serves notebooks, print or the tools of Myst, or Blyss has another way |
+| Not planned | it serves notebooks, print or the tools of Myst; or Blyss has another way |
 
 What happens to a text that uses something Blyss does not know:
 
 - **A directive or a role** stays in the text as it is written. The website builds, but without a warning.
 - **An option** that only Myst uses changes nothing, and the build warns. Any other unknown option stops the build, as it is most likely misspelt.
 - **A field** of the front matter changes nothing, and the build warns.
-- **A link with a text** to a label that its page lacks, as in `[text](#label)`, is published without a warning and leads nowhere. Without a text, it stops the build.
+- **A link with a text** can name a label that its page lacks, as in `[text](#label)`. It is then published without a warning and leads nowhere. Such a link without a text stops the build.
 
 ## Text and structure
 
@@ -78,7 +78,7 @@ Myst lists them in its [reference of directives](https://mystmd.org/guide/direct
 | `{prf:theorem}`, `{prf:proof}`, `{prf:definition}` and their kind | Considered | [theorems and proofs](https://mystmd.org/guide/proofs-and-theorems) | |
 | `{exercise}`, `{solution}` | Considered | [exercises](https://mystmd.org/guide/exercises) | |
 | `{code-cell}` | Not planned | [code that runs](https://mystmd.org/guide/notebooks-with-markdown) | Blyss runs no notebooks |
-| `{raw}`, `{div}` | Not planned | HTML, LaTeX or Typst as it is, and a group with a class | HTML in the text works |
+| `{raw}`, `{div}` | Not planned | HTML, LaTeX or Typst as it is; a group with a class | HTML in the text works |
 | `{index}`, `{show-index}` | Not planned | an index, as at the end of a printed book | |
 | `{myst}`, `{mdast}` | Not planned | the live editor of Myst and its inner structure | the component `componentLiveDemo` shows Markdown live |
 
@@ -121,7 +121,7 @@ Myst lists its fields under [Front matter](https://mystmd.org/guide/frontmatter)
 | `kernelspec`, `jupyter`, `execute`, `binder` | Not planned | the settings of notebooks | |
 | `venue`, `volume`, `issue`, `funding`, `arxiv` | Not planned | details of a publication in a journal | |
 
-Of YAML, the language of the front matter, Blyss reads fields, lists and groups of fields. A text of several lines, which starts with `|` or `>`, stops the build.
+Of YAML (the language of the front matter), Blyss reads fields, lists and groups of fields. A text of several lines, which starts with `|` or `>`, stops the build.
 
 ## Project and output
 
