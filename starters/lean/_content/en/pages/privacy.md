@@ -4,7 +4,7 @@ description: What this website does, and does not do, with your data.
 translationKey: privacy
 ---
 
-Replace this placeholder text in `_content/en/pages/privacy.md` with the privacy policy of your website. You know your hosting, your contact details and any services that you add.
+Replace this placeholder text in `_content/en/pages/privacy.md` with the privacy policy of your website: you know your hosting, your contact details and any services that you add.
 
 ### What Blyss does not do
 

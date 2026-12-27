@@ -4,7 +4,7 @@ description: Was diese Website mit Ihren Daten tut – und was nicht.
 translationKey: privacy
 ---
 
-Ersetzen Sie diesen Platzhaltertext in `_content/de/pages/datenschutz.md` durch die Datenschutzerklärung Ihrer Website. Sie kennen Ihr Hosting, Ihre Kontaktdaten und die von Ihnen hinzugefügten Dienste.
+Ersetzen Sie diesen Platzhaltertext in `_content/de/pages/datenschutz.md` durch die Datenschutzerklärung Ihrer Website: Sie kennen Ihr Hosting, Ihre Kontaktdaten und die von Ihnen hinzugefügten Dienste.
 
 ### Was Blyss nicht tut
 

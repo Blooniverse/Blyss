@@ -18,13 +18,13 @@ Bisher konnte Chatgpt mit reinem Text, einer fertigen Karte wie einem Wetterberi
 
 Blyss verwandelt Markdown-Texte in Websites und kennt eine ähnliche Wahl. Markdown ist einfach zu schreiben, Komponenten wie ein Slider sind ausgereift und HTML lässt viel Freiheit. Doch für ein neues Layout braucht es oft eine neue Komponente oder viel HTML. Ein Kasten mit kleineren Bausteinen schließt diese Lücke, für Autorinnen und Autoren ebenso wie für KI-Agenten.
 
-![Eine Person schreibt ein Raster mit zwei Wetterkarten. In einer breiten Ansicht stehen sie nebeneinander, auf einem Telefon untereinander. Zu sehen sind sechs Bausteine: Raster, Karte, Tabs, Aufklapptext, Randnotiz und Schaltfläche.](/assets/img/intelligent-ui-bricks.svg)
+![Eine Person schreibt ein Raster mit zwei Wetterkarten; in einer breiten Ansicht stehen sie nebeneinander, auf einem Telefon untereinander. Zu sehen sind sechs Bausteine: Raster, Karte, Tabs, Aufklapptext, Randnotiz und Schaltfläche.](/assets/img/intelligent-ui-bricks.svg)
 
 Die englisch beschriftete Abbildung zeigt den ganzen Baukasten. Raster und Karten sind fertig; Tabs, Aufklapptexte, Randnotizen und Schaltflächen sind noch geplant.
 
 ## Zuerst eine gemeinsame Sprache
 
-Bausteine nützen nur, wenn Menschen und KI-Agenten wissen, wie man sie schreibt. Blyss erfindet deshalb so wenig Eigenes wie möglich. Es folgt [Myst](https://mystmd.org/), einer Erweiterung von Markdown für wissenschaftliche und technische Texte. Auch Jupyter Book 2 baut darauf auf.
+Bausteine nützen nur, wenn Menschen und KI-Agenten wissen, wie man sie schreibt. Blyss erfindet deshalb so wenig Eigenes wie möglich: Es folgt [Myst](https://mystmd.org/), einer Erweiterung von Markdown für wissenschaftliche und technische Texte. Auch Jupyter Book 2 baut darauf auf.
 
 Das brauchte einige Vorbereitung, und alles Weitere beruht darauf:
 
@@ -103,4 +103,4 @@ Live für einzelne Lesende erstellte Seiten und personalisierte Layouts gehören
 
 Eine Idee bleibt für später: Zahlen innerhalb eines Satzes, die einem Schieberegler folgen, ohne Programm der Autorin oder des Autors.
 
-Der [Fahrplan](/de/books/myst/fahrplan/) zeigt den aktuellen Stand. Das [Issue auf Github](https://github.com/Blooniverse/Blyss/issues/145) enthält die Einzelheiten, offenen Fragen und Quellen. Die Abbildungen stammen aus diesem Issue.
+Der [Fahrplan](/de/books/myst/fahrplan/) zeigt den aktuellen Stand; das [Issue auf Github](https://github.com/Blooniverse/Blyss/issues/145) enthält die Einzelheiten, offenen Fragen und Quellen. Die Abbildungen stammen aus diesem Issue.

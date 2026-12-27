@@ -75,7 +75,7 @@ This title and this text are the overlay's own: they stand in the block of the s
 ::::{grid} 1 1 2 3
 
 :::{card} On the pages you choose
-The overlay waits as a bar at the bottom of the window. `overlay.showOn` in `blyss.config.js` switches it on or off for each kind of page. The kinds are pages, posts, docs, home pages, lists and "not found" pages.
+The overlay waits as a bar at the bottom of the window. `overlay.showOn` in `blyss.config.js` switches it on or off for each kind of page: pages, posts, docs, home pages, lists and "not found" pages.
 :::
 
 :::{card} Its own content

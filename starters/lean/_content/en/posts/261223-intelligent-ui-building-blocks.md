@@ -18,13 +18,13 @@ Chatgpt could once answer with plain text, a ready-made card (such as a weather 
 
 Blyss turns Markdown text into websites and faces a similar choice. Markdown is easy to write, components (such as a slider) are polished, and HTML gives authors freedom. But a new layout can mean a new component or a lot of HTML. A box of smaller blocks closes that gap, for authors and AI agents alike.
 
-![An author writes a grid with two weather cards. A wide view shows them side by side and a phone stacks them. Six blocks are pictured: grid, card, tabs, dropdown, aside and button.](/assets/img/intelligent-ui-bricks.svg)
+![An author writes a grid with two weather cards; a wide view shows them side by side and a phone stacks them. Six blocks are pictured: grid, card, tabs, dropdown, aside and button.](/assets/img/intelligent-ui-bricks.svg)
 
 The illustration shows the whole box. Grids and cards are ready; tabs, dropdowns, asides and buttons are still planned.
 
 ## First, a common language
 
-Blocks are only useful if people and AI agents know how to write them. Blyss therefore invents as little of its own as it can. It follows [Myst](https://mystmd.org/), an extension of Markdown for scientific and technical texts. Jupyter Book 2 builds on it too.
+Blocks are only useful if people and AI agents know how to write them. Blyss therefore invents as little of its own as it can: it follows [Myst](https://mystmd.org/), an extension of Markdown for scientific and technical texts. Jupyter Book 2 builds on it too.
 
 That took some preparation, and everything else rests on it:
 
@@ -103,4 +103,4 @@ Pages made live for each reader and personalised layouts are not part of the pla
 
 One idea remains for later: numbers within a sentence that follow a slider, without a program by the author.
 
-The [roadmap](/en/books/myst/roadmap/) shows the current state. The [issue on Github](https://github.com/Blooniverse/Blyss/issues/145) holds the details, open questions and sources. The illustrations come from that issue.
+The [roadmap](/en/books/myst/roadmap/) shows the current state; the [issue on Github](https://github.com/Blooniverse/Blyss/issues/145) holds the details, open questions and sources. The illustrations come from that issue.
