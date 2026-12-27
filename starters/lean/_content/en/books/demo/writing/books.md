@@ -15,7 +15,7 @@ You are reading one. This website has three books side by side:
 - This [Demo Book](/en/books/demo/), a tour for authors and readers.
 - [The Myst Compass](/en/books/myst/), on the language that Blyss shares with Myst and Jupyter Book.
 
-The "Books" menu in the top bar lists them all. Each has its own start page, its own navigation and its own links to the previous and the next doc. These links never stray into another book. Each book also has a feed of its own for feed readers: this one's is [`/en/books/demo/feed.xml`](/en/books/demo/feed.xml).
+The "Books" menu in the top bar lists them all. Each has its own start page, its own navigation and its own links to the previous and the next doc. These links never stray into another book. Each book also has a feed of its own for feed readers. This book's feed is [`/en/books/demo/feed.xml`](/en/books/demo/feed.xml).
 
 ## The code
 

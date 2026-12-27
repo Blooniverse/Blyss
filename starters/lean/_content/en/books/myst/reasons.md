@@ -15,7 +15,7 @@ It also means that nobody has to trust Blyss for ever. A tool that is easy to le
 
 ## More than a website
 
-Blyss builds websites, but it sees them as one use of a text among several. The Markdown file is the source, and it says what things *are*. This is a warning, that a numbered figure, and this sentence refers to that formula. Such a *structured text* can be used again and again:
+Blyss builds websites, but it sees them as one use of a text among several. The Markdown file is the source, and it says what things *are*: this is a warning, this is a numbered figure, and this sentence refers to that formula. Such a *structured text* can be used again and again:
 
 - **A website**, in every language and with any theme.
 - **A book** in Jupyter Book, from the same files.
