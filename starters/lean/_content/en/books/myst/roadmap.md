@@ -5,7 +5,7 @@ order: 3
 translationKey: myst-roadmap
 ---
 
-This roadmap gives an order, not dates. The issues on Github hold the details. The plans for the building blocks and roles are in [issue 145](https://github.com/Blooniverse/Blyss/issues/145). Those for the front matter, the components and the widgets are in [issue 161](https://github.com/Blooniverse/Blyss/issues/161).
+This roadmap gives an order, not dates. The issues on Github hold the details: [issue 145](https://github.com/Blooniverse/Blyss/issues/145) plans the building blocks and roles, [issue 161](https://github.com/Blooniverse/Blyss/issues/161) the front matter, the components and the widgets.
 
 Status: 27 December 2026. The [latest version](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/en/books/myst/roadmap.md) is on Github.
 

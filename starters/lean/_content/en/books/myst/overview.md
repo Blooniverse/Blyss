@@ -84,4 +84,4 @@ One of them is not: Myst treats computing as a first-class citizen, with code th
 | publish plain files that need no framework in the browser | yes | its pages are an application in React |
 | change every template yourself | yes, in plain HTML | themes in React |
 
-The two do not exclude each other. The same Markdown can be a website with Blyss today and a book with Jupyter Book tomorrow. [To Myst and back](/en/books/myst/to-myst-and-back/) shows how.
+The two do not exclude each other: the same Markdown can be a website with Blyss today and a book with Jupyter Book tomorrow. [To Myst and back](/en/books/myst/to-myst-and-back/) shows how.

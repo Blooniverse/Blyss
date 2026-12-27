@@ -9,7 +9,7 @@ A static-site generator could do well with a Markdown dialect of its own. Many d
 
 ## Texts that outlast their tool
 
-A text often lives longer than the software that shows it. Suppose its callouts, figures and references are written in a language that several tools read. A change of tool is then a matter of settings, not of rewriting. This holds in both directions. A text from Myst should feel at home in Blyss, and one from Blyss in Myst.
+A text often lives longer than the software that shows it. Suppose its callouts, figures and references are written in a language that several tools read. A change of tool is then a matter of settings, not of rewriting. This holds in both directions: a text from Myst should feel at home in Blyss, and one from Blyss in Myst.
 
 It also means that nobody has to trust Blyss for ever. A tool that is easy to leave is easier to choose.
 
@@ -32,7 +32,7 @@ Myst builds on [Commonmark](https://commonmark.org/), the common standard of Mar
 
 Myst comes from scientific and technical writing, which asks more of a text than most websites do. Figures and formulae have numbers that stay right when their order changes. References name their target, so that a wrong one is found. Images have alternative texts, authors have names, and formulae are formulae, not pictures.
 
-What helps a dissertation also helps a manual, a course and a blog. Blyss takes these standards over and is stricter in places. Where Myst shows "??" for a missing number, Blyss stops. The mistake is thus found before a reader finds it.
+What helps a dissertation also helps a manual, a course and a blog. Blyss takes these standards over and is stricter in places: where Myst shows "??" for a missing number, Blyss stops. The mistake is thus found before a reader finds it.
 
 ## Ideas from research
 

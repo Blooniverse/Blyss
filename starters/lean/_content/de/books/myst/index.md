@@ -4,7 +4,7 @@ description: Warum Blyss Myst folgt, wie weit es ist, was als Nächstes kommt un
 translationKey: myst
 ---
 
-[Myst](https://mystmd.org/) (kurz für Markedly Structured Text) ist Markdown für anspruchsvolle Texte, und Blyss folgt ihm. Dieses Buch ist der Kompass für diesen Kurs. Es nennt die Gründe für die Wahl, den heutigen Stand und die nächsten Schritte. Außerdem zeigt es die Wege von Blyss zu Myst und [Jupyter Book](https://jupyterbook.org/) und zurück.
+[Myst](https://mystmd.org/) (kurz für Markedly Structured Text) ist Markdown für anspruchsvolle Texte, und Blyss folgt ihm. Dieses Buch ist der Kompass für diesen Kurs: Es nennt die Gründe für die Wahl, den heutigen Stand und die nächsten Schritte. Außerdem zeigt es die Wege von Blyss zu Myst und [Jupyter Book](https://jupyterbook.org/) und zurück.
 
 ## Kapitel
 

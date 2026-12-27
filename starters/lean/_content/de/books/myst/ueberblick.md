@@ -84,4 +84,4 @@ Einer gehört nicht dazu: Für Myst ist das Rechnen gleichrangig mit dem Text, m
 | einfache Dateien veröffentlichen, die im Browser kein Framework brauchen | ja | die Seiten sind eine Anwendung in React |
 | jede Vorlage selbst ändern | ja, in einfachem HTML | Themes in React |
 
-Die beiden schließen einander nicht aus. Dasselbe Markdown kann heute eine Website mit Blyss sein und morgen ein Buch mit Jupyter Book. Wie das geht, zeigt [Zu Myst und zurück](/de/books/myst/zu-myst-und-zurueck/).
+Die beiden schließen einander nicht aus: Dasselbe Markdown kann heute eine Website mit Blyss sein und morgen ein Buch mit Jupyter Book. Wie das geht, zeigt [Zu Myst und zurück](/de/books/myst/zu-myst-und-zurueck/).

@@ -21,14 +21,14 @@ Blyss folgt Myst, wo immer es kann. Dieses Dokument nennt die Ausnahmen, damit S
 | Pfade, die mit `/` beginnen | der Ordner des Projekts | auch `static/` | so funktioniert jeder Link einer Website von Blyss |
 | Theme und Vorlage | zwei Wörter für eine Sache | zwei Dinge | ein [Theme](/de/books/blyss/vorlagen/#eigenes-theme) ist alles, was das Aussehen ausmacht, eine Vorlage eine Datei |
 
-Manches ist gar keine Frage von Myst. Sprachen, Übersetzungen, Beiträge, Schlagwörter und Feeds gehören zu einer Website. Blyss ordnet sie auf seine eigene Weise.
+Manches ist gar keine Frage von Myst. Sprachen, Übersetzungen, Beiträge, Schlagwörter und Feeds gehören zu einer Website; Blyss ordnet sie auf seine eigene Weise.
 
 ## Grenzen
 
 Diese Regeln entscheiden, was Blyss übernimmt:
 
 - **Die Sprache, nicht die Software.** Blyss hat drei Abhängigkeiten, von denen keine eigene hat. Der Parser von Myst allein bringt rund 60 Pakete mit. Er bleibt eine [experimentelle Option](/de/books/blyss/markdown-und-mehr/#mit-myst-parser-lesen).
-- **Text, nicht Rechnen.** Blyss führt keinen Code eines Textes aus: weder beim Erstellen einer Website noch im Browser der Besuchenden. Ausgenommen sind nur Komponenten und Widgets.
+- **Text, nicht Rechnen.** Blyss führt keinen Code eines Textes aus: weder beim Erstellen einer Website noch im Browser der Besuchenden – außer für Komponenten und Widgets.
 - **Das Web, nicht der Druck.** PDF-Dateien, Word-Dokumente und LaTeX sind die Sache von Myst.
 - **Einfache Seiten.** Was Blyss veröffentlicht, ist HTML, das sich ohne Javascript lesen lässt.
 - **Ein Schritt nach dem anderen.** Jeder Teil von Myst, den Blyss liest, braucht Tests und ein passendes Aussehen. Dazu kommen Dokumente in jeder Sprache des Starters.

@@ -54,7 +54,7 @@ Blyss takes no notice of `myst.yml`, the link or `_build/`: `npx blyss build` wo
 ## Bring a text from Myst to Blyss
 
 1. Copy the file into the website, such as into `_content/en/pages/` or into a [book](/en/books/blyss/authoring/books/).
-2. Copy its images into `static/assets/img/`. Name them by their path from there, such as `/assets/img/harbour.jpg`.
+2. Copy its images into `static/assets/img/` and name them by their path from there, such as `/assets/img/harbour.jpg`.
 3. Adapt what Blyss reads in another way:
 
    | In Myst | In Blyss |

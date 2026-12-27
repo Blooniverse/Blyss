@@ -5,7 +5,7 @@ order: 3
 translationKey: myst-roadmap
 ---
 
-Dieser Fahrplan nennt eine Reihenfolge, keine Termine. Die Einzelheiten stehen in den Issues auf Github. [Issue 145](https://github.com/Blooniverse/Blyss/issues/145) plant die Bausteine und Rollen. In [Issue 161](https://github.com/Blooniverse/Blyss/issues/161) stehen die Pläne für das Front Matter, die Komponenten und die Widgets.
+Dieser Fahrplan nennt eine Reihenfolge, keine Termine. Die Einzelheiten stehen in den Issues auf Github: [Issue 145](https://github.com/Blooniverse/Blyss/issues/145) plant die Bausteine und Rollen, [Issue 161](https://github.com/Blooniverse/Blyss/issues/161) das Front Matter, die Komponenten und die Widgets.
 
 Stand: 27. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/de/books/myst/fahrplan.md) steht auf Github.
 

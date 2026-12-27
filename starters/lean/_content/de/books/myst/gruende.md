@@ -9,13 +9,13 @@ Ein Static-Site-Generator käme gut mit einem eigenen Markdown-Dialekt aus. Viel
 
 ## Texte, die ihr Werkzeug überdauern
 
-Ein Text lebt oft länger als die Software, die ihn zeigt. Angenommen, mehrere Werkzeuge lesen die Sprache seiner Hinweisboxen, Abbildungen und Verweise. Dann ist ein Wechsel des Werkzeugs eine Frage der Einstellungen und kein Umschreiben. Das gilt in beide Richtungen. Ein Text aus Myst soll sich in Blyss zu Hause fühlen und einer aus Blyss in Myst.
+Ein Text lebt oft länger als die Software, die ihn zeigt. Angenommen, mehrere Werkzeuge lesen die Sprache seiner Hinweisboxen, Abbildungen und Verweise. Dann ist ein Wechsel des Werkzeugs eine Frage der Einstellungen und kein Umschreiben. Das gilt in beide Richtungen: Ein Text aus Myst soll sich in Blyss zu Hause fühlen und einer aus Blyss in Myst.
 
 Es heißt auch, dass niemand Blyss für immer vertrauen muss. Ein Werkzeug, das sich leicht verlassen lässt, wählt man leichter.
 
 ## Mehr als eine Website
 
-Blyss erstellt Websites, sieht in ihnen aber nur eine von mehreren Verwendungen eines Textes. Die Markdown-Datei ist die Quelle, und sie sagt, was die Dinge *sind*. Dies ist eine Warnung, dies eine nummerierte Abbildung, und dieser Satz verweist auf jene Formel. Ein solcher *strukturierter Text* lässt sich immer wieder verwenden:
+Blyss erstellt Websites, sieht in ihnen aber nur eine von mehreren Verwendungen eines Textes. Die Markdown-Datei ist die Quelle, und sie sagt, was die Dinge *sind*: Dies ist eine Warnung, dies eine nummerierte Abbildung, und dieser Satz verweist auf jene Formel. Ein solcher *strukturierter Text* lässt sich immer wieder verwenden:
 
 - **Eine Website**, in jeder Sprache und mit jedem Theme.
 - **Ein Buch** in Jupyter Book, aus denselben Dateien.
@@ -32,7 +32,7 @@ Myst baut auf [Commonmark](https://commonmark.org/) auf, dem gemeinsamen Standar
 
 Myst stammt aus dem wissenschaftlichen und technischen Schreiben, das von einem Text mehr verlangt als die meisten Websites. Abbildungen und Formeln haben Nummern, die stimmen, auch wenn sich ihre Reihenfolge ändert. Verweise nennen ihr Ziel, sodass ein falscher auffällt. Bilder haben Alternativtexte, Verfassende haben Namen, und Formeln sind Formeln und keine Bilder.
 
-Was einer Dissertation hilft, hilft auch einem Handbuch, einem Kurs und einem Blog. Blyss übernimmt diese Ansprüche und ist stellenweise strenger. Wo Myst für eine fehlende Nummer "??" zeigt, bleibt Blyss stehen. So fällt der Fehler auf, bevor ihn Lesende finden.
+Was einer Dissertation hilft, hilft auch einem Handbuch, einem Kurs und einem Blog. Blyss übernimmt diese Ansprüche und ist stellenweise strenger: Wo Myst für eine fehlende Nummer "??" zeigt, bleibt Blyss stehen. So fällt der Fehler auf, bevor ihn Lesende finden.
 
 ## Ideen aus der Forschung
 
@@ -40,7 +40,7 @@ Die Menschen hinter Myst und Jupyter Book forschen, lehren und veröffentlichen,
 
 ## Weniger erfinden, weniger lernen
 
-Jeder Name, den Blyss mit Myst teilt, muss nur einmal gelernt werden. Wer Myst kennt, kann sofort für Blyss schreiben. Wer Blyss lernt, lernt Myst nebenbei. Dessen Dokumentation beantwortet auch Fragen zu Blyss, für Menschen und KI-Agenten gleichermaßen.
+Jeder Name, den Blyss mit Myst teilt, muss nur einmal gelernt werden. Wer Myst kennt, kann sofort für Blyss schreiben; wer Blyss lernt, lernt Myst nebenbei. Dessen Dokumentation beantwortet auch Fragen zu Blyss, für Menschen und KI-Agenten gleichermaßen.
 
 Das hält Blyss außerdem klein. Eine Frage wie "Wie soll die Option heißen?" ist schon beantwortet.
 

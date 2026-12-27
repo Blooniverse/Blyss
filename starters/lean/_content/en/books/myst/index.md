@@ -4,7 +4,7 @@ description: Why Blyss follows Myst, how far it has come, what is next, and how 
 translationKey: myst
 ---
 
-[Myst](https://mystmd.org/) (short for Markedly Structured Text) is Markdown for demanding texts, and Blyss follows it. This book is the compass for that course. It tells why Blyss has chosen this course, where Blyss stands and where it goes next. The book also shows the routes from Blyss to Myst and [Jupyter Book](https://jupyterbook.org/), and back.
+[Myst](https://mystmd.org/) (short for Markedly Structured Text) is Markdown for demanding texts, and Blyss follows it. This book is the compass for that course: it tells why Blyss has chosen this course, where Blyss stands and where it goes next. The book also shows the routes from Blyss to Myst and [Jupyter Book](https://jupyterbook.org/), and back.
 
 ## Chapters
 
