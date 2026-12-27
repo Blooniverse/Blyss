@@ -188,6 +188,6 @@ Myst publishes finished modules only. A widget for both tools is therefore made 
 
 3. Name `/widgets/counter.mjs` in the text.
 
-The starter shows a widget made in this way: a [packing list with Preact](/en/books/demo/components/packing-list/). Its source is in `widgets/sources/`.
+The starter shows a widget made in this way: a [packing list with Preact](/en/books/demo/widgets/packing-list/). Its source is in `widgets/sources/`.
 
 Repeat the second step after each change of the source. Such a module holds all that it needs, also React. Two of them on one page therefore load React twice. A browser takes each name only once, so two modules with the same web component cannot stand on one page.

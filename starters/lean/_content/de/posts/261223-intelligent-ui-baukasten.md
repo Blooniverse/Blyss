@@ -84,7 +84,7 @@ Raster und Karten ordnen einen Text an. Mit `{anywidget}` kann eine Seite auch a
 }
 ```
 
-Der Text nennt das Programm und enthält das Rezept; [Widgets](/de/books/demo/komponenten/widgets/) zeigt den Code. Ein Widget kann so klein sein wie dieses oder so groß wie ein [Sonnensystem](/de/books/demo/komponenten/sonnensystem/). Wer entwickelt, kann Widgets [mit Paketen wie React](/de/books/blyss/komponenten/widgets-mit-paketen/) bauen.
+Der Text nennt das Programm und enthält das Rezept; [Widgets](/de/books/demo/widgets/) zeigt den Code. Ein Widget kann so klein sein wie dieses oder so groß wie ein [Sonnensystem](/de/books/demo/widgets/sonnensystem/). Wer entwickelt, kann Widgets [mit Paketen wie React](/de/books/blyss/komponenten/widgets-mit-paketen/) bauen.
 
 ## Was Blyss anders macht
 

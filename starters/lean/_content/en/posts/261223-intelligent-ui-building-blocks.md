@@ -84,7 +84,7 @@ Grids and cards arrange a text. With `{anywidget}`, a page can also respond to i
 }
 ```
 
-The text names the program and holds the recipe; [Widgets](/en/books/demo/components/widgets/) shows the code. A widget can be as small as this one or as large as a [solar system](/en/books/demo/components/solar-system/). Developers can build widgets [with packages such as React](/en/books/blyss/components/widgets-with-packages/).
+The text names the program and holds the recipe; [Widgets](/en/books/demo/widgets/) shows the code. A widget can be as small as this one or as large as a [solar system](/en/books/demo/widgets/solar-system/). Developers can build widgets [with packages such as React](/en/books/blyss/components/widgets-with-packages/).
 
 ## What Blyss does differently
 
