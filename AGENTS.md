@@ -149,11 +149,11 @@ These rules apply to the texts of `README.md`, `AGENTS.md` and the starter, `sta
 - Try to avoid several commas in one sentence, except in a short list. Use parentheses, a semicolon, an en dash or a new sentence instead:
   - **Before**: "Today is a wonderful day, and I am going to do this and that, but without a hat, and that's how I like it!"
   - **After**: "Today is a wonderful day, and I am going to do this and that; but without a hat – and that's how I like it!"
-  - In German, keep the commas that the grammar requires and split long sentences instead.
+  - This applies to both languages: varied punctuation shows the parts of a sentence at a glance. Use it in moderation. In German, keep the commas that the grammar requires.
 - Check a text with [Vale](https://vale.sh/): `vale sync` once, then `vale README.md AGENTS.md starters/lean`. `.vale.ini` and the style in `.github/styles/Blyss/` check most of these rules; `ci-dev-lint-prose.yml` annotates the lines that a pull request adds. Check yourself what Vale cannot:
   - It cannot judge a term or a gender form without a star, nor a translated piece of code or a link into the other language.
   - It checks that a paragraph spells out an abbreviation but not that it does so before the first use. It skips the abbreviations in lists.
-  - It suggests fewer commas only in English, and only where five or more words stand between two of them. Such a suggestion may stay if the sentence reads best as it is.
+  - It suggests fewer commas only where five or more words stand between two of them. It does not know which commas German grammar requires. A suggestion may stay if the sentence reads best as it is.
   - It skips the texts inside a fenced directive such as `{contribution}`, in the settings of a component and in `blyss.config.js`.
 
 ## Release posts
