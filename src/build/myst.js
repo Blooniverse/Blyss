@@ -1,7 +1,7 @@
 import { dollarmathPlugin } from "markdown-it-dollarmath";
 import { createTokenizer, tokensToMyst } from "myst-parser";
 import { BlyssError } from "../errors.js";
-import { alert, alertOf, directiveFence, isDirective, ownRoles, readDirective, roleOf } from "./directives.js";
+import { alert, alertOf, directiveFence, elementOf, isDirective, isPlain, ownRoles, plainRole, readDirective, references, roleOf } from "./directives.js";
 import { escapeHtml } from "./html.js";
 import { blockMath } from "./markdown.js";
 
@@ -112,12 +112,29 @@ function tokenizerOf(document) {
   }
   // MyST's roles that Blyss knows: {math} writes a formula, and {ref}, {numref} and {eq} a reference within the text of
   // a page, of a post or of a doc, but none within a link, one in HTML included (see the extension in directives.js).
-  // Any other role stays as it is written, words before a code span.
+  // One that is an element, such as {sub}, holds Markdown, which is read in its place, as that of a link is: so it knows
+  // of a link around it. Any other role stays as it is written, words before a code span.
   tokenizer.inline.ruler.at("parse_roles", (state, silent) => {
     const match = ownRole.exec(state.src.slice(state.pos, state.posMax));
-    if (!match || (match[1] !== "math" && (!document || state.linkLevel > 0))) return false;
-    if (!silent) Object.assign(state.push("blyss_role", "", 0), { content: match[3], markup: match[0], meta: { name: match[1] } });
-    state.pos += match[0].length;
+    if (!match) return false;
+    const [raw, name, run, written] = match;
+    if (references.includes(name) && (!document || state.linkLevel > 0)) return false;
+    const end = state.pos + raw.length;
+    if (!silent && elementOf(name) && !isPlain(name)) {
+      // The text of the role ends there for markdown-it, whose code spans would otherwise look for their end beyond it;
+      // what it remembers of the whole text, such as its code spans, waits until then.
+      const { src, posMax, cache, backticks, backticksScanned } = state;
+      const start = end - run.length - written.trimStart().length;
+      const stop = start + written.trim().length;
+      Object.assign(state, { src: src.slice(0, stop), pos: start, posMax: stop, cache: {}, backticks: {}, backticksScanned: false });
+      state.push("blyss_element_open", "", 1).meta = { element: elementOf(name), raw };
+      state.md.inline.tokenize(state);
+      state.push("blyss_element_close", "", -1);
+      Object.assign(state, { src, posMax, cache, backticks, backticksScanned });
+    } else if (!silent) {
+      Object.assign(state.push("blyss_role", "", 0), { content: written, markup: raw, meta: { name } });
+    }
+    state.pos = end;
     return true;
   });
   // A fence of colons opens a directive only with the name of one of Blyss's directives, and is text otherwise, as
@@ -194,13 +211,14 @@ const mdast = {
       type: "image",
       noCloseToken: true,
       isLeaf: true,
-      getAttrs: token => ({ url: token.attrGet("src"), title: token.attrGet("title") || undefined, alt: altOf(token.children ?? []) })
+      getAttrs: token => ({ url: token.attrGet("src"), title: token.attrGet("title") || undefined, alt: altOf(token.children ?? []), description: altOf(token.children ?? [], text => text) })
     },
     blyss_directive: { type: "blyssDirective", isLeaf: true, noCloseToken: true, getAttrs: token => ({ ...token.meta, value: token.content }) },
     // A formula between $$ within a line, which MyST gives the type of a formula of its own lines.
     math_inline_double: { type: "inlineDisplayMath", isLeaf: true, noCloseToken: true, getAttrs: token => ({ value: token.content }) },
     blyss_escape: { type: "blyssEscape", isLeaf: true, noCloseToken: true, getAttrs: token => ({ value: token.content, raw: token.markup }) },
     blyss_math: { type: "blyssMath", isLeaf: true, noCloseToken: true, getAttrs: token => ({ ...token.meta, value: token.content, raw: token.markup }) },
+    blyss_element: { type: "blyssElement", getAttrs: token => token.meta },
     blyss_role: { type: "blyssRole", isLeaf: true, noCloseToken: true, getAttrs: token => ({ ...token.meta, value: token.content, raw: token.markup }) }
   },
   hoistSingleImagesOutofParagraphs: false,
@@ -208,23 +226,25 @@ const mdast = {
   listItemParagraphs: false
 };
 
-// The description of an image, as marked has it: a formula and a footnote as they are written, code escaped, and a
-// reference, which would be a link, as words before a code span.
-const altOf = tokens => tokens.map(token => {
+// The description of an image, as marked has it: a formula and a footnote as they are written, code escaped, a role that
+// is an element as its text, and a reference, which would be a link, as words before a code span. The figure directive
+// escapes the description itself, so it takes one that is not escaped.
+const altOf = (tokens, escape = escapeHtml) => tokens.map(token => {
   switch (token.type) {
     case "math_inline": return `$${token.content}$`;
     case "math_inline_double": return `$$${token.content}$$`;
     case "footnote_ref": return `[^${token.meta.label}]`;
     case "blyss_role": {
       if (token.meta.name === "math") return token.markup;
+      if (isPlain(token.meta.name)) return escape(plainRole(token.meta.name, token.content).tokens[0].raw);
       const code = token.content.replaceAll("\n", " ");
-      return token.markup.slice(0, token.markup.indexOf("`")) + escapeHtml(/^ .*[^ ].* $/.test(code) ? code.slice(1, -1) : code);
+      return token.markup.slice(0, token.markup.indexOf("`")) + escape(/^ .*[^ ].* $/.test(code) ? code.slice(1, -1) : code);
     }
     case "softbreak":
     case "hardbreak": return "\n";
     case "code_inline":
-    case "blyss_escape": return escapeHtml(token.content);
-    default: return token.children ? altOf(token.children) : token.content;
+    case "blyss_escape": return escape(token.content);
+    default: return token.children ? altOf(token.children, escape) : token.content;
   }
 }).join("");
 
@@ -280,7 +300,7 @@ function quotationOf(node, text) {
 }
 
 const phrasing = new Set(["text", "emphasis", "strong", "delete", "link", "image", "break", "inlineCode", "inlineMath", "blyssRole",
-  "footnoteReference", "html", "inlineDisplayMath", "blyssEscape"]);
+  "footnoteReference", "html", "inlineDisplayMath", "blyssEscape", "blyssElement"]);
 
 function listOf(node, text) {
   const loose = node.children.some(item => item.children.some(child => child.type === "paragraph")) ||
@@ -377,9 +397,11 @@ function blockOf(node, text) {
   }
 }
 
-// A role that Blyss knows (see tokenizerOf): a formula, or a reference, whose text may precede its label.
+// A role that Blyss knows (see tokenizerOf): a formula, plain text in an element, or a reference, whose text may precede
+// its label.
 function tokenOfRole({ name, value, raw }, { reading }) {
   if (name === "math") return { type: "inlineMath", raw, latex: value, display: false, file: reading.file };
+  if (isPlain(name)) return plainRole(name, value, raw);
   const [, written = "", label = value.trim()] = /^([\s\S]*?)\s*<([^<>\s]+)>$/.exec(value.trim()) ?? [];
   return { type: "link", raw, href: `#${label}`, title: null, text: written, reference: true, tokens: written ? [words(written)] : [] };
 }
@@ -405,7 +427,7 @@ function inlineOf(nodes, text, html = { raw: false }) {
       case "inlineCode": return [{ type: "codespan", raw: node.value, text: node.value }];
       case "break": return [{ type: "br", raw: "\n" }];
       case "link": return [{ type: "link", raw: "", href: node.url, title: node.title ?? null, text: plainOf(node.children), tokens: tokens() }];
-      case "image": return [{ type: "image", raw: "", href: node.url, title: node.title ?? null, text: node.alt ?? "" }];
+      case "image": return [{ type: "image", raw: "", href: node.url, title: node.title ?? null, text: node.alt ?? "", description: node.description }];
       case "inlineMath": return [{ type: "inlineMath", raw: `$${node.value}$`, latex: node.value, display: false, file: text.reading.file }];
       case "inlineDisplayMath": return [{ type: "inlineMath", raw: `$$${node.value}$$`, latex: node.value, display: true, file: text.reading.file }];
       case "footnoteReference": {
@@ -413,6 +435,7 @@ function inlineOf(nodes, text, html = { raw: false }) {
         return [{ type: "footnoteRef", raw: `[^${label}]`, label: label.toLowerCase() }];
       }
       case "blyssRole": return [tokenOfRole(node, text)];
+      case "blyssElement": return [{ type: "role", raw: node.raw, element: node.element, tokens: tokens() }];
       default:
         throw new BlyssError(`Cannot build ${text.reading.file}: MyST reads a ${node.type} on line ${node.position?.start.line}, which Blyss does not show.`);
     }

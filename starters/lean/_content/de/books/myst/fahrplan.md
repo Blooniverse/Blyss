@@ -26,13 +26,13 @@ Stand: 27. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 | 2.0.0 | Ein Vergleich der Begriffe, in [Terminologie](/de/books/blyss/terminologie/) | [166](https://github.com/Blooniverse/Blyss/pull/166) |
 | 2.0.0 | Ein [Sonnensystem](/de/books/demo/komponenten/sonnensystem/), das zeigt, wie weit ein Widget gehen kann | [168](https://github.com/Blooniverse/Blyss/pull/168) |
 | 2.0.0 | [Widgets in JSX und Typescript](/de/books/blyss/komponenten/widgets-mit-paketen/), mit React und anderen Paketen von npm; fertige Module, `.mjs` und `.js`, werden unverändert veröffentlicht, wie in Myst | [170](https://github.com/Blooniverse/Blyss/pull/170) |
+| 2.0.0 | [Kleine Rollen](/de/books/blyss/verfassen/markdown-wuerze/#rollen): Abkürzungen, Tasten, tief- und hochgestellter, gelöschter und unterstrichener Text sowie Kapitälchen | [179](https://github.com/Blooniverse/Blyss/pull/179) |
 
 ## Was als Nächstes kommt
 
 1. **Weitere Bausteine**: Tabs, Aufklapptexte, Randnotizen und Buttons. (Issue 145)
 2. **Rat zu den Bausteinen**: welcher wann hilft, für Autorinnen, Autoren und KI-Agenten, und wie eigenes HTML zu ihnen passt. (Issue 145)
-3. **Kleine Rollen**: Abkürzungen, Tasten, tief- und hochgestellter, gelöschter und unterstrichener Text sowie Kapitälchen. (Issue 145)
-4. **Weitere Direktiven**: Tabellen mit Beschriftung, Tabellen aus Listen und aus kommagetrennten Werten (CSV), Code mit Beschriftung und Dateinamen, Zitate mit ihrer Quelle, Glossare und ein Inhaltsverzeichnis. (Issue 145)
+3. **Weitere Direktiven**: Tabellen mit Beschriftung, Tabellen aus Listen und aus kommagetrennten Werten (CSV), Code mit Beschriftung und Dateinamen, Zitate mit ihrer Quelle, Glossare und ein Inhaltsverzeichnis. (Issue 145)
 
 Bei Bedarf, sobald eine Website es braucht:
 

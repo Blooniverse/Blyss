@@ -3396,6 +3396,31 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     }
   });
 
+  test("turns the roles of single elements into HTML, with plain text or Markdown within them, in any text", async () => {
+    const { languages: { en: { labels } } } = languagesOf(starterConfig);
+    const { renderDocument, renderMarkdown } = await import("../src/build/markdown.js");
+    const longNames = { abbr: "abbreviation", kbd: "keyboard", sub: "subscript", sup: "superscript", u: "underline", sc: "smallcaps", del: "delete" };
+    for (const [markdown, html] of [
+      ['{abbr}`A & B (C "D")`, {abbr}`HTML` and {abbr}`f(x) (y) z`',
+        '<abbr title="C &quot;D&quot;">A &amp; B</abbr>, <abbr>HTML</abbr> and <abbr>f(x) (y) z</abbr>'],
+      ["{kbd}`Ctrl` + {kbd}``*`* <b>``", "<kbd>Ctrl</kbd> + <kbd>*`* &lt;b&gt;</kbd>"],
+      ["H{sub}`2`O and 4{sup}`*th*`", "H<sub>2</sub>O and 4<sup><em>th</em></sup>"],
+      ["{sub}``a `b` {sup}`c` ``", "<sub>a <code>b</code> <sup>c</sup></sub>"],
+      ["**{u}`a**b`** {sc}`Abc` {del}`d`", '<strong><u>a**b</u></strong> <span class="smallcaps">Abc</span> <del>d</del>'],
+      ["[a {sub}`b`](/c)", '<a href="/c">a <sub>b</sub></a>'],
+      ["![H{sub}`2`O {kbd}`<a>` {abbr}`A (B)`](/a.png)", '<img src="/a.png" alt="H2O &lt;a&gt; A">'],
+      ["![**H{sub}`2`O** *$x$*](/a.png)", '<img src="/a.png" alt="H2O $x$">'],
+      ["{abbr}`WHO\n(World Health Organization)`", '<abbr title="World Health Organization">WHO</abbr>']
+    ]) {
+      const long = markdown.replace(/\{(\w+)\}(?=`)/g, (role, name) => `{${longNames[name]}}`);
+      for (const text of [markdown, long]) assert.equal(renderMarkdown(text, "test.md", labels), `<p>${html}</p>\n`);
+    }
+    const figure = renderDocument(":::{figure}\n:label: f\n![CO{sub}`2` {kbd}`A` *b*](/a.png)\n![c](/b.png)\n:::\n\n[{name}](#f-a)\n", "test.md", labels);
+    for (const part of ['alt="CO2 A b"', "(a)</span> CO2 A b<", '<a href="#f-a">CO2 A b</a>']) assert.ok(figure.includes(part), figure);
+    assert.equal(renderMarkdown("{strike}`x` \\{sub}`x`, {sub} `x` and {other}`x`", "test.md", labels),
+      "<p><del>x</del> {sub}<code>x</code>, {sub} <code>x</code> and {other}<code>x</code></p>\n");
+  });
+
   test("leaves a fence with another name what it is in Markdown, and shows the block of a component alone but not within a directive", async () => {
     const html = await page("en/pages/directives/index.html");
     assert.ok(html.includes('<pre tabindex="0"><code class="language-{r}">plot(x)\n</code></pre>'));
@@ -4223,6 +4248,11 @@ describe("the experimental reader myst-parser", () => {
       "Q&A; &copy; &#169; [Link](/a?b&c; \"&foo;\") [Link](/a\\&copy;) ![AT&T;](/image.png)\n",
       "<https://example.org/?a&amp;b> https://example.org/?a&amp;b www.example.org/?a&b\n",
       "Text $$x$$2 and $x$2\n",
+      "{abbr}`A & B (C)` {kbd}`https://example.org <b>` {sub}`https://example.org/?a&b *c* \\* &copy;` {sc}` d `\n",
+      "{sub}``a ` b`` and `c` {sub}``{sup}`d` `e` `` **{u}`f**g`** {sub}`*h` i*\n",
+      "(defined)=\n## H{sub}`2`O\n\n[a {sub}``{ref}`defined` [^1] https://example.org``](/b) {sup}``{ref}`defined`[^1]``\n\n[^1]: Note {del}`x`\n",
+      "- {kbd}`a`\n- b {sub}`c`\n\n| {sup}`d` |\n| - |\n| {u}`e` |\n\n![*H{sub}`2 *f*`O* {kbd}`<a>` {abbr}`A (B)`](/image.png)\n",
+      ":::{figure}\n![CO{sub}`2` *b* {kbd}`<c>` `a & b`](/a.png)\n![d](/b.png)\n:::\n",
       "Text $$a\\ $$ and $$ a $$\n",
       "A <script>if (a && b) x(\"&#38; &copy;\");</script> \"b\" & <kbd>*a \"b\"* & c</kbd> \"d\" &#169;\n",
       "![\\&copy; \\*](/image.png)\n",

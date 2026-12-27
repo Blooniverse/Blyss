@@ -158,6 +158,9 @@ a { color: inherit; text-decoration: underline var(--color202) dotted; }
 :focus-visible { outline: 2px solid var(--color202); outline-offset: 2px; }
 img { max-width: 100%; height: auto; }
 code { padding: .1em .25em; border-radius: 4px; font-family: "Fira Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85em; background: #f3f4f6; }
+kbd { padding: .1em .4em; border: 1px solid var(--card-border); border-bottom-width: 2px; border-radius: 4px; font: inherit; font-size: .85em; background: #f6f8fa; }
+sub, sup { line-height: 0; } /* keeps the lines of the text at their distance */
+.smallcaps { font-variant-caps: small-caps; }
 /* Code keeps its indentation in centered text. */
 pre { padding: .5em .75em; overflow: auto; border: 1px solid var(--card-border); border-radius: 6px; text-align: start; background: #f6f8fa; }
 pre code { padding: 0; background: none; }
@@ -307,7 +310,6 @@ figcaption > :last-child { margin-bottom: 0; }
 .hljs-deletion { color: hsl(0 65% 38%); }
 
 /* Footnotes follow the text of a page, a post or a doc below a line, in smaller type. */
-.footnote-ref { line-height: 0; } /* keeps the lines of the text at their distance */
 .footnote-ref a, .footnotes [role="doc-backlink"] { text-decoration: none; color: var(--color202); }
 .footnotes { margin-top: 2rem; padding-top: .6em; border-top: 1px solid var(--card-border); font-size: .85rem; text-align: start; }
 .footnotes li:target { background: var(--card); }

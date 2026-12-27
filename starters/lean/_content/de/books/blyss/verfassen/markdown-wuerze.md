@@ -1,11 +1,11 @@
 ---
 title: Markdown-Würze
-description: Wie Sie Aufgabenlisten, Hinweisboxen und hervorgehobenen Code sowie Formeln, Abbildungen, Karten, Diagramme und Fußnoten in Markdown schreiben.
+description: Wie Sie Aufgabenlisten, Hinweisboxen und hervorgehobenen Code sowie Formeln, Abbildungen, Karten, Diagramme, kleine Rollen und Fußnoten in Markdown schreiben.
 order: 4
 translationKey: blyss-markdown-spice
 ---
 
-Über reines Markdown hinaus rendert Blyss Aufgabenlisten, Hinweisboxen und hervorgehobenen Code sowie Formeln, Abbildungen, Karten, Diagramme und Fußnoten.
+Über reines Markdown hinaus rendert Blyss Aufgabenlisten, Hinweisboxen und hervorgehobenen Code sowie Formeln, Abbildungen, Karten, Diagramme, kleine Rollen und Fußnoten.
 
 
 
@@ -390,6 +390,30 @@ Hinweisboxen, `{image}`, `{figure}`, `{math}` sowie die [Raster und Karten](#ras
 - **Andere Namen**: Eine Begrenzung mit einem anderen Namen in geschweiften Klammern bleibt, was sie in Markdown ist: ein Codeblock zwischen Backticks und Text zwischen Doppelpunkten.
 
 Direktiven funktionieren in jedem Markdown-Text, auch in einer Liste, einem Zitat oder einer anderen Direktive. Das gilt auch für Diagramme und Komponenten, außer im Text einer Komponente, wo sie Code bleiben, und in einer Karte mit einer URL, bei der der Build stoppt.
+
+
+
+## Rollen
+
+Eine *Rolle* ist eine Direktive für eine Stelle innerhalb einer Zeile: Ein Name in geschweiften Klammern steht vor einem Text in Backticks. Wie in [Myst](https://mystmd.org/guide/roles) schreiben diese Rollen, wofür Markdown keine Zeichen hat:
+
+| Rolle | Markdown | Ergebnis |
+| --- | --- | --- |
+| `{abbr}` | `` {abbr}`HTML (HyperText Markup Language)` `` | {abbr}`HTML (HyperText Markup Language)` |
+| `{kbd}` | `` {kbd}`Strg` + {kbd}`C` `` | {kbd}`Strg` + {kbd}`C` |
+| `{sub}` | `` H{sub}`2`O `` | H{sub}`2`O |
+| `{sup}` | `` 20 m{sup}`2` `` | 20 m{sup}`2` |
+| `{del}` | `` {del}`alt` `` | {del}`alt` |
+| `{u}` | `` {u}`unterstrichen` `` | {u}`unterstrichen` |
+| `{sc}` | `` {sc}`Kapitälchen` `` | {sc}`Kapitälchen` |
+
+- **Lange Namen** bedeuten dasselbe: `{abbreviation}`, `{keyboard}`, `{subscript}`, `{superscript}`, `{delete}`, `{strike}`, `{underline}` und `{smallcaps}`.
+- **Abkürzungen**: Die Bedeutung in Klammern am Ende erscheint, wenn die Maus auf der Abkürzung ruht. Wer keine Maus nutzt, übersieht sie womöglich. Schreiben Sie eine wichtige Bedeutung deshalb im Text aus.
+- **Markdown in einer Rolle**: `{abbr}` und `{kbd}` enthalten reinen Text, die anderen Markdown, etwa `` {del}`ein *alter* Text` ``.
+- **Unterstrichener Text** sieht für viele wie ein Link aus. Verwenden Sie ihn sparsam.
+- **Kapitälchen** sind ein `span` mit der Klasse `smallcaps`, die `static/assets/css/main.css` gestaltet, denn HTML hat kein Element für sie.
+
+Diese Rollen funktionieren in jedem Markdown-Text, auch in Überschriften und Links. Die Rolle `{math}` schreibt eine [Formel](#formeln); `{ref}`, `{numref}` und `{eq}` schreiben [Verweise](/de/books/blyss/verfassen/labels-nummern-referenzen/#verweise). Jeder andere Name in geschweiften Klammern bleibt im Text, wie er geschrieben ist.
 
 
 

@@ -90,10 +90,10 @@ Myst führt sie in seinem [Verzeichnis der Rollen](https://mystmd.org/guide/role
 | --- | --- | --- | --- |
 | `{math}` | Funktioniert | eine Formel innerhalb eines Textes | auch zwischen Dollarzeichen |
 | `{ref}`, `{numref}`, `{eq}` | Funktioniert | [Verweise](https://mystmd.org/guide/cross-references) auf Labels | siehe [Verweise](/de/books/blyss/verfassen/labels-nummern-referenzen/#verweise) |
-| `{abbreviation}`, `{abbr}` | Geplant | eine Abkürzung mit ihrer Bedeutung | Issue 145; das HTML-Element `<abbr>` funktioniert |
-| `{keyboard}`, `{kbd}` | Geplant | eine Taste | Issue 145; `<kbd>` funktioniert |
-| `{subscript}`, `{sub}`, `{superscript}`, `{sup}` | Geplant | tief- und hochgestellter Text | Issue 145; `<sub>` und `<sup>` funktionieren |
-| `{delete}`, `{del}`, `{underline}`, `{u}`, `{smallcaps}`, `{sc}` | Geplant | gelöschter und unterstrichener Text sowie Kapitälchen | Issue 145; `<del>` und `<u>` funktionieren |
+| `{abbreviation}`, `{abbr}` | Funktioniert | eine Abkürzung mit ihrer Bedeutung | [Rollen](/de/books/blyss/verfassen/markdown-wuerze/#rollen) |
+| `{keyboard}`, `{kbd}` | Funktioniert | eine Taste | |
+| `{subscript}`, `{sub}`, `{superscript}`, `{sup}` | Funktioniert | tief- und hochgestellter Text | |
+| `{delete}`, `{del}`, `{strike}`, `{underline}`, `{u}`, `{smallcaps}`, `{sc}` | Funktioniert | gelöschter und unterstrichener Text sowie Kapitälchen | Kapitälchen brauchen die Regel des Starters für die Klasse `smallcaps` |
 | `{button}` | Geplant | ein Link, der wie ein Button aussieht | Issue 145 |
 | `{term}` | Geplant | ein Verweis auf ein Glossar | Issue 145 |
 | `{cite}`, `{cite:p}`, `{cite:t}` und Verwandte | Erwogen | [Quellenangaben](https://mystmd.org/guide/citations) | |

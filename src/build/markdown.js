@@ -95,10 +95,13 @@ const math = {
   hooks: {
     emStrongMask: src => src.replace(anyMath, formula => "a".repeat(formula.length))
   },
-  // The description of an image is plain text, in which a formula stays as it is written.
+  // The description of an image is plain text, in which a formula stays as it is written, and anything that holds a
+  // text, such as an emphasis or a role that is an element, is only that text, as in MyST.
   renderer: {
     image(token) {
-      token.tokens = token.tokens?.map(part => (part.type === "inlineMath" ? { type: "text", raw: part.raw, text: part.raw } : part));
+      const plain = part => (part.type === "inlineMath" ? [{ type: "text", raw: part.raw, text: part.raw }]
+        : part.type === "role" || part.tokens?.length ? part.tokens.flatMap(plain) : [part]);
+      token.tokens = token.tokens?.flatMap(plain);
       return false; // marked shows the image
     }
   }
