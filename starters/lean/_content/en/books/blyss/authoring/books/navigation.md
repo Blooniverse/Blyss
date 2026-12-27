@@ -7,7 +7,7 @@ translationKey: blyss-navigation
 
 ## Navigation
 
-The navigation lists the start page of the documentation first. Its docs and sections follow, sorted by `order` and title. Each section lists its own docs and sections in the same way. The navigation highlights the current doc. On wide screens, it scrolls on its own beside the doc. There, the starter's `static/assets/js/book-navigation.js` keeps the current doc in view. Each doc opens the navigation where the doc before in the same book left it. The script then scrolls it only as far as needed. The links below each doc lead to the previous and the next doc in the navigation.
+The navigation lists the start page of the documentation first. Its docs and sections follow, sorted by `order` and title. Each section lists its own docs and sections in the same way. The navigation highlights the current doc. On wide screens, it scrolls on its own beside the doc. There, the starter's `static/assets/js/book-navigation.js` keeps the current doc in view: each doc opens the navigation where the doc before in the same book left it. The script then scrolls it only as far as needed. The links below each doc lead to the previous and the next doc in the navigation.
 
 ## Headings
 

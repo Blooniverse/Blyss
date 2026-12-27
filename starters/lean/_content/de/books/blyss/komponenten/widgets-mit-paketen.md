@@ -97,7 +97,7 @@ class Boundary extends Component {
 export default { render: createRender(() => <Boundary><Counter /></Boundary>) };
 ```
 
-- **Daten**: `useModel` liefert die Daten des Textes. Bewahren Sie in `useState` auf, was sich ändert, wie der Zähler es tut. Eine Seite speichert ohnehin keine Änderung, und das Widget läuft dann auch in Myst.
+- **Daten**: `useModel` liefert die Daten des Textes. Bewahren Sie in `useState` auf, was sich ändert, wie der Zähler es tut: Eine Seite speichert ohnehin keine Änderung, und das Widget läuft dann auch in Myst.
 - **Fehler**: React gibt einen Fehler nicht weiter, sodass ein Widget wortlos verschwinden würde. Die Klasse `Boundary` zeigt stattdessen seine Meldung.
 - **Stile**: Ein Widget steht in einem *Shadow Root*, den die Stile der Seite nicht erreichen. Das gilt auch für Bibliotheken, die ihre Stile in die Seite schreiben; siehe [MUI](#eine-bibliothek-die-ihre-stile-mitbringt-mui).
 

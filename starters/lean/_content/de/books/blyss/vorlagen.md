@@ -14,7 +14,7 @@ Blyss liefert keine eingebauten Standardvorlagen; bearbeiten Sie die Kopien in `
 - `page.html`: die der Seiten und jedes anderen Seitentyps ohne eigene Vorlage.
 - `post.html`: die der Beiträge.
 - `book.html`: die der Dokumente.
-- `list.html`: die der Listen (Archiv der Beiträge, Index der Schlagwörter und Seiten der einzelnen Schlagwörter). Eine Liste ist kein eigener Artikel. Daher setzt `list.html` des Starters sie direkt in `<main>`, während jede Karte eines Beitrags ein `<article>` ist.
+- `list.html`: die der Listen (Archiv der Beiträge, Index der Schlagwörter und Seiten der einzelnen Schlagwörter). Eine Liste ist kein eigener Artikel; daher setzt `list.html` des Starters sie direkt in `<main>`, während jede Karte eines Beitrags ein `<article>` ist.
 - `hero.html` und `overlay.html`: die Vorlagen der beiden Bereiche.
 
 Ohne `home.html`, `book.html` beziehungsweise `list.html` dient `page.html` als Ersatz; ohne die Vorlage eines Bereichs entfällt dieser.
@@ -24,7 +24,7 @@ Die Inhaltsvorlagen kennen diese Platzhalter:
 - `{{title}}` und `{{description}}`: Titel und Beschreibung der Seite.
 - `{{subtitle}}`: ihr `subtitle` oder, ohne ihn, ihre Beschreibung; `home.html` zeigt ihn unter dem Titel.
 - `{{dateBlock}}`: ihr `date` (falls vorhanden) und danach ihr `dateModified`, sofern es abweicht, wie in `2026-11-10 (aktualisiert am 2026-11-12)`. Ohne `date` steht das Änderungsdatum allein, wie in `Aktualisiert am 2026-11-12`; das Label `updated` benennt es.
-- `{{author}}`: die Namen in `authors` eines Beitrags (falls vorhanden) als `<p class="author">`. Das Stylesheet des Starters setzt sie neben das Datum.
+- `{{author}}`: die Namen in `authors` eines Beitrags (falls vorhanden) als `<p class="author">`; das Stylesheet des Starters setzt sie neben das Datum.
 - `{{tags}}`: die Schlagwörter eines Beitrags.
 - `{{content}}`: ihr Text; in `list.html` die Liste, die Blyss erzeugt.
 - `{{basePath}}`: der Pfad einer Website [unterhalb eines Pfads](/de/books/blyss/bereitstellung/#unterhalb-eines-pfads), sonst leer.
@@ -62,7 +62,7 @@ Ein Platzhalter, den seine Vorlage nicht füllen kann (etwa ein falsch geschrieb
 
 ## Eigenes Theme
 
-Blyss hat kein eigenes Theme. Das Lean-Theme sind die Dateien, die `blyss init` aus dem Starter in die Website kopiert hat. Das sind `templates/`, `components/` sowie die Stylesheets, Schriften und Bilder in `static/assets/`. Sie gehören der Website, und kein Update von Blyss ändert sie. Die Texte in `_content/` bleiben mit jedem Theme, wie sie sind.
+Blyss hat kein eigenes Theme. Das Lean-Theme sind die Dateien, die `blyss init` aus dem Starter in die Website kopiert hat: `templates/`, `components/` sowie die Stylesheets, Schriften und Bilder in `static/assets/`. Sie gehören der Website, und kein Update von Blyss ändert sie. Die Texte in `_content/` bleiben mit jedem Theme, wie sie sind.
 
 - **Anpassen**: Ändern Sie diese Dateien.
 - **Ersetzen**: Legen Sie eigene Vorlagen, Stylesheets und Komponenten an ihre Stelle. Verwenden Sie darin die Platzhalter oben.
@@ -76,7 +76,7 @@ Blyss hat kein eigenes Theme. Das Lean-Theme sind die Dateien, die `blyss init` 
 - Der Hero begleitet die Startseiten.
 - Das Overlay begleitet die in `overlay.showOn` gewählten Seitentypen. Im Starter öffnet ein Knopf das Overlay als Panel; Schließen, Escape oder ein Klick außerhalb schließen es über die Popover-API.
 
-Im Starter schließt die Fußzeile (`footer.md`) jede Seite ab. Sie ist flach, bleibt nicht haften und beginnt links, was `alignHome` und `alignOther` auch sagen. Sie endet in einem Streifen, der so hoch wie die Leiste des Overlays ist. Am Ende der Seite liegt dieser Streifen hinter der Leiste. Ein flaches `footer.md` füllt den Streifen. Es enthält entweder einen einzigen Absatz ohne Überschrift oder, wie im Starter, Abschnitte. Jeder Abschnitt besteht aus einer `####`-Überschrift und einem Absatz danach. Kurze Texte ergeben eine Zeile, sodass die ganze Fußzeile hinter der Leiste liegt. Längere brechen um, jeder Abschnitt in seiner Spalte. Eine längere Fußzeile ragt in der Tönung des Overlays über die Leiste hinaus. Während die Fußzeile ins Bild kommt, geht die Leiste in ihr auf und lässt nur ihren Knopf zurück. Die Links der Fußzeile bleiben durch die Leiste hindurch anklickbar.
+Im Starter schließt die Fußzeile (`footer.md`) jede Seite ab. Sie ist flach, bleibt nicht haften und beginnt links, was `alignHome` und `alignOther` auch sagen. Sie endet in einem Streifen, der so hoch wie die Leiste des Overlays ist. Am Ende der Seite liegt dieser Streifen hinter der Leiste. Ein flaches `footer.md` füllt den Streifen: entweder ein einziger Absatz ohne Überschrift oder, wie im Starter, Abschnitte. Jeder Abschnitt besteht aus einer `####`-Überschrift und einem Absatz danach. Kurze Texte ergeben eine Zeile, sodass die ganze Fußzeile hinter der Leiste liegt; längere brechen um, jeder Abschnitt in seiner Spalte. Eine längere Fußzeile ragt in der Tönung des Overlays über die Leiste hinaus. Während die Fußzeile ins Bild kommt, geht die Leiste in ihr auf und lässt nur ihren Knopf zurück. Die Links der Fußzeile bleiben durch die Leiste hindurch anklickbar.
 
 `_content/<Sprache>/hero.md` und `overlay.md` enthalten alles, was die beiden Bereiche zeigen. Die Reihenfolge ist die der Datei. Beide enthalten Markdown wie eine Seite: Text, [Komponenten](/de/books/blyss/komponenten/#komponenten-in-hero-und-overlay) und [Direktiven](/de/books/blyss/verfassen/markdown-wuerze/#direktiven) wie ein [Raster aus Karten](/de/books/blyss/verfassen/markdown-wuerze/#raster-und-karten). Dazu gilt:
 
@@ -89,7 +89,7 @@ Die Vorlage eines Bereichs zeigt seine Datei mit `{{content}}` und kennt außerd
 
 Die Dateien des Starters beginnen jeden Teil eines Bereichs mit einer `###`-Überschrift. Sie erscheint als Label, etwa "Warum Blyss" über dem Raster aus Karten des Heros. Die Raster eines Bereichs haben kleinere Schrift, und `centerExtra` in `alignHero` und `alignOverlay` hält die Texte ihrer Karten linksbündig.
 
-Die `hero.html` des Starters endet mit dem *Inhalt nach dem Hero*, einem Abschnitt unter dem Hero. Er zeigt das Fragment `_content/<Sprache>/heroAfter.md`: dessen Titel als Überschrift (`{{heroAfterTitle}}`) und dessen Inhalt darunter (`{{heroAfterContent}}`). Der Inhalt kann wie im Hero Direktiven und Komponenten enthalten. Im Starter zeigt der Abschnitt "Jetzt starten" mit drei Karten, die Links sind. Er erscheint nur mit dem Hero, auf den Startseiten. In einer Sprache ohne die Datei blendet `main.css` den Abschnitt aus, ohne Titel die Überschrift. Hat keine Sprache die Datei mehr, entfernen Sie den Abschnitt auch aus `hero.html`: Der Build stoppt bei seinen Platzhaltern. Der Abschnitt übernimmt Abstand und Ausrichtung des Heros, nicht aber dessen Tönung.
+Die `hero.html` des Starters endet mit dem *Inhalt nach dem Hero*, einem Abschnitt unter dem Hero. Er zeigt das Fragment `_content/<Sprache>/heroAfter.md`: dessen Titel als Überschrift (`{{heroAfterTitle}}`) und dessen Inhalt darunter (`{{heroAfterContent}}`). Der Inhalt kann wie im Hero Direktiven und Komponenten enthalten. Im Starter zeigt der Abschnitt "Jetzt starten" mit drei Karten, die Links sind. Er erscheint nur mit dem Hero, auf den Startseiten; in einer Sprache ohne die Datei blendet `main.css` den Abschnitt aus, ohne Titel die Überschrift. Hat keine Sprache die Datei mehr, entfernen Sie den Abschnitt auch aus `hero.html`: Der Build stoppt bei seinen Platzhaltern. Der Abschnitt übernimmt Abstand und Ausrichtung des Heros, nicht aber dessen Tönung.
 
 Mit 1.0.0 erstellte Websites hielten die *Karten* eines Bereichs in `_content/<Sprache>/heroCards.md` und `overlayCards.md`. Sie schalteten die Karten mit `hero.cards` und `overlay.cards` und zeigten die Teile eines Bereichs mit `{{components}}`, `{{cardsTitle}}`, `{{cards}}` und `{{componentsBelow}}`. Frühere Websites nannten die Karten Texte. Der Build stoppt bei jedem dieser Namen und nennt, was stattdessen zu schreiben ist:
 
@@ -118,7 +118,7 @@ Die Kopfleiste und die Farben des Starters passen Sie so an:
 - Suchfeld: Es ist in der Starter-Kopfleiste noch ohne Funktion und sendet nichts.
 - Farben für hervorgehobenen Code: Sie stehen in `static/assets/css/main.css`; erhalten Sie mindestens 4,5:1 Kontrast zum Codehintergrund.
 
-Der Starter lädt Fira Sans Condensed (für Text) und Fira Mono (für Code) von Google Fonts. Dabei wird die IP-Adresse der Besuchenden an Google übermittelt. Für lokales Hosting:
+Der Starter lädt Fira Sans Condensed (für Text) und Fira Mono (für Code) von Google Fonts; dabei wird die IP-Adresse der Besuchenden an Google übermittelt. Für lokales Hosting:
 
 1. Laden Sie die Schriften von Google Fonts: [Fira Sans Condensed](https://fonts.google.com/specimen/Fira+Sans+Condensed) und [Fira Mono](https://fonts.google.com/specimen/Fira+Mono).
 2. Legen Sie die `.woff2`-Dateien unter `static/assets/fonts/` ab.

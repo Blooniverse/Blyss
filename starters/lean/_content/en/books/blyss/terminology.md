@@ -36,12 +36,12 @@ These words overlap, and each program draws the lines between them differently:
 | --- | --- | --- |
 | Extension | anything that adds to a program: the most general of these words. Sphinx (on which Jupyter Book 1 builds) uses it for what Myst calls a plugin. | no term of its own |
 | Plugin, also plug-in | an extension that a program loads through a fixed interface, while the program itself stays as it is | a component: it shows something and can add directives, but it cannot change how Blyss reads Markdown or builds pages |
-| Module | a part with a purpose of its own. In Javascript, it is a file that exports something; in Drupal, a package that can change almost anything. | only the meaning of Javascript: each widget is a module |
+| Module | a part with a purpose of its own: in Javascript, it is a file that exports something; in Drupal, a package that can change almost anything. | only the meaning of Javascript: each widget is a module |
 | Widget | a small element of a page, often an interactive one | an interactive module that `{anywidget}` shows |
 | Web component | an HTML element of one's own, which a script defines | how the starter's interactive components are made |
 | Package | what a package manager such as npm installs | Blyss itself; components and widgets are files of the website |
 
-The components of a website are thus its plugins. Blyss finds them in `components/`, and you can copy them from one website to another. Only a deeper change concerns the engine, which stays small in this way. What you need depends on what you want to add:
+The components of a website are thus its plugins: Blyss finds them in `components/`, and you can copy them from one website to another. Only a deeper change concerns the engine, which stays small in this way. What you need depends on what you want to add:
 
 - **A box, a figure or a grid in a text**: use a [directive](/en/books/blyss/authoring/markdown-spice/#directives).
 - **An element with settings, which several pages show**: write a [component](/en/books/blyss/components/#component-templates-and-data).
@@ -51,7 +51,7 @@ The components of a website are thus its plugins. Blyss finds them in `component
 
 ## Coming from Myst or Jupyter Book
 
-Blyss follows [Myst](https://mystmd.org/). So does Jupyter Book 2, which builds on it. Most terms therefore mean the same; [The Myst Compass](/en/books/myst/) tells more:
+Blyss follows [Myst](https://mystmd.org/); so does Jupyter Book 2, which builds on it. Most terms therefore mean the same; [The Myst Compass](/en/books/myst/) tells more:
 
 | Myst | Blyss |
 | --- | --- |

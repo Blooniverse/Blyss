@@ -5,7 +5,7 @@ order: 5
 translationKey: blyss-labels-nbrs-refs
 ---
 
-A *label* names an element of a page, a post or a doc. Blyss numbers the figures and the formulae that have a label, as well as the footnotes. Each kind counts on its own and starts from 1 on every page. The numbers follow the order in which the page shows the elements. A reference to a label then shows the number or the name of its element.
+A *label* names an element of a page, a post or a doc. Blyss numbers the figures and the formulae that have a label, as well as the footnotes: each kind counts on its own and starts from 1 on every page. The numbers follow the order in which the page shows the elements. A reference to a label then shows the number or the name of its element.
 
 
 
@@ -123,7 +123,7 @@ $$
 \end{align}
 $$
 
-`\nonumber` leaves a line without a number. So does an environment with a star, such as `align*`.
+`\nonumber` leaves a line without a number; so does an environment with a star, such as `align*`.
 
 
 

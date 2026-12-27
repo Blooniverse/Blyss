@@ -98,7 +98,7 @@ Es ist generierte Ausgabe: Jeder Build legt es neu an.
 > [!IMPORTANT]
 > Ersetzen Sie die Platzhalterwerte, bevor Sie veröffentlichen.
 
-Eine Hinweisbox ist ein `div` mit den Klassen `admonition` und ihrer Art. Ihr Titel ist ein Absatz mit der Klasse `admonition-title`. Eine aufklappbare Hinweisbox ist ein `details` mit ihrem Titel als `summary`. `static/assets/css/main.css` gestaltet im Starter beide Formen, und jede weitere Klasse der Option `class` können Sie selbst gestalten. Eine solche Klasse gestaltet der Starter selbst: `commands` macht eine aufklappbare Hinweisbox zu einem Codeblock aus Befehlen, wie auf der Startseite. Der Titel einer solchen Hinweisbox ist ein Befehl als Code, etwa `` `npx …` ``. Er steht allein, bis ein Klick den Codeblock mit den übrigen Befehlen darunter zeigt. Die Option `label` benennt eine Hinweisbox; siehe [Labels und Nummern](/de/books/blyss/verfassen/labels-nummern-referenzen/#labels).
+Eine Hinweisbox ist ein `div` mit den Klassen `admonition` und ihrer Art. Ihr Titel ist ein Absatz mit der Klasse `admonition-title`; eine aufklappbare Hinweisbox ist ein `details` mit ihrem Titel als `summary`. `static/assets/css/main.css` gestaltet im Starter beide Formen, und jede weitere Klasse der Option `class` können Sie selbst gestalten. Eine solche Klasse gestaltet der Starter selbst: `commands` macht eine aufklappbare Hinweisbox zu einem Codeblock aus Befehlen, wie auf der Startseite. Der Titel einer solchen Hinweisbox ist ein Befehl als Code, etwa `` `npx …` ``. Er steht allein, bis ein Klick den Codeblock mit den übrigen Befehlen darunter zeigt. Die Option `label` benennt eine Hinweisbox; siehe [Labels und Nummern](/de/books/blyss/verfassen/labels-nummern-referenzen/#labels).
 
 
 
@@ -128,7 +128,7 @@ $$
 
 Blyss wandelt jede Formel beim Erstellen der Website in MathML um, das Browser ohne Skript anzeigen. Ist eine Formel kein gültiges LaTeX, bricht Blyss ab und nennt sie.
 
-Auf das erste Dollarzeichen einer Formel folgt kein Leerzeichen, und vor dem zweiten steht keines. Auf das zweite folgt auch keine Ziffer. Preise wie 5 $ und 10 $ oder `$5 and $10` bleiben deshalb Text. Schreiben Sie `\$` für jedes andere Dollarzeichen, das keine Formel beginnt. Dollarzeichen in Code bleiben Text; eine Formel endet vor einem Codeabschnitt und wird in einer Bildbeschreibung nicht gerendert. Auch `$$…$$` innerhalb eines Textes wird unterstützt. [Temml](https://temml.org/docs/en/supported.html) listet das unterstützte LaTeX auf.
+Auf das erste Dollarzeichen einer Formel folgt kein Leerzeichen, und vor dem zweiten steht keines. Auf das zweite folgt auch keine Ziffer; Preise wie 5 $ und 10 $ oder `$5 and $10` bleiben deshalb Text. Schreiben Sie `\$` für jedes andere Dollarzeichen, das keine Formel beginnt. Dollarzeichen in Code bleiben Text; eine Formel endet vor einem Codeabschnitt und wird in einer Bildbeschreibung nicht gerendert. Auch `$$…$$` innerhalb eines Textes wird unterstützt. [Temml](https://temml.org/docs/en/supported.html) listet das unterstützte LaTeX auf.
 
 Wie in [Myst](https://mystmd.org/guide/math) kommt eine Formel auch ohne Dollarzeichen aus. Diese Form eignet sich für Texte über Preise:
 
@@ -179,7 +179,7 @@ Ein Leuchtturm aus der **Galerie** des Starters.
 Beide haben diese Optionen:
 
 - `alt`: die Beschreibung des Bildes für alle, die es nicht sehen können.
-- `width`: eine Zahl mit einer CSS-Einheit, etwa `30%` der Textbreite oder `300px`. Eine Zahl allein zählt in Pixeln. Das Stylesheet des Starters hält ein Bild innerhalb der Textbreite.
+- `width`: eine Zahl mit einer CSS-Einheit, etwa `30%` der Textbreite oder `300px`; eine Zahl allein zählt in Pixeln. Das Stylesheet des Starters hält ein Bild innerhalb der Textbreite.
 - `align`: `left`, `center` oder `right`. Ohne diese Option steht das Bild wie der Text um es herum.
 - `label` und, für eine Abbildung, `enumerated`: Sie benennen und nummerieren sie; siehe [Labels und Nummern](/de/books/blyss/verfassen/labels-nummern-referenzen/#abbildungen).
 
@@ -316,7 +316,7 @@ check(no)->fix->write
 ### Komplexe Charts
 
 Die Sprache `vega-lite` zeigt eine Grafik von [Vega-Lite](https://vega.github.io/vega-lite/) aus ihrer Spezifikation in JSON.
-In diesem interaktiven Beispiel zum Wetter in Seattle wird eine CSV-Datei geladen. Ziehen Sie den Mauszeiger über die Datumsangaben, um die Balken zu filtern. Oder klicken Sie auf eine Wetterart, um die Punkte zu filtern.
+In diesem interaktiven Beispiel zum Wetter in Seattle wird eine CSV-Datei geladen: Ziehen Sie den Mauszeiger über die Datumsangaben, um die Balken zu filtern. Oder klicken Sie auf eine Wetterart, um die Punkte zu filtern.
 
 ```vega-lite
 {
@@ -407,11 +407,11 @@ In diesem interaktiven Beispiel zum Wetter in Seattle wird eine CSV-Datei gelade
 Hinweisboxen sowie die [Raster und Karten](#raster-und-karten) sind Direktiven von [Myst](https://mystmd.org/guide/syntax-overview), ebenso `{image}`, `{figure}` und `{math}`. Zusammen mit Blyss' eigenem [`{contribution}`](/de/books/blyss/agentisches-co-authoring/#wechsel-von-mensch-und-agent) sind sie die einzigen, die Blyss selbst mitbringt. Auch die [Komponenten](/de/books/blyss/komponenten/#blöcke-pro-verwendung) einer Website sind Direktiven, etwa `{componentSlider}`. Das gilt auch für [`{recentPosts}`](/de/books/blyss/verfassen/seiten-und-beitraege/#beiträge-und-listen). Die Komponenten des Starters dienen zudem zwei weiteren Direktiven von Myst: `{mermaid}` für [Diagramme](#diagramme) und [`{anywidget}`](/de/books/blyss/komponenten/#widgets) für Widgets. Alle Direktiven haben dieselbe Form:
 
 - **Name**: Die öffnende Zeile nennt die Direktive in geschweiften Klammern. Der Text hinter dem Namen ist ihr *Argument*, etwa ein Titel oder eine URL.
-- **Begrenzung**: Eine Direktive steht zwischen zwei Zeilen aus mindestens drei Backticks oder aus mindestens drei Doppelpunkten. Beides bedeutet dasselbe. Doppelpunkte eignen sich für einen Inhalt aus Markdown, etwa den einer Hinweisbox. Andere Werkzeuge wie Github zeigen ihn dann als Text statt als Code. Backticks eignen sich für eine Formel. Lassen Sie eine Leerzeile über einer Begrenzung aus Doppelpunkten, wenn ihr eine Liste, ein Zitat oder eine Tabelle vorausgeht. Sonst nähmen diese die Begrenzung auf.
+- **Begrenzung**: Eine Direktive steht zwischen zwei Zeilen aus mindestens drei Backticks oder aus mindestens drei Doppelpunkten. Beides bedeutet dasselbe. Doppelpunkte eignen sich für einen Inhalt aus Markdown, etwa den einer Hinweisbox: Andere Werkzeuge wie Github zeigen ihn dann als Text statt als Code. Backticks eignen sich für eine Formel. Lassen Sie eine Leerzeile über einer Begrenzung aus Doppelpunkten, wenn ihr eine Liste, ein Zitat oder eine Tabelle vorausgeht. Sonst nähmen diese die Begrenzung auf.
 - **Verschachtelung**: Die schließende Zeile ist mindestens so lang wie die öffnende. Eine Direktive enthält deshalb eine Direktive oder einen Codeblock mit kürzerer Begrenzung oder mit der anderen Art von Begrenzung.
 - **Optionen**: Sie folgen unmittelbar auf die öffnende Zeile. Ihre Zeilen haben die Form `:key: value` oder stehen in der Form `key: value` zwischen zwei Zeilen aus `---`. Beginnt eine Textzeile wie eine Option, folgt sie auf eine Leerzeile.
-- **Strenge**: Eine Option, die Myst kennt, Blyss aber nicht nutzt, ändert nichts. Beispiele sind `icon` einer Hinweisbox und `height` eines Bildes. Der Build und `blyss check` warnen vor einer solchen Option, damit für Myst geschriebene Texte unverändert bauen. Jede andere Option (etwa eine falsch geschriebene) stoppt den Build mit einer Meldung, die die Datei nennt. Dasselbe gilt für ein Bild ohne URL und für ein ungültiges `width` oder `align`. Auch ungültige Spalten eines Rasters und eine Karte mit URL, aber ohne Titel stoppen den Build. Die Optionen einer Komponente sind ihre Einstellungen. Die Komponente prüft die Werte derer, die sie kennt, und ignoriert jeden anderen Namen. Prüfen Sie also die Schreibweise einer Einstellung, die nichts bewirkt.
-- **Andere Namen**: Eine Begrenzung mit einem anderen Namen in geschweiften Klammern bleibt, was sie in Markdown ist. Das ist zwischen Backticks ein Codeblock und zwischen Doppelpunkten Text.
+- **Strenge**: Eine Option, die Myst kennt, Blyss aber nicht nutzt, ändert nichts. Beispiele sind `icon` einer Hinweisbox und `height` eines Bildes. Der Build und `blyss check` warnen vor einer solchen Option, damit für Myst geschriebene Texte unverändert bauen. Jede andere Option (etwa eine falsch geschriebene) stoppt den Build mit einer Meldung, die die Datei nennt. Dasselbe gilt für ein Bild ohne URL und für ein ungültiges `width` oder `align`. Auch ungültige Spalten eines Rasters und eine Karte mit URL, aber ohne Titel stoppen den Build. Die Optionen einer Komponente sind ihre Einstellungen: Die Komponente prüft die Werte derer, die sie kennt, und ignoriert jeden anderen Namen. Prüfen Sie also die Schreibweise einer Einstellung, die nichts bewirkt.
+- **Andere Namen**: Eine Begrenzung mit einem anderen Namen in geschweiften Klammern bleibt, was sie in Markdown ist: zwischen Backticks ein Codeblock, zwischen Doppelpunkten Text.
 
 Direktiven funktionieren in jedem Markdown-Text, auch in einer Liste, einem Zitat oder einer anderen Direktive. Das gilt auch für Diagramme und Komponenten, mit zwei Ausnahmen. Im Text einer Komponente bleiben sie Code. In einer Karte mit einer URL stoppen sie den Build.
 
@@ -452,4 +452,4 @@ Eine Fußnote hat einen Namen in eckigen Klammern hinter einem Zirkumflex[^name]
 
 Seiten, Beiträge und Dokumente haben Fußnoten; die Texte der Komponenten, des Heros und des Overlays haben keine.
 
-Namen enthalten keine Leerzeichen. Eine Definition ohne Verweis entfällt. Ein Verweis ohne Definition bleibt unverändert, ebenso ein Verweis in einem Linktext oder einer Bildbeschreibung. Die Labels `footnotes` und `backToText` stellen die Beschriftungen für Screenreader bereit.
+Namen enthalten keine Leerzeichen. Eine Definition ohne Verweis entfällt; ein Verweis ohne Definition bleibt unverändert, ebenso ein Verweis in einem Linktext oder einer Bildbeschreibung. Die Labels `footnotes` und `backToText` stellen die Beschriftungen für Screenreader bereit.

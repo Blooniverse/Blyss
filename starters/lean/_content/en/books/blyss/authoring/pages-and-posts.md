@@ -7,7 +7,7 @@ translationKey: blyss-pages-and-posts
 
 ## Front matter and URLs
 
-Pages, posts and docs start with front matter. The title is rendered as the page's heading. So begin the body with text or a second-level heading, not with another H1.
+Pages, posts and docs start with front matter. The title is rendered as the page's heading, so begin the body with text or a second-level heading, not with another H1.
 
 ```markdown
 ---
@@ -42,10 +42,10 @@ Blyss publishes content by its directory in `_content/<language>/`:
 - Pages in `pages/` are published at `/<language>/pages/<slug>/`.
 - Posts in `posts/` are published at `/<language>/posts/<slug>/`.
 - [Docs](/en/books/blyss/authoring/books/docs/) in `books/<book>/` are published below `/<language>/books/<book>/`, such as those of this book in `books/blyss/` below `/<language>/books/blyss/`.
-- `pages/index.md` is the home page at `/<language>/`. Its title is the heading, and its `subtitle` the line below it. Without a subtitle, that line is the description. In either case, search engines and link previews show the description.
+- `pages/index.md` is the home page at `/<language>/`: its title is the heading, and its `subtitle` the line below it. Without a subtitle, that line is the description. In either case, search engines and link previews show the description.
 - `pages/404.md` is a special page, the [not-found page](#not-found-page).
 
-The *slug* is the name of the file without `.md`: `posts/261110-hello-world.md` is published at `/<language>/posts/261110-hello-world/`. So name the files of each language in that language. The front matter needs a `slug` only for another one, as in `slug: my-first-post`. A slug is one part of a URL, without `/`, `\`, `?` or `#`.
+The *slug* is the name of the file without `.md`: `posts/261110-hello-world.md` is published at `/<language>/posts/261110-hello-world/`, so name the files of each language in that language. The front matter needs a `slug` only for another one, as in `slug: my-first-post`. A slug is one part of a URL, without `/`, `\`, `?` or `#`.
 
 Images and other files of a page lie in `static/`, as in `static/assets/img/`. A page links to them from the root of the website, as in `![The harbour](/assets/img/harbour.jpg)`. A [figure](/en/books/blyss/authoring/markdown-spice/#images-and-figures) gives an image a caption, a width and an alignment. Blyss publishes only the Markdown files of `_content/`, not the other files beside them.
 
@@ -67,7 +67,7 @@ The build leaves a draft out, as if its file did not exist. A draft:
 - is not among the translations of another page;
 - is not in `sitemap.xml`.
 
-Blyss does not check a draft that it leaves out. An error in its front matter (such as a date that is not one yet) shows only once the draft is built.
+Blyss does not check a draft that it leaves out: an error in its front matter (such as a date that is not one yet) shows only once the draft is built.
 
 `npm run build:drafts` builds the website with its drafts, for a look at them with `npm run start`. The build marks each draft that it builds and names each one that it leaves out. Run `npm run build` again before you publish `public/`.
 
@@ -84,12 +84,12 @@ Blyss lists the posts by itself:
 - It generates `/<language>/posts/`, `/<language>/tags/` and `/<language>/tags/<tag>/`; do not create content at those URLs.
 - Tag URLs use ASCII slugs, and matching slugs link across languages.
 - The newest post determines a tag's displayed spelling.
-- The tag index is a *tag cloud* across the whole width of the page. The tags stand in alphabetical order, each with the number of its posts. The more posts a tag has, the larger it is. Its `data-weight` runs in logarithmic steps from `1` for the rarest tag to `9` for the most used one. The differences among the rarer tags thus stay visible. If all tags have equally many posts, all get `1`. The starter's stylesheet sets the font size by this weight, and your own theme can do the same. That stylesheet also draws the cloud ragged, tinted from yellow to blue like the frame of the page.
+- The tag index is a *tag cloud* across the whole width of the page: the tags stand in alphabetical order, each with the number of its posts. The more posts a tag has, the larger it is. Its `data-weight` runs in logarithmic steps from `1` for the rarest tag to `9` for the most used one. The differences among the rarer tags thus stay visible; if all tags have equally many posts, all get `1`. The starter's stylesheet sets the font size by this weight, and your own theme can do the same. That stylesheet also draws the cloud ragged, tinted from yellow to blue like the frame of the page.
 - Archives and tag pages are ordered newest first and paginated by `pagination.pageSize`, with later pages at `page/2/` and so on.
-- Each page of such a list shows its posts as cards. A card holds the title, the date, a teaser (the `description`), the tags and a "Read more" link. A post without a description has a card without a teaser.
+- Each page of such a list shows its posts as cards: the title, the date, a teaser (the `description`), the tags and a "Read more" link. A post without a description has a card without a teaser.
 - An index beside the cards lists every post of the list, folded by year. Every year stays closed until a reader opens it. The index needs no pager of its own.
 - With `alignOther: "centerLeft"`, the heading of a list lies at the start of the text column rather than of the wider list. The heading of any other page lies there too.
-- The starter's `static/assets/js/post-stream.js` continues the cards as one scrolls. When the pager comes into view, the script adds the cards of the next page. It does so twice in a row; after that, each click on "Older posts" adds one more page. Without Javascript, the pager leads from page to page. The labels `readMore`, `allPosts`, `undated` (the group of the posts without a date) and `loadingPosts` translate the texts of the lists.
+- The starter's `static/assets/js/post-stream.js` continues the cards as one scrolls: when the pager comes into view, the script adds the cards of the next page. It does so twice in a row; after that, each click on "Older posts" adds one more page. Without Javascript, the pager leads from page to page. The labels `readMore`, `allPosts`, `undated` (the group of the posts without a date) and `loadingPosts` translate the texts of the lists.
 - URL collisions stop the build.
 
 The [directive](/en/books/blyss/authoring/markdown-spice/#directives) `{recentPosts}` lists the three newest posts of its language, ordered by `date`. It works in pages, posts and docs, in fragments such as `footer.md` and in the hero and the overlay. Leave it empty, without options or a text:
@@ -107,7 +107,7 @@ Markdown directly in `_content/<language>/`, such as `footer.md`, is a *fragment
 - `{{<name>Sections}}` displays its body in sections, each a `<div>` from one `####` heading to the next. Text before the first `####` heading is a section of its own. The starter shows `footer.md` this way: as the columns of the footer, from left to right.
 - In a language that lacks the file, they are empty.
 - Fragment names start with a Latin letter and contain only Latin letters and digits.
-- `hero.md` and `overlay.md` beside them are no fragments. They hold all that the [hero and the overlay](/en/books/blyss/templates/#hero-and-overlay) show; their templates show it with `{{content}}`.
+- `hero.md` and `overlay.md` beside them are no fragments: they hold all that the [hero and the overlay](/en/books/blyss/templates/#hero-and-overlay) show; their templates show it with `{{content}}`.
 
 A [component block](/en/books/blyss/components/#blocks) displays a component in pages, posts and docs as well as in fragments. It can give that occurrence its own text and settings. In a fragment, a line `<!--` and the next line that ends in `-->` hide what stands between them. That includes a component block, whatever it holds. Even the arrows within the lines of a diagram do not end such a comment. As in a page, the blocks above and below a comment stay apart. A comment without such a closing line stops the build. See [Markdown spice](/en/books/blyss/authoring/markdown-spice/) for task lists, callouts, highlighted code, formulae, figures, diagrams and footnotes.
 

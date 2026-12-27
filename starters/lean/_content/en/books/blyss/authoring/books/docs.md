@@ -14,7 +14,7 @@ Create a Markdown file in `_content/en/books/blyss/`, such as `install.md`. Blys
 Docs have the [front matter of pages](/en/books/blyss/authoring/pages-and-posts/#front-matter-and-urls), and `order`:
 
 - `title` names the doc in its heading, in the navigation and in the links to the previous and the next doc.
-- `order` places it among the docs beside it: lower numbers come first, docs without an order last. Docs with the same order are sorted by title.
+- `order` places it among the docs beside it: lower numbers come first, docs without an order last; docs with the same order are sorted by title.
 - `translationKey` links its translations, as on every page.
 - `draft: true` leaves the doc out of the build, as it does a page or a post; see [Drafts](/en/books/blyss/authoring/pages-and-posts/#drafts).
 

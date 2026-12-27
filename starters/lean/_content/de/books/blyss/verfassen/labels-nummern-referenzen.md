@@ -5,7 +5,7 @@ order: 5
 translationKey: blyss-labels-nbrs-refs
 ---
 
-Ein *Label* benennt ein Element einer Seite, eines Beitrags oder eines Dokuments. Blyss nummeriert die Abbildungen und die Formeln, die ein Label haben, sowie die Fußnoten. Jede Art zählt für sich und beginnt auf jeder Seite bei 1. Die Nummern folgen der Reihenfolge, in der die Seite die Elemente zeigt. Ein Verweis auf ein Label zeigt dann die Nummer oder den Namen seines Elements.
+Ein *Label* benennt ein Element einer Seite, eines Beitrags oder eines Dokuments. Blyss nummeriert die Abbildungen und die Formeln, die ein Label haben, sowie die Fußnoten: Jede Art zählt für sich und beginnt auf jeder Seite bei 1. Die Nummern folgen der Reihenfolge, in der die Seite die Elemente zeigt. Ein Verweis auf ein Label zeigt dann die Nummer oder den Namen seines Elements.
 
 
 
@@ -123,7 +123,7 @@ $$
 \end{align}
 $$
 
-`\nonumber` lässt eine Zeile ohne Nummer. Dasselbe gilt für eine Umgebung mit Stern, etwa `align*`.
+`\nonumber` lässt eine Zeile ohne Nummer; dasselbe gilt für eine Umgebung mit Stern, etwa `align*`.
 
 
 

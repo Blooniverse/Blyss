@@ -32,7 +32,7 @@ A few rules complete the picture:
 - **Code blocks**: a code block stands between two lines of three backticks, or is indented by four spaces. The word after the opening backticks names its language.
 - **Nesting**: a list item or a quotation holds the blocks that are indented below it, such as a nested list.
 - **References**: `[a link][1]` keeps long URLs out of the text. The URL stands in `[1]: https://example.com/`, on a line of its own anywhere in the file.
-- **Links to other websites**: a link whose URL starts with `http://`, `https://` or `//` and leads away from `site.baseUrl` opens in a new tab. Blyss gives it `target=_blank` and `rel=noopener` in the content, the templates, the navigation and the components alike. A link in HTML with a `target` of its own keeps it. One with a `rel` of its own gets `noopener` in it. It stays unchanged, however, if one of these elements precedes it on the page: `<svg>`, `<math>` (such as that of a formula), `<select>`, `<noscript>`, `<frameset>` or `<col>`. After these, browsers may read HTML differently.
+- **Links to other websites**: a link whose URL starts with `http://`, `https://` or `//` and leads away from `site.baseUrl` opens in a new tab: Blyss gives it `target=_blank` and `rel=noopener` in the content, the templates, the navigation and the components alike. A link in HTML with a `target` of its own keeps it; one with a `rel` of its own gets `noopener` in it. It stays unchanged, however, if one of these elements precedes it on the page: `<svg>`, `<math>` (such as that of a formula), `<select>`, `<noscript>`, `<frameset>` or `<col>`. After these, browsers may read HTML differently.
 - **Escapes**: a backslash before a punctuation character, as in `\*`, shows that character as it is.
 - **HTML**: HTML within the Markdown passes through as it is.
 
@@ -42,7 +42,7 @@ Headings in a doc start at the second level: the title in the front matter is th
 
 ## The superset of Blyss
 
-Blyss reads Markdown with [marked](https://marked.js.org/) and extends it with conventions that have proved themselves elsewhere. It invents little of its own. If another tool already writes something in a certain way, Blyss writes it the same way. A text thus stays portable and readable on Github, in an editor and in other tools. Where Blyss reads a convention, it is strict: a mistake stops the build rather than showing up on the website. The message names the file.
+Blyss reads Markdown with [marked](https://marked.js.org/) and extends it with conventions that have proved themselves elsewhere. It invents little of its own: if another tool already writes something in a certain way, Blyss writes it the same way. A text thus stays portable and readable on Github, in an editor and in other tools. Where Blyss reads a convention, it is strict: a mistake stops the build rather than showing up on the website. The message names the file.
 
 
 ### Front matter
@@ -74,7 +74,7 @@ The footnotes of Github (a name in square brackets after a caret) go back to [PH
 
 Any other name in braces stays what it is in Markdown. A Myst text with directives that Blyss does not know thus still builds. [The Myst Compass](/en/books/myst/) lists what Blyss reads of Myst and what is planned, and tells why it follows Myst.
 
-The other way round, Myst can read the Markdown of a website of Blyss. So can [Jupyter Book 2](https://jupyterbook.org/), which builds on Myst. The website then needs a `myst.yml` beside `blyss.config.js`. Myst looks for a file such as `/assets/img/harbour.jpg` in the folder of the website, while Blyss keeps it in `static/`. A link there makes both find it, on Linux and Macos:
+The other way round, Myst can read the Markdown of a website of Blyss; so can [Jupyter Book 2](https://jupyterbook.org/), which builds on Myst. The website then needs a `myst.yml` beside `blyss.config.js`. Myst looks for a file such as `/assets/img/harbour.jpg` in the folder of the website, while Blyss keeps it in `static/`. A link there makes both find it, on Linux and Macos:
 
 ```bash
 ln -s static/assets assets
@@ -97,7 +97,7 @@ Blyss keeps its directives, roles, footnotes and components. The pages therefore
 - Only `~~text~~` strikes text through, not `~text~`.
 - Only the text of a page, a post or a doc has footnotes. Elsewhere, an indented line below `[^name]: …` is code.
 
-Components that read Markdown in the browser keep `marked`. `myst-parser` adds about 60 packages to the website, and `npm audit` reports advisories on packages that it requires. Those on `markdown-it` 13 and `linkify-it` concern texts written to slow a build down. The one on `csv-parse`, which reads tables in comma-separated values (CSV), concerns a prototype replacement. Blyss trusts its authors, who write these texts. An experimental option may change, or go, in any version.
+Components that read Markdown in the browser keep `marked`. `myst-parser` adds about 60 packages to the website, and `npm audit` reports advisories on packages that it requires: those on `markdown-it` 13 and `linkify-it` concern texts written to slow a build down. The one on `csv-parse`, which reads tables in comma-separated values (CSV), concerns a prototype replacement. Blyss trusts its authors, who write these texts. An experimental option may change, or go, in any version.
 
 
 ### Formulae
@@ -112,7 +112,7 @@ As on Github, a fenced code block in the language `mermaid` shows a [Mermaid](ht
 
 ### Components
 
-The *components* of a website (such as the slider and the gallery) are reusable parts that a text places. They are to Blyss what shortcodes are to [Hugo](https://gohugo.io/content-management/shortcodes/). A *component block* is a directive with the name of the component, such as `{componentSlider}`. Its options are the settings of that one occurrence, and its body is its text. The plugins of Myst add directives in the same way. See [Components](/en/books/blyss/components/#blocks).
+The *components* of a website (such as the slider and the gallery) are reusable parts that a text places. They are to Blyss what shortcodes are to [Hugo](https://gohugo.io/content-management/shortcodes/). A *component block* is a directive with the name of the component, such as `{componentSlider}`: its options are the settings of that one occurrence, and its body is its text. The plugins of Myst add directives in the same way. See [Components](/en/books/blyss/components/#blocks).
 
 
 ### Further reading

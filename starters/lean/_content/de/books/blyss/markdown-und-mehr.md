@@ -32,7 +32,7 @@ Einige Regeln vervollständigen das Bild:
 - **Codeblöcke**: Ein Codeblock steht zwischen zwei Zeilen aus drei Backticks oder ist um vier Leerzeichen eingerückt. Das Wort nach den öffnenden Backticks nennt seine Sprache.
 - **Verschachtelung**: Ein Listenpunkt oder ein Zitat enthält weitere Blöcke, etwa eine verschachtelte Liste, wenn sie darunter eingerückt sind.
 - **Verweise**: `[ein Link][1]` hält lange URLs aus dem Text heraus. Die URL steht in `[1]: https://example.com/`, auf einer eigenen Zeile irgendwo in der Datei.
-- **Links zu anderen Websites**: Ein Link öffnet sich in einem neuen Tab, wenn seine URL mit `http://`, `https://` oder `//` beginnt. Sie muss zudem von `site.baseUrl` wegführen. Blyss gibt einem solchen Link `target=_blank` und `rel=noopener` im Inhalt, in den Vorlagen, in der Navigation und in den Komponenten gleichermaßen. Ein Link in HTML mit einem eigenen `target` behält es. Einer mit einem eigenen `rel` erhält darin `noopener`. Er bleibt jedoch unverändert, wenn ihm auf der Seite eines dieser Elemente vorausgeht: `<svg>`, `<math>` (etwa das einer Formel), `<select>`, `<noscript>`, `<frameset>` oder `<col>`. Nach ihnen können Browser HTML unterschiedlich lesen.
+- **Links zu anderen Websites**: Ein Link öffnet sich in einem neuen Tab, wenn seine URL mit `http://`, `https://` oder `//` beginnt. Sie muss zudem von `site.baseUrl` wegführen. Blyss gibt einem solchen Link `target=_blank` und `rel=noopener` im Inhalt, in den Vorlagen, in der Navigation und in den Komponenten gleichermaßen. Ein Link in HTML mit einem eigenen `target` behält es; einer mit einem eigenen `rel` erhält darin `noopener`. Er bleibt jedoch unverändert, wenn ihm auf der Seite eines dieser Elemente vorausgeht: `<svg>`, `<math>` (etwa das einer Formel), `<select>`, `<noscript>`, `<frameset>` oder `<col>`. Nach ihnen können Browser HTML unterschiedlich lesen.
 - **Maskierung**: Ein Backslash vor einem Satzzeichen, wie in `\*`, zeigt dieses Zeichen so, wie es ist.
 - **HTML**: HTML im Markdown bleibt, wie es ist.
 
@@ -90,14 +90,14 @@ Blyss liest Markdown mit `marked`. Als experimentelle Option liest es stattdesse
 npm install --save-exact markdown-it-dollarmath@0.5.0 myst-parser@1.8.1
 ```
 
-Ein Build ohne sie nennt diesen Befehl. `BLYSS_MARKDOWN=myst npx blyss build` probiert die Option aus, ohne die Datei zu ändern. `BLYSS_MARKDOWN=marked` setzt sie außer Kraft.
+Ein Build ohne sie nennt diesen Befehl. `BLYSS_MARKDOWN=myst npx blyss build` probiert die Option aus, ohne die Datei zu ändern; `BLYSS_MARKDOWN=marked` setzt sie außer Kraft.
 
 Blyss behält seine Direktiven, Rollen, Fußnoten und Komponenten. Die Seiten sehen deshalb gleich aus, mit zwei Ausnahmen:
 
 - Nur `~~Text~~` streicht Text durch, nicht `~Text~`.
 - Nur der Text einer Seite, eines Beitrags oder eines Dokuments hat Fußnoten. Anderswo ist eine eingerückte Zeile unter `[^name]: …` Code.
 
-Komponenten, die Markdown im Browser lesen, behalten `marked`. `myst-parser` fügt der Website rund 60 Pakete hinzu, und `npm audit` meldet Sicherheitshinweise zu Paketen, die es voraussetzt. Die Hinweise zu `markdown-it` 13 und `linkify-it` betreffen Texte, die einen Build absichtlich verlangsamen. Der zu `csv-parse`, das Tabellen in kommagetrennten Werten (CSV) liest, betrifft eine Ersetzung des Prototyps. Blyss vertraut seinen Autorinnen und Autoren, die diese Texte schreiben. Eine experimentelle Option kann sich in jeder Version ändern oder entfallen.
+Komponenten, die Markdown im Browser lesen, behalten `marked`. `myst-parser` fügt der Website rund 60 Pakete hinzu, und `npm audit` meldet Sicherheitshinweise zu Paketen, die es voraussetzt: Die Hinweise zu `markdown-it` 13 und `linkify-it` betreffen Texte, die einen Build absichtlich verlangsamen. Der zu `csv-parse`, das Tabellen in kommagetrennten Werten (CSV) liest, betrifft eine Ersetzung des Prototyps. Blyss vertraut seinen Autorinnen und Autoren, die diese Texte schreiben. Eine experimentelle Option kann sich in jeder Version ändern oder entfallen.
 
 
 ### Formeln
@@ -112,7 +112,7 @@ Wie auf Github zeigt ein umzäunter Codeblock in der Sprache `mermaid` ein [Merm
 
 ### Komponenten
 
-Die *Komponenten* einer Website (etwa der Slider und die Galerie) sind wiederverwendbare Teile, die ein Text platziert. Sie sind für Blyss, was Shortcodes für [Hugo](https://gohugo.io/content-management/shortcodes/) sind. Ein *Komponentenblock* ist eine Direktive mit dem Namen der Komponente, etwa `{componentSlider}`. Seine Optionen sind die Einstellungen dieses einen Vorkommens, sein Inhalt ist der Text. Die Plugins von Myst ergänzen Direktiven auf dieselbe Weise. Siehe [Komponenten](/de/books/blyss/komponenten/#blöcke-pro-verwendung).
+Die *Komponenten* einer Website (etwa der Slider und die Galerie) sind wiederverwendbare Teile, die ein Text platziert. Sie sind für Blyss, was Shortcodes für [Hugo](https://gohugo.io/content-management/shortcodes/) sind. Ein *Komponentenblock* ist eine Direktive mit dem Namen der Komponente, etwa `{componentSlider}`: Seine Optionen sind die Einstellungen dieses einen Vorkommens, sein Inhalt ist der Text. Die Plugins von Myst ergänzen Direktiven auf dieselbe Weise. Siehe [Komponenten](/de/books/blyss/komponenten/#blöcke-pro-verwendung).
 
 
 ### Weiterlesen

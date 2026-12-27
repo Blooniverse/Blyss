@@ -9,7 +9,7 @@ translationKey: blyss-deployment
 
 Vor der Veröffentlichung:
 
-- Setzen Sie `site.baseUrl`, Publisher-Daten und Sprachbeschreibungen in `blyss.config.js` auf die tatsächlichen Werte. Ersetzen Sie auch die `Sitemap:`-URL in `static/robots.txt`.
+- Setzen Sie `site.baseUrl`, Publisher-Daten und Sprachbeschreibungen in `blyss.config.js` auf die tatsächlichen Werte; ersetzen Sie auch die `Sitemap:`-URL in `static/robots.txt`.
 - Tauschen Sie das Platzhalterlogo, das Favicon und die Galeriebilder samt Beschreibungen in den sprachabhängigen Galerietexten aus.
 - Prüfen Sie, ob externe Abrufe von Google Fonts und Jsdelivr für Ihre Website zulässig sind. Alternativ hosten Sie [Schriften](/de/books/blyss/vorlagen/) und [Diagrammbibliotheken](/de/books/blyss/komponenten/) selbst.
 
@@ -17,9 +17,9 @@ Für Suchmaschinen enthält die Website:
 
 - Canonical- und `hreflang`-Links in den Vorlagen. Die Alternative `x-default` einer Seite ist ihre Übersetzung in der Standardsprache.
 - Schema.org-JSON-LD mit einem `@graph` in den Vorlagen. Beiträge haben darin den Typ `BlogPosting` und Dokumente den Typ `TechArticle`, jeweils mit ihrer Überschrift und ihren Daten. Als `author` steht dort der Publisher der Website oder die Namen, die ein Beitrag in `authors` nennt. Ein Dokument ist Teil (`isPartOf`) der Startseite seines Abschnitts, die Teil der Startseite darüber ist. Das setzt sich fort bis zur Startseite seines Buchs, die Teil der Website ist. Eine `BreadcrumbList` führt wie die Navigation des Buchs von seiner Startseite zu einem Dokument. Sie führt auch vom Archiv zu einem Beitrag und von den Schlagwörtern zur Seite eines Schlagworts. Eine weitere Seite einer Liste folgt auf ihre erste Seite. Das Archiv, die Schlagwörter und die Seite eines Schlagworts sind jeweils eine `CollectionPage`. Deren Hauptgegenstand (`mainEntity`) ist eine `ItemList` der Beiträge oder Schlagwörter, die die Seite zeigt, jeweils mit ihrer URL. Die Beiträge sind über alle Seiten einer Liste hinweg durchnummeriert.
-- `sitemap.xml` mit den erzeugten Seiten, ihren Übersetzungslinks und `lastmod` aus `dateModified` oder `date`. Die 404-Seiten fehlen darin.
+- `sitemap.xml` mit den erzeugten Seiten, ihren Übersetzungslinks und `lastmod` aus `dateModified` oder `date`; die 404-Seiten fehlen darin.
 
-Für Feedreader schreibt Blyss RSS-2.0-Feeds für jede Sprache. Die Beiträge einer Sprache stehen in `/<sprache>/feed.xml`. Jedes Buch hat einen Feed mit seinen Dokumenten: `feed.xml` unter der URL seiner Startseite, etwa `/<sprache>/books/blyss/feed.xml`. Seiten stehen in keinem Feed. Jeder Eintrag hat den Titel, die URL und die `description` seiner Seite. Die Schlagwörter eines Beitrags sind seine Kategorien. Das Datum eines Eintrags ist das `date` seiner Seite, ohne dieses ihr `dateModified`. Die neuesten Einträge stehen vorne, undatierte am Ende. Eine spätere Änderung rückt eine Seite nicht nach vorne. Dienste, die neue Feed-Einträge teilen (etwa Bridgy Fed), teilen sie deshalb nicht erneut. `{{feedLinks}}` in `templates/document.html` verlinkt jede Seite zuerst mit dem Feed der Beiträge. In einem Dokument folgt der Link zum Feed seines Buchs. `feeds` in `blyss.config.js` legt die Zahl der Einträge jedes Feeds fest (`maxItems`, standardmäßig 20) oder schaltet die Feeds mit `enabled: false` ab. Eine Datei in `static/` am Pfad eines Feeds bricht den Build ab.
+Für Feedreader schreibt Blyss RSS-2.0-Feeds für jede Sprache. Die Beiträge einer Sprache stehen in `/<sprache>/feed.xml`. Jedes Buch hat einen Feed mit seinen Dokumenten: `feed.xml` unter der URL seiner Startseite, etwa `/<sprache>/books/blyss/feed.xml`. Seiten stehen in keinem Feed. Jeder Eintrag hat den Titel, die URL und die `description` seiner Seite. Die Schlagwörter eines Beitrags sind seine Kategorien. Das Datum eines Eintrags ist das `date` seiner Seite, ohne dieses ihr `dateModified`. Die neuesten Einträge stehen vorne, undatierte am Ende; eine spätere Änderung rückt eine Seite nicht nach vorne. Dienste, die neue Feed-Einträge teilen (etwa Bridgy Fed), teilen sie deshalb nicht erneut. `{{feedLinks}}` in `templates/document.html` verlinkt jede Seite zuerst mit dem Feed der Beiträge. In einem Dokument folgt der Link zum Feed seines Buchs. `feeds` in `blyss.config.js` legt die Zahl der Einträge jedes Feeds fest (`maxItems`, standardmäßig 20) oder schaltet die Feeds mit `enabled: false` ab. Eine Datei in `static/` am Pfad eines Feeds bricht den Build ab.
 
 Kontrollieren Sie URLs und strukturierte Daten nach dem Build.
 
@@ -34,7 +34,7 @@ Komponenten liegen unter `/components/`.
 
 ### Dateien der Hosts
 
-`hosting` in `blyss.config.js` nennt die Hosts, für die der Build eine Konfigurationsdatei schreibt. Jede Datei leitet `/` weiter und beantwortet unbekannte URLs wie oben beschrieben. Sie folgt dabei von selbst `site.defaultLanguage` und dem Pfad von `site.baseUrl`:
+`hosting` in `blyss.config.js` nennt die Hosts, für die der Build eine Konfigurationsdatei schreibt. Jede Datei leitet `/` weiter und beantwortet unbekannte URLs wie oben beschrieben; sie folgt dabei von selbst `site.defaultLanguage` und dem Pfad von `site.baseUrl`:
 
 | Wert | Datei in `public/` | Host |
 |---|---|---|
@@ -47,7 +47,7 @@ Komponenten liegen unter `/components/`.
 hosting: ["azureStaticWebApps", "apache"],
 ```
 
-Der Starter nennt `"azureStaticWebApps"`. Eine gleichnamige Datei oder Verknüpfung in `static/` stoppt den Build, damit keine Datei unbemerkt die andere ersetzt. Löschen Sie diese Datei oder Verknüpfung, oder entfernen Sie ihren Host aus `hosting`.
+Der Starter nennt `"azureStaticWebApps"`. Eine gleichnamige Datei oder Verknüpfung in `static/` stoppt den Build, damit keine Datei unbemerkt die andere ersetzt: Löschen Sie diese Datei oder Verknüpfung, oder entfernen Sie ihren Host aus `hosting`.
 
 Andere Hosts halten diese Einstellungen außerhalb der Website, wo Blyss sie nicht schreiben kann. Auf einem eigenen Server mit nginx etwa:
 
@@ -66,7 +66,7 @@ Eine Website kann unterhalb eines Pfads ihrer Domain liegen, wie eine Github-Pag
 baseUrl: "https://user.github.io/repository",
 ```
 
-Inhalte, Vorlagen und Komponenten bleiben, wie sie sind. Schreiben Sie Links und Dateien von der Wurzel der Website aus, etwa `/de/posts/` und `/assets/css/main.css`.
+Inhalte, Vorlagen und Komponenten bleiben, wie sie sind: Schreiben Sie Links und Dateien von der Wurzel der Website aus, etwa `/de/posts/` und `/assets/css/main.css`.
 
 - Der Build setzt den Pfad vor jedes `href`, `src`, `poster` und `action`, das mit einem einzelnen `/` beginnt.
 - `blyss serve` liefert die Website unterhalb des Pfads aus, unter `http://localhost:3000/repository/`.
@@ -143,8 +143,8 @@ jobs:
 
 Verwenden Sie den Namen des von Azure für Ihre App angelegten Token-Secrets. `npm ci` benötigt die durch `npm install` erzeugte und eingecheckte `package-lock.json`.
 
-Der Starter enthält einen auf diesem Beispiel basierenden Workflow als `.github/workflows/cd-prod-deploy-azure-swa.yml.disabled`. Er hat zusätzlich eine Vorschauumgebung für jeden Pull Request aus demselben Repository. Um den Workflow zu aktivieren, entfernen Sie `.disabled` aus seinem Namen. Löschen Sie außerdem einen Workflow, den Azure für die App eingecheckt hat. Der Workflow des Starters erstellt und deployed in getrennten Jobs, damit der Build nicht auf das Deployment-Token zugreifen kann. Er deployed nur die statische Website, keine Azure Functions. Pull Requests aus Forks werden übersprungen, da ihnen Deployment-Secrets und Schreibrechte fehlen. Eine Vorschau zeigt den neuesten Commit ihres Pull Requests so, wie er gepusht wurde, nicht mit `main` zusammengeführt. Die Läufe des Workflows kommen nacheinander an die Reihe. Ein Lauf deployed nur, solange sein Commit noch der neueste von `main` oder seines offenen Pull Requests ist. Ein Lauf, den Github verspätet startet, deployed nichts, ebenso wenig ein älterer Lauf, den Sie erneut ausführen. Solche Läufe können daher weder die Website auf eine ältere Version zurücksetzen noch die Vorschau eines geschlossenen Pull Requests wiederherstellen. Um eine frühere Version wiederherzustellen, machen Sie die späteren Commits auf `main` rückgängig.
+Der Starter enthält einen auf diesem Beispiel basierenden Workflow als `.github/workflows/cd-prod-deploy-azure-swa.yml.disabled`. Er hat zusätzlich eine Vorschauumgebung für jeden Pull Request aus demselben Repository. Um den Workflow zu aktivieren, entfernen Sie `.disabled` aus seinem Namen. Löschen Sie außerdem einen Workflow, den Azure für die App eingecheckt hat. Der Workflow des Starters erstellt und deployed in getrennten Jobs, damit der Build nicht auf das Deployment-Token zugreifen kann. Er deployed nur die statische Website, keine Azure Functions. Pull Requests aus Forks werden übersprungen, da ihnen Deployment-Secrets und Schreibrechte fehlen. Eine Vorschau zeigt den neuesten Commit ihres Pull Requests so, wie er gepusht wurde, nicht mit `main` zusammengeführt. Die Läufe des Workflows kommen nacheinander an die Reihe. Ein Lauf deployed nur, solange sein Commit noch der neueste von `main` oder seines offenen Pull Requests ist: Ein Lauf, den Github verspätet startet, deployed nichts, ebenso wenig ein älterer Lauf, den Sie erneut ausführen. Solche Läufe können daher weder die Website auf eine ältere Version zurücksetzen noch die Vorschau eines geschlossenen Pull Requests wiederherstellen. Um eine frühere Version wiederherzustellen, machen Sie die späteren Commits auf `main` rückgängig.
 
 ### Shared Webhosting
 
-Das meiste Shared Webhosting betreibt Apache. Ergänzen Sie `"apache"` in [`hosting`](#dateien-der-hosts), damit der Build `.htaccess` schreibt. Laden Sie dann den Inhalt von `public/` samt seinen versteckten Dateien hoch. Der Starter enthält einen Workflow, der die Website erstellt und `public/` per SSH mit rsync kopiert: `.github/workflows/cd-prod-deploy-shared-hosting.yml.disabled`. Um ihn zu aktivieren, hinterlegen Sie die darin genannten Secrets im Repository und entfernen `.disabled` aus seinem Namen. Sein `rsync --delete` löscht die Dateien im Zielverzeichnis, die in `public/` fehlen; geben Sie der Website daher ein eigenes Verzeichnis. Wie beim Workflow für Azure kommen seine Läufe nacheinander an die Reihe, und er deployed nur den neuesten Commit von `main`.
+Das meiste Shared Webhosting betreibt Apache: Ergänzen Sie `"apache"` in [`hosting`](#dateien-der-hosts), damit der Build `.htaccess` schreibt. Laden Sie dann den Inhalt von `public/` samt seinen versteckten Dateien hoch. Der Starter enthält einen Workflow, der die Website erstellt und `public/` per SSH mit rsync kopiert: `.github/workflows/cd-prod-deploy-shared-hosting.yml.disabled`. Um ihn zu aktivieren, hinterlegen Sie die darin genannten Secrets im Repository und entfernen `.disabled` aus seinem Namen. Sein `rsync --delete` löscht die Dateien im Zielverzeichnis, die in `public/` fehlen; geben Sie der Website daher ein eigenes Verzeichnis. Wie beim Workflow für Azure kommen seine Läufe nacheinander an die Reihe, und er deployed nur den neuesten Commit von `main`.

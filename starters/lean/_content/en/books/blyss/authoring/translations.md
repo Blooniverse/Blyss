@@ -20,7 +20,7 @@ Blyss links such pages in the language switcher. It also declares them to search
 
 The names of the files and of their directories may differ from language to language, and with them the URLs. In German, for example, `/en/posts/261110-hello-world/` is `/de/posts/261110-init-hallo-welt/`.
 
-Within a language, each page has a key of its own. Two pages of one language with the same key stop the build. A page without a translation shows only its own language in the language switcher.
+Within a language, each page has a key of its own: two pages of one language with the same key stop the build. A page without a translation shows only its own language in the language switcher.
 
 ## What every language needs
 

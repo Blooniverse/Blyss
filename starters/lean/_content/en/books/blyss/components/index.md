@@ -31,16 +31,16 @@ A *component* is a directory `components/<name>/`, named with Latin letters and 
 - `<name>.data.js`: optional; it checks settings and prepares template values.
 - Other files, which are published under `/components/<name>/`.
 
-A name that starts with `.` or `_` is left out. Such a file or directory of a component is not published, wherever it lies in the component's directory. Such a directory in `components/` is no component. Use these names for what the browser does not need. Examples are notes such as `_README.md` and a module that a data file imports. Place such a module beside the data file, as `_helpers.js`, or in `components/_shared/` for several components.
+A name that starts with `.` or `_` is left out: such a file or directory of a component is not published, wherever it lies in the component's directory. Such a directory in `components/` is no component. Use these names for what the browser does not need: notes such as `_README.md` and a module that a data file imports. Place such a module beside the data file, as `_helpers.js`, or in `components/_shared/` for several components.
 
-`components/shared/` is no component either. It holds the browser files that several components share, such as the script and the stylesheet of the players. The build publishes it under `/components/shared/` but leaves out names that start with `.` or `_`. A template links to the published files as to its own. A component of your own cannot be named `shared`.
+`components/shared/` is no component either: it holds the browser files that several components share, such as the script and the stylesheet of the players. The build publishes it under `/components/shared/` but leaves out names that start with `.` or `_`. A template links to the published files as to its own. A component of your own cannot be named `shared`.
 
 A component gets its values and is shown as follows:
 
 - `_content/<language>/components/<name>.md` supplies localised front matter and Markdown.
 - `components.<name>` in `blyss.config.js` supplies the default settings, which a block overrides for one occurrence.
 - A template can use `{{<name>}}`; in code, the placeholder stays text.
-- A [block](#blocks) displays the component in a page, a post, a doc or a [fragment](/en/books/blyss/authoring/pages-and-posts/#fragments-and-components). It can give that occurrence values of its own.
+- A [block](#blocks) displays the component in a page, a post, a doc or a [fragment](/en/books/blyss/authoring/pages-and-posts/#fragments-and-components) and can give that occurrence values of its own.
 - Components can appear several times on one page.
 
 The starter's components keep their localised default texts in `_content/<language>/components/`; `blyss.config.js` explains their settings. Gallery images are in `static/assets/img/gallery/`. Each occurrence is an independent custom element.
@@ -50,7 +50,7 @@ The starter's components keep their localised default texts in `_content/<langua
 `_content/<language>/hero.md` and `overlay.md` show the components of the two [regions](/en/books/blyss/templates/#hero-and-overlay), as a page shows them:
 
 - Every component of the website can stand there, the diagrams and the live demo as well.
-- An empty [block](#blocks) shows a component as it is. Options and a body give it settings and a text of its own.
+- An empty [block](#blocks) shows a component as it is; options and a body give it settings and a text of its own.
 - The text of a region's component stands in its block: `title` among the settings, the text itself below the second `---`. A block without them shows the title and the text of `components/<name>.md`, like every other occurrence of the component.
 - The components appear where the file has them, among its text and its cards.
 - A name in braces that is neither a component nor a directive stops the build here, eg a misspelt one. Elsewhere, its block stays code or text.
@@ -74,7 +74,7 @@ How far along are you?
 ```
 ````
 
-A setting that a block leaves out comes from `components.componentSlider` in `blyss.config.js`. The starter's blocks leave the libraries of the diagrams to that file. The description of a step is a text here, since the file of the region belongs to one language. In `blyss.config.js`, the description is an object with a text for every language.
+A setting that a block leaves out comes from `components.componentSlider` in `blyss.config.js`; the starter's blocks leave the libraries of the diagrams to that file. The description of a step is a text here, since the file of the region belongs to one language. In `blyss.config.js`, the description is an object with a text for every language.
 
 Websites made with 1.0.0 placed a block above or below the cards of its region with `regionPosition`. The build stops at the setting: move the block to where the region should show it, and remove the setting.
 
@@ -150,7 +150,7 @@ Template placeholders are resolved in this order, with later values replacing ea
 5. Values returned by the data file.
 6. `{{id}}`, unique per occurrence, such as `componentSlider-1`.
 
-Labels, settings and front matter are HTML-escaped. Data-file values are inserted as returned, so the data file escapes them where needed. A placeholder without a value is empty, as for a field that a text lacks.
+Labels, settings and front matter are HTML-escaped; data-file values are inserted as returned, so the data file escapes them where needed. A placeholder without a value is empty, as for a field that a text lacks.
 
 The optional data file exports a function, called for each language and block before the previous output is deleted:
 
@@ -232,7 +232,7 @@ The starter includes three players, which play a playlist, item after item:
 The [demo](/en/books/demo/components/media-player/) shows each of them. A player's block holds its playlist: the first list of its text, one item per line. The text before the list introduces the player.
 
 - A link plays its target, and its text is the item's title. The target is a video or an audio file, a stream, or a video on Youtube or Vimeo. A stream uses HTTP Live Streaming (HLS) or Dynamic Adaptive Streaming over HTTP (DASH). HLS files end in `.m3u8`, DASH files in `.mpd`.
-- An image after the link is the item's poster, and a further link to a Webvtt file (`.vtt`) gives its subtitles. The text of that link is the name of the subtitles. The rest of the item is its caption. The name of the file can give the language of the subtitles, as `dawn.de.vtt` does. Otherwise, they are in the page's language. With subtitles in several languages, the subtitles button switches from one to the next. Subtitles from another website need its permission for cross-origin resource sharing (CORS); the video then needs it as well.
+- An image after the link is the item's poster, and a further link to a Webvtt file (`.vtt`) gives its subtitles. The text of that link is the name of the subtitles. The rest of the item is its caption. The name of the file can give the language of the subtitles, as `dawn.de.vtt` does; otherwise, they are in the page's language. With subtitles in several languages, the subtitles button switches from one to the next. Subtitles from another website need its permission for cross-origin resource sharing (CORS); the video then needs it as well.
 - In the media player, an image shows itself, and its alt text is its title. An item without a link or an image is a text that shows itself. Its first words are its title, in at most 40 characters. A text may hold several paragraphs: indent each further one below its item, after a blank line. The media player's playlist shows each item's type before its title: video, audio, stream (HLS and DASH), image or text. Below its screen, the media player names the playing item with its caption. A text is the exception, as the screen shows it in full.
 
 ```markdown
@@ -249,22 +249,22 @@ These settings apply to one player in its block and to all of them in `blyss.con
 
 | Setting | Values |
 | --- | --- |
-| `mode` | `inline` (the default) shows the player in the page. `modal` shows a button in its place, which opens the player in an overlay. If an item has a poster, the button shows the first one. |
+| `mode` | `inline` (the default) shows the player in the page; `modal` shows a button in its place, which opens the player in an overlay. If an item has a poster, the button shows the first one. |
 | `controls` | `simple` (the default of the video and the audio player) or `full` (that of the media player) |
 | `showPlaylist` | whether the playlist shows at the start. With `false`, it starts hidden; the playlist button shows it, with simple controls too. |
-| `width` | `auto` (the default) or a CSS length, such as `40rem` or `80%`. This is the width of the player in the page, or of its overlay. |
-| `height` | `auto` (the default) or a CSS length without `%`. This is the height of the screen in the page and in the overlay (not for the audio player). |
+| `width` | `auto` (the default) or a CSS length, such as `40rem` or `80%`: the width of the player in the page, or of its overlay. |
+| `height` | `auto` (the default) or a CSS length without `%`: the height of the screen in the page and in the overlay (not for the audio player). |
 | `aspectRatio` | the width and the height of the screen, such as `16/9`, while `height` is `auto`; not for the audio player |
 | `repeat` | `off`, `all` (start the playlist anew after its last item) or `one` (repeat each item) |
 | `autoplayNext` | whether the next item plays once one has ended |
 | `shuffle` | whether a player plays its items in random order |
 | `imageDuration`, `textDuration` | how long the media player shows an image or a text, such as `6s` |
-| `textStyle` | `plain` (the default) or `statement`. The latter makes the media player show centred text on the theme's gradient, in letters that grow with the screen. |
+| `textStyle` | `plain` (the default) or `statement`: the latter makes the media player show centred text on the theme's gradient, in letters that grow with the screen. |
 | `libraryHls`, `libraryDash` | the URLs of hls.js and dash.js |
 
 With `width: auto`, a player fills its place in the page and its overlay suits the window. Visitors close the overlay with its button or Esc, which pauses the player. Closing the overlay of the website pauses the players in it as well. The media player has keyboard shortcuts while the focus is in it. Space or `k` plays and pauses, and `m` mutes. The left and right arrow keys go back and forward five seconds; the up and down ones change the volume. `f` shows full screen and `c` the subtitles, while `n` and `p` skip to the next and the previous item.
 
-A video on Youtube or Vimeo shows a notice instead of its player. The page sends nothing to Youtube or Vimeo until a visitor agrees to load the video. An image from Youtube or Vimeo (such as their picture of a video) stops the build. Use a copy on your website as the video's poster instead. Youtube's player comes from `youtube-nocookie.com`. Each player's texts (its labels and the notice among them) are in `_content/<language>/components/`.
+A video on Youtube or Vimeo shows a notice instead of its player: the page sends nothing to Youtube or Vimeo until a visitor agrees to load the video. An image from Youtube or Vimeo (such as their picture of a video) stops the build: use a copy on your website as the video's poster instead. Youtube's player comes from `youtube-nocookie.com`. Each player's texts (its labels and the notice among them) are in `_content/<language>/components/`.
 
 Most browsers play these streams only with hls.js and dash.js, which a player loads when a stream plays. They come from Jsdelivr by default: see [Host diagram libraries yourself](#host-diagram-libraries-yourself) to host them yourself.
 
@@ -343,7 +343,7 @@ export default {
 - `signal` tells that the widget has gone from the page, for what is to be cleaned up. Myst does not give it yet.
 - A module can also export `initialize`, which runs before `render`. Alternatively, it exports one function that returns both.
 
-A module in Javascript (`.mjs` or `.js`) is finished. Blyss publishes it as it is, as Myst does, and a browser runs it without further help. A widget can also be written in JSX or Typescript and use packages of npm, such as React. Blyss then makes the module of it: see [Widgets with packages and React](/en/books/blyss/components/widgets-with-packages/).
+A module in Javascript (`.mjs` or `.js`) is finished: Blyss publishes it as it is, as Myst does, and a browser runs it without further help. A widget can also be written in JSX or Typescript and use packages of npm, such as React. Blyss then makes the module of it: see [Widgets with packages and React](/en/books/blyss/components/widgets-with-packages/).
 
 ### Files of a widget
 

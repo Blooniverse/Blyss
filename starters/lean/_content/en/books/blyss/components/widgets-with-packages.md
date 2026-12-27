@@ -38,7 +38,7 @@ A [widget](/en/books/blyss/components/#widgets) in plain Javascript needs no too
 
 - **Javascript with packages**: let the name of its file end in `.jsx`, also if it holds no JSX. A browser cannot find a package by its name, and the build warns of a finished module that imports one. The text names `/widgets/counter.js` in both cases.
 - **Shared packages**: what several widgets use, such as React, is published once, in `/widgets/blyss-shared/`, and loaded once.
-- **Mistakes**: the build stops at an error in a source and names its file and its line. `npx blyss check` does so as well. A package that is missing is named with the command that installs it.
+- **Mistakes**: the build stops at an error in a source and names its file and its line, as does `npx blyss check`. A package that is missing is named with the command that installs it.
 - **Types**: esbuild removes them without checking them; see [Check the types](#check-the-types).
 - **Styles**: name the stylesheet in `:css:`, as in `:css: /widgets/counter.css`, also if the source imports it.
 - **Images**: keep them in `static/` and name them by their URL, as in `url(../assets/img/cup.svg)` in a stylesheet. For a website [below a path](/en/books/blyss/deployment/#below-a-path), a relative URL such as this one is needed. Images that the stylesheet of a package names are published with it.
@@ -97,7 +97,7 @@ class Boundary extends Component {
 export default { render: createRender(() => <Boundary><Counter /></Boundary>) };
 ```
 
-- **Data**: `useModel` gives the data of the text. Keep what changes in `useState`, as the counter does. A page saves no change anyway, and the widget then runs in Myst as well.
+- **Data**: `useModel` gives the data of the text. Keep what changes in `useState`, as the counter does: a page saves no change anyway, and the widget then runs in Myst as well.
 - **Errors**: React does not pass an error on, so that a widget would vanish without a word. The class `Boundary` shows its message instead.
 - **Styles**: a widget stands in a *shadow root*, which the styles of the page do not reach. This also holds for libraries that write their styles into the page; see [MUI](#a-library-that-brings-its-styles-mui).
 

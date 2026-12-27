@@ -31,9 +31,9 @@ Eine *Komponente* liegt in `components/<name>/`; ihr Name beginnt mit einem late
 - `<name>.data.js`: optional; sie prüft Einstellungen und bereitet Werte für die Vorlage vor.
 - Weitere Dateien, die unter `/components/<name>/` veröffentlicht werden.
 
-Namen mit `.` oder `_` am Anfang bleiben außen vor. Solche Dateien und Verzeichnisse einer Komponente werden nicht veröffentlicht, wo immer sie in deren Verzeichnis liegen. Ein solches Verzeichnis in `components/` ist keine Komponente. Verwenden Sie diese Namen für alles, was der Browser nicht braucht. Beispiele sind Notizen wie `_README.md` und ein Modul, das eine Datendatei importiert. Legen Sie ein solches Modul als `_helpers.js` neben die Datendatei oder für mehrere Komponenten in `components/_shared/`.
+Namen mit `.` oder `_` am Anfang bleiben außen vor: Solche Dateien und Verzeichnisse einer Komponente werden nicht veröffentlicht, wo immer sie in deren Verzeichnis liegen. Ein solches Verzeichnis in `components/` ist keine Komponente. Verwenden Sie diese Namen für alles, was der Browser nicht braucht: für Notizen wie `_README.md` und ein Modul, das eine Datendatei importiert. Legen Sie ein solches Modul als `_helpers.js` neben die Datendatei oder für mehrere Komponenten in `components/_shared/`.
 
-Auch `components/shared/` ist keine Komponente. Das Verzeichnis enthält gemeinsame Browserdateien mehrerer Komponenten, etwa das Skript und das Stylesheet der Player. Der Build veröffentlicht es unter `/components/shared/`, lässt aber Namen mit `.` oder `_` am Anfang aus. Eine Vorlage bindet die veröffentlichten Dateien ein wie ihre eigenen. Eine eigene Komponente kann nicht `shared` heißen.
+Auch `components/shared/` ist keine Komponente: Das Verzeichnis enthält gemeinsame Browserdateien mehrerer Komponenten, etwa das Skript und das Stylesheet der Player. Der Build veröffentlicht es unter `/components/shared/`, lässt aber Namen mit `.` oder `_` am Anfang aus. Eine Vorlage bindet die veröffentlichten Dateien ein wie ihre eigenen. Eine eigene Komponente kann nicht `shared` heißen.
 
 Eine Komponente erhält ihre Werte und erscheint so:
 
@@ -74,9 +74,9 @@ Wie weit sind Sie?
 ```
 ````
 
-Eine Einstellung, die ein Block auslässt, stammt aus `components.componentSlider` in `blyss.config.js`. Die Blöcke des Starters überlassen dieser Datei die Bibliotheken der Diagramme. Die Beschreibung eines Schritts ist hier ein Text, weil die Datei des Bereichs zu einer Sprache gehört. In `blyss.config.js` ist die Beschreibung ein Objekt mit einem Text für jede Sprache.
+Eine Einstellung, die ein Block auslässt, stammt aus `components.componentSlider` in `blyss.config.js`; die Blöcke des Starters überlassen dieser Datei die Bibliotheken der Diagramme. Die Beschreibung eines Schritts ist hier ein Text, weil die Datei des Bereichs zu einer Sprache gehört. In `blyss.config.js` ist die Beschreibung ein Objekt mit einem Text für jede Sprache.
 
-Mit 1.0.0 erstellte Websites stellten einen Block mit `regionPosition` über oder unter die Karten seines Bereichs. Der Build stoppt bei dieser Einstellung. Verschieben Sie den Block an die gewünschte Stelle im Bereich und entfernen Sie die Einstellung.
+Mit 1.0.0 erstellte Websites stellten einen Block mit `regionPosition` über oder unter die Karten seines Bereichs. Der Build stoppt bei dieser Einstellung: Verschieben Sie den Block an die gewünschte Stelle im Bereich und entfernen Sie die Einstellung.
 
 Frühere Websites schalteten die Komponenten eines Bereichs mit `hero.components` und `overlay.components` ein und aus und nannten sie `<name>Hero` und `<name>Overlay`. Der Build stoppt bei jedem dieser Namen und nennt, was stattdessen zu schreiben ist:
 
@@ -104,7 +104,7 @@ In der Galerie gehört der Text nach einem Bild in dessen Listenpunkt zu diesem 
 
 Für einen Block gilt:
 
-- Optionen stehen zwischen zwei Zeilen aus `---` (wie oben) oder als Zeilen der Form `:key: value`, etwa `:heightOverall: 12rem`. Sie dürfen fehlen, ebenso der Inhalt.
+- Optionen stehen zwischen zwei Zeilen aus `---` (wie oben) oder als Zeilen der Form `:key: value`, etwa `:heightOverall: 12rem`; sie dürfen fehlen, ebenso der Inhalt.
 - Sie ergänzen die Felder der Textdatei und ersetzen gleichnamige Felder; zugleich überschreiben sie gleichnamige Einstellungen aus `blyss.config.js`.
 - JSON-Werte wie `5`, `true`, `"5"` und `[1, 2]` behalten ihren Typ; andere Werte sind Text.
 - Zwischen zwei Zeilen aus `---` enthält eine Option ohne Wert die Zeilen darunter: eine Liste oder eine Gruppe von Feldern. Ein Beispiel sind die `steps` des Sliders oben; siehe [Front Matter](/de/books/blyss/verfassen/seiten-und-beitraege/#front-matter-und-urls).
@@ -150,7 +150,7 @@ Die Platzhalter der Vorlage erhalten ihre Werte in dieser Reihenfolge; bei gleic
 5. Werte der Datendatei.
 6. `{{id}}`, eindeutig pro Vorkommen, etwa `componentSlider-1`.
 
-Labels, Einstellungen und Front Matter werden HTML-escaped. Rückgabewerte der Datendatei werden unverändert eingesetzt und müssen bei Bedarf selbst escaped werden. Ein Platzhalter ohne Wert ist leer, etwa für ein Feld, das einem Text fehlt.
+Labels, Einstellungen und Front Matter werden HTML-escaped; Rückgabewerte der Datendatei werden unverändert eingesetzt und müssen bei Bedarf selbst escaped werden. Ein Platzhalter ohne Wert ist leer, etwa für ein Feld, das einem Text fehlt.
 
 Die optionale Datendatei exportiert eine Funktion. Der Build ruft sie für jede Sprache und jeden Block auf, bevor er die vorige Ausgabe löscht:
 
@@ -233,7 +233,7 @@ Die [Demo](/de/books/demo/komponenten/medienplayer/) zeigt jeden von ihnen. Der 
 
 - Ein Link spielt sein Ziel ab, und sein Text ist der Titel des Elements. Das Ziel ist eine Video- oder Audiodatei, ein Stream oder ein Video auf Youtube oder Vimeo. Ein Stream nutzt HTTP Live Streaming (HLS) oder Dynamic Adaptive Streaming over HTTP (DASH). Dateien von HLS enden auf `.m3u8`, Dateien von DASH auf `.mpd`.
 - Ein Bild nach dem Link ist das Vorschaubild des Elements, ein weiterer Link auf eine Webvtt-Datei (`.vtt`) liefert seine Untertitel. Der Text dieses Links ist der Name der Untertitel. Der Rest des Elements ist seine Bildunterschrift. Der Name der Datei kann die Sprache der Untertitel angeben, wie `dawn.de.vtt`; sonst sind sie in der Sprache der Seite. Hat ein Element Untertitel in mehreren Sprachen, schaltet die Schaltfläche für Untertitel von einer zur nächsten. Untertitel von einer anderen Website brauchen deren Erlaubnis für Cross-Origin Resource Sharing (CORS), dann auch das Video.
-- Im Medienplayer zeigt ein Bild sich selbst, und sein Alternativtext ist sein Titel. Ein Element ohne Link und Bild ist ein Text, der sich selbst zeigt. Seine ersten Wörter sind sein Titel, mit höchstens 40 Zeichen. Ein Text darf mehrere Absätze haben: Rücken Sie jeden weiteren nach einer Leerzeile unter seinem Element ein. Die Wiedergabeliste des Medienplayers nennt vor jedem Titel den Typ: Video, Audio, Stream (HLS und DASH), Bild oder Text. Unter seinem Bildschirm nennt der Medienplayer das laufende Element mit seiner Bildunterschrift. Eine Ausnahme ist ein Text, da ihn der Bildschirm vollständig zeigt.
+- Im Medienplayer zeigt ein Bild sich selbst, und sein Alternativtext ist sein Titel. Ein Element ohne Link und Bild ist ein Text, der sich selbst zeigt; seine ersten Wörter sind sein Titel, mit höchstens 40 Zeichen. Ein Text darf mehrere Absätze haben: Rücken Sie jeden weiteren nach einer Leerzeile unter seinem Element ein. Die Wiedergabeliste des Medienplayers nennt vor jedem Titel den Typ: Video, Audio, Stream (HLS und DASH), Bild oder Text. Unter seinem Bildschirm nennt der Medienplayer das laufende Element mit seiner Bildunterschrift. Eine Ausnahme ist ein Text, da ihn der Bildschirm vollständig zeigt.
 
 ```markdown
 - [Morgengrauen](/assets/media/dawn.mp4) ![Ein See im Morgengrauen](/assets/img/dawn.jpg) Der Himmel wird blau [Deutsch](/assets/media/dawn.de.vtt) [Englisch](/assets/media/dawn.en.vtt)
@@ -243,17 +243,17 @@ Die [Demo](/de/books/demo/komponenten/medienplayer/) zeigt jeden von ihnen. Der 
 
 Kann ein Player ein Element nicht abspielen, lehnt er es ab und hält den Build an. So lehnt der Audioplayer ein Video auf Youtube ab. Ohne Javascript bleibt die Wiedergabeliste eine Liste von Links. Eine Datei einer anderen Website oder einen Stream lädt ein Player erst, wenn Besuchende ihn abspielen.
 
-Jeder Player zeigt einfache oder vollständige Bedienelemente, stets in einer Zeile. Einfache Bedienelemente spielen ab, halten an und springen zum nächsten oder vorigen Element. Sie setzen auch die Position, schalten stumm und regeln die Lautstärke. Im Video- und im Medienplayer zeigen sie zudem Untertitel und Vollbild. Vollständige Bedienelemente fügen Geschwindigkeit, zufällige Reihenfolge, Wiederholung und Bild im Bild hinzu. Dazu kommt eine Schaltfläche, die die Wiedergabeliste zeigt und verbirgt. Untertitel, Wiederholung, zufällige Reihenfolge, Geschwindigkeit und Bild im Bild liegen im Einstellungsmenü. Die Schaltfläche mit dem Zahnrad öffnet dieses Menü; sie steht am rechten Ende der Zeile, vor dem Vollbild. Bei einfachen Bedienelementen erscheint das Zahnrad nur für ein Element mit Untertiteln. Ist die Zeile zu schmal (etwa auf einem Smartphone), verschwinden die Zeit, der Ton und die Schaltfläche der Wiedergabeliste. Eine Schaltfläche mit einem Pfeil zeigt sie dann anstelle der übrigen Bedienelemente.
+Jeder Player zeigt einfache oder vollständige Bedienelemente, stets in einer Zeile. Einfache Bedienelemente spielen ab, halten an und springen zum nächsten oder vorigen Element. Sie setzen auch die Position, schalten stumm und regeln die Lautstärke; im Video- und im Medienplayer zeigen sie zudem Untertitel und Vollbild. Vollständige Bedienelemente fügen Geschwindigkeit, zufällige Reihenfolge, Wiederholung und Bild im Bild hinzu. Dazu kommt eine Schaltfläche, die die Wiedergabeliste zeigt und verbirgt. Untertitel, Wiederholung, zufällige Reihenfolge, Geschwindigkeit und Bild im Bild liegen im Einstellungsmenü. Die Schaltfläche mit dem Zahnrad öffnet dieses Menü; sie steht am rechten Ende der Zeile, vor dem Vollbild. Bei einfachen Bedienelementen erscheint das Zahnrad nur für ein Element mit Untertiteln. Ist die Zeile zu schmal (etwa auf einem Smartphone), verschwinden die Zeit, der Ton und die Schaltfläche der Wiedergabeliste. Eine Schaltfläche mit einem Pfeil zeigt sie dann anstelle der übrigen Bedienelemente.
 
 Diese Einstellungen gelten im Block für einen Player und in `blyss.config.js` für alle:
 
 | Einstellung | Werte |
 | --- | --- |
-| `mode` | `inline` (der Standard) zeigt den Player in der Seite. `modal` zeigt an seiner Stelle eine Schaltfläche, die den Player in einem Overlay öffnet. Hat ein Element ein Vorschaubild, zeigt die Schaltfläche das erste. |
+| `mode` | `inline` (der Standard) zeigt den Player in der Seite; `modal` zeigt an seiner Stelle eine Schaltfläche, die den Player in einem Overlay öffnet. Hat ein Element ein Vorschaubild, zeigt die Schaltfläche das erste. |
 | `controls` | `simple` (der Standard des Video- und des Audioplayers) oder `full` (der des Medienplayers) |
 | `showPlaylist` | ob die Wiedergabeliste zu Beginn zu sehen ist. Mit `false` ist sie anfangs verborgen; die Schaltfläche der Wiedergabeliste zeigt sie, auch bei einfachen Bedienelementen. |
-| `width` | `auto` (der Standard) oder eine CSS-Länge wie `40rem` oder `80%`. Das ist die Breite des Players in der Seite oder seines Overlays. |
-| `height` | `auto` (der Standard) oder eine CSS-Länge ohne `%`. Das ist die Höhe des Bildschirms in der Seite und im Overlay (nicht für den Audioplayer). |
+| `width` | `auto` (der Standard) oder eine CSS-Länge wie `40rem` oder `80%`: die Breite des Players in der Seite oder seines Overlays. |
+| `height` | `auto` (der Standard) oder eine CSS-Länge ohne `%`: die Höhe des Bildschirms in der Seite und im Overlay (nicht für den Audioplayer). |
 | `aspectRatio` | Breite und Höhe des Bildschirms, etwa `16/9`, solange `height` `auto` ist; nicht für den Audioplayer |
 | `repeat` | `off`, `all` (die Wiedergabeliste nach ihrem letzten Element neu beginnen) oder `one` (jedes Element wiederholen) |
 | `autoplayNext` | ob das nächste Element spielt, sobald eines endet |
@@ -264,7 +264,7 @@ Diese Einstellungen gelten im Block für einen Player und in `blyss.config.js` f
 
 Mit `width: auto` füllt ein Player seinen Platz in der Seite, und sein Overlay passt sich dem Fenster an. Besuchende schließen das Overlay mit seiner Schaltfläche oder Esc, was den Player anhält. Ebenso hält das Schließen des Overlays der Website die Player darin an. Der Medienplayer hat Tastenkürzel, solange der Fokus in ihm liegt. Die Leertaste oder `k` spielt ab und hält an, `m` schaltet stumm. Die Pfeiltasten nach links und rechts springen fünf Sekunden zurück und vor, die nach oben und unten ändern die Lautstärke. `f` zeigt Vollbild und `c` die Untertitel, `n` und `p` springen zum nächsten und vorigen Element.
 
-Ein Video auf Youtube oder Vimeo zeigt statt seines Players einen Hinweis. Die Seite sendet nichts an Youtube oder Vimeo, bis Besuchende dem Laden des Videos zustimmen. Ein Bild von Youtube oder Vimeo (etwa deren Bild eines Videos) stoppt den Build. Nehmen Sie stattdessen eine Kopie auf Ihrer Website als Vorschaubild des Videos. Der Player von Youtube kommt von `youtube-nocookie.com`. Die Texte jedes Players (darunter seine Beschriftungen und der Hinweis) stehen in `_content/<Sprache>/components/`.
+Ein Video auf Youtube oder Vimeo zeigt statt seines Players einen Hinweis: Die Seite sendet nichts an Youtube oder Vimeo, bis Besuchende dem Laden des Videos zustimmen. Ein Bild von Youtube oder Vimeo (etwa deren Bild eines Videos) stoppt den Build: Nehmen Sie stattdessen eine Kopie auf Ihrer Website als Vorschaubild des Videos. Der Player von Youtube kommt von `youtube-nocookie.com`. Die Texte jedes Players (darunter seine Beschriftungen und der Hinweis) stehen in `_content/<Sprache>/components/`.
 
 Die meisten Browser spielen diese Streams nur mit hls.js und dash.js ab, die ein Player lädt, wenn ein Stream spielt. Sie kommen standardmäßig von Jsdelivr; wie Sie sie selbst hosten, steht unter [Diagrammbibliotheken selbst hosten](#diagrammbibliotheken-selbst-hosten).
 
@@ -343,7 +343,7 @@ export default {
 - `signal` meldet, dass das Widget von der Seite verschwunden ist. Nutzen Sie `signal` für alles, was dann aufzuräumen ist. Myst übergibt es noch nicht.
 - Neben `render` kann ein Modul `initialize` exportieren, das davor läuft, oder eine Funktion, die beide zurückgibt.
 
-Ein Modul in Javascript (`.mjs` oder `.js`) ist fertig. Blyss veröffentlicht es unverändert, wie Myst, und ein Browser führt es ohne weitere Hilfe aus. Ein Widget kann auch in JSX oder Typescript geschrieben sein und Pakete von npm wie React verwenden. Dann macht Blyss das Modul daraus: siehe [Widgets mit Paketen und React](/de/books/blyss/komponenten/widgets-mit-paketen/).
+Ein Modul in Javascript (`.mjs` oder `.js`) ist fertig: Blyss veröffentlicht es unverändert, wie Myst, und ein Browser führt es ohne weitere Hilfe aus. Ein Widget kann auch in JSX oder Typescript geschrieben sein und Pakete von npm wie React verwenden. Dann macht Blyss das Modul daraus: siehe [Widgets mit Paketen und React](/de/books/blyss/komponenten/widgets-mit-paketen/).
 
 ### Dateien eines Widgets
 

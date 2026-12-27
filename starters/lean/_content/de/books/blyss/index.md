@@ -24,7 +24,7 @@ Kapitel 1 richtet sich an alle. Die Kapitel 2 bis 4 sind für die Autorinnen und
 ## Über diese Dokumentation
 
 - **Gegenstand**: Blyss und sein Starter "lean" in der Version, mit der diese Website angelegt wurde; das [Changelog](https://github.com/Blooniverse/Blyss/blob/main/CHANGELOG.md) nennt spätere Änderungen.
-- **Quelle**: die Markdown-Dateien in `_content/de/books/blyss/`. Das Buch gehört zum Starter, und Blyss erstellt es wie jede andere Seite. Passen Sie es für Ihre eigene Website an oder ersetzen Sie es.
+- **Quelle**: die Markdown-Dateien in `_content/de/books/blyss/`. Das Buch gehört zum Starter, und Blyss erstellt es wie jede andere Seite: Passen Sie es für Ihre eigene Website an oder ersetzen Sie es.
 - **Sprachen**: Deutsch und [Englisch](/en/books/blyss/); der Sprachwechsler führt zur Übersetzung des aktuellen Dokuments.
 - **Lesen**: Die Navigation listet die Dokumente auf, das Inhaltsverzeichnis die Überschriften des aktuellen Dokuments. Die Links unter einem Dokument führen zum vorherigen und zum nächsten.
 - **Lizenz**: Blyss, sein Starter und diese Dokumentation stehen unter der [GNU General Public License v3.0](https://github.com/Blooniverse/Blyss/blob/main/LICENSE).

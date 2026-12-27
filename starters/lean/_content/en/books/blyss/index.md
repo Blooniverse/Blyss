@@ -4,7 +4,7 @@ description: Write the content of a Blyss website, and configure, design, instal
 translationKey: blyss
 ---
 
-Blyss is a lean static-site generator. It turns Markdown into a multilingual website with pages, posts and a book such as this one. This documentation is its reference and describes every file, setting and command. It is for those who write, design, install and publish a website and for those who develop Blyss. Authors who prefer a guided tour start with the [Demo Book](/en/books/demo/), which shows each feature live with a short how-to.
+Blyss is a lean static-site generator: it turns Markdown into a multilingual website with pages, posts and a book such as this one. This documentation is its reference and describes every file, setting and command. It is for those who write, design, install and publish a website and for those who develop Blyss. Authors who prefer a guided tour start with the [Demo Book](/en/books/demo/), which shows each feature live with a short how-to.
 
 ## Chapters
 
@@ -24,7 +24,7 @@ Chapter 1 serves everyone, chapters 2 to 4 the authors of a website. Chapters 5 
 ## About this documentation
 
 - **Subject**: Blyss and its lean starter, in the version that created this website; the [changelog](https://github.com/Blooniverse/Blyss/blob/main/CHANGELOG.md) lists later changes.
-- **Source**: the Markdown files in `_content/en/books/blyss/`. The book is part of the starter, and Blyss builds it like every other page. Adapt or replace it for your own website.
+- **Source**: the Markdown files in `_content/en/books/blyss/`. The book is part of the starter, and Blyss builds it like every other page: adapt or replace it for your own website.
 - **Languages**: English and [German](/de/books/blyss/); the language switcher leads to the translation of the current doc.
 - **Reading**: the navigation lists the docs, and the table of contents the headings of the current doc. The links below a doc lead to the previous and the next one.
 - **Licence**: Blyss, its starter and this documentation are under the [GNU General Public License v3.0](https://github.com/Blooniverse/Blyss/blob/main/LICENSE).

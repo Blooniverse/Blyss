@@ -36,12 +36,12 @@ Diese Wörter überschneiden sich, und jedes Programm grenzt sie anders voneinan
 | --- | --- | --- |
 | Erweiterung | alles, was ein Programm ergänzt: das allgemeinste dieser Wörter. Sphinx (auf dem Jupyter Book 1 aufbaut) nennt so, was in Myst ein Plugin ist. | kein eigener Begriff |
 | Plugin, auch Plug-in | eine Erweiterung, die ein Programm über eine feste Schnittstelle lädt; das Programm selbst bleibt dabei unverändert | eine Komponente: Sie zeigt etwas und kann Direktiven hinzufügen, aber nicht ändern, wie Blyss Markdown liest oder Seiten erstellt |
-| Modul | ein Teil mit einer eigenen Aufgabe. In Javascript ist es eine Datei, die etwas exportiert; in Drupal ein Paket, das fast alles ändern kann. | nur die Bedeutung in Javascript: Jedes Widget ist ein Modul |
+| Modul | ein Teil mit einer eigenen Aufgabe: In Javascript ist es eine Datei, die etwas exportiert; in Drupal ein Paket, das fast alles ändern kann. | nur die Bedeutung in Javascript: Jedes Widget ist ein Modul |
 | Widget | ein kleines Element einer Seite, oft ein interaktives | ein interaktives Modul, das `{anywidget}` zeigt |
 | Webkomponente | ein eigenes HTML-Element, das ein Skript definiert | die Bauweise der interaktiven Komponenten des Starters |
 | Paket | was ein Paketmanager wie npm installiert | Blyss selbst; Komponenten und Widgets sind Dateien der Website |
 
-Die Komponenten einer Website sind also ihre Plugins. Blyss findet sie in `components/`, und Sie können sie von einer Website in eine andere kopieren. Nur eine tiefere Änderung betrifft die Engine, die so klein bleibt. Was Sie brauchen, hängt davon ab, was Sie hinzufügen möchten:
+Die Komponenten einer Website sind also ihre Plugins: Blyss findet sie in `components/`, und Sie können sie von einer Website in eine andere kopieren. Nur eine tiefere Änderung betrifft die Engine, die so klein bleibt. Was Sie brauchen, hängt davon ab, was Sie hinzufügen möchten:
 
 - **Eine Box, eine Abbildung oder ein Raster in einem Text**: Verwenden Sie eine [Direktive](/de/books/blyss/verfassen/markdown-wuerze/#direktiven).
 - **Ein Element mit Einstellungen, das mehrere Seiten zeigen**: Schreiben Sie eine [Komponente](/de/books/blyss/komponenten/#vorlagen-und-daten-der-komponenten).

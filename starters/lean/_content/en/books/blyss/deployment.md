@@ -19,7 +19,7 @@ For search engines, Blyss generates:
 - Schema.org JSON-LD using `@graph`. In it, a post is a `BlogPosting` and a doc a `TechArticle`. Each has its headline, dates and author: the publisher of the website, or the authors that a post names in `authors`. A doc is part (`isPartOf`) of the start page of its section, which is part of the start page above it. This continues up to the start page of its book, which is part of the website. A `BreadcrumbList` leads from the start page of the book to a doc, as the navigation of the book does. It also leads from the archive to a post, and from the tags to the page of a tag. A further page of a list follows its first page. The archive, the tags and the page of a tag are each a `CollectionPage`. Its main entity (`mainEntity`) is an `ItemList` of the posts or the tags that the page shows, each with its URL. The posts are numbered across the pages of a list.
 - `sitemap.xml`, which lists generated pages and their translations except 404 pages.
 
-For feed readers, Blyss writes RSS 2.0 feeds for each language. The posts of a language are in `/<language>/feed.xml`. Each book has a feed with its docs: `feed.xml` at the URL of its start page, such as `/<language>/books/blyss/feed.xml`. Pages are in no feed. Each item has the title, the URL and the `description` of its page. The tags of a post are its categories. The date of an item is the `date` of its page, or the `dateModified` without one. The newest items come first and undated ones last. A later edit of a page does not move it up. Services that share the new items of a feed (such as Bridgy Fed) therefore do not share it again. `{{feedLinks}}` in `templates/document.html` links each page to the feed of the posts first. In a doc, the link to the feed of its book follows. `feeds` in `blyss.config.js` sets the number of items of each feed (`maxItems`, 20 by default) or turns the feeds off with `enabled: false`. A file in `static/` at the path of a feed stops the build.
+For feed readers, Blyss writes RSS 2.0 feeds for each language. The posts of a language are in `/<language>/feed.xml`. Each book has a feed with its docs: `feed.xml` at the URL of its start page, such as `/<language>/books/blyss/feed.xml`. Pages are in no feed. Each item has the title, the URL and the `description` of its page. The tags of a post are its categories. The date of an item is the `date` of its page, or the `dateModified` without one. The newest items come first and undated ones last; a later edit of a page does not move it up. Services that share the new items of a feed (such as Bridgy Fed) therefore do not share it again. `{{feedLinks}}` in `templates/document.html` links each page to the feed of the posts first. In a doc, the link to the feed of its book follows. `feeds` in `blyss.config.js` sets the number of items of each feed (`maxItems`, 20 by default) or turns the feeds off with `enabled: false`. A file in `static/` at the path of a feed stops the build.
 
 ## Hosting
 
@@ -45,7 +45,7 @@ Component files are published below `/components/`.
 hosting: ["azureStaticWebApps", "apache"],
 ```
 
-The starter lists `"azureStaticWebApps"`. A file or link of the same name in `static/` stops the build, so that no file replaces the other unnoticed. Delete that file or link, or remove its host from `hosting`.
+The starter lists `"azureStaticWebApps"`. A file or link of the same name in `static/` stops the build, so that no file replaces the other unnoticed: delete that file or link, or remove its host from `hosting`.
 
 Other hosts keep these settings outside the website, where Blyss cannot write them. On a server of your own with nginx, for example:
 
@@ -64,14 +64,14 @@ A website can lie below a path of its domain, as a Github Pages project site doe
 baseUrl: "https://user.github.io/repository",
 ```
 
-The content, the templates and the components stay as they are. Write links and files from the root of the website, as in `/en/posts/` and `/assets/css/main.css`.
+The content, the templates and the components stay as they are: write links and files from the root of the website, as in `/en/posts/` and `/assets/css/main.css`.
 
 - The build puts the path before every `href`, `src`, `poster` and `action` that starts with a single `/`.
 - `blyss serve` serves the website below the path, at `http://localhost:3000/repository/`.
 - Where a URL stands elsewhere (as in an inline script or a `data-` attribute), write `{{basePath}}` before it. This works in a template and in the template of a component. The placeholder holds the path, here `/repository`, and is empty for a website at the root of its domain.
 - A stylesheet refers to its files with relative URLs, such as `url(../img/logo.svg)`.
 - The starter's diagrams add the path to their libraries in `static/` themselves.
-- For Apache, upload `public/` into the directory of the path; `.htaccess` matches the path. Azure Static Web Apps, Netlify and Cloudflare Pages serve `public/` at the root of a domain of their own. A proxy in front of them adds the path. Their files therefore match `/` and `/404.html` without it, and redirect the browser to the path.
+- For Apache, upload `public/` into the directory of the path; `.htaccess` matches the path. Azure Static Web Apps, Netlify and Cloudflare Pages serve `public/` at the root of a domain of their own. A proxy in front of them adds the path: their files therefore match `/` and `/404.html` without it, and redirect the browser to the path.
 
 ### Github Pages
 
@@ -142,8 +142,8 @@ jobs:
 
 Use the deployment token secret created for your app. Commit the `package-lock.json` produced by `npm install` for `npm ci`.
 
-The starter has a workflow based on this example as `.github/workflows/cd-prod-deploy-azure-swa.yml.disabled`. It also has a preview environment for each pull request from the same repository. To enable the workflow, remove `.disabled` from its name. Also delete a workflow that Azure committed for the app. The starter's workflow builds and deploys in separate jobs so that the build cannot access the deployment token. It deploys only the static website, not Azure Functions. Pull requests from forks are skipped because they lack deployment secrets and write permissions. A preview shows the newest commit of its pull request as it was pushed, not merged into `main`. The runs of the workflow take turns. A run deploys only while its commit is still the newest of `main` or of its open pull request. A run that Github starts late deploys nothing, nor does an older run that you re-run. Such runs can therefore neither roll the website back nor recreate the preview of a closed pull request. To restore an earlier version, revert the later commits on `main`.
+The starter has a workflow based on this example as `.github/workflows/cd-prod-deploy-azure-swa.yml.disabled`. It also has a preview environment for each pull request from the same repository. To enable the workflow, remove `.disabled` from its name. Also delete a workflow that Azure committed for the app. The starter's workflow builds and deploys in separate jobs so that the build cannot access the deployment token. It deploys only the static website, not Azure Functions. Pull requests from forks are skipped because they lack deployment secrets and write permissions. A preview shows the newest commit of its pull request as it was pushed, not merged into `main`. The runs of the workflow take turns. A run deploys only while its commit is still the newest of `main` or of its open pull request: a run that Github starts late deploys nothing, nor does an older run that you re-run. Such runs can therefore neither roll the website back nor recreate the preview of a closed pull request. To restore an earlier version, revert the later commits on `main`.
 
 ### Shared web hosting
 
-Most shared web hosting runs Apache. Add `"apache"` to [`hosting`](#files-of-the-hosts) so that the build writes `.htaccess`, and upload the content of `public/` with its hidden files. The starter has a workflow that builds the website and copies `public/` over SSH with rsync: `.github/workflows/cd-prod-deploy-shared-hosting.yml.disabled`. To enable it, add the secrets that it lists to the repository and remove `.disabled` from its name. Its `rsync --delete` removes the files in the target directory that `public/` lacks, so give the website a directory of its own. Like the workflow for Azure, its runs take turns, and it deploys only the newest commit of `main`.
+Most shared web hosting runs Apache: add `"apache"` to [`hosting`](#files-of-the-hosts) so that the build writes `.htaccess`, and upload the content of `public/` with its hidden files. The starter has a workflow that builds the website and copies `public/` over SSH with rsync: `.github/workflows/cd-prod-deploy-shared-hosting.yml.disabled`. To enable it, add the secrets that it lists to the repository and remove `.disabled` from its name. Its `rsync --delete` removes the files in the target directory that `public/` lacks, so give the website a directory of its own. Like the workflow for Azure, its runs take turns, and it deploys only the newest commit of `main`.

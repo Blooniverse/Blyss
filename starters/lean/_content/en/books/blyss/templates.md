@@ -7,7 +7,7 @@ translationKey: blyss-templates
 
 ## Templates
 
-Blyss has no built-in templates. It renders the content of a page with a content template from `templates/`, and the result inside `document.html`. The starter supplies:
+Blyss has no built-in templates: it renders the content of a page with a content template from `templates/`, and the result inside `document.html`. The starter supplies:
 
 - `document.html`: the document around every page.
 - `home.html`: the content template of the home pages.
@@ -24,7 +24,7 @@ Content templates can use these placeholders:
 - `{{title}}` and `{{description}}`: the title and the description of the page.
 - `{{subtitle}}`: its `subtitle`, or its description if it has none; `home.html` shows it below the title.
 - `{{dateBlock}}`: its `date` (if it has one) and after it its `dateModified` unless they are the same, as in `2026-11-10 (updated 2026-11-12)`. Without a `date`, the modification date stands alone (as in `Updated 2026-11-12`). The label `updated` names it.
-- `{{author}}`: the authors of a post that names them in `authors`, as `<p class="author">`. The starter's stylesheet puts them beside the date.
+- `{{author}}`: the authors of a post that names them in `authors`, as `<p class="author">`; the starter's stylesheet puts them beside the date.
 - `{{tags}}`: the tags of a post.
 - `{{content}}`: its text; in `list.html`, the list that Blyss generates.
 - `{{basePath}}`: the path of a website [below a path](/en/books/blyss/deployment/#below-a-path), and empty otherwise.
@@ -62,7 +62,7 @@ A placeholder that its template cannot fill (such as a misspelt one) stops the b
 
 ## Your own theme
 
-Blyss has no theme of its own. The lean theme is the files that `blyss init` copied from the starter into the website. These are `templates/`, `components/` and the stylesheets, fonts and images in `static/assets/`. They belong to the website, and no update of Blyss changes them. The texts in `_content/` stay as they are with any theme.
+Blyss has no theme of its own. The lean theme is the files that `blyss init` copied from the starter into the website: `templates/`, `components/` and the stylesheets, fonts and images in `static/assets/`. They belong to the website, and no update of Blyss changes them. The texts in `_content/` stay as they are with any theme.
 
 - **Adapt it**: change these files.
 - **Replace it**: put templates, stylesheets and components of your own in their place. Use the placeholders above in them.
@@ -82,7 +82,7 @@ The bar wraps on narrow screens.
 
 The head of `document.html` links the placeholder favicon, the logo's mark. Replace `static/assets/img/favicon.svg` with your own.
 
-The template loads Fira Sans Condensed (for text) and Fira Mono (for code) from Google Fonts. This exposes visitors' IP addresses to Google. For privacy, host the fonts yourself:
+The template loads Fira Sans Condensed (for text) and Fira Mono (for code) from Google Fonts, which exposes visitors' IP addresses to Google. For privacy, host the fonts yourself:
 
 1. Download them from Google Fonts: [Fira Sans Condensed](https://fonts.google.com/specimen/Fira+Sans+Condensed) and [Fira Mono](https://fonts.google.com/specimen/Fira+Mono).
 2. Place the `.woff2` files in `static/assets/fonts/`.
@@ -101,7 +101,7 @@ Formulas use the local Temml stylesheet and font in `static/assets/temml/`, with
 - The hero follows home-page content.
 - The *overlay* is a bottom bar whose button opens a panel. Close it with its button, Escape or an outside click; the browser's Popover API does this without Javascript.
 
-In the starter, the footer (`footer.md`) ends every page. It is flat and not sticky, and starts on the left whatever `alignHome` and `alignOther` say. It ends in a strip as tall as the overlay's bar. At the end of the page, this strip lies behind the bar. A flat `footer.md` fills the strip. It holds either a single paragraph without a heading or, as in the starter, sections. Each section is a `####` heading followed by one paragraph. Short texts make one line, so that the whole footer lies behind the bar. Longer ones wrap, each section in its column. A longer footer rises above the bar in the overlay's tint. While the footer comes into view, the bar fades into it and leaves only its button. The links of the footer stay clickable through the bar.
+In the starter, the footer (`footer.md`) ends every page. It is flat and not sticky, and starts on the left whatever `alignHome` and `alignOther` say. It ends in a strip as tall as the overlay's bar. At the end of the page, this strip lies behind the bar. A flat `footer.md` fills the strip: either a single paragraph without a heading or, as in the starter, sections. Each section is a `####` heading followed by one paragraph. Short texts make one line, so that the whole footer lies behind the bar; longer ones wrap, each section in its column. A longer footer rises above the bar in the overlay's tint. While the footer comes into view, the bar fades into it and leaves only its button. The links of the footer stay clickable through the bar.
 
 `_content/<language>/hero.md` and `overlay.md` hold all that the two regions show, in the order of the file. They hold Markdown as a page does: text, [components](/en/books/blyss/components/#components-of-the-hero-and-the-overlay) and [directives](/en/books/blyss/authoring/markdown-spice/#directives) such as a [grid of cards](/en/books/blyss/authoring/markdown-spice/#grids-and-cards). The `overlay` and `synchroniseHeroOverlay` comments in `blyss.config.js` explain the page kinds and the synchronisation. Beyond them:
 

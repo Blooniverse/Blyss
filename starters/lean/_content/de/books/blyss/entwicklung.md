@@ -13,7 +13,7 @@ Das Blyss-Repository enthält:
 - `starters/lean/`: den gebündelten Starter, den `blyss init` in neue Websites kopiert.
 - `test/`: die Tests.
 
-Die `blyss.config.js` im Repository rendert den Starter zur Vorschau. Inhalte, statische Dateien, Vorlagen und Komponenten gehören in `starters/lean/` und nicht in die Repository-Wurzel.
+Die `blyss.config.js` im Repository rendert den Starter zur Vorschau; Inhalte, statische Dateien, Vorlagen und Komponenten gehören in `starters/lean/` und nicht in die Repository-Wurzel.
 
 Mit Node.js 24 oder neuer:
 

@@ -7,7 +7,7 @@ translationKey: blyss-navigation
 
 ## Navigation
 
-Die Navigation listet zuerst die Startseite der Dokumentation auf. Danach folgen ihre Dokumente und Abschnitte, geordnet nach `order` und Titel. Jeder Abschnitt listet seine eigenen Dokumente und Abschnitte ebenso auf. Die Navigation hebt das aktuelle Dokument hervor. Auf breiten Bildschirmen scrollt sie neben dem Dokument für sich. Dort hält `static/assets/js/book-navigation.js` des Starters das aktuelle Dokument im Blick. Jedes Dokument öffnet die Navigation dort, wo das Dokument davor im selben Buch sie verlassen hat. Das Skript scrollt sie dann nur so weit wie nötig. Die Links unter jedem Dokument führen zum vorherigen und zum nächsten Dokument der Navigation.
+Die Navigation listet zuerst die Startseite der Dokumentation auf. Danach folgen ihre Dokumente und Abschnitte, geordnet nach `order` und Titel. Jeder Abschnitt listet seine eigenen Dokumente und Abschnitte ebenso auf. Die Navigation hebt das aktuelle Dokument hervor. Auf breiten Bildschirmen scrollt sie neben dem Dokument für sich. Dort hält `static/assets/js/book-navigation.js` des Starters das aktuelle Dokument im Blick: Jedes Dokument öffnet die Navigation dort, wo das Dokument davor im selben Buch sie verlassen hat. Das Skript scrollt sie dann nur so weit wie nötig. Die Links unter jedem Dokument führen zum vorherigen und zum nächsten Dokument der Navigation.
 
 ## Überschriften
 
@@ -15,7 +15,7 @@ Jede Überschrift eines Dokuments erhält eine ID aus ihrem Text, wie auf Github
 
 ### Tipps
 
-- Beginnen Sie den Text unter dem Titel mit einer Überschrift der zweiten Ebene. Der Titel ist bereits die Überschrift der ersten Ebene.
+- Beginnen Sie den Text unter dem Titel mit einer Überschrift der zweiten Ebene: Der Titel ist bereits die Überschrift der ersten Ebene.
 - Halten Sie Überschriften kurz, denn das Inhaltsverzeichnis listet sie auf.
 
 ## Vorlagen
