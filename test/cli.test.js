@@ -932,6 +932,26 @@ describe("blyss serve", () => {
     assert.equal(stderr, "");
   });
 
+  test("keeps serving when visitors leave before their answer starts", { timeout: 30_000 }, async () => {
+    const stderr = await whileServing(site, async base => {
+      const port = Number(new URL(base).port);
+      // Whether a visitor leaves while the server opens the file is a matter of timing, so many do.
+      for (let visit = 0; visit < 500; visit += 1) {
+        const socket = connect(port, "127.0.0.1").on("error", () => {});
+        const closed = new Promise(resolve => { socket.on("close", resolve); });
+        socket.on("connect", () => {
+          socket.write("GET /assets/css/main.css HTTP/1.1\r\nHost: localhost\r\n\r\n");
+          setImmediate(() => socket.resetAndDestroy());
+        });
+        await closed;
+      }
+      const response = await fetch(`${base}/en/`);
+      assert.equal(response.status, 200);
+      await response.text();
+    });
+    assert.equal(stderr, "");
+  });
+
   test("answers the requests that read, GET and HEAD, and no other", { timeout: 15_000 }, async () => {
     const stderr = await whileServing(site, async base => {
       const head = await fetch(`${base}/en/`, { method: "HEAD" });

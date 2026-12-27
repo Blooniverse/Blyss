@@ -239,6 +239,9 @@
   update a website, copy `static/assets/js/book-navigation.js` and add
   `<script src="/assets/js/book-navigation.js" defer></script>` to
   `templates/book.html`.
+- **Server**: `blyss serve` no longer stops with `ERR_HTTP_HEADERS_SENT` when
+  a browser breaks off a request, as when a visitor leaves a page while it
+  loads.
 - **Output written into during a build**: a build no longer fails with
   `ENOTEMPTY` when another program writes into `public/` meanwhile. Add
   `.blyss.deleting/` to the `.gitignore` of an existing website.
