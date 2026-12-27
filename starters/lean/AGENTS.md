@@ -1,13 +1,13 @@
 # Working on this website as an agent
 
-This website is built with [Blyss](https://github.com/Blooniverse/Blyss), a static site generator. It turns Markdown into HTML. You write content with a human. Each of you adds to it in turns, and every turn stays visible on the page. These rules keep the build passing and the co-authoring visible.
+This website is built with [Blyss](https://github.com/Blooniverse/Blyss), a static site generator. It turns Markdown into HTML. You write content with a human: each of you adds to it in turns, and every turn stays visible on the page. These rules keep the build passing and the co-authoring visible.
 
 ## Where things are
 
 | Path | Holds | You may |
 | --- | --- | --- |
 | `_content/<language>/pages/`, `posts/` and `books/<book>/` | Pages, posts and docs, one Markdown file each | Write |
-| `_content/<language>/*.md`, `components/` | The hero (`hero.md`) and the overlay (`overlay.md`), in Markdown as a page. Fragments of the templates, such as the footer (`footer.md`) and the content after the hero (`heroAfter.md`). Texts of components | Write if asked |
+| `_content/<language>/*.md`, `components/` | The hero (`hero.md`) and the overlay (`overlay.md`), in Markdown as a page; fragments of the templates, such as the footer (`footer.md`) and the content after the hero (`heroAfter.md`). Texts of components | Write if asked |
 | `_authoring/` | Briefs, the style guide and the glossary; never published | Read; write briefs if asked |
 | `templates/`, `components/`, `static/`, `widgets/`, `blyss.config.js` | The design, the widgets and the settings | Change only if asked |
 | `public/` | The output of the last build | Never edit: each build replaces it |
@@ -25,7 +25,7 @@ npx blyss check --json                   # check everything, drafts included, wi
 npm run dev                              # serve with drafts on http://localhost:3000, rebuild and reload on each change
 ```
 
-Run `npx blyss check --json` after every change and fix each entry in `errors`. Each names its `file` and, for a front matter or the source of a widget, its `line`. The `warnings` do not stop the build. They list missing translations and each field of a front matter that Blyss does not know. Correct such a field, which may be misspelt. They also list each `#` heading in a text, as the title is already its heading. Change such a heading to `##` or deeper. Create files with `blyss new` rather than by hand. It chooses the file name, the URL and the `translationKey`, and never replaces a file.
+Run `npx blyss check --json` after every change and fix each entry in `errors`. Each names its `file` and, for a front matter or the source of a widget, its `line`. The `warnings` do not stop the build. They list missing translations and each field of a front matter that Blyss does not know. Correct such a field, which may be misspelt. They also list each `#` heading in a text, as the title is already its heading. Change such a heading to `##` or deeper. Create files with `blyss new` rather than by hand: it chooses the file name, the URL and the `translationKey`, and never replaces a file.
 
 ## Front matter
 
@@ -70,7 +70,7 @@ Your text, in Markdown.
 ```
 
 - `:by:` is required: `human` or `agent`. Always write `:by: agent` for your own turns, with your name as `:author:` and today's `:date:` (such as `2026-11-27`). The date can also have the time and its time zone, such as `2026-11-27T09:30:00+01:00`.
-- Add your turn below the last one. Never change, shorten or reorder another author's contribution. Never write a turn as `:by: human`.
+- Add your turn below the last one. Never change, shorten or reorder another author's contribution, and never write a turn as `:by: human`.
 - Reply to a particular turn by giving it a label on the line above, `(reply-1)=`, and linking to it: `[the question above](#reply-1)`.
 - Keep a new post or page as `draft: true` until the human publishes it. Leave publishing to the human.
 - Text outside contributions belongs to the human who owns the page. Change it only if asked.

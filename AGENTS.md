@@ -1,6 +1,6 @@
 # Working on Blyss as an agent
 
-Blyss is a lean multilingual (bilingual by default) static site generator for Node.js 24 and newer. In essence, it is a Markdown transformer and a static-site server. This repository holds the engine, its tests and its CI. Its only website is the lean starter in `starters/lean/`, which `blyss init` copies and the tests build. For the content of a website, see [Websites: the content workflow](#websites-the-content-workflow).
+Blyss is a lean multilingual (bilingual by default) static site generator for Node.js 24 and newer: in essence, it is a Markdown transformer and a static-site server. This repository holds the engine, its tests and its CI. Its only website is the lean starter in `starters/lean/`, which `blyss init` copies and the tests build. For the content of a website, see [Websites: the content workflow](#websites-the-content-workflow).
 
 ## Where things are
 
@@ -40,7 +40,7 @@ scripts/local-testing-package.sh [path/to/website]   # pack Blyss, then build we
 - Preserve compatibility with Node.js 24 and newer.
 - Keep this repository engine-only: website content, static assets, templates and components belong in `starters/lean/`; the root `blyss.config.js` only previews the starter.
 - Keep authored content, static assets, source code, templates, and generated output separate. There are only two exceptions: a component in `components/<name>/` keeps its template, stylesheet and script together (its texts stay in `_content/`). A widget in `widgets/` keeps its module and stylesheet together (its data stay in the Markdown).
-- Keep every component configurable per instance. A block in the Markdown of a text gives a component a text and settings of its own. This takes no change to the component or to `blyss.config.js`.
+- Keep every component configurable per instance: a block in the Markdown of a text gives a component a text and settings of its own. This takes no change to the component or to `blyss.config.js`.
 - Trust the authors: their HTML passes through unsanitised. Code that reads it handles valid HTML and common mistakes; HTML malformed on purpose is out of scope.
 - Treat `public/` as disposable generated output.
 
@@ -50,7 +50,7 @@ Blyss follows [Myst](https://mystmd.org/) and [Jupyter Book 2](https://jupyterbo
 
 - Read how the two do it before you design syntax, a directive, a role, an option, a front-matter field or an extension point. The sources are the [guide of Myst](https://mystmd.org/guide), its [Javascript plugins](https://mystmd.org/guide/javascript-plugins) and [widgets](https://mystmd.org/guide/widgets), and the [plugins of Jupyter Book](https://jupyterbook.org/stable/plugins). Read also the [packages of mystmd](https://github.com/jupyter-book/mystmd/tree/main/packages) and the community's [myst-plugins](https://github.com/myst-contrib/myst-plugins). Where the docs and the source differ, the source counts.
 - Take their names, options and behaviour. Give Blyss a form of its own only where they have none, or where a limit below rules theirs out.
-- Move existing syntax of Blyss that differs to theirs, even if that breaks websites. Take one subject per pull request, never as a side effect of another change. Move the starter, its docs and the tests along. Its entry under `### Breaking changes` gives the steps to update.
+- Move existing syntax of Blyss that differs to theirs, even if that breaks websites: one subject per pull request, never as a side effect of another change. Move the starter, its docs and the tests along. Its entry under `### Breaking changes` gives the steps to update.
 - Keep to these limits: Myst is a source of ideas and syntax, not a dependency. The other principles here take precedence, such as those on a small engine, dependencies, languages, URLs and static output. Skip what serves only notebooks, kernels or print, unless the maintainer asks for it.
 - Warn of an option that Myst knows but Blyss does not use, and stop the build at an unknown one.
 - Document each deliberate difference from Myst with its reason, in the starter's book where authors meet it.
@@ -63,7 +63,7 @@ Blyss follows [Myst](https://mystmd.org/) and [Jupyter Book 2](https://jupyterbo
 ### Languages
 
 - Preserve English and German language support.
-- Keep the engine open to any number of languages. Take the languages, their order and the default from `blyss.config.js`; never hard-code language keys.
+- Keep the engine open to any number of languages: take the languages, their order and the default from `blyss.config.js`; never hard-code language keys.
 - Preserve clean localised URLs.
 - Preserve translation relationships through `translationKey`.
 
@@ -112,12 +112,12 @@ CI tests the newest Node.js 24 and 26. To test the oldest supported version: `N=
 
 ## Dependencies
 
-Blyss depends on marked, Temml and highlight.js. None of them has dependencies of its own, as `README.md` and the starter promise. The experimental option `markdown: "myst"` needs myst-parser and markdown-it-dollarmath. These two are optional peer dependencies, pinned to exact versions and installed here as development dependencies. npm leaves them out of a website that does not install them. The same goes for esbuild, which makes the modules of widgets from their sources. Assess it in a browser with the websites of "Widgets with packages and React" in the starter's book, as no test here holds React. A change to the version of a dependency in `package.json` requires an assessment of its compatibility with Blyss. The pull request reports it:
+Blyss depends on marked, Temml and highlight.js – none of which has dependencies of its own, as `README.md` and the starter promise. The experimental option `markdown: "myst"` needs myst-parser and markdown-it-dollarmath. These two are optional peer dependencies, pinned to exact versions and installed here as development dependencies: npm leaves them out of a website that does not install them. The same goes for esbuild, which makes the modules of widgets from their sources. Assess it in a browser with the websites of "Widgets with packages and React" in the starter's book, as no test here holds React. A change to the version of a dependency in `package.json` requires an assessment of its compatibility with Blyss. The pull request reports it:
 
 - **Release notes**: read those of every version after the current one, up to and including the new one. Name each change that concerns Blyss; breaking changes and deprecations come first.
 - **Node.js**: the `engines` of the new version allow Node.js 24.0.0 and every later version.
 - **Dependencies of its own**: `npm ls --all --omit=dev` lists the three and nothing below them.
-- **Licence**: it stays compatible with the GNU General Public License v3.0 of Blyss. `src/build/browser.js` publishes it beside the library's copy for the browser.
+- **Licence**: it stays compatible with the GNU General Public License v3.0 of Blyss; `src/build/browser.js` publishes it beside the library's copy for the browser.
 - **Output**: build the starter with the current versions in a worktree outside the repository; its build then cannot use the repository's `node_modules/`. Run `git worktree add --detach ../blyss-main origin/main`, then `npm ci && npm run build` in it. Build the starter with the new versions in the repository. Compare the two with `diff -r -x libraries ../blyss-main/public public`. This leaves out the copies of the libraries for the browser, as they always differ. Explain each remaining difference, then remove the worktree: `git worktree remove ../blyss-main`.
 - **Tests**: run them as under [Validation](#validation), also on Node.js 24.0.0. Run `npm audit --omit=dev` too, which audits what a website installs. `npm audit` adds the advisories of the optional peer dependencies; they concern only websites that install these.
 - **Temml**: it stays pinned to an exact version, as the starter ships its stylesheet and font. Copy `Temml-Local.css` and `Temml.woff2` from `node_modules/temml/dist/`, and `node_modules/temml/LICENSE` as `LICENSE.txt`, into `starters/lean/static/assets/temml/`. If one of them changes, the changelog tells websites to replace their copies.
@@ -178,7 +178,7 @@ Each version of Blyss gets a post in the starter. The posts on all versions stay
 
 ## Pull requests and CI
 
-- Name a branch after its kind: `feat/…`, `fix/…`, `docs/…`, `test/…` or `release/…`. A release branch, such as `release/2.0.0`, holds what a version needs before its Github release. This is its `version` in `package.json`, its date in `CHANGELOG.md` and its post. The title of a pull request says what it does, such as "Add blyss init --starter and document own themes".
+- Name a branch after its kind: `feat/…`, `fix/…`, `docs/…`, `test/…` or `release/…`. A release branch, such as `release/2.0.0`, holds what a version needs before its Github release: its `version` in `package.json`, its date in `CHANGELOG.md` and its post. The title of a pull request says what it does, such as "Add blyss init --starter and document own themes".
 - `ci-dev-build-test.yml` runs `npm ci`, the build and `npm run test` on Node.js 24.x and 26.x. `main` takes changes only through pull requests. Their checks `build (24.x)` and `build (26.x)` have to pass on a branch that is up to date with `main`.
 - Never add `paths` or `paths-ignore` to its `pull_request` trigger. Never end a pull request with a `[skip ci]` commit either. In both cases, the required checks would stay pending and block the merge.
 - Name a workflow `<ci|cd>-<env>-<action>-<target>.yml`. The badge in `README.md` reads the push runs of `ci-dev-build-test.yml`: renaming the workflow or removing its push trigger needs the badge changed.
