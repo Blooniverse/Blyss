@@ -256,6 +256,30 @@ Die Begrenzung eines Rasters ist länger als die seiner Karten, damit es sie ent
 
 
 
+## Zeitleisten
+
+Eine Liste zwischen `<div class="timeline">` und `</div>` zeigt ihre Punkte entlang einer Linie, etwa die Schritte eines Projekts. Eine Leerzeile vor und nach der Liste sorgt dafür, dass sie Markdown bleibt:
+
+```markdown
+<div class="timeline">
+
+- **Frühling**: die erste Skizze
+- **Sommer**: die erste Website
+
+</div>
+```
+
+<div class="timeline">
+
+- **Frühling**: die erste Skizze
+- **Sommer**: die erste Website
+
+</div>
+
+Eine Aufzählung zeigt an jedem Punkt einen gefüllten Kreis, für Erledigtes. Eine nummerierte Liste zeigt ihre Nummern in Ringen, für das, was noch kommt. Der [Fahrplan](/de/books/myst/fahrplan/) des Buchs über Myst nutzt beides.
+
+
+
 ## Diagramme
 
 Ein Codeblock in der Sprache einer Diagramm-Komponente zeigt statt seines Codes das Diagramm. Der Browser zeichnet es, sobald es in die Nähe des Fensters kommt, mit einer Bibliothek, die er dann lädt; bis dahin und ohne Javascript ist der Code zu sehen.

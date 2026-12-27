@@ -256,6 +256,30 @@ The fence of a grid is longer than those of its cards, so that it holds them. `{
 
 
 
+## Timelines
+
+A list between `<div class="timeline">` and `</div>` shows its items along a line, such as the steps of a project. An empty line on each side of the list keeps it Markdown:
+
+```markdown
+<div class="timeline">
+
+- **Spring**: the first sketch
+- **Summer**: the first website
+
+</div>
+```
+
+<div class="timeline">
+
+- **Spring**: the first sketch
+- **Summer**: the first website
+
+</div>
+
+A bulleted list shows a filled dot at each item, for what is done. A numbered list shows its numbers in rings, for what comes next. The [roadmap](/en/books/myst/roadmap/) of the book on Myst uses both.
+
+
+
 ## Diagrams
 
 A fenced code block in the language of a diagram component shows that diagram instead of its code. The browser draws it once it comes near the window, with a library that it loads then; until that moment, and without Javascript, the code is shown.

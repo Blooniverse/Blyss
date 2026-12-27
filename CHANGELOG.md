@@ -124,6 +124,10 @@
   and underlined text, and small capitals, as in `` H{sub}`2`O ``. To style
   them, copy the starter's rules of `kbd`, `sub, sup` and `.smallcaps` from
   `main.css`.
+- **Timelines**: a Markdown list within `<div class="timeline">` shows its
+  items along a line, with dots for a bulleted and numbers for a numbered
+  list, as in the roadmap of the starter's book on Myst. To use it, copy the
+  starter's rules of `.timeline` from `main.css`.
 - **Components anywhere**: a component, a diagram and `{recentPosts}` show
   also within a list, a quotation, a grid, a callout, a contribution and a
   footnote, where they used to stay code, but not in a card with a URL,
