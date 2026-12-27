@@ -6,6 +6,11 @@
 # npm 11.15.0 or newer and don't approve it: run `npm stage publish` in a folder that holds only a README and a
 # package.json with the package's name and a version that no release uses, such as 0.0.1: npm refuses to publish a
 # version that is staged. npm then publishes only its own stub, 0.0.0-stage, and keeps the staged version private.
+#
+#   Version      Term here           Made by                        Visible   In the end
+#   0.0.0-stage  npm's stub          npm, by itself                 public    stays, does no harm
+#   0.0.1        the staged version  you, with `npm stage publish`  private   rejected, never approved
+#
 #   1. In the repository's settings, create the environment "NPM" with yourself as required reviewer, and allow only
 #      tags that match v* to deploy to it.
 #   2. Only once steps 1 and 2 of "Releasing" below are merged into main, so that the GitHub release is the last step
