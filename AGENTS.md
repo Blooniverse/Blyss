@@ -1,6 +1,6 @@
 # Working on Blyss as an agent
 
-Blyss is a lean multilingual (bilingual by default) static site generator for Node.js 24 and newer: in essence a Markdown transformer and a static-site server. This repository holds the engine, its tests and its CI. Its only website is the lean starter in `starters/lean/`, which `blyss init` copies and the tests build. For the content of a website, see [Websites: the content workflow](#websites-the-content-workflow).
+Blyss is a lean multilingual (bilingual by default) static site generator for Node.js 24 and newer. In essence, it is a Markdown transformer and a static-site server. This repository holds the engine, its tests and its CI. Its only website is the lean starter in `starters/lean/`, which `blyss init` copies and the tests build. For the content of a website, see [Websites: the content workflow](#websites-the-content-workflow).
 
 ## Where things are
 
@@ -16,7 +16,7 @@ Blyss is a lean multilingual (bilingual by default) static site generator for No
 | `scripts/local-testing-package.sh` | A test of the packed npm package, as its users get it |
 | `scripts/compare-markdown.sh` | Builds a website with marked and with the experimental myst-parser, and compares the output |
 | `scripts/showcase/` | The source of the starter's showcase illustration, with texts, and `outline.js`, which turns them into outlines |
-| `scripts/hero-media/` | The source of the media of the starter's player "Blyss in under a minute": scenes in HTML, and `render.js`, which renders them as videos and images with Chrome and ffmpeg |
+| `scripts/hero-media/` | The source of the media of the starter's player "Blyss in under a minute": scenes in HTML, and `render.js`. This script renders them as videos and images with Chrome and ffmpeg |
 | `blyss.config.js` | Only a preview of the starter: it builds `starters/lean/` into `public/` |
 | `public/` | The output of the last build: never edit it, each build replaces it |
 
@@ -39,31 +39,31 @@ scripts/local-testing-package.sh [path/to/website]   # pack Blyss, then build we
 - Do not introduce dependencies without a demonstrated requirement.
 - Preserve compatibility with Node.js 24 and newer.
 - Keep this repository engine-only: website content, static assets, templates and components belong in `starters/lean/`; the root `blyss.config.js` only previews the starter.
-- Keep authored content, static assets, source code, templates, and generated output separate; only a component in `components/<name>/` keeps its template, stylesheet and script together, while its texts stay in `_content/`, and only a widget in `widgets/` its module and stylesheet, while its data stay in the Markdown.
-- Keep every component configurable per instance: a block in the Markdown of a page, post or doc gives a component a text and settings of its own, without a change to the component or to `blyss.config.js`.
+- Keep authored content, static assets, source code, templates, and generated output separate. There are only two exceptions: a component in `components/<name>/` keeps its template, stylesheet and script together (its texts stay in `_content/`). A widget in `widgets/` keeps its module and stylesheet together (its data stay in the Markdown).
+- Keep every component configurable per instance. A block in the Markdown of a text gives a component a text and settings of its own. This takes no change to the component or to `blyss.config.js`.
 - Trust the authors: their HTML passes through unsanitised. Code that reads it handles valid HTML and common mistakes; HTML malformed on purpose is out of scope.
 - Treat `public/` as disposable generated output.
 
 ### Alignment with Myst
 
-Blyss follows [Myst](https://mystmd.org/) and [Jupyter Book 2](https://jupyterbook.org/), which builds on it, so that authors can carry their texts and knowledge from one to the other:
+Blyss follows [Myst](https://mystmd.org/) and [Jupyter Book 2](https://jupyterbook.org/), which builds on it. Authors can thus carry their texts and knowledge from one to the other:
 
-- Before you design syntax, a directive, a role, an option, a front-matter field or an extension point, read how the two do it: the [guide of Myst](https://mystmd.org/guide), its [Javascript plugins](https://mystmd.org/guide/javascript-plugins) and [widgets](https://mystmd.org/guide/widgets), the [plugins of Jupyter Book](https://jupyterbook.org/stable/plugins), the [packages of mystmd](https://github.com/jupyter-book/mystmd/tree/main/packages) and the community's [myst-plugins](https://github.com/myst-contrib/myst-plugins). Where the docs and the source differ, the source counts.
+- Read how the two do it before you design syntax, a directive, a role, an option, a front-matter field or an extension point. The sources are the [guide of Myst](https://mystmd.org/guide), its [Javascript plugins](https://mystmd.org/guide/javascript-plugins) and [widgets](https://mystmd.org/guide/widgets), and the [plugins of Jupyter Book](https://jupyterbook.org/stable/plugins). Read also the [packages of mystmd](https://github.com/jupyter-book/mystmd/tree/main/packages) and the community's [myst-plugins](https://github.com/myst-contrib/myst-plugins). Where the docs and the source differ, the source counts.
 - Take their names, options and behaviour. Give Blyss a form of its own only where they have none, or where a limit below rules theirs out.
-- Move existing syntax of Blyss that differs to theirs, even if that breaks websites: one subject per pull request, never as a side effect of another change, with the starter, its docs and the tests. Its entry under `### Breaking changes` gives the steps to update.
-- Keep to these limits: Myst is a source of ideas and syntax, not a dependency, and the other principles here take precedence, such as those on a small engine, dependencies, languages, URLs and static output. Skip what serves only notebooks, kernels or print, unless the maintainer asks for it.
+- Move existing syntax of Blyss that differs to theirs, even if that breaks websites. Take one subject per pull request, never as a side effect of another change. Move the starter, its docs and the tests along. Its entry under `### Breaking changes` gives the steps to update.
+- Keep to these limits: Myst is a source of ideas and syntax, not a dependency. The other principles here take precedence, such as those on a small engine, dependencies, languages, URLs and static output. Skip what serves only notebooks, kernels or print, unless the maintainer asks for it.
 - Warn of an option that Myst knows but Blyss does not use, and stop the build at an unknown one.
 - Document each deliberate difference from Myst with its reason, in the starter's book where authors meet it.
 - Keep the starter's book on Myst, `starters/lean/_content/en/books/myst/` and `de/books/myst/`, true in both languages alike:
-  - **A pull request** that changes what Blyss reads of Myst, or how far a text carries over, updates the book itself: the status in `specs.md`, the step in `roadmap.md`, from "What comes next" to "What is done" with its version and pull request, and, where they are concerned, `to-myst-and-back.md` and `differences.md`. Try what the book says about Myst with the real `mystmd`. `test/myst-book.test.js` fails if the tables of directives, roles and fields do not match Blyss.
-  - **An issue** that plans, changes or drops a part of Myst gets its line in `roadmap.md` and its status in `specs.md`: in the pull request that works on it or, if none is due, in a small one of its own, which whoever writes the issue opens or proposes to the maintainer.
+  - **A pull request** that changes what Blyss reads of Myst or how far a text carries over updates the book itself. It changes the status in `specs.md` and moves the step in `roadmap.md` from "What comes next" to "What is done" (with its version and pull request). Where they are concerned, it also updates `to-myst-and-back.md` and `differences.md`. Try what the book says about Myst with the real `mystmd`. `test/myst-book.test.js` fails if the tables of directives, roles and fields do not match Blyss.
+  - **An issue** that plans, changes or drops a part of Myst gets its line in `roadmap.md` and its status in `specs.md`. This happens in the pull request that works on the issue. If none is due, it takes a small one of its own; whoever writes the issue opens it or proposes it to the maintainer.
   - **The status**: such a change sets the date after "Status" in `index.md`, `specs.md` and `roadmap.md` to its own.
-  - **Before a release**, compare the roadmap with the issues, `gh issue list --state all --search "myst in:title,body"`, and with the merged pull requests since the last version.
+  - **Before a release**, compare the roadmap with the issues (`gh issue list --state all --search "myst in:title,body"`). Compare it also with the merged pull requests since the last version.
 
 ### Languages
 
 - Preserve English and German language support.
-- Keep the engine open to any number of languages: take them, their order and the default language from `blyss.config.js`, never from hard-coded language keys.
+- Keep the engine open to any number of languages. Take the languages, their order and the default from `blyss.config.js`; never hard-code language keys.
 - Preserve clean localised URLs.
 - Preserve translation relationships through `translationKey`.
 
@@ -81,11 +81,11 @@ Blyss follows [Myst](https://mystmd.org/) and [Jupyter Book 2](https://jupyterbo
 
 ## Code
 
-- Follow the style of the surrounding code: ES modules, built-in modules imported as `node:…`, double quotes and semicolons. No linter or formatter runs.
+- Follow the style of the surrounding code: ES modules, `node:…` for built-in modules, double quotes and semicolons. No linter or formatter runs.
 - Comment only what the code does not say itself, such as a reason or a limit of a platform.
 - Throw `BlyssError` from `src/errors.js` for an error that the user can fix: the CLI prints only its message. `BlyssErrors` reports several at once, as a build does for every broken file.
-- `src/errors.js` and `src/build/{dates,directives,front-matter,html,markdown,settings}.js` run in the browser too: `src/build/browser.js` publishes them. They import other modules only by a relative path, never `node:…` or a package; `markdown.js` reaches the packages through `./libraries.js`. `test/live-demo.test.js` reads every line of theirs that starts with `import` or `export` and ends in a quoted string as an import: write such a string as a template literal.
-- Code that lists, copies, publishes or watches the files of a website skips those of the operating system, such as `.DS_Store`, with `isSystemFile` from `src/build/paths.js`.
+- `src/errors.js` and `src/build/{dates,directives,front-matter,html,markdown,settings}.js` run in the browser too: `src/build/browser.js` publishes them. They import other modules only by a relative path, never `node:…` or a package; `markdown.js` reaches the packages through `./libraries.js`. In these files, `test/live-demo.test.js` takes a line for an import if it starts with `import` or `export` and ends in a quoted string. Write such a string as a template literal.
+- Skip the files of the operating system (such as `.DS_Store`) in all code that lists, copies, publishes or watches the files of a website. Use `isSystemFile` from `src/build/paths.js`.
 - `src/index.js` is the public API: removing or renaming one of its exports is a breaking change.
 
 ## Validation
@@ -94,7 +94,7 @@ For every code change (apart from small edits, for instance an SVG file revision
 
 1. Run `node --check` on all Javascript files, including the browser scripts of `starters/lean/`: `git ls-files -z --cached --others --exclude-standard '*.js' | xargs -0 -n1 node --check` (`--others` adds the new files that git does not track yet).
 
-2. Run `npm run test` – it builds `starters/lean/` into `public/`, then its tests check the JSON-LD and its `@graph`, the English and German routes, the root 302 redirect, the 404 of a missing route, the order of recent posts by `date`, that no template placeholders remain, and that `public/sitemap.xml` lists every page but the 404 pages.
+2. Run `npm run test`. It builds `starters/lean/` into `public/`, then runs its tests. They check the JSON-LD and its `@graph`, the English and German routes, the root 302 redirect and the 404 of a missing route. They also check the order of recent posts by `date` and that no template placeholders remain. `public/sitemap.xml` has to list every page but the 404 pages.
 
 3. Run it as a user other than root: as root, the tests that need an unreadable file skip. In a container that runs as root: `npm run build && setpriv --reuid=nobody --regid=nogroup --clear-groups node --test test/*.test.js`.
 
@@ -103,48 +103,48 @@ For every code change (apart from small edits, for instance an SVG file revision
 A change only to Markdown needs only these checks:
 
 - Vale, for the texts that [Writing](#writing) covers.
-- Steps 2 and 3, if the build reads the Markdown, as it reads `starters/lean/_content/`.
-- Step 4, if the change adds or changes commands or procedures, such as the assessment under [Dependencies](#dependencies). Review it again only if a fix rewrites one.
+- Steps 2 and 3 if the build reads the Markdown, as it reads `starters/lean/_content/`.
+- Step 4 if the change adds or changes commands or procedures, such as the assessment under [Dependencies](#dependencies). Review it again only if a fix rewrites one.
 
-A change to one of these guarantees comes with a test that checks it, rather than a step here. Tests take their expectations from the files in `starters/lean/_content/` and check the structure, never the starter's prose or the number of its components.
+A change to one of these guarantees comes with a test that checks it, rather than a step here. Tests take their expectations from the files in `starters/lean/_content/`. They check the structure, never the starter's prose or the number of its components.
 
 CI tests the newest Node.js 24 and 26. To test the oldest supported version: `N=$(npx -y node@24.0.0 -p process.execPath); "$N" bin/blyss.js build && "$N" --test test/*.test.js`.
 
 ## Dependencies
 
-Blyss depends on marked, Temml and highlight.js, none of which has dependencies of its own, as `README.md` and the starter promise. myst-parser and markdown-it-dollarmath, which the experimental option `markdown: "myst"` needs, are optional peer dependencies, pinned to exact versions and installed here as development dependencies: npm leaves them out of a website that does not install them. So is esbuild, which makes the modules of widgets from their sources: assess it with the websites of "Widgets with packages and React" in the starter's book, in a browser, as no test here holds React. A change to the version of one in `package.json` requires an assessment of its compatibility with Blyss, which the pull request reports:
+Blyss depends on marked, Temml and highlight.js. None of them has dependencies of its own, as `README.md` and the starter promise. The experimental option `markdown: "myst"` needs myst-parser and markdown-it-dollarmath. These two are optional peer dependencies, pinned to exact versions and installed here as development dependencies. npm leaves them out of a website that does not install them. The same goes for esbuild, which makes the modules of widgets from their sources. Assess it in a browser with the websites of "Widgets with packages and React" in the starter's book, as no test here holds React. A change to the version of a dependency in `package.json` requires an assessment of its compatibility with Blyss. The pull request reports it:
 
-- **Release notes**: read those of every version after the current one, up to the new one, and name each change that concerns Blyss, breaking changes and deprecations first.
+- **Release notes**: read those of every version after the current one, up to and including the new one. Name each change that concerns Blyss; breaking changes and deprecations come first.
 - **Node.js**: the `engines` of the new version allow Node.js 24.0.0 and every later version.
 - **Dependencies of its own**: `npm ls --all --omit=dev` lists the three and nothing below them.
-- **Licence**: it stays compatible with the GNU General Public License v3.0 of Blyss; `src/build/browser.js` publishes it beside the library's copy for the browser.
-- **Output**: build the starter with the current versions in a worktree outside the repository, so that its build cannot use the repository's `node_modules/`: `git worktree add --detach ../blyss-main origin/main`, then `npm ci && npm run build` in it. Build the starter with the new versions in the repository and compare the two with `diff -r -x libraries ../blyss-main/public public`, which leaves out the copies of the libraries for the browser, as they always differ. Explain each remaining difference, then remove the worktree: `git worktree remove ../blyss-main`.
-- **Tests**: run them as under [Validation](#validation), also on Node.js 24.0.0, and run `npm audit --omit=dev`, which audits what a website installs; `npm audit` adds the advisories of the optional peer dependencies, which only websites that install them get.
+- **Licence**: it stays compatible with the GNU General Public License v3.0 of Blyss. `src/build/browser.js` publishes it beside the library's copy for the browser.
+- **Output**: build the starter with the current versions in a worktree outside the repository; its build then cannot use the repository's `node_modules/`. Run `git worktree add --detach ../blyss-main origin/main`, then `npm ci && npm run build` in it. Build the starter with the new versions in the repository. Compare the two with `diff -r -x libraries ../blyss-main/public public`. This leaves out the copies of the libraries for the browser, as they always differ. Explain each remaining difference, then remove the worktree: `git worktree remove ../blyss-main`.
+- **Tests**: run them as under [Validation](#validation), also on Node.js 24.0.0. Run `npm audit --omit=dev` too, which audits what a website installs. `npm audit` adds the advisories of the optional peer dependencies; they concern only websites that install these.
 - **Temml**: it stays pinned to an exact version, as the starter ships its stylesheet and font. Copy `Temml-Local.css` and `Temml.woff2` from `node_modules/temml/dist/`, and `node_modules/temml/LICENSE` as `LICENSE.txt`, into `starters/lean/static/assets/temml/`. If one of them changes, the changelog tells websites to replace their copies.
-- **Preact**: it is no dependency, but the starter's widget `starters/lean/widgets/packing-list.mjs` holds a copy. For a new version, or after a change to the source, `starters/lean/widgets/sources/packing-list.jsx`, run the commands in that file in a new website, and copy the finished module back. The version stands in the source and in the docs of the widget, in both languages.
-- **Changelog and docs**: the entry in `CHANGELOG.md` says what users notice and whether websites need to act. Update a doc that names the version, such as "Developing Blyss" in the starter's book, in both languages.
+- **Preact**: it is no dependency, but the starter's widget `starters/lean/widgets/packing-list.mjs` holds a copy. The source of the widget is `starters/lean/widgets/sources/packing-list.jsx`. For a new version or after a change to the source, run the commands in that file in a new website. Then copy the finished module back. The version stands in the source and in the docs of the widget, in both languages.
+- **Changelog and docs**: the entry in `CHANGELOG.md` says what users notice and whether websites need to act. Update each doc that names the version in both languages, such as "Developing Blyss" in the starter's book.
 
 ## Docs and changelog
 
-- Document a change that users notice in the starter's book, `starters/lean/_content/en/books/blyss/` and `de/books/blyss/`, in both languages alike, and in `README.md` where it covers the subject.
+- Document a change that users notice in the starter's book, in both languages alike (`starters/lean/_content/en/books/blyss/` and `de/books/blyss/`). Document it also in `README.md` where that covers the subject.
 - Add an entry to `CHANGELOG.md`, in the section of the unreleased version: `- **Topic**: what changed`. It goes under `### Breaking changes`, `### New features`, `### Changes` or `### Fixes`; these headings keep this order, so add a missing one in its place.
 - Leave `version` in `package.json`, the date of a version in `CHANGELOG.md` and the releases to the maintainer: `cd-prod-publish-npm.yml` publishes a Github release to npm.
 
 ## Writing
 
-These rules apply to the texts of `README.md`, `AGENTS.md` and the starter, `starters/lean/`; `CHANGELOG.md` keeps its past entries as they were written. Where they say nothing, follow the [Google developer documentation style guide](https://developers.google.com/style) and, for German, the [Microsoft German style guide](https://learn.microsoft.com/globalization/reference/microsoft-style-guides).
+These rules apply to the texts of `README.md`, `AGENTS.md` and the starter, `starters/lean/`; `CHANGELOG.md` keeps its past entries as they were written. Where they say nothing, follow the [Google developer documentation style guide](https://developers.google.com/style); for German, follow the [Microsoft German style guide](https://learn.microsoft.com/globalization/reference/microsoft-style-guides).
 
 - Write English in British spelling, with -ise: colour, licence as the noun, organise.
 - Write no word in mixed case, brands included: "Github", "Powershell", "Javascript". Only a technical or scientific term whose meaning depends on its case keeps it, such as `translationKey`, pH or mRNA.
-- Keep an official spelling where changing it could create ambiguity, a factual error or technical confusion, as in a command, a file name or an identifier.
-- Set a technical or scientific term in italics where a text first defines it, and nowhere else; brands and names stay upright, and code stays in backticks.
-- Name each concept by one term in each language, such as doc and Dokument, and keep the pairs in `starters/lean/_authoring/glossary.md`.
+- Keep an official spelling where changing it could create ambiguity, a factual error or technical confusion. This concerns commands, file names and identifiers, for example.
+- Set a technical or scientific term in italics where a text first defines it, and nowhere else. Brands and names stay upright; code stays in backticks.
+- Name each concept by one term in each language (such as doc and Dokument). Keep the pairs in `starters/lean/_authoring/glossary.md`.
 - Use straight quotation marks in both languages: "…" for a quotation, '…' only within one, and ' as the apostrophe.
-- In German, address all readers with pair forms, such as Leserinnen und Leser, or neutral ones, such as Besuchende; no gender star, colon or capital I.
+- In German, address all readers with pair forms (such as Leserinnen und Leser) or neutral ones (such as Besuchende). Use no gender star, colon or capital I.
 - Write English headings in sentence case.
 - Never translate code: commands, options, keys, paths and identifiers stay as they are; translate only the texts of examples.
 - Let a link's text name its target, never "here" or "hier", and link a page in its own language.
-- Spell out an abbreviation where a text first uses it, followed by the abbreviation in parentheses, which later mentions use: "Azure Static Web Apps (Azure SWA)". An abbreviation needs neither if every reader knows it, such as HTML or URL, or if it is in a compact list, whose items each sum up a subject in a few words, such as the features in `README.md`: "AIO & SEO: Semantic RDF graph as JSON-LD".
+- Spell out an abbreviation where a text first uses it, followed by the abbreviation in parentheses: "Azure Static Web Apps (Azure SWA)". Later mentions use the abbreviation. It needs neither if every reader knows it, such as HTML or URL. The same goes for a compact list whose items each sum up a subject in a few words, such as the features in `README.md`: "AIO & SEO: Semantic RDF graph as JSON-LD".
 - Keep punctuation simple: write "eg" and "ie" without full stops and without a comma after them, never `e.g.` or `i.e.,`.
 - Keep sentences short in both languages: 15 to 20 words at most. This applies to regular prose and, as far as feasible, to technical and scientific prose. Vale suggests a change from 21 words on.
 - Try to avoid several commas in one sentence, except in a short list. Use parentheses, a semicolon, an en dash or a new sentence instead:
@@ -159,24 +159,24 @@ These rules apply to the texts of `README.md`, `AGENTS.md` and the starter, `sta
 
 ## Release posts
 
-Each version of Blyss gets a post in the starter, and the posts on all versions stay in `_content/`: `blyss init` copies them into every new website. When the maintainer asks for the post on a version, as the steps of a release in `cd-prod-publish-npm.yml` have them do:
+Each version of Blyss gets a post in the starter. The posts on all versions stay in `_content/`: `blyss init` copies them into every new website. The maintainer asks for the post on a version, as the steps of a release in `cd-prod-publish-npm.yml` say. Then:
 
-- Work on the version's release branch, `release/<version>`, whose `CHANGELOG.md` holds the version's section and date: check it out, or create it from `main` if it doesn't exist yet.
-- Take the post's content from the version's section of `CHANGELOG.md` and the docs that it concerns, nothing else. Open with what the version brings its users, explain each breaking change with the steps to update, and sum up the rest. Link those docs in the starter's book, `CHANGELOG.md` on Github and the release, `https://github.com/Blooniverse/Blyss/releases/tag/v<version>`.
-- Write it in each language of the starter, each text for its readers, as `starters/lean/_authoring/style-guide.md` asks. Give it a title that names the version and what it brings most, and in every language the slug `blyss-release-v<version>` with hyphens for the dots: `node bin/blyss.js new post --slug blyss-release-v1-0-1 "<title>"`, adding `--lang <language> --key <its translationKey>` for each further language. Then remove `draft: true`, so that the post ships with the version: `cd-prod-publish-npm.yml` publishes nothing while a language lacks the post or has it as a draft.
-- Date it with the date of the version in `CHANGELOG.md`, or today while it has none: in `date`, and at the start of the names of its files and of its `translationKey`. `blyss new` dates it today: if the version's date differs, change all three in every language.
+- Work on the version's release branch, `release/<version>`; its `CHANGELOG.md` holds the version's section and date. Check it out, or create it from `main` if it doesn't exist yet.
+- Take the post's content from the version's section of `CHANGELOG.md` and the docs that it concerns, nothing else. Open with what the version brings its users. Then explain each breaking change with the steps to update, and sum up the rest. Link those docs in the starter's book, `CHANGELOG.md` on Github and the release, `https://github.com/Blooniverse/Blyss/releases/tag/v<version>`.
+- Write it in each language of the starter. Each text is for its own readers, as `starters/lean/_authoring/style-guide.md` asks. Give it a title that names the version and what it brings most. In every language, the slug is `blyss-release-v<version>` with hyphens for the dots. Run `node bin/blyss.js new post --slug blyss-release-v1-0-1 "<title>"`, and add `--lang <language> --key <its translationKey>` for each further language. Then remove `draft: true`, so that the post ships with the version. `cd-prod-publish-npm.yml` publishes nothing while a language lacks the post or has it as a draft.
+- Date it with the date of the version in `CHANGELOG.md`, or today while the version has none. The date stands in `date` and at the start of its file names and its `translationKey`. `blyss new` dates it today: if the version's date differs, change all three in every language.
 - Keep the posts on the versions before, `*-blyss-release-v*.md`, in every language: never remove one.
-- Run `node bin/blyss.js check --json` and `npm run test`, commit the post to the release branch, and open a pull request for it if it has none.
+- Run `node bin/blyss.js check --json` and `npm run test`. Then commit the post to the release branch, and open a pull request for that branch if it has none.
 
 ## Pull requests and CI
 
-- Name a branch after its kind: `feat/…`, `fix/…`, `docs/…`, `test/…` or `release/…`. A release branch, such as `release/2.0.0`, holds what a version needs before its Github release: its `version` in `package.json`, its date in `CHANGELOG.md` and its post. The title of a pull request says what it does, such as "Add blyss init --starter and document own themes".
-- `ci-dev-build-test.yml` runs `npm ci`, the build and `npm run test` on Node.js 24.x and 26.x. `main` takes changes only through pull requests whose checks `build (24.x)` and `build (26.x)` pass on a branch that is up to date with `main`.
-- Never add `paths` or `paths-ignore` to its `pull_request` trigger, nor end a pull request with a `[skip ci]` commit: the required checks would stay pending and block the merge.
+- Name a branch after its kind: `feat/…`, `fix/…`, `docs/…`, `test/…` or `release/…`. A release branch, such as `release/2.0.0`, holds what a version needs before its Github release. This is its `version` in `package.json`, its date in `CHANGELOG.md` and its post. The title of a pull request says what it does, such as "Add blyss init --starter and document own themes".
+- `ci-dev-build-test.yml` runs `npm ci`, the build and `npm run test` on Node.js 24.x and 26.x. `main` takes changes only through pull requests. Their checks `build (24.x)` and `build (26.x)` have to pass on a branch that is up to date with `main`.
+- Never add `paths` or `paths-ignore` to its `pull_request` trigger. Never end a pull request with a `[skip ci]` commit either. In both cases, the required checks would stay pending and block the merge.
 - Name a workflow `<ci|cd>-<env>-<action>-<target>.yml`. The badge in `README.md` reads the push runs of `ci-dev-build-test.yml`: renaming the workflow or removing its push trigger needs the badge changed.
 - Copilot reviews every push to a pull request that is not a draft. Address or answer its comments before calling a pull request ready. Fix a bug that real content can meet, a broken guarantee or a regression. Answer a finding that needs input malformed on purpose as won't-fix, with the reason. Ask the maintainer before a fix that grows the change well beyond its purpose.
 - Give a pull request with commits by Github Copilot the label `copilot`. Copilot opens its pull requests under the maintainer's account, so the list of pull requests shows only the label.
-- Name yourself at the top of each text that you post on Github under a person's account, such as through `gh`: one line in italics gives the product, the model, where you run and, if there is one, the link to your session, as in `_Github Copilot (Claude Opus 5.5), cloud agent: https://github.com/copilot/tasks/…_`. The line opens the description of a pull request or an issue, a comment, a reply, also one in the thread of an inline comment, and the summary of a review. Give each review that you submit a summary, if only the line; its inline comments then need none. When you edit a text, keep the lines that name other sessions and add yours below them, starting with "Edited by", unless it is there already. Readers can then tell your texts from the maintainer's, and know which session to ask about them.
+- Name yourself at the top of each text that you post on Github under a person's account, such as through `gh`. One line in italics gives the product, the model, where you run and the link to your session (if there is one), as in `_Github Copilot (Claude Opus 5.5), cloud agent: https://github.com/copilot/tasks/…_`. The line opens the description of a pull request or an issue, a comment, a reply and the summary of a review. A reply in the thread of an inline comment needs it too. Give each review that you submit a summary, if only the line; its inline comments then need none. When you edit a text, keep the lines that name other sessions. Add yours below them, starting with "Edited by", unless it is there already. Readers can then tell your texts from the maintainer's, and know which session to ask about them.
 
 ## Websites: the content workflow
 
@@ -184,5 +184,5 @@ Each version of Blyss gets a post in the starter, and the posts on all versions 
 
 It is written for the agents of a website. In this repository:
 
-- Write the starter's content directly, as its maintainer: its rules on `{contribution}` turns and `draft: true` apply to the websites, not to this work.
-- Run its commands from the root of the repository, whose `blyss.config.js` points them at the starter, with `node bin/blyss.js` in place of `npx blyss`: for instance `node bin/blyss.js check --json`. `npm run dev` stays the same. In `starters/lean/` no Blyss is installed, and `npx blyss` there fetches an unrelated npm package named `blyss`.
+- Write the starter's content directly, as its maintainer. Its rules on `{contribution}` turns and `draft: true` apply to the websites, not to this work.
+- Run its commands from the root of the repository, whose `blyss.config.js` points them at the starter. Use `node bin/blyss.js` in place of `npx blyss`, for instance `node bin/blyss.js check --json`. `npm run dev` stays the same. In `starters/lean/`, no Blyss is installed: `npx blyss` there fetches an unrelated npm package named `blyss`.

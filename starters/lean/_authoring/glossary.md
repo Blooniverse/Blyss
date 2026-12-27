@@ -29,12 +29,12 @@ The terms of the website in each of its languages. Add a column for each further
 | extension | Erweiterung | The general word, as for Sphinx; Blyss has no term of its own for it |
 | module | Modul | A file of Javascript that exports something, such as a widget; in Drupal, a package |
 | island | Insel | Astro's word for a part of a page that loads Javascript on its own |
-| player | Player | The video, the audio and the media player, `componentVideoPlayer` and the others |
+| player | Player | The video, the audio and the media player: `componentVideoPlayer` and the others |
 | playlist | Wiedergabeliste | The list of what a player plays, in its block |
 | item | Element | One entry of a playlist |
 | subtitles | Untertitel | A Webvtt file (`.vtt`) with the spoken text of an item |
 | controls | Bedienelemente | The buttons and sliders of a player, simple or full: `controls` |
-| settings menu | Einstellungsmenü | The menu of a player's controls that the gear opens, with the subtitles, the speed and more; not the settings of a block |
+| settings menu | Einstellungsmenü | The menu that the gear among a player's controls opens (subtitles, speed and more). It is not the settings of a block |
 | card | Karte | `{card}`, a box with a title and a text, which a `{grid}` sets in columns |
 | grid | Raster | `{grid}`, which sets cards in columns |
 | fragment | Fragment | A Markdown file directly in `_content/<language>/`, such as `footer.md`, which a template shows |

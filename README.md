@@ -27,7 +27,7 @@ It ships with a versatile and dependency-free Node.js server.
     - **Multimedia player**: Video, audio, graphics & texts in 1 playlist — local & remote files, streams, Youtube.
     - **Formulae**: LaTeX in Markdown to MathML in HTML — via [Temml.org](https://temml.org/).
     - **Code highlighting**: Supports nearly 200 languages — via [Highlight.js](https://highlightjs.org/).
-    - **Callouts, figures & cards**: Admonitions, images, figures, grids and cards as [Myst](https://mystmd.org/) directives, plus Github alerts.
+    - **Callouts, figures & cards**: Admonitions, images, figures, grids and cards (as [Myst](https://mystmd.org/) directives), plus Github alerts.
     - **Widgets**: Interactive Javascript modules, as in [Myst](https://mystmd.org/guide/widgets) and Jupyter Book 2 — via [anywidget](https://anywidget.dev/); optionally in JSX & Typescript, with React, Preact and other npm packages.
     - **Task lists**: `- [x]` and `- [ ]` as checkboxes.
     - **Labels, numbers & references**: Numbered figures & formulae, plus refs that fill in their own text.
@@ -110,20 +110,20 @@ Think of a kitchen:
 | 3. `npm run build` | the meal: the finished website in `public/` | look at it with `npm run start`, and publish it |
 | Only if needed: [esbuild](starters/lean/_content/en/books/blyss/components/widgets-with-packages.md) | an extra appliance | use widgets in JSX or Typescript, or with packages such as React |
 
-- **How often**: step 1 once for each website, step 2 once for each copy of it, step 3 after each change. `npm run dev` repeats step 3 by itself while you write.
+- **How often**: step 1 once for each website; step 2 once for each copy of it; step 3 after each change. `npm run dev` repeats step 3 by itself while you write.
 - **What you can change**: everything in the folder – texts, images, design, settings, components and widgets. A component of your own and a widget in plain Javascript need nothing further. Only `node_modules/`, which holds Blyss, and `public/` are not for editing.
 - **What visitors need**: a browser, nothing else.
 
 See also the [common misunderstandings](starters/lean/_content/en/books/blyss/installation.md#common-misunderstandings).
 
-`npx` fetches the newest release, unless Blyss is installed in the current project or globally: it then runs that version, and `npx blyss-ssg@latest` fetches the newest. The new website depends on the version that created it, as `^1.2.3` in its `package.json`.
+`npx` fetches the newest release, unless Blyss is installed in the current project or globally. In that case, it runs the installed version; `npx blyss-ssg@latest` fetches the newest. The new website depends on the version that created it, as `^1.2.3` in its `package.json`.
 
 
 ## Installation
 
 A new website is best started with `blyss init` (see above).
 
-Don't fork or clone this repository to build a website: it holds the engine, its tests and its CI; with the *starter* only as an example!
+Don't fork or clone this repository to build a website! It holds the engine, its tests and its CI – with the *starter* only as an example.
 
 To add Blyss to an existing website instead, that website must already contain the files of a blyssful website (`blyss init`). Next to its `package.json`, it has:
 
@@ -167,7 +167,7 @@ npx blyss --version                         # show the Blyss version
 
 The `npm` scripts shown are included in the starter.
 - For `new`, use `page`, `post` or `doc`; `--book`, `--lang`, `--slug` and `--key` customise the draft.
-- With `serve`, `--drafts` and `--poll` require `--watch`. `BLYSS_POLL=1` turns polling on as well: in a container on Macos or Windows, the changes that the host makes to the files tell no watcher.
+- With `serve`, `--drafts` and `--poll` require `--watch`. `BLYSS_POLL=1` turns polling on as well. A container on Macos or Windows needs it: no watcher in it is told of the changes that the host makes to the files.
 - See [installation and commands](starters/lean/_content/en/books/blyss/installation.md) for details.
 
 
@@ -188,7 +188,7 @@ npm run start   # preview public/ locally at http://localhost:3000 - via `blyss 
     1) *Test A*: Build a temporary website with that package – as users get it.
     2) *Test B (opt)*: Build a copy of an existing website with that package.
 - Treat `public/` as generated output; make changes in the source or starter.
-- Working with an AI agent: [`AGENTS.md`](AGENTS.md) tells it how to work on Blyss, and [the starter's](starters/lean/AGENTS.md) how to work on the content of a website.
+- Working with an AI agent: [`AGENTS.md`](AGENTS.md) tells it how to work on Blyss. [The starter's](starters/lean/AGENTS.md) tells it how to work on the content of a website.
 
 
 ## Documentation
@@ -201,4 +201,4 @@ npm run start   # preview public/ locally at http://localhost:3000 - via `blyss 
 
 ## Licence
 
-Blyss and its starter are licensed under the [GNU General Public License v3.0](LICENSE). The starter also ships the stylesheet and the font of [Temml](https://temml.org/) under the [MIT License](starters/lean/static/assets/temml/LICENSE.txt), and in the widget `widgets/packing-list.mjs` a copy of [Preact](https://preactjs.com/), under the MIT License that the file includes. Its Github mark, `static/assets/img/github.svg`, is from [Primer Octicons](https://github.com/primer/octicons), under the MIT License that the file includes.
+Blyss and its starter are licensed under the [GNU General Public License v3.0](LICENSE). The starter also ships the stylesheet and the font of [Temml](https://temml.org/) under the [MIT License](starters/lean/static/assets/temml/LICENSE.txt). Its widget `widgets/packing-list.mjs` holds a copy of [Preact](https://preactjs.com/), under the MIT License that the file includes. The starter's Github mark (`static/assets/img/github.svg`) is from [Primer Octicons](https://github.com/primer/octicons), under the MIT License that the file includes.
