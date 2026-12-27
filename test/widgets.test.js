@@ -516,7 +516,7 @@ describe("the solar system of the starter", () => {
       }).sort((one, other) => one - other);
       return Math.max(...angles.map((angle, index) => (angles[index + 1] ?? angles[0] + 360) - angle)) > 180;
     }, "2012": time => between("venus", "sun", time) < .26, "2020": time => between("jupiter", "saturn", time) < .2 };
-    for (const doc of ["en/books/demo/components/solar-system.md", "de/books/demo/komponenten/sonnensystem.md"]) {
+    for (const doc of ["en/books/demo/widgets/solar-system.md", "de/books/demo/widgets/sonnensystem.md"]) {
       const markdown = await readFile(join(starter, "_content", doc), "utf8");
       const blocks = [...markdown.matchAll(/^```\{anywidget\} \/widgets\/solar-system\.mjs\n:css: \S+\n\n([\s\S]*?)\n```$/gm)].map(([, data]) => data);
       assert.equal(blocks.length, 2, doc);

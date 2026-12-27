@@ -1,7 +1,7 @@
 ---
 title: One component, many faces
 description: Use a component several times on one page and in the hero and overlay, each with its own texts and settings.
-order: 14
+order: 11
 translationKey: demo-components-many-faces
 ---
 

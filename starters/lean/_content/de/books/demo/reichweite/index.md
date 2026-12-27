@@ -1,7 +1,7 @@
 ---
 title: Ihre Leserschaft erreichen
 description: Wie Suchmaschinen, Feedreader und jeder Host Ihre Blyss-Website finden, abonnieren und ausliefern, ohne die Privatsphäre der Besuchenden anzutasten.
-order: 7
+order: 8
 translationKey: demo-reach
 ---
 

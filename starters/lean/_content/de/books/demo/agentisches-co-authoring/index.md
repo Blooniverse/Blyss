@@ -1,7 +1,7 @@
 ---
 title: Agentisches Co-Authoring
 description: Schreiben Sie mit einem KI-Agenten im Wechsel, und alle Lesenden sehen, wer was wann geschrieben hat.
-order: 4
+order: 5
 translationKey: demo-agentic
 ---
 

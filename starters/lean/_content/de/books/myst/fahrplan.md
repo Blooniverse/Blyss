@@ -33,7 +33,7 @@ Stand: 27. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 - Komponenten sind Direktiven, etwa `{componentSlider}` ([#164](https://github.com/Blooniverse/Blyss/pull/164))
 - Widgets mit `{anywidget}`, Diagramme mit `{mermaid}` und Pfade wie in Myst ([#165](https://github.com/Blooniverse/Blyss/pull/165))
 - Ein Vergleich der Begriffe, in [Terminologie](/de/books/blyss/terminologie/) ([#166](https://github.com/Blooniverse/Blyss/pull/166))
-- Ein [Sonnensystem](/de/books/demo/komponenten/sonnensystem/), das zeigt, wie weit ein Widget gehen kann ([#168](https://github.com/Blooniverse/Blyss/pull/168))
+- Ein [Sonnensystem](/de/books/demo/widgets/sonnensystem/), das zeigt, wie weit ein Widget gehen kann ([#168](https://github.com/Blooniverse/Blyss/pull/168))
 - [Widgets in JSX und Typescript](/de/books/blyss/komponenten/widgets-mit-paketen/), mit React und anderen Paketen von npm; fertige Module, `.mjs` und `.js`, werden unverändert veröffentlicht, wie in Myst ([#170](https://github.com/Blooniverse/Blyss/pull/170))
 - [Kleine Rollen](/de/books/blyss/verfassen/markdown-wuerze/#rollen): Abkürzungen, Tasten, tief- und hochgestellter, gelöschter und unterstrichener Text sowie Kapitälchen ([#179](https://github.com/Blooniverse/Blyss/pull/179))
 
