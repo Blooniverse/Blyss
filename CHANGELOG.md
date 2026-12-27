@@ -118,6 +118,12 @@
   `:link:` makes a whole card a link to a URL; a `:link-type:` other than
   `url` stops the build. To style them, copy the starter's rules from
   `.grid-container` to `.card-link` of `main.css`.
+- **Small roles**: the Myst roles `{abbr}`, `{kbd}`, `{sub}`, `{sup}`,
+  `{del}`, `{u}` and `{sc}`, also by their long names, such as `{keyboard}`,
+  write abbreviations with their meaning, keys, lowered and raised, deleted
+  and underlined text, and small capitals, as in `` H{sub}`2`O ``. To style
+  them, copy the starter's rules of `kbd`, `sub, sup` and `.smallcaps` from
+  `main.css`.
 - **Components anywhere**: a component, a diagram and `{recentPosts}` show
   also within a list, a quotation, a grid, a callout, a contribution and a
   footnote, where they used to stay code, but not in a card with a URL,

@@ -69,7 +69,7 @@ Die Fußnoten von Github, ein Name in eckigen Klammern nach einem Zirkumflex, ge
 [Myst](https://mystmd.org/), kurz für Markedly Structured Text, bringt die Struktur wissenschaftlichen Schreibens nach Markdown. Es hat sie von reStructuredText und Sphinx übernommen, den Werkzeugen der Python-Dokumentation. Blyss liest drei seiner Ideen:
 
 - **Direktiven**: ein umzäunter Block, der eine Direktive in einfachen geschweiften Klammern nennt, mit Optionen unter dem öffnenden Zaun. Blyss kennt die Hinweisboxen, etwa `{note}` und `{warning}`, sowie `{image}`, `{figure}`, `{math}`, `{grid}` und `{card}`; die Komponenten des Starters ergänzen `{mermaid}` und [`{anywidget}`](/de/books/blyss/komponenten/#widgets). Ein Zaun aus Doppelpunkten enthält Markdown, das andere Werkzeuge als Text zeigen.
-- **Rollen**: ein Wort in geschweiften Klammern vor einem Code-Abschnitt, etwa `{math}`, `{ref}`, `{eq}` und `{numref}`.
+- **Rollen**: ein Wort in geschweiften Klammern vor einem Code-Abschnitt. `{math}` schreibt eine Formel; `{ref}`, `{eq}` und `{numref}` schreiben Verweise. Andere wie `{abbr}` und `{kbd}` schreiben, [wofür Markdown keine Zeichen hat](/de/books/blyss/verfassen/markdown-wuerze/#rollen).
 - **Labels und Referenzen**: Eine Zeile `(label)=` über einem Block, oder die Option `label`, benennt ein Element. Ein Link ohne Text zu diesem Label, etwa `[](#fig-rings)`, zeigt seine Nummer oder seinen Namen.
 
 Jeder andere Name in geschweiften Klammern bleibt, was er in Markdown ist, sodass ein Myst-Text mit Direktiven, die Blyss nicht kennt, trotzdem gebaut wird. [Der Myst-Kompass](/de/books/myst/) führt auf, was Blyss von Myst liest und was geplant ist, und erzählt, warum es Myst folgt.

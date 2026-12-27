@@ -1,11 +1,11 @@
 ---
 title: Markdown spice
-description: How to author task lists, callouts and highlighted code as well as formulae, figures, cards, diagrams and footnotes in Markdown.
+description: How to author task lists, callouts and highlighted code as well as formulae, figures, cards, diagrams, small roles and footnotes in Markdown.
 order: 4
 translationKey: blyss-markdown-spice
 ---
 
-Beyond plain Markdown, Blyss renders task lists, callouts and highlighted code as well as formulae, figures, cards, diagrams and footnotes.
+Beyond plain Markdown, Blyss renders task lists, callouts and highlighted code as well as formulae, figures, cards, diagrams, small roles and footnotes.
 
 
 
@@ -389,6 +389,30 @@ Callouts, `{image}`, `{figure}`, `{math}` and the [grids and cards](#grids-and-c
 - **Other names**: a fence with any other name in braces stays what it is in Markdown, a code block between backticks and text between colons.
 
 Directives work in every Markdown text, also within a list, a quotation or another directive. So do diagrams and components, except in the text of a component, where they stay code, and in a card with a URL, where the build stops.
+
+
+
+## Roles
+
+A *role* does within a line what a directive does with a block: a name in braces stands before a text in backticks. As in [Myst](https://mystmd.org/guide/roles), these roles write what Markdown has no signs for:
+
+| Role | Markdown | Result |
+| --- | --- | --- |
+| `{abbr}` | `` {abbr}`HTML (HyperText Markup Language)` `` | {abbr}`HTML (HyperText Markup Language)` |
+| `{kbd}` | `` {kbd}`Ctrl` + {kbd}`C` `` | {kbd}`Ctrl` + {kbd}`C` |
+| `{sub}` | `` H{sub}`2`O `` | H{sub}`2`O |
+| `{sup}` | `` 20{sup}`th` century `` | 20{sup}`th` century |
+| `{del}` | `` {del}`old` `` | {del}`old` |
+| `{u}` | `` {u}`underlined` `` | {u}`underlined` |
+| `{sc}` | `` {sc}`Small Capitals` `` | {sc}`Small Capitals` |
+
+- **Long names** mean the same: `{abbreviation}`, `{keyboard}`, `{subscript}`, `{superscript}`, `{delete}`, `{strike}`, `{underline}` and `{smallcaps}`.
+- **Abbreviations**: the meaning in brackets at the end shows when a mouse rests on the abbreviation. Readers without a mouse may miss it, so spell out an important one in the text.
+- **Markdown within a role**: `{abbr}` and `{kbd}` hold plain text, the others Markdown, such as `` {del}`an *old* text` ``.
+- **Underlined text** looks like a link to many readers. Use it sparingly.
+- **Small capitals** are a `span` with the class `smallcaps`, which `static/assets/css/main.css` styles, as HTML has no element for them.
+
+These roles work in every Markdown text, also in headings and links. The role `{math}` writes a [formula](#formulae); `{ref}`, `{numref}` and `{eq}` write [references](/en/books/blyss/authoring/labels-numbers-references/#references). Any other name in braces stays in the text as it is written.
 
 
 
