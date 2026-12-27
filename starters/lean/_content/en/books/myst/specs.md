@@ -7,7 +7,7 @@ translationKey: myst-specs
 
 These tables sum up what Myst offers to authors and what Blyss does with it. They are an outline: the [specification](https://mystmd.org/spec) and the [guide of Myst](https://mystmd.org/guide) have the details, and the [roadmap](/en/books/myst/roadmap/) has the plans.
 
-Status: 26 December 2026, with Blyss 2.0.0, which is not yet released, and `mystmd` 1.15.0. Myst calls its specification unfinished, so its side can change as well.
+Status: 27 December 2026, with Blyss 2.0.0, which is not yet released, and `mystmd` 1.15.0. Myst calls its specification unfinished, so its side can change as well.
 
 ## The status
 
