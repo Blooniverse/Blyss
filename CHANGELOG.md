@@ -209,8 +209,8 @@
   `hero.md` and `overlay.md` with your own, or remove them and these
   files. `scripts/hero-media/` in the repository renders the files anew.
 - **Cards "Why Blyss"**: the three cards in the starter's `hero.md` list the
-  current features, as `README.md` does, with a few more from the Demo Book,
-  and are about equally long.
+  current features, as `README.md` does, with a few more from the books, and
+  are about equally long.
 - **Archive and tags**: the lists show their posts as cards, beside an index
   by year, and load older ones while scrolling; the tag index is a tag cloud
   weighted by posts. To update a website, add the labels `readMore`,
