@@ -13,6 +13,8 @@ Blyss follows Myst wherever it can. This doc names the places where it does not,
 | --- | --- | --- | --- |
 | A reference without a text to a missing label | warns and goes on | stops the build | it would show nothing |
 | A reference to a number that is missing | shows "??" | stops the build | the mistake is found before a reader finds it |
+| A citation without a source | warns and goes on | stops the build | the text would lack its source |
+| A Digital Object Identifier (DOI) that no `.bib` file holds | is looked up at doi.org | stops the build | the build fetches nothing from other servers |
 | An unknown option of a directive | warns | stops the build, unless Myst knows the option | it is most likely misspelt |
 | Dollar signs in prices | `$5 and $10` becomes a formula | it stays a text | prices are more common on websites than such formulae |
 | Data of a widget | JSON or JSON5 | JSON | JSON5 would need a further package |
@@ -38,7 +40,7 @@ These rules decide what Blyss takes over:
 Take Jupyter Book, or Myst itself, if your work needs one of these:
 
 - Code that runs and shows its results.
-- Citations and a bibliography.
+- Citations in further styles, or from a DOI alone.
 - An article for a journal, or a book for print.
 - Theorems, proofs and exercises with numbers of their own.
 

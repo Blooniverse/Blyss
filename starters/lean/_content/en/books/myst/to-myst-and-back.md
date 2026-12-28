@@ -44,7 +44,7 @@ Blyss takes no notice of `myst.yml`, the link or `_build/`: `npx blyss build` wo
 
 ### What carries over
 
-- **As it is**: Markdown, callouts, figures, formulae, grids, cards, footnotes, labels, references and diagrams with `{mermaid}`. Widgets carry over as well if they are finished modules (`.mjs` or `.js`) of a single file.
+- **As it is**: Markdown, callouts, figures, formulae, grids, cards, footnotes, labels, references, citations and diagrams with `{mermaid}`. Widgets carry over as well if they are finished modules (`.mjs` or `.js`) of a single file.
 - **After one step**: Myst makes no modules of the sources of widgets, such as `widgets/counter.jsx`. Make a finished one yourself, as in [One widget for Blyss and Myst](/en/books/blyss/components/widgets-with-packages/#one-widget-for-blyss-and-myst).
 - **With a message**: Myst leaves out the fields that only Blyss has, such as `translationKey`.
 - **Not at all**: components such as `{componentGallery}`, `{contribution}` and `{recentPosts}`. Myst reports an unknown directive and shows its source. A [plugin](https://mystmd.org/guide/javascript-plugins) of the same name could show them.
@@ -55,7 +55,8 @@ Blyss takes no notice of `myst.yml`, the link or `_build/`: `npx blyss build` wo
 
 1. Copy the file into the website, such as into `_content/en/pages/` or into a [book](/en/books/blyss/authoring/books/).
 2. Copy its images into `static/assets/img/` and name them by their path from there, such as `/assets/img/harbour.jpg`.
-3. Adapt what Blyss reads in another way:
+3. Copy the `.bib` files of its citations into `_content/bib/`.
+4. Adapt what Blyss reads in another way:
 
    | In Myst | In Blyss |
    | --- | --- |
@@ -66,9 +67,10 @@ Blyss takes no notice of `myst.yml`, the link or `_build/`: `npx blyss build` wo
    | `[](./other.md)` and `[text](./other.md)` | `[text](/en/pages/other/)`, with the URL of the page |
    | `[text](#label)`, to a label on another page | `[text](/en/pages/other/#label)` |
    | `[](https://doi.org/…)` | the same with a text |
+   | `` {cite}`10.1093/comjnl/27.2.97` ``, with a Digital Object Identifier (DOI) alone | the same, with an entry of that DOI in a `.bib` file |
    | `[Section %s](#label)` | a text without the number |
 
-4. Run the check:
+5. Run the check:
 
    ```bash
    npx blyss check
@@ -76,7 +78,7 @@ Blyss takes no notice of `myst.yml`, the link or `_build/`: `npx blyss build` wo
 
    It names every file that would stop the build, and every option and field that Blyss does not know.
 
-5. Look through the page, as these pass without a warning:
+6. Look through the page, as these pass without a warning:
 
    - A directive or a role that Blyss does not know yet stays in the text as it is written. [Myst specs](/en/books/myst/specs/) shows which ones these are and what you can use instead.
    - A link with a text to a label that the page lacks leads nowhere.

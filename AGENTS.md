@@ -84,7 +84,7 @@ Blyss follows [Myst](https://mystmd.org/) and [Jupyter Book 2](https://jupyterbo
 - Follow the style of the surrounding code: ES modules, `node:…` for built-in modules, double quotes and semicolons. No linter or formatter runs.
 - Comment only what the code does not say itself, such as a reason or a limit of a platform.
 - Throw `BlyssError` from `src/errors.js` for an error that the user can fix: the CLI prints only its message. `BlyssErrors` reports several at once, as a build does for every broken file.
-- `src/errors.js` and `src/build/{dates,directives,front-matter,html,markdown,settings}.js` run in the browser too: `src/build/browser.js` publishes them. They import other modules only by a relative path, never `node:…` or a package; `markdown.js` reaches the packages through `./libraries.js`. In these files, `test/live-demo.test.js` takes a line for an import if it starts with `import` or `export` and ends in a quoted string. Write such a string as a template literal.
+- `src/errors.js` and `src/build/{citations,dates,directives,front-matter,html,markdown,settings}.js` run in the browser too: `src/build/browser.js` publishes them. They import other modules only by a relative path, never `node:…` or a package; `markdown.js` reaches the packages through `./libraries.js`. In these files, `test/live-demo.test.js` takes a line for an import if it starts with `import` or `export` and ends in a quoted string. Write such a string as a template literal.
 - Skip the files of the operating system (such as `.DS_Store`) in all code that lists, copies, publishes or watches the files of a website. Use `isSystemFile` from `src/build/paths.js`.
 - `src/index.js` is the public API: removing or renaming one of its exports is a breaking change.
 

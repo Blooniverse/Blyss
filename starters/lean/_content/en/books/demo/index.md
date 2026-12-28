@@ -11,7 +11,7 @@ This book is itself a demonstration: a website can hold several books, and the t
 ## Chapters
 
 1. [Write with ease](/en/books/demo/writing/): pages, posts, books, drafts and a live preview – from the first word to the finished text.
-2. [Rich texts](/en/books/demo/rich-texts/): task lists, callouts, code, formulae, figures, footnotes and cross-references that number themselves.
+2. [Rich texts](/en/books/demo/rich-texts/): task lists, callouts, code, formulae, figures, footnotes, citations and cross-references that number themselves.
 3. [Widgets](/en/books/demo/widgets/): small interactive programs within a text, from a recipe that scales to a solar system.
 4. [Components](/en/books/demo/components/): galleries, sliders, diagrams, charts and a live Markdown editor – each placed with one block.
 5. [Agentic co-authoring](/en/books/demo/agentic-co-authoring/): write with an AI agent in turns, each signed and dated.

@@ -1,11 +1,11 @@
 ---
 title: Markdown spice
-description: How to author task lists, callouts and highlighted code as well as formulae, figures, cards, diagrams, small roles and footnotes in Markdown.
+description: How to author task lists, callouts and highlighted code as well as formulae, figures, cards, diagrams, small roles, footnotes and citations in Markdown.
 order: 4
 translationKey: blyss-markdown-spice
 ---
 
-Blyss renders more than plain Markdown: task lists, callouts, highlighted code, formulae, figures, cards, diagrams, small roles and footnotes.
+Blyss renders more than plain Markdown: task lists, callouts, highlighted code, formulae, figures, cards, diagrams, small roles, footnotes and citations.
 
 
 
@@ -436,7 +436,7 @@ A *role* does within a line what a directive does with a block: a name in braces
 - **Underlined text** looks like a link to many readers. Use it sparingly.
 - **Small capitals** are a `span` with the class `smallcaps`, which `static/assets/css/main.css` styles, as HTML has no element for them.
 
-These roles work in every Markdown text, also in headings and links. The role `{math}` writes a [formula](#formulae); `{ref}`, `{numref}` and `{eq}` write [references](/en/books/blyss/authoring/labels-numbers-references/#references). Any other name in braces stays in the text as it is written.
+These roles work in every Markdown text, also in headings and links. The role `{math}` writes a [formula](#formulae); `{ref}`, `{numref}` and `{eq}` write [references](/en/books/blyss/authoring/labels-numbers-references/#references). A [citation](#citations) has the role `{cite}`. Any other name in braces stays in the text as it is written.
 
 
 
@@ -452,3 +452,47 @@ A footnote has a name in square brackets after a caret[^name]. Its text follows 
 Pages, posts and docs have footnotes; the texts of the components, of the hero and of the overlay have none.
 
 Names contain no spaces. An unreferenced definition is omitted; an undefined reference stays as written, and so does one in link text or an image description. The `footnotes` and `backToText` labels provide screen-reader text.
+
+
+
+## Citations
+
+A *citation* names a source: a book, an article or a page of another website. As in [Myst](https://mystmd.org/guide/citations), it is a role with the key of the source. Blyss shows the authors and the year in its place, and lists the sources of a page below its text and its footnotes:
+
+| Markdown | Result |
+| --- | --- |
+| `` {cite}`knuth1984` explains it. `` | {cite}`knuth1984` explains it. |
+| `` It is explained {cite:p}`knuth1984`. `` | It is explained {cite:p}`knuth1984`. |
+| `` {cite:p}`{see}knuth1984{p. 99}; kernighan1988` `` | {cite:p}`{see}knuth1984{p. 99}; kernighan1988` |
+
+- **Within a sentence**: `{cite}` and `{cite:t}` mean the same.
+- **In brackets**: `{cite:p}` puts the citation in brackets.
+- **Several sources** stand in one role, separated by a semicolon or a comma.
+- **Words before and after**: they stand in braces before and after a key, such as "see" and the page.
+
+These roles work in the texts of pages, posts and docs, also in headings and footnotes. Elsewhere, a citation stays as it is written: in the texts of components, of the hero and of the overlay, in the text of a link and in the description of an image.
+
+
+### Sources
+
+The sources stand in files with the ending `.bib`, in the format Bibtex. Reference managers such as Zotero write them, and many journals offer the entry of an article:
+
+```bibtex
+@article{knuth1984,
+  author  = {Knuth, Donald E.},
+  title   = {Literate Programming},
+  journal = {The Computer Journal},
+  volume  = {27},
+  number  = {2},
+  pages   = {97--111},
+  year    = {1984},
+  doi     = {10.1093/comjnl/27.2.97}
+}
+```
+
+- **Files**: Keep the files in `_content/bib/`, as the starter does with `sources.bib`. The texts of all languages share the sources: each needs only one entry, however many texts cite it. Blyss reads the `.bib` files in the other folders of `_content/` too, such as one beside the docs of a book. It publishes none of them.
+- **Keys**: the word after the opening brace is the key, here `knuth1984`; upper and lower case matter. The Digital Object Identifier (DOI) of an entry works in place of its key. Blyss looks it up only in the files and fetches nothing from other servers.
+- **Mistakes**: a citation without a source stops the build, as does a broken entry. The message names the file. If two different sources have the same key, the last one counts, and the build and `blyss check` warn of it.
+- **Style**: the list follows the style of the American Psychological Association (APA) but keeps the order of the text. An entry shows what a source has: authors or editors, year, title, journal or book, volume, pages, edition, publisher, and its DOI or URL. It leaves out other fields, such as `note` and `abstract`.
+- **LaTeX in an entry**: accents such as `{\"o}` become letters, and `$…$` holds a formula.
+- **Words**: the labels of each language in `blyss.config.js` name the list (`references`) and give its abbreviations, such as `citationPages` for "pp.". The rules for the class `references` in `static/assets/css/main.css` style it.

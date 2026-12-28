@@ -94,7 +94,7 @@ Pick an example, change it and see the result. **Reset** brings the example back
 - Write a block named `{componentLiveDemo}` with a fence longer than those of its examples.
 - Start with a note, if you like. Then give each example a `###` heading and a fenced code block with its Markdown.
 - Set `rows` for the height of the editor, from 2 to 40 lines.
-- The demo reads what a page reads: tables, task lists, code, formulae, callouts, footnotes and Mermaid diagrams. Other components and front matter stay as written.
+- The demo reads what a page reads: tables, task lists, code, formulae, callouts, footnotes and Mermaid diagrams. Other components, citations and front matter stay as written.
 
 ## Learn more
 

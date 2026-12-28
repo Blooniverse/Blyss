@@ -8,6 +8,7 @@ This website is built with [Blyss](https://github.com/Blooniverse/Blyss), a stat
 | --- | --- | --- |
 | `_content/<language>/pages/`, `posts/` and `books/<book>/` | Pages, posts and docs, one Markdown file each | Write |
 | `_content/<language>/*.md`, `components/` | The hero (`hero.md`) and the overlay (`overlay.md`), in Markdown as a page; fragments of the templates, such as the footer (`footer.md`) and the content after the hero (`heroAfter.md`). Texts of components | Write if asked |
+| `_content/bib/` | The sources of the citations, in `.bib` files; never published | Write |
 | `_authoring/` | Briefs, the style guide and the glossary; never published | Read; write briefs if asked |
 | `templates/`, `components/`, `static/`, `widgets/`, `blyss.config.js` | The design, the widgets and the settings | Change only if asked |
 | `public/` | The output of the last build | Never edit: each build replaces it |
@@ -88,6 +89,7 @@ Blyss reads Github Flavored Markdown with a few additions; the starter's book do
 - Widgets: `{anywidget} /widgets/name.mjs` between fences of backticks. `:css:` names a stylesheet, and the body is an object in plain JSON without comments. The module lies in `widgets/` or, as `./name.mjs`, beside the text; a missing file stops the build. Javascript (`.mjs` or `.js`) is published as it is. A source is `widgets/name.jsx`, `.tsx` or `.ts`. Blyss makes a module of it, which the text names as `/widgets/name.js`. This takes esbuild, which the website has to install. Only a source can import packages of npm. `blyss check` warns of a `.js` file that does: it needs the ending `.jsx`.
 - Components: a directive of the component's name between fences of backticks, such as `{componentSlider}`. It is empty, or it has settings of its own as its options and a text of its own as its body. `{recentPosts}` lists the newest posts. Neither may stand in a card with a `:link:`.
 - Footnotes `[^1]`, labels `(name)=` and references `[](#name)`.
+- Citations: `` {cite}`key` `` within a sentence, `` {cite:p}`{see}key{p. 7}; other` `` in brackets. The keys are those of the entries in the `.bib` files in `_content/bib/`, which all languages share; add new entries there. An unknown key stops the build. Blyss lists the sources below the text: write no such list yourself, and never invent a source or its details.
 
 An unknown option of a directive, a link without a text and an invalid date stop the build. The message tells what to change. A component's name in double curly braces stops the build too. This is its old form in Markdown, which only the templates still use. A component ignores a setting whose name it does not know: check the spelling of its settings.
 
