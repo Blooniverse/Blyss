@@ -16,31 +16,38 @@ A block, a directive too, shows the component that its first line names:
 
 ::::{grid} 1 1 2 3
 
-:::{card} Markdown++
+:::{card} Markdown++, components & widgets
+Ready for AI and for knowledge management systems.
+
 - **Data visualisation**: Extensive charting — via [Flowchart.js](https://flowchart.js.org/), [Mermaid](https://mermaid.js.org/), even [Vega-Lite](https://vega.github.io/vega-lite/).
-- **Multimedia player**: Video, audio, graphics & texts in 1 playlist. Local & remote files, HLS & DASH streams, Youtube & Vimeo. On page or in an overlay.
 - **Formulae**: LaTeX in Markdown to MathML in HTML — via [Temml.org](https://temml.org/).
 - **Code highlighting**: Supports nearly 200 languages — via [Highlight.js](https://highlightjs.org/).
-- **Callouts & figures**: Admonitions, images and figures as [Myst](https://mystmd.org/) directives; Github alerts too.
+- **Callouts, figures**: Admonitions, images, figures (as [Myst](https://mystmd.org/guide) directives), plus Github alerts.
+- **Grid & cards**: Layout grids and cards – as [Myst](https://mystmd.org/guide) directives.
+- **Inline text roles**: `{abbr}`, `{kbd}`, `{sub}`, `{sup}`, `{del}`, `{strike}`, `{u}` & `{sc}` – as in [Myst](https://mystmd.org/guide).
 - **Task lists**: `- [x]` and `- [ ]` as checkboxes.
-- **Labels, numbers & references**: Numbered figures and formulae, and references that fill in their own text.
-- **Footnotes**: `[^footnote]`
-- **Citations**: `` {cite}`key` ``, with the sources from `.bib` files listed below the text.
-- **Compatibility**: [Marktext.me](https://marktext.me), [Obsidian.md](https://obsidian.md), etc.
+- **Components**: Native Markdown components as plug-ins – engine-decoupled & transferable between websites.
+    - **Multimedia player**: Video, audio, graphics & texts in 1 playlist — local & remote files, streams, Youtube.
+    - **Live demo**: Visitors edit Markdown in the page and see the result at once.
+- **Widgets**: Interactive Javascript modules, as in [Myst](https://mystmd.org/guide/widgets) and Jupyter Book 2 — via [anywidget](https://anywidget.dev/); optionally in JSX & Typescript, with React, Preact and other npm packages.
 :::
 
 :::{card} Authoring
 - **3 content types**: doc, page, post.
-    - Any number of books, each with its own navigation.
     - `draft: true` in Frontmatter.
-    - In-browser content editing via: [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/).
+- **Books**: Any number of books in `_content/<language>/books/`, each with its own navigation.
+- **Citations**: `` {cite}`key` `` – as in [Myst](https://mystmd.org/guide), with the sources from `.bib` files listed below the text.
+- **Labels, numbers & references**: Numbered figures & formulae, plus refs that fill in their own text.
+- **Footnotes**: `[^footnote]`
 - **AI co-authoring**: Human and agent turns as attributed, dated `{contribution}` blocks.
-- **Composable**: Markdown components and their fragments can be used anywhere.
-- **Themeable**: Blyss comes with a lean starter.
+    - `AGENTS.md` and `_authoring/` in the starter.
+- **Themeable**: Own templates, styles and components; a lean starter included — see [your own theme](/en/books/blyss/templates/#your-own-theme).
 - **Configurable**: Via blyss.config.js and component Markdown.
 - **Multilingual**: EN/DE are defaults — they can be extended.
-- **AIO & SEO**: Semantic RDF (Resource Description Framework) graph as JSON-LD, plus a classic sitemap.xml.
+- **AIO & SEO**: Semantic RDF graph as JSON-LD, plus a classic sitemap.xml.
 - **RSS feeds**: RSS XML feeds of the posts of each language and of the docs of each book.
+- **Tags & archive**: A tag cloud, and all posts as cards that keep loading on scroll.
+- [ In-browser content editing via: [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/). ]
 :::
 
 :::{card} Local control & cybersecurity
@@ -49,6 +56,9 @@ A block, a directive too, shows the component that its first line names:
 > - **Cybersecurity**:
 >     - 0 (ZERO) dependencies in the Node.js server!
 >     - 3 (THREE) dependencies in the build engine: `highlight.js`, `marked`, `temml` (nor any further dependencies)!
+>     - Optional and experimental: `myst-parser` (with dependencies of its own) reads the Markdown in place of `marked` – see [Reading with myst-parser](/en/books/blyss/markdown-and-more/#reading-with-myst-parser).
+>     - Optional: `esbuild` builds widgets from JSX, Typescript & npm packages, only if installed – see [Widgets with packages and React](/en/books/blyss/components/widgets-with-packages/).
+> - **Private & portable**: No tracking, no cookies; plain static files for any web server.
 - **Library API**: `import { build, check, createContent } from "blyss-ssg"`.
 - **Server**: Live preview & checks:
     - Rebuild and reload on changes – automatically.
