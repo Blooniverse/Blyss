@@ -13,8 +13,9 @@ Blyss is a lean multilingual (bilingual by default) static site generator for No
 | `src/init/`, `src/new/` | `blyss init` and `blyss new` |
 | `starters/lean/` | The bundled starter, a complete website; its book in `_content/<language>/books/blyss/` documents Blyss, and the one in `books/myst/` its way to Myst |
 | `test/` | The tests, run with `node:test` |
+| `test/content/` | The texts of the website that the tests build, in place of those of the starter; `test/site.js` puts them there |
 | `scripts/local-testing-package.sh` | A test of the packed npm package, as its users get it |
-| `scripts/compare-markdown.sh` | Builds a website with marked and with the experimental myst-parser, and compares the output |
+| `scripts/compare-markdown.sh` | Builds a website with marked and with the experimental myst-parser, and compares the output; `--test` takes the texts of `test/content/`, as the CI does |
 | `scripts/showcase/` | The source of the starter's showcase illustration, with texts, and `outline.js`, which turns them into outlines |
 | `scripts/hero-media/` | The source of the media of the starter's player "Blyss in under a minute": scenes in HTML, and `render.js`. This script renders them as videos and images with Chrome and ffmpeg |
 | `blyss.config.js` | Only a preview of the starter: it builds `starters/lean/` into `public/` |
@@ -106,9 +107,16 @@ A change only to Markdown needs only these checks:
 - Steps 2 and 3 if the build reads the Markdown, as it reads `starters/lean/_content/`.
 - Step 4 if the change adds or changes commands or procedures, such as the assessment under [Dependencies](#dependencies). Review it again only if a fix rewrites one.
 
-A change to one of these guarantees comes with a test that checks it, rather than a step here. Tests take their expectations from the files in `starters/lean/_content/`. They check the structure, never the starter's prose or the number of its components.
+A change to one of these guarantees comes with a test that checks it, rather than a step here. A change to the starter's texts must never break a test, unless the texts themselves are broken:
+
+- A test that needs texts takes them from `test/content/` or writes its own. After `blyss init`, `useTestContent` from `test/site.js` puts them in place of the starter's.
+- `books/demo/syntax.md` in `test/content/` holds the Markdown that Blyss reads, in both languages, so that the CI compares its two readers. Add new syntax there; a test looks for each directive and role.
+- A test of the starter itself checks only what holds for any texts, such as its JSON-LD. It expects no wording, no component, no widget and no number of them.
+- `test/myst-book.test.js` is the exception: it compares what the book on Myst states with what Blyss reads. The wording and the order of the tables are free. Only the first two rows of the table of statuses keep their place, as they stand for what Blyss reads. A book without these tables fails nothing.
 
 CI tests the newest Node.js 24 and 26. To test the oldest supported version: `N=$(npx -y node@24.0.0 -p process.execPath); "$N" bin/blyss.js build && "$N" --test test/*.test.js`.
+
+Before a release, run `scripts/compare-markdown.sh` without `--test`: the texts of the starter can show a difference between the two readers that the CI does not. Add such a case to `books/demo/syntax.md`.
 
 ## Dependencies
 

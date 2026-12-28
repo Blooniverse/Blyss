@@ -9,6 +9,7 @@ import { entriesOf, readBibtex, sourcesOf } from "../src/build/bibtex.js";
 import { indexSources, sourceNamed } from "../src/build/citations.js";
 import { languagesOf } from "../src/build/languages.js";
 import { citeWith, readWith, renderDocument, renderMarkdown, withoutSources } from "../src/build/markdown.js";
+import { useTestContent } from "./site.js";
 
 const cli = join(fileURLToPath(new URL("..", import.meta.url)), "bin", "blyss.js");
 
@@ -246,6 +247,7 @@ describe("the build of a website with .bib files", () => {
   before(async () => {
     site = await mkdtemp(join(tmpdir(), "blyss-citations-"));
     assert.equal(run("init", ".").status, 0);
+    await useTestContent(site);
     for (const language of ["en", "de"]) {
       await writeFile(join(site, "_content", language, "pages", "cited.md"), "---\ntitle: Cited\ntranslationKey: cited\n---\n\n{cite}`x-one` {cite}`x-two` {cite}`x-talk`\n");
       const demo = join(site, "_content", language, "components", "componentLiveDemo.md");
