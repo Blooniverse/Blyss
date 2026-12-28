@@ -12,14 +12,14 @@ Blyss erfindet wenig eigene Syntax, denn andere haben diese Arbeit schon getan �
 - **Myst**: die Sprache, ihre Spezifikation und ihre Document Engine. Das Team Executable Books schuf die Sprache mit einer Förderung der Sloan Foundation. Die Document Engine begann bei Curvenote und wuchs dann gemeinsam mit dem Team und 2i2c. Heute kümmert sich die Gemeinschaft des Project Jupyter um alle drei.
 - **Jupyter Book**: das Projekt, für das Myst entstand. Es zeigt, was ein Buch aus strukturierten Texten sein kann.
 - **anywidget**: die Spezifikation, der die [Widgets](/de/books/blyss/komponenten/#widgets) von Blyss folgen. Sie stammt von Trevor Manz, Nezar Abdennur und Nils Gehlenborg.
-- **Sphinx und reStructuredText**: der Ursprung der Direktiven und Rollen, die Myst ins Markdown brachte.
+- **Sphinx und ReStructuredText**: der Ursprung der Direktiven und Rollen, die Myst ins Markdown brachte.
 - **Commonmark**: der gemeinsame Standard von Markdown, auf dem Myst aufbaut.
 
 ## So zitieren Sie
 
 Nutzen Sie diese Werkzeuge für eine wissenschaftliche Arbeit? Dann bitten die Projekte um ein Zitat:
 
-- **Die Document Engine von Myst**: ihr Eintrag bei Zenodo, einem Archiv für die Forschung {cite:p}`mystmd`. Jede Version hat ihren eigenen DOI; nennen Sie die Version, die Sie nutzen.
+- **Die Document Engine von Myst**: ihr Eintrag bei Zenodo, einem Archiv für die Forschung {cite:p}`mystmd`. Jede Version hat ihren eigenen Digital Object Identifier (DOI); nennen Sie die Version, die Sie nutzen.
 
   [![DOI 10.5281/zenodo.14805610](/assets/img/doi-mystmd.svg)](https://doi.org/10.5281/zenodo.14805610)
 

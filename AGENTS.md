@@ -135,7 +135,7 @@ Blyss depends on marked, Temml and highlight.js – none of which has dependenci
 These rules apply to the texts of `README.md`, `AGENTS.md` and the starter, `starters/lean/`; `CHANGELOG.md` keeps its past entries as they were written. Where they say nothing, follow the [Google developer documentation style guide](https://developers.google.com/style); for German, follow the [Microsoft German style guide](https://learn.microsoft.com/globalization/reference/microsoft-style-guides).
 
 - Write English in British spelling, with -ise: colour, licence as the noun, organise.
-- Write no word in mixed case, brands included: "Github", "Powershell", "Javascript". Only a technical or scientific term whose meaning depends on its case keeps it, such as `translationKey`, pH or mRNA.
+- Write no word in mixed case, brands included: "Github", "Powershell", "Javascript". Only a technical or scientific term whose meaning depends on its case keeps it, such as `translationKey`, pH or mRNA. "ReStructuredText" keeps it too, with a capital R: readers could otherwise take the name for plain words.
 - Keep an official spelling where changing it could create ambiguity, a factual error or technical confusion. This concerns commands, file names and identifiers, for example.
 - Set a technical or scientific term in italics where a text first defines it, and nowhere else. Brands and names stay upright; code stays in backticks.
 - Name each concept by one term in each language (such as doc and Dokument). Keep the pairs in `starters/lean/_authoring/glossary.md`.
