@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, posix, sep } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { useTestContent } from "./site.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const cli = join(root, "bin", "blyss.js");
@@ -44,6 +45,7 @@ describe("the sources of widgets", () => {
   before(async () => {
     site = await mkdtemp(join(tmpdir(), "blyss-compiled-"));
     assert.equal(run(["init", "."]).status, 0);
+    await useTestContent(site);
     // The widgets of the starter make room, and small packages stand in for those of npm.
     await rename(join(site, "widgets"), join(site, "starter-widgets"));
     await put({
@@ -54,11 +56,6 @@ describe("the sources of widgets", () => {
       "node_modules/react/package.json": '{ "name": "react", "type": "module", "exports": { "./jsx-runtime": "./jsx.js" } }',
       "node_modules/react/jsx.js": "export const jsx = (type, props) => ({ type, props });\nexport const jsxs = jsx;\n"
     });
-    for (const file of ["hero.md", "overlay.md"]) await put({ [`_content/en/${file}`]: "Text.\n", [`_content/de/${file}`]: "Text.\n" });
-    for (const doc of await readdir(join(site, "_content"), { recursive: true })) {
-      const path = join(site, "_content", doc);
-      if (doc.endsWith(".md")) await writeFile(path, (await readFile(path, "utf8")).replace(/^```\{anywidget\} \/widgets\/[\s\S]*?^```$/gm, ""));
-    }
   });
   after(() => rm(site, { recursive: true, force: true }));
 

@@ -61,7 +61,7 @@ function assertTexts(file, metadata, fields) {
 
 // The fields of the front matter of a page, a post or a doc, as MyST names them where it has them. author is MyST's
 // other name of authors; dateModified, translationKey, draft, order, slug and type are Blyss's own.
-const pageFields = ["title", "subtitle", "description", "date", "dateModified", "authors", "author", "tags", "translationKey", "draft",
+export const pageFields = ["title", "subtitle", "description", "date", "dateModified", "authors", "author", "tags", "translationKey", "draft",
   "order", "slug", "type"];
 
 // A field that Blyss does not know changes nothing, such as a misspelt one or one that only MyST uses. As in MyST, the
