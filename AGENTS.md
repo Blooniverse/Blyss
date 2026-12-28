@@ -186,6 +186,11 @@ Each version of Blyss gets a post in the starter. The posts on all versions stay
 - Give a pull request with commits by Github Copilot the label `copilot`. Copilot opens its pull requests under the maintainer's account, so the list of pull requests shows only the label.
 - Name yourself at the top of each text that you post on Github under a person's account, such as through `gh`. One line in italics gives the product, the model, where you run and the link to your session (if there is one), as in `_Github Copilot (Claude Opus 5.5), cloud agent: https://github.com/copilot/tasks/…_`. The line opens the description of a pull request or an issue, a comment, a reply and the summary of a review. A reply in the thread of an inline comment needs it too. Give each review that you submit a summary, if only the line; its inline comments then need none. When you edit a text, keep the lines that name other sessions. Add yours below them, starting with "Edited by", unless it is there already. Readers can then tell your texts from the maintainer's, and know which session to ask about them.
 
+## Chat sessions
+
+- Put the results into the closing message of a task, complete and in plain words. The chat can collapse earlier messages, so a result that stands only there gets lost.
+- Name in it what the maintainer has to do or decide, and what stays open.
+
 ## Websites: the content workflow
 
 `starters/lean/AGENTS.md` is the content workflow that `blyss init` gives every new website, beside `_authoring/` and the book's doc "Agentic co-authoring". Update it with each change to a command, a front-matter field, a directive or the report of `blyss check`.
