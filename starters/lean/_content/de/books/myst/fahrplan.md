@@ -52,6 +52,7 @@ Stand: 28. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 
 Bei Bedarf, sobald eine Website es braucht:
 
+- **Ein Quellenverzeichnis** mit `{bibliography}`: die Liste der Quellen an einem selbst gewählten Platz oder eine Liste für ein ganzes Buch. ([Issue 188](https://github.com/Blooniverse/Blyss/issues/188))
 - **Komponenten als Pakete** von npm, sobald ihre Schnittstelle stabil ist ([Issue 92](https://github.com/Blooniverse/Blyss/issues/92)). [Widgets](/de/books/blyss/komponenten/widgets-mit-paketen/) können schon heute aus Paketen stammen.
 - **Ganz YAML** im Front Matter (etwa Texte aus mehreren Zeilen), durch ein weiteres Paket. (Issue 161)
 - **Kleine interaktive Erklärungen** – etwa ein Rezept in einem Text, dessen Zahlen einem Schieberegler folgen. (Issue 145)
@@ -61,7 +62,7 @@ Bei Bedarf, sobald eine Website es braucht:
 Diese Teile von Myst würden zu Blyss passen, aber kein Issue plant sie. Ein Platz auf dieser Liste ist kein Versprechen:
 
 - **Links über die Datei**, wie in `[das nächste Dokument](./naechstes.md)`. Das würde die größte Lücke zwischen den beiden Werkzeugen schließen.
-- **Mehr zu Quellenangaben**: ein selbst gewählter Platz für das Quellenverzeichnis, mit `{bibliography}`, und weitere Formen, etwa nur das Jahr mit `{cite:year}`.
+- **Weitere Formen von Quellenangaben**, etwa nur das Jahr mit `{cite:year}`.
 - **Verborgene Bemerkungen**: Zeilen, die mit `%` beginnen und die Blyss heute zeigt.
 - **Mehr Warnungen**: vor Direktiven und Rollen von Myst, die Blyss noch nicht kennt. Auch Links auf Labels, die einer Seite fehlen, könnten eine Warnung auslösen. Beides bleibt heute unbemerkt.
 - **Bilder neben dem Text**, genannt mit einem relativen Pfad.
