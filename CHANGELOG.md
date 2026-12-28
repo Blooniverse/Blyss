@@ -282,6 +282,9 @@
   `--slug 404` where needed and quotes a `translationKey` for every shell;
   `blyss new doc` refuses a doc whose book lacks its start page in that
   language, and names the command that creates it.
+- **Heading of the home page in print**: it printed blank, as browsers print
+  no backgrounds by default; it now prints in blue. To update a website,
+  copy the block `@media print` from the starter's `main.css`.
 - **Starter**: the post "Hello Blyss" names its own files and URLs, and the
   section of 0.9.1 in this changelog is corrected.
 ## 1.0.0 — 2026-11-29

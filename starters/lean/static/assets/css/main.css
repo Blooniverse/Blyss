@@ -683,6 +683,7 @@ body[data-kind="list"][data-align="centerLeft"] main > header { max-width: var(-
 }
 /* Browsers print no backgrounds by default, which would leave the transparent text blank. */
 @media print {
+  body[data-kind="home"] article > h3 { color: var(--color202); -webkit-text-fill-color: currentcolor; background: none; }
   :where(.hero-panel, .hero-after) h3 { color: var(--color202); background: none; }
 }
 /* Each component brings its own styles from components/ and keeps its distance below itself. The last element of the
