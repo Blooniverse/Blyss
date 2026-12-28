@@ -71,7 +71,7 @@ Myst lists them in its [reference of directives](https://mystmd.org/guide/direct
 | `{blockquote}`, `{epigraph}`, `{pull-quote}` | Planned | quotations with their source | issue 145; quotations in Markdown work |
 | `{glossary}` | Planned | [terms and their meanings](https://mystmd.org/guide/glossaries-and-terms) | issue 145 |
 | `{toc}` | Planned | a table of contents within a text | issue 145; each doc has one of its own |
-| `{bibliography}` | Considered | [a list of sources](https://mystmd.org/guide/citations) | the list follows the text by itself |
+| `{bibliography}` | Planned | [a list of sources](https://mystmd.org/guide/citations) | issue 188; until then, the list follows the text by itself |
 | `{include}`, `{literalinclude}` | Considered | the text of another file | |
 | `{embed}` | Considered | [a part of another page](https://mystmd.org/guide/embed) | |
 | `{iframe}` | Considered | a page of another website within a text | the HTML element `<iframe>` works |

@@ -52,6 +52,7 @@ Status: 28 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 
 On demand, once a website needs them:
 
+- **A bibliography** with `{bibliography}`: the list of sources in a place of one's own, or one list for a whole book. ([Issue 188](https://github.com/Blooniverse/Blyss/issues/188))
 - **Components as packages** of npm, once their interface is stable ([issue 92](https://github.com/Blooniverse/Blyss/issues/92)). [Widgets](/en/books/blyss/components/widgets-with-packages/) can come from packages already.
 - **All of YAML** in the front matter (such as texts of several lines), through a further package. (Issue 161)
 - **Little interactive explanations**, such as a recipe in a text whose numbers follow a slider. (Issue 145)
@@ -61,7 +62,7 @@ On demand, once a website needs them:
 These parts of Myst would suit Blyss, but no issue plans them. A place on this list is no promise:
 
 - **Links by file**, as in `[the next doc](./next.md)`. This would close the largest gap between the two tools.
-- **More about citations**: a place of one's own for the list of sources, with `{bibliography}`, and other forms, such as the year alone with `{cite:year}`.
+- **More forms of citations**, such as the year alone with `{cite:year}`.
 - **Hidden remarks**: lines that start with `%`, which Blyss shows today.
 - **More warnings**: for directives and roles of Myst that Blyss does not know yet. Links to labels that a page lacks could cause a warning, too. Today, both pass without a word.
 - **Images beside the text**, named by a relative path.

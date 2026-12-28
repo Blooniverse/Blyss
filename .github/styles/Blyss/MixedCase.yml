@@ -8,7 +8,7 @@ tokens:
 exceptions:
   - LaTeX
   - MathML
-  - reStructuredText
+  - ReStructuredText
   - TeX
   - translationKey
   - pH

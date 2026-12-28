@@ -66,7 +66,7 @@ The footnotes of Github (a name in square brackets after a caret) go back to [PH
 
 ### Myst
 
-[Myst](https://mystmd.org/) (short for Markedly Structured Text) brings the structure of scientific writing to Markdown. It adopted this structure from reStructuredText and Sphinx, the tools of the Python documentation. Blyss reads three of its ideas:
+[Myst](https://mystmd.org/) (short for Markedly Structured Text) brings the structure of scientific writing to Markdown. It adopted this structure from ReStructuredText and Sphinx, the tools of the Python documentation. Blyss reads three of its ideas:
 
 - **Directives**: a fenced block that names a directive in single braces, with options below the opening fence. Blyss knows the callouts, such as `{note}` and `{warning}`, as well as `{image}`, `{figure}`, `{math}`, `{grid}` and `{card}`; the starter's components add `{mermaid}` and [`{anywidget}`](/en/books/blyss/components/#widgets). A fence of colons holds a body of Markdown that other tools show as text.
 - **Roles**: a word in braces before a code span. `{math}` writes a formula; `{ref}`, `{eq}` and `{numref}` write references; `{cite}` and `{cite:p}` write [citations](/en/books/blyss/authoring/markdown-spice/#citations). Others, such as `{abbr}` and `{kbd}`, write [what Markdown has no signs for](/en/books/blyss/authoring/markdown-spice/#roles).

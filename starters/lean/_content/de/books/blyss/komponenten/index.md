@@ -321,6 +321,8 @@ Ein *Widget* ist ein Modul in Javascript, das seinen Platz auf einer Seite mit e
 
 Der Browser lädt das Modul, wenn das Widget in die Nähe des Fensters kommt. Lässt sich das Widget nicht anzeigen, nennt eine Meldung den Grund. Ohne Javascript steht ein Text an seiner Stelle. Die Meldung und der Text liegen in `_content/<Sprache>/components/componentAnywidget.md`. Wie andere Komponenten kann ein Widget nicht in einer Karte mit einer URL stehen.
 
+{cite}`manz2024anywidget` erklären in ihrem Artikel über anywidget die Idee hinter solchen Widgets. Der [Quellcode von anywidget liegt auf Github](https://github.com/manzt/anywidget).
+
 ### Ein Widget schreiben
 
 Das ist die ganze Datei `widgets/counter.mjs`:

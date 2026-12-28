@@ -321,6 +321,8 @@ A *widget* is a module of Javascript that fills its place on a page with somethi
 
 The browser loads the module when the widget comes near the window. If the widget cannot be shown, a message tells why. Without Javascript, a text takes its place. The message and the text are in `_content/<language>/components/componentAnywidget.md`. As with other components, a widget cannot stand in a card with a URL.
 
+{cite}`manz2024anywidget` explain the idea behind such widgets in their paper on anywidget. The [source of anywidget is on Github](https://github.com/manzt/anywidget).
+
 ### Write a widget
 
 This is the whole of `widgets/counter.mjs`:
