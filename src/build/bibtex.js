@@ -214,16 +214,25 @@ const alike = [["date", "year"], ["journal", "journaltitle"], ["number", "issue"
 
 // The sources of the entries of all files, in their order. An entry with a crossref takes the fields that it lacks from that
 // entry, whose title is that of the book, the proceedings or the periodical that holds it, and which can have a crossref
-// itself. It can stand in any file, as can a macro; if several entries have its key, the one in the same file counts, and
+// itself. It can stand in any file, as can a macro; if several have its key or name, the one in the same file counts, and
 // otherwise the last one. warn gets each entry whose crossref names none, and that key.
 export function sourcesOf(files, warn = () => {}) {
-  const macros = new Map(files.flatMap(file => [...file.macros]));
-  const expand = (text, within = []) => text.replace(/\0([^\0]*)\0/g, (_, word) => {
-    const name = word.toLowerCase();
-    return macros.has(name) && !within.includes(name) ? expand(macros.get(name), [...within, name]) : word;
+  // A macro that a file defines only below its use, or that another file defines. Its own text can name further macros, which
+  // count as in the file that defines it.
+  const shared = new Map();
+  const macrosOf = files.map(({ macros }) => {
+    const own = new Map();
+    for (const [name, text] of macros) own.set(name, { text, own });
+    for (const [name, macro] of own) shared.set(name, macro);
+    return own;
   });
-  const entries = files.flatMap(file => file.entries).map(entry =>
-    ({ ...entry, fields: Object.fromEntries(Object.entries(entry.fields).map(([name, text]) => [name, expand(text)])) }));
+  const expand = (text, own, within = []) => text.replace(/\0([^\0]*)\0/g, (_, word) => {
+    const name = word.toLowerCase();
+    const macro = [own.get(name), shared.get(name)].find(found => found && !within.includes(found));
+    return macro ? expand(macro.text, macro.own, [...within, macro]) : word;
+  });
+  const entries = files.flatMap((file, at) => file.entries.map(entry =>
+    ({ ...entry, fields: Object.fromEntries(Object.entries(entry.fields).map(([name, text]) => [name, expand(text, macrosOf[at])])) })));
   const nameIn = (file, key) => JSON.stringify([file, key]);
   const byKey = new Map(entries.flatMap(entry => [[entry.key, entry], [nameIn(entry.file, entry.key), entry]]));
   const wholeOf = ({ file, fields }) => {

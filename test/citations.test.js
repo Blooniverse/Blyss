@@ -194,6 +194,10 @@ describe("a .bib file", () => {
       ["c.bib", "@string{press={Own}} @misc{c, title={C}, publisher=press}"], ["d.bib", "@string{press={Press}}"]];
     const sources = sourcesOf(files.map(([file, text]) => entriesOf(text, file)));
     assert.deepEqual(sources.map(({ publisher }) => publisher[0].text), ["Press Bern", "Own"]);
+    // A macro below its use counts as well, also for a macro that another file uses.
+    const below = [["a.bib", "@misc{a, title={A}, publisher=press} @misc{b, title={B}, publisher=full} @string{press={Own}}"],
+      ["b.bib", "@string{full=press # { Ltd}} @string{press={Other}}"], ["c.bib", "@string{press={Last}} @string{loop=loop} @misc{c, title={C}, publisher=loop}"]];
+    assert.deepEqual(sourcesOf(below.map(([file, text]) => entriesOf(text, file))).map(({ publisher }) => publisher[0].text), ["Own", "Other Ltd", "loop"]);
   });
 
   test("can hold a DOI as a URL with encoded characters, which a citation names either way", () => {
