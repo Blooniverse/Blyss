@@ -112,7 +112,7 @@ In the starter, the footer (`footer.md`) ends every page. It is flat and not sti
 
 A region template shows its file with `{{content}}`, and can use the document placeholders other than `{{hero}}` and `{{overlay}}`. A template without `{{content}}` stops the build if a page shows its region.
 
-The starter's files open each part of a region with a `###` heading. It shows as a label, such as "Why Blyss" above the hero's grid of cards. The grids of a region have smaller type, and `centerExtra` in `alignHero` and `alignOverlay` keeps the texts of their cards left-aligned.
+The starter's files open each part of a region with a `###` heading, such as "Why Blyss" at the top of the hero. In the overlay, it shows as a label. In the hero and in the content after it, it has the colour gradient of the home page's own `###` heading, the other way round. The grids of a region have smaller type, and `centerExtra` in `alignHero` and `alignOverlay` keeps the texts of their cards left-aligned.
 
 The starter's `hero.html` ends with the *content after the hero*, a section below the hero. It shows the fragment `_content/<language>/heroAfter.md`: its title as the heading (`{{heroAfterTitle}}`) and its content below that (`{{heroAfterContent}}`). The content can hold directives and components as in the hero. In the starter, the section shows "Start now" with three cards that are links. It shows only with the hero, on the home pages. In a language without the file, `main.css` hides the section; without a title, it hides the heading. Once no language has the file, remove the section from `hero.html` too: the build stops at its placeholders. The section takes the padding and the alignment of the hero, but not its tint.
 

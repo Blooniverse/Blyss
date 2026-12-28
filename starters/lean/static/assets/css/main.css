@@ -6,6 +6,7 @@
   --color202black: hsla(202, 50%, 10%, .8);
   --color202border: hsla(202, 80%, 80%, 1);
   --color040border: hsla(40, 90%, 60%, 1);
+  --color040dark: hsla(40, 90%, 34%, 1);
   --h-textshadow: .01em .01em .01em hsla(202, 20%, 5%, .8);
   --tint: hsla(202, 30%, 30%, .2);
   --card: #fafafa;
@@ -665,7 +666,8 @@ body[data-kind="list"][data-align="centerLeft"] main > header { max-width: var(-
   box-shadow: 0 -12px 32px rgb(0 0 0 / .18);
 }
 .overlay-toggle[popovertargetaction="hide"] { position: sticky; top: 0; z-index: 1; display: block; margin: 0 0 .5rem auto; }
-/* The headings of the hero, of the content after it and of the overlay retain their label styling. */
+/* The headings of the overlay are labels. Those of the hero and of the content after it have the gradient of the heading
+   of the home pages the other way round, from a darker amber: 3 to 1 on the tint, enough for their large type. */
 :where(.hero-panel, .hero-after, #overlay) h3 {
   display: inline-block;
   color: white;
@@ -673,6 +675,17 @@ body[data-kind="list"][data-align="centerLeft"] main > header { max-width: var(-
   margin-bottom: 0.3em; 
 }
 :where(.hero-panel, .hero-after, #overlay) h3 { margin-top: 0; font-size: 1.17em; letter-spacing: inherit; line-height: inherit; text-wrap: inherit; }
+:where(.hero-panel, .hero-after) h3 {
+  color: transparent;
+  background: linear-gradient(15deg, var(--color040dark), var(--color202));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+/* Browsers print no backgrounds by default, which would leave the transparent text blank. */
+@media print {
+  body[data-kind="home"] article > h3 { color: var(--color202); -webkit-text-fill-color: currentcolor; background: none; }
+  :where(.hero-panel, .hero-after) h3 { color: var(--color202); background: none; }
+}
 /* Each component brings its own styles from components/ and keeps its distance below itself. The last element of the
    hero, of the content after it and of the overlay leaves the space below it to their padding. */
 .component { margin: 0 0 1rem; }
