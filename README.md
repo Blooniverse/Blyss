@@ -1,17 +1,21 @@
 # BLYSS SSG
-## SMALL SOURCE. BIG EXPRESSION.
+## Small source. Big expression.
 [![Last commit on main](https://img.shields.io/github/last-commit/Blooniverse/Blyss/main)](https://github.com/Blooniverse/Blyss/commits/main/)
 [![Build & test](https://github.com/Blooniverse/Blyss/actions/workflows/ci-dev-build-test.yml/badge.svg?branch=main&event=push)](https://github.com/Blooniverse/Blyss/actions/workflows/ci-dev-build-test.yml)
 [![Codeql](https://github.com/Blooniverse/Blyss/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/Blooniverse/Blyss/actions/workflows/github-code-scanning/codeql)
 [![npm](https://img.shields.io/npm/v/blyss-ssg)](https://www.npmjs.com/package/blyss-ssg)
 
-Blyss is the static site generator (SSG) for composable Markdown++ — lean, local-first & multilingual!
-It ships with a versatile and dependency-free Node.js server.
+**Write in Markdown. Add interactive components & widgets — without mixing code into content.**
+
+Blyss builds multilingual static sites from composable, MyST-oriented Markdown++. Most authors can stay entirely in Markdown. When you need custom behavior, embed a separate MD-component, an uncompiled or precompiled JS/MJS-widget or even a JSX-widget – all via `{anywidget}` directive; optional `esbuild` bundles it at build time. **Clear separation | No MDX.**
+
+Build and preview locally, then publish the static site.
+The Blyss SSG (static site generator) ships with a versatile and dependency-free Node.js server!
 
 ### Terms
 - *Markdown++*: A superset of CommonMark — strongly MyST oriented (MyST is for scientific and technical publishing)!
 - *Lean*: A few lines of Javascript only on a regular webpage! No ~~framework browser-overload & attack surface~~!
-- *Local-first*: You [can] build and preview your website on your local computer first!
+- *Local-first*: You [can] build and preview your website on your local computer first – in realtime!
 
 ### Outline
 **↪︎ Scientific data visualisation**
@@ -20,10 +24,6 @@ Rich texts, charts & diagrams, LaTeX maths, MyST directives, MyST roles, automat
 
 **↪︎ Creative story telling**
 <br>Multimedia player for visual and textual storytelling: text, graphics & videos all in one playlist.
-
-**↪︎ Local security**
-<br>
-Full local-first control for developers & authors.
 
 ![Blyss illustrative overview: local Markdown becomes charts, diagrams and mathematical notation.](starters/lean/static/assets/img/blyss-showcase-github.svg)
 
