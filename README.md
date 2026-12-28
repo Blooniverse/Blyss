@@ -5,16 +5,21 @@
 [![Codeql](https://github.com/Blooniverse/Blyss/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/Blooniverse/Blyss/actions/workflows/github-code-scanning/codeql)
 [![npm](https://img.shields.io/npm/v/blyss-ssg)](https://www.npmjs.com/package/blyss-ssg)
 
-Blyss is a lean, multilingual, local-first static site generator (SSG) for Markdown++.
+Blyss is the static site generator (SSG) for Markdown++ – lean, local-first & multilingual!
 It ships with a versatile and dependency-free Node.js server.
 
-**↪︎ Scientific:**
-- Rich texts, charts & diagrams, LaTeX maths, MyST directives, automatic references and more.
+### Terms
+- Markdown++: A superset of CommonMark – strongly MyST oriented (MyST is for scientific and technical publishing)!
+- Lean: A few lines of Javascript only on a regular webpage! No framework browser-overload & attack surface!
+- Local-first: You [can] build and preview your website on your local computer first!
 
-**↪︎ Creative:**
-- Multimedia player (video, audio, graphics, texts in one single playlist) for visual storytelling.
+**↪︎ Scientific data visualisation**
+- Rich texts, charts & diagrams, LaTeX maths, MyST directives, MyST roles, automatic references and more.
 
-**↪︎ Securely local:**
+**↪︎ Creative story telling**
+- Multimedia player for visual and textual storytelling: text, graphics & videos all in one playlist.
+
+**↪︎ Local security**
 - Full local-first control for developers & authors.
 
 ![Blyss illustrative overview: local Markdown becomes charts, diagrams and mathematical notation.](starters/lean/static/assets/img/blyss-showcase-github.svg)
