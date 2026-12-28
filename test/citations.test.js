@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { readBibtex } from "../src/build/bibtex.js";
-import { indexSources } from "../src/build/citations.js";
+import { entriesOf, readBibtex, sourcesOf } from "../src/build/bibtex.js";
+import { indexSources, sourceNamed } from "../src/build/citations.js";
 import { languagesOf } from "../src/build/languages.js";
 import { citeWith, readWith, renderDocument, renderMarkdown, withoutSources } from "../src/build/markdown.js";
 
@@ -178,6 +178,32 @@ describe("a .bib file", () => {
     assert.equal(indexSources(sources).byDoi.get("10.1/all").key, "all");
   });
 
+  test("gives a chapter what its book takes from a work in volumes, and its own address before any of theirs", () => {
+    const [chapter, book] = readBibtex("@inbook{a, title={A}, crossref={b}, eprinttype={arxiv}, eprint={2101.1}} @book{b, title={B}, crossref={c}, volume=2}\n" +
+      "@mvbook{c, title={C}, publisher={Press}, year=2001, howpublished={https://example.org/c}, crossref={a}}", "sources.bib");
+    assert.deepEqual([chapter.year, chapter.volume, chapter.publisher[0].text, chapter.book[0].text], ["2001", "2", "Press", "B"]);
+    assert.equal(chapter.url, "https://arxiv.org/abs/2101.1");
+    assert.equal(book.book[0].text, "C");
+    const [article, talk] = readBibtex("@article{a, title={A}, crossref={p}} @inbook{t, title={T}, crossref={h}, doi={10.1/t}}\n" +
+      "@periodical{p, journaltitle={Journal}, year=2001} @book{h, title={H}, howpublished={Printed}, doi={10.1/h}}", "sources.bib");
+    assert.deepEqual([article.journal[0].text, talk.publisher[0].text, talk.doi], ["Journal", "Printed", "10.1/t"]);
+  });
+
+  test("can use a macro of another file, whichever comes first, but its own before that", () => {
+    const files = [["a.bib", "@misc{a, title={A}, publisher=press # { } # city}"], ["b.bib", "@string{press={Press}} @string{city={Bern}}"],
+      ["c.bib", "@string{press={Own}} @misc{c, title={C}, publisher=press}"], ["d.bib", "@string{press={Press}}"]];
+    const sources = sourcesOf(files.map(([file, text]) => entriesOf(text, file)));
+    assert.deepEqual(sources.map(({ publisher }) => publisher[0].text), ["Press Bern", "Own"]);
+  });
+
+  test("can hold a DOI as a URL with encoded characters, which a citation names either way", () => {
+    const encoded = `https://doi.org/${encodeURIComponent(sici)}`;
+    for (const written of [`doi={${sici}}`, `url={${encoded}}`, `doi={${encoded.replaceAll("%", "\\%")}}`]) {
+      const sources = indexSources(readBibtex(`@misc{x, title={X}, ${written}}`, "sources.bib"));
+      for (const key of [sici, encoded]) assert.equal(sourceNamed(key, sources)?.doi, sici, `${written} ${key}`);
+    }
+  });
+
   test("stops the build with the line of an entry that is broken", () => {
     for (const [broken, problem] of [
       ["@misc{a, title={x}", 'does not end: it lacks a "}".'], ["@misc{a, title={x", 'does not end: it lacks a "}".'],
@@ -230,6 +256,11 @@ describe("the build of a website with .bib files", () => {
     assert.equal(ok, true);
     assert.deepEqual(warnings.filter(({ message }) => message.includes("x-one")), [{ file: join("_content", "one.bib"),
       message: `Its entry "x-one" on line 1 replaces another one with that key on line 4 of ${file}: give each source a key of its own.` }]);
+    await writeFile(join(site, file), `${source}@inbook{x-lost, title={Lost}, crossref={x-none}}\n`);
+    assert.deepEqual(JSON.parse(run("check", "--json").stdout).warnings.filter(({ message }) => message.includes("x-lost")), [{ file,
+      message: 'Its entry "x-lost" on line 4 has the crossref "x-none", which no .bib file has: add that entry or correct the key.' }]);
+    await writeFile(join(site, file), source.replace("title={Talks}", "title={Talks $\\nope$}"));
+    assert.deepEqual(JSON.parse(run("check", "--json").stdout).errors.map(error => error.file), [file]);
     await writeFile(join(site, file), `${source}@misc{x-one, title}\n`);
     const { errors } = JSON.parse(run("check", "--json").stdout);
     assert.deepEqual(errors.map(error => [error.file, error.line]), [[file, 4]]);

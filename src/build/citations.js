@@ -37,7 +37,17 @@ export function indexSources(sources) {
 
 // The source that a citation names by its key or, as in MyST, by its DOI, also as a URL.
 export const doiPrefix = /^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:)/i;
-export const sourceNamed = (key, { byKey, byDoi }) => byKey.get(key) ?? byDoi.get(key.replace(doiPrefix, "").toLowerCase());
+// A DOI without the address before it. In a URL, some of its characters can be encoded, such as %3C for <.
+export function doiOf(written) {
+  const doi = written.replace(doiPrefix, "");
+  if (!/^https?:/i.test(written)) return doi;
+  try {
+    return decodeURIComponent(doi);
+  } catch {
+    return doi;
+  }
+}
+export const sourceNamed = (key, { byKey, byDoi }) => byKey.get(key) ?? byDoi.get(doiOf(key).toLowerCase());
 
 const isEmpty = ({ names }) => !names.length;
 

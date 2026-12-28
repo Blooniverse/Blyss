@@ -104,9 +104,10 @@ async function readSources(projectDir, contentDirectory) {
   const files = (await findFiles(contentDirectory, ".bib")).sort();
   const read = await eachChecked(files, path => relative(projectDir, path), async path =>
     entriesOf(await readFile(path, "utf8"), relative(projectDir, path)));
-  const sources = sourcesOf(read.flat());
-  const known = new Map();
   const warnings = [];
+  const sources = sourcesOf(read, ({ key, file, line }, crossref) => warnings.push({ file,
+    message: `Its entry "${key}" on line ${line} has the crossref "${crossref}", which no .bib file has: add that entry or correct the key.` }));
+  const known = new Map();
   const contentOf = source => JSON.stringify(source, (name, value) => (["file", "line", "sharesDoi"].includes(name) ? undefined : value));
   for (const source of sources) {
     const other = known.get(source.key);
