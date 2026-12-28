@@ -59,7 +59,7 @@ Until ten, every day.
 ## How to
 
 1. Write the hero in `_content/<language>/hero.md`: text, cards and components, in the order it should show them.
-2. Add a component in a block; the starter's file holds all of them, hidden in comments, ready to show.
+2. Add a component in a block; the starter's `overlay.md` holds all of them, ready to copy.
 3. Move a component above or below the cards by moving its block.
 4. Leave the file empty or delete it, and the home page of that language has no hero at all.
 5. Write `_content/<language>/heroAfter.md` to show more below the hero, as "Start now" does. The title of the file becomes the heading, and its text follows.

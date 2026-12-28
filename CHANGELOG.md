@@ -253,6 +253,8 @@
   Markdown components of Blyss. Widgets and Mermaid diagrams are written
   with the directives of Myst, `{anywidget}` and `{mermaid}`, and the
   starter's examples of widgets and the Demo Book follow.
+- **Starter hero**: `hero.md` no longer holds the components of the starter
+  in comments; `overlay.md` still has them all, ready to copy.
 - **The Myst Compass**: the starter's book on Myst has a new chapter,
   "Acknowledgements and references". It thanks the projects that Blyss builds
   on and shows how to cite them, with the DOI of `mystmd`.

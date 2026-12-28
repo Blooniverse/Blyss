@@ -58,7 +58,7 @@ Die Komponenten des Starters halten ihre sprachabhängigen Standardtexte in `_co
 - Der Text einer Komponente eines Bereichs steht in ihrem Block: `title` unter den Einstellungen und der Text unter dem zweiten `---`. Ein Block ohne beides zeigt Titel und Text aus `components/<name>.md`, wie jede andere Verwendung der Komponente.
 - Die Komponenten erscheinen an ihrer Stelle in der Datei, zwischen deren Text und Karten.
 - Ein Name in Klammern stoppt hier den Build, wenn er weder eine Komponente noch eine Direktive nennt. Das gilt etwa für einen falsch geschriebenen Namen. Anderswo bleibt der Block eines solchen Namens Code oder Text.
-- Eine Zeile `<!--` über einer Komponente und eine Zeile `-->` darunter blenden sie aus, was immer sie enthält. Ein solcher Kommentar endet nur an einer Zeile, die auf `-->` endet. Die Pfeile innerhalb der Zeilen eines Diagramms beenden ihn nicht. Ein Kommentar ohne eine solche Zeile stoppt den Build. Die Dateien des Starters enthalten so jede seiner Komponenten mit ihren Einstellungen. Der Slider und die Blume haben dort auch einen eigenen Text.
+- Eine Zeile `<!--` über einer Komponente und eine Zeile `-->` darunter blenden sie aus, was immer sie enthält. Ein solcher Kommentar endet nur an einer Zeile, die auf `-->` endet. Die Pfeile innerhalb der Zeilen eines Diagramms beenden ihn nicht. Ein Kommentar ohne eine solche Zeile stoppt den Build. Die `overlay.md` des Starters enthält jede seiner Komponenten mit ihren Einstellungen, die meisten davon so ausgeblendet. Der Slider und die Blume haben dort auch einen eigenen Text.
 - Jede Sprache hat eigene Dateien; ein Bereich kann sich also zwischen den Sprachen unterscheiden.
 
 Zum Beispiel ein Slider am Ende des deutschen Overlays, mit eigenem Titel und Text:

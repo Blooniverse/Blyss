@@ -58,7 +58,7 @@ The starter's components keep their localised default texts in `_content/<langua
 - The text of a region's component stands in its block: `title` among the settings, the text itself below the second `---`. A block without them shows the title and the text of `components/<name>.md`, like every other occurrence of the component.
 - The components appear where the file has them, among its text and its cards.
 - A name in braces that is neither a component nor a directive stops the build here, eg a misspelt one. Elsewhere, its block stays code or text.
-- A line `<!--` above a component and a line `-->` below it hide it, whatever it holds. Such a comment ends only at a line that ends in `-->`. The arrows within the lines of a diagram do not end it. A comment without such a line stops the build. The starter's files hold each of its components in this way, with its settings. The slider and the flower also have a text of their own there.
+- A line `<!--` above a component and a line `-->` below it hide it, whatever it holds. Such a comment ends only at a line that ends in `-->`. The arrows within the lines of a diagram do not end it. A comment without such a line stops the build. The starter's `overlay.md` holds each of its components with its settings, most of them hidden in this way. The slider and the flower also have a text of their own there.
 - Each language has its own files, so a region can differ between languages.
 
 This example puts a slider at the end of the English overlay, with its own title and text:
