@@ -28,15 +28,15 @@ const inlineMath = new RegExp(`^(?:${displayed}|${withinText}|${role})`);
 const anyMath = new RegExp(`${displayed}|${withinText}`, "g");
 
 // The MathML that Temml writes for a formula, which is checked only where it is shown.
-function writeMathMl({ raw, latex, display, file, isOfSource }) {
+function writeMathMl({ raw, latex, display, file, line, isOfSource }) {
   try {
     return temml.renderToString(latex, { displayMode: display, throwOnError: true });
   } catch (error) {
     const [written, reason] = [raw, error.message].map(text => text.trim().replace(/\s+/g, " "));
-    const invalid = new BlyssError(`Cannot build ${file}: its formula ${written} is not valid LaTeX.\n${reason}` +
+    const invalid = new BlyssError(`Cannot build ${file}: its formula ${written}${isOfSource ? ` on line ${line}` : ""} is not valid LaTeX.\n${reason}` +
       (written.startsWith("$") ? "\nWrite \\$ for a dollar sign that starts no formula." : ""), { cause: error });
     // A formula of a source stands in its .bib file, not in the text that cites it.
-    throw isOfSource ? Object.assign(invalid, { file }) : invalid;
+    throw isOfSource ? Object.assign(invalid, { file, line }) : invalid;
   }
 }
 
