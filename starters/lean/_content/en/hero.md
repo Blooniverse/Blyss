@@ -14,33 +14,55 @@ A block, a directive too, shows the component that its first line names:
 
 ### Why Blyss
 
+```{anywidget} /widgets/solar-system.mjs
+:css: /widgets/solar-system.css
+
+{
+  "locale": "en-GB",
+  "speed": 10,
+  "moments": [
+    { "text": "1982: all planets on one side of the Sun", "date": "1982-03-10" },
+    { "text": "2012: Venus passes in front of the Sun", "date": "2012-06-06T01:30Z", "zoom": 3 },
+    { "text": "2020: Jupiter and Saturn meet in the sky", "date": "2020-12-21", "true": true, "zoom": 1.5 }
+  ]
+}
+```
+
 ::::{grid} 1 1 2 3
 
 :::{card} Markdown++
+Ready for AI and for knowledge management systems.
+
 - **Data visualisation**: Extensive charting — via [Flowchart.js](https://flowchart.js.org/), [Mermaid](https://mermaid.js.org/), even [Vega-Lite](https://vega.github.io/vega-lite/).
-- **Multimedia player**: Video, audio, graphics & texts in 1 playlist. Local & remote files, HLS & DASH streams, Youtube & Vimeo. On page or in an overlay.
 - **Formulae**: LaTeX in Markdown to MathML in HTML — via [Temml.org](https://temml.org/).
 - **Code highlighting**: Supports nearly 200 languages — via [Highlight.js](https://highlightjs.org/).
-- **Callouts & figures**: Admonitions, images and figures as [Myst](https://mystmd.org/) directives; Github alerts too.
+- **Callouts, figures**: Admonitions, images, figures (as [Myst](https://mystmd.org/guide) directives), plus Github alerts.
+- **Grid & cards**: Layout grids and cards – as [Myst](https://mystmd.org/guide) directives.
+- **Inline text roles**: `{abbr}`, `{kbd}`, `{sub}`, `{sup}`, `{del}`, `{strike}`, `{u}` & `{sc}` – as in [Myst](https://mystmd.org/guide).
+- **Citations**: `` {cite}`key` `` – as in [Myst](https://mystmd.org/guide), with the sources from `.bib` files listed below the text.
+- **Labels, numbers & references**: Numbered figures & formulae, plus refs that fill in their own text.
 - **Task lists**: `- [x]` and `- [ ]` as checkboxes.
-- **Labels, numbers & references**: Numbered figures and formulae, and references that fill in their own text.
 - **Footnotes**: `[^footnote]`
-- **Citations**: `` {cite}`key` ``, with the sources from `.bib` files listed below the text.
-- **Compatibility**: [Marktext.me](https://marktext.me), [Obsidian.md](https://obsidian.md), etc.
+- **Front matter**: Title, description, date, tags – with the fields named as in [Myst](https://mystmd.org/guide).
+- **Tables**: Cells between vertical bars – as in Github Flavored Markdown.
+- **Timelines**: Lists along a line, such as the steps of a project.
+- **Copy Markdown**: One button copies the Markdown of a doc – for notes, emails or AI assistants.
 :::
 
-:::{card} Authoring
+:::{card} Authoring, components & widgets
 - **3 content types**: doc, page, post.
-    - Any number of books, each with its own navigation.
     - `draft: true` in Frontmatter.
-    - In-browser content editing via: [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/).
+- **Books**: Any number of books in `_content/<language>/books/`, each with its own navigation.
 - **AI co-authoring**: Human and agent turns as attributed, dated `{contribution}` blocks.
-- **Composable**: Markdown components and their fragments can be used anywhere.
-- **Themeable**: Blyss comes with a lean starter.
-- **Configurable**: Via blyss.config.js and component Markdown.
+    - `AGENTS.md` and `_authoring/` in the starter.
+- **Themeable**: Own templates, styles and components; a lean starter included — see [your own theme](/en/books/blyss/templates/#your-own-theme).
 - **Multilingual**: EN/DE are defaults — they can be extended.
-- **AIO & SEO**: Semantic RDF (Resource Description Framework) graph as JSON-LD, plus a classic sitemap.xml.
+- **AIO & SEO**: Semantic RDF graph as JSON-LD, plus a classic sitemap.xml.
 - **RSS feeds**: RSS XML feeds of the posts of each language and of the docs of each book.
+- [ In-browser content editing via: [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/). ]
+- **Components**: Native Markdown components as plug-ins – engine-decoupled & transferable between websites.
+    - **Multimedia player**: Video, audio, graphics & texts in 1 playlist — local & remote files, streams, Youtube.
+- **Widgets**: Interactive Javascript modules, as in [Myst](https://mystmd.org/guide/widgets) and Jupyter Book 2 — via [anywidget](https://anywidget.dev/); optionally in JSX & Typescript, with React, Preact and other npm packages.
 :::
 
 :::{card} Local control & cybersecurity
@@ -49,6 +71,10 @@ A block, a directive too, shows the component that its first line names:
 > - **Cybersecurity**:
 >     - 0 (ZERO) dependencies in the Node.js server!
 >     - 3 (THREE) dependencies in the build engine: `highlight.js`, `marked`, `temml` (nor any further dependencies)!
+>     - Optional and experimental: `myst-parser` (with dependencies of its own) reads the Markdown in place of `marked` – see [Reading with myst-parser](/en/books/blyss/markdown-and-more/#reading-with-myst-parser).
+>     - Optional: `esbuild` builds widgets from JSX, Typescript & npm packages, only if installed – see [Widgets with packages and React](/en/books/blyss/components/widgets-with-packages/).
+> - **Private & portable**: No tracking, no cookies; plain static files for any web server.
+- **Configurable**: Via blyss.config.js and component Markdown.
 - **Library API**: `import { build, check, createContent } from "blyss-ssg"`.
 - **Server**: Live preview & checks:
     - Rebuild and reload on changes – automatically.
@@ -56,43 +82,6 @@ A block, a directive too, shows the component that its first line names:
 :::
 
 ::::
-
-```{componentMediaPlayer}
----
-title: Blyss in under a minute
-width: 39em
-aspectRatio: 16/9
-controls: simple
-showPlaylist: false
-repeat: all
-shuffle: false
-imageDuration: 6s
-textDuration: 8s
-textStyle: statement
----
-
-- **Markdown in. Website out.**
-
-  Blyss builds fast, bilingual static websites from plain Markdown – charts, formulae and media included, with only 3 dependencies.
-
-- [From Markdown to website](/assets/media/blyss/markdown-to-website.mp4) ![A web page with a heading, a bar chart, a formula and three cards, on the Blyss gradient](/assets/img/blyss/markdown-to-website.svg) Plain Markdown sweeps through the Blyss gradient and becomes a page
-
-- ![Markdown++: one page with a flowchart, a line chart, a formula, code, a callout and a video](/assets/img/blyss/markdown-plus.svg) All in plain Markdown
-
-- **Bilingual from the first page.**
-
-  **Found by search engines and AI:** a semantic graph in every page.
-
-  **Written with agents:** every turn attributed, every check as JSON.
-
-- [Write, preview, publish](/assets/media/blyss/write-preview-publish.mp4) ![An editor and a browser side by side, a globe above them and a check mark below](/assets/img/blyss/write-preview-publish.svg) What you type shows at once, in English and German; once checked, it goes online
-
-- ![Local control: Markdown files and a Git branch on a laptop, a shield with 0 and a package with 3](/assets/img/blyss/local-control.svg) 0 dependencies in the server, 3 in the build engine
-
-- **Small source. Big expression.**
-
-  Your next website starts with one command: `npx blyss-ssg init my-site`
-```
 
 <!--
 ```{componentSlider}
