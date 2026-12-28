@@ -1,5 +1,5 @@
 # BLYSS SSG
-## Small source. Big expression.
+## ↪︎ Small source. Big expression.
 [![Last commit on main](https://img.shields.io/github/last-commit/Blooniverse/Blyss/main)](https://github.com/Blooniverse/Blyss/commits/main/)
 [![Build & test](https://github.com/Blooniverse/Blyss/actions/workflows/ci-dev-build-test.yml/badge.svg?branch=main&event=push)](https://github.com/Blooniverse/Blyss/actions/workflows/ci-dev-build-test.yml)
 [![Codeql](https://github.com/Blooniverse/Blyss/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/Blooniverse/Blyss/actions/workflows/github-code-scanning/codeql)
@@ -7,9 +7,9 @@
 
 **Write in Markdown. Add interactive components & widgets — without mixing code into content.**
 
-Blyss builds multilingual static sites from composable, MyST-oriented Markdown++. Most authors can stay entirely in Markdown. When you need custom behavior, embed a separate MD-component, an uncompiled or precompiled JS/MJS-widget or even a JSX-widget – all via `{anywidget}` directive; optional `esbuild` bundles it at build time. **Clear separation | No MDX.**
+Blyss builds multilingual static sites from composable, MyST-oriented Markdown++. Most authors can stay entirely in Markdown. When you need custom behavior, embed JS/MJS-widgets or even JSX-widgets – all via `{anywidget}` directive; optional `esbuild` bundles JSX at build time. On top, Blyss provides native MD-components! **Clear separation | No MDX.**
 
-Build and preview locally, then publish the static site.
+Build and preview locally, then publish the static site:
 The Blyss SSG (static site generator) ships with a versatile and dependency-free Node.js server!
 
 ### Terms
@@ -18,7 +18,7 @@ The Blyss SSG (static site generator) ships with a versatile and dependency-free
 - *Local-first*: You [can] build and preview your website on your local computer first – in realtime!
 
 ### Outline
-**↪︎ Scientific data visualisation**
+**↪︎ Scientific writing & data visualisation**
 <br>
 Rich texts, charts & diagrams, LaTeX maths, MyST directives, MyST roles, automatic references and more.
 
