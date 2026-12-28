@@ -14,6 +14,30 @@ Ein Block, ebenfalls eine Direktive, zeigt die Komponente, die seine erste Zeile
 
 ### Warum Blyss
 
+```{anywidget} /widgets/solar-system.mjs
+:css: /widgets/solar-system.css
+
+{
+  "locale": "de",
+  "speed": 10,
+  "moments": [
+    { "text": "1982: alle Planeten auf einer Seite der Sonne", "date": "1982-03-10" },
+    { "text": "2012: Venus zieht vor der Sonne vorbei", "date": "2012-06-06T01:30Z", "zoom": 3 },
+    { "text": "2020: Jupiter und Saturn treffen sich am Himmel", "date": "2020-12-21", "true": true, "zoom": 1.5 }
+  ],
+  "names": {
+    "all": "Alle Planeten", "mercury": "Merkur", "venus": "Venus", "earth": "Erde", "mars": "Mars",
+    "jupiter": "Jupiter", "saturn": "Saturn", "uranus": "Uranus", "neptune": "Neptun"
+  },
+  "labels": {
+    "stage": "Sonnensystem. Die Pfeiltasten drehen es, Plus und Minus zoomen. Die Tabelle darunter nennt die Positionen.",
+    "play": "Zeit laufen lassen", "pause": "Zeit anhalten", "speed": "Tempo", "date": "Datum", "today": "Heute", "true": "Wahre Abstände", "closer": "Näher", "farther": "Weiter weg",
+    "tilt": "Neigung", "full": "Vollbild", "table": "Positionen als Tabelle", "planet": "Planet", "angle": "Winkel um die Sonne",
+    "sun": "Von der Sonne", "earth": "Von der Erde", "light": "Licht braucht", "orbit": "Ein Umlauf"
+  }
+}
+```
+
 ::::{grid} 1 1 2 3
 
 :::{card} Markdown++
@@ -68,43 +92,6 @@ Bereit für KI und für Wissensmanagement-Systeme.
 :::
 
 ::::
-
-```{componentMediaPlayer}
----
-title: Blyss in unter einer Minute
-width: 39em
-aspectRatio: 16/9
-controls: simple
-showPlaylist: false
-repeat: all
-shuffle: false
-imageDuration: 6s
-textDuration: 8s
-textStyle: statement
----
-
-- **Markdown rein. Website raus.**
-
-  Blyss macht aus schlichtem Markdown schnelle, zweisprachige statische Websites – Diagramme, Formeln und Medien inklusive, mit nur 3 Abhängigkeiten.
-
-- [Von Markdown zur Website](/assets/media/blyss/markdown-to-website.mp4) ![Eine Webseite mit Überschrift, Balkendiagramm, Formel und drei Karten auf dem Blyss-Verlauf](/assets/img/blyss/markdown-to-website.svg) Schlichtes Markdown fegt durch den Blyss-Verlauf und wird zur Seite
-
-- ![Markdown++: eine Seite mit Ablaufdiagramm, Liniendiagramm, Formel, Code, Hinweisbox und Video](/assets/img/blyss/markdown-plus.svg) Alles in schlichtem Markdown
-
-- **Zweisprachig ab der ersten Seite.**
-
-  **Gefunden von Suchmaschinen und KI:** ein semantischer Graph in jeder Seite.
-
-  **Mit Agenten verfasst:** jeder Wechsel zugeschrieben, jede Prüfung als JSON.
-
-- [Schreiben, ansehen, veröffentlichen](/assets/media/blyss/write-preview-publish.mp4) ![Ein Editor und ein Browser nebeneinander, darüber ein Globus und darunter ein Häkchen](/assets/img/blyss/write-preview-publish.svg) Was Sie tippen, erscheint sofort, auf Englisch und Deutsch; geprüft geht es online
-
-- ![Lokale Kontrolle: Markdown-Dateien und ein Git-Zweig auf einem Laptop, ein Schild mit 0 und ein Paket mit 3](/assets/img/blyss/local-control.svg) 0 Abhängigkeiten im Server, 3 in der Build-Engine
-
-- **Small source. Big expression.**
-
-  Ihre nächste Website beginnt mit einem Befehl: `npx blyss-ssg init meine-website`
-```
 
 <!--
 ```{componentSlider}

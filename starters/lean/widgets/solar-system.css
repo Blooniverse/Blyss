@@ -1,5 +1,5 @@
 /* The styles of the widget in solar-system.mjs, which reach nothing else on the page. */
-.system { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6em; padding-bottom: .8em; border-radius: .5em; overflow: hidden; color: #dfe8ff; background: #03050d; font-size: max(.65em, 13px); line-height: 1.3; }
+.system { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6em; padding-bottom: .8em; border-radius: .5em; overflow: hidden; color: #dfe8ff; background: #03050d; font-size: max(.65em, 13px); line-height: 1.3; text-align: start; }
 .system:fullscreen { grid-template-rows: minmax(14em, 1fr); grid-auto-rows: max-content; overflow: hidden auto; border-radius: 0; font-size: max(.6rem, 14px); }
 .stage { position: relative; aspect-ratio: 16 / 10; min-height: 19em; max-height: 62vh; width: 100%; max-width: 100%; }
 .system:fullscreen .stage { aspect-ratio: auto; min-height: 0; max-height: none; }

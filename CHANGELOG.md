@@ -195,19 +195,23 @@
   spaced thematic breaks.
 - **Content after the hero**: the starter's `templates/hero.html` shows
   `_content/<language>/heroAfter.md` below the hero: its title as a heading,
-  then three cards that link to the installation, Github and npm; a
-  language without the file shows nothing there. To add content after the
-  hero to a website, copy the `<section>` of `hero.html` and the rules that
-  name `.hero-after` in `main.css`, then write `heroAfter.md`, whose `title`
-  becomes the heading.
-- **Blyss in under a minute**: the starter's hero shows a media player
-  below the cards "Why Blyss", and every overlay opens with the same
-  player, each with simple controls and its playlist behind its button:
+  then three cards that link to the installation, Github and npm, and a
+  media player; a language without the file shows nothing there. To add
+  content after the hero to a website, copy the `<section>` of `hero.html`
+  and the rules that name `.hero-after` in `main.css`, then write
+  `heroAfter.md`, whose `title` becomes the heading.
+- **Blyss in under a minute**: the starter's `heroAfter.md` shows a media
+  player below its cards, and every overlay opens with the same player,
+  each with simple controls and its playlist behind its button:
   three texts as statements, two short videos and two images, in
   `static/assets/media/blyss/` and `static/assets/img/blyss/`.
   In a website, replace the blocks `{componentMediaPlayer}` in
-  `hero.md` and `overlay.md` with your own, or remove them and these
+  `heroAfter.md` and `overlay.md` with your own, or remove them and these
   files. `scripts/hero-media/` in the repository renders the files anew.
+- **Solar system in the hero**: below its heading "Why Blyss", the starter's
+  hero opens with the widget of the solar system from the Demo Book, above
+  the cards. In a website, replace the block `{anywidget}` in `hero.md`
+  with your own, or remove it.
 - **Cards "Why Blyss"**: the three cards in the starter's `hero.md` list the
   current features, as `README.md` does, with a few more from the books, and
   are about equally long.

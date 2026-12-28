@@ -133,10 +133,10 @@ async function starterText(language, ...file) {
 }
 
 // The cards that a region of the starter, the hero or the overlay, shows outside its comments: the title of the
-// ### heading above their {grid} and the titles of its {card}s.
+// nearest heading above their {grid}, a ### one, and the titles of its {card}s. Other blocks can stand between the two.
 async function starterCards(language, region) {
   const source = (await readFile(join(starter, "_content", language, `${region}.md`), "utf8")).replace(/^<!--\n[\s\S]*?\n-->$/gm, "");
-  const [grid] = source.match(/^### .+\n+(:{4,})\{grid\}[^\n]*\n[\s\S]*?\n\1$/m) ?? [];
+  const [grid] = source.match(/^### .+\n(?:(?!#{1,6} ).*\n)*?(:{4,})\{grid\}[^\n]*\n[\s\S]*?\n\1$/m) ?? [];
   assert.ok(grid, `the cards of ${language}/${region}.md`);
   return { title: escapeHtml(grid.match(/^### (.+)$/m)[1]), cards: [...grid.matchAll(/^:{3}\{card\} (.+)$/gm)].map(match => escapeHtml(match[1])) };
 }
@@ -710,8 +710,8 @@ describe("a generated starter", () => {
   test("shows every component of the starter in its hero and in its overlay, once the comments around their blocks are gone", async () => {
     // The components that a region shows, in their order: the blocks that name them, outside comments.
     const shownIn = async (site, language, region) => [...(await readFile(join(site, "_content", language, `${region}.md`), "utf8"))
-      .replace(/<!--[\s\S]*?-->/g, "").matchAll(/^```\{(component\w+)\}$/gm)]
-      .map(match => match[1].replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`));
+      .replace(/<!--[\s\S]*?-->/g, "").matchAll(/^```\{(component\w+|anywidget)\}.*$/gm)]
+      .map(match => match[1].replace(/^anywidget$/, "componentAnywidget").replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`));
     const { default: { components: settings } } = await import(pathToFileURL(join(full, "blyss.config.js")).href);
     for (const [path, region] of [["en/index.html", "hero"], ["de/index.html", "hero"], ["en/pages/about/index.html", "overlay"],
       ["de/pages/about/index.html", "overlay"]]) {
