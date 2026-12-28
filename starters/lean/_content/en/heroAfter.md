@@ -10,22 +10,6 @@ Replace these texts with your own, or delete the file. Once no language has it, 
 it from templates/hero.html, whose placeholders would otherwise stop the build.
 -->
 
-::::{grid} 1 1 3
-
-:::{card} Get started
-:link: /en/books/blyss/installation/
-One command creates your website from this starter: `npx blyss-ssg init my-site`
-:::
-
-:::{card} Github
-:link: https://github.com/Blooniverse/Blyss
-The code, the issues and the releases of Blyss – open to everyone.
-:::
-
-:::{card} npm
-:link: https://www.npmjs.com/package/blyss-ssg
-The package `blyss-ssg`, with its versions and its three dependencies.
-:::
 
 ::::
 
@@ -65,3 +49,21 @@ textStyle: statement
 
   Your next website starts with one command: `npx blyss-ssg init my-site`
 ```
+
+
+::::{grid} 1 1 3
+
+:::{card} Get started
+:link: /en/books/blyss/installation/
+One command creates your website from this starter: `npx blyss-ssg init my-site`
+:::
+
+:::{card} Github
+:link: https://github.com/Blooniverse/Blyss
+The code, the issues and the releases of Blyss – open to everyone.
+:::
+
+:::{card} npm
+:link: https://www.npmjs.com/package/blyss-ssg
+The package `blyss-ssg`, with its versions and its three dependencies.
+:::
