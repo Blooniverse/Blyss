@@ -239,10 +239,10 @@ describe("a site with widgets", () => {
     try {
       const data = { html: "<a href='/about/'>About</a>" };
       await write(`\`\`\`{anywidget} /widgets/own.mjs\n${JSON.stringify(data)}\n\`\`\`\n`);
-      for (const name of ["hero", "overlay"]) await writeFile(join(site, "_content", "en", `${name}.md`), "Text.\n");
-      // The docs and posts of the starter that show its widgets, which stay in widgets/.
+      // The regions, docs and posts of the starter that show its widgets, which stay in widgets/.
       for (const doc of await readdir(join(site, "_content"), { recursive: true })) {
         const path = join(site, "_content", doc);
+        if (/^[^\\/]+[\\/](?:hero|overlay)\.md$/.test(doc)) await writeFile(path, "Text.\n");
         if (/[\\/](?:demo|posts)[\\/].*\.md$/.test(doc) && (await readFile(path, "utf8")).includes("```{anywidget} /widgets/")) await rm(path);
       }
       const result = run(["build"]);
