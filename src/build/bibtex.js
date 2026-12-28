@@ -4,9 +4,17 @@ import { doiOf, doiPrefix } from "./citations.js";
 // Reads the sources that a website cites from its .bib files: BibTeX, as reference managers export it, and the fields of
 // BibLaTeX that name the same things, such as journaltitle for journal. Only a build reads them; citations.js shows them.
 
+// A dollar sign that can start a formula carries its line and its file behind it, between two \x01 characters: a formula can
+// come from a macro or from another entry. The file is encoded, as its name can hold a dollar sign or a backslash. plain takes
+// these places out of a text.
+const place = /\x01(\d+) ([^\x01]*)\x01/;
+const places = new RegExp(place, "g");
+const plain = text => text.replace(places, "");
+
 // The macros and the entries of a file, each entry with its type, its key, its file, its line and its fields as they are
-// written, in LaTeX. As in BibTeX, anything outside an entry is a comment, and so is an entry whose line starts with %. A
-// macro of @string stands for its text. A word that is none stands between two NUL characters: another file may define it.
+// written, in LaTeX, with the places of their dollar signs. As in BibTeX, anything outside an entry is a comment, and so is
+// an entry whose line starts with %. A macro of @string stands for its text. A word that is none stands between two NUL
+// characters: another file may define it.
 export function entriesOf(text, file) {
   const source = text.replace(/^\uFEFF/, "").replaceAll("\r\n", "\n");
   const macros = new Map();
@@ -42,13 +50,18 @@ export function entriesOf(text, file) {
     }
     return fail(start, `does not end: it lacks a ${end === '"' ? "quotation mark or a brace" : `"${end}"`}.`);
   };
+  const encoded = encodeURIComponent(file);
+  const placed = (end, start) => {
+    const from = at;
+    return until(end, start).replace(/(?<!\\)\$/g, (sign, index) => `${sign}\x01${lineAt(from + index)} ${encoded}\x01`);
+  };
   // A value is made of texts in braces or quotes, numbers and macros, joined by #.
   const value = start => {
     let text = "";
     do {
       take(/\s*/);
-      if (take(/\{/)) text += until("}", start);
-      else if (take(/"/)) text += until('"', start);
+      if (take(/\{/)) text += placed("}", start);
+      else if (take(/"/)) text += placed('"', start);
       else {
         const [word] = take(/[^\s,{}()"#=]+/) ?? fail(start, "has a field without a value.");
         text += macros.get(word.toLowerCase()) ?? `\0${word}\0`;
@@ -74,6 +87,7 @@ export function entriesOf(text, file) {
       continue;
     }
     const key = type === "string" ? undefined : take(/\s*([^\s,{}]*)\s*(?=[,})])/)?.[1] || fail(start, "has no key, such as smith2024 in @article{smith2024, …}.");
+    const line = lineAt(start);
     const fields = {};
     while (take(/(?:[\s,]|%.*)*/) && !take(close === "}" ? /\}/ : /\)/)) {
       if (at >= source.length) fail(start, `does not end: it lacks a "${close}".`);
@@ -82,7 +96,7 @@ export function entriesOf(text, file) {
       if (type === "string") macros.set(field.toLowerCase(), text);
       else fields[field.toLowerCase()] ??= text;
     }
-    if (type !== "string") entries.push({ type, key, file, line: lineAt(start), fields });
+    if (type !== "string") entries.push({ type, key, file, line, fields });
   }
   return { macros, entries };
 }
@@ -111,12 +125,19 @@ const readable = text => text.replaceAll("&amp;", "&").replace(/\\vphantom\{\\[{
 }).replace(/[ \t\r\n]+/g, " ").normalize();
 
 // A text of LaTeX as tokens of a text: its words, and the formulas between dollar signs.
-function tokensOf(written, fileOf) {
-  const parts = written.trim().split(/(?<!\\)\$((?:\\[\s\S]|[^\\$])+)\$/);
-  return parts.flatMap((part, at) => (at % 2 ? [{ type: "inlineMath", raw: `$${part}$`, latex: part, display: false, file: fileOf(`$${part}$`), isOfSource: true }]
-    : part ? [{ type: "text", raw: readable(part), text: readable(part) }] : []));
+const formula = new RegExp(`(?<!\\\\)\\$${place.source}((?:\\\\[\\s\\S]|[^\\\\$])+)\\$`);
+function tokensOf(text) {
+  const [first, ...others] = text.trim().split(formula);
+  const words = part => (plain(part) ? [{ type: "text", raw: readable(plain(part)), text: readable(plain(part)) }] : []);
+  const tokens = words(first);
+  for (let at = 0; at < others.length; at += 4) {
+    const [line, file, written, after] = others.slice(at, at + 4);
+    const latex = plain(written);
+    tokens.push({ type: "inlineMath", raw: `$${latex}$`, latex, display: false, file: decodeURIComponent(file), line: Number(line), isOfSource: true }, ...words(after));
+  }
+  return tokens;
 }
-const textOf = written => written.trim().split(/((?<!\\)\$(?:\\[\s\S]|[^\\$])+\$)/).map((part, at) => (at % 2 ? part : readable(part))).join("").trim();
+const textOf = written => plain(written).trim().split(/((?<!\\)\$(?:\\[\s\S]|[^\\$])+\$)/).map((part, at) => (at % 2 ? part : readable(part))).join("").trim();
 
 // The parts of a text between separators that stand outside all braces.
 function split(text, separator) {
@@ -158,16 +179,16 @@ function nameOf(written) {
 }
 
 function namesOf(written = "") {
-  const names = split(written.trim(), /\s+and\s+/).map(name => name.trim()).filter(Boolean);
+  const names = split(plain(written).trim(), /\s+and\s+/).map(name => name.trim()).filter(Boolean);
   return { names: names.filter(name => name.toLowerCase() !== "others").map(nameOf), more: names.some(name => name.toLowerCase() === "others") };
 }
 
 // The address of a URL or of a DOI, whose characters LaTeX escapes in part.
-const addressOf = written => written?.replace(/\\url\b/g, "").replace(/\\([_%&#~$])/g, "$1").replace(/[{}\s]/g, "") || undefined;
+const addressOf = written => written && plain(written).replace(/\\url\b/g, "").replace(/\\([_%&#~$])/g, "$1").replace(/[{}\s]/g, "") || undefined;
 
 // The first of these fields that has a text.
 const firstOf = (fields, ...names) => names.map(name => fields[name]).find(value => value?.trim());
-const linkIn = howpublished => /https?:\/\/[^\s{}]+/.exec(howpublished ?? "")?.[0];
+const linkIn = howpublished => /https?:\/\/[^\s{}]+/.exec(plain(howpublished ?? ""))?.[0];
 
 // The DOI and the URL of an entry, whichever of its fields hold them.
 function addressesOf(fields) {
@@ -179,12 +200,9 @@ function addressesOf(fields) {
 }
 
 // The source of the first entry of a chain with these fields, some of which come from the entries after it, which hold it.
-// A formula names the file in which it stands.
-function sourceOf(chain, fields) {
-  const [{ type, key, file, line }] = chain;
-  const fileOf = formula => chain.find(entry => Object.values(entry.fields).some(text => text.includes(formula)))?.file ?? file;
+function sourceOf([{ type, key, file, line }], fields) {
   const first = (...names) => firstOf(fields, ...names);
-  const tokens = (...names) => tokensOf(first(...names) ?? "", fileOf);
+  const tokens = (...names) => tokensOf(first(...names) ?? "");
   const text = (...names) => textOf(first(...names) ?? "") || undefined;
   const date = text("date", "year");
   return {
@@ -235,9 +253,10 @@ export function sourcesOf(files, warn = () => {}) {
     ({ ...entry, fields: Object.fromEntries(Object.entries(entry.fields).map(([name, text]) => [name, expand(text, macrosOf[at])])) })));
   const nameIn = (file, key) => JSON.stringify([file, key]);
   const byKey = new Map(entries.flatMap(entry => [[entry.key, entry], [nameIn(entry.file, entry.key), entry]]));
-  const wholeOf = ({ file, fields }) => {
-    const key = fields.crossref?.trim();
-    return key && (byKey.get(nameIn(file, key)) ?? byKey.get(key));
+  const crossrefOf = ({ fields }) => plain(fields.crossref ?? "").trim();
+  const wholeOf = entry => {
+    const key = crossrefOf(entry);
+    return key && (byKey.get(nameIn(entry.file, key)) ?? byKey.get(key));
   };
   // The entry and those that hold it, each the next one, but none twice.
   const chainOf = entry => {
@@ -259,7 +278,7 @@ export function sourcesOf(files, warn = () => {}) {
     return { ...inherited, ...fields };
   };
   return entries.map(entry => {
-    if (entry.fields.crossref?.trim() && !wholeOf(entry)) warn(entry, entry.fields.crossref.trim());
+    if (crossrefOf(entry) && !wholeOf(entry)) warn(entry, crossrefOf(entry));
     const chain = chainOf(entry);
     const source = sourceOf(chain, chain.reduceRight(inherit, {}));
     return { ...source, sharesDoi: Boolean(source.doi && !addressesOf(entry.fields).doi) };
