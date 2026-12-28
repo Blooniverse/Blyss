@@ -41,6 +41,7 @@ Rich texts, charts & diagrams, LaTeX maths, MyST directives, MyST roles, automat
     - **Labels, numbers & references**: Numbered figures & formulae, plus refs that fill in their own text.
     - **Small roles**: Keys, abbreviations, sub- & superscript and more as in [Myst](https://mystmd.org/guide/roles).
     - **Footnotes**: `[^footnote]`
+    - **Citations**: `` {cite}`key` `` as in [Myst](https://mystmd.org/guide/citations), with the sources from `.bib` files listed below the text.
     - **Compatibility**: [Marktext.me](https://marktext.me), [Obsidian.md](https://obsidian.md), etc.
 - **Authoring with 3 content types**: doc, page, post.
     - Any number of books in `_content/<language>/books/`, each with its own navigation.
@@ -206,6 +207,26 @@ npm run start   # preview public/ locally at http://localhost:3000 - via `blyss 
 - [Documentation book](starters/lean/_content/en/books/blyss/index.md) ([Deutsch](starters/lean/_content/de/books/blyss/index.md)): setup, authoring & deployment.
 > [!TIP]
 > In a built starter, visit `/en/books/blyss/` or `/de/books/blyss/`.
+
+
+## Acknowledgements
+
+The widgets of Blyss follow the specification of [anywidget](https://anywidget.dev/) ([source](https://github.com/manzt/anywidget)). If you use them in scientific work, please consider citing its paper:
+
+```bibtex
+@article{manz2024anywidget,
+  title = {anywidget: reusable widgets for interactive analysis and visualization in computational notebooks},
+  volume = {9},
+  url = {https://doi.org/10.21105/joss.06939},
+  doi = {10.21105/joss.06939},
+  number = {102},
+  journal = {Journal of Open Source Software},
+  author = {Manz, Trevor and Abdennur, Nezar and Gehlenborg, Nils},
+  year = {2024},
+  note = {Publisher: The Open Journal},
+  pages = {6939},
+}
+```
 
 
 ## Licence

@@ -25,6 +25,7 @@ Ein Block, ebenfalls eine Direktive, zeigt die Komponente, die seine erste Zeile
 - **Aufgabenlisten**: `- [x]` und `- [ ]` als Checkboxen.
 - **Labels, Nummern und Referenzen**: Nummerierte Abbildungen und Formeln sowie Referenzen, die ihren Text selbst ergänzen.
 - **Fußnoten**: `[^footnote]`
+- **Quellenangaben**: `` {cite}`key` ``, mit den Quellen aus `.bib`-Dateien unter dem Text.
 - **Kompatibilität**: [Marktext.me](https://marktext.me), [Obsidian.md](https://obsidian.md) usw.
 :::
 

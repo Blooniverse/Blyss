@@ -25,6 +25,7 @@ A block, a directive too, shows the component that its first line names:
 - **Task lists**: `- [x]` and `- [ ]` as checkboxes.
 - **Labels, numbers & references**: Numbered figures and formulae, and references that fill in their own text.
 - **Footnotes**: `[^footnote]`
+- **Citations**: `` {cite}`key` ``, with the sources from `.bib` files listed below the text.
 - **Compatibility**: [Marktext.me](https://marktext.me), [Obsidian.md](https://obsidian.md), etc.
 :::
 

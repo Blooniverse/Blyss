@@ -15,11 +15,12 @@ translationKey: myst
 5. [Myst in Tabellen](/de/books/myst/tabellen/): Syntax, Direktiven, Rollen und Felder von Myst (jeweils mit ihrem Stand in Blyss).
 6. [Zu Myst und zurück](/de/books/myst/zu-myst-und-zurueck/): ein Buch von Blyss in Myst öffnen und einen Text von Myst zu Blyss bringen. Das Kapitel hilft auch, Texte zu schreiben, die zu beiden passen.
 7. [Unterschiede und Grenzen](/de/books/myst/unterschiede/): wo Blyss bewusst eigene Wege geht und was es anderen überlässt.
+8. [Danksagung und Quellen](/de/books/myst/danksagung-und-quellen/): wem Blyss dankt, wie Sie Myst zitieren und worauf sich dieses Buch stützt.
 
 Direktiven und Rollen sind Ihnen neu? [Markdown und mehr](/de/books/blyss/markdown-und-mehr/#myst) führt sie ein, und das [Demo-Buch](/de/books/demo/) zeigt sie live.
 
 ## Über dieses Buch
 
-- **Stand**: 27. Dezember 2026, mit Blyss 2.0.0 (noch nicht erschienen), dem Werkzeug `mystmd` 1.15.0 von Myst und Jupyter Book 2.2.0.
+- **Stand**: 28. Dezember 2026, mit Blyss 2.0.0 (noch nicht erschienen), dem Werkzeug `mystmd` 1.15.0 von Myst und Jupyter Book 2.2.0.
 - **Ihre Kopie**: Dieses Buch gehört zum Starter. Ihre Website enthält deshalb den Stand der Version von Blyss, mit der sie angelegt wurde. Die [neueste Fassung](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/de/books/myst/index.md) steht auf Github. Löschen Sie das Buch, wenn Sie es nicht brauchen: Es liegt in `_content/<Sprache>/books/myst/`, und `books` in `blyss.config.js` nennt es.
 - **Prüfung**: Was dieses Buch über den Weg der Texte zu Myst und zurück sagt, wurde mit den echten Werkzeugen ausprobiert. Ein Test vergleicht die Direktiven, Rollen und Felder in [Myst in Tabellen](/de/books/myst/tabellen/) mit Blyss selbst. So können diese Tabellen nicht unbemerkt veralten.

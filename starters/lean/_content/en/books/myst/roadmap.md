@@ -7,7 +7,7 @@ translationKey: myst-roadmap
 
 This roadmap gives an order, not dates. The issues on Github hold the details: [issue 145](https://github.com/Blooniverse/Blyss/issues/145) plans the building blocks and roles, [issue 161](https://github.com/Blooniverse/Blyss/issues/161) the front matter, the components and the widgets.
 
-Status: 27 December 2026. The [latest version](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/en/books/myst/roadmap.md) is on Github.
+Status: 28 December 2026. The [latest version](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/en/books/myst/roadmap.md) is on Github.
 
 ## What is done
 
@@ -36,6 +36,7 @@ Status: 27 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 - A [solar system](/en/books/demo/widgets/solar-system/), which shows how far a widget can go ([#168](https://github.com/Blooniverse/Blyss/pull/168))
 - [Widgets in JSX and Typescript](/en/books/blyss/components/widgets-with-packages/), with React and other packages of npm; finished modules, `.mjs` and `.js`, are published as they are, as in Myst ([#170](https://github.com/Blooniverse/Blyss/pull/170))
 - [Small roles](/en/books/blyss/authoring/markdown-spice/#roles): abbreviations, keys, subscript and superscript, deleted and underlined text, and small capitals ([#179](https://github.com/Blooniverse/Blyss/pull/179))
+- [Citations](/en/books/blyss/authoring/markdown-spice/#citations) with `{cite}`, `{cite:p}` and `{cite:t}`, from `.bib` files ([#186](https://github.com/Blooniverse/Blyss/pull/186))
 
 </div>
 
@@ -51,6 +52,7 @@ Status: 27 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 
 On demand, once a website needs them:
 
+- **A bibliography** with `{bibliography}`: the list of sources in a place of one's own, or one list for a whole book. ([Issue 188](https://github.com/Blooniverse/Blyss/issues/188))
 - **Components as packages** of npm, once their interface is stable ([issue 92](https://github.com/Blooniverse/Blyss/issues/92)). [Widgets](/en/books/blyss/components/widgets-with-packages/) can come from packages already.
 - **All of YAML** in the front matter (such as texts of several lines), through a further package. (Issue 161)
 - **Little interactive explanations**, such as a recipe in a text whose numbers follow a slider. (Issue 145)
@@ -60,7 +62,7 @@ On demand, once a website needs them:
 These parts of Myst would suit Blyss, but no issue plans them. A place on this list is no promise:
 
 - **Links by file**, as in `[the next doc](./next.md)`. This would close the largest gap between the two tools.
-- **Citations and bibliographies**, a core of scientific writing.
+- **More forms of citations**, such as the year alone with `{cite:year}`.
 - **Hidden remarks**: lines that start with `%`, which Blyss shows today.
 - **More warnings**: for directives and roles of Myst that Blyss does not know yet. Links to labels that a page lacks could cause a warning, too. Today, both pass without a word.
 - **Images beside the text**, named by a relative path.

@@ -124,6 +124,15 @@
   and underlined text, and small capitals, as in `` H{sub}`2`O ``. To style
   them, copy the starter's rules of `kbd`, `sub, sup` and `.smallcaps` from
   `main.css`.
+- **Citations**: the Myst roles `{cite}`, `{cite:t}` and `{cite:p}` cite the
+  sources of the `.bib` files in `_content/` by their keys or DOIs, as in
+  `` {cite:p}`{see}knuth1984{p. 99}` ``. The starter keeps its sources in
+  `_content/bib/`. Blyss lists the sources of a page
+  below its text, in the style of the American Psychological Association.
+  A citation without a source stops the build; before, it was shown as
+  written. A website with labels of its own translates `references` and
+  those that start with `citation`. To style the list, copy the starter's
+  rules of `.references` and `[role="doc-backlink"]` from `main.css`.
 - **Timelines**: a Markdown list within `<div class="timeline">` shows its
   items along a line, with dots for a bulleted and numbers for a numbered
   list, as in the roadmap of the starter's book on Myst. To use it, copy the
@@ -226,6 +235,11 @@
 - **Starter gallery**: the left and right arrow keys also browse the
   expanded image, and the strip follows behind. To update a website, copy
   `components/componentGallery/componentGallery.js`.
+- **anywidget**: the docs on widgets and `README.md` cite the paper on
+  anywidget and link its source.
+- **The Myst Compass**: the starter's book on Myst has a new chapter,
+  "Acknowledgements and references". It thanks the projects that Blyss builds
+  on and shows how to cite them, with the DOI of `mystmd`.
 
 ### Fixes
 

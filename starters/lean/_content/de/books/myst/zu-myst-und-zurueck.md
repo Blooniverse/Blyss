@@ -44,7 +44,7 @@ Blyss beachtet weder `myst.yml` noch den Link oder `_build/`: `npx blyss build` 
 
 ### Was mitkommt
 
-- **Wie es ist**: Markdown, Hinweisboxen, Abbildungen, Formeln, Raster, Karten, Fußnoten, Labels, Verweise und Diagramme mit `{mermaid}`. Auch Widgets kommen mit, wenn sie fertige Module (`.mjs` oder `.js`) aus einer einzigen Datei sind.
+- **Wie es ist**: Markdown, Hinweisboxen, Abbildungen, Formeln, Raster, Karten, Fußnoten, Labels, Verweise, Quellenangaben und Diagramme mit `{mermaid}`. Auch Widgets kommen mit, wenn sie fertige Module (`.mjs` oder `.js`) aus einer einzigen Datei sind.
 - **Nach einem Schritt**: Aus den Quellen von Widgets, etwa `widgets/counter.jsx`, macht Myst keine Module. Machen Sie selbst ein fertiges, wie in [Ein Widget für Blyss und Myst](/de/books/blyss/komponenten/widgets-mit-paketen/#ein-widget-für-blyss-und-myst).
 - **Mit einer Meldung**: Myst lässt die Felder weg, die nur Blyss hat, etwa `translationKey`.
 - **Gar nicht**: Komponenten wie `{componentGallery}`, `{contribution}` und `{recentPosts}`. Myst meldet eine unbekannte Direktive und zeigt ihren Quelltext. Ein [Plugin](https://mystmd.org/guide/javascript-plugins) desselben Namens könnte sie zeigen.
@@ -55,7 +55,8 @@ Blyss beachtet weder `myst.yml` noch den Link oder `_build/`: `npx blyss build` 
 
 1. Kopieren Sie die Datei in die Website, etwa in `_content/de/pages/` oder in ein [Buch](/de/books/blyss/verfassen/buecher/).
 2. Kopieren Sie ihre Bilder nach `static/assets/img/` und nennen Sie sie mit ihrem Pfad von dort, etwa `/assets/img/hafen.jpg`.
-3. Passen Sie an, was Blyss anders liest:
+3. Kopieren Sie die `.bib`-Dateien seiner Quellenangaben nach `_content/bib/`.
+4. Passen Sie an, was Blyss anders liest:
 
    | In Myst | In Blyss |
    | --- | --- |
@@ -66,9 +67,10 @@ Blyss beachtet weder `myst.yml` noch den Link oder `_build/`: `npx blyss build` 
    | `[](./anderes.md)` und `[Text](./anderes.md)` | `[Text](/de/pages/anderes/)`, mit der URL der Seite |
    | `[Text](#label)`, auf ein Label einer anderen Seite | `[Text](/de/pages/anderes/#label)` |
    | `[](https://doi.org/…)` | dasselbe mit einem Text |
+   | `` {cite}`10.1093/comjnl/27.2.97` ``, nur mit einem Digital Object Identifier (DOI) | dasselbe, mit einem Eintrag dieses DOI in einer `.bib`-Datei |
    | `[Abschnitt %s](#label)` | ein Text ohne die Nummer |
 
-4. Führen Sie die Prüfung aus:
+5. Führen Sie die Prüfung aus:
 
    ```bash
    npx blyss check
@@ -76,7 +78,7 @@ Blyss beachtet weder `myst.yml` noch den Link oder `_build/`: `npx blyss build` 
 
    Sie nennt jede Datei, die den Build stoppen würde. Außerdem nennt sie jede Option und jedes Feld, das Blyss nicht kennt.
 
-5. Sehen Sie die Seite durch, denn dies bleibt ohne Warnung:
+6. Sehen Sie die Seite durch, denn dies bleibt ohne Warnung:
 
    - Eine Direktive oder eine Rolle, die Blyss noch nicht kennt, bleibt im Text, wie sie geschrieben ist. Welche das sind und was Sie stattdessen verwenden können, zeigt [Myst in Tabellen](/de/books/myst/tabellen/).
    - Ein Link mit Text auf ein Label, das der Seite fehlt, führt ins Leere.

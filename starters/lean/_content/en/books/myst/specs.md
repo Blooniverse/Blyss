@@ -7,7 +7,7 @@ translationKey: myst-specs
 
 These tables sum up what Myst offers to authors and what Blyss does with it. They are an outline: the [specification](https://mystmd.org/spec) and the [guide of Myst](https://mystmd.org/guide) have the details, and the [roadmap](/en/books/myst/roadmap/) has the plans.
 
-Status: 27 December 2026, with `mystmd` 1.15.0 and Blyss 2.0.0 (not yet released). Myst calls its specification unfinished, so its side can change as well.
+Status: 28 December 2026, with `mystmd` 1.15.0 and Blyss 2.0.0 (not yet released). Myst calls its specification unfinished, so its side can change as well.
 
 ## The status
 
@@ -71,7 +71,7 @@ Myst lists them in its [reference of directives](https://mystmd.org/guide/direct
 | `{blockquote}`, `{epigraph}`, `{pull-quote}` | Planned | quotations with their source | issue 145; quotations in Markdown work |
 | `{glossary}` | Planned | [terms and their meanings](https://mystmd.org/guide/glossaries-and-terms) | issue 145 |
 | `{toc}` | Planned | a table of contents within a text | issue 145; each doc has one of its own |
-| `{bibliography}` | Considered | [a list of sources](https://mystmd.org/guide/citations) | with the role `{cite}` |
+| `{bibliography}` | Planned | [a list of sources](https://mystmd.org/guide/citations) | issue 188; until then, the list follows the text by itself |
 | `{include}`, `{literalinclude}` | Considered | the text of another file | |
 | `{embed}` | Considered | [a part of another page](https://mystmd.org/guide/embed) | |
 | `{iframe}` | Considered | a page of another website within a text | the HTML element `<iframe>` works |
@@ -96,7 +96,8 @@ Myst lists them in its [reference of roles](https://mystmd.org/guide/roles).
 | `{delete}`, `{del}`, `{strike}`, `{underline}`, `{u}`, `{smallcaps}`, `{sc}` | Works | deleted and underlined text, and small capitals | small capitals need the starter's rule for the class `smallcaps` |
 | `{button}` | Planned | a link that looks like a button | issue 145 |
 | `{term}` | Planned | a reference to a glossary | issue 145 |
-| `{cite}`, `{cite:p}`, `{cite:t}` and their kind | Considered | [citations](https://mystmd.org/guide/citations) | |
+| `{cite}`, `{cite:p}`, `{cite:t}` | Works | [citations](https://mystmd.org/guide/citations) | [Citations](/en/books/blyss/authoring/markdown-spice/#citations), from `.bib` files |
+| `{cite:year}`, `{cite:author}`, `{cite:alp}` and their kind | Considered | citations in other forms | |
 | `{doc}`, `{download}` | Considered | links to a doc and to a file | an ordinary link works |
 | `{chemicalFormula}`, `{chem}`, `{si}` | Considered | chemical formulae and units | a formula in LaTeX works |
 | `{prf:ref}` | Considered | a reference to a theorem | |
@@ -115,7 +116,7 @@ Myst lists its fields under [Front matter](https://mystmd.org/guide/frontmatter)
 | `short_title`, `label`, `thumbnail`, `banner` | Considered | a short name, a label and images of the page | |
 | `keywords`, `license`, `copyright`, `doi` | Considered | what search engines and libraries ask for | |
 | `affiliations`, `abbreviations`, `parts`, `abstract` | Considered | institutions, abbreviations and parts such as an abstract | |
-| `bibliography`, `math`, `numbering` | Considered | sources, short forms in LaTeX, and numbers | |
+| `bibliography`, `math`, `numbering` | Considered | sources, short forms in LaTeX, and numbers | every `.bib` file in `_content/` counts, without a field |
 | `github`, `edit_url`, `source_url` | Considered | links to the source | |
 | `exports`, `downloads` | Not planned | PDF files, Word documents and other files | |
 | `kernelspec`, `jupyter`, `execute`, `binder` | Not planned | the settings of notebooks | |

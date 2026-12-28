@@ -13,6 +13,8 @@ Blyss folgt Myst, wo immer es kann. Dieses Dokument nennt die Ausnahmen, damit S
 | --- | --- | --- | --- |
 | Ein Verweis ohne Text auf ein fehlendes Label | warnt und fährt fort | stoppt den Build | er würde nichts zeigen |
 | Ein Verweis auf eine fehlende Nummer | zeigt "??" | stoppt den Build | der Fehler fällt auf, bevor ihn Lesende finden |
+| Eine Quellenangabe ohne Quelle | warnt und fährt fort | stoppt den Build | dem Text würde seine Quelle fehlen |
+| Ein Digital Object Identifier (DOI), der in keiner `.bib`-Datei steht | wird bei doi.org nachgeschlagen | stoppt den Build | der Build holt nichts von anderen Servern |
 | Eine unbekannte Option einer Direktive | warnt | stoppt den Build, außer wenn Myst die Option kennt | sie ist höchstwahrscheinlich ein Tippfehler |
 | Dollarzeichen in Preisen | `$5 und $10` wird zur Formel | es bleibt ein Text | Preise sind auf Websites häufiger als solche Formeln |
 | Daten eines Widgets | JSON oder JSON5 | JSON | JSON5 bräuchte ein weiteres Paket |
@@ -38,7 +40,7 @@ Diese Regeln entscheiden, was Blyss übernimmt:
 Nehmen Sie Jupyter Book oder Myst selbst, wenn Ihre Arbeit eines davon braucht:
 
 - Code, der läuft und seine Ergebnisse zeigt.
-- Quellenangaben und ein Literaturverzeichnis.
+- Quellenangaben in weiteren Stilen oder allein aus einem DOI.
 - Einen Artikel für eine Zeitschrift oder ein Buch für den Druck.
 - Sätze, Beweise und Übungen mit eigenen Nummern.
 

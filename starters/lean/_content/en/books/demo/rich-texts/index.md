@@ -1,6 +1,6 @@
 ---
 title: Rich texts
-description: Task lists, callouts, highlighted code, formulae, figures, footnotes and references – all written in plain Markdown.
+description: Task lists, callouts, highlighted code, formulae, figures, footnotes, references and citations – all written in plain Markdown.
 order: 2
 translationKey: demo-rich-texts
 ---
@@ -21,3 +21,4 @@ Each doc shows the feature live first, then the Markdown behind it, ready to cop
 6. [Images and figures](/en/books/demo/rich-texts/images-and-figures/): pictures with captions, sizes and numbers.
 7. [Footnotes](/en/books/demo/rich-texts/footnotes/): asides that keep the text flowing.
 8. [Labels and references](/en/books/demo/rich-texts/labels-and-references/): references that always show the right number.
+9. [Citations](/en/books/demo/rich-texts/citations/): sources named by a key and listed below the text.

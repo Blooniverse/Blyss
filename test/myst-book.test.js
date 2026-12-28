@@ -5,8 +5,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { readBibtex } from "../src/build/bibtex.js";
+import { cites, indexSources } from "../src/build/citations.js";
 import { isDirective, ownDirectives, ownRoles } from "../src/build/directives.js";
-import { renderDocument } from "../src/build/markdown.js";
+import { citeWith, renderDocument } from "../src/build/markdown.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const cli = join(root, "bin", "blyss.js");
@@ -79,10 +81,12 @@ describe("the tables of the book on Myst", () => {
     const { default: config } = await import(pathToFileURL(join(starter, "blyss.config.js")).href);
     const { en } = books;
     const statuses = statusesOf(en, en.roles, directivesIn);
+    const { labels } = config.site.languages.en;
+    citeWith(indexSources(readBibtex("@misc{source, title = {Source}}", "sources.bib")), { en: { labels } });
     for (const name of ownRoles) assert.ok(statuses.has(name), `{${name}} is missing in the book`);
     for (const [name, status] of statuses) {
-      const target = name === "eq" ? "formula" : "heading";
-      const html = renderDocument(`(heading)=\n## Heading\n\n$$\na\n$$ (formula)\n\nA role: {${name}}\`${target}\`.\n`, "this text", config.site.languages.en.labels);
+      const target = name === "eq" ? "formula" : cites.includes(name) ? "source" : "heading";
+      const html = renderDocument(`(heading)=\n## Heading\n\n$$\na\n$$ (formula)\n\nA role: {${name}}\`${target}\`.\n`, "this text", labels);
       assert.equal(isRead(status), !html.includes(`{${name}}`), `{${name}} is "${en.statuses[status]}" in the book`);
     }
   });

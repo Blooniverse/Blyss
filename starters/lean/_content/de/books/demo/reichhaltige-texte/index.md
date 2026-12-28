@@ -1,6 +1,6 @@
 ---
 title: Reichhaltige Texte
-description: Aufgabenlisten, Hinweisboxen, hervorgehobener Code, Formeln, Abbildungen, Fußnoten und Verweise – alles in schlichtem Markdown.
+description: Aufgabenlisten, Hinweisboxen, hervorgehobener Code, Formeln, Abbildungen, Fußnoten, Verweise und Quellenangaben – alles in schlichtem Markdown.
 order: 2
 translationKey: demo-rich-texts
 ---
@@ -21,3 +21,4 @@ Jedes Dokument zeigt die Funktion zuerst in Aktion, dann das Markdown dahinter, 
 6. [Bilder und Abbildungen](/de/books/demo/reichhaltige-texte/bilder-und-abbildungen/): Bilder mit Bildunterschrift, Größe und Nummer.
 7. [Fußnoten](/de/books/demo/reichhaltige-texte/fussnoten/): Randbemerkungen, die den Lesefluss nicht stören.
 8. [Labels und Verweise](/de/books/demo/reichhaltige-texte/labels-und-verweise/): Verweise, die immer die richtige Nummer zeigen.
+9. [Quellenangaben](/de/books/demo/reichhaltige-texte/quellenangaben/): Quellen, mit einem Schlüssel genannt und unter dem Text aufgelistet.

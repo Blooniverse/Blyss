@@ -170,7 +170,7 @@ The function receives, among others:
 - `texts`: the HTML texts started by `###` headings.
 - `basePath`: the path of a website below a path, for a URL that the data file writes.
 - `labels`: the labels of the language.
-- `renderDocument`: a function that returns the HTML of a Markdown text. It reads this text like that of a page, a post or a doc.
+- `renderDocument`: a function that returns the HTML of a Markdown text. It reads this text like that of a page, a post or a doc; only a citation stays as it is written.
 - `refuse`: creates a setting error naming the component.
 - `urlOf`: an asynchronous function that returns the URL of the file that a setting names, as in `await urlOf("cover", cover)`. It finds the file as [widgets](#files-of-a-widget) find theirs and publishes it if need be. If the file is missing, the function stops the build. With `{ module: true }` as a third argument, it also refuses JSX and Typescript that no browser can run. With this argument, it also warns of a module that imports a package by its name.
 - `block`: whether a block in a text shows the component. Otherwise the call concerns the component as it is, which each build prepares.
@@ -320,6 +320,8 @@ A *widget* is a module of Javascript that fills its place on a page with somethi
 - The text is the data of the widget, an object in JSON. Without it, the widget starts without data.
 
 The browser loads the module when the widget comes near the window. If the widget cannot be shown, a message tells why. Without Javascript, a text takes its place. The message and the text are in `_content/<language>/components/componentAnywidget.md`. As with other components, a widget cannot stand in a card with a URL.
+
+{cite}`manz2024anywidget` explain the idea behind such widgets in their paper on anywidget. The [source of anywidget is on Github](https://github.com/manzt/anywidget).
 
 ### Write a widget
 

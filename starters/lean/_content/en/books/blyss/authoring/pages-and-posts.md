@@ -47,7 +47,7 @@ Blyss publishes content by its directory in `_content/<language>/`:
 
 The *slug* is the name of the file without `.md`: `posts/261110-hello-world.md` is published at `/<language>/posts/261110-hello-world/`, so name the files of each language in that language. The front matter needs a `slug` only for another one, as in `slug: my-first-post`. A slug is one part of a URL, without `/`, `\`, `?` or `#`.
 
-Images and other files of a page lie in `static/`, as in `static/assets/img/`. A page links to them from the root of the website, as in `![The harbour](/assets/img/harbour.jpg)`. A [figure](/en/books/blyss/authoring/markdown-spice/#images-and-figures) gives an image a caption, a width and an alignment. Blyss publishes only the Markdown files of `_content/`, not the other files beside them.
+Images and other files of a page lie in `static/`, as in `static/assets/img/`. A page links to them from the root of the website, as in `![The harbour](/assets/img/harbour.jpg)`. A [figure](/en/books/blyss/authoring/markdown-spice/#images-and-figures) gives an image a caption, a width and an alignment. Blyss publishes only the Markdown files of `_content/`, not the other files beside them. It reads the `.bib` files there for the [citations](/en/books/blyss/authoring/markdown-spice/#citations).
 
 ## Drafts
 

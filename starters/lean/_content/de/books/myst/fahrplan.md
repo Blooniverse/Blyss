@@ -7,7 +7,7 @@ translationKey: myst-roadmap
 
 Dieser Fahrplan nennt eine Reihenfolge, keine Termine. Die Einzelheiten stehen in den Issues auf Github: [Issue 145](https://github.com/Blooniverse/Blyss/issues/145) plant die Bausteine und Rollen, [Issue 161](https://github.com/Blooniverse/Blyss/issues/161) das Front Matter, die Komponenten und die Widgets.
 
-Stand: 27. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/de/books/myst/fahrplan.md) steht auf Github.
+Stand: 28. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/de/books/myst/fahrplan.md) steht auf Github.
 
 ## Was getan ist
 
@@ -36,6 +36,7 @@ Stand: 27. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 - Ein [Sonnensystem](/de/books/demo/widgets/sonnensystem/), das zeigt, wie weit ein Widget gehen kann ([#168](https://github.com/Blooniverse/Blyss/pull/168))
 - [Widgets in JSX und Typescript](/de/books/blyss/komponenten/widgets-mit-paketen/), mit React und anderen Paketen von npm; fertige Module, `.mjs` und `.js`, werden unverändert veröffentlicht, wie in Myst ([#170](https://github.com/Blooniverse/Blyss/pull/170))
 - [Kleine Rollen](/de/books/blyss/verfassen/markdown-wuerze/#rollen): Abkürzungen, Tasten, tief- und hochgestellter, gelöschter und unterstrichener Text sowie Kapitälchen ([#179](https://github.com/Blooniverse/Blyss/pull/179))
+- [Quellenangaben](/de/books/blyss/verfassen/markdown-wuerze/#quellenangaben) mit `{cite}`, `{cite:p}` und `{cite:t}`, aus `.bib`-Dateien ([#186](https://github.com/Blooniverse/Blyss/pull/186))
 
 </div>
 
@@ -51,6 +52,7 @@ Stand: 27. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 
 Bei Bedarf, sobald eine Website es braucht:
 
+- **Ein Quellenverzeichnis** mit `{bibliography}`: die Liste der Quellen an einem selbst gewählten Platz oder eine Liste für ein ganzes Buch. ([Issue 188](https://github.com/Blooniverse/Blyss/issues/188))
 - **Komponenten als Pakete** von npm, sobald ihre Schnittstelle stabil ist ([Issue 92](https://github.com/Blooniverse/Blyss/issues/92)). [Widgets](/de/books/blyss/komponenten/widgets-mit-paketen/) können schon heute aus Paketen stammen.
 - **Ganz YAML** im Front Matter (etwa Texte aus mehreren Zeilen), durch ein weiteres Paket. (Issue 161)
 - **Kleine interaktive Erklärungen** – etwa ein Rezept in einem Text, dessen Zahlen einem Schieberegler folgen. (Issue 145)
@@ -60,7 +62,7 @@ Bei Bedarf, sobald eine Website es braucht:
 Diese Teile von Myst würden zu Blyss passen, aber kein Issue plant sie. Ein Platz auf dieser Liste ist kein Versprechen:
 
 - **Links über die Datei**, wie in `[das nächste Dokument](./naechstes.md)`. Das würde die größte Lücke zwischen den beiden Werkzeugen schließen.
-- **Zitate mit Quellenangabe und Literaturverzeichnisse**, ein Kern des wissenschaftlichen Schreibens.
+- **Weitere Formen von Quellenangaben**, etwa nur das Jahr mit `{cite:year}`.
 - **Verborgene Bemerkungen**: Zeilen, die mit `%` beginnen und die Blyss heute zeigt.
 - **Mehr Warnungen**: vor Direktiven und Rollen von Myst, die Blyss noch nicht kennt. Auch Links auf Labels, die einer Seite fehlen, könnten eine Warnung auslösen. Beides bleibt heute unbemerkt.
 - **Bilder neben dem Text**, genannt mit einem relativen Pfad.

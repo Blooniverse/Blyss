@@ -94,7 +94,7 @@ Wählen Sie ein Beispiel, ändern Sie es und sehen Sie das Ergebnis. **Zurückse
 - Schreiben Sie einen Block namens `{componentLiveDemo}`, dessen Zaun länger ist als die seiner Beispiele.
 - Beginnen Sie nach Belieben mit einer Notiz. Geben Sie dann jedem Beispiel eine `###`-Überschrift und einen Codeblock mit seinem Markdown.
 - Setzen Sie mit `rows` die Höhe des Editors, von 2 bis 40 Zeilen.
-- Die Demo liest, was eine Seite liest: Tabellen, Aufgabenlisten, Code, Formeln, Hinweisboxen, Fußnoten und Mermaid-Diagramme. Andere Komponenten und Front Matter bleiben, wie sie geschrieben sind.
+- Die Demo liest, was eine Seite liest: Tabellen, Aufgabenlisten, Code, Formeln, Hinweisboxen, Fußnoten und Mermaid-Diagramme. Andere Komponenten, Quellenangaben und Front Matter bleiben, wie sie geschrieben sind.
 
 ## Mehr erfahren
 

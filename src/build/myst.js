@@ -2,6 +2,7 @@ import { dollarmathPlugin } from "markdown-it-dollarmath";
 import { createTokenizer, tokensToMyst } from "myst-parser";
 import { BlyssError } from "../errors.js";
 import { alert, alertOf, directiveFence, elementOf, isDirective, isPlain, ownRoles, plainRole, readDirective, references, roleOf } from "./directives.js";
+import { citeOf, cites } from "./citations.js";
 import { escapeHtml } from "./html.js";
 import { blockMath } from "./markdown.js";
 
@@ -14,7 +15,7 @@ import { blockMath } from "./markdown.js";
 const ownRole = roleOf(ownRoles);
 
 // Blyss reads less than MyST does, so that a text reads as it does with marked: no typographic quotes, definition
-// lists, citations, front matter, % comments or +++ breaks, and footnotes only in the text of a page, a post or a doc.
+// lists, citations with @, front matter, % comments or +++ breaks, and footnotes only in the text of a page, a post or a doc.
 // GitHub's ~~strikethrough~~ and links of bare URLs are on, as in marked. Formulas follow Pandoc's rule, as Blyss's
 // own: no space within the $ of a formula within a text, and no digit after its second $.
 function tokenizerOf(document) {
@@ -110,15 +111,17 @@ function tokenizerOf(document) {
       }
     });
   }
-  // MyST's roles that Blyss knows: {math} writes a formula, and {ref}, {numref} and {eq} a reference within the text of
-  // a page, of a post or of a doc, but none within a link, one in HTML included (see the extension in directives.js).
+  // MyST's roles that Blyss knows: {math} writes a formula, {ref}, {numref} and {eq} a reference and {cite} a citation
+  // within the text of a page, of a post or of a doc, but none within a link, one in HTML included (see the extension in
+  // directives.js).
   // One that is an element, such as {sub}, holds Markdown, which is read in its place, as that of a link is: so it knows
   // of a link around it. Any other role stays as it is written, words before a code span.
   tokenizer.inline.ruler.at("parse_roles", (state, silent) => {
     const match = ownRole.exec(state.src.slice(state.pos, state.posMax));
     if (!match) return false;
     const [raw, name, run, written] = match;
-    if (references.includes(name) && (!document || state.linkLevel > 0)) return false;
+    if ([...references, ...cites].includes(name) && (!document || state.linkLevel > 0)) return false;
+    if (cites.includes(name) && !state.env.sources) return false;
     const end = state.pos + raw.length;
     if (!silent && elementOf(name) && !isPlain(name)) {
       // The text of the role ends there for markdown-it, whose code spans would otherwise look for their end beyond it;
@@ -397,11 +400,12 @@ function blockOf(node, text) {
   }
 }
 
-// A role that Blyss knows (see tokenizerOf): a formula, plain text in an element, or a reference, whose text may precede
-// its label.
+// A role that Blyss knows (see tokenizerOf): a formula, plain text in an element, a citation, or a reference, whose text
+// may precede its label.
 function tokenOfRole({ name, value, raw }, { reading }) {
   if (name === "math") return { type: "inlineMath", raw, latex: value, display: false, file: reading.file };
   if (isPlain(name)) return plainRole(name, value, raw);
+  if (cites.includes(name)) return citeOf(name, value, raw, reading.sources);
   const [, written = "", label = value.trim()] = /^([\s\S]*?)\s*<([^<>\s]+)>$/.exec(value.trim()) ?? [];
   return { type: "link", raw, href: `#${label}`, title: null, text: written, reference: true, tokens: written ? [words(written)] : [] };
 }
@@ -454,7 +458,7 @@ export function readMyst(markdown, reading, env) {
     return { tokens: blocksOf(text.tree.children, text), added: definitions(shared) > known };
   };
   if (env) return read(env).tokens;
-  const shared = { names: reading.names };
+  const shared = { names: reading.names, sources: reading.sources };
   const { tokens, added } = read(shared);
   return added ? read(shared).tokens : tokens;
 }

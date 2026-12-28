@@ -170,7 +170,7 @@ Die Funktion erhält unter anderem:
 - `texts`: die durch `###` eingeleiteten Textabschnitte.
 - `basePath`: den Pfad einer Website unterhalb eines Pfads, für URLs, die die Datendatei schreibt.
 - `labels`: die Labels der Sprache.
-- `renderDocument`: eine Funktion, die das HTML eines Markdown-Texts liefert. Sie liest ihn wie den Text einer Seite, eines Beitrags oder eines Dokuments.
+- `renderDocument`: eine Funktion, die das HTML eines Markdown-Texts liefert. Sie liest ihn wie den Text einer Seite, eines Beitrags oder eines Dokuments; nur eine Quellenangabe bleibt stehen, wie sie geschrieben ist.
 - `refuse`: erzeugt einen Fehler zu einer Einstellung, der die Komponente nennt.
 - `urlOf`: eine asynchrone Funktion, wie in `await urlOf("cover", cover)`. Sie liefert die URL der Datei, die eine Einstellung nennt. Dabei findet sie die Datei so, wie [Widgets](#dateien-eines-widgets) ihre finden, und veröffentlicht sie bei Bedarf. Fehlt die Datei, stoppt die Funktion den Build. Mit `{ module: true }` als drittem Argument weist sie auch JSX und Typescript ab, die kein Browser ausführen kann. Außerdem warnt sie dann vor einem Modul, das ein Paket über seinen Namen importiert.
 - `block`: ob ein Block in einem Text die Komponente zeigt und nicht die unveränderte Komponente, die jeder Build vorbereitet.
@@ -320,6 +320,8 @@ Ein *Widget* ist ein Modul in Javascript, das seinen Platz auf einer Seite mit e
 - Der Text enthält die Daten des Widgets, ein Objekt in JSON. Ohne ihn beginnt das Widget ohne Daten.
 
 Der Browser lädt das Modul, wenn das Widget in die Nähe des Fensters kommt. Lässt sich das Widget nicht anzeigen, nennt eine Meldung den Grund. Ohne Javascript steht ein Text an seiner Stelle. Die Meldung und der Text liegen in `_content/<Sprache>/components/componentAnywidget.md`. Wie andere Komponenten kann ein Widget nicht in einer Karte mit einer URL stehen.
+
+{cite}`manz2024anywidget` erklären in ihrem Artikel über anywidget die Idee hinter solchen Widgets. Der [Quellcode von anywidget liegt auf Github](https://github.com/manzt/anywidget).
 
 ### Ein Widget schreiben
 
