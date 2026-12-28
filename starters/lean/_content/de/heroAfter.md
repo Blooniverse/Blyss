@@ -10,22 +10,6 @@ Ersetzen Sie diese Texte durch Ihre eigenen, oder löschen Sie die Datei. Hat ke
 auch den Abschnitt, der sie zeigt, aus templates/hero.html, dessen Platzhalter sonst den Build stoppen.
 -->
 
-::::{grid} 1 1 3
-
-:::{card} Einstieg
-:link: /de/books/blyss/installation/
-Ein Befehl erstellt Ihre Website aus diesem Starter: `npx blyss-ssg init meine-website`
-:::
-
-:::{card} Github
-:link: https://github.com/Blooniverse/Blyss
-Der Code, die Issues und die Releases von Blyss – offen für alle.
-:::
-
-:::{card} npm
-:link: https://www.npmjs.com/package/blyss-ssg
-Das Paket `blyss-ssg`, mit seinen Versionen und seinen drei Abhängigkeiten.
-:::
 
 ::::
 
@@ -65,3 +49,21 @@ textStyle: statement
 
   Ihre nächste Website beginnt mit einem Befehl: `npx blyss-ssg init meine-website`
 ```
+
+
+::::{grid} 1 1 3
+
+:::{card} Einstieg
+:link: /de/books/blyss/installation/
+Ein Befehl erstellt Ihre Website aus diesem Starter: `npx blyss-ssg init meine-website`
+:::
+
+:::{card} Github
+:link: https://github.com/Blooniverse/Blyss
+Der Code, die Issues und die Releases von Blyss – offen für alle.
+:::
+
+:::{card} npm
+:link: https://www.npmjs.com/package/blyss-ssg
+Das Paket `blyss-ssg`, mit seinen Versionen und seinen drei Abhängigkeiten.
+:::
