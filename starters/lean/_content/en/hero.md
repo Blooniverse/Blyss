@@ -5,11 +5,9 @@ page does: text, directives such as the {grid} of {card}s below, and components.
 A block, a directive too, shows the component that its first line names:
 - Its settings are the lines between its two ---, which blyss.config.js explains. A setting that is left out, like
   the libraries of the diagrams, is that of components.<name> there.
-- Its text is the hero's own: title among the settings, and the text below the second ---, as for the slider and
-  the flower. A block without them, like that of the gallery, shows the title and the text of components/<name>.md
-  beside this file. The text of a diagram is its code.
-- A comment like this one hides what it holds, such as the components below: remove the line above and the line
-  below a block to show it.
+- Its text is the hero's own: title among the settings, and the text below the second ---. A block without
+  them shows the title and the text of components/<name>.md beside this file. The text of a diagram is its code.
+- overlay.md beside this file holds each component of the starter in such a block, ready to copy.
 -->
 
 ### Why Blyss

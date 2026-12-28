@@ -5,7 +5,7 @@ order: 4
 translationKey: demo-components
 ---
 
-A *component* is a ready-made building block, such as a gallery or a slider. You place it in a page, a post or a doc with a block of two lines. Give the block settings and a text; the same component then shows other images, texts and settings wherever it stands. Its defaults stay as they are.
+A *component* is a native Markdown component of Blyss: a ready-made building block, such as a gallery or a slider. You place it in a page, a post or a doc with a block of two lines. Give the block settings and a text; the same component then shows other images, texts and settings wherever it stands. Its defaults stay as they are.
 
 ```{componentGallery}
 ---
@@ -16,6 +16,8 @@ heightOverall: 5rem
 - ![The lake at noon below a bright blue sky](/assets/img/demo/components/noon.svg) Noon
 - ![The lake at night below a crescent moon](/assets/img/demo/components/night.svg) Night
 ```
+
+[Widgets](/en/books/demo/widgets/) are something else: small programs in Javascript, which a text shows with Myst's directive `{anywidget}`.
 
 ## The docs of this chapter
 

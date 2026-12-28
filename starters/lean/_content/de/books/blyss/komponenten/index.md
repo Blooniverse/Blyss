@@ -5,6 +5,10 @@ order: 4
 translationKey: blyss-components
 ---
 
+Eine *Komponente* ist eine native Markdown-Komponente von Blyss: ein Element wie eine Galerie oder ein Schieberegler, das ein Text mit wenigen Zeilen Markdown zeigt. [Widgets](#widgets) sind nicht nativ. Sie sind Module in Javascript, die der Spezifikation von anywidget folgen und auch anderswo laufen können, etwa in Myst.
+
+Wo Myst eine eigene Direktive hat, schreiben Sie diese: `{anywidget}` für ein Widget und `{mermaid}` für ein [Diagramm](#diagramme-und-codeblöcke). Dann kann auch Myst es zeigen. Namen wie `{componentSlider}` sind für das, was nur Blyss hat.
+
 ## Komponenten des Starters
 
 Der Starter enthält diese Komponenten. Jedes Dokument des [Demo-Buchs](/de/books/demo/komponenten/) zeigt eine von ihnen in Aktion, mit ihrem Code.
@@ -19,13 +23,13 @@ Der Starter enthält diese Komponenten. Jedes Dokument des [Demo-Buchs](/de/book
 | `componentMermaid` | Mermaid-Diagramme; siehe [Diagramme und Codeblöcke](#diagramme-und-codeblöcke) | [Mermaid-Diagramme](/de/books/demo/komponenten/mermaid-diagramme/) |
 | `componentFlowchart` | Flussdiagramme, gezeichnet von flowchart.js | [Flussdiagramme](/de/books/demo/komponenten/flussdiagramme/) |
 | `componentVegaLite` | Vega-Lite-Diagramme | [Vega-Lite-Diagramme](/de/books/demo/komponenten/vega-lite-diagramme/) |
-| `componentAnywidget` | Widgets, kleine eigene interaktive Programme; siehe [Widgets](#widgets) | [Widgets](/de/books/demo/widgets/) |
+| `componentAnywidget` | Widgets, kleine eigene interaktive Programme, die ein Text mit `{anywidget}` zeigt; siehe [Widgets](#widgets) | [Widgets](/de/books/demo/widgets/) |
 | `componentLiveDemo` | Markdown, das Besuchende neben seinem Ergebnis bearbeiten; siehe [Markdown im Browser](#markdown-im-browser) | [Live-Demo](/de/books/demo/komponenten/live-demo/) |
 | `componentFlower` | eine experimentelle Blume, die bei jedem Klick ein Blütenblatt verliert | [Blume](/de/books/demo/komponenten/blume/) |
 
 ## Aufbau und Verwendung
 
-Eine *Komponente* liegt in `components/<name>/`; ihr Name beginnt mit einem lateinischen Buchstaben und enthält nur lateinische Buchstaben und Ziffern. Zu ihr gehören:
+Eine Komponente liegt in `components/<name>/`; ihr Name beginnt mit einem lateinischen Buchstaben und enthält nur lateinische Buchstaben und Ziffern. Zu ihr gehören:
 
 - `<name>.html`: die Vorlage, als einzige Datei benötigt. Sie kann ihre eigene `<name>.css` und `<name>.js` einbinden.
 - `<name>.data.js`: optional; sie prüft Einstellungen und bereitet Werte für die Vorlage vor.
@@ -54,7 +58,7 @@ Die Komponenten des Starters halten ihre sprachabhängigen Standardtexte in `_co
 - Der Text einer Komponente eines Bereichs steht in ihrem Block: `title` unter den Einstellungen und der Text unter dem zweiten `---`. Ein Block ohne beides zeigt Titel und Text aus `components/<name>.md`, wie jede andere Verwendung der Komponente.
 - Die Komponenten erscheinen an ihrer Stelle in der Datei, zwischen deren Text und Karten.
 - Ein Name in Klammern stoppt hier den Build, wenn er weder eine Komponente noch eine Direktive nennt. Das gilt etwa für einen falsch geschriebenen Namen. Anderswo bleibt der Block eines solchen Namens Code oder Text.
-- Eine Zeile `<!--` über einer Komponente und eine Zeile `-->` darunter blenden sie aus, was immer sie enthält. Ein solcher Kommentar endet nur an einer Zeile, die auf `-->` endet. Die Pfeile innerhalb der Zeilen eines Diagramms beenden ihn nicht. Ein Kommentar ohne eine solche Zeile stoppt den Build. Die Dateien des Starters enthalten so jede seiner Komponenten mit ihren Einstellungen. Der Slider und die Blume haben dort auch einen eigenen Text.
+- Eine Zeile `<!--` über einer Komponente und eine Zeile `-->` darunter blenden sie aus, was immer sie enthält. Ein solcher Kommentar endet nur an einer Zeile, die auf `-->` endet. Die Pfeile innerhalb der Zeilen eines Diagramms beenden ihn nicht. Ein Kommentar ohne eine solche Zeile stoppt den Build. Die `overlay.md` des Starters enthält jede seiner Komponenten mit ihren Einstellungen, die meisten davon so ausgeblendet. Der Slider und die Blume haben dort auch einen eigenen Text.
 - Jede Sprache hat eigene Dateien; ein Bereich kann sich also zwischen den Sprachen unterscheiden.
 
 Zum Beispiel ein Slider am Ende des deutschen Overlays, mit eigenem Titel und Text:
@@ -278,7 +282,7 @@ Der Starter enthält drei Diagrammkomponenten, jede für die freistehenden Codeb
 
 Beispiele stehen unter [Markdown-Würze](/de/books/blyss/verfassen/markdown-wuerze/#diagramme). Der Browser lädt jede Bibliothek erst, wenn ein Diagramm nahe am Fenster ist oder sein Overlay geöffnet wird. Ohne Javascript oder wenn das Zeichnen scheitert, bleibt der Code sichtbar. Die Fehlermeldung und bei Flussdiagrammen `yes` und `no` stehen in den sprachabhängigen Komponententexten.
 
-Die Einstellungen und Bibliotheks-URLs jedes Diagramms erklärt `blyss.config.js`. Ein Block namens `{componentMermaid}` etwa gibt einem Diagramm einen Titel und Einstellungen, gefolgt von seinem Code. Vega-Lite erwartet JSON und stoppt den Build, wenn es ungültig ist; `"width": "container"` macht ein Diagramm so breit wie den Text. Diagramme übernehmen die Schrift ihrer Umgebung; die Farbe der Flussdiagramme steht in `components/componentFlowchart/componentFlowchart.css`.
+Die Einstellungen und Bibliotheks-URLs jedes Diagramms erklärt `blyss.config.js`. Ein Block wie `{mermaid}` oder `{componentFlowchart}` gibt einem Diagramm einen Titel und Einstellungen, gefolgt von seinem Code. Vega-Lite erwartet JSON und stoppt den Build, wenn es ungültig ist; `"width": "container"` macht ein Diagramm so breit wie den Text. Diagramme übernehmen die Schrift ihrer Umgebung; die Farbe der Flussdiagramme steht in `components/componentFlowchart/componentFlowchart.css`.
 
 Eine Komponente kann Sprachen von Codeblöcken beanspruchen. Dazu exportiert ihre Datendatei `languages`, etwa `export const languages = ["mermaid"];`:
 
@@ -318,6 +322,8 @@ Ein *Widget* ist ein Modul in Javascript, das seinen Platz auf einer Seite mit e
 - Der Text hinter dem Namen ist der Pfad des Moduls.
 - `css` ist der Pfad eines Stylesheets. `class` nennt Klassen für das Element, das das Widget enthält.
 - Der Text enthält die Daten des Widgets, ein Objekt in JSON. Ohne ihn beginnt das Widget ohne Daten.
+
+Die Komponente `componentAnywidget` des Starters dient dieser Direktive. Ein Block `{componentAnywidget}` mit dem Pfad in seiner Einstellung `module` zeigt dasselbe Widget. Schreiben Sie trotzdem `{anywidget}`: Nur diesen Namen kennt Myst, und eine falsch geschriebene Option stoppt den Build. Der Block würde sie ignorieren.
 
 Der Browser lädt das Modul, wenn das Widget in die Nähe des Fensters kommt. Lässt sich das Widget nicht anzeigen, nennt eine Meldung den Grund. Ohne Javascript steht ein Text an seiner Stelle. Die Meldung und der Text liegen in `_content/<Sprache>/components/componentAnywidget.md`. Wie andere Komponenten kann ein Widget nicht in einer Karte mit einer URL stehen.
 

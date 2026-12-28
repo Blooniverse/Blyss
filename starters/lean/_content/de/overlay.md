@@ -222,11 +222,9 @@ autoplayNext: false
 -->
 
 <!--
-```{componentAnywidget}
----
-module: /widgets/recipe.mjs
-css: /widgets/recipe.css
----
+```{anywidget} /widgets/recipe.mjs
+:css: /widgets/recipe.css
+
 { "title": "Pfannkuchen", "label": "Portionen", "servings": 4, "ingredients": [{ "name": "Mehl", "amount": 250, "unit": "g" }, { "name": "Eier", "amount": 3 }] }
 ```
 -->

@@ -59,7 +59,7 @@ Bis zehn Uhr, jeden Tag.
 ## So geht's
 
 1. Schreiben Sie den Hero in `_content/<Sprache>/hero.md`: Text, Karten und Komponenten, in der Reihenfolge, in der er sie zeigen soll.
-2. Fügen Sie eine Komponente als Block ein; die Datei des Starters enthält alle, in Kommentaren verborgen und bereit zum Einblenden.
+2. Fügen Sie eine Komponente als Block ein; die `overlay.md` des Starters enthält alle, bereit zum Kopieren.
 3. Verschieben Sie eine Komponente über oder unter die Karten, indem Sie ihren Block verschieben.
 4. Bleibt die Datei leer oder fehlt sie, hat die Startseite dieser Sprache keinen Hero.
 5. Mit `_content/<Sprache>/heroAfter.md` zeigen Sie unter dem Hero mehr, wie "Jetzt starten". Der Titel der Datei wird zur Überschrift, dann folgt ihr Text.

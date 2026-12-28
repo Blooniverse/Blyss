@@ -10,9 +10,6 @@ Replace these texts with your own, or delete the file. Once no language has it, 
 it from templates/hero.html, whose placeholders would otherwise stop the build.
 -->
 
-
-::::
-
 ```{componentMediaPlayer}
 ---
 title: Blyss in under a minute
@@ -50,7 +47,6 @@ textStyle: statement
   Your next website starts with one command: `npx blyss-ssg init my-site`
 ```
 
-
 ::::{grid} 1 1 3
 
 :::{card} Get started
@@ -67,3 +63,5 @@ The code, the issues and the releases of Blyss – open to everyone.
 :link: https://www.npmjs.com/package/blyss-ssg
 The package `blyss-ssg`, with its versions and its three dependencies.
 :::
+
+::::
