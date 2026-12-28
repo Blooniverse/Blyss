@@ -13,7 +13,7 @@ Dieses Buch ist selbst eine Vorführung: Eine Website kann mehrere Bücher haben
 1. [Leicht geschrieben](/de/books/demo/schreiben/): Seiten, Beiträge, Bücher, Entwürfe und eine Live-Vorschau – vom ersten Wort bis zum fertigen Text.
 2. [Reichhaltige Texte](/de/books/demo/reichhaltige-texte/): Aufgabenlisten, Hinweisboxen, Code, Formeln, Abbildungen, Fußnoten, Quellenangaben und Querverweise, die sich selbst nummerieren.
 3. [Widgets](/de/books/demo/widgets/): kleine interaktive Programme mitten im Text, vom Rezept nach Gästezahl bis zum Sonnensystem.
-4. [Komponenten](/de/books/demo/komponenten/): Galerien, Schieberegler, Diagramme, Datendiagramme und ein Markdown-Editor zum Ausprobieren – jeweils eingefügt mit einem Block.
+4. [Komponenten](/de/books/demo/komponenten/): native Markdown-Komponenten wie Galerien, Schieberegler, Diagramme, Datendiagramme und ein Markdown-Editor zum Ausprobieren – jeweils eingefügt mit einem Block.
 5. [Agentisches Co-Authoring](/de/books/demo/agentisches-co-authoring/): mit einem KI-Agenten im Wechsel schreiben, jeder Wechsel mit Namen und Datum.
 6. [Aussehen](/de/books/demo/aussehen/): das schlanke Theme, sein Layout, der Hero, das Overlay und ein Theme ganz nach Ihrem Geschmack.
 7. [Jede Sprache zuerst](/de/books/demo/sprachen/): eine Website, deren Sprachen gleichberechtigt sind, Seite für Seite verknüpft.

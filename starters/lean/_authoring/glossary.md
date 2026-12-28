@@ -23,7 +23,7 @@ The terms of the website in each of its languages. Add a column for each further
 | citation | Quellenangabe | `{cite}`, `{cite:p}`, `{cite:t}` |
 | source, of a text | Quelle | An entry in a `.bib` file, which a citation names by its key |
 | list of sources | Quellenverzeichnis | What Blyss lists below a text with citations, under the label `references` |
-| component | Komponente | A directory in `components/` |
+| component | Komponente | A native Markdown component of Blyss, a directory in `components/` |
 | component block, block | Komponentenblock, Block | A directive that shows a component, such as `{componentSlider}` |
 | data file | Datendatei | `<name>.data.js` of a component, which the build runs |
 | widget | Widget | A module of Javascript in `widgets/` that `{anywidget}` shows |

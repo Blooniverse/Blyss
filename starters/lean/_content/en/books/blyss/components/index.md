@@ -5,6 +5,10 @@ order: 4
 translationKey: blyss-components
 ---
 
+A *component* is a native Markdown component of Blyss: an element such as a gallery or a slider, which a text shows with a few lines of Markdown. [Widgets](#widgets) are not native. They are modules of Javascript that follow the specification of anywidget and can also run elsewhere, such as in Myst.
+
+Where Myst has a directive of its own, write that one: `{anywidget}` for a widget and `{mermaid}` for a [diagram](#diagrams-and-code-blocks). Myst can then show it as well. Names such as `{componentSlider}` are for what only Blyss has.
+
 ## Components of the starter
 
 The starter includes these components. Each doc of the [Demo Book](/en/books/demo/components/) shows one of them at work, with its code.
@@ -19,13 +23,13 @@ The starter includes these components. Each doc of the [Demo Book](/en/books/dem
 | `componentMermaid` | Mermaid diagrams; see [Diagrams and code blocks](#diagrams-and-code-blocks) | [Mermaid diagrams](/en/books/demo/components/mermaid-diagrams/) |
 | `componentFlowchart` | flowcharts drawn by flowchart.js | [Flowcharts](/en/books/demo/components/flowcharts/) |
 | `componentVegaLite` | Vega-Lite charts | [Vega-Lite charts](/en/books/demo/components/vega-lite-charts/) |
-| `componentAnywidget` | widgets, small interactive programs of your own; see [Widgets](#widgets) | [Widgets](/en/books/demo/widgets/) |
+| `componentAnywidget` | widgets, small interactive programs of your own, which a text shows with `{anywidget}`; see [Widgets](#widgets) | [Widgets](/en/books/demo/widgets/) |
 | `componentLiveDemo` | Markdown that visitors edit beside its result; see [Markdown in the browser](#markdown-in-the-browser) | [Live demo](/en/books/demo/components/live-demo/) |
 | `componentFlower` | an experimental flower that loses a petal at each click | [Flower](/en/books/demo/components/flower/) |
 
 ## Files and usage
 
-A *component* is a directory `components/<name>/`, named with Latin letters and digits starting with a letter. It holds:
+A component is a directory `components/<name>/`, named with Latin letters and digits starting with a letter. It holds:
 
 - `<name>.html`: its template, the only required file. It can link to its own `<name>.css` and `<name>.js`.
 - `<name>.data.js`: optional; it checks settings and prepares template values.
@@ -278,7 +282,7 @@ The starter includes three diagram components, each for the fenced code blocks o
 
 See [Markdown spice](/en/books/blyss/authoring/markdown-spice/#diagrams) for examples. The browser loads each library only when a diagram comes near the window or its overlay opens. Code remains visible without Javascript or if drawing fails. Localised component files provide error messages and flowchart yes/no labels.
 
-Each diagram's settings and library URLs are documented in `blyss.config.js`. A block such as `{componentMermaid}` supplies a title and settings for one diagram, followed by its code. Vega-Lite expects JSON and stops the build if it is invalid; `"width": "container"` makes a chart as wide as the text. Diagrams inherit the surrounding font; flowchart colour is set in `components/componentFlowchart/componentFlowchart.css`.
+Each diagram's settings and library URLs are documented in `blyss.config.js`. A block such as `{mermaid}` or `{componentFlowchart}` supplies a title and settings for one diagram, followed by its code. Vega-Lite expects JSON and stops the build if it is invalid; `"width": "container"` makes a chart as wide as the text. Diagrams inherit the surrounding font; flowchart colour is set in `components/componentFlowchart/componentFlowchart.css`.
 
 A component can claim fenced-code languages by exporting `languages`, for example `export const languages = ["mermaid"];` from its data file:
 
@@ -318,6 +322,8 @@ A *widget* is a module of Javascript that fills its place on a page with somethi
 - The text after the name is the path of the module.
 - `css` is the path of a stylesheet, and `class` names classes for the element that holds the widget.
 - The text is the data of the widget, an object in JSON. Without it, the widget starts without data.
+
+The starter's component `componentAnywidget` serves this directive. A block `{componentAnywidget}` with the path in its setting `module` shows the same widget. Write `{anywidget}` all the same: Myst knows only this name, and a misspelt option stops the build. The block would ignore it.
 
 The browser loads the module when the widget comes near the window. If the widget cannot be shown, a message tells why. Without Javascript, a text takes its place. The message and the text are in `_content/<language>/components/componentAnywidget.md`. As with other components, a widget cannot stand in a card with a URL.
 

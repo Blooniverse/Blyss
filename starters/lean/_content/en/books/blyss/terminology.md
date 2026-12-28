@@ -19,7 +19,7 @@ Many programs use the same words for different things. This doc sums up the term
 | *fragment* | a text that a template shows, such as `footer.md` on every page | [Fragments](/en/books/blyss/authoring/pages-and-posts/#fragments-and-components) |
 | *region* | the hero or the overlay | [Hero and overlay](/en/books/blyss/templates/#hero-and-overlay) |
 | *directive* | a part of a text that names its kind in braces, such as `{note}` | [Directives](/en/books/blyss/authoring/markdown-spice/#directives) |
-| *component* | a reusable element in `components/`: a template and, if need be, a stylesheet, a script and a data file | [Components](/en/books/blyss/components/) |
+| *component* | a native Markdown component of Blyss, a reusable element in `components/`: a template and, if need be, a stylesheet, a script and a data file | [Components](/en/books/blyss/components/) |
 | *block* | a directive that shows a component, such as `{componentSlider}` | [Blocks](/en/books/blyss/components/#blocks) |
 | *data file* | the Javascript that prepares a component while the website is built | [Component templates and data](/en/books/blyss/components/#component-templates-and-data) |
 | *widget* | a small interactive program that `{anywidget}` shows | [Widgets](/en/books/blyss/components/#widgets) |

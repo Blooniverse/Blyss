@@ -19,7 +19,7 @@ Viele Programme verwenden dieselben Wörter für Verschiedenes. Dieses Dokument 
 | *Fragment* | ein Text, den eine Vorlage zeigt, etwa `footer.md` auf jeder Seite | [Fragmente](/de/books/blyss/verfassen/seiten-und-beitraege/#fragmente-und-komponenten) |
 | *Bereich* | der Hero oder das Overlay | [Hero und Overlay](/de/books/blyss/vorlagen/#hero-und-overlay) |
 | *Direktive* | ein Teil eines Textes, der seine Art in geschweiften Klammern nennt (etwa `{note}`) | [Direktiven](/de/books/blyss/verfassen/markdown-wuerze/#direktiven) |
-| *Komponente* | ein wiederverwendbares Element in `components/`: eine Vorlage und bei Bedarf ein Stylesheet, ein Skript und eine Datendatei | [Komponenten](/de/books/blyss/komponenten/) |
+| *Komponente* | eine native Markdown-Komponente von Blyss, ein wiederverwendbares Element in `components/`: eine Vorlage und bei Bedarf ein Stylesheet, ein Skript und eine Datendatei | [Komponenten](/de/books/blyss/komponenten/) |
 | *Block* | eine Direktive, die eine Komponente zeigt, etwa `{componentSlider}` | [Blöcke pro Verwendung](/de/books/blyss/komponenten/#blöcke-pro-verwendung) |
 | *Datendatei* | das Javascript, das eine Komponente beim Erstellen der Website vorbereitet | [Vorlagen und Daten der Komponenten](/de/books/blyss/komponenten/#vorlagen-und-daten-der-komponenten) |
 | *Widget* | ein kleines interaktives Programm, das `{anywidget}` zeigt | [Widgets](/de/books/blyss/komponenten/#widgets) |

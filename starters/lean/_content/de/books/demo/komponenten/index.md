@@ -5,7 +5,7 @@ order: 4
 translationKey: demo-components
 ---
 
-Eine *Komponente* ist ein fertiger Baustein, etwa eine Galerie oder ein Schieberegler. Sie setzen ihn mit einem Block aus zwei Zeilen in eine Seite, einen Beitrag oder ein Dokument. Mit eigenen Einstellungen und eigenem Text zeigt dieselbe Komponente an jeder Stelle andere Bilder, Texte und Einstellungen; ihre Vorgaben bleiben dabei unverändert.
+Eine *Komponente* ist eine native Markdown-Komponente von Blyss: ein fertiger Baustein, etwa eine Galerie oder ein Schieberegler. Sie setzen ihn mit einem Block aus zwei Zeilen in eine Seite, einen Beitrag oder ein Dokument. Mit eigenen Einstellungen und eigenem Text zeigt dieselbe Komponente an jeder Stelle andere Bilder, Texte und Einstellungen; ihre Vorgaben bleiben dabei unverändert.
 
 ```{componentGallery}
 ---
@@ -16,6 +16,8 @@ heightOverall: 5rem
 - ![Der See am Mittag unter einem leuchtend blauen Himmel](/assets/img/demo/components/noon.svg) Mittag
 - ![Der See bei Nacht unter einer Mondsichel](/assets/img/demo/components/night.svg) Nacht
 ```
+
+[Widgets](/de/books/demo/widgets/) sind etwas anderes: kleine Programme in Javascript, die ein Text mit der Direktive `{anywidget}` von Myst zeigt.
 
 ## Die Dokumente dieses Kapitels
 
