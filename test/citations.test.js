@@ -1,0 +1,215 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after, before, describe, test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { readBibtex } from "../src/build/bibtex.js";
+import { indexSources } from "../src/build/citations.js";
+import { languagesOf } from "../src/build/languages.js";
+import { citeWith, readWith, renderDocument, renderMarkdown } from "../src/build/markdown.js";
+
+const cli = join(fileURLToPath(new URL("..", import.meta.url)), "bin", "blyss.js");
+
+// The labels of a language whose texts can cite the sources of a .bib file, read by marked or by another reader.
+function labelsWith(bibtex, reader) {
+  const { languages } = languagesOf({ site: { languages: { en: { label: "English", locale: "en" } } } });
+  citeWith(indexSources(readBibtex(bibtex, "sources.bib")), languages);
+  readWith(reader, languages);
+  return languages.en.labels;
+}
+
+const textOf = html => html.replace(/ <a [^>]*role="doc-backlink".*?<\/a>/g, "").replace(/<\/?em>/g, "*").split(/<[^>]*>/).join("")
+  .replace(/&(?:amp|quot|#39);/g, entity => ({ "&amp;": "&", "&quot;": '"', "&#39;": "'" })[entity]);
+// What a page shows of a source: the citation in its text and the reference below it.
+function shown(entry, role = "cite") {
+  const html = renderDocument(`{${role}}\`x\``, "text.md", labelsWith(entry));
+  return [/<p>(.*)<\/p>/, /<li id="bib:1">(.*)<\/li>/].map(pattern => textOf(pattern.exec(html)[1]));
+}
+
+const library = `
+@article{ada, author = {Lovelace, Ada}, title = {Notes}, journal = {Memoirs}, volume = 3, number = 2, pages = {666--731}, year = 1843, doi = {10.1000/Ada}}
+@book{two, author = {Grace Hopper and Alan Turing}, title = {Machines}, publisher = {Press}, year = {1950}}
+@book{three, author = {One, A. and Two, B. and Three, C.}, title = {Many}, publisher = {Press}, year = {2001}}
+`;
+
+describe("a citation", () => {
+  test("names the authors and the year of its source, in a sentence or in brackets, with a text before and after it", () => {
+    const labels = labelsWith(library);
+    const cited = markdown => textOf(/<p>(.*)<\/p>/s.exec(renderDocument(markdown, "text.md", labels))[1]);
+    assert.equal(cited("{cite}`ada`"), "Lovelace (1843)");
+    assert.equal(cited("{cite:t}`two`"), "Hopper & Turing (1950)");
+    assert.equal(cited("{cite:p}`three`"), "(One *et al.*, 2001)");
+    assert.equal(cited("{cite:p}`{see}ada{p. 7, note}; two,three`"), "(see Lovelace, 1843, p. 7, note; Hopper & Turing, 1950; One *et al.*, 2001)");
+    assert.equal(cited("{cite}`{as}ada{p. 7}, two`"), "as Lovelace (1843, p. 7), Hopper & Turing (1950)");
+    for (const doi of ["10.1000/ADA", "https://doi.org/10.1000/ada", "doi:10.1000/ada"]) assert.equal(cited(`{cite}\`${doi}\``), "Lovelace (1843)");
+  });
+
+  test("links to its source, which the page lists once, after the footnotes, in the order in which it cites the sources", () => {
+    const html = renderDocument("{cite}`two`[^n] {cite:p}`ada, two`\n\n[^n]: See {cite}`three`.\n", "text.md", labelsWith(library));
+    assert.ok(html.includes('<a href="#bib:1" id="citeref:1" role="doc-biblioref">Hopper &amp; Turing (1950)</a>'), html);
+    assert.ok(html.includes('<a href="#bib:1" id="citeref:1:2" role="doc-biblioref">Hopper &amp; Turing, 1950</a>'), html);
+    const [, list] = html.split('<section class="references" role="doc-bibliography" aria-label="References">\n<h2>References</h2>\n<ol>\n');
+    assert.ok(html.indexOf('class="footnotes"') < html.indexOf('class="references"'));
+    assert.deepEqual([...list.matchAll(/<li id="bib:(\d)">(\w+)/g)].map(([, number, name]) => `${number} ${name}`), ["1 Hopper", "2 Lovelace", "3 One"]);
+    assert.match(list, /<a href="#citeref:1" role="doc-backlink" aria-label="Back to the text">↩︎<\/a> <a href="#citeref:1:2" [^>]*>↩︎<sup>2<\/sup><\/a><\/li>/);
+    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(` id="${id}"`), id);
+  });
+
+  test("becomes text where a link cannot hold it: in a reference to its heading and in the title of a card with a URL", () => {
+    const html = renderDocument("(h)=\n## On {cite}`ada`\n\nSee [](#h).\n\n:::{card} By {cite}`two`\n:link: https://example.org/\n:::\n", "text.md", labelsWith(library));
+    assert.ok(html.includes('See <a href="#h">On Lovelace (1843)</a>.'), html);
+    assert.ok(html.includes('<a href="https://example.org/">By <span id="citeref:2">Hopper &amp; Turing (1950)</span></a>'), html);
+  });
+
+  test("stays as it is written within a link and in the text of a component", () => {
+    const labels = labelsWith(library);
+    const written = "{cite}<code>ada</code>";
+    assert.equal(renderDocument("[a {cite}`ada`](/b)", "text.md", labels), `<p><a href="/b">a ${written}</a></p>\n`);
+    assert.equal(renderMarkdown("{cite}`ada`", "text.md", labels), `<p>${written}</p>\n`);
+  });
+
+  test("stops the build if it names no source, as does a label with the id of a citation", () => {
+    const labels = labelsWith(library);
+    for (const [markdown, key] of [["{cite}`adda`", "adda"], ["{cite:p}`ada; Ada`", "Ada"], ["{cite}` `", ""]]) {
+      assert.throws(() => renderDocument(markdown, "text.md", labels), { name: "BlyssError",
+        message: `Cannot build text.md: its citation ${markdown} names no source: no .bib file of the website has an entry with the key or the DOI "${key}".\n` +
+          "Add the entry to a .bib file in the directory of the content, or correct the key." });
+    }
+    assert.throws(() => renderDocument("(bib:1)=\n## H\n\n{cite}`ada`", "text.md", labels), /its label "bib:1" is the id of a citation/);
+  });
+
+  test("reads the same with myst-parser", async context => {
+    const { readMyst } = await import("../src/build/myst.js").catch(() => ({}));
+    if (!readMyst) return context.skip("myst-parser is not installed");
+    for (const markdown of [
+      "## {cite}`ada`\n\n{ cite:p }`{see *a*}ada{p. 7}; two` **{cite:t}``three``** {cite:year}`ada`\n",
+      "[a {cite}`ada`](/b) ![c {cite:p}`ada`](/d.png) `{cite}` \\{cite}`ada` H{sub}`{cite}``ada``\n",
+      "- {cite}`ada`[^n]\n\n| {cite:p}`two` |\n| - |\n| {cite}`ada,\n\n[^n]: {cite}`three`\n",
+      "Text {cite:p}`ada,\ntwo` <a href=\"/a\">{cite}`ada`</a>\n"
+    ]) {
+      assert.equal(renderDocument(markdown, "text.md", labelsWith(library, readMyst)), renderDocument(markdown, "text.md", labelsWith(library)), markdown);
+    }
+  });
+});
+
+describe("a reference", () => {
+  test("shows who, when, what and where, as APA has it", () => {
+    for (const [entry, citation, reference] of [
+      ["@article{x, author={Lovelace, Ada}, title={Notes}, journaltitle={Memoirs}, volume=3, number=2, pages={666-731}, date={1843-09-01}, doi={https://doi.org/10.1/a}}",
+        "Lovelace (1843)", "Lovelace, A. (1843). Notes. *Memoirs*, *3*(2), 666–731. https://doi.org/10.1/a"],
+      ["@book{x, author={Knuth, Donald E.}, title={The Book}, edition={2nd}, publisher={Press}, year=1984}",
+        "Knuth (1984)", "Knuth, D. E. (1984). *The Book* (2nd ed.). Press."],
+      ["@incollection{x, author={A. Bee}, title={Why?}, booktitle={Book}, editor={C. Dee and E. Eff}, pages={5}, volume=2, publisher={P}, year=2000}",
+        "Bee (2000)", "Bee, A. (2000). Why? In C. Dee & E. Eff (Eds.), *Book* (Vol. 2, p. 5). P."],
+      ["@techreport{x, author={Doe, J. and Roe, R.}, title={A report}, institution={Lab}, number=7, year=2010}",
+        "Doe & Roe (2010)", "Doe, J., & Roe, R. (2010). *A report* (No. 7). Lab."],
+      ["@book{x, editor={Doe, Jane}, title={Collected}, year={2010}}", "Doe (2010)", "Doe, J. (Ed.). (2010). *Collected*."],
+      ["@online{x, title={A page}, url={https://example.org/a\\_b?c=1&d=2}}", "A page (n.d.)", "*A page*. (n.d.). https://example.org/a_b?c=1&d=2"],
+      ["@misc{x, author={Euler, L. and others}, title={P}, eprint={2101.1}, archiveprefix={arXiv}, year={in press}}",
+        "Euler *et al.* (in press)", "Euler, L., et al. (in press). *P*. https://arxiv.org/abs/2101.1"]
+    ]) {
+      assert.deepEqual(shown(entry), [citation, reference]);
+    }
+    for (const [edition, words] of [["1", "1st ed."], ["22", "22nd ed."], ["3rd", "3rd ed."], ["11", "11th ed."], ["{Revised}", "Revised ed."], ["2nd ed.", "2nd ed."], ["{3. Auflage}", "3rd ed."]]) {
+      assert.ok(shown(`@book{x, title={T}, edition={${edition}}}`)[1].includes(`(${words})`), edition);
+    }
+    const many = Array.from({ length: 21 }, (_, at) => `N${String.fromCharCode(97 + at)}, A.`);
+    assert.ok(shown(`@book{x, title={T}, year=1, author={${many.join(" and ")}}}`)[1].includes(", Ns, A., … Nu, A. ("));
+  });
+
+  test("reads the names of BibTeX in each of their forms", () => {
+    for (const [name, citation, reference] of [
+      ["Ludwig van Beethoven", "van Beethoven", "van Beethoven, L."], ["de la Cruz, María", "de la Cruz", "de la Cruz, M."],
+      ["King, Jr., Martin Luther", "King", "King, M. L., Jr."], ["{Barnes and Noble}", "Barnes and Noble", "Barnes and Noble."],
+      ["Jean-Luc Picard", "Picard", "Picard, J.-L."], ["Plato", "Plato", "Plato."], ['Kurt G{\\"o}del', "Gödel", "Gödel, K."],
+      ["{\\'E}mile Zola", "Zola", "Zola, É."], ["Sartre, J.-P.", "Sartre", "Sartre, J.-P."],
+      ["family=Gogh, given={Vincent Willem}, given-i=VW, prefix=van, useprefix=true", "van Gogh", "van Gogh, V. W."],
+      ["family=Alembert, given=Jean, prefix=d'", "d'Alembert", "d'Alembert, J."]
+    ]) {
+      const [inText, inList] = shown(`@book{x, title={T}, year=2000, author={${name}}}`);
+      assert.deepEqual([inText, inList], [`${citation} (2000)`, `${reference} (2000). *T*.`]);
+    }
+  });
+
+  test("shows LaTeX as text, with its accents, letters, signs and formulas, and escapes HTML", () => {
+    const title = written => shown(`@misc{x, title={${written}}, year=2000}`)[0].replace(/ \(2000\)$/, "");
+    for (const [written, text] of [
+      ["\\'{e} \\`a \\^{\\i} {\\~n} \\c{c} \\v{s} \\H{o} \\\"{\\i}", "é à î ñ ç š ő ï"], ["{\\ss} \\o{} \\AE{} \\L{}\\'od\\'z", "ß ø Æ Łódź"],
+      ["A {DNA} \\& B -- 5\\% \\emph{big}", "A DNA & B – 5% big"], ["``Quoted'' and so-called", '"Quoted" and so-called'],
+      ["R\\&D &amp; more", "R&D & more"], ["a~b\n  c", "a\u00a0b c"], ["\\$5 and <b>", "$5 and &lt;b&gt;"],
+      ["A {\\textbar} B: p {\\textless} 0.05", "A | B: p &lt; 0.05"], ["The \\{\\vphantom{\\}}x\\vphantom{\\{}\\} package", "The {x} package"], ["z.\\,B. a\\;b\\!c\\@", "z.\u202fB. a bc"]
+    ]) assert.equal(title(written), text);
+    const html = renderDocument("{cite}`x`", "text.md", labelsWith("@misc{x, title={On $x^2$}, year=2000}"));
+    assert.match(html, /<em>On <math>.*<\/math><\/em>/);
+  });
+});
+
+describe("a .bib file", () => {
+  test("can hold comments, macros, quotes, brackets and entries that take fields from another one", () => {
+    const sources = readBibtex(`Mail me@example.org.\n% @misc{old,\n%   title = {Old}\n% }\n@comment{ @misc{no, title={No}} }\n@preamble{"x"}\n@string{p = "Press"}\n` +
+      '@Book(one, Title = "A {"}quoted{"} " # {title}, publisher = p # " Ltd", year = 2000)\n' +
+      "@inproceedings{two, title={Talk}, crossref={three}} @proceedings{three, title={Talks}, subtitle={All}, year={2001},}\n" +
+      "@article{four, title={Text}, crossref={five}} @periodical{five, title={Journal}, volume=3, year=2002}", "sources.bib");
+    assert.deepEqual(sources.map(({ key, line, year }) => [key, line, year]), [["one", 8, "2000"], ["two", 9, "2001"], ["three", 9, "2001"],
+      ["four", 10, "2002"], ["five", 10, "2002"]]);
+    assert.equal(sources[0].title[0].text, 'A "quoted" title');
+    assert.equal(sources[0].publisher[0].text, "Press Ltd");
+    assert.deepEqual([sources[1].book[0].text, sources[1].bookSubtitle[0].text, sources[1].subtitle], ["Talks", "All", []]);
+    assert.deepEqual([sources[3].journal[0].text, sources[3].book], ["Journal", []]);
+  });
+
+  test("stops the build with the line of an entry that is broken", () => {
+    for (const [broken, problem] of [
+      ["@misc{a, title={x}", 'does not end: it lacks a "}".'], ["@misc{a, title={x", 'does not end: it lacks a "}".'],
+      ['@misc{a, title="x}', "does not end: it lacks a quotation mark or a brace."], ["@misc{ , title={x}}", "has no key, such as smith2024 in @article{smith2024, …}."],
+      ["@misc{a, title}", "has something on line 3 that is no field, such as year = {2024}."], ["@misc{a, title=}", "has a field without a value."]
+    ]) {
+      assert.throws(() => readBibtex(`@misc{ok, title={Fine}}\n\n${broken}`, "sources.bib"),
+        { name: "BlyssError", message: `Cannot build sources.bib: the entry on line 3 ${problem}`, file: "sources.bib", line: 3 });
+    }
+  });
+});
+
+describe("the build of a website with .bib files", () => {
+  let site;
+  const run = (...args) => spawnSync(process.execPath, [cli, ...args], { cwd: site, encoding: "utf8" });
+  before(async () => {
+    site = await mkdtemp(join(tmpdir(), "blyss-citations-"));
+    assert.equal(run("init", ".").status, 0);
+    for (const language of ["en", "de"]) {
+      await writeFile(join(site, "_content", language, "pages", "cited.md"), "---\ntitle: Cited\ntranslationKey: cited\n---\n\n{cite}`x-one` {cite}`x-two`\n");
+    }
+    await writeFile(join(site, "_content", "one.bib"), "@misc{x-one, title={One}, year=2000}\n@misc{x-same, title={Same}}\n");
+    await writeFile(join(site, "_content", "de", "two.bib"), "@book{x-two, title={Two}, edition={2nd}}\n@misc{x-same, title={Same}}\n");
+    await writeFile(join(site, "_content", "._one.bib"), "@misc{");
+  });
+  after(() => rm(site, { recursive: true, force: true }));
+
+  test("reads them all for the texts of every language, with the words of that language, and publishes none", async () => {
+    const result = run("build");
+    assert.equal(result.status, 0, result.stderr);
+    assert.doesNotMatch(result.stdout, /x-same|\.bib/);
+    const read = language => readFile(join(site, "public", language, "pages", "cited", "index.html"), "utf8");
+    assert.ok((await read("en")).includes(">Two (n.d.)</a>"));
+    const german = await read("de");
+    assert.ok(german.includes(">Two (o. J.)</a>"));
+    assert.ok(german.includes("<h2>Quellen</h2>"));
+    assert.ok(german.includes("<em>Two</em> (2. Aufl.)"));
+  });
+
+  test("warns of a key of two different sources, and names the file and the line of a broken entry", async () => {
+    const file = join("_content", "de", "two.bib");
+    const source = await readFile(join(site, file), "utf8");
+    await writeFile(join(site, file), `${source}@misc{x-one, title={Another}, year=2001}\n`);
+    const { ok, warnings } = JSON.parse(run("check", "--json").stdout);
+    assert.equal(ok, true);
+    assert.deepEqual(warnings.filter(({ message }) => message.includes("x-one")), [{ file: join("_content", "one.bib"),
+      message: `Its entry "x-one" on line 1 replaces another one with that key on line 3 of ${file}: give each source a key of its own.` }]);
+    await writeFile(join(site, file), `${source}@misc{x-one, title}\n`);
+    const { errors } = JSON.parse(run("check", "--json").stdout);
+    assert.deepEqual(errors.map(error => [error.file, error.line]), [[file, 3]]);
+    await writeFile(join(site, file), source);
+  });
+});

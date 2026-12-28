@@ -1,4 +1,5 @@
 import { BlyssError } from "../errors.js";
+import { citeOf, cites } from "./citations.js";
 import { dateAdvice, isDate } from "./dates.js";
 import { readFrontMatter, unquote } from "./front-matter.js";
 import { escapeHtml } from "./html.js";
@@ -504,10 +505,10 @@ const renderers = {
     return `<div class="card-header">${this.parser.parseInline(tokens)}</div>\n`;
   },
   // A link holds no further link, so that the title of a card that is one shows those of its own as text, and the
-  // references of its footnotes after it.
+  // references of its footnotes after it. A citation keeps its id there, to which the list of the sources links back.
   cardTitle({ url, tokens }) {
     const title = url === undefined ? tokens
-      : [{ type: "link", raw: "", href: url, title: null, text: "", tokens: plain(tokens) }, ...notesOf(tokens)];
+      : [{ type: "link", raw: "", href: url, title: null, text: "", tokens: plain(tokens, citation => [{ ...citation, unlinked: true }]) }, ...notesOf(tokens)];
     return `<p class="card-title">${this.parser.parseInline(title)}</p>\n`;
   },
   cardFooter({ tokens }) {
@@ -610,11 +611,13 @@ function shownOf(target) {
 }
 
 // The tokens of a name within a link, which holds neither a link, in Markdown or in HTML, nor the reference of a
-// footnote: of a link in HTML, the tags <a …> and </a> go, and what stands between them stays.
+// footnote; a citation, which is a link as well, becomes its text. Of a link in HTML, the tags <a …> and </a> go, and
+// what stands between them stays.
 const anchorTag = /^<\/?a(?=[\s/>])/i;
-const plain = tokens => tokens.flatMap(token => (token.type === "link" ? plain(token.tokens)
+const plain = (tokens, cited = citation => plain(citation.tokens)) => tokens.flatMap(token => (token.type === "link" ? plain(token.tokens, cited)
+  : token.type === "citation" ? cited(token)
   : token.type === "footnoteRef" || (token.type === "html" && anchorTag.test(token.text)) ? []
-  : Array.isArray(token.tokens) ? [{ ...token, tokens: plain(token.tokens) }] : [token]));
+  : Array.isArray(token.tokens) ? [{ ...token, tokens: plain(token.tokens, cited) }] : [token]));
 
 // The references of the footnotes within tokens, in their order.
 const notesOf = tokens => tokens.flatMap(token => (token.type === "footnoteRef" ? [token]
@@ -714,7 +717,7 @@ export function plainRole(name, text, raw) {
   return { type: "role", raw, element: elements[name], title: title?.trim(), tokens: [{ ...words(escapeHtml(shown), true), raw: shown }] };
 }
 
-const inlineRoles = [...references, ...Object.keys(elements)];
+const inlineRoles = [...references, ...cites, ...Object.keys(elements)];
 const inlineRole = roleOf(inlineRoles);
 const opensRole = new RegExp(`${nameOf(inlineRoles)}\``);
 
@@ -781,6 +784,7 @@ export function directives(reading, interrupts) {
         if (isPlain(name)) return plainRole(name, written, raw);
         if (elementOf(name)) return { type: "role", raw, element: elementOf(name), tokens: this.lexer.inlineTokens(written.trim()) };
         if (!reading.document || this.lexer.state.inLink) return undefined;
+        if (cites.includes(name)) return reading.sources && citeOf(name, written, raw);
         const [, text = "", label = match[3].trim()] = /^([\s\S]*?)\s*<([^<>\s]+)>$/.exec(match[3].trim()) ?? [];
         return { type: "link", raw: match[0], href: `#${label}`, title: null, text, reference: true, tokens: text ? [words(text)] : [] };
       }

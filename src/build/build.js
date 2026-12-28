@@ -5,6 +5,8 @@ import { BlyssError, BlyssErrors } from "../errors.js";
 import { dateAdvice, isDate } from "./dates.js";
 import { takeIgnoredOptions } from "./directives.js";
 import { loadComponents } from "./components.js";
+import { readBibtex } from "./bibtex.js";
+import { indexSources } from "./citations.js";
 import { assertFeedUrls, createFeeds } from "./feeds.js";
 import { hostingFiles, hostingOf } from "./hosting.js";
 import { withBasePath, withExternalLinks } from "./html.js";
@@ -13,7 +15,7 @@ import { namedFiles } from "./files.js";
 import { readFragments } from "./fragments.js";
 import { listOrValue, readFrontMatter } from "./front-matter.js";
 import { languagesOf } from "./languages.js";
-import { readWith } from "./markdown.js";
+import { citeWith, readWith } from "./markdown.js";
 import { deletedOutputOf, isSystemFile, resolvePaths } from "./paths.js";
 import { renderRecord, withRecentPosts } from "./render.js";
 import { assertSite, basePathOf, booksOf, isBookName, layoutOf, orderBooks, refuse } from "./settings.js";
@@ -27,13 +29,13 @@ import { indexTranslations } from "./translations.js";
 // posts and the docs of the books, each book a directory of books/.
 const sections = { pages: 'page', posts: 'post', books: 'book' };
 
-async function findMarkdownFiles(directory) {
+async function findFiles(directory, extension) {
   const entries = await readdir(directory, { withFileTypes: true });
   const files = [];
   for (const entry of entries) {
     const path = join(directory, entry.name);
-    if (entry.isDirectory()) files.push(...await findMarkdownFiles(path));
-    else if (entry.isFile() && extname(entry.name).toLowerCase() === ".md" && !isSystemFile(entry.name)) files.push(path);
+    if (entry.isDirectory()) files.push(...await findFiles(path, extension));
+    else if (entry.isFile() && extname(entry.name).toLowerCase() === extension && !isSystemFile(entry.name)) files.push(path);
   }
   return files;
 }
@@ -96,6 +98,26 @@ function assertDates(file, metadata) {
   }
 }
 
+// The sources that every text of the website can cite: as in MyST, those of all the .bib files of its content, in any
+// language. A key stands for one source: of two different ones, the last counts, and the author is warned.
+async function readSources(projectDir, contentDirectory) {
+  const files = (await findFiles(contentDirectory, ".bib")).sort();
+  const read = await eachChecked(files, path => relative(projectDir, path), async path =>
+    readBibtex(await readFile(path, "utf8"), relative(projectDir, path)));
+  const known = new Map();
+  const warnings = [];
+  const contentOf = source => JSON.stringify(source, (name, value) => (["file", "line"].includes(name) ? undefined : value));
+  for (const source of read.flat()) {
+    const other = known.get(source.key);
+    if (other && contentOf(other) !== contentOf(source)) {
+      warnings.push({ file: source.file, message: `Its entry "${source.key}" on line ${source.line} replaces another one with that key ` +
+        `on line ${other.line} of ${other.file}: give each source a key of its own.` });
+    }
+    known.set(source.key, source);
+  }
+  return { sources: indexSources(read.flat()), warnings };
+}
+
 // Runs work for each item and returns its results. The errors of Blyss that it throws for an item are gathered and
 // thrown together, each with the file that it names, once every item has run: a website with several faulty files
 // names them all at once. That file is the one of the item, unless the error has one of its own, as that of a
@@ -130,7 +152,7 @@ function isDraft(file, metadata) {
 
 // drafts tells whether the build includes the drafts. One that it leaves out is returned with the type "draft".
 async function discoverContent(projectDir, config, contentDirectory, locate, drafts) {
-  const found = await findMarkdownFiles(contentDirectory).catch(error => {
+  const found = await findFiles(contentDirectory, ".md").catch(error => {
     if (error.code !== "ENOENT") throw error;
     const directory = join(relative(projectDir, contentDirectory), sep);
     throw new BlyssError(`Cannot build without ${directory}: it holds the content of the website, in a directory for each language ` +
@@ -333,6 +355,8 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
     readOptionalTemplate('hero.html'),
     readOptionalTemplate('overlay.html')
   ]);
+  const bibliography = await readSources(projectDir, contentDirectory);
+  citeWith(bibliography.sources, config.site.languages);
   const content = discovered.filter(record => ['page', 'post', 'book'].includes(record.type));
   // The books are the directories of books/ with Markdown, drafts included, as blyss new finds them; books orders them.
   config.books = orderBooks(config.books, discovered.flatMap(record => record.book ?? []));
@@ -383,7 +407,8 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
     });
     return { record, html: withBasePath(withExternalLinks(html, config.site.baseUrl), basePath) };
   }, { sequential: true });
-  const ignored = [...content.flatMap(record => unknownFieldsOf(fileOf(record), record.metadata)), ...takeIgnoredOptions(), ...files.warnings];
+  const ignored = [...content.flatMap(record => unknownFieldsOf(fileOf(record), record.metadata)), ...takeIgnoredOptions(), ...files.warnings,
+    ...bibliography.warnings];
   return { config, content, records, pages, leftOut, ignored, components, files, translationIndex, publicDirectory,
     staticDirectory, hosted, feeds };
 }

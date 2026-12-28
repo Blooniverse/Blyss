@@ -42,7 +42,7 @@ describe("the renderer of Blyss in the browser", () => {
 
   test("is published as the modules of the build, each import among them, with the licences", async () => {
     const names = await files(published);
-    for (const module of ["errors.js", "build/directives.js", "build/front-matter.js", "build/html.js", "build/markdown.js", "build/settings.js"]) {
+    for (const module of ["errors.js", "build/citations.js", "build/directives.js", "build/front-matter.js", "build/html.js", "build/markdown.js", "build/settings.js"]) {
       assert.equal(await readFile(join(published, module), "utf8"), await readFile(join(root, "src", module), "utf8"), module);
     }
     // A browser finds a module only by its path: none is imported by the name of a package or of a part of Node.js.

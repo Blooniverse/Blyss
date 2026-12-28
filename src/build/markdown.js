@@ -1,4 +1,5 @@
 import { BlyssError } from "../errors.js";
+import { fillCite, referenceOf, sourceNamed } from "./citations.js";
 import { directives, labelDocument, referDocument } from "./directives.js";
 import { escapeHtml } from "./html.js";
 import { hljs, Marked, temml } from "./libraries.js";
@@ -10,7 +11,7 @@ import { hljs, Marked, temml } from "./libraries.js";
 // The text that is being read: its file, which the errors of its formulas and of its directives name, the labels of
 // its language, which title its callouts, whether it is the text of a page, of a post or of a doc, which alone has
 // labels and numbers, and the names of the components that it can show (see directives.js).
-const reading = { file: undefined, labels: undefined, document: false, names: undefined };
+const reading = { file: undefined, labels: undefined, document: false, names: undefined, sources: undefined };
 
 // Formulas are LaTeX, which Temml turns into MathML. As in Pandoc, $…$ is a formula within a text: no space follows
 // its first $ or precedes its second, and no digit follows that one, so that "$5 and $10" stays a text; it ends
@@ -141,8 +142,7 @@ const footnotes = {
     name: "footnotes",
     renderer({ notes, labels }) {
       const items = notes.map(({ number, references, tokens }) => {
-        const back = references.map(({ id }, count) =>
-          `<a href="#${id}" role="doc-backlink" aria-label="${escapeHtml(labels.backToText)}">↩︎${count ? `<sup>${count + 1}</sup>` : ""}</a>`).join(" ");
+        const back = backTo(references, labels);
         const html = renderTokens(tokens);
         // The links back follow the text of the footnote in its last paragraph, if it ends with one.
         return `<li id="fn:${number}">\n${html.endsWith("</p>\n") ? `${html.slice(0, -5)} ${back}</p>\n` : `${html}<p>${back}</p>\n`}</li>`;
@@ -163,9 +163,32 @@ const footnotes = {
   }]
 };
 
+// The links back from a footnote or a source to where the text refers to it. They follow its last words.
+const backTo = (references, { backToText }) => references.map(({ id }, count) =>
+  `<a href="#${id}" role="doc-backlink" aria-label="${escapeHtml(backToText)}">↩︎${count ? `<sup>${count + 1}</sup>` : ""}</a>`).join(" ");
+
+// The citations of the text of a page, of a post or of a doc (see citations.js), each a link to its source in the list
+// that follows the text, which links back.
+const citations = {
+  extensions: [{
+    name: "cite",
+    renderer({ tokens }) { return this.parser.parseInline(tokens); }
+  }, {
+    name: "citation",
+    renderer({ number, id, unlinked, tokens }) {
+      const text = this.parser.parseInline(tokens);
+      return unlinked ? `<span id="${id}">${text}</span>` : `<a href="#bib:${number}" id="${id}" role="doc-biblioref">${text}</a>`;
+    }
+  }, {
+    name: "sources",
+    renderer: ({ sources, labels }) => `<ol>\n${sources.map(({ source, references }, at) =>
+      `<li id="bib:${at + 1}">${renderInlineTokens(referenceOf(source, labels))} ${backTo(references, labels)}</li>\n`).join("")}</ol>\n`
+  }]
+};
+
 const myst = directives(reading, interrupts);
 const texts = new Marked(math, code, myst);
-const documents = new Marked(math, code, myst, footnotes);
+const documents = new Marked(math, code, myst, footnotes, citations);
 
 // What reads the Markdown in place of marked's lexer, giving the tokens that marked would give: myst-parser, if a build
 // is told to use it (see readerOf in build.js and myst.js), and otherwise none. A build gives each of its languages
@@ -175,8 +198,15 @@ export const readWith = (read, languages) => {
   for (const { labels } of Object.values(languages)) readers.set(labels, read);
 };
 
+// The sources that the texts of a website can cite, those of its .bib files, by the labels of each language as well. The
+// browser has none: a citation stays as it is written there.
+const bibliographies = new WeakMap();
+export const citeWith = (sources, languages) => {
+  for (const { labels } of Object.values(languages)) bibliographies.set(labels, sources);
+};
+
 function read(file, labels, markdown, marked, names, document = false) {
-  Object.assign(reading, { file, labels, document, names });
+  Object.assign(reading, { file, labels, document, names, sources: bibliographies.get(labels) });
   const reader = readers.get(labels);
   return reader ? reader(markdown, reading) : marked.lexer(markdown);
 }
@@ -236,11 +266,36 @@ function numberFormulas(texts) {
   for (const text of texts) walk(text, number);
 }
 
+// Gives each citation of a text and of its footnotes its source, numbered in the order in which the page first cites them,
+// and returns these sources, each with its citations.
+function citeDocument(texts, file, labels) {
+  const cited = new Map();
+  for (const text of texts) {
+    walk(text, token => {
+      if (token.type !== "cite") return;
+      for (const item of token.items) {
+        const source = sourceNamed(item.key, bibliographies.get(labels));
+        if (!source) {
+          throw new BlyssError(`Cannot build ${file}: its citation ${token.raw} names no source: no .bib file of the website has an entry ` +
+            `with the key or the DOI "${item.key}".\nAdd the entry to a .bib file in the directory of the content, or correct the key.`);
+        }
+        if (!cited.has(source)) cited.set(source, { source, number: cited.size + 1, references: [] });
+        const { number, references } = cited.get(source);
+        const id = `citeref:${number}${references.length ? `:${references.length + 1}` : ""}`;
+        references.push(Object.assign(item, { source, number, id }));
+      }
+      fillCite(token, labels);
+    });
+  }
+  return [...cited.values()];
+}
+
 // The tokens of the text of a page, a post or a doc, which alone has footnotes, labels, numbers and references, the
 // ids of its labelled elements and its contributions, the turns of its authors (see directives.js), in the order in
 // which the page shows them: those of its text, then those of its footnotes. The footnotes are numbered in the
 // order of their first references and follow the text as a list, each with links back to its references. Their ids,
-// fn:1 and fnref:1, differ from those of headings, which have no colon, and no label can be one of them. labels are
+// fn:1 and fnref:1, differ from those of headings, which have no colon, and no label can be one of them. The sources that
+// the text cites follow them in the same way, with the ids bib:1 and citeref:1, below a heading of their own. labels are
 // those of the text's language, and names those of the components that it can show (see lexMarkdown). texts holds the
 // tokens of the text and those of each footnote that it shows.
 export function lexDocument(markdown, file, labels, names) {
@@ -261,15 +316,25 @@ export function lexDocument(markdown, file, labels, names) {
   walk(tokens, refer);
   for (const note of notes) walk(note.tokens, refer); // a footnote can refer to further ones
   const shown = [tokens, ...notes.map(note => note.tokens)];
+  const sources = citeDocument(shown, file, labels);
   const targets = labelDocument(shown, file);
   const taken = notes.flatMap(note => [`fn:${note.number}`, ...note.references.map(({ id }) => id)]).find(id => targets.has(id));
   if (taken) throw new BlyssError(`Cannot build ${file}: its label "${taken}" is the id of a footnote, so it needs another name.`);
+  const used = sources.flatMap(({ number, references }) => [`bib:${number}`, ...references.map(({ id }) => id)]).find(id => targets.has(id));
+  if (used) throw new BlyssError(`Cannot build ${file}: its label "${used}" is the id of a citation, so it needs another name.`);
   numberFormulas(shown);
   referDocument(shown, targets, file);
   const ids = [...targets.keys()];
   const contributions = [];
   for (const text of shown) walk(text, token => { if (token.type === "contribution") contributions.push(token); });
   if (notes.length) tokens.push({ type: "footnotes", raw: "", notes, labels });
+  if (sources.length) {
+    const html = text => ({ type: "html", block: true, raw: "", text });
+    const name = labels.references;
+    tokens.push(html(`<section class="references" role="doc-bibliography" aria-label="${escapeHtml(name)}">\n`),
+      { type: "heading", raw: "", depth: 2, text: name, tokens: [{ type: "text", raw: name, text: name }] },
+      { type: "sources", raw: "", sources, labels }, html("</section>\n"));
+  }
   return { tokens, texts: shown, ids, contributions };
 }
 
