@@ -9,17 +9,17 @@ Blyss invents little syntax of its own because others have done that work, and d
 
 ## Acknowledgements
 
-- **Myst**: the language, its specification and its document engine. The Executable Books team created the language with a grant of the Sloan Foundation. The engine began at Curvenote, which developed it further with the team and 2i2c. Today, the community of Project Jupyter takes care of all three.
+- **Myst**: the language, its specification and its document engine. The Executable Books team created the language with a grant from the Sloan Foundation. The engine began at Curvenote, which developed it further with the team and 2i2c. Today, the community of Project Jupyter takes care of all three.
 - **Jupyter Book**: the project that Myst was made for. It shows what a book of structured texts can be.
 - **anywidget**: the specification that the [widgets](/en/books/blyss/components/#widgets) of Blyss follow. It comes from Trevor Manz, Nezar Abdennur and Nils Gehlenborg.
-- **Sphinx and Restructuredtext**: the origin of directives and roles, which Myst brought to Markdown.
+- **Sphinx and reStructuredText**: the origin of directives and roles, which Myst brought to Markdown.
 - **Commonmark**: the common standard of Markdown, on which Myst builds.
 
 ## Cite them
 
 Do you use these tools in scientific work? Their makers ask you to cite them:
 
-- **The document engine of Myst**: its entry at Zenodo, an archive for research {cite:p}`mystmd`. The Digital Object Identifier (DOI) stays the same for every version; name the version that you use.
+- **The document engine of Myst**: its entry at Zenodo, an archive for research {cite:p}`mystmd`. Each version has its own DOI; name the version that you use.
 
   [![DOI 10.5281/zenodo.14805610](/assets/img/doi-mystmd.svg)](https://doi.org/10.5281/zenodo.14805610)
 
