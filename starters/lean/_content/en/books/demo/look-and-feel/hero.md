@@ -9,7 +9,7 @@ The *hero* is the showcase of your home page. It stands below the text and shows
 
 ## See it
 
-The hero lives on the home page only. Open the [home page](/en/) and scroll down: the hero follows the text. It shows the three cards "Why Blyss" and the media player "Blyss in under a minute". The player has simple controls, and its playlist waits behind its button. Further down, "Start now" is the content after the hero.
+The hero lives on the home page only. Open the [home page](/en/) and scroll down: the hero follows the text. It shows the heading "Why Blyss", a widget of the solar system and three cards. Further down, "Start now" is the content after the hero: three cards that are links and the media player "Blyss in under a minute". The player has simple controls, and its playlist waits behind its button.
 
 ```{figure} /assets/img/demo/look/hero.svg
 :alt: A sketch of a home page with the title and the text at the top. Below them, the hero is a tinted panel with its heading, a component and three cards.
