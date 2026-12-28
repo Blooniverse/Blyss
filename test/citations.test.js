@@ -200,6 +200,15 @@ describe("a .bib file", () => {
     assert.deepEqual(sourcesOf(below.map(([file, text]) => entriesOf(text, file))).map(({ publisher }) => publisher[0].text), ["Own", "Other Ltd", "loop"]);
   });
 
+  test("gives each formula the file and the line on which it stands, also in a macro or in the entry that holds another", () => {
+    const files = [["a.bib", "\n@inbook{a,\r\n  title={A},\r\n  subtitle={$a$}, publisher=press, crossref={b}}\n@string{own = {$o$}}\n@misc{c, title={C}, subtitle=own, publisher=\"$\" # {x$}}"],
+      ["b.bib", "@string{city={Bern}}\n@string{\n  press={Press $p$}}\n@book{b,\n  title={B $b$}}"]];
+    const [chapter, other] = sourcesOf(files.map(([file, text]) => entriesOf(text, file)));
+    const placesOf = (...fields) => fields.flat().filter(({ type }) => type === "inlineMath").map(({ raw, file, line }) => [raw, file, line]);
+    assert.deepEqual(placesOf(chapter.subtitle, chapter.publisher, chapter.book), [["$a$", "a.bib", 4], ["$p$", "b.bib", 3], ["$b$", "b.bib", 5]]);
+    assert.deepEqual(placesOf(other.subtitle, other.publisher), [["$o$", "a.bib", 5], ["$x$", "a.bib", 6]]);
+  });
+
   test("can hold a DOI as a URL with encoded characters, which a citation names either way", () => {
     const encoded = `https://doi.org/${encodeURIComponent(sici)}`;
     for (const written of [`doi={${sici}}`, `url={${encoded}}`, `doi={${encoded.replaceAll("%", "\\%")}}`]) {
@@ -264,7 +273,8 @@ describe("the build of a website with .bib files", () => {
     assert.deepEqual(JSON.parse(run("check", "--json").stdout).warnings.filter(({ message }) => message.includes("x-lost")), [{ file,
       message: 'Its entry "x-lost" on line 4 has the crossref "x-none", which no .bib file has: add that entry or correct the key.' }]);
     await writeFile(join(site, file), source.replace("title={Talks}", "title={Talks $\\nope$}"));
-    assert.deepEqual(JSON.parse(run("check", "--json").stdout).errors.map(error => error.file), [file]);
+    assert.deepEqual(JSON.parse(run("check", "--json").stdout).errors.map(error => [error.file, error.line, error.message.split("\n")[0]]),
+      [[file, 3, `Cannot build ${file}: its formula $\\nope$ on line 3 is not valid LaTeX.`]]);
     await writeFile(join(site, file), `${source}@misc{x-one, title}\n`);
     const { errors } = JSON.parse(run("check", "--json").stdout);
     assert.deepEqual(errors.map(error => [error.file, error.line]), [[file, 4]]);

@@ -4,13 +4,15 @@ import { doiOf, doiPrefix } from "./citations.js";
 // Reads the sources that a website cites from its .bib files: BibTeX, as reference managers export it, and the fields of
 // BibLaTeX that name the same things, such as journaltitle for journal. Only a build reads them; citations.js shows them.
 
-// The macros and the entries of a file, each entry with its type, its key, its file, its line and its fields as they are
-// written, in LaTeX. As in BibTeX, anything outside an entry is a comment, and so is an entry whose line starts with %. A
-// macro of @string stands for its text. A word that is none stands between two NUL characters: another file may define it.
+// The macros and the entries of a file, each entry with its type, its key, its file, its line, its fields in LaTeX and all of
+// it as written. strings holds each @string in the same way, as a formula can stand there. As in BibTeX, anything outside
+// an entry is a comment, and so is an entry whose line starts with %. A macro of @string stands for its text. A word that is
+// none stands between two NUL characters: another file may define it.
 export function entriesOf(text, file) {
   const source = text.replace(/^\uFEFF/, "").replaceAll("\r\n", "\n");
   const macros = new Map();
   const entries = [];
+  const strings = [];
   let at = 0;
   // It counts on from the last line that it found, as a library can hold thousands of entries.
   let counted = { index: 0, line: 1 };
@@ -82,9 +84,11 @@ export function entriesOf(text, file) {
       if (type === "string") macros.set(field.toLowerCase(), text);
       else fields[field.toLowerCase()] ??= text;
     }
-    if (type !== "string") entries.push({ type, key, file, line: lineAt(start), fields });
+    const place = { file, line: lineAt(start), written: source.slice(start, at) };
+    if (type === "string") strings.push(place);
+    else entries.push({ type, key, ...place, fields });
   }
-  return { macros, entries };
+  return { macros, entries, strings };
 }
 
 // The combining characters of the accents of LaTeX, and its letters and signs that have a name.
@@ -111,9 +115,9 @@ const readable = text => text.replaceAll("&amp;", "&").replace(/\\vphantom\{\\[{
 }).replace(/[ \t\r\n]+/g, " ").normalize();
 
 // A text of LaTeX as tokens of a text: its words, and the formulas between dollar signs.
-function tokensOf(written, fileOf) {
+function tokensOf(written, placeOf) {
   const parts = written.trim().split(/(?<!\\)\$((?:\\[\s\S]|[^\\$])+)\$/);
-  return parts.flatMap((part, at) => (at % 2 ? [{ type: "inlineMath", raw: `$${part}$`, latex: part, display: false, file: fileOf(`$${part}$`), isOfSource: true }]
+  return parts.flatMap((part, at) => (at % 2 ? [{ type: "inlineMath", raw: `$${part}$`, latex: part, display: false, ...placeOf(`$${part}$`), isOfSource: true }]
     : part ? [{ type: "text", raw: readable(part), text: readable(part) }] : []));
 }
 const textOf = written => written.trim().split(/((?<!\\)\$(?:\\[\s\S]|[^\\$])+\$)/).map((part, at) => (at % 2 ? part : readable(part))).join("").trim();
@@ -179,12 +183,17 @@ function addressesOf(fields) {
 }
 
 // The source of the first entry of a chain with these fields, some of which come from the entries after it, which hold it.
-// A formula names the file in which it stands.
-function sourceOf(chain, fields) {
+// A formula names the file and the line on which it stands: in one of these entries or in a macro, one of strings.
+function sourceOf(chain, fields, strings) {
   const [{ type, key, file, line }] = chain;
-  const fileOf = formula => chain.find(entry => Object.values(entry.fields).some(text => text.includes(formula)))?.file ?? file;
+  const placeOf = formula => {
+    const place = [...chain, ...strings].find(({ written }) => written.includes(formula));
+    // One that only # puts together stands nowhere as a whole.
+    if (!place) return { file, line };
+    return { file: place.file, line: place.line + place.written.slice(0, place.written.indexOf(formula)).split("\n").length - 1 };
+  };
   const first = (...names) => firstOf(fields, ...names);
-  const tokens = (...names) => tokensOf(first(...names) ?? "", fileOf);
+  const tokens = (...names) => tokensOf(first(...names) ?? "", placeOf);
   const text = (...names) => textOf(first(...names) ?? "") || undefined;
   const date = text("date", "year");
   return {
@@ -233,6 +242,7 @@ export function sourcesOf(files, warn = () => {}) {
   });
   const entries = files.flatMap((file, at) => file.entries.map(entry =>
     ({ ...entry, fields: Object.fromEntries(Object.entries(entry.fields).map(([name, text]) => [name, expand(text, macrosOf[at])])) })));
+  const strings = files.flatMap(file => file.strings);
   const nameIn = (file, key) => JSON.stringify([file, key]);
   const byKey = new Map(entries.flatMap(entry => [[entry.key, entry], [nameIn(entry.file, entry.key), entry]]));
   const wholeOf = ({ file, fields }) => {
@@ -261,7 +271,7 @@ export function sourcesOf(files, warn = () => {}) {
   return entries.map(entry => {
     if (entry.fields.crossref?.trim() && !wholeOf(entry)) warn(entry, entry.fields.crossref.trim());
     const chain = chainOf(entry);
-    const source = sourceOf(chain, chain.reduceRight(inherit, {}));
+    const source = sourceOf(chain, chain.reduceRight(inherit, {}), strings);
     return { ...source, sharesDoi: Boolean(source.doi && !addressesOf(entry.fields).doi) };
   });
 }
