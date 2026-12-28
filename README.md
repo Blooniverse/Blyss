@@ -209,6 +209,26 @@ npm run start   # preview public/ locally at http://localhost:3000 - via `blyss 
 > In a built starter, visit `/en/books/blyss/` or `/de/books/blyss/`.
 
 
+## Acknowledgements
+
+The widgets of Blyss follow the specification of [anywidget](https://anywidget.dev/) ([source](https://github.com/manzt/anywidget)). If you use them in scientific work, please consider citing its paper:
+
+```bibtex
+@article{manz2024anywidget,
+  title = {anywidget: reusable widgets for interactive analysis and visualization in computational notebooks},
+  volume = {9},
+  url = {https://doi.org/10.21105/joss.06939},
+  doi = {10.21105/joss.06939},
+  number = {102},
+  journal = {Journal of Open Source Software},
+  author = {Manz, Trevor and Abdennur, Nezar and Gehlenborg, Nils},
+  year = {2024},
+  note = {Publisher: The Open Journal},
+  pages = {6939},
+}
+```
+
+
 ## Licence
 
 Blyss and its starter are licensed under the [GNU General Public License v3.0](LICENSE). The starter also ships the stylesheet and the font of [Temml](https://temml.org/) under the [MIT License](starters/lean/static/assets/temml/LICENSE.txt). Its widget `widgets/packing-list.mjs` holds a copy of [Preact](https://preactjs.com/), under the MIT License that the file includes. The starter's Github mark (`static/assets/img/github.svg`) is from [Primer Octicons](https://github.com/primer/octicons), under the MIT License that the file includes.

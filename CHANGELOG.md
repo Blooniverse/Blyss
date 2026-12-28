@@ -235,6 +235,8 @@
 - **Starter gallery**: the left and right arrow keys also browse the
   expanded image, and the strip follows behind. To update a website, copy
   `components/componentGallery/componentGallery.js`.
+- **anywidget**: the docs on widgets and `README.md` cite the paper on
+  anywidget and link its source.
 
 ### Fixes
 
