@@ -237,6 +237,9 @@
   `components/componentGallery/componentGallery.js`.
 - **anywidget**: the docs on widgets and `README.md` cite the paper on
   anywidget and link its source.
+- **The Myst Compass**: the starter's book on Myst has a new chapter,
+  "Acknowledgements and references". It thanks the projects that Blyss builds
+  on and shows how to cite them, with the DOI of `mystmd`.
 
 ### Fixes
 
