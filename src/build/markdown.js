@@ -204,6 +204,12 @@ const bibliographies = new WeakMap();
 export const citeWith = (sources, languages) => {
   for (const { labels } of Object.values(languages)) bibliographies.set(labels, sources);
 };
+// The same labels for a text that a build reads as the browser does: by the same reader, but without sources.
+export const withoutSources = labels => {
+  const own = { ...labels };
+  readers.set(own, readers.get(labels));
+  return own;
+};
 
 function read(file, labels, markdown, marked, names, document = false) {
   Object.assign(reading, { file, labels, document, names, sources: bibliographies.get(labels) });

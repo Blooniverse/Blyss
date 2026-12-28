@@ -5,7 +5,7 @@ import { BlyssError, BlyssErrors } from "../errors.js";
 import { dateAdvice, isDate } from "./dates.js";
 import { takeIgnoredOptions } from "./directives.js";
 import { loadComponents } from "./components.js";
-import { readBibtex } from "./bibtex.js";
+import { entriesOf, sourcesOf } from "./bibtex.js";
 import { indexSources } from "./citations.js";
 import { assertFeedUrls, createFeeds } from "./feeds.js";
 import { hostingFiles, hostingOf } from "./hosting.js";
@@ -103,11 +103,12 @@ function assertDates(file, metadata) {
 async function readSources(projectDir, contentDirectory) {
   const files = (await findFiles(contentDirectory, ".bib")).sort();
   const read = await eachChecked(files, path => relative(projectDir, path), async path =>
-    readBibtex(await readFile(path, "utf8"), relative(projectDir, path)));
+    entriesOf(await readFile(path, "utf8"), relative(projectDir, path)));
+  const sources = sourcesOf(read.flat());
   const known = new Map();
   const warnings = [];
-  const contentOf = source => JSON.stringify(source, (name, value) => (["file", "line"].includes(name) ? undefined : value));
-  for (const source of read.flat()) {
+  const contentOf = source => JSON.stringify(source, (name, value) => (["file", "line", "sharesDoi"].includes(name) ? undefined : value));
+  for (const source of sources) {
     const other = known.get(source.key);
     if (other && contentOf(other) !== contentOf(source)) {
       warnings.push({ file: source.file, message: `Its entry "${source.key}" on line ${source.line} replaces another one with that key ` +
@@ -115,7 +116,7 @@ async function readSources(projectDir, contentDirectory) {
     }
     known.set(source.key, source);
   }
-  return { sources: indexSources(read.flat()), warnings };
+  return { sources: indexSources(sources), warnings };
 }
 
 // Runs work for each item and returns its results. The errors of Blyss that it throws for an item are gathered and

@@ -9,20 +9,30 @@ const em = tokens => ({ type: "em", raw: "", text: "", tokens });
 export const cites = ["cite", "cite:p", "cite:t"];
 
 // The token of such a role. It names one source or several, separated by a comma or a semicolon, each with a text before
-// and after it if it needs one: {cite:p}`{see}lovelace1843{p. 7}; babbage1864`.
-export function citeOf(name, written, raw) {
-  const parts = written.replace(/\s+/g, " ").match(/(?:\{[^{}]*\}|[^,;{}])+/g) ?? [written];
-  const items = parts.filter(part => part.trim() || parts.length === 1).map(part => {
+// and after it if it needs one: {cite:p}`{see}lovelace1843{p. 7}; babbage1864`. A DOI can hold a comma or a semicolon itself:
+// where several parts together name one of the sources, they stay whole.
+export function citeOf(name, written, raw, sources) {
+  const itemOf = part => {
     const [, before, key, after] = /^\s*(?:\{([^{}]*)\})?([^{}]*)(?:\{([^{}]*)\})?\s*$/.exec(part) ?? [undefined, undefined, part];
     return { key: key.trim(), before: before?.trim(), after: after?.trim() };
-  });
+  };
+  const parts = written.replace(/\s+/g, " ").match(/(?:\{[^{}]*\}|[^,;{}])+|[,;]/g) ?? [];
+  const items = [];
+  for (let at = 0, end; at < parts.length; at = end) {
+    end = parts.length;
+    while (end > at + 1 && !sourceNamed(itemOf(parts.slice(at, end).join("")).key, sources)) end--;
+    if (end > at + 1 || /[^\s,;]/.test(parts[at])) items.push(itemOf(parts.slice(at, end).join("")));
+  }
+  if (!items.length) items.push(itemOf(written));
   return { type: "cite", raw, parenthetical: name === "cite:p", items };
 }
 
-// The sources of a website, each by its key and by its DOI, in lower case. A source follows those that it replaces.
+// The sources of a website, each by its key and by its DOI, in lower case. A source follows those that it replaces. The DOI
+// of a book names the book, not a chapter that takes it from there.
 export function indexSources(sources) {
   const byKey = new Map(sources.map(source => [source.key, source]));
-  return { byKey, byDoi: new Map([...byKey.values()].filter(({ doi }) => doi).map(source => [source.doi.toLowerCase(), source])) };
+  const withDoi = [...byKey.values()].filter(({ doi }) => doi).sort((one, other) => Boolean(other.sharesDoi) - Boolean(one.sharesDoi));
+  return { byKey, byDoi: new Map(withDoi.map(source => [source.doi.toLowerCase(), source])) };
 }
 
 // The source that a citation names by its key or, as in MyST, by its DOI, also as a URL.

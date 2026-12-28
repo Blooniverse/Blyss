@@ -4,13 +4,22 @@ import { doiPrefix } from "./citations.js";
 // Reads the sources that a website cites from its .bib files: BibTeX, as reference managers export it, and the fields of
 // BibLaTeX that name the same things, such as journaltitle for journal. Only a build reads them; citations.js shows them.
 
-// The entries of a file, each with its type, its key, its line and its fields as they are written, in LaTeX. As in BibTeX,
-// anything outside an entry is a comment, and so is an entry whose line starts with %. A macro of @string stands for its text.
-function entriesOf(source, file) {
+// The entries of a file, each with its type, its key, its file, its line and its fields as they are written, in LaTeX. As in
+// BibTeX, anything outside an entry is a comment, and so is an entry whose line starts with %. A macro of @string stands for
+// its text.
+export function entriesOf(text, file) {
+  const source = text.replace(/^\uFEFF/, "").replaceAll("\r\n", "\n");
   const macros = new Map();
   const entries = [];
   let at = 0;
-  const lineAt = index => source.slice(0, index).split("\n").length;
+  // It counts on from the last line that it found, as a library can hold thousands of entries.
+  let counted = { index: 0, line: 1 };
+  const lineAt = index => {
+    let { index: from, line } = index < counted.index ? { index: 0, line: 1 } : counted;
+    while ((from = source.indexOf("\n", from) + 1) > 0 && from <= index) line++;
+    counted = { index, line };
+    return line;
+  };
   const fail = (index, problem) => {
     const line = lineAt(index);
     throw Object.assign(new BlyssError(`Cannot build ${file}: the entry on line ${line} ${problem}`), { file, line });
@@ -73,7 +82,7 @@ function entriesOf(source, file) {
       if (type === "string") macros.set(field.toLowerCase(), text);
       else fields[field.toLowerCase()] ??= text;
     }
-    if (type !== "string") entries.push({ type, key, line: lineAt(start), fields });
+    if (type !== "string") entries.push({ type, key, file, line: lineAt(start), fields });
   }
   return entries;
 }
@@ -156,7 +165,7 @@ function namesOf(written = "") {
 // The address of a URL or of a DOI, whose characters LaTeX escapes in part.
 const addressOf = written => written?.replace(/\\url\b/g, "").replace(/\\([_%&#~$])/g, "$1").replace(/[{}\s]/g, "") || undefined;
 
-function sourceOf({ type, key, line, fields }, file) {
+function sourceOf({ type, key, file, line, fields }) {
   const first = (...names) => names.map(name => fields[name]).find(value => value?.trim());
   const tokens = (...names) => tokensOf(first(...names) ?? "", file);
   const text = (...names) => textOf(first(...names) ?? "") || undefined;
@@ -188,16 +197,30 @@ function sourceOf({ type, key, line, fields }, file) {
   };
 }
 
-// The sources of a file, in its order. An entry with a crossref takes the fields that it lacks from that entry of the file,
-// whose title is that of the book, the proceedings or the periodical that holds it.
-export function readBibtex(source, file) {
-  const entries = entriesOf(source.replace(/^\uFEFF/, "").replaceAll("\r\n", "\n"), file);
-  const byKey = new Map(entries.map(entry => [entry.key, entry]));
+// Fields that say the same: an entry that has one of them does not take another from the entry that holds it.
+const alike = [["date", "year"], ["journal", "journaltitle"], ["number", "issue"], ["pages", "eid"]];
+
+// The sources of the entries of all files, in their order. An entry with a crossref takes the fields that it lacks from that
+// entry, whose title is that of the book, the proceedings or the periodical that holds it. It can stand in any file; if
+// several have its key, the one in the same file counts, and otherwise the last one.
+export function sourcesOf(entries) {
+  const nameIn = (file, key) => JSON.stringify([file, key]);
+  const byKey = new Map(entries.flatMap(entry => [[entry.key, entry], [nameIn(entry.file, entry.key), entry]]));
   return entries.map(entry => {
-    const whole = byKey.get(entry.fields.crossref?.trim());
-    const { title = "", subtitle = "", ...inherited } = whole?.fields ?? {};
-    const holder = whole?.type === "periodical" ? { journaltitle: title } : { booktitle: title, booksubtitle: subtitle };
-    const fields = { ...holder, ...inherited, ...entry.fields };
-    return sourceOf({ ...entry, fields }, file);
+    const key = entry.fields.crossref?.trim();
+    const whole = key && (byKey.get(nameIn(entry.file, key)) ?? byKey.get(key));
+    const own = sourceOf(entry);
+    if (!whole) return own;
+    const { title = "", subtitle = "", ...others } = whole.fields;
+    const inherited = { ...(whole.type === "periodical" ? { journaltitle: title } : { booktitle: title, booksubtitle: subtitle }), ...others };
+    for (const names of alike) {
+      if (names.some(name => entry.fields[name]?.trim())) for (const name of names) delete inherited[name];
+    }
+    // An entry with an address of its own, whichever field holds it, does not lead to that of the whole.
+    if (own.doi || own.url) for (const name of ["doi", "url"]) delete inherited[name];
+    const source = sourceOf({ ...entry, fields: { ...inherited, ...entry.fields } });
+    return { ...source, sharesDoi: Boolean(source.doi && !own.doi) };
   });
 }
+
+export const readBibtex = (text, file) => sourcesOf(entriesOf(text, file));

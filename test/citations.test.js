@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { readBibtex } from "../src/build/bibtex.js";
 import { indexSources } from "../src/build/citations.js";
 import { languagesOf } from "../src/build/languages.js";
-import { citeWith, readWith, renderDocument, renderMarkdown } from "../src/build/markdown.js";
+import { citeWith, readWith, renderDocument, renderMarkdown, withoutSources } from "../src/build/markdown.js";
 
 const cli = join(fileURLToPath(new URL("..", import.meta.url)), "bin", "blyss.js");
 
@@ -32,7 +32,9 @@ const library = `
 @article{ada, author = {Lovelace, Ada}, title = {Notes}, journal = {Memoirs}, volume = 3, number = 2, pages = {666--731}, year = 1843, doi = {10.1000/Ada}}
 @book{two, author = {Grace Hopper and Alan Turing}, title = {Machines}, publisher = {Press}, year = {1950}}
 @book{three, author = {One, A. and Two, B. and Three, C.}, title = {Many}, publisher = {Press}, year = {2001}}
+@article{sici, author = {Four, D.}, title = {Marks}, year = {1997}, doi = {10.1002/(SICI)1097-0258(19970215)16:3<251::AID-SIM392>3.0.CO;2-C}}
 `;
+const sici = "10.1002/(SICI)1097-0258(19970215)16:3<251::AID-SIM392>3.0.CO;2-C";
 
 describe("a citation", () => {
   test("names the authors and the year of its source, in a sentence or in brackets, with a text before and after it", () => {
@@ -44,6 +46,8 @@ describe("a citation", () => {
     assert.equal(cited("{cite:p}`{see}ada{p. 7, note}; two,three`"), "(see Lovelace, 1843, p. 7, note; Hopper & Turing, 1950; One *et al.*, 2001)");
     assert.equal(cited("{cite}`{as}ada{p. 7}, two`"), "as Lovelace (1843, p. 7), Hopper & Turing (1950)");
     for (const doi of ["10.1000/ADA", "https://doi.org/10.1000/ada", "doi:10.1000/ada"]) assert.equal(cited(`{cite}\`${doi}\``), "Lovelace (1843)");
+    assert.equal(cited(`{cite}\`${sici}\``), "Four (1997)");
+    assert.equal(cited(`{cite:p}\`two; {see}https://doi.org/${sici}{p. 2}; ada\``), "(Hopper & Turing, 1950; see Four, 1997, p. 2; Lovelace, 1843)");
   });
 
   test("links to its source, which the page lists once, after the footnotes, in the order in which it cites the sources", () => {
@@ -63,11 +67,12 @@ describe("a citation", () => {
     assert.ok(html.includes('<a href="https://example.org/">By <span id="citeref:2">Hopper &amp; Turing (1950)</span></a>'), html);
   });
 
-  test("stays as it is written within a link and in the text of a component", () => {
+  test("stays as it is written within a link, in the text of a component and without sources, as in the browser", () => {
     const labels = labelsWith(library);
     const written = "{cite}<code>ada</code>";
     assert.equal(renderDocument("[a {cite}`ada`](/b)", "text.md", labels), `<p><a href="/b">a ${written}</a></p>\n`);
     assert.equal(renderMarkdown("{cite}`ada`", "text.md", labels), `<p>${written}</p>\n`);
+    assert.equal(renderDocument("{cite}`ada`", "text.md", withoutSources(labels)), `<p>${written}</p>\n`);
   });
 
   test("stops the build if it names no source, as does a label with the id of a citation", () => {
@@ -87,9 +92,12 @@ describe("a citation", () => {
       "## {cite}`ada`\n\n{ cite:p }`{see *a*}ada{p. 7}; two` **{cite:t}``three``** {cite:year}`ada`\n",
       "[a {cite}`ada`](/b) ![c {cite:p}`ada`](/d.png) `{cite}` \\{cite}`ada` H{sub}`{cite}``ada``\n",
       "- {cite}`ada`[^n]\n\n| {cite:p}`two` |\n| - |\n| {cite}`ada,\n\n[^n]: {cite}`three`\n",
-      "Text {cite:p}`ada,\ntwo` <a href=\"/a\">{cite}`ada`</a>\n"
+      "Text {cite:p}`ada,\ntwo` <a href=\"/a\">{cite}`ada`</a>\n",
+      `{cite:p}\`ada; ${sici}\`\n`
     ]) {
       assert.equal(renderDocument(markdown, "text.md", labelsWith(library, readMyst)), renderDocument(markdown, "text.md", labelsWith(library)), markdown);
+      assert.equal(renderDocument(markdown, "text.md", withoutSources(labelsWith(library, readMyst))),
+        renderDocument(markdown, "text.md", withoutSources(labelsWith(library))), markdown);
     }
   });
 });
@@ -160,6 +168,16 @@ describe("a .bib file", () => {
     assert.deepEqual([sources[3].journal[0].text, sources[3].book], ["Journal", []]);
   });
 
+  test("gives an entry no field that says otherwise than its own, and a DOI to the book before its chapters", () => {
+    const sources = readBibtex("@proceedings{all, title={Talks}, date={2024-05-01}, number=1, url={https://doi.org/10.1/all}}\n" +
+      "@inproceedings{own, title={Own}, crossref={all}, year={2025}, issue=2}\n@inproceedings{other, title={Other}, crossref={all}, eprinttype={arxiv}, eprint={2001.1}}\n" +
+      "@inproceedings{third, title={Third}, crossref={all}}", "sources.bib");
+    assert.deepEqual(sources.map(({ year }) => year), ["2024", "2025", "2024", "2024"]);
+    assert.deepEqual(sources.map(({ doi }) => doi), ["10.1/all", "10.1/all", undefined, "10.1/all"]);
+    assert.equal(sources[1].number, "2");
+    assert.equal(indexSources(sources).byDoi.get("10.1/all").key, "all");
+  });
+
   test("stops the build with the line of an entry that is broken", () => {
     for (const [broken, problem] of [
       ["@misc{a, title={x}", 'does not end: it lacks a "}".'], ["@misc{a, title={x", 'does not end: it lacks a "}".'],
@@ -179,10 +197,12 @@ describe("the build of a website with .bib files", () => {
     site = await mkdtemp(join(tmpdir(), "blyss-citations-"));
     assert.equal(run("init", ".").status, 0);
     for (const language of ["en", "de"]) {
-      await writeFile(join(site, "_content", language, "pages", "cited.md"), "---\ntitle: Cited\ntranslationKey: cited\n---\n\n{cite}`x-one` {cite}`x-two`\n");
+      await writeFile(join(site, "_content", language, "pages", "cited.md"), "---\ntitle: Cited\ntranslationKey: cited\n---\n\n{cite}`x-one` {cite}`x-two` {cite}`x-talk`\n");
+      const demo = join(site, "_content", language, "components", "componentLiveDemo.md");
+      await writeFile(demo, `${await readFile(demo, "utf8")}\n### Cited\n\n\`\`\`markdown\nSee {cite}\`x-one\` and {cite}\`nobody\`.\n\`\`\`\n`);
     }
-    await writeFile(join(site, "_content", "one.bib"), "@misc{x-one, title={One}, year=2000}\n@misc{x-same, title={Same}}\n");
-    await writeFile(join(site, "_content", "de", "two.bib"), "@book{x-two, title={Two}, edition={2nd}}\n@misc{x-same, title={Same}}\n");
+    await writeFile(join(site, "_content", "one.bib"), "@misc{x-one, title={One}, year=2000}\n@misc{x-same, title={Same}}\n@inproceedings{x-talk, title={Talk}, crossref={x-all}}\n@misc{x-again, title={Again}, booktitle={Talks}, year=2002}\n");
+    await writeFile(join(site, "_content", "de", "two.bib"), "@book{x-two, title={Two}, edition={2nd}}\n@misc{x-same, title={Same}}\n@proceedings{x-all, title={Talks}, year=2002} @misc{x-again, title={Again}, crossref={x-all}}\n");
     await writeFile(join(site, "_content", "._one.bib"), "@misc{");
   });
   after(() => rm(site, { recursive: true, force: true }));
@@ -190,9 +210,12 @@ describe("the build of a website with .bib files", () => {
   test("reads them all for the texts of every language, with the words of that language, and publishes none", async () => {
     const result = run("build");
     assert.equal(result.status, 0, result.stderr);
-    assert.doesNotMatch(result.stdout, /x-same|\.bib/);
+    assert.doesNotMatch(result.stdout, /x-same|x-again|\.bib/);
     const read = language => readFile(join(site, "public", language, "pages", "cited", "index.html"), "utf8");
     assert.ok((await read("en")).includes(">Two (n.d.)</a>"));
+    assert.ok((await read("en")).includes("Talk. (2002). In <em>Talks</em>."), await read("en"));
+    // An example of the live demo stays as the browser shows it, which has no sources.
+    assert.ok((await readFile(join(site, "public", "en", "index.html"), "utf8")).includes("<p>See {cite}<code>x-one</code> and {cite}<code>nobody</code>.</p>"));
     const german = await read("de");
     assert.ok(german.includes(">Two (o. J.)</a>"));
     assert.ok(german.includes("<h2>Quellen</h2>"));
@@ -206,10 +229,10 @@ describe("the build of a website with .bib files", () => {
     const { ok, warnings } = JSON.parse(run("check", "--json").stdout);
     assert.equal(ok, true);
     assert.deepEqual(warnings.filter(({ message }) => message.includes("x-one")), [{ file: join("_content", "one.bib"),
-      message: `Its entry "x-one" on line 1 replaces another one with that key on line 3 of ${file}: give each source a key of its own.` }]);
+      message: `Its entry "x-one" on line 1 replaces another one with that key on line 4 of ${file}: give each source a key of its own.` }]);
     await writeFile(join(site, file), `${source}@misc{x-one, title}\n`);
     const { errors } = JSON.parse(run("check", "--json").stdout);
-    assert.deepEqual(errors.map(error => [error.file, error.line]), [[file, 3]]);
+    assert.deepEqual(errors.map(error => [error.file, error.line]), [[file, 4]]);
     await writeFile(join(site, file), source);
   });
 });

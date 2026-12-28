@@ -784,7 +784,7 @@ export function directives(reading, interrupts) {
         if (isPlain(name)) return plainRole(name, written, raw);
         if (elementOf(name)) return { type: "role", raw, element: elementOf(name), tokens: this.lexer.inlineTokens(written.trim()) };
         if (!reading.document || this.lexer.state.inLink) return undefined;
-        if (cites.includes(name)) return reading.sources && citeOf(name, written, raw);
+        if (cites.includes(name)) return reading.sources && citeOf(name, written, raw, reading.sources);
         const [, text = "", label = match[3].trim()] = /^([\s\S]*?)\s*<([^<>\s]+)>$/.exec(match[3].trim()) ?? [];
         return { type: "link", raw: match[0], href: `#${label}`, title: null, text, reference: true, tokens: text ? [words(text)] : [] };
       }

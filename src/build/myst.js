@@ -121,6 +121,7 @@ function tokenizerOf(document) {
     if (!match) return false;
     const [raw, name, run, written] = match;
     if ([...references, ...cites].includes(name) && (!document || state.linkLevel > 0)) return false;
+    if (cites.includes(name) && !state.env.sources) return false;
     const end = state.pos + raw.length;
     if (!silent && elementOf(name) && !isPlain(name)) {
       // The text of the role ends there for markdown-it, whose code spans would otherwise look for their end beyond it;
@@ -404,7 +405,7 @@ function blockOf(node, text) {
 function tokenOfRole({ name, value, raw }, { reading }) {
   if (name === "math") return { type: "inlineMath", raw, latex: value, display: false, file: reading.file };
   if (isPlain(name)) return plainRole(name, value, raw);
-  if (cites.includes(name)) return citeOf(name, value, raw);
+  if (cites.includes(name)) return citeOf(name, value, raw, reading.sources);
   const [, written = "", label = value.trim()] = /^([\s\S]*?)\s*<([^<>\s]+)>$/.exec(value.trim()) ?? [];
   return { type: "link", raw, href: `#${label}`, title: null, text: written, reference: true, tokens: written ? [words(written)] : [] };
 }
@@ -457,7 +458,7 @@ export function readMyst(markdown, reading, env) {
     return { tokens: blocksOf(text.tree.children, text), added: definitions(shared) > known };
   };
   if (env) return read(env).tokens;
-  const shared = { names: reading.names };
+  const shared = { names: reading.names, sources: reading.sources };
   const { tokens, added } = read(shared);
   return added ? read(shared).tokens : tokens;
 }
