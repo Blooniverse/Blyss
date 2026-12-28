@@ -83,14 +83,16 @@ describe("the tables of the book on Myst", () => {
           continue;
         }
         const form = formOf(table);
-        if (!form) continue;
         const hits = kind => table.flatMap(([names]) => namesIn[kind](names)).filter(name => known[kind].includes(name)).length;
         // A name can be both a directive and a role, such as math: a table of such names alone tells of both. So does
         // a table of names in braces that Blyss reads as neither. Names without braces can be anything, such as options,
         // unless a field of Blyss is among them.
-        const kinds = form === braced ? ["directives", "roles"] : ["fields"].filter(hits);
+        const kinds = form === braced ? ["directives", "roles"] : form === plain ? ["fields"].filter(hits) : [];
+        // In a table of these kinds, or where most rows have a status, another word is a misspelt one.
+        if (kinds.length || table.filter(row => statuses.includes(row[1])).length > table.length / 2) {
+          for (const row of table) assert.ok(statuses.includes(row[1]), `a row without a status of the book (${language}): ${row.join(" | ")}`);
+        }
         if (!kinds.length) continue;
-        for (const row of table) assert.ok(statuses.includes(row[1]), `a row without a status of the book (${language}): ${row.join(" | ")}`);
         const most = Math.max(...kinds.map(hits));
         for (const kind of kinds.filter(kind => hits(kind) === most)) {
           for (const [names, name] of table) for (const part of namesIn[kind](names)) book[kind].push({ part, name, read: statuses.indexOf(name) < 2 });
