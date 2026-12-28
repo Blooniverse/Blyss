@@ -13,7 +13,7 @@ Build and preview locally, then publish the static site.
 The Blyss SSG (static site generator) ships with a versatile and dependency-free Node.js server!
 
 ### Terms
-- *Markdown++*: A superset of CommonMark — strongly MyST oriented (MyST is for scientific and technical publishing)!
+- *Markdown++*: A superset of CommonMark — strongly MyST oriented (for scientific and technical publishing)!
 - *Lean*: A few lines of Javascript only on a regular webpage! No ~~framework browser-overload & attack surface~~!
 - *Local-first*: You [can] build and preview your website on your local computer first – in realtime!
 
