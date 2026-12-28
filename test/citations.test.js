@@ -207,6 +207,17 @@ describe("a .bib file", () => {
     const placesOf = (...fields) => fields.flat().filter(({ type }) => type === "inlineMath").map(({ raw, file, line }) => [raw, file, line]);
     assert.deepEqual(placesOf(chapter.subtitle, chapter.publisher, chapter.book), [["$a$", "a.bib", 4], ["$p$", "b.bib", 3], ["$b$", "b.bib", 5]]);
     assert.deepEqual(placesOf(other.subtitle, other.publisher), [["$o$", "a.bib", 5], ["$x$", "a.bib", 6]]);
+    // The same formula also stands in a macro that no entry uses and in a field that no citation shows.
+    const alike = [["a.bib", "@string{unused = {$o$}}"], ["b.bib", "@misc{d,\n  abstract={$o$},\n  title={On $o$ and\n $o$},\n  publisher=used}\n@string{used={$o$}}"]];
+    const [source] = sourcesOf(alike.map(([file, text]) => entriesOf(text, file)));
+    assert.deepEqual(placesOf(source.title, source.publisher), [["$o$", "b.bib", 3], ["$o$", "b.bib", 4], ["$o$", "b.bib", 6]]);
+  });
+
+  test("keeps a dollar sign that starts no formula, also in a key, a name or an address", () => {
+    const [source] = readBibtex("@misc{a, title={From $5}, author={Lee, A$AP}, year={$2024}, pages={$1}, crossref={b$c}, howpublished={https://example.org/$a}}\n" +
+      "@book{b$c, title={Whole $}}", "sources.bib");
+    assert.deepEqual([source.title[0].text, source.authors.names, source.year, source.pages, source.url, source.book[0].text],
+      ["From $5", [{ family: "Lee", given: "A$AP" }], "2024", "$1", "https://example.org/$a", "Whole $"]);
   });
 
   test("can hold a DOI as a URL with encoded characters, which a citation names either way", () => {
