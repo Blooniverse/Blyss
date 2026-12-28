@@ -78,7 +78,7 @@ Einer gehört nicht dazu: Für Myst ist das Rechnen gleichrangig mit dem Text, m
 | eine Website mit Seiten, Beiträgen und Büchern veröffentlichen | ja | Bücher und Artikel |
 | in mehreren Sprachen schreiben, mit verlinkten Übersetzungen | ja, sein Kern | nicht eingebaut |
 | Code ausführen und seine Ergebnisse zeigen | nein | ja, sein Kern |
-| Quellen zitieren und auflisten | noch nicht | ja |
+| Quellen zitieren und auflisten | ja, in einem Stil | ja, auch allein mit einem Digital Object Identifier (DOI) |
 | PDF-Dateien und Word-Dokumente erzeugen | nein | ja |
 | Lesenden interaktive Widgets bieten | ja | ja, auch mit Code, der läuft |
 | einfache Dateien veröffentlichen, die im Browser kein Framework brauchen | ja | die Seiten sind eine Anwendung in React |

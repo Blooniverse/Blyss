@@ -7,7 +7,7 @@ translationKey: myst-specs
 
 Diese Tabellen fassen zusammen, was Myst Schreibenden bietet und was Blyss daraus macht. Sie sind ein Überblick: Die Einzelheiten stehen in der [Spezifikation](https://mystmd.org/spec) und im [Leitfaden von Myst](https://mystmd.org/guide) (beide auf Englisch), die Pläne im [Fahrplan](/de/books/myst/fahrplan/).
 
-Stand: 27. Dezember 2026, mit `mystmd` 1.15.0 und Blyss 2.0.0 (noch nicht erschienen). Myst nennt seine Spezifikation unfertig, also kann sich auch seine Seite ändern.
+Stand: 28. Dezember 2026, mit `mystmd` 1.15.0 und Blyss 2.0.0 (noch nicht erschienen). Myst nennt seine Spezifikation unfertig, also kann sich auch seine Seite ändern.
 
 ## Der Stand
 
@@ -71,7 +71,7 @@ Myst führt sie in seinem [Verzeichnis der Direktiven](https://mystmd.org/guide/
 | `{blockquote}`, `{epigraph}`, `{pull-quote}` | Geplant | Zitate mit ihrer Quelle | Issue 145; Zitate in Markdown funktionieren |
 | `{glossary}` | Geplant | [Begriffe und ihre Bedeutungen](https://mystmd.org/guide/glossaries-and-terms) | Issue 145 |
 | `{toc}` | Geplant | ein Inhaltsverzeichnis innerhalb eines Textes | Issue 145; jedes Dokument hat ein eigenes |
-| `{bibliography}` | Erwogen | [ein Literaturverzeichnis](https://mystmd.org/guide/citations) | mit der Rolle `{cite}` |
+| `{bibliography}` | Erwogen | [ein Quellenverzeichnis](https://mystmd.org/guide/citations) | die Liste folgt von selbst auf den Text |
 | `{include}`, `{literalinclude}` | Erwogen | der Text einer anderen Datei | |
 | `{embed}` | Erwogen | [ein Teil einer anderen Seite](https://mystmd.org/guide/embed) | |
 | `{iframe}` | Erwogen | eine Seite einer anderen Website innerhalb eines Textes | das HTML-Element `<iframe>` funktioniert |
@@ -96,7 +96,8 @@ Myst führt sie in seinem [Verzeichnis der Rollen](https://mystmd.org/guide/role
 | `{delete}`, `{del}`, `{strike}`, `{underline}`, `{u}`, `{smallcaps}`, `{sc}` | Funktioniert | gelöschter und unterstrichener Text sowie Kapitälchen | Kapitälchen brauchen die Regel des Starters für die Klasse `smallcaps` |
 | `{button}` | Geplant | ein Link, der wie ein Button aussieht | Issue 145 |
 | `{term}` | Geplant | ein Verweis auf ein Glossar | Issue 145 |
-| `{cite}`, `{cite:p}`, `{cite:t}` und Verwandte | Erwogen | [Quellenangaben](https://mystmd.org/guide/citations) | |
+| `{cite}`, `{cite:p}`, `{cite:t}` | Funktioniert | [Quellenangaben](https://mystmd.org/guide/citations) | [Quellenangaben](/de/books/blyss/verfassen/markdown-wuerze/#quellenangaben), aus `.bib`-Dateien |
+| `{cite:year}`, `{cite:author}`, `{cite:alp}` und Verwandte | Erwogen | Quellenangaben in anderen Formen | |
 | `{doc}`, `{download}` | Erwogen | Links zu einem Dokument und zu einer Datei | ein gewöhnlicher Link funktioniert |
 | `{chemicalFormula}`, `{chem}`, `{si}` | Erwogen | chemische Formeln und Einheiten | eine Formel in LaTeX funktioniert |
 | `{prf:ref}` | Erwogen | ein Verweis auf einen Satz | |
@@ -115,7 +116,7 @@ Myst führt seine Felder unter [Frontmatter](https://mystmd.org/guide/frontmatte
 | `short_title`, `label`, `thumbnail`, `banner` | Erwogen | ein kurzer Name, ein Label und Bilder der Seite | |
 | `keywords`, `license`, `copyright`, `doi` | Erwogen | wonach Suchmaschinen und Bibliotheken fragen | |
 | `affiliations`, `abbreviations`, `parts`, `abstract` | Erwogen | Institutionen, Abkürzungen und Teile wie eine Kurzfassung | |
-| `bibliography`, `math`, `numbering` | Erwogen | Quellen, Kurzformen in LaTeX und Nummern | |
+| `bibliography`, `math`, `numbering` | Erwogen | Quellen, Kurzformen in LaTeX und Nummern | jede `.bib`-Datei in `_content/` zählt, ohne ein Feld |
 | `github`, `edit_url`, `source_url` | Erwogen | Links zur Quelle | |
 | `exports`, `downloads` | Nicht geplant | PDF-Dateien, Word-Dokumente und andere Dateien | |
 | `kernelspec`, `jupyter`, `execute`, `binder` | Nicht geplant | die Einstellungen von Notebooks | |

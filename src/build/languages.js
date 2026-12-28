@@ -28,6 +28,18 @@ const defaultLabels = {
   next: "Next",
   footnotes: "Footnotes",
   backToText: "Back to the text",
+  // The list of the sources that a text cites, and the words of its references (see citations.js).
+  references: "References",
+  citationUndated: "n.d.", // in place of the year of a source without a date
+  citationIn: "In", // before the book that holds a source
+  citationEditor: "Ed.",
+  citationEditors: "Eds.",
+  citationVolume: "Vol.",
+  citationNumber: "No.", // before the number of a report
+  citationEdition: "ed.",
+  citationOrdinals: "st nd rd th", // after the numbers of editions: 1st, 2nd, 3rd, 4th; one ending counts for all
+  citationPage: "p.",
+  citationPages: "pp.",
   figure: "Figure", // before the number of a figure, as in "Figure 1"
   // The titles of the callouts, by their kinds (see directives.js).
   attention: "Attention",

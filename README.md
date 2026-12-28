@@ -41,6 +41,7 @@ Rich texts, charts & diagrams, LaTeX maths, MyST directives, MyST roles, automat
     - **Labels, numbers & references**: Numbered figures & formulae, plus refs that fill in their own text.
     - **Small roles**: Keys, abbreviations, sub- & superscript and more as in [Myst](https://mystmd.org/guide/roles).
     - **Footnotes**: `[^footnote]`
+    - **Citations**: `` {cite}`key` `` as in [Myst](https://mystmd.org/guide/citations), with the sources from `.bib` files listed below the text.
     - **Compatibility**: [Marktext.me](https://marktext.me), [Obsidian.md](https://obsidian.md), etc.
 - **Authoring with 3 content types**: doc, page, post.
     - Any number of books in `_content/<language>/books/`, each with its own navigation.

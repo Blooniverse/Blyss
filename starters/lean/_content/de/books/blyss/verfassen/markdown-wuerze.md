@@ -1,11 +1,11 @@
 ---
 title: Markdown-Würze
-description: Wie Sie Aufgabenlisten, Hinweisboxen und hervorgehobenen Code sowie Formeln, Abbildungen, Karten, Diagramme, kleine Rollen und Fußnoten in Markdown schreiben.
+description: Wie Sie Aufgabenlisten, Hinweisboxen und hervorgehobenen Code sowie Formeln, Abbildungen, Karten, Diagramme, kleine Rollen, Fußnoten und Quellenangaben in Markdown schreiben.
 order: 4
 translationKey: blyss-markdown-spice
 ---
 
-Blyss rendert mehr als reines Markdown: Aufgabenlisten, Hinweisboxen, hervorgehobenen Code, Formeln, Abbildungen, Karten, Diagramme, kleine Rollen und Fußnoten.
+Blyss rendert mehr als reines Markdown: Aufgabenlisten, Hinweisboxen, hervorgehobenen Code, Formeln, Abbildungen, Karten, Diagramme, kleine Rollen, Fußnoten und Quellenangaben.
 
 
 
@@ -437,7 +437,7 @@ Eine *Rolle* ist eine Direktive für eine Stelle innerhalb einer Zeile: Ein Name
 - **Unterstrichener Text** sieht für viele wie ein Link aus. Verwenden Sie ihn sparsam.
 - **Kapitälchen** sind ein `span` mit der Klasse `smallcaps`, die `static/assets/css/main.css` gestaltet, denn HTML hat kein Element für sie.
 
-Diese Rollen funktionieren in jedem Markdown-Text, auch in Überschriften und Links. Die Rolle `{math}` schreibt eine [Formel](#formeln); `{ref}`, `{numref}` und `{eq}` schreiben [Verweise](/de/books/blyss/verfassen/labels-nummern-referenzen/#verweise). Jeder andere Name in geschweiften Klammern bleibt im Text, wie er geschrieben ist.
+Diese Rollen funktionieren in jedem Markdown-Text, auch in Überschriften und Links. Die Rolle `{math}` schreibt eine [Formel](#formeln); `{ref}`, `{numref}` und `{eq}` schreiben [Verweise](/de/books/blyss/verfassen/labels-nummern-referenzen/#verweise). Eine [Quellenangabe](#quellenangaben) hat die Rolle `{cite}`. Jeder andere Name in geschweiften Klammern bleibt im Text, wie er geschrieben ist.
 
 
 
@@ -453,3 +453,47 @@ Eine Fußnote hat einen Namen in eckigen Klammern hinter einem Zirkumflex[^name]
 Seiten, Beiträge und Dokumente haben Fußnoten; die Texte der Komponenten, des Heros und des Overlays haben keine.
 
 Namen enthalten keine Leerzeichen. Eine Definition ohne Verweis entfällt; ein Verweis ohne Definition bleibt unverändert, ebenso ein Verweis in einem Linktext oder einer Bildbeschreibung. Die Labels `footnotes` und `backToText` stellen die Beschriftungen für Screenreader bereit.
+
+
+
+## Quellenangaben
+
+Eine *Quellenangabe* nennt eine Quelle: ein Buch, einen Artikel oder eine Seite einer anderen Website. Wie in [Myst](https://mystmd.org/guide/citations) ist sie eine Rolle mit dem Schlüssel der Quelle. Blyss zeigt an dieser Stelle die Verfassenden und das Jahr. Die Quellen einer Seite listet es unter ihrem Text und ihren Fußnoten auf:
+
+| Markdown | Ergebnis |
+| --- | --- |
+| `` {cite}`knuth1984` erklärt es. `` | {cite}`knuth1984` erklärt es. |
+| `` Das ist erklärt {cite:p}`knuth1984`. `` | Das ist erklärt {cite:p}`knuth1984`. |
+| `` {cite:p}`{siehe}knuth1984{S. 99}; kernighan1988` `` | {cite:p}`{siehe}knuth1984{S. 99}; kernighan1988` |
+
+- **Im Satz**: `{cite}` und `{cite:t}` bedeuten dasselbe.
+- **In Klammern**: `{cite:p}` setzt die Quellenangabe in Klammern.
+- **Mehrere Quellen** stehen in einer Rolle, getrennt durch ein Semikolon oder ein Komma.
+- **Wörter davor und danach**: Sie stehen in geschweiften Klammern vor und nach einem Schlüssel, etwa "siehe" und die Seite.
+
+Diese Rollen funktionieren in den Texten von Seiten, Beiträgen und Dokumenten, auch in Überschriften und Fußnoten. Anderswo bleibt eine Quellenangabe, wie sie geschrieben ist: in den Texten der Komponenten, des Heros und des Overlays, in einem Linktext und in einer Bildbeschreibung.
+
+
+### Quellen
+
+Die Quellen stehen in Dateien mit der Endung `.bib`, im Format Bibtex. Literaturverwaltungen wie Zotero schreiben sie, und viele Zeitschriften bieten den Eintrag eines Artikels an:
+
+```bibtex
+@article{knuth1984,
+  author  = {Knuth, Donald E.},
+  title   = {Literate Programming},
+  journal = {The Computer Journal},
+  volume  = {27},
+  number  = {2},
+  pages   = {97--111},
+  year    = {1984},
+  doi     = {10.1093/comjnl/27.2.97}
+}
+```
+
+- **Dateien**: Legen Sie die Dateien in `_content/bib/` ab, wie der Starter seine `sources.bib`. Die Texte aller Sprachen teilen sich die Quellen: Jede braucht nur einen Eintrag, egal wie viele Texte sie nennen. Blyss liest auch die `.bib`-Dateien in den anderen Ordnern von `_content/`, etwa eine neben den Dokumenten eines Buches. Es veröffentlicht keine davon.
+- **Schlüssel**: Das Wort nach der öffnenden Klammer ist der Schlüssel, hier `knuth1984`; Groß- und Kleinschreibung zählen. Der Digital Object Identifier (DOI) eines Eintrags funktioniert anstelle seines Schlüssels. Blyss sucht ihn nur in den Dateien und holt nichts von anderen Servern.
+- **Fehler**: Eine Quellenangabe ohne Quelle stoppt den Build, ebenso ein fehlerhafter Eintrag. Die Meldung nennt die Datei. Haben zwei verschiedene Quellen denselben Schlüssel, zählt die letzte, und der Build und `blyss check` warnen davor. Sie warnen auch vor einem `crossref`, das keinen Eintrag nennt.
+- **Stil**: Die Liste folgt dem Stil der American Psychological Association (APA), behält aber die Reihenfolge des Textes. Ein Eintrag zeigt, was eine Quelle hat: Verfassende oder Herausgebende, Jahr, Titel, Zeitschrift oder Buch, Band, Seiten, Auflage, Verlag und DOI oder URL. Andere Felder wie `note` und `abstract` lässt er weg.
+- **LaTeX in einem Eintrag**: Akzente wie `{\"o}` werden zu Buchstaben, und `$…$` enthält eine Formel.
+- **Wörter**: Die Labels jeder Sprache in `blyss.config.js` benennen die Liste (`references`) und liefern ihre Abkürzungen, etwa `citationPages` für "S.". Die Regeln für die Klasse `references` in `static/assets/css/main.css` gestalten sie.

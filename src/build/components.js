@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 import { BlyssError } from "../errors.js";
 import { publishRenderer, readRenderer } from "./browser.js";
 import { isDirective, recentPosts } from "./directives.js";
-import { renderDocument, renderMarkdown } from "./markdown.js";
+import { renderDocument, renderMarkdown, withoutSources } from "./markdown.js";
 import { isPublished } from "./paths.js";
 import { applyTemplate, escapeHtml, labelValues } from "./render.js";
 import { basePathOf, refuse } from "./settings.js";
@@ -232,8 +232,9 @@ export async function loadComponents(projectDir, config, directory, texts, files
         frontMatter: metadata, escapeHtml, basePath, labels,
         // Whether a block in a text shows the component, and not the component as it is, which every build prepares.
         block: own !== undefined,
-        // Reads a text like that of a page, of a post or of a doc, as the renderer does in the browser.
-        renderDocument: text => renderDocument(text, origin ?? join(location, name), labels),
+        // Reads a text like that of a page, of a post or of a doc, as the renderer does in the browser: a citation stays as
+        // it is written.
+        renderDocument: text => renderDocument(text, origin ?? join(location, name), withoutSources(labels)),
         refuse: refuseSetting,
         // The URL of the file that a setting names, as MyST finds it, or that of another website (see find in files.js).
         // The path of a website that is hosted below one is not part of it. With { module: true }, a browser has to be

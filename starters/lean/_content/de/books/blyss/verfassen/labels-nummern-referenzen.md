@@ -28,7 +28,7 @@ Dieser Absatz hat das Label `anmerkung`.
 Für ein Label gelten diese Regeln:
 
 - **Form**: Es besteht aus Buchstaben, Ziffern, Bindestrichen, Unterstrichen, Punkten und Doppelpunkten. Am Anfang steht ein Buchstabe oder eine Ziffer, wie in `abb-ringe` oder `gl:flaeche`.
-- **Ein Element**: Es benennt ein Element seiner Seite. Der Build stoppt bei einem Label, das zweimal vorkommt. Er stoppt auch bei einem, das die `id` eines Elements der Vorlagen oder einer Fußnote ist.
+- **Ein Element**: Es benennt ein Element seiner Seite. Der Build stoppt bei einem Label, das zweimal vorkommt. Er stoppt auch bei einem, das die `id` eines Elements der Vorlagen, einer Fußnote oder einer Quellenangabe ist.
 - **Überschriften**: Eine Überschrift hat ihr Label als `id`, in einem Dokument anstelle [der ID aus ihrem Text](/de/books/blyss/verfassen/buecher/navigation/#überschriften).
 
 

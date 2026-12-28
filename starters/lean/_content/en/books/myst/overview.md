@@ -78,7 +78,7 @@ One of them is not: Myst treats computing as a first-class citizen, with code th
 | publish a website with pages, posts and books | yes | books and articles |
 | write in several languages, with linked translations | yes, its core | not built in |
 | run code and show its results | no | yes, its core |
-| cite sources and list them | not yet | yes |
+| cite sources and list them | yes, in one style | yes, also from a Digital Object Identifier (DOI) alone |
 | make PDF files and Word documents | no | yes |
 | let readers use interactive widgets | yes | yes, also with code that runs |
 | publish plain files that need no framework in the browser | yes | its pages are an application in React |
