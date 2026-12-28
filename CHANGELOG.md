@@ -193,6 +193,11 @@
   footer behind the bar of the overlay, a brush stroke behind headings,
   quieter underlines of links, centred code blocks in centred text and
   spaced thematic breaks.
+- **Headings of the hero**: those of the hero and of the content after it
+  have the colour gradient of the home page's heading, the other way round;
+  they used to be labels, as those of the overlay still are. To update a
+  website, copy `--color040dark` and the rule of
+  `:where(.hero-panel, .hero-after) h3` from the starter's `main.css`.
 - **Content after the hero**: the starter's `templates/hero.html` shows
   `_content/<language>/heroAfter.md` below the hero: its title as a heading,
   then three cards that link to the installation, Github and npm; a
