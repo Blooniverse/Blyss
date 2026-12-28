@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import { marked } from "marked";
 import { escapeHtml } from "../src/build/html.js";
+import { useTestContent } from "./site.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const cli = join(root, "bin", "blyss.js");
@@ -20,13 +21,14 @@ describe("copying documentation Markdown", () => {
   const copied = `# Copy: "test" \\*bold\\* &amp; \\<tag\\> \\[link\\](https\\://example.com) \\# person\\@example.com www\\.example.com\n${body}`;
   const run = args => spawnSync(process.execPath, [cli, ...args], { cwd: site, encoding: "utf8" });
   const page = path => readFile(join(site, "public", path, "index.html"), "utf8");
-  // A book of the test's own, beside those of the starter.
+  // A book of the test's own, beside those of the content.
   const book = "books/manual";
 
   before(async () => {
     site = await mkdtemp(join(tmpdir(), "blyss-copy-"));
     let result = run(["init", "."]);
     assert.equal(result.status, 0, result.stderr);
+    await useTestContent(site);
     const config = join(site, "blyss.config.js");
     await writeFile(config, (await readFile(config, "utf8")).replace('baseUrl: "https://example.com"', 'baseUrl: "https://example.com/docs"'));
     // The docs need the start page of their book.

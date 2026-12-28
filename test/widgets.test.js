@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { prepare } from "../src/build/build.js";
 import { namedFiles } from "../src/build/files.js";
 import { isPublished } from "../src/build/paths.js";
+import { useTestContent } from "./site.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const cli = join(root, "bin", "blyss.js");
@@ -30,6 +31,7 @@ describe("a site with widgets", () => {
   before(async () => {
     site = await mkdtemp(join(tmpdir(), "blyss-widgets-"));
     assert.equal(run(["init", "."]).status, 0);
+    await useTestContent(site);
     await mkdir(join(site, "widgets", "parts"), { recursive: true });
     await mkdir(join(site, "static", "scripts"));
     await mkdir(join(site, "lib"));
@@ -239,12 +241,6 @@ describe("a site with widgets", () => {
     try {
       const data = { html: "<a href='/about/'>About</a>" };
       await write(`\`\`\`{anywidget} /widgets/own.mjs\n${JSON.stringify(data)}\n\`\`\`\n`);
-      // The regions, docs and posts of the starter that show its widgets, which stay in widgets/.
-      for (const doc of await readdir(join(site, "_content"), { recursive: true })) {
-        const path = join(site, "_content", doc);
-        if (/^[^\\/]+[\\/](?:hero|overlay)\.md$/.test(doc)) await writeFile(path, "Text.\n");
-        if (/[\\/](?:demo|posts)[\\/].*\.md$/.test(doc) && (await readFile(path, "utf8")).includes("```{anywidget} /widgets/")) await rm(path);
-      }
       const result = run(["build"]);
       assert.equal(result.status, 0, result.stderr);
       const [widget] = widgetsOf(await page("en/pages/widgets"));
@@ -507,7 +503,7 @@ describe("the solar system of the starter", () => {
     assert.ok(Math.abs(mars - 55.76) < .2, `Mars in 2003, ${mars} million kilometres away`);
   });
 
-  test("shows what the moments of its docs tell, at their very time", async () => {
+  test("shows events at their very time, given with it or as a date alone", () => {
     // The Sun is half a degree wide in the sky: Venus is in front of it below about a quarter.
     const events = { "1982": time => {
       const angles = ["mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune"].map(name => {
@@ -516,13 +512,7 @@ describe("the solar system of the starter", () => {
       }).sort((one, other) => one - other);
       return Math.max(...angles.map((angle, index) => (angles[index + 1] ?? angles[0] + 360) - angle)) > 180;
     }, "2012": time => between("venus", "sun", time) < .26, "2020": time => between("jupiter", "saturn", time) < .2 };
-    for (const doc of ["en/books/demo/widgets/solar-system.md", "de/books/demo/widgets/sonnensystem.md"]) {
-      const markdown = await readFile(join(starter, "_content", doc), "utf8");
-      const blocks = [...markdown.matchAll(/^```\{anywidget\} \/widgets\/solar-system\.mjs\n:css: \S+\n\n([\s\S]*?)\n```$/gm)].map(([, data]) => data);
-      assert.equal(blocks.length, 2, doc);
-      assert.equal(blocks[0], blocks[1], `${doc} shows the code of its widget`);
-      for (const { date } of JSON.parse(blocks[0]).moments) assert.ok(events[date.slice(0, 4)](timeOf(date)), `${doc}: ${date}`);
-    }
+    for (const date of ["1982-03-10", "2012-06-06T01:30Z", "2020-12-21"]) assert.ok(events[date.slice(0, 4)](timeOf(date)), date);
     assert.ok(!events["2012"](timeOf("2012-06-06")), "at noon, the transit was over");
   });
 

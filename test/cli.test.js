@@ -16,6 +16,7 @@ import { parseTags } from "../src/build/lists.js";
 import { isSystemFile } from "../src/build/paths.js";
 import { orderBooks } from "../src/build/settings.js";
 import { fileFor, listenAddress, rangeOf } from "../src/server/server.js";
+import { content, useTestContent } from "./site.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const cli = join(root, "bin", "blyss.js");
@@ -36,6 +37,13 @@ function run(args, cwd) {
   return spawnSync(process.execPath, [cli, ...args], { cwd, encoding: "utf8" });
 }
 
+// Creates a website with blyss init, whose texts are those of the tests: they stay as they are when the starter's change.
+async function createSite(site) {
+  const result = run(["init", site], sandbox);
+  assert.equal(result.status, 0, result.stderr);
+  await useTestContent(site);
+}
+
 async function listFiles(directory) {
   const entries = await readdir(directory, { recursive: true, withFileTypes: true });
   return entries.filter(entry => entry.isFile())
@@ -53,8 +61,8 @@ async function starterFiles() {
   return (await listStarterFiles(starter)).map(file => file === "gitignore" ? ".gitignore" : file).sort();
 }
 
-async function starterPosts(language) {
-  const directory = join(starter, "_content", language, "posts");
+async function contentPosts(language) {
+  const directory = join(content, language, "posts");
   return Promise.all((await listStarterFiles(directory)).filter(file => file.endsWith(".md")).map(async file => {
     const { metadata, markdown } = parseFrontMatter(await readFile(join(directory, file), "utf8"));
     const parent = posix.dirname(file);
@@ -63,31 +71,36 @@ async function starterPosts(language) {
   })).then(posts => posts.filter(post => post.metadata.draft !== "true"));
 }
 
-const starterEnglishPosts = await starterPosts("en");
-const starterGermanPosts = await starterPosts("de");
-const englishPost = starterEnglishPosts.find(post =>
-  post.metadata.translationKey && starterGermanPosts.some(other => other.metadata.translationKey === post.metadata.translationKey));
-assert.ok(englishPost, "The starter needs a translated post for the translation tests.");
-const germanPost = starterGermanPosts.find(post => post.metadata.translationKey === englishPost.metadata.translationKey);
+const englishPosts = await contentPosts("en");
+const germanPosts = await contentPosts("de");
+const englishPost = englishPosts.find(post =>
+  post.metadata.translationKey && germanPosts.some(other => other.metadata.translationKey === post.metadata.translationKey));
+const germanPost = germanPosts.find(post => post.metadata.translationKey === englishPost.metadata.translationKey);
 const { default: starterConfig } = await import(pathToFileURL(join(starter, "blyss.config.js")).href);
-// The pages that the content of a language makes in the starter, as paths in public/: one for each page, post and doc
-// that is no draft, with its section and its translationKey, and the lists of the posts and of their tags, each with a
-// page for every pageSize of its posts. The tests take them from the content, which may change, rather than naming them.
-async function starterPages(language) {
-  const directory = join(starter, "_content", language);
+// The pages that the texts of a language make in a website with the starter's configuration, as paths in public/: one
+// for each page, post and doc that is no draft, with its section and its translationKey, and the lists of the posts and
+// of their tags, each with a page for every pageSize of its posts.
+async function readPages(texts, language) {
+  const directory = join(texts, language);
   const pageSize = starterConfig.pagination?.pageSize ?? 10;
   const pages = [];
   let posts = 0;
+  // Every language with a text has the lists, even without a post: its 404 page counts as well.
+  let published = false;
   // The number of posts with each tag, by its slug.
   const tags = new Map();
   for (const section of ["pages", "posts", "books"]) {
     const files = await listStarterFiles(join(directory, section)).catch(error => error.code === "ENOENT" ? [] : Promise.reject(error));
-    for (const file of files.filter(file => file.endsWith(".md") && !(section === "pages" && file === "404.md"))) {
+    for (const file of files.filter(file => file.endsWith(".md"))) {
       const frontMatter = parseFrontMatter(await readFile(join(directory, section, file), "utf8"));
       const { metadata } = frontMatter;
       if (metadata.draft === "true") continue;
-      const slug = metadata.slug || basename(file, ".md");
-      const parts = [section, ...posix.dirname(file).split("/").filter(part => part !== "."), ...slug === "index" ? [] : [slug]];
+      published = true;
+      if (section === "pages" && file === "404.md") continue;
+      const name = basename(file, ".md");
+      // An index.md is the page of its directory, whatever its slug; a post has no such page.
+      const isIndex = section !== "posts" && name === "index";
+      const parts = [section, ...posix.dirname(file).split("/").filter(part => part !== "."), ...isIndex ? [] : [metadata.slug || name]];
       if (section === "pages" && parts.length === 1) parts.shift();
       pages.push({ path: `${language}/${parts.map(part => `${part}/`).join("")}index.html`, section, translationKey: metadata.translationKey });
       if (section === "posts") {
@@ -98,25 +111,23 @@ async function starterPages(language) {
   }
   // The first page of a list keeps its path; the further ones add page/<n>/.
   const paged = (path, count) => Array.from({ length: Math.ceil(count / pageSize) }, (_, index) => index ? `${path}page/${index + 1}/` : path);
-  const lists = posts ? [...paged("posts/", posts), "tags/", ...[...tags].flatMap(([tag, count]) => paged(`tags/${tag}/`, count))]
+  const lists = published ? [...paged("posts/", Math.max(posts, 1)), "tags/", ...[...tags].flatMap(([tag, count]) => paged(`tags/${tag}/`, count))]
     .map(path => `${language}/${path}index.html`) : [];
   return [...pages, ...lists.map(path => ({ path, section: "lists" }))];
 }
 
-const starterPagesOf = { en: await starterPages("en"), de: await starterPages("de") };
-// The doc of the starter's German books that lies deepest within its sections, if it has a book.
-const deepGermanDoc = starterPagesOf.de.filter(page => page.section === "books")
-  .sort((a, b) => b.path.split("/").length - a.path.split("/").length)[0]?.path;
-// The first book of the starter in the order of its books, as blyss new doc chooses it, or "guide" if it has none: the
-// tests of the docs use it, and ensureBook gives a site that lacks it its start pages.
-const starterBooks = orderBooks(starterConfig.books ?? [], [...starterPagesOf.en, ...starterPagesOf.de]
+const contentPages = { en: await readPages(content, "en"), de: await readPages(content, "de") };
+// The doc of the German books that lies deepest within its sections.
+const deepGermanDoc = contentPages.de.filter(page => page.section === "books")
+  .sort((a, b) => b.path.split("/").length - a.path.split("/").length)[0].path;
+// The first book in the order of blyss.config.js, as blyss new doc chooses it: the tests of the docs use it.
+const contentBooks = orderBooks(starterConfig.books ?? [], [...contentPages.en, ...contentPages.de]
   .filter(page => page.section === "books").map(page => page.path.split("/")[2]));
-const firstBook = starterBooks[0] ?? "guide";
+const [firstBook] = contentBooks;
 // The line of books in the starter's blyss.config.js, and the label of its link "blyss:books" in the top bar.
 const booksSetting = `books: [${(starterConfig.books ?? []).map(book => `"${book}"`).join(", ")}],`;
 const booksLabel = starterConfig.mainNavigation.find(link => link.translationKey === "blyss:books")?.label;
-const sliderPost = starterEnglishPosts.find(post => post.markdown.includes("```{componentSlider}"));
-assert.ok(sliderPost, "The starter needs a post showing the slider component.");
+const sliderPost = englishPosts.find(post => post.markdown.includes("```{componentSlider}"));
 
 // The title, description, subtitle and section headings of a text, as the pages show them.
 function wordingOf(source, heading = /^### (.+)$/gm) {
@@ -125,31 +136,30 @@ function wordingOf(source, heading = /^### (.+)$/gm) {
     headings: [...source.matchAll(heading)].map(match => escapeHtml(match[1])) };
 }
 
-// Those of a text of the starter: the tests of the starter follow its wording, which changes more often than the
-// engine.
-async function starterText(language, ...file) {
-  const source = await readFile(join(starter, "_content", language, ...file), "utf8");
+// Those of a text of the tests.
+async function contentText(language, ...file) {
+  const source = await readFile(join(content, language, ...file), "utf8");
   return wordingOf(source, file.at(-1) === "footer.md" ? /^#### (.+)$/gm : undefined);
 }
 
-// The cards that a region of the starter, the hero or the overlay, shows outside its comments: the title of the
+// The cards that a region of the content, the hero or the overlay, shows outside its comments: the title of the
 // nearest heading above their {grid}, a ### one, and the titles of its {card}s. Other blocks can stand between the two.
-async function starterCards(language, region) {
-  const source = (await readFile(join(starter, "_content", language, `${region}.md`), "utf8")).replace(/^<!--\n[\s\S]*?\n-->$/gm, "");
+async function contentCards(language, region) {
+  const source = (await readFile(join(content, language, `${region}.md`), "utf8")).replace(/^<!--\n[\s\S]*?\n-->$/gm, "");
   const [grid] = source.match(/^### .+\n(?:(?!#{1,6} ).*\n)*?(:{4,})\{grid\}[^\n]*\n[\s\S]*?\n\1$/m) ?? [];
   assert.ok(grid, `the cards of ${language}/${region}.md`);
   return { title: escapeHtml(grid.match(/^### (.+)$/m)[1]), cards: [...grid.matchAll(/^:{3}\{card\} (.+)$/gm)].map(match => escapeHtml(match[1])) };
 }
 
-// Those of the block that shows a component in a region of the starter, the hero or the overlay.
-async function starterBlock(language, region, component) {
-  const source = await readFile(join(starter, "_content", language, `${region}.md`), "utf8");
+// Those of the block that shows a component in a region of the content, the hero or the overlay.
+async function contentBlock(language, region, component) {
+  const source = await readFile(join(content, language, `${region}.md`), "utf8");
   const [block] = source.match(new RegExp(`^\`\`\`\\{${component}\\}\\n[\\s\\S]*?^\`\`\`$`, "m")) ?? [];
   assert.ok(block, `${component} in ${language}/${region}.md`);
   return wordingOf(block);
 }
 
-// Shows a component in a region of a starter, the hero or the overlay, as it is: with an empty block.
+// Shows a component in a region of a website, the hero or the overlay, as it is: with an empty block.
 async function showInRegion(site, region, component) {
   for (const language of ["en", "de"]) {
     const file = join(site, "_content", language, `${region}.md`);
@@ -157,28 +167,20 @@ async function showInRegion(site, region, component) {
   }
 }
 
-// Shows every component that the regions of a starter hide: each of their blocks stands in a comment of its own.
+// Shows every component that the regions of a website hide: each of their blocks stands alone in a comment of its own.
+// Returns the number of regions that hid one.
 async function showHiddenBlocks(site) {
-  for (const language of ["en", "de"]) {
-    for (const region of ["hero", "overlay"]) {
-      const file = join(site, "_content", language, `${region}.md`);
-      const source = await readFile(file, "utf8");
-      const shown = source.replace(/^<!--\n(```\{\w+\}\n[\s\S]*?\n```)\n-->$/gm, "$1");
-      assert.notEqual(shown, source, file);
-      await writeFile(file, shown);
-    }
+  let count = 0;
+  for (const file of await listFiles(join(site, "_content"))) {
+    if (!/^[^/]+\/(?:hero|overlay)\.md$/.test(file)) continue;
+    const path = join(site, "_content", file);
+    const source = await readFile(path, "utf8");
+    const shown = source.replace(/^<!--\n(```\{\w+\}\n(?:(?!```|.*--!?>[ \t]*$).*\n)*```)\n-->$/gm, "$1");
+    if (shown === source) continue;
+    await writeFile(path, shown);
+    count += 1;
   }
-}
-
-// Gives each language of a site the start page of firstBook, unless it has one: the tests of the docs need a book,
-// which the starter may have or not.
-async function ensureBook(site) {
-  for (const language of ["en", "de"]) {
-    const directory = join(site, "_content", language, "books", firstBook);
-    await mkdir(directory, { recursive: true });
-    await writeFile(join(directory, "index.md"), "---\ntitle: Book\n---\n\nText.\n", { flag: "wx" })
-      .catch(error => { if (error.code !== "EEXIST") throw error; });
-  }
+  return count;
 }
 
 async function emptyDirectory(name) {
@@ -515,32 +517,43 @@ describe("blyss init", () => {
   });
 });
 
+// What holds for the starter whatever its texts are: these tests never expect a text, a component or a number of them.
 describe("a generated starter", () => {
   let site;
-  // The starter with every component that its hero and its overlay hide; the flower of the overlay has a petal more.
-  let full;
+  // Those of the starter as it is: its languages, the pages that its texts make and its not-found pages.
+  let languages;
+  let pages;
+  let notFoundPages;
   before(async () => {
-    site = join(sandbox, "built");
-    assert.equal(run(["init", site], sandbox).status, 0);
-    await showInRegion(site, "hero", "componentSlider");
-    full = join(sandbox, "built-full");
-    assert.equal(run(["init", full], sandbox).status, 0);
-    await showHiddenBlocks(full);
-    for (const language of ["en", "de"]) {
-      const overlay = join(full, "_content", language, "overlay.md");
-      const source = await readFile(overlay, "utf8");
-      assert.ok(source.includes("petals: 4"));
-      await writeFile(overlay, source.replace("petals: 4", "petals: 5"));
-    }
-    const result = run(["build"], full);
-    assert.equal(result.status, 0, result.stderr);
-  });
-
-  test("builds with the local Blyss package", async () => {
+    site = join(sandbox, "starter");
+    const created = run(["init", site], sandbox);
+    assert.equal(created.status, 0, created.stderr);
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
-    const pages = [...starterPagesOf.en, ...starterPagesOf.de].map(page => page.path);
-    const notFoundPages = ["404.html", "en/404.html", "de/404.html"];
+    const texts = join(starter, "_content");
+    languages = Object.keys(starterConfig.site.languages);
+    pages = (await Promise.all(languages.map(async language => (await readPages(texts, language)).map(page => ({ ...page, language }))))).flat();
+    notFoundPages = [];
+    for (const language of languages) {
+      const source = await readFile(join(texts, language, "pages", "404.md"), "utf8").catch(error => error.code === "ENOENT" ? undefined : Promise.reject(error));
+      if (source !== undefined && parseFrontMatter(source).metadata.draft !== "true") notFoundPages.push(`${language}/404.html`);
+    }
+    if (notFoundPages.includes(`${starterConfig.site.defaultLanguage}/404.html`)) notFoundPages.push("404.html");
+  });
+
+  test("publishes a page for each text, and the files of the starter and of Blyss", async () => {
+    const paths = pages.map(page => page.path);
+    const placeholders = new Set();
+    for (const directory of ["templates", "components"]) {
+      for (const file of (await listStarterFiles(join(starter, directory))).filter(file => file.endsWith(".html"))) {
+        for (const [, name] of (await readFile(join(starter, directory, file), "utf8")).matchAll(/{{(\w+)}}/g)) placeholders.add(name);
+      }
+    }
+    assert.ok(placeholders.size);
+    // A text may name a placeholder, as the docs on templates do, and its heading then stands in the contents as well.
+    for (const file of (await listStarterFiles(join(starter, "_content"))).filter(file => file.endsWith(".md"))) {
+      for (const [, name] of (await readFile(join(starter, "_content", file), "utf8")).matchAll(/{{(\w+)}}/g)) placeholders.delete(name);
+    }
     // Static files are copied as they are; components publish the files of their directories but their templates,
     // their data files and what has a name that starts with a dot or an underscore, and the renderer of Blyss, which
     // the live demo asks for. The widgets are published at /widgets/, but not the sources of those that are finished.
@@ -550,20 +563,19 @@ describe("a generated starter", () => {
     // Each language has a feed of its posts, and each book one beside its start page: the feeds that the pages link.
     const feeds = (await listFiles(join(site, "public"))).filter(file => file.endsWith("/feed.xml"));
     const linked = new Set();
-    for (const page of pages) {
+    for (const { path: page } of pages) {
       const html = await readFile(join(site, "public", page), "utf8");
       for (const [, href] of html.matchAll(/<link rel="alternate" type="application\/rss\+xml" title="[^"]+" href="\/([^"]+)">/g)) linked.add(href);
     }
     assert.deepEqual(feeds, [...linked].sort());
-    for (const language of ["en", "de"]) assert.ok(feeds.includes(`${language}/feed.xml`), language);
-    for (const feed of feeds) assert.ok(/^\w+\/feed\.xml$/.test(feed) || pages.includes(feed.replace(/feed\.xml$/, "index.html")), feed);
+    for (const feed of feeds) assert.ok(languages.some(language => feed === `${language}/feed.xml`) || paths.includes(feed.replace(/feed\.xml$/, "index.html")), feed);
     assert.deepEqual(await listFiles(join(site, "public")), [...await listStarterFiles(join(starter, "static")),
       ...[...componentFiles, ...rendererFiles].map(file => `components/${file}`),
-      ...(await listStarterFiles(join(starter, "widgets"))).filter(file => !file.startsWith("sources/")).map(file => `widgets/${file}`), "sitemap.xml", "staticwebapp.config.json", ...pages,
+      ...(await listStarterFiles(join(starter, "widgets"))).filter(file => !file.startsWith("sources/")).map(file => `widgets/${file}`), "sitemap.xml", "staticwebapp.config.json", ...paths,
       ...notFoundPages, ...feeds].sort());
-    for (const page of [...pages, ...notFoundPages]) {
+    for (const page of [...paths, ...notFoundPages]) {
       const html = await readFile(join(site, "public", page), "utf8");
-      assert.doesNotMatch(html.replace(/<code\b[^>]*>[\s\S]*?<\/code>/g, ""), /{{\w+}}/, page);
+      for (const [, name] of html.matchAll(/{{(\w+)}}/g)) assert.ok(!placeholders.has(name), `${page}: {{${name}}}`);
       const jsonLd = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
       assert.ok(Array.isArray(jsonLd["@graph"]), page);
       // Every node that the graph refers to, such as the start page of a doc's book, is in it.
@@ -574,12 +586,94 @@ describe("a generated starter", () => {
       // Only the not-found pages ask search engines to leave them out.
       assert.equal(html.includes('<meta name="robots" content="noindex">'), notFoundPages.includes(page), page);
     }
+  });
+
+  test("links each page, post and doc to its translations", async () => {
+    const url = path => escapeHtml(new URL(path.replace(/index\.html$/, ""), `${starterConfig.site.baseUrl}/`).href);
+    for (const page of pages.filter(page => page.translationKey)) {
+      const html = await readFile(join(site, "public", page.path), "utf8");
+      for (const other of pages.filter(other => other !== page && other.translationKey === page.translationKey)) {
+        assert.ok(html.includes(`hreflang="${other.language}" href="${url(other.path)}"`), `${page.path}: ${other.path}`);
+      }
+    }
+  });
+
+  test("builds with every component that its regions hide, as their comments tell", async () => {
+    const shown = join(sandbox, "starter-shown");
+    assert.equal(run(["init", shown], sandbox).status, 0);
+    if (!await showHiddenBlocks(shown)) return;
+    const result = run(["build"], shown);
+    assert.equal(result.status, 0, result.stderr);
+  });
+
+  test("marks every page with its kind and the layout of blyss.config.js", async () => {
+    const { default: { layout } } = await import(pathToFileURL(join(site, "blyss.config.js")).href);
+    const kindOf = { pages: "page", posts: "post", books: "book", lists: "list" };
+    const kinds = Object.fromEntries(pages.map(page =>
+      [page.path, page.path === `${page.language}/index.html` ? "home" : kindOf[page.section]]));
+    for (const page of notFoundPages) kinds[page] = "not-found";
+    for (const [path, kind] of Object.entries(kinds)) {
+      const html = await readFile(join(site, "public", path), "utf8");
+      const align = kind === "home" ? layout.alignHome : layout.alignOther;
+      assert.ok(html.includes(`<body data-kind="${kind}" data-align="${align}" data-align-hero="${layout.alignHero}" ` +
+        `data-align-overlay="${layout.alignOverlay}" style="--site-margin: ${layout.margin}; --hero-padding: ${layout.paddingHero}; ` +
+        `--overlay-padding: ${layout.paddingOverlay}">`), path);
+    }
+  });
+
+  test("ships the stylesheet and the font of the Temml version that writes the formulas", async () => {
+    for (const file of ["Temml-Local.css", "Temml.woff2"]) {
+      const shipped = await readFile(join(starter, "static", "assets", "temml", file));
+      assert.ok(shipped.equals(await readFile(fileURLToPath(import.meta.resolve(`temml/dist/${file}`)))), file);
+    }
+  });
+});
+
+describe("a built website", () => {
+  let site;
+  // The website with every component that its hero and its overlay hide; the flower of the overlay has a petal more.
+  let full;
+  before(async () => {
+    site = join(sandbox, "built");
+    await createSite(site);
+    await showInRegion(site, "hero", "componentSlider");
+    const built = run(["build"], site);
+    assert.equal(built.status, 0, built.stderr);
+    full = join(sandbox, "built-full");
+    await createSite(full);
+    assert.equal(await showHiddenBlocks(full), 4);
+    for (const language of ["en", "de"]) {
+      const overlay = join(full, "_content", language, "overlay.md");
+      const source = await readFile(overlay, "utf8");
+      assert.ok(source.includes("petals: 4"));
+      await writeFile(overlay, source.replace("petals: 4", "petals: 5"));
+    }
+    const result = run(["build"], full);
+    assert.equal(result.status, 0, result.stderr);
+  });
+
+  test("leaves no placeholder of a template on any page", async () => {
+    for (const directory of [site, full].map(site => join(site, "public"))) {
+      for (const page of (await listFiles(directory)).filter(file => file.endsWith(".html"))) {
+        const html = await readFile(join(directory, page), "utf8");
+        assert.doesNotMatch(html.replace(/<code\b[^>]*>[\s\S]*?<\/code>/g, ""), /{{\w+}}/, page);
+      }
+    }
+  });
+
+  test("links a post to its translation, and shows the not-found page of each language", async () => {
     const post = await readFile(join(site, "public", "en", "posts", englishPost.slug, "index.html"), "utf8");
     assert.ok(post.includes(`<a lang="de" hreflang="de" href="/de/posts/${germanPost.slug}/">Deutsch</a>`));
     assert.equal(await readFile(join(site, "public", "404.html"), "utf8"), await readFile(join(site, "public", "en", "404.html"), "utf8"));
     assert.match(await readFile(join(site, "public", "de", "404.html"), "utf8"), /<h1>Seite nicht gefunden<\/h1>/);
   });
 
+  test("configures Azure Static Web Apps like blyss serve", async () => {
+    const { default: config } = await import(pathToFileURL(join(site, "blyss.config.js")).href);
+    const azure = JSON.parse(await readFile(join(site, "public", "staticwebapp.config.json"), "utf8"));
+    assert.deepEqual(azure.routes, [{ route: "/", redirect: `/${config.site.defaultLanguage}/`, statusCode: 302 }]);
+    assert.ok((await stat(join(site, "public", azure.responseOverrides["404"].rewrite))).isFile());
+  });
 
   test("shows the sections of footer.md as the columns of the footer of every page, from its #### headings", async () => {
     const columns = html => {
@@ -589,23 +683,11 @@ describe("a generated starter", () => {
       return [...footer.matchAll(/<div>\n<h4>([^<]+)<\/h4>/g)].map(match => match[1]);
     };
     for (const language of ["en", "de"]) {
-      const { headings } = await starterText(language, "footer.md");
+      const { headings } = await contentText(language, "footer.md");
       assert.ok(headings.length > 1, language);
       for (const path of [`${language}/index.html`, `${language}/posts/index.html`, `${language}/books/${firstBook}/index.html`, `${language}/404.html`]) {
         assert.deepEqual(columns(await readFile(join(site, "public", path), "utf8")), headings, path);
       }
-    }
-  });
-  test("links each page, post and doc to its translation", async () => {
-    const translated = starterPagesOf.en.filter(page => page.translationKey).map(page =>
-      [page.path, starterPagesOf.de.find(other => other.translationKey === page.translationKey)?.path]).filter(([, german]) => german);
-    assert.ok(translated.length);
-    for (const [english, german] of translated) {
-      const url = path => `https://example.com/${path.replace(/index\.html$/, "")}`;
-      const en = await readFile(join(site, "public", english), "utf8");
-      const de = await readFile(join(site, "public", german), "utf8");
-      assert.ok(en.includes(`hreflang="de" href="${url(german)}"`), english);
-      assert.ok(de.includes(`hreflang="en" href="${url(english)}"`), german);
     }
   });
 
@@ -616,8 +698,8 @@ describe("a generated starter", () => {
     };
     // With several books, "blyss:books" is a menu of their start pages, titled by its label.
     const englishBooks = [];
-    for (const book of starterBooks) {
-      const { title } = await starterText("en", "books", book, "index.md").catch(() => ({}));
+    for (const book of contentBooks) {
+      const { title } = await contentText("en", "books", book, "index.md").catch(() => ({}));
       if (title !== undefined) englishBooks.push([book, title]);
     }
     const label = starterConfig.site.languages.en.labels[booksLabel];
@@ -642,7 +724,7 @@ describe("a generated starter", () => {
   });
 
   test("renders the home pages with a site header and the title and subtitle inside main", async () => {
-    const { title, description, subtitle } = await starterText("en", "pages", "index.md");
+    const { title, description, subtitle } = await contentText("en", "pages", "index.md");
     const english = (await readFile(join(site, "public", "en", "index.html"), "utf8")).replace(/>\s+</g, "><");
     assert.ok(english.includes(`<meta name="description" content="${description}">`));
     assert.ok(english.includes(`<header class="site-bar">`));
@@ -650,7 +732,7 @@ describe("a generated starter", () => {
     assert.ok(english.includes(`</header><div class="page"><main><header><h1>${title}</h1><h2>${subtitle || description}</h2></header><article>`));
     assert.match(english, /<\/article><\/main><\/div><aside class="hero" aria-label="Highlights">.*<\/aside><section class="hero-after" [^>]*>.*<\/section><footer>/s);
     const german = await readFile(join(site, "public", "de", "index.html"), "utf8");
-    const [slider, hero] = await Promise.all([starterText("de", "components", "componentSlider.md"), starterCards("de", "hero")]);
+    const [slider, hero] = await Promise.all([contentText("de", "components", "componentSlider.md"), contentCards("de", "hero")]);
     for (const label of [`<h3><label for="componentSlider-1-input">${slider.title}</label></h3>`, `<h3>${hero.title}</h3>`,
       '<input type="search" aria-label="Suchen" placeholder="Suchen">']) {
       assert.ok(german.includes(label), label);
@@ -658,15 +740,15 @@ describe("a generated starter", () => {
     assert.doesNotMatch(german, /<component-(?:gallery|flower|mermaid|flowchart|vega-lite) /);
     // The block of the gallery has no title and shows that of the component's text; the block of the flower has its own.
     const switchedOn = await readFile(join(full, "public", "de", "index.html"), "utf8");
-    for (const [name, { title: heading }] of [["componentGallery", await starterText("de", "components", "componentGallery.md")],
-      ["componentFlower", await starterBlock("de", "hero", "componentFlower")]]) {
+    for (const [name, { title: heading }] of [["componentGallery", await contentText("de", "components", "componentGallery.md")],
+      ["componentFlower", await contentBlock("de", "hero", "componentFlower")]]) {
       assert.ok(heading && switchedOn.includes(`<h3 id="${name}-1-title">${heading}</h3>`), name);
     }
   });
 
   test("shows heroAfter.md after the hero of the home pages, its title as the heading, and on no other page", async () => {
     for (const language of ["en", "de"]) {
-      const source = (await readFile(join(starter, "_content", language, "heroAfter.md"), "utf8")).replace(/^<!--\n[\s\S]*?\n-->$/gm, "");
+      const source = (await readFile(join(content, language, "heroAfter.md"), "utf8")).replace(/^<!--\n[\s\S]*?\n-->$/gm, "");
       const cards = [...source.matchAll(/^:{3}\{card\} (.+)$/gm)].map(match => escapeHtml(match[1]));
       const html = (await readFile(join(site, "public", language, "index.html"), "utf8")).replace(/>\s+</g, "><");
       const after = html.match(/<\/aside>(<section class="hero-after".*?<\/section>)<footer>/s)?.[1] ?? "";
@@ -679,7 +761,7 @@ describe("a generated starter", () => {
     }
   });
 
-  test("shows the gallery of the starter's overlay with its settings, its texts and its images, which load lazily and have a text each", async () => {
+  test("shows the gallery of the overlay with its settings, its texts and its images, which load lazily and have a text each", async () => {
     const html = await readFile(join(full, "public", "de", "pages", "about", "index.html"), "utf8");
     assert.ok(html.includes('<component-gallery class="component" role="group" aria-labelledby="componentGallery-1-title" ' +
       'style="--height-overall: 8rem; --scale-center: 1.4; --height-expanded: 70; --speed-scrolling: 400ms; --speed-enlargement: 300ms; ' +
@@ -691,9 +773,9 @@ describe("a generated starter", () => {
     for (const image of images) assert.ok((await stat(join(full, "public", image))).isFile(), image);
   });
 
-  test("shows the flower of the starter's hero with its colours, a button for each petal and the texts of its block, one for each petal", async () => {
+  test("shows the flower of the hero with its colours, a button for each petal and the texts of its block, one for each petal", async () => {
     for (const [language, label] of [["en", "Petal"], ["de", "Blütenblatt"]]) {
-      const { headings } = await starterBlock(language, "hero", "componentFlower");
+      const { headings } = await contentBlock(language, "hero", "componentFlower");
       assert.equal(headings.length, 4, language);
       const html = await readFile(join(full, "public", language, "index.html"), "utf8");
       const flower = html.slice(html.indexOf("<component-flower "), html.indexOf("</component-flower>"));
@@ -707,7 +789,7 @@ describe("a generated starter", () => {
     }
   });
 
-  test("shows every component of the starter in its hero and in its overlay, once the comments around their blocks are gone", async () => {
+  test("shows every component of the content in its hero and in its overlay, once the comments around their blocks are gone", async () => {
     // The components that a region shows, in their order: the blocks that name them, outside comments.
     const shownIn = async (site, language, region) => [...(await readFile(join(site, "_content", language, `${region}.md`), "utf8"))
       .replace(/<!--[\s\S]*?-->/g, "").matchAll(/^```\{(component\w+|anywidget)\}.*$/gm)]
@@ -720,7 +802,7 @@ describe("a generated starter", () => {
       const shown = await shownIn(full, language, region);
       assert.deepEqual([...html.matchAll(/<(component-[a-z-]+) /g)].map(match => match[1]), shown, path);
       if (shown.includes("component-vega-lite")) assert.ok(html.includes(`data-library-vega="${settings.componentVegaLite.libraryVega}"`), path);
-      if (!shown.includes("component-mermaid")) continue;
+      assert.ok(shown.includes("component-mermaid"), path);
       // A diagram has the code of its block, whose arrows end no comment, and the libraries of blyss.config.js.
       const source = await readFile(join(full, "_content", language, `${region}.md`), "utf8");
       const block = source.match(/^```\{componentMermaid\}\n([\s\S]*?)^```$/m)[1];
@@ -728,7 +810,7 @@ describe("a generated starter", () => {
       assert.ok(diagram.includes(`data-library="${settings.componentMermaid.library}" data-theme="neutral"`), path);
       assert.ok(diagram.includes(`<pre tabindex="0">${escapeHtml(parseFrontMatter(block).markdown.trim())}`), path);
     }
-    // As the starter comes, its overlay shows the components whose blocks no comment holds.
+    // As the content comes, its overlay shows the components whose blocks no comment holds.
     const overlay = (await readFile(join(site, "public", "en", "pages", "about", "index.html"), "utf8")).match(/<aside class="overlay"[\s\S]*?<\/aside>/)[0];
     assert.deepEqual([...overlay.matchAll(/<(component-[a-z-]+) /g)].map(match => match[1]), await shownIn(site, "en", "overlay"));
   });
@@ -745,7 +827,7 @@ describe("a generated starter", () => {
   test("shows a component in a post that names it in an empty block or in one of its own, next to the overlay's", async () => {
     const html = await readFile(join(site, "public", "en", "posts", sliderPost.slug, "index.html"), "utf8");
     const [article, overlay] = html.split('<aside class="overlay"');
-    const hero = await starterText("en", "components", "componentSlider.md");
+    const hero = await contentText("en", "components", "componentSlider.md");
     assert.ok(article.includes(`<label for="componentSlider-1-input">${hero.title}</label>`));
     const source = [...sliderPost.markdown.matchAll(/^```\{componentSlider\}\n[\s\S]*?^```$/gm)].at(-1)?.[0];
     assert.ok(source);
@@ -757,9 +839,9 @@ describe("a generated starter", () => {
     const value = Math.floor((Number(metadata.start) + Number(metadata.end)) / 2);
     assert.ok(article.includes(`<label for="componentSlider-2-input">${escapeHtml(metadata.title)}</label>`));
     assert.ok(article.includes(`<input id="componentSlider-2-input" type="range" min="${metadata.start}" max="${metadata.end}" value="${value}">`));
-    // The slider of the overlay is a block of the starter's overlay.md, with a title and a text of its own and with
+    // The slider of the overlay is a block of the overlay.md, with a title and a text of its own and with
     // steps that are described in its language alone.
-    const own = await starterBlock("en", "overlay", "componentSlider");
+    const own = await contentBlock("en", "overlay", "componentSlider");
     assert.ok(own.title && own.title !== hero.title);
     assert.ok(overlay.includes(`<label for="componentSlider-3-input">${own.title}</label>`));
     const text = html => html.match(/<\/ol>\n(<p>[\s\S]*?<\/p>)\s*<\/component-slider>/)?.[1];
@@ -769,35 +851,6 @@ describe("a generated starter", () => {
     assert.equal(html.match(/ id="[^"]+"/g).length, new Set(html.match(/ id="[^"]+"/g)).size);
   });
 
-  test("marks every page with its kind and the layout of blyss.config.js", async () => {
-    const { default: { layout } } = await import(pathToFileURL(join(site, "blyss.config.js")).href);
-    const kindOf = { pages: "page", posts: "post", books: "book", lists: "list" };
-    const kinds = Object.fromEntries([...starterPagesOf.en, ...starterPagesOf.de]
-      .map(page => [page.path, /^[a-z]+\/index\.html$/.test(page.path) ? "home" : kindOf[page.section]]));
-    Object.assign(kinds, { "en/404.html": "not-found", "de/404.html": "not-found" });
-    for (const [path, kind] of Object.entries(kinds)) {
-      const html = await readFile(join(site, "public", path), "utf8");
-      const align = kind === "home" ? layout.alignHome : layout.alignOther;
-      assert.ok(html.includes(`<body data-kind="${kind}" data-align="${align}" data-align-hero="${layout.alignHero}" ` +
-        `data-align-overlay="${layout.alignOverlay}" style="--site-margin: ${layout.margin}; --hero-padding: ${layout.paddingHero}; ` +
-        `--overlay-padding: ${layout.paddingOverlay}">`), path);
-    }
-  });
-
-  test("configures Azure Static Web Apps like blyss serve", async () => {
-    const { default: config } = await import(pathToFileURL(join(site, "blyss.config.js")).href);
-    const azure = JSON.parse(await readFile(join(site, "public", "staticwebapp.config.json"), "utf8"));
-    assert.deepEqual(azure.routes, [{ route: "/", redirect: `/${config.site.defaultLanguage}/`, statusCode: 302 }]);
-    assert.ok((await stat(join(site, "public", azure.responseOverrides["404"].rewrite))).isFile());
-  });
-
-  test("ships the stylesheet and the font of the Temml version that writes the formulas", async () => {
-    for (const file of ["Temml-Local.css", "Temml.woff2"]) {
-      const shipped = await readFile(join(starter, "static", "assets", "temml", file));
-      assert.ok(shipped.equals(await readFile(fileURLToPath(import.meta.resolve(`temml/dist/${file}`)))), file);
-    }
-  });
-
   test("is served for a smoke test and terminates cleanly", { timeout: 15_000 }, async () => {
     const stderr = await whileServing(site, async base => {
       const home = await fetch(`${base}/`, { redirect: "manual" });
@@ -805,7 +858,7 @@ describe("a generated starter", () => {
       assert.equal(home.status, 302);
       assert.equal(home.headers.get("location"), "/en/");
       for (const [path, status] of [["/en/", 200], [`/de/posts/${germanPost.slug}/`, 200], ["/en/posts/", 200], ["/de/tags/", 200],
-        ...deepGermanDoc ? [[`/${deepGermanDoc.replace(/index\.html$/, "")}`, 200]] : [], ["/de/404.html", 200], ["/sitemap.xml", 200], ["/assets/css/main.css", 200], ["/assets/img/logo.svg", 200],
+        [`/${deepGermanDoc.replace(/index\.html$/, "")}`, 200], ["/de/404.html", 200], ["/sitemap.xml", 200], ["/assets/css/main.css", 200], ["/assets/img/logo.svg", 200],
         ["/components/componentSlider/componentSlider.js", 200], ["/components/componentSlider/componentSlider.html", 404],
         ["/components/componentSlider/componentSlider.data.js", 404], ["/missing/", 404]]) {
         const response = await fetch(base + path);
@@ -831,9 +884,9 @@ describe("a generated starter", () => {
 
 describe("blyss serve", () => {
   let site;
-  before(() => {
+  before(async () => {
     site = join(sandbox, "served");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     assert.equal(run(["build"], site).status, 0);
   });
 
@@ -1035,7 +1088,7 @@ describe("blyss serve", () => {
   });
   test("says in the terminal and in the browser that a website has not been built yet", { timeout: 15_000 }, async () => {
     const unbuilt = join(sandbox, "unbuilt");
-    assert.equal(run(["init", unbuilt], sandbox).status, 0);
+    await createSite(unbuilt);
     const hint = "There is no public/ yet. Build the website first: npm run build\n";
     const stderr = await whileServing(unbuilt, async base => {
       const response = await fetch(`${base}/en/`);
@@ -1049,7 +1102,7 @@ describe("blyss serve", () => {
 describe("a page with quoted front matter", () => {
   test("takes the values between the quotes, also after a byte order mark", async () => {
     const site = join(sandbox, "quoted");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     await writeFile(join(site, "_content", "en", "pages", "quoted.md"),
       '\uFEFF---\ntitle: "Quotes: \\"double\\""\nslug: \'in-quotes\'\ndescription: \'It\'\'s single\'\ntranslationKey: "quoted"\n---\n\nText.\n');
     await writeFile(join(site, "_content", "de", "pages", "zitiert.md"), "---\ntitle: Zitiert\ntranslationKey: quoted\n---\n\nText.\n");
@@ -1065,7 +1118,7 @@ describe("a page with quoted front matter", () => {
 describe("a post with only the date of a change", () => {
   test("shows that date on its own, after the label of the change", async () => {
     const site = join(sandbox, "modified-only");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     await writeFile(join(site, "_content", "en", "posts", "modified.md"), "---\ntitle: Modified\ndateModified: 2026-11-12\ntranslationKey: modified\n---\n\nText.\n");
     await writeFile(join(site, "_content", "de", "posts", "geaendert.md"), "---\ntitle: Geändert\ndateModified: 2026-11-12\ntranslationKey: modified\n---\n\nText.\n");
     const result = run(["build"], site);
@@ -1081,7 +1134,7 @@ describe("a website below a path", () => {
   const page = (...path) => readFile(join(site, "public", ...path), "utf8");
   before(async () => {
     site = join(sandbox, "below");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     await showInRegion(site, "hero", "componentSlider");
     // The website lies below /docs, hosts Mermaid itself and names its path in a template.
     const configFile = join(site, "blyss.config.js");
@@ -1146,7 +1199,7 @@ describe("a site with a third language and German as its default", () => {
   const page = path => readFile(join(site, "public", path), "utf8");
   before(async () => {
     site = join(sandbox, "trilingual");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     await showInRegion(site, "hero", "componentSlider");
     configFile = join(site, "blyss.config.js");
     const config = await readFile(configFile, "utf8");
@@ -1187,7 +1240,7 @@ describe("a site with a third language and German as its default", () => {
     const home = await page("fr/index.html");
     assert.ok(home.includes('<nav aria-label="Langue">'));
     assert.ok(home.includes("<span>Étape</span>"));
-    const { description } = await starterText("en", "pages", "index.md");
+    const { description } = await contentText("en", "pages", "index.md");
     assert.ok(home.includes(`<h2>${description}</h2>`));
     assert.doesNotMatch(home, /{{\w+}}/);
   });
@@ -1273,8 +1326,7 @@ describe("a site with several tagged posts", () => {
 
   before(async () => {
     site = join(sandbox, "blog");
-    assert.equal(run(["init", site], sandbox).status, 0);
-    await ensureBook(site);
+    await createSite(site);
     const configFile = join(site, "blyss.config.js");
     const config = await readFile(configFile, "utf8");
     assert.ok(config.includes("pageSize: 10"));
@@ -1338,7 +1390,7 @@ describe("a site with several tagged posts", () => {
     const cards = html => [...html.matchAll(/<div class="card(?: card-link)?">\n(?:<div class="card-header">.*\n)?<p class="card-title">(.+)<\/p>/g)]
       .map(match => match[1]);
     const [heroEnglish, heroGerman, overlayEnglish, overlayGerman] = await Promise.all([["en", "hero"], ["de", "hero"],
-      ["en", "overlay"], ["de", "overlay"]].map(([language, region]) => starterCards(language, region)));
+      ["en", "overlay"], ["de", "overlay"]].map(([language, region]) => contentCards(language, region)));
     const home = await hero("en/index.html");
     assert.ok(home.includes(`<h3>${heroEnglish.title}</h3>`));
     assert.deepEqual(cards(home), heroEnglish.cards);
@@ -1646,13 +1698,13 @@ describe("a site with several tagged posts", () => {
 describe("a site without templates/home.html", () => {
   test("renders its home pages with page.html", async () => {
     const site = join(sandbox, "without-home-template");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     await rm(join(site, "templates", "home.html"));
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
     const html = await readFile(join(site, "public", "en", "index.html"), "utf8");
     assert.ok(html.includes('<body data-kind="home" '));
-    const { title } = await starterText("en", "pages", "index.md");
+    const { title } = await contentText("en", "pages", "index.md");
     assert.ok(html.replace(/>\s+</g, "><").includes(`<main><article><header><h1>${title}</h1></header>`));
   });
 });
@@ -1664,8 +1716,8 @@ describe("a site with technical documentation", () => {
 
   before(async () => {
     site = join(sandbox, "book");
-    assert.equal(run(["init", site], sandbox).status, 0);
-    // The book "manual" in place of those of the starter.
+    await createSite(site);
+    // The book "manual" in place of those of the content.
     for (const language of ["en", "de"]) await rm(join(site, "_content", language, "books"), { recursive: true, force: true });
     const docs = join(site, "_content", "en", "books", "manual");
     await mkdir(join(docs, "guides"), { recursive: true });
@@ -1807,15 +1859,15 @@ describe("a site with several books", () => {
   const page = path => readFile(join(site, "public", path, "index.html"), "utf8");
   const part = (html, start, end) => html.slice(html.indexOf(start), html.indexOf(end, html.indexOf(start)) + end.length);
   const guide = join("_content", "en", "books", "guide");
-  // The book of the starter, which books names, comes before the guide, which it does not name.
+  // The first book of the content, which books names, comes before the guide, which it does not name.
   const first = `books/${firstBook}`;
 
   before(async () => {
     site = join(sandbox, "books");
-    assert.equal(run(["init", site], sandbox).status, 0);
-    // The starter's first book and the guide, its only books: both have a section "intro" with a doc "setup"; the guide
+    await createSite(site);
+    // The first book of the content and the guide, its only books: both have a section "intro" with a doc "setup"; the guide
     // has a German start page as well.
-    for (const book of starterBooks.filter(book => book !== firstBook)) {
+    for (const book of contentBooks.filter(book => book !== firstBook)) {
       for (const language of ["en", "de"]) await rm(join(site, "_content", language, "books", book), { recursive: true, force: true });
     }
     const config = join(site, "blyss.config.js");
@@ -1991,7 +2043,7 @@ describe("a site with several books", () => {
       await rm(join(site, manual), { recursive: true, force: true });
     }
     const bookless = join(sandbox, "bookless");
-    assert.equal(run(["init", bookless], sandbox).status, 0);
+    await createSite(bookless);
     for (const language of ["en", "de"]) await rm(join(bookless, "_content", language, "books"), { recursive: true, force: true });
     // The advice starts the book in the language of the doc, which needs its start page there.
     const result = run(["new", "doc", "--lang", "de", "Titel"], bookless);
@@ -2075,8 +2127,7 @@ describe("a site with drafts", () => {
 
   before(async () => {
     site = join(sandbox, "drafts");
-    assert.equal(run(["init", site], sandbox).status, 0);
-    await ensureBook(site);
+    await createSite(site);
     // A draft of each kind: the newest post, with a tag of its own and a German translation that is published, a
     // page whose date is not one yet, and the first doc of the documentation.
     await writeFile(join(site, drafts.post),
@@ -2154,7 +2205,7 @@ describe("a site with its own main navigation", () => {
   let site;
   let config;
   // With a post a page, the page of the archive that only the draft post below makes.
-  const draftPage = starterEnglishPosts.length + 1;
+  const draftPage = englishPosts.length + 1;
   const block = source => source.slice(source.indexOf("  mainNavigation: ["), source.indexOf("\n  ],\n", source.indexOf("  mainNavigation: [")) + 6);
   // Each link of the main navigation of a page, as its href, its aria-current and its text.
   const links = async path => {
@@ -2165,7 +2216,7 @@ describe("a site with its own main navigation", () => {
 
   before(async () => {
     site = join(sandbox, "main-navigation");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     const source = await readFile(join(site, "blyss.config.js"), "utf8");
     // A link without a label, to an archive of several pages, to a page without a German translation, to a draft, to
     // the page of a tag and to a page of the archive that only a draft post makes, and to another website, whose
@@ -2330,7 +2381,7 @@ describe("a site with its own main navigation", () => {
 
   test("lets a website of drafts only link the lists that its drafts make", async () => {
     const drafts = join(sandbox, "main-navigation-drafts");
-    assert.equal(run(["init", drafts], sandbox).status, 0);
+    await createSite(drafts);
     const files = (await listFiles(join(drafts, "_content"))).filter(file => /^(?:en|de)\/(?:pages|posts|books)\/.*\.md$/.test(file));
     assert.ok(files.length);
     for (const file of files) {
@@ -2352,7 +2403,7 @@ describe("a site with its own fragments", () => {
 
   before(async () => {
     site = join(sandbox, "fragments");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     await writeFile(join(site, "_content", "en", "notice.md"), "---\ntitle: Notice\n---\n\nClosed on *Monday*.\n");
     // A fragment shows components as a page does, hides what a comment hides as a region does, up to the next line
     // that ends in --> or --!>, also within a directive between backticks, a block of HTML, which stays whole, and a
@@ -2468,7 +2519,7 @@ describe("a site with its own fragments", () => {
 
   test("names the file of a fragment or a region that stops the build in the report of blyss check, also in a directory with a space", async () => {
     const spaced = join(sandbox, "spaced");
-    assert.equal(run(["init", spaced], sandbox).status, 0);
+    await createSite(spaced);
     await rename(join(spaced, "_content"), join(spaced, "my content"));
     const configFile = join(spaced, "blyss.config.js");
     const config = await readFile(configFile, "utf8");
@@ -2509,7 +2560,7 @@ describe("a site with its own layout and component settings", () => {
 
   before(async () => {
     site = join(sandbox, "custom-layout");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     configFile = join(site, "blyss.config.js");
     const config = await readFile(configFile, "utf8");
     // The German flower has an introduction, two texts and no name for its petals.
@@ -2615,8 +2666,7 @@ describe("a site with its own hero and overlay", () => {
 
   before(async () => {
     site = join(sandbox, "regions");
-    assert.equal(run(["init", site], sandbox).status, 0);
-    await ensureBook(site);
+    await createSite(site);
     configFile = join(site, "blyss.config.js");
     config = await readFile(configFile, "utf8");
   });
@@ -2861,7 +2911,7 @@ describe("a site with a component of its own", () => {
 
   before(async () => {
     site = join(sandbox, "component");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     const component = join(site, "components", "notice");
     await mkdir(join(component, "img"), { recursive: true });
     await writeFile(join(component, "notice.html"),
@@ -3099,7 +3149,7 @@ describe("a site with formulas, footnotes and a component that shows code blocks
 
   before(async () => {
     site = join(sandbox, "writing");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     await showInRegion(site, "hero", "componentSlider");
     // The component shows the code blocks in two languages and counts the lines of the code as it is written.
     const component = join(site, "components", "chart");
@@ -3333,8 +3383,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
 
   before(async () => {
     site = join(sandbox, "directives");
-    assert.equal(run(["init", site], sandbox).status, 0);
-    await ensureBook(site);
+    await createSite(site);
     await writeFile(join(site, file), source);
     await writeFile(join(site, "_content", "de", "pages", "directives.md"),
       `---\ntitle: Direktiven\ntranslationKey: directives\n---\n\n:::{note}\nText.\n:::\n\n${fence}{seealso}\nMehr.\n${fence}\n`);
@@ -3662,9 +3711,9 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
 
 describe("invalid content", () => {
   let site;
-  before(() => {
+  before(async () => {
     site = join(sandbox, "invalid");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     assert.equal(run(["build"], site).status, 0);
   });
 
@@ -3823,7 +3872,7 @@ describe("invalid configuration", () => {
   let config;
   before(async () => {
     site = join(sandbox, "unsafe", "site");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     assert.equal(run(["build"], site).status, 0);
     config = await readFile(join(site, "blyss.config.js"), "utf8");
   });
@@ -4107,9 +4156,9 @@ describe("invalid configuration", () => {
 
 describe("a website without a directory or a template", () => {
   let site;
-  before(() => {
+  before(async () => {
     site = join(sandbox, "incomplete");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     assert.equal(run(["build"], site).status, 0);
   });
 
@@ -4165,7 +4214,7 @@ describe("a website without a directory or a template", () => {
 describe("a website whose output another program writes into", () => {
   test("builds while another program keeps adding a file to public/", async () => {
     const site = join(sandbox, "written-into");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     assert.equal(run(["build"], site).status, 0);
     // As Finder does with .DS_Store, through the mount of a container, while the build deletes the output.
     const directory = join(site, "public", "en");
@@ -4207,7 +4256,7 @@ describe("the experimental reader myst-parser", () => {
 
   before(async () => {
     site = join(sandbox, "myst");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     config = await readFile(join(site, "blyss.config.js"), "utf8");
     assert.equal(config.split('markdown: "marked"').length, 2);
     // marked strikes a word between single ~ through, which myst-parser leaves as it is: so the output tells which read.
@@ -4360,8 +4409,7 @@ describe("co-authoring with agents", () => {
 
   before(async () => {
     site = join(sandbox, "co-authoring");
-    assert.equal(run(["init", site], sandbox).status, 0);
-    await ensureBook(site);
+    await createSite(site);
   });
 
   test("blyss new creates a draft of each kind with a valid front matter, and never replaces a file", async () => {
@@ -4744,7 +4792,7 @@ registerHooks({ resolve(specifier, context, next) {
     // directory itself. The website lies below a directory named node_modules, as a starter that is served where
     // it is installed: its own modules are watched all the same.
     const watched = join(sandbox, "node_modules", "watched");
-    assert.equal(run(["init", watched], sandbox).status, 0);
+    await createSite(watched);
     await rename(join(watched, "blyss.config.js"), join(watched, "site.config.js"));
     await writeFile(join(watched, "blyss.config.js"), 'import site from "./site.config.js";\n// import "./settings/example.js";\n' +
       "const { output, files } = await import(`./settings/${\"names\"}.js`);\nawait import(`./${output}/none.js`).catch(() => {});\n" +
@@ -4832,7 +4880,7 @@ registerHooks({ resolve(specifier, context, next) {
     // imports one module that is a link to a file, and another one from a directory that is a link to a link to a
     // directory: each link is pointed elsewhere in turn, while no file changes.
     const site = join(sandbox, "linked");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     await rename(join(site, "blyss.config.js"), join(site, "site.config.js"));
     for (const [directory, file, text] of [["names", "first.js", "First"], ["names", "second.js", "Second"], ["here", "place.js", "Here"], ["there", "place.js", "There"]]) {
       await mkdir(join(site, directory), { recursive: true });
@@ -4936,7 +4984,7 @@ export default { ...site, site: { ...site.site, name: name + " " + place } };
   ]) {
     test(`blyss serve --watch builds once more${what}`, async () => {
       const site = join(sandbox, name);
-      assert.equal(run(["init", site], sandbox).status, 0);
+      await createSite(site);
       await rename(join(site, "blyss.config.js"), join(site, "site.config.js"));
       await mkdir(join(site, "settings"));
       await writeFile(join(site, "settings", "name.js"), 'export const name = "Before";\n');
@@ -5001,7 +5049,7 @@ export default { ...site, site: { ...site.site, name } };
     // The watch mode of Node is no such program: it has each process tell its modules on the channel, which fails
     // once the channel is closed.
     const site = join(sandbox, "managed");
-    assert.equal(run(["init", site], sandbox).status, 0);
+    await createSite(site);
     const env = { ...process.env, WATCH_REPORT_DEPENDENCIES: "" };
     for (const closes of [false, true]) {
       await rm(join(site, "public"), { recursive: true, force: true });

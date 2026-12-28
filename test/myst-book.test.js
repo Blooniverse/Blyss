@@ -6,13 +6,17 @@ import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { readBibtex } from "../src/build/bibtex.js";
+import { pageFields } from "../src/build/build.js";
 import { cites, indexSources } from "../src/build/citations.js";
 import { isDirective, ownDirectives, ownRoles } from "../src/build/directives.js";
 import { citeWith, renderDocument } from "../src/build/markdown.js";
+import { isSystemFile } from "../src/build/paths.js";
+import { useTestContent } from "./site.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const cli = join(root, "bin", "blyss.js");
 const starter = join(root, "starters", "lean");
+const { default: config } = await import(pathToFileURL(join(starter, "blyss.config.js")).href);
 
 // The rows of each table of a text, without its header, as lists of cells.
 function tablesOf(markdown) {
@@ -30,65 +34,83 @@ function tablesOf(markdown) {
 
 // The tables of the book on Myst tell what Blyss reads of it. They follow Blyss: a part of Myst that Blyss starts to read
 // needs its new status there, in every language, and a step in the roadmap beside them (see "Alignment with Myst" in AGENTS.md).
+// Only these facts count here. The docs, their words and the order of their tables and rows may change: the tests find
+// a table by the names that it holds, and leave out a language whose book has none. Only the first two rows of the table
+// that explains the statuses keep their place: they are those of what Blyss reads.
 describe("the tables of the book on Myst", () => {
-  const books = {};
-  const directivesIn = cell => [...cell.matchAll(/`\{([\w:-]+)\}`/g)].map(([, name]) => name);
-  const fieldsIn = cell => [...cell.matchAll(/`([A-Za-z_]+)`/g)].map(([, name]) => name);
-  // Each name in the first cells of a table with the place of its status in the first table: 0 works, 1 partly, and so on.
-  const statusesOf = ({ statuses }, table, namesIn) =>
-    new Map(table.flatMap(([names, status]) => namesIn(names).map(name => [name, statuses.indexOf(status)])));
-  const isRead = status => status === 0 || status === 1;
+  const namesIn = {
+    directives: cell => [...cell.matchAll(/`\{([\w:-]+)\}`/g)].map(([, name]) => name),
+    roles: cell => [...cell.matchAll(/`\{([\w:-]+)\}`/g)].map(([, name]) => name),
+    fields: cell => [...cell.matchAll(/`([A-Za-z_]+)`/g)].map(([, name]) => name)
+  };
+  // The directives of the components, by their names.
+  const served = new Map();
+  // All that Blyss reads of each kind.
+  let known;
+  // For each language: the names of each kind with whether Blyss reads them, and the names of its own additions.
+  const books = [];
 
   before(async () => {
-    for (const [language, doc] of [["en", "specs.md"], ["de", "tabellen.md"]]) {
-      const markdown = await readFile(join(starter, "_content", language, "books", "myst", doc), "utf8");
-      const [status, syntax, directives, roles, fields, project, own] = tablesOf(markdown);
-      books[language] = { statuses: status.map(([name]) => name), rated: [syntax, directives, roles, fields, project], directives, roles, fields, own };
-    }
-  });
-
-  test("give every row a status, and the same one in every language", () => {
-    const { en, de } = books;
-    for (const { statuses, rated } of [en, de]) {
-      assert.equal(statuses.length, 5);
-      for (const row of rated.flat()) assert.ok(statuses.includes(row[1]), row.join(" | "));
-    }
-    for (const [index, table] of en.rated.entries()) {
-      assert.deepEqual(de.rated[index].map(row => de.statuses.indexOf(row[1])), table.map(row => en.statuses.indexOf(row[1])));
-    }
-    for (const [table, namesIn] of [["directives", directivesIn], ["roles", directivesIn], ["fields", fieldsIn]]) {
-      assert.deepEqual(de[table].map(([names]) => namesIn(names)), en[table].map(([names]) => namesIn(names)));
-    }
-    assert.deepEqual(de.own.map(([names]) => names.match(/`[^`]+`/g)), en.own.map(([names]) => names.match(/`[^`]+`/g)));
-  });
-
-  test("tell of each directive whether Blyss reads it, and name all that it reads", async () => {
-    const served = new Map();
     const components = join(starter, "components");
     for (const name of await readdir(components)) {
       const file = join(components, name, `${name}.data.js`);
       const { directives = [] } = await import(pathToFileURL(file).href).catch(error => (error.code === "ERR_MODULE_NOT_FOUND" ? {} : Promise.reject(error)));
       for (const directive of directives) served.set(directive.name, directive);
     }
-    const { en } = books;
-    const statuses = statusesOf(en, en.directives, directivesIn);
-    for (const [name, status] of statuses) assert.equal(isRead(status), isDirective(name, served), `{${name}} is "${en.statuses[status]}" in the book`);
-    const own = en.own.flatMap(([names]) => directivesIn(names));
-    for (const name of [...ownDirectives, ...served.keys()]) assert.ok(statuses.has(name) || own.includes(name), `{${name}} is missing in the book`);
+    known = { directives: [...ownDirectives, ...served.keys()], roles: [...ownRoles], fields: pageFields };
+    for (const language of Object.keys(config.site.languages)) {
+      const directory = join(starter, "_content", language, "books", "myst");
+      const docs = (await readdir(directory, { recursive: true }).catch(error => (error.code === "ENOENT" ? [] : Promise.reject(error)))).filter(file => file.endsWith(".md") && !isSystemFile(file));
+      const tables = (await Promise.all(docs.map(async doc => tablesOf(await readFile(join(directory, doc), "utf8"))))).flat();
+      // The table of the statuses is the one whose first cells most rows of the others have as their second.
+      const statusesIn = table => new Set(table.map(([name]) => name));
+      const uses = table => tables.filter(other => other !== table).flat().filter(row => statusesIn(table).has(row[1])).length;
+      const [status] = tables.filter(uses).sort((one, other) => uses(other) - uses(one));
+      if (!status) continue;
+      const statuses = [...statusesIn(status)];
+      const book = { language, directives: new Map(), roles: new Map(), fields: new Map(), own: [] };
+      for (const table of tables.filter(table => table !== status)) {
+        const rated = table.filter(row => statuses.includes(row[1]));
+        // The additions of Blyss stand in a table without statuses.
+        if (rated.length <= table.length / 2) {
+          book.own.push(...table.map(([names]) => names));
+          continue;
+        }
+        for (const row of table) assert.ok(rated.includes(row), `a row without a status of the book (${language}): ${row.join(" | ")}`);
+        const hits = kind => rated.flatMap(([names]) => namesIn[kind](names)).filter(name => known[kind].includes(name)).length;
+        // A name can be both a directive and a role, such as math: a table of such names alone tells of both.
+        const most = Math.max(...Object.keys(known).map(hits));
+        for (const kind of most ? Object.keys(known).filter(kind => hits(kind) === most) : []) {
+          for (const [names, name] of rated) for (const part of namesIn[kind](names)) book[kind].set(part, { name, read: statuses.indexOf(name) < 2 });
+        }
+      }
+      books.push(book);
+    }
   });
 
-  test("tell of each role whether Blyss reads it, and name all that it reads", async () => {
-    const { default: config } = await import(pathToFileURL(join(starter, "blyss.config.js")).href);
-    const { en } = books;
-    const statuses = statusesOf(en, en.roles, directivesIn);
+  // Compares what each book tells of a kind with what Blyss reads, and looks for all that it reads.
+  function compare(t, kind, isRead) {
+    const telling = books.filter(book => book[kind].size);
+    if (!telling.length) return t.skip(`no table of ${kind} in the book`);
+    for (const { language, own, [kind]: statuses } of telling) {
+      for (const [name, status] of statuses) assert.equal(status.read, isRead(name), `${name} is "${status.name}" in the book (${language})`);
+      const additions = own.flatMap(namesIn[kind]);
+      for (const name of known[kind]) assert.ok(statuses.has(name) || additions.includes(name), `${name} is missing in the book (${language})`);
+    }
+  }
+
+  test("tell of each directive whether Blyss reads it, and name all that it reads", t => {
+    compare(t, "directives", name => isDirective(name, served));
+  });
+
+  test("tell of each role whether Blyss reads it, and name all that it reads", t => {
     const { labels } = config.site.languages.en;
     citeWith(indexSources(readBibtex("@misc{source, title = {Source}}", "sources.bib")), { en: { labels } });
-    for (const name of ownRoles) assert.ok(statuses.has(name), `{${name}} is missing in the book`);
-    for (const [name, status] of statuses) {
+    compare(t, "roles", name => {
       const target = name === "eq" ? "formula" : cites.includes(name) ? "source" : "heading";
       const html = renderDocument(`(heading)=\n## Heading\n\n$$\na\n$$ (formula)\n\nA role: {${name}}\`${target}\`.\n`, "this text", labels);
-      assert.equal(isRead(status), !html.includes(`{${name}}`), `{${name}} is "${en.statuses[status]}" in the book`);
-    }
+      return !html.includes(`{${name}}`);
+    });
   });
 
   describe("on the front matter", () => {
@@ -96,23 +118,22 @@ describe("the tables of the book on Myst", () => {
     before(async () => { site = await mkdtemp(join(tmpdir(), "blyss-myst-book-")); });
     after(() => rm(site, { recursive: true, force: true }));
 
-    test("tell of each field whether Blyss reads it, and name all that it reads", async () => {
+    test("tell of each field whether Blyss reads it, and name all that it reads", async t => {
       const run = args => spawnSync(process.execPath, [cli, ...args], { cwd: site, encoding: "utf8" });
       assert.equal(run(["init", "."]).status, 0);
-      const { en } = books;
-      const statuses = statusesOf(en, en.fields, fieldsIn);
+      await useTestContent(site);
+      const told = new Set(books.flatMap(({ fields }) => [...fields.keys()]));
       const values = { date: "2026-12-26", tags: "[Myst]" };
-      // author is another name of authors, and a text has only one of the two.
-      for (const [file, fields] of [["one", [...statuses.keys()].filter(name => name !== "author")], ["two", ["title", "author"]]]) {
+      // author is another name of authors, and a text has only one of the two. Blyss knows no field "none", and names
+      // those that it knows.
+      for (const [file, fields] of [["one", ["none", ...[...told].filter(name => name !== "author")]], ["two", ["title", "author"]]]) {
         await writeFile(join(site, "_content", "en", "posts", `${file}.md`), `---\n${fields.map(name => `${name}: ${values[name] ?? "Text"}`).join("\n")}\n---\n\nText.\n`);
       }
       const { errors, warnings } = JSON.parse(run(["check", "--json"]).stdout);
       assert.deepEqual(errors, []);
-      const messages = warnings.map(({ message }) => /^Its field "(\w+)" is none that Blyss knows.*: the fields are (.*)\.$/.exec(message)).filter(Boolean);
-      const unknown = messages.map(([, name]) => name);
-      for (const [name, status] of statuses) assert.equal(isRead(status), !unknown.includes(name), `${name} is "${en.statuses[status]}" in the book`);
-      const own = en.own.flatMap(([names]) => fieldsIn(names));
-      for (const name of messages[0][2].split(", ")) assert.ok(statuses.has(name) || own.includes(name), `${name} is missing in the book`);
+      const unknown = warnings.flatMap(({ message }) => /^Its field "(\w+)" is none that Blyss knows/.exec(message)?.[1] ?? []);
+      assert.ok(unknown.includes("none"));
+      compare(t, "fields", name => !unknown.includes(name));
     });
   });
 });

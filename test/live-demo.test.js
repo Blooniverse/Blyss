@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseFrontMatter } from "../src/build/front-matter.js";
 import { withBasePath, withExternalLinks } from "../src/build/html.js";
 import { renderDocument } from "../src/build/markdown.js";
+import { content, useTestContent } from "./site.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const cli = join(root, "bin", "blyss.js");
@@ -27,6 +28,7 @@ async function createSite(name) {
   const site = join(sandbox, name);
   const result = run(["init", site], sandbox);
   assert.equal(result.status, 0, result.stderr);
+  await useTestContent(site);
   return site;
 }
 
@@ -60,8 +62,9 @@ describe("the renderer of Blyss in the browser", () => {
 
   test("reads every Markdown text of the starter like the build", async () => {
     const browser = await import(pathToFileURL(join(published, "renderer.js")).href);
-    const content = join(starter, "_content");
-    const texts = (await files(content)).filter(file => file.endsWith(".md"));
+    const directory = join(starter, "_content");
+    const { languages } = starterConfig.site;
+    const texts = (await files(directory)).filter(file => file.endsWith(".md") && file.split("/")[0] in languages);
     assert.ok(texts.length);
     // What a renderer makes of a text: its HTML, or the message with which it refuses the text.
     const read = (render, markdown, file, labels) => {
@@ -71,10 +74,23 @@ describe("the renderer of Blyss in the browser", () => {
         return `${error.name}: ${error.message}`;
       }
     };
+    // The browser gets fewer languages of highlight.js than the build has: the colours of their code are left out here,
+    // as is the way in which highlight.js writes an apostrophe.
+    const plain = html => html.replace(/<\/?span\b[^>]*>/g, "").replaceAll("&#x27;", "&#39;");
     for (const file of texts) {
-      const { labels } = starterConfig.site.languages[file.split("/")[0]];
-      const { markdown } = parseFrontMatter(await readFile(join(content, file), "utf8"));
-      assert.equal(read(browser.renderDocument, markdown, file, labels), read(renderDocument, markdown, file, labels), file);
+      const { labels } = languages[file.split("/")[0]];
+      const { markdown } = parseFrontMatter(await readFile(join(directory, file), "utf8"));
+      assert.equal(plain(read(browser.renderDocument, markdown, file, labels)), plain(read(renderDocument, markdown, file, labels)), file);
+    }
+    // The languages that the browser has too get the same colours.
+    const { labels } = languages.en;
+    const code = { js: 'const name = "Blyss"; // text', html: '<p class="lead">Text</p>', css: "p { color: red; }", bash: "echo 'hi' # text",
+      json: '{ "name": true }', yaml: "name: true # text", markdown: "# Title\n\n**bold**", nginx: "server { listen 80; }" };
+    for (const [language, source] of Object.entries(code)) {
+      const markdown = `\`\`\`${language}\n${source}\n\`\`\`\n`;
+      const html = browser.renderDocument(markdown, "code.md", labels);
+      assert.equal(html, renderDocument(markdown, "code.md", labels), language);
+      assert.match(html, /class="hljs-/, language);
     }
     const html = '<a href="/en/">Home</a> <img src="/assets/img/logo.svg" alt=""> <a href="//example.com/">Other</a>';
     assert.equal(browser.withBasePath(html, "/docs"), withBasePath(html, "/docs"));
@@ -289,15 +305,15 @@ describe("the live demo of the starter", () => {
 
   test("shows each example of its text as code, with the result of the build, in every language", async () => {
     for (const [language, { labels }] of Object.entries(starterConfig.site.languages)) {
-      const file = join("_content", language, "components", "componentLiveDemo.md");
-      const { metadata, markdown } = parseFrontMatter(await readFile(join(starter, file), "utf8"));
+      const file = join(language, "components", "componentLiveDemo.md");
+      const { metadata, markdown } = parseFrontMatter(await readFile(join(content, file), "utf8"));
       const html = await page(join(language, "index.html"));
       const demo = html.slice(html.indexOf("<component-live-demo "), html.indexOf("</component-live-demo>"));
       assert.ok(demo.includes(`<h3 id="componentLiveDemo-1-title">${metadata.title}</h3>`), language);
       assert.ok(demo.includes('<textarea id="componentLiveDemo-1-editor" rows="7"'), language);
       assert.ok(demo.includes('<iframe title="') && demo.includes('sandbox="allow-same-origin"'), language);
       const examples = examplesOf(demo);
-      // The headings of the starter's examples; none of the examples holds a ### heading itself.
+      // The headings of the examples; none of the examples holds a ### heading itself.
       assert.deepEqual(examples.map(example => example.name), [...markdown.matchAll(/^### (.+)$/gm)].map(match => match[1]), language);
       assert.ok(examples.length >= 3, language);
       for (const example of examples) {
