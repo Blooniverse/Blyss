@@ -112,7 +112,7 @@ A change to one of these guarantees comes with a test that checks it, rather tha
 - A test that needs texts takes them from `test/content/` or writes its own. After `blyss init`, `useTestContent` from `test/site.js` puts them in place of the starter's.
 - `books/demo/syntax.md` in `test/content/` holds the Markdown that Blyss reads, in both languages, so that the CI compares its two readers. Add new syntax there; a test looks for each directive and role.
 - A test of the starter itself checks only what holds for any texts, such as its JSON-LD. It expects no wording, no component, no widget and no number of them.
-- `test/myst-book.test.js` is the exception: it compares what the book on Myst states with what Blyss reads. The wording and the order of the tables are free. Only the first two rows of the table of statuses keep their place, as they stand for what Blyss reads.
+- `test/myst-book.test.js` is the exception: it compares what the book on Myst states with what Blyss reads. The wording and the order of the tables are free. Only the first two rows of the table of statuses keep their place, as they stand for what Blyss reads. A book without these tables fails nothing.
 
 CI tests the newest Node.js 24 and 26. To test the oldest supported version: `N=$(npx -y node@24.0.0 -p process.execPath); "$N" bin/blyss.js build && "$N" --test test/*.test.js`.
 

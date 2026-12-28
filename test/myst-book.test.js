@@ -35,19 +35,22 @@ function tablesOf(markdown) {
 // The tables of the book on Myst tell what Blyss reads of it. They follow Blyss: a part of Myst that Blyss starts to read
 // needs its new status there, in every language, and a step in the roadmap beside them (see "Alignment with Myst" in AGENTS.md).
 // Only these facts count here. The docs, their words and the order of their tables and rows may change: the tests find
-// a table by the names that it holds, and leave out a language whose book has none. Only the first two rows of the table
-// that explains the statuses keep their place: they are those of what Blyss reads.
+// a table by the names that its rows start with, and leave out a language whose book has none. Only the first two rows of
+// the table that explains the statuses keep their place: they are those of what Blyss reads.
 describe("the tables of the book on Myst", () => {
   const namesIn = {
     directives: cell => [...cell.matchAll(/`\{([\w:-]+)\}`/g)].map(([, name]) => name),
     roles: cell => [...cell.matchAll(/`\{([\w:-]+)\}`/g)].map(([, name]) => name),
     fields: cell => [...cell.matchAll(/`([A-Za-z_]+)`/g)].map(([, name]) => name)
   };
+  // A row is about the names that it starts with, also in a link; a name further on is a part of its text.
+  const braced = ([cell]) => /^\[?`\{[\w:-]+\}`/.test(cell);
+  const plain = ([cell]) => /^\[?`[A-Za-z_]+`/.test(cell);
   // The directives of the components, by their names.
   const served = new Map();
   // All that Blyss reads of each kind.
   let known;
-  // For each language: the names of each kind with whether Blyss reads them, and the names of its own additions.
+  // For each language: each name of a kind with its status, and the cells that name Blyss's own additions.
   const books = [];
 
   before(async () => {
@@ -66,22 +69,31 @@ describe("the tables of the book on Myst", () => {
       const statusesIn = table => new Set(table.map(([name]) => name));
       const uses = table => tables.filter(other => other !== table).flat().filter(row => statusesIn(table).has(row[1])).length;
       const [status] = tables.filter(uses).sort((one, other) => uses(other) - uses(one));
-      if (!status) continue;
-      const statuses = [...statusesIn(status)];
-      const book = { language, directives: new Map(), roles: new Map(), fields: new Map(), own: [] };
+      const statuses = status ? [...statusesIn(status)] : [];
+      const book = { language, directives: [], roles: [], fields: [], own: [] };
+      const formOf = table => [braced, plain].find(form => table.filter(form).length > table.length / 2);
+      // Without a table that explains the statuses, none of the others is checked. That is right for a book that tells
+      // none; where tables of names share second cells, they still do.
+      const shared = status ? [] : tables.filter(formOf).flatMap(table => [...new Set(table.map(row => row[1]))]).filter((cell, index, cells) => cell && cells.indexOf(cell) !== index);
+      assert.deepEqual(shared, [], `no table of the book (${language}) explains these statuses`);
       for (const table of tables.filter(table => table !== status)) {
-        const rated = table.filter(row => statuses.includes(row[1]));
         // The additions of Blyss stand in a table without statuses.
-        if (rated.length <= table.length / 2) {
+        if (!table.some(row => statuses.includes(row[1]))) {
           book.own.push(...table.map(([names]) => names));
           continue;
         }
-        for (const row of table) assert.ok(rated.includes(row), `a row without a status of the book (${language}): ${row.join(" | ")}`);
-        const hits = kind => rated.flatMap(([names]) => namesIn[kind](names)).filter(name => known[kind].includes(name)).length;
-        // A name can be both a directive and a role, such as math: a table of such names alone tells of both.
-        const most = Math.max(...Object.keys(known).map(hits));
-        for (const kind of most ? Object.keys(known).filter(kind => hits(kind) === most) : []) {
-          for (const [names, name] of rated) for (const part of namesIn[kind](names)) book[kind].set(part, { name, read: statuses.indexOf(name) < 2 });
+        const form = formOf(table);
+        if (!form) continue;
+        const hits = kind => table.flatMap(([names]) => namesIn[kind](names)).filter(name => known[kind].includes(name)).length;
+        // A name can be both a directive and a role, such as math: a table of such names alone tells of both. So does
+        // a table of names in braces that Blyss reads as neither. Names without braces can be anything, such as options,
+        // unless a field of Blyss is among them.
+        const kinds = form === braced ? ["directives", "roles"] : ["fields"].filter(hits);
+        if (!kinds.length) continue;
+        for (const row of table) assert.ok(statuses.includes(row[1]), `a row without a status of the book (${language}): ${row.join(" | ")}`);
+        const most = Math.max(...kinds.map(hits));
+        for (const kind of kinds.filter(kind => hits(kind) === most)) {
+          for (const [names, name] of table) for (const part of namesIn[kind](names)) book[kind].push({ part, name, read: statuses.indexOf(name) < 2 });
         }
       }
       books.push(book);
@@ -90,12 +102,12 @@ describe("the tables of the book on Myst", () => {
 
   // Compares what each book tells of a kind with what Blyss reads, and looks for all that it reads.
   function compare(t, kind, isRead) {
-    const telling = books.filter(book => book[kind].size);
+    const telling = books.filter(book => book[kind].length);
     if (!telling.length) return t.skip(`no table of ${kind} in the book`);
     for (const { language, own, [kind]: statuses } of telling) {
-      for (const [name, status] of statuses) assert.equal(status.read, isRead(name), `${name} is "${status.name}" in the book (${language})`);
+      for (const { part, name, read } of statuses) assert.equal(read, isRead(part), `${part} is "${name}" in the book (${language})`);
       const additions = own.flatMap(namesIn[kind]);
-      for (const name of known[kind]) assert.ok(statuses.has(name) || additions.includes(name), `${name} is missing in the book (${language})`);
+      for (const name of known[kind]) assert.ok(statuses.some(({ part }) => part === name) || additions.includes(name), `${name} is missing in the book (${language})`);
     }
   }
 
@@ -122,7 +134,7 @@ describe("the tables of the book on Myst", () => {
       const run = args => spawnSync(process.execPath, [cli, ...args], { cwd: site, encoding: "utf8" });
       assert.equal(run(["init", "."]).status, 0);
       await useTestContent(site);
-      const told = new Set(books.flatMap(({ fields }) => [...fields.keys()]));
+      const told = new Set(books.flatMap(({ fields }) => fields.map(({ part }) => part)));
       const values = { date: "2026-12-26", tags: "[Myst]" };
       // author is another name of authors, and a text has only one of the two. Blyss knows no field "none", and names
       // those that it knows.
