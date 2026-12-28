@@ -33,8 +33,14 @@ let sandbox;
 before(async () => { sandbox = await realpath(await mkdtemp(join(tmpdir(), "blyss-test-"))); });
 after(() => rm(sandbox, { recursive: true, force: true }));
 
-function run(args, cwd) {
-  return spawnSync(process.execPath, [cli, ...args], { cwd, encoding: "utf8" });
+function run(args, cwd, env = process.env) {
+  return spawnSync(process.execPath, [cli, ...args], { cwd, encoding: "utf8", env });
+}
+
+// Builds a website with the starter's own texts, always with marked: the experimental reader is tested with the texts
+// of the tests, so that a change to the starter's cannot fail it.
+function buildStarter(site) {
+  return run(["build"], site, { ...process.env, BLYSS_MARKDOWN: "marked" });
 }
 
 // Creates a website with blyss init, whose texts are those of the tests: they stay as they are when the starter's change.
@@ -509,7 +515,7 @@ describe("blyss init", () => {
     for (const folder of folders) await strew(join(site, folder));
     await mkdir(join(site, "static", ".well-known"));
     await writeFile(join(site, "static", ".well-known", "security.txt"), "Contact: mailto:security@example.com\n");
-    const result = run(["build"], site);
+    const result = buildStarter(site);
     assert.equal(result.status, 0, result.stderr);
     const published = await listFiles(join(site, "public"));
     assert.deepEqual(published.filter(isWritten), []);
@@ -528,7 +534,7 @@ describe("a generated starter", () => {
     site = join(sandbox, "starter");
     const created = run(["init", site], sandbox);
     assert.equal(created.status, 0, created.stderr);
-    const result = run(["build"], site);
+    const result = buildStarter(site);
     assert.equal(result.status, 0, result.stderr);
     const texts = join(starter, "_content");
     languages = Object.keys(starterConfig.site.languages);
@@ -602,7 +608,7 @@ describe("a generated starter", () => {
     const shown = join(sandbox, "starter-shown");
     assert.equal(run(["init", shown], sandbox).status, 0);
     if (!await showHiddenBlocks(shown)) return;
-    const result = run(["build"], shown);
+    const result = buildStarter(shown);
     assert.equal(result.status, 0, result.stderr);
   });
 
