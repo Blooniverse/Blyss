@@ -1,5 +1,5 @@
 ---
-title:
+title: Start now
 ---
 
 <!--
@@ -12,7 +12,6 @@ it from templates/hero.html, whose placeholders would otherwise stop the build.
 
 ```{componentMediaPlayer}
 ---
-title: Start now
 width: 39em
 aspectRatio: 16/9
 controls: simple
