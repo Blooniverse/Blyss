@@ -305,7 +305,7 @@ function citeDocument(texts, file, labels) {
 // fn:1 and fnref:1, differ from those of headings, which have no colon, and no label can be one of them. The sources that
 // the text cites stand between the text and the footnotes, as APA has it, in a list of the same kind with the ids bib:1
 // and citeref:1. Their heading is a small one, but a table of contents lists it beside the sections of the text, not
-// within the last of them (tocDepth). labels are those of the text's language, and names those of the components that it
+// within the last of them (backMatter). labels are those of the text's language, and names those of the components that it
 // can show (see lexMarkdown). texts holds the tokens of the text and those of each footnote that it shows.
 export function lexDocument(markdown, file, labels, names) {
   const tokens = read(file, labels, markdown, documents, names, true);
@@ -340,7 +340,7 @@ export function lexDocument(markdown, file, labels, names) {
     const html = text => ({ type: "html", block: true, raw: "", text });
     const name = labels.references;
     tokens.push(html(`<section class="references" role="doc-bibliography" aria-label="${escapeHtml(name)}">\n`),
-      { type: "heading", raw: "", depth: 3, tocDepth: 2, text: name, tokens: [{ type: "text", raw: name, text: name }] },
+      { type: "heading", raw: "", depth: 3, backMatter: true, text: name, tokens: [{ type: "text", raw: name, text: name }] },
       { type: "sources", raw: "", sources, labels }, html("</section>\n"));
   }
   if (notes.length) tokens.push({ type: "footnotes", raw: "", notes, labels });

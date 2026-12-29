@@ -482,6 +482,7 @@ Die Quellen stehen in Dateien mit der Endung `.bib`, im Format Bibtex. Literatur
 - **Stil**: Die Liste folgt dem Stil der American Psychological Association (APA), behält aber die Reihenfolge des Textes. Ein Eintrag zeigt, was eine Quelle hat: Verfassende oder Herausgebende, Jahr, Titel, Zeitschrift oder Buch, Band, Seiten, Auflage, Verlag und DOI oder URL. Andere Felder wie `note` und `abstract` lässt er weg.
 - **LaTeX in einem Eintrag**: Akzente wie `{\"o}` werden zu Buchstaben, und `$…$` enthält eine Formel.
 - **Wörter**: Die Labels jeder Sprache in `blyss.config.js` benennen die Liste (`references`) und liefern ihre Abkürzungen, etwa `citationPages` für "S.". Die Regeln für die Klasse `references` in `static/assets/css/main.css` gestalten sie.
+- **Inhaltsverzeichnis**: In einem Dokument zeigt es die Liste kursiv, denn sie ist kein Abschnitt des Textes. Dafür sorgt die Regel für die Klasse `back-matter` in `main.css`.
 
 
 

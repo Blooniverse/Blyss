@@ -481,6 +481,7 @@ The sources stand in files with the ending `.bib`, in the format Bibtex. Referen
 - **Style**: the list follows the style of the American Psychological Association (APA) but keeps the order of the text. An entry shows what a source has: authors or editors, year, title, journal or book, volume, pages, edition, publisher, and its DOI or URL. It leaves out other fields, such as `note` and `abstract`.
 - **LaTeX in an entry**: accents such as `{\"o}` become letters, and `$…$` holds a formula.
 - **Words**: the labels of each language in `blyss.config.js` name the list (`references`) and give its abbreviations, such as `citationPages` for "pp.". The rules for the class `references` in `static/assets/css/main.css` style it.
+- **Table of contents**: that of a doc shows the list in italics, as it is no section of the text. The rule for the class `back-matter` in `main.css` does this.
 
 
 

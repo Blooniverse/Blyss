@@ -497,6 +497,7 @@ footer:has(> .footer-sections > div:only-child > p:only-child) > .footer-section
 .book > nav { margin-bottom: 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--card-border); }
 .book article > nav { margin-bottom: 1rem; padding: .5rem .75rem; border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card); }
 .book article > nav p { margin-bottom: .2em; font-weight: 700; color: var(--color202); }
+.book article > nav .back-matter { font-style: italic; } /* the references, which are no section of the text */
 .book main > nav ul { justify-content: space-between; margin-top: 2rem; }
 .book main > nav li:has([rel="next"]) { margin-left: auto; }
 @media (min-width: 48rem) and (orientation: landscape) {
