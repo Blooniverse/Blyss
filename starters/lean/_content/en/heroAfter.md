@@ -12,7 +12,6 @@ it from templates/hero.html, whose placeholders would otherwise stop the build.
 
 ```{componentMediaPlayer}
 ---
-title: Blyss in under a minute
 width: 39em
 aspectRatio: 16/9
 controls: simple
