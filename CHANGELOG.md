@@ -127,11 +127,11 @@
 - **Citations**: the Myst roles `{cite}`, `{cite:t}` and `{cite:p}` cite the
   sources of the `.bib` files in `_content/` by their keys or DOIs, as in
   `` {cite:p}`{see}knuth1984{p. 99}` ``. The starter keeps its sources in
-  `_content/bib/`. Blyss lists the sources of a page
-  below its text, in the style of the American Psychological Association.
-  A citation without a source stops the build; before, it was shown as
-  written. A website with labels of its own translates `references` and
-  those that start with `citation`. To style the list, copy the starter's
+  `_content/bib/`. Blyss lists the sources of a page below its text and
+  before its footnotes, in the style of the American Psychological
+  Association. A citation without a source stops the build; before, it was
+  shown as written. A website with labels of its own translates `references`
+  and those that start with `citation`. To style the list, copy the starter's
   rules of `.references` and `[role="doc-backlink"]` from `main.css`.
 - **Timelines**: a Markdown list within `<div class="timeline">` shows its
   items along a line, with dots for a bulleted and numbers for a numbered

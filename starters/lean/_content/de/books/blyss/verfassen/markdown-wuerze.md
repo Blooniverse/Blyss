@@ -458,7 +458,7 @@ Namen enthalten keine Leerzeichen. Eine Definition ohne Verweis entfällt; ein V
 
 ## Quellenangaben
 
-Eine *Quellenangabe* nennt eine Quelle: ein Buch, einen Artikel oder eine Seite einer anderen Website. Wie in [Myst](https://mystmd.org/guide/citations) ist sie eine Rolle mit dem Schlüssel der Quelle. Blyss zeigt an dieser Stelle die Verfassenden und das Jahr. Die Quellen einer Seite listet es unter ihrem Text und ihren Fußnoten auf:
+Eine *Quellenangabe* nennt eine Quelle: ein Buch, einen Artikel oder eine Seite einer anderen Website. Wie in [Myst](https://mystmd.org/guide/citations) ist sie eine Rolle mit dem Schlüssel der Quelle. Blyss zeigt an dieser Stelle die Verfassenden und das Jahr. Die Quellen einer Seite listet es unter ihrem Text auf, vor den Fußnoten:
 
 | Markdown | Ergebnis |
 | --- | --- |

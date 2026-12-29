@@ -349,11 +349,12 @@ figcaption > :last-child { margin-bottom: 0; }
 .hljs-built_in, .hljs-type, .hljs-attr, .hljs-variable, .hljs-template-variable { color: hsl(335 65% 35%); }
 .hljs-deletion { color: hsl(0 65% 38%); }
 
-/* Footnotes follow the text of a page, a post or a doc below a line, in smaller type, and then the sources that it cites. */
+/* The sources that a page, a post or a doc cites follow its text, and then its footnotes below a line, both in smaller type. */
 .footnote-ref a, [role="doc-backlink"] { text-decoration: none; color: var(--color202); }
 .footnotes { margin-top: 2rem; padding-top: .6em; border-top: 1px solid var(--card-border); font-size: .85rem; text-align: start; }
 .footnotes li:target, .references li:target { background: var(--card); }
-.references { text-align: start; overflow-wrap: anywhere; }
+.references { margin-top: 2rem; font-size: .85rem; text-align: start; overflow-wrap: anywhere; }
+.references h3 { font-size: 1.1rem; }
 .references ol { padding: 0; list-style: none; }
 .references li { margin-block: .5em; padding-left: 1.5em; text-indent: -1.5em; }
 

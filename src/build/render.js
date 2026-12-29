@@ -68,9 +68,9 @@ export const withRecentPosts = (placeholders, record, records) =>
 
 const idsOf = html => [...html.matchAll(/\sid="([^"{}]+)"/g)].map(match => match[1]);
 
-// The headings of a doc, each with its depth, its text and its id: a heading with a label has that as its id, and any
-// other a marker in its place, \0<index>\0, as its id is known only once the whole page is rendered (see
-// identifyHeadings).
+// The headings of a doc, each with its depth in the table of contents, its text and its id: a heading with a label has
+// that as its id, and any other a marker in its place, \0<index>\0, as its id is known only once the whole page is
+// rendered (see identifyHeadings).
 function markHeadings(tokens) {
   const headings = [];
   for (const [index, token] of tokens.entries()) {
@@ -81,7 +81,7 @@ function markHeadings(tokens) {
     const slug = text.replace(/&#?\w+;/g, "").toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, "").replaceAll(" ", "-") || "section";
     const id = token.label ?? `\0${headings.length}\0`;
     tokens[index] = { type: "html", block: true, raw: token.raw, text: `<h${token.depth} id="${id}">${html}</h${token.depth}>\n` };
-    headings.push({ depth: token.depth, id, slug: token.label === undefined ? slug : undefined, text });
+    headings.push({ depth: token.tocDepth ?? token.depth, id, slug: token.label === undefined ? slug : undefined, text });
   }
   return headings;
 }
