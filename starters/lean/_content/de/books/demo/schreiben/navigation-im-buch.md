@@ -17,7 +17,7 @@ Auf einem breiten Bildschirm bleibt die Navigation beim Scrollen neben dem Text 
 
 ### Auf dieser Seite
 
-Der Kasten oben in diesem Dokument listet seine `##`-Überschriften auf, jede mit ihren `###`-Überschriften wie dieser. Jeder Eintrag springt direkt zu seiner Überschrift.
+"Auf dieser Seite" listet die `##`-Überschriften dieses Dokuments auf, jede mit ihren `###`-Überschriften wie dieser. Jeder Eintrag springt direkt zu seiner Überschrift. In einem breiten Fenster bleibt die Liste neben dem Text stehen. Bei weniger Platz öffnet sie eine Schaltfläche oben rechts. Auf einem Handy im Hochformat ist sie ein Kasten über dem Text.
 
 ### Zurück und weiter
 

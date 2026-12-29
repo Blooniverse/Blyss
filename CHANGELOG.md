@@ -181,6 +181,15 @@
 
 ### Changes
 
+- **Table of contents of a doc**: "On this page" stays in reach while a
+  visitor reads. It stands to the right of the text in a wide window, and
+  with less room, a button at the top right opens it over the text; the box
+  above the text remains for narrow and upright windows and for print. To
+  update a website, copy `static/assets/js/page-outline.js`, add
+  `<script src="/assets/js/page-outline.js"></script>` below `{{bookToc}}`
+  in `templates/book.html`, and copy the rules from
+  `body[data-kind="book"] > .page` up to the archive from the starter's
+  `main.css`.
 - **Starter books**: a second book, the Demo Book, shows authors what Blyss
   can do, each feature live with a short how-to; replace or delete it in
   your website. The Blyss book is reordered, with "Agentic co-authoring" as
@@ -282,6 +291,9 @@
   update a website, copy `static/assets/js/book-navigation.js` and add
   `<script src="/assets/js/book-navigation.js" defer></script>` to
   `templates/book.html`.
+- **Headings in Safari**: a link to a heading no longer leaves it partly
+  below the top bar in large windows. To update a website, copy the two
+  rules of `scroll-padding-top` from the starter's `main.css`.
 - **Server**: `blyss serve` no longer stops with `ERR_HTTP_HEADERS_SENT` when
   a browser breaks off a request, as when a visitor leaves a page while it
   loads.
