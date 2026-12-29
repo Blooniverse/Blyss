@@ -180,7 +180,7 @@ tr:nth-child(even) { background: var(--table-shade); }
   @supports named-feature(single-axis-scroll-container) {
     main table:not(.component table) {
       overflow: auto clip;
-      & > thead { position: sticky; top: var(--bar-current-height, var(--bar-height)); z-index: 1; background: #fff; box-shadow: inset 0 -1px var(--table-line); }
+      & > thead { position: sticky; top: var(--bar-current-height, var(--bar-height)); z-index: 2; background: #fff; box-shadow: inset 0 -1px var(--table-line); } /* above the links in the rows of a linked card */
       :is(.admonition, .card, .contribution-agent) & > thead { background: var(--card); }
       & > tbody :is(a, [id]) { scroll-margin-top: 3.25rem; } /* keeps focused and linked elements clear of the head */
     }
