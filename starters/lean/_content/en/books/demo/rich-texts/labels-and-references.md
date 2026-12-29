@@ -1,7 +1,7 @@
 ---
 title: Labels and references
 description: Name a figure, a formula or a callout once, and every reference to it shows the right number or title.
-order: 8
+order: 7
 translationKey: demo-rich-texts-references
 ---
 

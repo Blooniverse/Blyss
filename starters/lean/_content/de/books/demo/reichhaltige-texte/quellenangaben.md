@@ -1,7 +1,7 @@
 ---
 title: Quellenangaben
 description: Quellen, mit einem kurzen Schlüssel genannt und unter dem Text aufgelistet, einheitlich und in beide Richtungen verlinkt.
-order: 9
+order: 8
 translationKey: demo-rich-texts-citations
 ---
 

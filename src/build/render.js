@@ -81,7 +81,7 @@ function markHeadings(tokens) {
     const slug = text.replace(/&#?\w+;/g, "").toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, "").replaceAll(" ", "-") || "section";
     const id = token.label ?? `\0${headings.length}\0`;
     tokens[index] = { type: "html", block: true, raw: token.raw, text: `<h${token.depth} id="${id}">${html}</h${token.depth}>\n` };
-    headings.push({ depth: token.tocDepth ?? token.depth, id, slug: token.label === undefined ? slug : undefined, text });
+    headings.push({ depth: token.backMatter ? 2 : token.depth, backMatter: token.backMatter, id, slug: token.label === undefined ? slug : undefined, text });
   }
   return headings;
 }
@@ -106,17 +106,18 @@ function identifyHeadings(html, headings, takenIds) {
   return html.replace(/(?<=\sid="|\shref="#)\0(\d+)\0(?=")/g, (marker, index) => ids[index] ?? marker);
 }
 
-// The table of contents of a doc links to its ## headings, each with the ### headings that follow it.
+// The table of contents of a doc links to its ## headings, each with the ### headings that follow it. The heading
+// of the sources that it cites is no section of its text, so a class sets its entry apart.
 function renderToc(headings, label) {
   const items = [];
-  for (const { depth, id, text } of headings.filter(heading => heading.depth === 2 || heading.depth === 3)) {
+  for (const { depth, backMatter, id, text } of headings.filter(heading => heading.depth === 2 || heading.depth === 3)) {
     const link = `<a href="#${id}">${text}</a>`;
     if (depth === 3 && items.length) items.at(-1).children.push(link);
-    else items.push({ link, children: [] });
+    else items.push({ link, children: [], start: backMatter ? '<li class="back-matter">' : "<li>" });
   }
   if (!items.length) return "";
-  const list = items.map(({ link, children }) => (children.length
-    ? `  <li>${link}\n    <ul>\n${children.map(child => `      <li>${child}</li>`).join("\n")}\n    </ul>\n  </li>` : `  <li>${link}</li>`));
+  const list = items.map(({ link, children, start }) => (children.length
+    ? `  ${start}${link}\n    <ul>\n${children.map(child => `      <li>${child}</li>`).join("\n")}\n    </ul>\n  </li>` : `  ${start}${link}</li>`));
   return `<nav aria-label="${escapeHtml(label)}">\n<p>${escapeHtml(label)}</p>\n<ul>\n${list.join("\n")}\n</ul>\n</nav>\n`;
 }
 

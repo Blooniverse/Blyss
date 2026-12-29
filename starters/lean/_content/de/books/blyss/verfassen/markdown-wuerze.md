@@ -1,11 +1,11 @@
 ---
 title: Markdown-Würze
-description: Wie Sie Aufgabenlisten, Hinweisboxen und hervorgehobenen Code sowie Formeln, Abbildungen, Karten, Diagramme, kleine Rollen, Fußnoten und Quellenangaben in Markdown schreiben.
+description: Wie Sie Aufgabenlisten, Hinweisboxen und hervorgehobenen Code sowie Formeln, Abbildungen, Karten, Diagramme, kleine Rollen, Quellenangaben und Fußnoten in Markdown schreiben.
 order: 4
 translationKey: blyss-markdown-spice
 ---
 
-Blyss rendert mehr als reines Markdown: Aufgabenlisten, Hinweisboxen, hervorgehobenen Code, Formeln, Abbildungen, Karten, Diagramme, kleine Rollen, Fußnoten und Quellenangaben.
+Blyss rendert mehr als reines Markdown: Aufgabenlisten, Hinweisboxen, hervorgehobenen Code, Formeln, Abbildungen, Karten, Diagramme, kleine Rollen, Quellenangaben und Fußnoten.
 
 
 
@@ -441,21 +441,6 @@ Diese Rollen funktionieren in jedem Markdown-Text, auch in Überschriften und Li
 
 
 
-## Fußnoten
-
-Eine Fußnote hat einen Namen in eckigen Klammern hinter einem Zirkumflex[^name]. Ihr Text folgt diesem Namen und einem Doppelpunkt auf einer eigenen Zeile, irgendwo in der Datei. Blyss nummeriert die Fußnoten in der Reihenfolge ihrer ersten Verweise[^reihenfolge]. Unter dem Text listet es sie auf, jede mit einem Link zurück.
-
-[^name]: Diese Fußnote ist als `[^name]: Diese Fußnote …` geschrieben. Ihr Name kann ein Wort oder eine Zahl sein.
-[^reihenfolge]: Die Namen spielen für die Nummern keine Rolle, und auf eine Fußnote können mehrere Stellen verweisen.
-
-    Ein weiterer Absatz einer Fußnote ist um vier Leerzeichen eingerückt.
-
-Seiten, Beiträge und Dokumente haben Fußnoten; die Texte der Komponenten, des Heros und des Overlays haben keine.
-
-Namen enthalten keine Leerzeichen. Eine Definition ohne Verweis entfällt; ein Verweis ohne Definition bleibt unverändert, ebenso ein Verweis in einem Linktext oder einer Bildbeschreibung. Die Labels `footnotes` und `backToText` stellen die Beschriftungen für Screenreader bereit.
-
-
-
 ## Quellenangaben
 
 Eine *Quellenangabe* nennt eine Quelle: ein Buch, einen Artikel oder eine Seite einer anderen Website. Wie in [Myst](https://mystmd.org/guide/citations) ist sie eine Rolle mit dem Schlüssel der Quelle. Blyss zeigt an dieser Stelle die Verfassenden und das Jahr. Die Quellen einer Seite listet es unter ihrem Text auf, vor den Fußnoten:
@@ -497,3 +482,19 @@ Die Quellen stehen in Dateien mit der Endung `.bib`, im Format Bibtex. Literatur
 - **Stil**: Die Liste folgt dem Stil der American Psychological Association (APA), behält aber die Reihenfolge des Textes. Ein Eintrag zeigt, was eine Quelle hat: Verfassende oder Herausgebende, Jahr, Titel, Zeitschrift oder Buch, Band, Seiten, Auflage, Verlag und DOI oder URL. Andere Felder wie `note` und `abstract` lässt er weg.
 - **LaTeX in einem Eintrag**: Akzente wie `{\"o}` werden zu Buchstaben, und `$…$` enthält eine Formel.
 - **Wörter**: Die Labels jeder Sprache in `blyss.config.js` benennen die Liste (`references`) und liefern ihre Abkürzungen, etwa `citationPages` für "S.". Die Regeln für die Klasse `references` in `static/assets/css/main.css` gestalten sie.
+- **Inhaltsverzeichnis**: In einem Dokument zeigt es die Liste kursiv, denn sie ist kein Abschnitt des Textes. Dafür sorgt die Regel für die Klasse `back-matter` in `main.css`.
+
+
+
+## Fußnoten
+
+Eine Fußnote hat einen Namen in eckigen Klammern hinter einem Zirkumflex[^name]. Ihr Text folgt diesem Namen und einem Doppelpunkt auf einer eigenen Zeile, irgendwo in der Datei. Blyss nummeriert die Fußnoten in der Reihenfolge ihrer ersten Verweise[^reihenfolge]. Unter dem Text listet es sie auf, jede mit einem Link zurück.
+
+[^name]: Diese Fußnote ist als `[^name]: Diese Fußnote …` geschrieben. Ihr Name kann ein Wort oder eine Zahl sein.
+[^reihenfolge]: Die Namen spielen für die Nummern keine Rolle, und auf eine Fußnote können mehrere Stellen verweisen.
+
+    Ein weiterer Absatz einer Fußnote ist um vier Leerzeichen eingerückt.
+
+Seiten, Beiträge und Dokumente haben Fußnoten; die Texte der Komponenten, des Heros und des Overlays haben keine.
+
+Namen enthalten keine Leerzeichen. Eine Definition ohne Verweis entfällt; ein Verweis ohne Definition bleibt unverändert, ebenso ein Verweis in einem Linktext oder einer Bildbeschreibung. Die Labels `footnotes` und `backToText` stellen die Beschriftungen für Screenreader bereit.
