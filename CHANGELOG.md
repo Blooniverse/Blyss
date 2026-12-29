@@ -132,7 +132,8 @@
   Association. A citation without a source stops the build; before, it was
   shown as written. A website with labels of its own translates `references`
   and those that start with `citation`. To style the list, copy the starter's
-  rules of `.references` and `[role="doc-backlink"]` from `main.css`.
+  rules of `.references`, `.back-matter` (its entry in the table of contents
+  of a doc) and `[role="doc-backlink"]` from `main.css`.
 - **Timelines**: a Markdown list within `<div class="timeline">` shows its
   items along a line, with dots for a bulleted and numbers for a numbered
   list, as in the roadmap of the starter's book on Myst. To use it, copy the

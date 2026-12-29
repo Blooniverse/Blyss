@@ -127,12 +127,6 @@ $$
 
 
 
-## Footnotes
-
-Blyss numbers the footnotes of a page in the order of their first references, whatever their names; see [Footnotes](/en/books/blyss/authoring/markdown-spice/#footnotes). The footnotes follow the text, so a figure or a formula within one is numbered after those of the text.
-
-
-
 (references)=
 ## References
 
@@ -174,3 +168,9 @@ Only pages, posts and docs have labels, numbers and references. Any other text c
 - A label or the option `enumerated` stops the build.
 - A line `(label)=` and a role such as `{ref}` stay text, and a link without a text stays empty.
 - An environment of LaTeX shows no numbers.
+
+
+
+## Footnotes
+
+Blyss numbers the footnotes of a page in the order of their first references, whatever their names; see [Footnotes](/en/books/blyss/authoring/markdown-spice/#footnotes). The footnotes follow the text, so a figure or a formula within one is numbered after those of the text.

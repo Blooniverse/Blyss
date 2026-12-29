@@ -268,7 +268,7 @@ describe("the build of a website with .bib files", () => {
     const html = await readFile(join(site, "public", "en", "books", "cited", "index.html"), "utf8");
     assert.ok(html.includes('<h3 id="references">References</h3>'));
     assert.ok(html.includes('<li><a href="#last">Last</a>\n    <ul>\n      <li><a href="#within">Within</a></li>\n    </ul>\n  </li>\n' +
-      '  <li><a href="#references">References</a></li>\n</ul>\n</nav>'), html);
+      '  <li class="back-matter"><a href="#references">References</a></li>\n</ul>\n</nav>'), html);
   });
 
   test("reads them all for the texts of every language, with the words of that language, and publishes none", async () => {

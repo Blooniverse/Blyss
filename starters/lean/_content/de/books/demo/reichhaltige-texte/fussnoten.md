@@ -1,7 +1,7 @@
 ---
 title: Fußnoten
 description: Randbemerkungen, Quellen und Details unter dem Text, automatisch nummeriert und in beide Richtungen verlinkt.
-order: 7
+order: 9
 translationKey: demo-rich-texts-footnotes
 ---
 

@@ -127,12 +127,6 @@ $$
 
 
 
-## Fußnoten
-
-Blyss nummeriert die Fußnoten einer Seite in der Reihenfolge ihrer ersten Verweise, unabhängig von ihren Namen; siehe [Fußnoten](/de/books/blyss/verfassen/markdown-wuerze/#fußnoten). Die Fußnoten folgen auf den Text. Eine Abbildung oder eine Formel in einer Fußnote wird deshalb nach denen des Textes nummeriert.
-
-
-
 (verweise)=
 ## Verweise
 
@@ -174,3 +168,9 @@ Nur Seiten, Beiträge und Dokumente haben Labels, Nummern und Verweise. Jeder an
 - Ein Label oder die Option `enumerated` stoppt den Build.
 - Eine Zeile `(label)=` und eine Rolle wie `{ref}` bleiben Text, und ein Link ohne Text bleibt leer.
 - Eine LaTeX-Umgebung zeigt keine Nummern.
+
+
+
+## Fußnoten
+
+Blyss nummeriert die Fußnoten einer Seite in der Reihenfolge ihrer ersten Verweise, unabhängig von ihren Namen; siehe [Fußnoten](/de/books/blyss/verfassen/markdown-wuerze/#fußnoten). Die Fußnoten folgen auf den Text. Eine Abbildung oder eine Formel in einer Fußnote wird deshalb nach denen des Textes nummeriert.
