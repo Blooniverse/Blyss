@@ -6,7 +6,7 @@ import { chmod, cp, mkdir, mkdtemp, readdir, readFile, realpath, rename, rm, sta
 import { connect, createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, posix, relative, sep, win32 } from "node:path";
-import { after, before, describe, test } from "node:test";
+import { after, before, describe as group, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { readRenderer } from "../src/build/browser.js";
 import { listOrValue, parseFrontMatter } from "../src/build/front-matter.js";
@@ -32,6 +32,17 @@ const cannotRestrict = process.platform === "win32" || process.getuid?.() === 0;
 let sandbox;
 before(async () => { sandbox = await realpath(await mkdtemp(join(tmpdir(), "blyss-test-"))); });
 after(() => rm(sandbox, { recursive: true, force: true }));
+
+// A group of tests, which deletes its websites once it is done: all of them together could fill a small /tmp.
+function describe(name, tests) {
+  group(name, () => {
+    tests();
+    // The last hook of the group, which runs once its servers have stopped.
+    after(async () => {
+      for (const entry of await readdir(sandbox)) await rm(join(sandbox, entry), { recursive: true, force: true });
+    });
+  });
+}
 
 function run(args, cwd, env = process.env) {
   return spawnSync(process.execPath, [cli, ...args], { cwd, encoding: "utf8", env });

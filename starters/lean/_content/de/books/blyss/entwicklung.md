@@ -31,6 +31,13 @@ npm run test
 - `npm run dev` erstellt sie samt Entwürfen, liefert sie aus und erstellt und lädt sie bei jeder Änderung neu.
 - `npm run test` erstellt sie zunächst neu und führt dann die Tests aus.
 
+Die Tests legen Websites im Ordner für temporäre Dateien an, meist `/tmp`, und löschen sie wieder. Schlagen sie mit `ENOSPC` fehl, ist dieser Ordner voll, etwa in einem Container mit kleinem `/tmp`. Nennen Sie in `TMPDIR` einen anderen:
+
+```bash
+mkdir -p ~/.cache/tmp
+TMPDIR=~/.cache/tmp npm run test
+```
+
 `public/` ist generiert: Bearbeiten Sie es nie von Hand.
 
 ## Markdown-Abhängigkeiten
