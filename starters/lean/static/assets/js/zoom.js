@@ -53,16 +53,22 @@
     );
   }
 
+  let isNarrow = false;
+
   function update() {
     if (window.visualViewport?.scale > 1.01) return; // two fingers enlarge the page as it is
     const zoom = readZoom();
     root.style.setProperty("--zoom", zoom);
     // The text is 3% of the shorter side times the zoom. The window is thus narrow below about 33rem, and low below 15rem.
-    root.toggleAttribute("data-narrow", zoom > 1 && innerWidth < innerHeight * zoom);
+    isNarrow = zoom > 1 && innerWidth < innerHeight * zoom;
+    root.toggleAttribute("data-narrow", isNarrow);
     root.toggleAttribute("data-low", innerHeight < 0.45 * Math.min(innerWidth, innerHeight) * zoom);
   }
 
   update();
   addEventListener("resize", update);
   addEventListener("pageshow", update);
+  // The zoom does not apply to the paper, which may be wide enough for the columns.
+  addEventListener("beforeprint", () => root.toggleAttribute("data-narrow", false));
+  addEventListener("afterprint", () => root.toggleAttribute("data-narrow", isNarrow));
 })();

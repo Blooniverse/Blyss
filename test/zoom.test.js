@@ -33,7 +33,7 @@ function open({ outer = [1920, 1080], chrome = [0, 88], density = 1, zoom = 1, p
   resize(zoom);
   // The script compares parent with window, so that both have to be the global object of its context.
   runInNewContext(`if (parent === window) parent = globalThis; window = globalThis;\n${script}`, window);
-  return { attributes, window, resize: (...size) => { resize(...size); handlers.resize(); } };
+  return { attributes, window, handlers, resize: (...size) => { resize(...size); handlers.resize(); } };
 }
 
 const zoomOf = options => Number(open(options).attributes["--zoom"].toFixed(2));
@@ -96,6 +96,17 @@ describe("the zoom of the browser", () => {
     page.window.visualViewport.scale = 2;
     page.resize(2);
     assert.equal(page.attributes["--zoom"], 1.5);
+  });
+
+  test("does not mark a window as narrow while it prints", () => {
+    const { attributes, handlers, window } = open({ zoom: 2 });
+    for (const pinch of [1, 2]) {
+      window.visualViewport.scale = pinch;
+      handlers.beforeprint();
+      assert.equal(attributes["data-narrow"], false);
+      handlers.afterprint();
+      assert.equal(attributes["data-narrow"], true);
+    }
   });
 
   test("marks a window as narrow or low for its text, but none without zoom", () => {
