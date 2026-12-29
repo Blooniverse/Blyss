@@ -17,7 +17,7 @@ On a wide screen, the navigation stays beside the text while you scroll; on a na
 
 ### On this page
 
-The box at the top of this doc lists its `##` headings, each with its `###` headings (such as this one). Each entry leads straight to its heading.
+"On this page" lists the `##` headings of this doc, each with its `###` headings (such as this one). Each entry leads straight to its heading. In a wide window, the list stays beside the text; with less room, a button at the top right opens it. On an upright phone, it is a box above the text.
 
 ### Previous and next
 
