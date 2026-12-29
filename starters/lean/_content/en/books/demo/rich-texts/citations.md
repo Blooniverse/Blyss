@@ -1,7 +1,7 @@
 ---
 title: Citations
 description: Sources cited by a short key and listed below the text, in one style and linked both ways.
-order: 9
+order: 8
 translationKey: demo-rich-texts-citations
 ---
 

@@ -1,11 +1,11 @@
 ---
 title: Markdown spice
-description: How to author task lists, callouts and highlighted code as well as formulae, figures, cards, diagrams, small roles, footnotes and citations in Markdown.
+description: How to author task lists, callouts and highlighted code as well as formulae, figures, cards, diagrams, small roles, citations and footnotes in Markdown.
 order: 4
 translationKey: blyss-markdown-spice
 ---
 
-Blyss renders more than plain Markdown: task lists, callouts, highlighted code, formulae, figures, cards, diagrams, small roles, footnotes and citations.
+Blyss renders more than plain Markdown: task lists, callouts, highlighted code, formulae, figures, cards, diagrams, small roles, citations and footnotes.
 
 
 
@@ -440,21 +440,6 @@ These roles work in every Markdown text, also in headings and links. The role `{
 
 
 
-## Footnotes
-
-A footnote has a name in square brackets after a caret[^name]. Its text follows that name and a colon on a line of its own, anywhere in the file. Blyss numbers the footnotes in the order of their first references[^order]. It lists them below the text, each with a link back.
-
-[^name]: This footnote is written as `[^name]: This footnote …`. Its name can be a word or a number.
-[^order]: The names do not matter for the numbers, and a footnote can be referred to several times.
-
-    A further paragraph of a footnote is indented by four spaces.
-
-Pages, posts and docs have footnotes; the texts of the components, of the hero and of the overlay have none.
-
-Names contain no spaces. An unreferenced definition is omitted; an undefined reference stays as written, and so does one in link text or an image description. The `footnotes` and `backToText` labels provide screen-reader text.
-
-
-
 ## Citations
 
 A *citation* names a source: a book, an article or a page of another website. As in [Myst](https://mystmd.org/guide/citations), it is a role with the key of the source. Blyss shows the authors and the year in its place. It lists the sources of a page below its text, before the footnotes:
@@ -496,3 +481,18 @@ The sources stand in files with the ending `.bib`, in the format Bibtex. Referen
 - **Style**: the list follows the style of the American Psychological Association (APA) but keeps the order of the text. An entry shows what a source has: authors or editors, year, title, journal or book, volume, pages, edition, publisher, and its DOI or URL. It leaves out other fields, such as `note` and `abstract`.
 - **LaTeX in an entry**: accents such as `{\"o}` become letters, and `$…$` holds a formula.
 - **Words**: the labels of each language in `blyss.config.js` name the list (`references`) and give its abbreviations, such as `citationPages` for "pp.". The rules for the class `references` in `static/assets/css/main.css` style it.
+
+
+
+## Footnotes
+
+A footnote has a name in square brackets after a caret[^name]. Its text follows that name and a colon on a line of its own, anywhere in the file. Blyss numbers the footnotes in the order of their first references[^order]. It lists them below the text, each with a link back.
+
+[^name]: This footnote is written as `[^name]: This footnote …`. Its name can be a word or a number.
+[^order]: The names do not matter for the numbers, and a footnote can be referred to several times.
+
+    A further paragraph of a footnote is indented by four spaces.
+
+Pages, posts and docs have footnotes; the texts of the components, of the hero and of the overlay have none.
+
+Names contain no spaces. An unreferenced definition is omitted; an undefined reference stays as written, and so does one in link text or an image description. The `footnotes` and `backToText` labels provide screen-reader text.

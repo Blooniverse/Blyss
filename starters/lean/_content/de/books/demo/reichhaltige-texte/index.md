@@ -1,6 +1,6 @@
 ---
 title: Reichhaltige Texte
-description: Aufgabenlisten, Hinweisboxen, hervorgehobener Code, Formeln, Abbildungen, Fußnoten, Verweise und Quellenangaben – alles in schlichtem Markdown.
+description: Aufgabenlisten, Hinweisboxen, hervorgehobener Code, Formeln, Abbildungen, Verweise, Quellenangaben und Fußnoten – alles in schlichtem Markdown.
 order: 2
 translationKey: demo-rich-texts
 ---
@@ -19,6 +19,6 @@ Jedes Dokument zeigt die Funktion zuerst in Aktion, dann das Markdown dahinter, 
 4. [Hervorgehobener Code](/de/books/demo/reichhaltige-texte/hervorgehobener-code/): Code in Farbe, in fast jeder Sprache.
 5. [Formeln](/de/books/demo/reichhaltige-texte/formeln/): Mathematik, im Browser gesetzt, ohne Skript.
 6. [Bilder und Abbildungen](/de/books/demo/reichhaltige-texte/bilder-und-abbildungen/): Bilder mit Bildunterschrift, Größe und Nummer.
-7. [Fußnoten](/de/books/demo/reichhaltige-texte/fussnoten/): Randbemerkungen, die den Lesefluss nicht stören.
-8. [Labels und Verweise](/de/books/demo/reichhaltige-texte/labels-und-verweise/): Verweise, die immer die richtige Nummer zeigen.
-9. [Quellenangaben](/de/books/demo/reichhaltige-texte/quellenangaben/): Quellen, mit einem Schlüssel genannt und unter dem Text aufgelistet.
+7. [Labels und Verweise](/de/books/demo/reichhaltige-texte/labels-und-verweise/): Verweise, die immer die richtige Nummer zeigen.
+8. [Quellenangaben](/de/books/demo/reichhaltige-texte/quellenangaben/): Quellen, mit einem Schlüssel genannt und unter dem Text aufgelistet.
+9. [Fußnoten](/de/books/demo/reichhaltige-texte/fussnoten/): Randbemerkungen, die den Lesefluss nicht stören.
