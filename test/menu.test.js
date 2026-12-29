@@ -15,7 +15,8 @@ function load({ clientWidth = 360, right = 300, menus = 1 } = {}) {
   const summary = { focus: () => { document.activeElement = summary; } };
   const list = { style: { left: "" }, getBoundingClientRect: () => ({ right: right + (parseFloat(list.style.left) || 0) }) };
   const link = {};
-  const bar = {};
+  const bar = { height: 54, getBoundingClientRect: () => ({ height: bar.height }) };
+  const properties = {};
   const menu = {
     open: false,
     addEventListener: (type, handler) => { handlers[`menu ${type}`] = handler; },
@@ -25,12 +26,17 @@ function load({ clientWidth = 360, right = 300, menus = 1 } = {}) {
   };
   const document = {
     activeElement: null,
-    documentElement: { clientWidth },
+    documentElement: { clientWidth, style: { setProperty: (name, value) => { properties[name] = value; } } },
+    querySelector: selector => (selector === ".site-bar" ? bar : null),
     querySelectorAll: selector => (selector === ".site-bar details" ? [menu].slice(0, menus) : []),
     addEventListener: (type, handler) => { handlers[type] = handler; }
   };
-  runInNewContext(script, { document, getComputedStyle: element => ({ paddingRight: element === bar ? "8px" : "0px" }) });
-  return { handlers, document, menu, summary, list, link };
+  class ResizeObserver {
+    constructor(callback) { this.callback = callback; }
+    observe(element) { if (element === bar) handlers["bar resize"] = this.callback; }
+  }
+  runInNewContext(script, { document, ResizeObserver, getComputedStyle: element => ({ paddingRight: element === bar ? "8px" : "0px" }) });
+  return { handlers, document, menu, summary, list, link, bar, properties };
 }
 
 describe("the menus of the top bar", () => {
@@ -77,6 +83,15 @@ describe("the menus of the top bar", () => {
   });
 
   test("leave a page without menus alone", () => {
-    assert.deepEqual(load({ menus: 0 }).handlers, {});
+    assert.deepEqual(Object.keys(load({ menus: 0 }).handlers), ["bar resize"]);
   });
+});
+
+test("the height of the top bar reaches the stylesheet, also when the bar wraps and unwraps", () => {
+  const { handlers, bar, properties } = load({ menus: 0 });
+  for (const height of [54, 102.25, 54]) {
+    bar.height = height;
+    handlers["bar resize"]();
+    assert.deepEqual(properties, { "--bar-current-height": `${height}px` });
+  }
 });

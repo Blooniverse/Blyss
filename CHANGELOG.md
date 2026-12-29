@@ -253,6 +253,14 @@
   Markdown components of Blyss. Widgets and Mermaid diagrams are written
   with the directives of Myst, `{anywidget}` and `{mermaid}`, and the
   starter's examples of widgets and the Demo Book follow.
+- **Sticky table headers**: in the starter, the head of a table in a text
+  stays below the top bar while its rows scroll by. This takes a browser
+  that supports it, such as Chrome or Edge from version 156 on; in others,
+  the head scrolls away as before. To update a website, copy the block
+  `@supports named-feature(single-axis-scroll-container)` with its
+  `@media screen` from `main.css`. Copy `static/assets/js/menu.js` too, and
+  link it in `templates/document.html` as the starter does: it tells the
+  stylesheet how high the top bar is.
 - **Starter hero**: `hero.md` no longer holds the components of the starter
   in comments; `overlay.md` still has them all, ready to copy.
 - **The Myst Compass**: the starter's book on Myst has a new chapter,

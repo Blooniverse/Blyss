@@ -173,6 +173,19 @@ pre code { padding: 0; background: none; }
 table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; text-align: start; font-variant-numeric: tabular-nums; }
 :is(th, td) { padding: .35em .8em; border: 1px solid var(--table-line); }
 tr:nth-child(even) { background: var(--table-shade); }
+/* The head of a table in the text stays below the top bar while its rows scroll by. This takes a browser in which a box
+   can scroll sideways only: elsewhere, the table itself is what its head would stick to, so the head scrolls away. The
+   top bar wraps on narrow windows, and assets/js/menu.js sets --bar-current-height to its height. */
+@media screen {
+  @supports named-feature(single-axis-scroll-container) {
+    main table:not(.component table) {
+      overflow: auto clip;
+      & > thead { position: sticky; top: var(--bar-current-height, var(--bar-height)); z-index: 1; background: #fff; box-shadow: inset 0 -1px var(--table-line); }
+      :is(.admonition, .card, .contribution-agent) & > thead { background: var(--card); }
+      & > tbody :is(a, [id]) { scroll-margin-top: 3.25rem; } /* keeps focused and linked elements clear of the head */
+    }
+  }
+}
 time { color: var(--color202grey); }
 :is(article, body[data-kind="list"] main) > header { margin-bottom: 1rem; }
 /* body[data-kind] outweighs the class in :is(p, …, .admonition) above, so the lines below the title stay tight. */
