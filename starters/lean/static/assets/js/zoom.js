@@ -14,11 +14,21 @@
     return density > 0.99 && density < 4.01 && Math.abs(density * 4 - Math.round(density * 4)) < 0.02;
   }
 
+  // Some displays have a density between these.
+  function isUncommonDensity(density) {
+    return [1.2, 1.4, 1.6, 1.8].some(uncommon => Math.abs(density - uncommon) < 0.004);
+  }
+
   // A window has toolbars above its page, or nothing around it in full screen.
   function fits(zoom) {
     const beside = outerWidth - innerWidth * zoom;
     const above = outerHeight - innerHeight * zoom;
     return above > 25 || Math.max(Math.abs(beside), Math.abs(above)) < 2 * zoom;
+  }
+
+  // The page is as wide as its window, but for the borders and for less than one of its pixels.
+  function fills(zoom) {
+    return Math.abs(outerWidth - innerWidth * zoom) < 16 + zoom;
   }
 
   // When in doubt, the zoom is 1, which leaves the text as the stylesheet alone sizes it.
@@ -31,11 +41,14 @@
     return (
       // On most displays, whose density is 1 or 2: any zoom, also between the steps.
       [devicePixelRatio, devicePixelRatio / 2].find(zoom => Math.abs(zoom / ratio - 1) < 0.01 && fits(zoom)) ??
+      // On a display of an uncommon density: at 125%, the density of the page is that of a common display at 100%, so that
+      // only its width tells them apart.
+      steps.find(step => fills(step) && isUncommonDensity(devicePixelRatio / step) && fits(step)) ??
       // With a sidebar and toolbars, which together look like a zoom or a larger one: the largest step that explains
       // the density.
       steps.find(step => step < ratio * 1.01 && (step >= 1 || ratio < 1) && isDensity(devicePixelRatio / step) && fits(step)) ??
-      // On a display of another density: a step at which the page is as wide as its window, but for the borders.
-      steps.find(step => Math.abs(outerWidth - innerWidth * step) < 20 && fits(step)) ??
+      // On a display of any other density.
+      steps.find(step => fills(step) && fits(step)) ??
       1
     );
   }

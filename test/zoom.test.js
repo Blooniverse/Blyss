@@ -59,11 +59,20 @@ describe("the zoom of the browser", () => {
     assert.equal(zoomOf({ outer: [1000, 600], chrome: [320, 121], density: 1.25 }), 1);
     assert.equal(zoomOf({ outer: [1600, 860], chrome: [240, 121], density: 1.2 }), 1);
     assert.equal(zoomOf({ outer: [1200, 752], chrome: [240, 121], density: 1.6 }), 1);
+    assert.equal(zoomOf({ chrome: [384, 121], density: 1.5 }), 1);
+    assert.equal(zoomOf({ outer: [1600, 900], chrome: [60, 88], density: 1.25, zoom: 1.1 }), 1.1);
+    assert.equal(zoomOf({ outer: [1536, 816], chrome: [184, 121], density: 2.5, zoom: 1.1 }), 1.1);
     assert.equal(zoomOf({ zoom: 2, framed: true }), 1);
   });
 
   test("is found on displays of an uncommon density and in full screen", () => {
-    assert.equal(zoomOf({ density: 1.2, zoom: 1.5 }), 1.5);
+    for (const density of [1.2, 1.4, 1.6, 1.8]) {
+      for (const zoom of [1, 1.1, 1.25, 1.5, 2, 2.5, 5]) {
+        for (const chrome of [[0, 88], [16, 121]]) {
+          assert.equal(zoomOf({ density, zoom, chrome }), zoom, `${zoom * 100}% at a density of ${density}, toolbars ${chrome}`);
+        }
+      }
+    }
     assert.equal(zoomOf({ density: 1.6, zoom: 1.1, chrome: [16, 88] }), 1.1);
     assert.equal(zoomOf({ chrome: [0, 0], zoom: 1.75 }), 1.75);
   });
