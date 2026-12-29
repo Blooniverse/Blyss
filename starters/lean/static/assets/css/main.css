@@ -508,8 +508,8 @@ footer:has(> .footer-sections > div:only-child > p:only-child) > .footer-section
   /* The navigation stays beside the doc, between the top bar and the overlay's bar, and scrolls if it is longer. */
   .book > nav {
     position: sticky;
-    top: calc(var(--bar-height) + 1rem);
-    max-height: calc(100svh - var(--bar-height) - 4rem);
+    top: calc(var(--bar-current-height, var(--bar-height)) + 1rem);
+    max-height: calc(100svh - var(--bar-current-height, var(--bar-height)) - 4rem);
     overflow: auto;
     margin: 0;
     padding: 0 1rem 0 0;
@@ -552,9 +552,9 @@ body[data-kind="book"] > .page { container-type: inline-size; isolation: isolate
     .book article > header + nav[popover]:not(:popover-open) { display: none; }
     .book article > header + nav:popover-open {
       position: fixed;
-      inset: calc(var(--bar-height) + 2.2rem) calc(var(--frame) + var(--site-margin)) auto auto;
+      inset: calc(var(--bar-current-height, var(--bar-height)) + 2.2rem) calc(var(--frame) + var(--site-margin)) auto auto;
       width: 16rem;
-      max-height: calc(100svh - var(--bar-height) - 5rem);
+      max-height: calc(100svh - var(--bar-current-height, var(--bar-height)) - 5rem);
       margin: 0;
       overflow: auto;
       background: #fff;
@@ -582,9 +582,9 @@ body[data-kind="book"] > .page { container-type: inline-size; isolation: isolate
     .book article > header + :is(nav, nav[popover]) {
       float: right;
       position: sticky;
-      top: calc(var(--bar-height) + 1rem);
+      top: calc(var(--bar-current-height, var(--bar-height)) + 1rem);
       width: 10rem;
-      max-height: calc(100svh - var(--bar-height) - 4rem);
+      max-height: calc(100svh - var(--bar-current-height, var(--bar-height)) - 4rem);
       margin: 0 -12rem 0 0; /* in the third column, so that the text does not flow around it */
       padding: 0 0 0 1rem;
       overflow: auto;
