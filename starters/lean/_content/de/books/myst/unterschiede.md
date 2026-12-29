@@ -14,6 +14,7 @@ Blyss folgt Myst, wo immer es kann. Dieses Dokument nennt die Ausnahmen, damit S
 | Ein Verweis ohne Text auf ein fehlendes Label | warnt und fährt fort | stoppt den Build | er würde nichts zeigen |
 | Ein Verweis auf eine fehlende Nummer | zeigt "??" | stoppt den Build | der Fehler fällt auf, bevor ihn Lesende finden |
 | Eine Quellenangabe ohne Quelle | warnt und fährt fort | stoppt den Build | dem Text würde seine Quelle fehlen |
+| Die Liste der Quellen | folgt auf die Fußnoten | steht vor den Fußnoten | so ordnet es der Stil der American Psychological Association (APA), dem die Liste folgt |
 | Ein Digital Object Identifier (DOI), der in keiner `.bib`-Datei steht | wird bei doi.org nachgeschlagen | stoppt den Build | der Build holt nichts von anderen Servern |
 | Eine unbekannte Option einer Direktive | warnt | stoppt den Build, außer wenn Myst die Option kennt | sie ist höchstwahrscheinlich ein Tippfehler |
 | Dollarzeichen in Preisen | `$5 und $10` wird zur Formel | es bleibt ein Text | Preise sind auf Websites häufiger als solche Formeln |

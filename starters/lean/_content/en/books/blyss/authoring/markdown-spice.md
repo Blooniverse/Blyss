@@ -457,7 +457,7 @@ Names contain no spaces. An unreferenced definition is omitted; an undefined ref
 
 ## Citations
 
-A *citation* names a source: a book, an article or a page of another website. As in [Myst](https://mystmd.org/guide/citations), it is a role with the key of the source. Blyss shows the authors and the year in its place, and lists the sources of a page below its text and its footnotes:
+A *citation* names a source: a book, an article or a page of another website. As in [Myst](https://mystmd.org/guide/citations), it is a role with the key of the source. Blyss shows the authors and the year in its place. It lists the sources of a page below its text, before the footnotes:
 
 | Markdown | Result |
 | --- | --- |

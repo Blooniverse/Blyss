@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
@@ -51,12 +51,12 @@ describe("a citation", () => {
     assert.equal(cited(`{cite:p}\`two; {see}https://doi.org/${sici}{p. 2}; ada\``), "(Hopper & Turing, 1950; see Four, 1997, p. 2; Lovelace, 1843)");
   });
 
-  test("links to its source, which the page lists once, after the footnotes, in the order in which it cites the sources", () => {
+  test("links to its source, which the page lists once, before the footnotes, in the order in which it cites the sources", () => {
     const html = renderDocument("{cite}`two`[^n] {cite:p}`ada, two`\n\n[^n]: See {cite}`three`.\n", "text.md", labelsWith(library));
     assert.ok(html.includes('<a href="#bib:1" id="citeref:1" role="doc-biblioref">Hopper &amp; Turing (1950)</a>'), html);
     assert.ok(html.includes('<a href="#bib:1" id="citeref:1:2" role="doc-biblioref">Hopper &amp; Turing, 1950</a>'), html);
-    const [, list] = html.split('<section class="references" role="doc-bibliography" aria-label="References">\n<h2>References</h2>\n<ol>\n');
-    assert.ok(html.indexOf('class="footnotes"') < html.indexOf('class="references"'));
+    const [, list] = html.split('<section class="references" role="doc-bibliography" aria-label="References">\n<h3>References</h3>\n<ol>\n');
+    assert.ok(html.indexOf('class="references"') < html.indexOf('class="footnotes"'));
     assert.deepEqual([...list.matchAll(/<li id="bib:(\d)">(\w+)/g)].map(([, number, name]) => `${number} ${name}`), ["1 Hopper", "2 Lovelace", "3 One"]);
     assert.match(list, /<a href="#citeref:1" role="doc-backlink" aria-label="Back to the text">↩︎<\/a> <a href="#citeref:1:2" [^>]*>↩︎<sup>2<\/sup><\/a><\/li>/);
     for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(` id="${id}"`), id);
@@ -259,6 +259,18 @@ describe("the build of a website with .bib files", () => {
   });
   after(() => rm(site, { recursive: true, force: true }));
 
+  test("lists the sources of a doc in its table of contents beside its sections, not within the last one", async () => {
+    await mkdir(join(site, "_content", "en", "books", "cited"));
+    await writeFile(join(site, "_content", "en", "books", "cited", "index.md"),
+      "---\ntitle: Cited doc\ntranslationKey: cited-doc\n---\n\n## Last\n\n### Within\n\n{cite}`x-one`\n");
+    const result = run("build");
+    assert.equal(result.status, 0, result.stderr);
+    const html = await readFile(join(site, "public", "en", "books", "cited", "index.html"), "utf8");
+    assert.ok(html.includes('<h3 id="references">References</h3>'));
+    assert.ok(html.includes('<li><a href="#last">Last</a>\n    <ul>\n      <li><a href="#within">Within</a></li>\n    </ul>\n  </li>\n' +
+      '  <li><a href="#references">References</a></li>\n</ul>\n</nav>'), html);
+  });
+
   test("reads them all for the texts of every language, with the words of that language, and publishes none", async () => {
     const result = run("build");
     assert.equal(result.status, 0, result.stderr);
@@ -270,7 +282,7 @@ describe("the build of a website with .bib files", () => {
     assert.ok((await readFile(join(site, "public", "en", "index.html"), "utf8")).includes("<p>See {cite}<code>x-one</code> and {cite}<code>nobody</code>.</p>"));
     const german = await read("de");
     assert.ok(german.includes(">Two (o. J.)</a>"));
-    assert.ok(german.includes("<h2>Quellen</h2>"));
+    assert.ok(german.includes("<h3>Quellen</h3>"));
     assert.ok(german.includes("<em>Two</em> (2. Aufl.)"));
   });
 

@@ -127,11 +127,11 @@
 - **Citations**: the Myst roles `{cite}`, `{cite:t}` and `{cite:p}` cite the
   sources of the `.bib` files in `_content/` by their keys or DOIs, as in
   `` {cite:p}`{see}knuth1984{p. 99}` ``. The starter keeps its sources in
-  `_content/bib/`. Blyss lists the sources of a page
-  below its text, in the style of the American Psychological Association.
-  A citation without a source stops the build; before, it was shown as
-  written. A website with labels of its own translates `references` and
-  those that start with `citation`. To style the list, copy the starter's
+  `_content/bib/`. Blyss lists the sources of a page below its text and
+  before its footnotes, in the style of the American Psychological
+  Association. A citation without a source stops the build; before, it was
+  shown as written. A website with labels of its own translates `references`
+  and those that start with `citation`. To style the list, copy the starter's
   rules of `.references` and `[role="doc-backlink"]` from `main.css`.
 - **Timelines**: a Markdown list within `<div class="timeline">` shows its
   items along a line, with dots for a bulleted and numbers for a numbered
@@ -253,6 +253,16 @@
   Markdown components of Blyss. Widgets and Mermaid diagrams are written
   with the directives of Myst, `{anywidget}` and `{mermaid}`, and the
   starter's examples of widgets and the Demo Book follow.
+- **Sticky table headers**: in the starter, the head of a table in a text
+  stays below the top bar while its rows scroll by. This takes a browser
+  that supports it, such as Chrome or Edge from version 156 on; in others,
+  the head scrolls away as before. To update a website, copy the block
+  `@supports named-feature(single-axis-scroll-container)` with its
+  `@media screen` from `main.css`. Copy `static/assets/js/menu.js` too, and
+  link it in `templates/document.html` as the starter does: it tells the
+  stylesheet how high the top bar is. The two rules `scroll-padding-top` for
+  `html` use this height as well, so that linked elements stay clear of a bar
+  of any height; copy them too.
 - **Starter hero**: `hero.md` no longer holds the components of the starter
   in comments; `overlay.md` still has them all, ready to copy.
 - **The Myst Compass**: the starter's book on Myst has a new chapter,
