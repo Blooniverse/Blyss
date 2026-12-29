@@ -14,7 +14,7 @@ The Blyss SSG (static site generator) ships with a versatile and dependency-free
 
 ### Terms
 - *Markdown++*: A superset of CommonMark — strongly MyST oriented (for scientific and technical publishing)!
-- *Lean*: A few lines of Javascript only on a regular webpage! No ~~framework browser-overload & attack surface~~!
+- *Lean*: A few lines of Javascript only on a regular webpage! No framework ~~browser-overload & attack surface~~!
 - *Local-first*: You [can] build and preview your website on your local computer first – in realtime!
 
 ### Outline
@@ -35,17 +35,17 @@ Rich texts, charts & diagrams, LaTeX maths, MyST directives, MyST roles, automat
 - **Code highlighting**: Supports nearly 200 languages — via [Highlight.js](https://highlightjs.org/).
 - **Callouts, figures**: Admonitions, images, figures (as [Myst](https://mystmd.org/guide) directives), plus Github alerts.
 - **Grid & cards**: Layout grids and cards – as [Myst](https://mystmd.org/guide) directives.
+- **Task lists**: `- [x]` and `- [ ]` as checkboxes.
 - **Inline text roles**: `{abbr}`, `{kbd}`, `{sub}`, `{sup}`, `{del}`, `{strike}`, `{u}` & `{sc}` – as in [Myst](https://mystmd.org/guide).
 - **Citations**: `` {cite}`key` `` – as in [Myst](https://mystmd.org/guide), with the sources from `.bib` files listed below the text.
 - **Labels, numbers & references**: Numbered figures & formulae, plus refs that fill in their own text.
-- **Task lists**: `- [x]` and `- [ ]` as checkboxes.
 - **Footnotes**: `[^footnote]`
 
 **Components & widgets**: native and not-native.
 - **Components**: Native Markdown components as plug-ins – engine-decoupled & transferable between websites.
     - **Multimedia player**: Video, audio, graphics & texts in 1 playlist — local & remote files, streams, Youtube.
     - **Gallery**: Interactive image gallery – fully controllable via keyboard and touchscreen.
-- **Widgets**: Interactive Javascript modules, as in [Myst](https://mystmd.org/guide/widgets) and Jupyter Book 2 — via [anywidget](https://anywidget.dev/); optionally in JSX & Typescript, with React, Preact and other npm packages.
+- **Widgets**: Interactive Javascript modules, as in [Myst](https://mystmd.org/guide/widgets) and Jupyter Book 2 — via [anywidget](https://anywidget.dev/); optionally in JSX & Typescript.
 
 **Authoring with 3 content types**: doc, page, post.
 - `draft: true` in Frontmatter.
