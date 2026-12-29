@@ -821,6 +821,24 @@ describe("a built website", () => {
     assert.deepEqual([...overlay.matchAll(/<(component-[a-z-]+) /g)].map(match => match[1]), await shownIn(site, "en", "overlay"));
   });
 
+  // A component without a block in the texts of the tests would never be shown, and so never be tested on a page.
+  test("shows every component of the starter on a page of the test website, in each language", async () => {
+    const components = (await listStarterFiles(join(starter, "components"))).map(file => file.split("/"))
+      .filter(([name, file]) => file === `${name}.html`).map(([name]) => name);
+    assert.ok(components.length);
+    for (const language of ["en", "de"]) {
+      const directory = join(full, "public", language);
+      const pages = await Promise.all((await listFiles(directory)).filter(file => file.endsWith(".html"))
+        .map(file => readFile(join(directory, file), "utf8")));
+      // Each component has an element of its name, such as <component-slider> for componentSlider.
+      const missing = components.filter(name => {
+        const element = new RegExp(`<${name.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)}[\\s>]`);
+        return !pages.some(html => element.test(html));
+      });
+      assert.deepEqual(missing, [], `components that no page shows: give each a block in a text of test/content/${language}/, such as heroAfter.md`);
+    }
+  });
+
   test("gives the hero and the overlay each a component with settings of its own", async () => {
     const petals = async (path, region) => {
       const html = (await readFile(join(full, "public", path), "utf8")).match(new RegExp(`<aside class="${region}"[\\s\\S]*?</aside>`))[0];

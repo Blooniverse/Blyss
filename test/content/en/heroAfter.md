@@ -6,6 +6,9 @@ title: Next steps
 A comment, which no page shows.
 -->
 
+```{componentMediaPlayer}
+```
+
 ::::{grid} 1 1 3
 
 :::{card} Read

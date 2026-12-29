@@ -6,6 +6,9 @@ title: Nächste Schritte
 Ein Kommentar, den keine Seite zeigt.
 -->
 
+```{componentMediaPlayer}
+```
+
 ::::{grid} 1 1 3
 
 :::{card} Lesen
