@@ -44,7 +44,7 @@ Rich texts, charts & diagrams, LaTeX maths, MyST directives, MyST roles, automat
 **Components & widgets**: native and not-native.
 - **Components**: Native Markdown components as plug-ins – engine-decoupled & transferable between websites.
     - **Multimedia player**: Video, audio, graphics & texts in 1 playlist — local & remote files, streams, Youtube.
-    - **Gallery**: Interactive gallery – fully controllable via keyboard and touchscreen.
+    - **Gallery**: Interactive image gallery – fully controllable via keyboard and touchscreen.
 - **Widgets**: Interactive Javascript modules, as in [Myst](https://mystmd.org/guide/widgets) and Jupyter Book 2 — via [anywidget](https://anywidget.dev/); optionally in JSX & Typescript, with React, Preact and other npm packages.
 
 **Authoring with 3 content types**: doc, page, post.
