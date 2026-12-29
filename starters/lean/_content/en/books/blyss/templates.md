@@ -82,6 +82,12 @@ The bar wraps on narrow screens.
 
 The head of a table in a text sticks below the bar while its rows scroll by. This works in Chrome and Edge from version 156 on. In browsers that do not support it yet, the head scrolls away with its table.
 
+The size of the text follows the window: `main.css` sets it to 3% of the shorter side, and at least to 16px. A larger default size in the browser raises this minimum. The zoom of a browser makes the window smaller by as much, which would cancel it out. `static/assets/js/zoom.js` therefore tells `main.css` the zoom:
+
+- **Chrome, Edge and Safari**: texts and spacing grow and shrink with the zoom. In Safari, this takes version 26.4 or newer.
+- **Little room**: a window that has become narrow for its text shows the navigation above the text. In a low one, the top bar scrolls away with the page.
+- **Firefox**: it doesn't let a page tell its zoom from the density of the display. Texts there only grow at a high zoom, eg from about 200% on in a Full HD window. Readers can turn on "Zoom text only" in the settings of Firefox, which works at each step.
+
 The head of `document.html` links the placeholder favicon, the logo's mark. Replace `static/assets/img/favicon.svg` with your own.
 
 The template loads Fira Sans Condensed (for text) and Fira Mono (for code) from Google Fonts, which exposes visitors' IP addresses to Google. For privacy, host the fonts yourself:

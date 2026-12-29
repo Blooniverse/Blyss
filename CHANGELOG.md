@@ -294,6 +294,19 @@
 - **Headings in Safari**: a link to a heading no longer leaves it partly
   below the top bar in large windows. To update a website, copy the two
   rules of `scroll-padding-top` from the starter's `main.css`.
+- **Zoom of the browser**: it now enlarges and shrinks the texts of the starter
+  in Chrome, Edge and Safari. Before, they kept their size up to a high zoom, as
+  they follow the size of the window. Without zoom, texts grow only for readers
+  who set a larger font size in their browser, and only in small windows. In
+  Firefox, only "Zoom text only" in its settings helps so far. To update a
+  website, copy `static/assets/js/zoom.js` and add
+  `<script src="/assets/js/zoom.js"></script>` to the `<head>` of
+  `templates/document.html`, below the stylesheets. Then take over from the
+  starter's `main.css`: the `font-size` of `html`; the block `@media print` with
+  the `font-size` of `html`, below that rule; the block `@media screen` with
+  `[data-low]`, below the rule of `.site-bar`; and the two blocks
+  `@media (min-width: 48rem) and (orientation: landscape)` of the books and of
+  the archive, in place of the old ones.
 - **Server**: `blyss serve` no longer stops with `ERR_HTTP_HEADERS_SENT` when
   a browser breaks off a request, as when a visitor leaves a page while it
   loads.

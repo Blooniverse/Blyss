@@ -120,6 +120,12 @@ Die Kopfleiste und die Farben des Starters passen Sie so an:
 
 Der Kopf einer Tabelle im Text bleibt unter der Kopfleiste stehen, während ihre Zeilen durchlaufen. Das gelingt in Chrome und Edge ab Version 156. In Browsern, die es noch nicht unterstützen, läuft der Kopf mit seiner Tabelle weg.
 
+Die Größe der Texte folgt dem Fenster: `main.css` setzt sie auf 3 % der kürzeren Seite, mindestens aber auf 16px. Eine größere Standardgröße im Browser hebt dieses Minimum an. Der Zoom eines Browsers verkleinert das Fenster im gleichen Maß und höbe sich so selbst auf. Deshalb teilt `static/assets/js/zoom.js` der `main.css` den Zoom mit:
+
+- **Chrome, Edge und Safari**: Texte und Abstände wachsen und schrumpfen mit dem Zoom. In Safari gelingt das ab Version 26.4.
+- **Wenig Platz**: Ein Fenster, das für seinen Text schmal geworden ist, zeigt die Navigation über dem Text. In einem niedrigen läuft die Kopfleiste mit der Seite weg.
+- **Firefox**: Eine Seite kann dort den Zoom nicht von der Pixeldichte des Bildschirms unterscheiden. Texte wachsen nur bei starkem Zoom, etwa in einem Full-HD-Fenster ab rund 200 %. Leserinnen und Leser können in den Einstellungen von Firefox "Nur Text zoomen" einschalten, was bei jeder Stufe wirkt.
+
 Der Starter lädt Fira Sans Condensed (für Text) und Fira Mono (für Code) von Google Fonts; dabei wird die IP-Adresse der Besuchenden an Google übermittelt. Für lokales Hosting:
 
 1. Laden Sie die Schriften von Google Fonts: [Fira Sans Condensed](https://fonts.google.com/specimen/Fira+Sans+Condensed) und [Fira Mono](https://fonts.google.com/specimen/Fira+Mono).

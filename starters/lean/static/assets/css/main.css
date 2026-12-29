@@ -28,7 +28,9 @@
 
 html {
   font-family: "Fira Sans Condensed", "Aptos Narrow", system-ui, -apple-system, sans-serif;
-  font-size: max(16px, 3vmin); /* grows with the window, but stays legible on phones */
+  /* Grows with the window and, through assets/js/zoom.js, with the zoom of the browser, as long as about 17rem fit into
+     the width; 16px, or 1rem for readers who chose a larger size, stay legible on phones. */
+  font-size: max(16px, 1rem, min(3vmin * var(--zoom, 1), 6vw));
   line-height: 1.4;
   scroll-padding-top: calc(var(--bar-current-height, 2.25em) + 1em); /* keeps focused and linked elements clear of the sticky top bar; in em, as Safari takes a rem here for 16px */
   -webkit-font-smoothing: antialiased;
@@ -417,6 +419,12 @@ nav a:hover > img { opacity: .7; }
   background: #fff;
   box-shadow: 0 1px 0 var(--card-border);
 }
+/* In a window that the zoom of the browser has made low for its text, [data-low] of assets/js/zoom.js, the bar scrolls
+   away with the page: its rows would cover most of the text. */
+@media screen {
+  :root[data-low] { --bar-current-height: 0px !important; } /* in place of the height that assets/js/menu.js sets */
+  [data-low] .site-bar { position: relative; }
+}
 .site-bar ul { margin: 0; }
 /* The links of the top bar, of the footer and of the tag cloud show their dotted underline only while hovered, and
    then barely. */
@@ -500,13 +508,15 @@ footer:has(> .footer-sections > div:only-child > p:only-child) > .footer-section
 .book article > nav .back-matter { font-style: italic; } /* the references, which are no section of the text */
 .book main > nav ul { justify-content: space-between; margin-top: 2rem; }
 .book main > nav li:has([rel="next"]) { margin-left: auto; }
+/* A window that the zoom of the browser has made narrow for its text, [data-narrow] of assets/js/zoom.js, keeps one
+   column, as an upright one does. */
 @media (min-width: 48rem) and (orientation: landscape) {
-  .book { display: grid; grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  :where(:root:not([data-narrow])) .book { display: grid; grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr); gap: 2rem; align-items: start; }
   /* As wide as its column: with the auto margins of a centered layout, a grid item is otherwise as wide as its
      content, and a long line of code or a wide table would push the doc beyond the window. */
-  .book > main { width: 100%; }
+  :where(:root:not([data-narrow])) .book > main { width: 100%; }
   /* The navigation stays beside the doc, between the top bar and the overlay's bar, and scrolls if it is longer. */
-  .book > nav {
+  :where(:root:not([data-narrow])) .book > nav {
     position: sticky;
     top: calc(var(--bar-current-height, var(--bar-height)) + 1rem);
     max-height: calc(100svh - var(--bar-current-height, var(--bar-height)) - 4rem);
@@ -680,12 +690,12 @@ body[data-kind="list"] main:has(.tag-cloud) { max-width: none; }
    column, centered in the window, rather than at the start of the wider list. */
 body[data-kind="list"][data-align="centerLeft"] main > header { max-width: var(--column); margin-inline: auto; }
 @media (min-width: 48rem) and (orientation: landscape) {
-  body[data-kind="list"] main:has(.post-list) { max-width: calc(var(--column) + 18rem); }
-  .post-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, 16rem); gap: 2rem; align-items: start; }
-  .post-index {
+  :where(:root:not([data-narrow])) body[data-kind="list"] main:has(.post-list) { max-width: calc(var(--column) + 18rem); }
+  :where(:root:not([data-narrow])) .post-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, 16rem); gap: 2rem; align-items: start; }
+  :where(:root:not([data-narrow])) .post-index {
     position: sticky;
-    top: calc(var(--bar-height) + 1rem);
-    max-height: calc(100svh - var(--bar-height) - 4rem);
+    top: calc(var(--bar-current-height, var(--bar-height)) + 1rem);
+    max-height: calc(100svh - var(--bar-current-height, var(--bar-height)) - 4rem);
     overflow: auto;
     margin: 0;
     padding-left: 1rem;
@@ -773,6 +783,10 @@ body[data-kind="list"][data-align="centerLeft"] main > header { max-width: var(-
   background: linear-gradient(15deg, var(--color040dark), var(--color202));
   -webkit-background-clip: text;
   background-clip: text;
+}
+/* The zoom of the browser does not apply to the paper. */
+@media print {
+  html { font-size: max(16px, 1rem, 3vmin); }
 }
 /* Browsers print no backgrounds by default, which would leave the transparent text blank. */
 @media print {
