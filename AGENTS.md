@@ -111,6 +111,7 @@ A change to one of these guarantees comes with a test that checks it, rather tha
 
 - A test that needs texts takes them from `test/content/` or writes its own. After `blyss init`, `useTestContent` from `test/site.js` puts them in place of the starter's.
 - `books/demo/syntax.md` in `test/content/` holds the Markdown that Blyss reads, in both languages, so that the CI compares its two readers. Add new syntax there; a test looks for each directive and role.
+- A new component of the starter needs a block in a text of `test/content/`, in both languages. If it has a text of its own, add that to `components/` there too. A test names the components that no page of the test website shows. It finds each by the element of its name, such as `<component-slider>`.
 - A test of the starter itself checks only what holds for any texts, such as its JSON-LD. It expects no wording, no component, no widget and no number of them.
 - `test/myst-book.test.js` is the exception: it compares what the book on Myst states with what Blyss reads. The wording and the order of the tables are free. Only the first two rows of the table of statuses keep their place, as they stand for what Blyss reads. A book without these tables fails nothing.
 
