@@ -12,6 +12,7 @@ it from templates/hero.html, whose placeholders would otherwise stop the build.
 
 ```{componentMediaPlayer}
 ---
+title: 
 width: 39em
 aspectRatio: 16/9
 controls: simple
