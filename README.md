@@ -52,7 +52,7 @@ Rich texts, charts & diagrams, LaTeX maths, MyST directives, MyST roles, automat
 - **AI co-authoring**: Human and agent turns as attributed, dated `{contribution}` blocks.
   - `AGENTS.md` and `_authoring/` in the starter.
 - **Multilingual**: EN/DE are defaults — they can be extended.
-- **Themeable**: Own templates, styles and components; a lean starter included — see [your own theme](starters/lean/_content/en/books/blyss/templates.md#your-own-theme).
+- **Themeable**: Own templates, styles and native MD-components; a lean starter included — see [your own theme](starters/lean/_content/en/books/blyss/templates.md#your-own-theme).
 - **AIO & SEO**: Semantic RDF graph as JSON-LD, plus a classic sitemap.xml.
 - **RSS feeds**: RSS XML feeds of the posts of each language and of the docs of each book.
 - [ In-browser content editing via: [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/). ]
