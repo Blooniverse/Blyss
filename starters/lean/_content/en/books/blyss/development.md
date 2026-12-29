@@ -31,6 +31,13 @@ npm run test
 - `npm run dev` builds with the drafts, serves the output and rebuilds and reloads on each change.
 - `npm run test` builds it anew, then runs the tests.
 
+The tests create websites in the folder for temporary files, usually `/tmp`, and delete them again. If they fail with `ENOSPC`, this folder is full, as can happen in a container with a small `/tmp`. Name another one in `TMPDIR`:
+
+```bash
+mkdir -p ~/.cache/tmp
+TMPDIR=~/.cache/tmp npm run test
+```
+
 `public/` is generated: never edit it by hand.
 
 ## Markdown dependencies
