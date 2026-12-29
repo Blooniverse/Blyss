@@ -260,7 +260,9 @@
   `@supports named-feature(single-axis-scroll-container)` with its
   `@media screen` from `main.css`. Copy `static/assets/js/menu.js` too, and
   link it in `templates/document.html` as the starter does: it tells the
-  stylesheet how high the top bar is.
+  stylesheet how high the top bar is. The two rules `scroll-padding-top` for
+  `html` use this height as well, so that linked elements stay clear of a bar
+  of any height; copy them too.
 - **Starter hero**: `hero.md` no longer holds the components of the starter
   in comments; `overlay.md` still has them all, ready to copy.
 - **The Myst Compass**: the starter's book on Myst has a new chapter,

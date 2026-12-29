@@ -30,11 +30,11 @@ html {
   font-family: "Fira Sans Condensed", "Aptos Narrow", system-ui, -apple-system, sans-serif;
   font-size: max(16px, 3vmin); /* grows with the window, but stays legible on phones */
   line-height: 1.4;
-  scroll-padding-top: calc(var(--bar-height) + 1rem); /* keeps focused and linked elements clear of the sticky top bar */
+  scroll-padding-top: calc(var(--bar-current-height, var(--bar-height)) + 1rem); /* keeps focused and linked elements clear of the sticky top bar */
   -webkit-font-smoothing: antialiased;
 }
 @media (orientation: portrait) {
-  html { scroll-padding-top: 5.5rem; } /* the top bar wraps into two or three rows */
+  html { scroll-padding-top: calc(var(--bar-current-height, 4.5rem) + 1rem); } /* the top bar wraps into two or three rows */
 }
 
 /* A column whose last element, the footer, stays at the bottom of the window on a page shorter than the window. */
