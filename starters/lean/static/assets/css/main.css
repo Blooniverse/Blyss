@@ -30,11 +30,11 @@ html {
   font-family: "Fira Sans Condensed", "Aptos Narrow", system-ui, -apple-system, sans-serif;
   font-size: max(16px, 3vmin); /* grows with the window, but stays legible on phones */
   line-height: 1.4;
-  scroll-padding-top: 3.25em; /* --bar-height and 1rem: keeps focused and linked elements clear of the sticky top bar; in em, as Safari takes a rem here for 16px */
+  scroll-padding-top: calc(var(--bar-current-height, 2.25em) + 1em); /* keeps focused and linked elements clear of the sticky top bar; in em, as Safari takes a rem here for 16px */
   -webkit-font-smoothing: antialiased;
 }
 @media (orientation: portrait) {
-  html { scroll-padding-top: 5.5em; } /* the top bar wraps into two or three rows */
+  html { scroll-padding-top: calc(var(--bar-current-height, 4.5em) + 1em); } /* the top bar wraps into two or three rows */
 }
 
 /* A column whose last element, the footer, stays at the bottom of the window on a page shorter than the window. */
@@ -173,6 +173,19 @@ pre code { padding: 0; background: none; }
 table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; text-align: start; font-variant-numeric: tabular-nums; }
 :is(th, td) { padding: .35em .8em; border: 1px solid var(--table-line); }
 tr:nth-child(even) { background: var(--table-shade); }
+/* The head of a table in the text stays below the top bar while its rows scroll by. This takes a browser in which a box
+   can scroll sideways only: elsewhere, the table itself is what its head would stick to, so the head scrolls away. The
+   top bar wraps on narrow windows, and assets/js/menu.js sets --bar-current-height to its height. */
+@media screen {
+  @supports named-feature(single-axis-scroll-container) {
+    main table:not(.component table) {
+      overflow: auto clip;
+      & > thead { position: sticky; top: var(--bar-current-height, var(--bar-height)); z-index: 2; background: #fff; box-shadow: inset 0 -1px var(--table-line); } /* above the links in the rows of a linked card */
+      :is(.admonition, .card, .contribution-agent) & > thead { background: var(--card); }
+      & > tbody :is(a, [id]) { scroll-margin-top: 3.25rem; } /* keeps focused and linked elements clear of the head */
+    }
+  }
+}
 time { color: var(--color202grey); }
 :is(article, body[data-kind="list"] main) > header { margin-bottom: 1rem; }
 /* body[data-kind] outweighs the class in :is(p, …, .admonition) above, so the lines below the title stay tight. */
@@ -349,11 +362,12 @@ figcaption > :last-child { margin-bottom: 0; }
 .hljs-built_in, .hljs-type, .hljs-attr, .hljs-variable, .hljs-template-variable { color: hsl(335 65% 35%); }
 .hljs-deletion { color: hsl(0 65% 38%); }
 
-/* Footnotes follow the text of a page, a post or a doc below a line, in smaller type, and then the sources that it cites. */
+/* The sources that a page, a post or a doc cites follow its text, and then its footnotes below a line, both in smaller type. */
 .footnote-ref a, [role="doc-backlink"] { text-decoration: none; color: var(--color202); }
 .footnotes { margin-top: 2rem; padding-top: .6em; border-top: 1px solid var(--card-border); font-size: .85rem; text-align: start; }
 .footnotes li:target, .references li:target { background: var(--card); }
-.references { text-align: start; overflow-wrap: anywhere; }
+.references { margin-top: 2rem; font-size: .85rem; text-align: start; overflow-wrap: anywhere; }
+.references h3 { font-size: 1.1rem; }
 .references ol { padding: 0; list-style: none; }
 .references li { margin-block: .5em; padding-left: 1.5em; text-indent: -1.5em; }
 
@@ -504,8 +518,8 @@ footer:has(> .footer-sections > div:only-child > p:only-child) > .footer-section
 }
 /* The table of contents, {{bookToc}} right below the header of a doc, stays in reach on wide screens. With enough room
    beside the text, it stands to the right of it. With less, assets/js/page-outline.js opens it as a popover over the
-   text, from a button in a strip that stays below the top bar. Elsewhere, in print and without the script, it is a box
-   above the text. The steps follow the width of .page in rem: the text column never gives up any of its own. */
+   text, from a button in a strip that stays below the top bar; without the script, it is a box above the text, as it is
+   on narrow and upright windows and in print. The steps follow the width of .page in rem: the text column never gives up any of its own. */
 body[data-kind="book"] > .page { container-type: inline-size; isolation: isolate; /* keeps the strip below the menus of the top bar */ }
 .outline-bar { display: none; }
 .book article > header + nav[popover] { display: block; position: static; width: auto; height: auto; margin: 0 0 1rem; color: inherit; overflow: visible; }
@@ -517,8 +531,9 @@ body[data-kind="book"] > .page { container-type: inline-size; isolation: isolate
       display: flex;
       justify-content: flex-end;
       position: sticky;
-      top: var(--bar-height);
-      z-index: 3;
+      top: var(--bar-current-height, var(--bar-height));
+      z-index: 3; /* above the sticky heads of tables */
+      height: 2rem;
       margin-bottom: .5rem;
       padding: .3rem 0;
       background: #fff;
@@ -551,6 +566,13 @@ body[data-kind="book"] > .page { container-type: inline-size; isolation: isolate
     .book article > header + nav:popover-open > p { display: none; } /* the button above it says the same */
     /* Keeps linked and focused elements clear of the strip. */
     .book article:has(> .outline-bar) :is([id], :focus-visible) { scroll-margin-top: 2.2rem; }
+    /* The sticky heads of tables stay below the strip, and the links in their rows clear of both. */
+    @supports named-feature(single-axis-scroll-container) {
+      .book article:has(> .outline-bar) table:not(.component table) {
+        & > thead { top: calc(var(--bar-current-height, var(--bar-height)) + 2rem); }
+        & > tbody :is(a, [id]) { scroll-margin-top: 5.25rem; }
+      }
+    }
   }
   @container (width >= 64.2rem) {
     /* The navigation of the book gives up to 3rem to the table of contents. */

@@ -29,3 +29,13 @@ if (menus.length) {
     }
   });
 }
+
+// The top bar wraps on narrow windows: its height tells the stylesheet where the heads of tables stick, and how far
+// linked elements stay clear of the bar.
+const siteBar = document.querySelector(".site-bar");
+
+if (siteBar) {
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty("--bar-current-height", `${siteBar.getBoundingClientRect().height}px`);
+  }).observe(siteBar);
+}

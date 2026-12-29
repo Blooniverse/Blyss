@@ -80,6 +80,8 @@ The sticky top bar in `document.html` holds:
 
 The bar wraps on narrow screens.
 
+The head of a table in a text sticks below the bar while its rows scroll by. This works in Chrome and Edge from version 156 on. In browsers that do not support it yet, the head scrolls away with its table.
+
 The head of `document.html` links the placeholder favicon, the logo's mark. Replace `static/assets/img/favicon.svg` with your own.
 
 The template loads Fira Sans Condensed (for text) and Fira Mono (for code) from Google Fonts, which exposes visitors' IP addresses to Google. For privacy, host the fonts yourself:

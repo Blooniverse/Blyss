@@ -14,6 +14,7 @@ Blyss follows Myst wherever it can. This doc names the places where it does not,
 | A reference without a text to a missing label | warns and goes on | stops the build | it would show nothing |
 | A reference to a number that is missing | shows "??" | stops the build | the mistake is found before a reader finds it |
 | A citation without a source | warns and goes on | stops the build | the text would lack its source |
+| The list of sources | follows the footnotes | stands before the footnotes | this is the order of the style that the list follows, that of the American Psychological Association (APA) |
 | A Digital Object Identifier (DOI) that no `.bib` file holds | is looked up at doi.org | stops the build | the build fetches nothing from other servers |
 | An unknown option of a directive | warns | stops the build, unless Myst knows the option | it is most likely misspelt |
 | Dollar signs in prices | `$5 and $10` becomes a formula | it stays a text | prices are more common on websites than such formulae |

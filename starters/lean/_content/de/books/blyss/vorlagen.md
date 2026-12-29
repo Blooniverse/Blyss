@@ -118,6 +118,8 @@ Die Kopfleiste und die Farben des Starters passen Sie so an:
 - Suchfeld: Es ist in der Starter-Kopfleiste noch ohne Funktion und sendet nichts.
 - Farben für hervorgehobenen Code: Sie stehen in `static/assets/css/main.css`; erhalten Sie mindestens 4,5:1 Kontrast zum Codehintergrund.
 
+Der Kopf einer Tabelle im Text bleibt unter der Kopfleiste stehen, während ihre Zeilen durchlaufen. Das gelingt in Chrome und Edge ab Version 156. In Browsern, die es noch nicht unterstützen, läuft der Kopf mit seiner Tabelle weg.
+
 Der Starter lädt Fira Sans Condensed (für Text) und Fira Mono (für Code) von Google Fonts; dabei wird die IP-Adresse der Besuchenden an Google übermittelt. Für lokales Hosting:
 
 1. Laden Sie die Schriften von Google Fonts: [Fira Sans Condensed](https://fonts.google.com/specimen/Fira+Sans+Condensed) und [Fira Mono](https://fonts.google.com/specimen/Fira+Mono).
