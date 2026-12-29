@@ -51,9 +51,8 @@ Rich texts, charts & diagrams, LaTeX maths, MyST directives, MyST roles, automat
 - **Books**: Any number of books in `_content/<language>/books/`, each with its own navigation.
 - **AI co-authoring**: Human and agent turns as attributed, dated `{contribution}` blocks.
   - `AGENTS.md` and `_authoring/` in the starter.
-- **Themeable**: Own templates, styles and components; a lean starter included — see [your own theme](starters/lean/_content/en/books/blyss/templates.md#your-own-theme).
-- **Configurable**: Via blyss.config.js and component Markdown.
 - **Multilingual**: EN/DE are defaults — they can be extended.
+- **Themeable**: Own templates, styles and components; a lean starter included — see [your own theme](starters/lean/_content/en/books/blyss/templates.md#your-own-theme).
 - **AIO & SEO**: Semantic RDF graph as JSON-LD, plus a classic sitemap.xml.
 - **RSS feeds**: RSS XML feeds of the posts of each language and of the docs of each book.
 - [ In-browser content editing via: [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/). ]
@@ -65,6 +64,7 @@ Rich texts, charts & diagrams, LaTeX maths, MyST directives, MyST roles, automat
 >     - 3 (THREE) dependencies in the build engine: `highlight.js`, `marked`, `temml` (nor any further dependencies)!
 >     - Optional and experimental: `myst-parser` (with dependencies of its own) reads the Markdown in place of `marked`. See [Reading with myst-parser](starters/lean/_content/en/books/blyss/markdown-and-more.md#reading-with-myst-parser).
 >     - Optional: `esbuild` builds widgets from JSX, Typescript & npm packages, only if a website installs it – see [Widgets with packages and React](starters/lean/_content/en/books/blyss/components/widgets-with-packages.md).
+- **Configurable**: Via blyss.config.js and component Markdown.
 - **Library API**: `import { build, check, createContent } from "blyss-ssg"`.
 - **Server**: Live preview & checks: 
     - Rebuild and reload on changes – automatically.
