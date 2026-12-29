@@ -19,7 +19,7 @@ Sein Ort hängt vom Platz neben dem Text ab:
 - **Fenster im Querformat mit weniger Platz** zeigen stattdessen oben rechts eine Schaltfläche. Sie öffnet das Inhaltsverzeichnis über dem Text. Ein Klick auf einen Eintrag oder daneben schließt es wieder, ebenso die Escape-Taste.
 - **Schmale und hohe Fenster** zeigen es als Kasten über dem Text, ebenso ein gedrucktes Dokument.
 
-Chrome und die darauf aufbauenden Browser setzen den Abschnitt fett, den Sie gerade lesen. Die Schaltfläche stammt von `static/assets/js/page-outline.js` des Starters; ohne Javascript steht der Kasten über dem Text.
+Chrome und die darauf aufbauenden Browser setzen den Abschnitt fett, den Sie gerade lesen. Die Schaltfläche stammt von `static/assets/js/page-outline.js` des Starters; ohne Javascript tritt der Kasten über dem Text an ihre Stelle. Breite Fenster brauchen kein Skript.
 
 ### Tipps
 

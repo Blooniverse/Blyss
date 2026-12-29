@@ -19,7 +19,7 @@ Its place depends on the room beside the text:
 - **Landscape windows with less room** show a button at the top right instead. It opens the table of contents over the text. A click on an entry or beside it closes it again, as does the Escape key.
 - **Narrow and upright windows** show it as a box above the text, as does a printed doc.
 
-Chrome and the browsers based on it set the section that you are reading in bold. The starter's `static/assets/js/page-outline.js` makes the button; without Javascript, the box stands above the text.
+Chrome and the browsers based on it set the section that you are reading in bold. The starter's `static/assets/js/page-outline.js` makes the button; without Javascript, the box above the text takes its place. Wide windows need no script.
 
 ### Tips
 
