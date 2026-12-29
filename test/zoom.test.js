@@ -66,7 +66,7 @@ describe("the zoom of the browser", () => {
   });
 
   test("is found on displays of an uncommon density and in full screen", () => {
-    for (const density of [1.2, 1.4, 1.6, 1.8]) {
+    for (const density of [1.1, 1.2, 1.4, 1.6, 1.8]) {
       for (const zoom of [1, 1.1, 1.25, 1.5, 2, 2.5, 5]) {
         for (const chrome of [[0, 88], [16, 121]]) {
           assert.equal(zoomOf({ density, zoom, chrome }), zoom, `${zoom * 100}% at a density of ${density}, toolbars ${chrome}`);

@@ -16,7 +16,7 @@
 
   // Some displays have a density between these.
   function isUncommonDensity(density) {
-    return [1.2, 1.4, 1.6, 1.8].some(uncommon => Math.abs(density - uncommon) < 0.004);
+    return [1.1, 1.2, 1.4, 1.6, 1.8].some(uncommon => Math.abs(density - uncommon) < 0.004);
   }
 
   // A window has toolbars above its page, or nothing around it in full screen.
