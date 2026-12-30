@@ -422,7 +422,7 @@ nav a:hover > img { opacity: .7; }
   z-index: 4;
   display: block;
   width: max-content;
-  max-width: min(20rem, calc(100vw - 2 * var(--site-margin))); /* longer titles wrap */
+  max-width: min(20rem, 100cqw, calc(100vw - 2 * var(--site-margin))); /* longer titles wrap; 100cqw leaves out a scrollbar */
   overflow-wrap: anywhere;
   padding: .35rem .75rem;
   border: 1px solid var(--card-border);
