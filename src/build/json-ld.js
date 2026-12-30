@@ -1,3 +1,5 @@
+import { describeSource } from "./source-nodes.js";
+
 function absoluteUrl(baseUrl, pathname = "/") {
   return new URL(pathname.replace(/^\//, ""), `${baseUrl.replace(/\/$/, "")}/`).href;
 }
@@ -55,7 +57,7 @@ function describePeople({ publisher, people }, { publisherId, siteUrl, canonical
     sameAs: oneOrMany([publishing.orcid, publishing.url === publisher.url ? undefined : publishing.url, publishing.github].filter(Boolean)),
     affiliation: affiliationOf(publishing)
   };
-  return { nodes, personOf, ofPublisher };
+  return { nodes, addNode: add, personOf, ofPublisher };
 }
 
 // Posts and docs are articles: each is a node of its own, apart from the page that shows it. Any other page is one node.
@@ -78,7 +80,7 @@ function pageTypeOf(record) {
 // and every other page are part of the website.
 // translations are the pages that translate the page (see translations.js). Which text is the original is unknown, so
 // each names the others as its workTranslation, by their @id: their nodes are in the graphs of their languages.
-export function createJsonLd({ site, record, contributions = [], trail = [], translations = [] }) {
+export function createJsonLd({ site, record, contributions = [], sources = [], trail = [], translations = [] }) {
   const siteUrl = absoluteUrl(site.baseUrl, "/");
   const canonicalUrl = absoluteUrl(site.baseUrl, record.url);
   const publisherId = `${siteUrl}#publisher`;
@@ -92,7 +94,7 @@ export function createJsonLd({ site, record, contributions = [], trail = [], tra
   // What the page at a depth below the start page of the book is part of; the start page itself is part of the website.
   const partOf = depth => ({ "@id": depth ? pageIdOf(above[depth - 1]) : websiteId });
 
-  const { nodes, personOf, ofPublisher } = describePeople(site, { publisherId, siteUrl, canonicalUrl });
+  const { nodes, addNode, personOf, ofPublisher } = describePeople(site, { publisherId, siteUrl, canonicalUrl });
   const described = {
     url: canonicalUrl,
     name: nameOf(record),
@@ -166,7 +168,11 @@ export function createJsonLd({ site, record, contributions = [], trail = [], tra
     article.author ??= { "@id": publisherId };
   }
   if (record.metadata.subtitle) text.alternativeHeadline = record.metadata.subtitle;
-  if (record.tags?.length) text.keywords = record.tags.map(tag => tag.name);
+  // A tag is a term, which its page explains by what it lists. The texts of a language with the same tag name the same term.
+  if (record.tags?.length) {
+    text.keywords = record.tags.map(tag => addNode({ "@type": "DefinedTerm", "@id": `${urlOf(tag)}#term`, name: tag.name, url: urlOf(tag) }));
+  }
+  if (sources.length) text.citation = distinct(sources.map(source => addNode(describeSource(source))));
   if (record.metadata.date) text.datePublished = record.metadata.date;
   if (record.metadata.dateModified) text.dateModified = record.metadata.dateModified;
   if (record.license) text.license = record.license;

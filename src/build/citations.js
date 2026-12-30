@@ -28,11 +28,14 @@ export function citeOf(name, written, raw, sources) {
 }
 
 // The sources of a website, each by its key and by its DOI, in lower case. A source follows those that it replaces. The DOI
-// of a book names the book, not a chapter that takes it from there.
+// of a book names the book, not a chapter that takes it from there. Of several sources with one DOI, only the one that it finds
+// has it as its identity (ownsDoi).
 export function indexSources(sources) {
   const byKey = new Map(sources.map(source => [source.key, source]));
   const withDoi = [...byKey.values()].filter(({ doi }) => doi).sort((one, other) => Boolean(other.sharesDoi) - Boolean(one.sharesDoi));
-  return { byKey, byDoi: new Map(withDoi.map(source => [source.doi.toLowerCase(), source])) };
+  const byDoi = new Map(withDoi.map(source => [source.doi.toLowerCase(), source]));
+  for (const source of byDoi.values()) source.ownsDoi = !source.sharesDoi;
+  return { byKey, byDoi };
 }
 
 // The source that a citation names by its key or, as in MyST, by its DOI, also as a URL.
@@ -85,7 +88,7 @@ function listOf({ names, more }, within = false) {
   return `${all.slice(0, -1).join(", ")}${within && all.length === 2 ? "" : ","} & ${all.at(-1)}`;
 }
 
-const plainOf = tokens => tokens.map(token => (token.tokens ? plainOf(token.tokens) : token.text ?? token.raw)).join("");
+export const plainOf = tokens => tokens.map(token => (token.tokens ? plainOf(token.tokens) : token.text ?? token.raw)).join("");
 // A sentence of the reference, which ends with one full stop.
 const sentence = tokens => (tokens.length ? [...tokens, words(/[.?!]["']?$/.test(plainOf(tokens).trim()) ? " " : ". ")] : []);
 const linkTo = (href, text = href) => ({ type: "link", raw: "", href: href.replaceAll("&", "&amp;"), title: null, text, tokens: [words(text)] });
@@ -101,10 +104,14 @@ function ordinalOf(written, { citationOrdinals }) {
   return `${number}${endings[last - 1] ?? endings.at(-1)}`;
 }
 
+// The address of a source. As in MyST, a DOI takes the place of the URL.
+export const urlOfSource = ({ doi, url }) => (doi ? `https://doi.org/${encodeURI(doi).replace(/[?#]/g, encodeURIComponent)}`
+  : /^https?:\/\//i.test(url ?? "") ? url : undefined);
+
 // The reference of a source: who, when, what and where, as in "Lovelace, A. (1843). Notes. *Memoirs*, *3*, 666–731." Only
 // the title of what is published as a whole is in italics: that of the source or, if it is a part, of its journal or book.
 export function referenceOf(source, labels) {
-  const { authors, editors, journal, book, publisher, volume, number, isReport, edition, pages, doi, url } = source;
+  const { authors, editors, journal, book, publisher, volume, number, isReport, edition, pages, doi } = source;
   const isPart = journal.length > 0 || book.length > 0;
   const editing = list => `${list} (${editors.names.length > 1 || editors.more ? labels.citationEditors : labels.citationEditor})`;
   const details = [isReport && number && `${labels.citationNumber} ${number}`,
@@ -121,9 +128,8 @@ export function referenceOf(source, labels) {
     ? [em(journal), ...(volume ? [words(", "), em([words(volume)])] : []), ...(number ? [words(volume ? `(${number})` : `, (${number})`)] : []),
       ...(pages ? [words(`, ${pages}`)] : [])]
     : book.length ? [words(`${labels.citationIn} ${isEmpty(editors) ? "" : `${editing(listOf(editors, true))}, `}`), em(withSubtitle(book, source.bookSubtitle)), ...inBrackets] : [];
-  // As in MyST, a DOI takes the place of the URL.
-  const link = doi ? linkTo(`https://doi.org/${encodeURI(doi).replace(/[?#]/g, encodeURIComponent)}`, `https://doi.org/${doi}`)
-    : /^https?:\/\//i.test(url ?? "") ? linkTo(url) : undefined;
+  const address = urlOfSource(source);
+  const link = address && linkTo(address, doi ? `https://doi.org/${doi}` : address);
   // Without a name, the title stands first.
   const parts = [...(who ? [words(who.endsWith(".") ? `${who} ` : `${who}. `), ...year, ...title] : [...title, ...year]),
     ...sentence(where), ...(journal.length ? [] : sentence(publisher)), ...(link ? [link] : [])];

@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { entriesOf, readBibtex, sourcesOf } from "../src/build/bibtex.js";
 import { indexSources, sourceNamed } from "../src/build/citations.js";
 import { languagesOf } from "../src/build/languages.js";
+import { describeSource } from "../src/build/source-nodes.js";
 import { citeWith, readWith, renderDocument, renderMarkdown, withoutSources } from "../src/build/markdown.js";
 import { useTestContent } from "./site.js";
 
@@ -241,6 +242,42 @@ describe("a .bib file", () => {
   });
 });
 
+describe("a source in the JSON-LD", () => {
+  const described = (entry, at = 0) => describeSource([...indexSources(readBibtex(entry, "sources.bib")).byKey.values()][at]);
+
+  test("has the type of its entry and what the list of sources shows of it", () => {
+    assert.deepEqual(described(library), {
+      "@type": "ScholarlyArticle", "@id": "https://doi.org/10.1000/ada", name: "Notes", url: "https://doi.org/10.1000/Ada",
+      author: [{ "@type": "Person", name: "Ada Lovelace" }], datePublished: "1843", pagination: "666–731",
+      isPartOf: { "@type": "PublicationIssue", issueNumber: "2", isPartOf: {
+        "@type": "PublicationVolume", volumeNumber: "3", isPartOf: { "@type": "Periodical", name: "Memoirs" } } }
+    });
+    assert.deepEqual(described("@book{x, title={{T}he $x^2$ Book}, subtitle={Sub}, editor={{Open Group} and Lee, Ann}, edition={2nd}, publisher={P \\& Q}, year={in press}, url={https://example.org/a}}"), {
+      "@type": "Book", name: "The $x^2$ Book: Sub", url: "https://example.org/a", editor: [{ "@type": "Person", name: "Ann Lee" }],
+      bookEdition: "2nd", publisher: { "@type": "Organization", name: "P & Q" }
+    });
+    assert.deepEqual(described("@techreport{x, title={T}, author={{Open Group} and Plato and family=Aristotle}, institution={I}, number=7, pages={1-2}}"), {
+      "@type": "Report", name: "T", author: [{ "@type": "Organization", name: "Open Group" }, { "@type": "Person", name: "Plato" }, { "@type": "Person", name: "Aristotle" }],
+      publisher: { "@type": "Organization", name: "I" }, reportNumber: "7", pagination: "1–2"
+    });
+    // How something was published names no publisher, and pages belong only to what Schema.org gives them.
+    assert.deepEqual(described("@misc{x, title={T}, howpublished={Talk}, pages={1}, year=2001}"), { "@type": "CreativeWork", name: "T", datePublished: "2001" });
+  });
+
+  test("leaves the DOI, the editors and the publisher of a book to the book that holds it", () => {
+    assert.deepEqual(described("@incollection{x, title={Part}, crossref={y}} @book{y, title={Whole}, editor={Lee, Ann}, publisher={P}, year=2001, doi={10.1/Y}}"), {
+      "@type": "Chapter", name: "Part", url: "https://doi.org/10.1/Y", datePublished: "2001",
+      isPartOf: { "@type": "Book", name: "Whole", editor: [{ "@type": "Person", name: "Ann Lee" }], publisher: { "@type": "Organization", name: "P" } }
+    });
+    const repeated = "@incollection{x, title={Part}, crossref={y}, doi={10.1/y}} @book{y, title={Whole}, doi={10.1/Y}} @misc{z, title={A}, doi={10.1/z}} @misc{w, title={B}, doi={10.1/Z}}";
+    assert.deepEqual([0, 1, 2, 3].map(at => described(repeated, at)["@id"]), [undefined, "https://doi.org/10.1/y", undefined, "https://doi.org/10.1/z"]);
+  });
+
+  test("takes an inbook without a booktitle for the book that its title names", () => {
+    assert.deepEqual(described("@inbook{x, title={Whole}, chapter=3, edition={2nd}, pages={10-20}}"), { "@type": "Book", name: "Whole", bookEdition: "2nd" });
+  });
+});
+
 describe("the build of a website with .bib files", () => {
   let site;
   const run = (...args) => spawnSync(process.execPath, [cli, ...args], { cwd: site, encoding: "utf8" });
@@ -269,6 +306,24 @@ describe("the build of a website with .bib files", () => {
     assert.ok(html.includes('<h3 id="references">References</h3>'));
     assert.ok(html.includes('<li><a href="#last">Last</a>\n    <ul>\n      <li><a href="#within">Within</a></li>\n    </ul>\n  </li>\n' +
       '  <li class="back-matter"><a href="#references">References</a></li>\n</ul>\n</nav>'), html);
+  });
+
+  test("names the sources of a text in its JSON-LD, once each: one with a DOI as a node that the texts share", async () => {
+    await writeFile(join(site, "_content", "doi.bib"), "@article{x-doi, title={Shared}, doi={10.1/S<1>}}\n");
+    const post = "---\ntitle: Cited post\ndate: 2026-11-10\n---\n\n{cite}`x-doi`[^n] {cite}`x-one` {cite}`x-one`\n\n[^n]: {cite}`x-two`\n\n[^unused]: {cite}`x-talk`\n";
+    await writeFile(join(site, "_content", "en", "posts", "cited-post.md"), post);
+    await writeFile(join(site, "_content", "en", "pages", "cited-page.md"), "---\ntitle: Cited page\n---\n\n{cite}`10.1/s<1>`\n");
+    const result = run("build");
+    assert.equal(result.status, 0, result.stderr);
+    const graph = JSON.parse(await readFile(join(site, "public", "en", "graph.jsonld"), "utf8"))["@graph"];
+    const citationsOf = id => graph.find(node => node["@id"].endsWith(id)).citation;
+    const shared = { "@id": "https://doi.org/10.1/s%3C1%3E" };
+    assert.deepEqual(citationsOf("/en/posts/cited-post/#article"), [shared, { "@type": "CreativeWork", name: "One", datePublished: "2000" },
+      { "@type": "Book", name: "Two", bookEdition: "2nd" }]);
+    assert.deepEqual(citationsOf("/en/pages/cited-page/#webpage"), [shared]);
+    assert.equal(citationsOf("/en/posts/cited-post/#webpage"), undefined);
+    assert.deepEqual(graph.filter(node => node["@id"] === shared["@id"]),
+      [{ "@type": "ScholarlyArticle", ...shared, name: "Shared", url: "https://doi.org/10.1/S%3C1%3E" }]);
   });
 
   test("reads them all for the texts of every language, with the words of that language, and publishes none", async () => {

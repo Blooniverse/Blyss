@@ -164,7 +164,7 @@ function nameOf(written) {
   const named = split(written, /\s*,\s*/).map(part => /^\s*([a-z]+(?:-i)?)\s*=([\s\S]*)$/.exec(part));
   if (named.every(Boolean) && named.some(([, part]) => part === "family" || part === "given")) {
     const { family, given, prefix, suffix } = Object.fromEntries(named.map(([, part, value]) => [part, textOf(value)]));
-    return { family: [prefix, family ?? given].filter(Boolean).join(/['’-]$/.test(prefix ?? "") ? "" : " "), ...(family && given ? { given } : {}), ...(suffix ? { suffix } : {}) };
+    return { family: [prefix, family ?? given].filter(Boolean).join(/['’-]$/.test(prefix ?? "") ? "" : " "), given: family && given ? given : "", ...(suffix ? { suffix } : {}) };
   }
   if (/^\{[^\\]/.test(written) && split(written, /\s+|,/).length === 1) return { family: textOf(written) };
   const [first, ...others] = split(written, /\s*,\s*/).map(part => part.trim());
@@ -206,7 +206,7 @@ function sourceOf([{ type, key, file, line }], fields) {
   const text = (...names) => textOf(first(...names) ?? "") || undefined;
   const date = text("date", "year");
   return {
-    key, line, file,
+    key, line, file, type,
     authors: namesOf(first("author")),
     editors: namesOf(first("editor")),
     // A date of BibLaTeX can hold a month and a day; anything without a year, such as "in press", stays as it is.
@@ -218,6 +218,8 @@ function sourceOf([{ type, key, file, line }], fields) {
     book: tokens("booktitle"),
     bookSubtitle: tokens("booksubtitle"),
     publisher: tokens("publisher", "school", "institution", "organization", ...(linkIn(fields.howpublished) ? [] : ["howpublished"])),
+    // Whether that names who published the source, and not only how, such as "Talk".
+    hasPublisher: Boolean(text("publisher", "school", "institution", "organization")),
     volume: text("volume"),
     number: text("number", "issue"),
     isReport: /report$/.test(type),
@@ -281,7 +283,9 @@ export function sourcesOf(files, warn = () => {}) {
     if (crossrefOf(entry) && !wholeOf(entry)) warn(entry, crossrefOf(entry));
     const chain = chainOf(entry);
     const source = sourceOf(chain, chain.reduceRight(inherit, {}));
-    return { ...source, sharesDoi: Boolean(source.doi && !addressesOf(entry.fields).doi) };
+    // A chapter can take the DOI of its book, or repeat it.
+    const isOfWhole = ({ fields }) => addressesOf(fields).doi?.toLowerCase() === source.doi?.toLowerCase();
+    return { ...source, sharesDoi: Boolean(source.doi && (!addressesOf(entry.fields).doi || chain.slice(1).some(isOfWhole))) };
   });
 }
 

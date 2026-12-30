@@ -133,6 +133,12 @@
   Blyss ignored these fields before: the build now stops at an
   unknown licence and at an image that is missing, so correct or remove
   them.
+- **Sources and tags in the JSON-LD**: a text names the sources that it
+  cites in `citation`, such as a `ScholarlyArticle` or a `Book`, with the
+  details of their `.bib` entries. A DOI is the `@id` of its source. Each
+  tag in `keywords` is now a `DefinedTerm` with the URL of its page, no
+  longer a text. Websites have nothing to do; a program that reads
+  `keywords` finds the `name` of a tag in the node that its `@id` names.
 - **Dates of pages in the JSON-LD**: the `date` and `dateModified` of a page
   are now in its JSON-LD, as those of posts and docs were already.
 - **Copy Markdown on pages and posts**: the button now stands at the top
