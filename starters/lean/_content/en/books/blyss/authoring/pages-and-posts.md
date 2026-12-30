@@ -29,13 +29,13 @@ The front matter follows these rules:
 - `translationKey` links a page to its [translations](/en/books/blyss/authoring/translations/) in the other languages.
 - A field that Blyss does not know (such as a misspelt `titel` or one that only Myst uses) changes nothing. The build and `blyss check` warn of it.
 
-The fields have the names of [Myst](https://mystmd.org/guide/frontmatter): `title`, `subtitle`, `description`, `date`, `authors` (also written `author`) and `tags`. Blyss differs from Myst where a website needs more or the engine stays smaller:
+The fields have the names of [Myst](https://mystmd.org/guide/frontmatter): `title`, `subtitle`, `description`, `date`, `authors` (also written `author`), `affiliations`, `license`, `thumbnail` and `tags`. Blyss differs from Myst where a website needs more or the engine stays smaller:
 
 - `translationKey`, `dateModified` and `draft` are Blyss's own: Myst links no translations, dates no changes and has no drafts.
 - `slug` and `order` belong to the page. Myst, by contrast, takes the URL from the name of the file and the order from the `toc` of its `myst.yml`.
 - `type` is Blyss's own too: it gives a page another type of Schema.org in its JSON-LD, as in `type: AboutPage`.
 - A `date` may have a time, which Myst drops.
-- An author is a name, not a group of fields such as `orcid` and `affiliations`.
+- The authors in `blyss.config.js` belong only to the texts that name them. In Myst, those of `myst.yml` are the authors of every page without its own.
 
 Blyss publishes content by its directory in `_content/<language>/`:
 
@@ -63,6 +63,72 @@ The starter keeps its own images in `static/assets/img/blyss/` and its audio and
 A folder exists only once it holds a file. `gallery/` holds the placeholder images of the gallery.
 
 How you arrange your own files is up to you: Blyss publishes any folder of `static/` as it is. We suggest the same folders beside `blyss/`, such as `static/assets/img/posts/2026/harbour.jpg`. Your files then stay apart from those of the starter. You can delete a file in `blyss/` as soon as no text, template, component or setting names it.
+
+## Authors, licence and image
+
+Every text of the website can name its authors and its licence – and an image that stands for it. The names of the fields are those of Myst:
+
+```markdown
+---
+title: The first program
+authors:
+  - name: Ada Lovelace
+    orcid: 0000-0002-1825-0097
+    url: https://example.com/ada
+    github: ada
+    affiliations: [University of Examples]
+  - Grace Hopper
+license: CC-BY-4.0
+thumbnail: /assets/img/engine.jpg
+---
+```
+
+The build writes them into the JSON-LD of the page, for search engines and other programs. The templates of the starter show only the names of the authors, and only on posts. All these fields are optional: a field without a value counts as a missing one.
+
+### Authors
+
+`authors` holds one author or a list. Each is a name or a group of fields:
+
+- `name` is the only field that an author needs.
+- `orcid` is the Open Researcher and Contributor ID (ORCID) of the author: a number that identifies a researcher. It stands alone or as a URL. The build stops at a mistyped one.
+- `url` is the author's website, and `github` the name of the account on Github.
+- `affiliations` names the institutions: a list, or a text with semicolons between them. An institution is a name or a group with `name` and `url`.
+- `id` is a short name of your own for an author or an institution. Elsewhere in the same front matter, that `id` is enough. Institutions can also stand in a field `affiliations` of the page.
+
+Describe those who write often once, in `site` of `blyss.config.js`:
+
+```js
+authors: [
+  { id: "ada", name: "Ada Lovelace", orcid: "0000-0002-1825-0097", affiliations: ["examples"] }
+],
+affiliations: [
+  { id: "examples", name: "University of Examples", url: "https://example.com" }
+],
+license: "CC-BY-4.0",
+```
+
+A text then names them by their `id`, as in `authors: ada` or `authors: [ada, Grace Hopper]`. A text without `authors` does not get them: a post or a doc is then by the publisher of the website, and a page names no author. A name that equals `site.publisher.name` is the publisher too. If the publisher is a `Person` and an author in `site.authors` has the same name, the publisher gets the fields of that author.
+
+In the JSON-LD, an author is a `Person`:
+
+- Its `@id` is the ORCID. Otherwise it is a URL made from the `id`, such as `https://example.com/#person-ada`. An `id` that only one text describes counts for that page alone.
+- An author with a name alone gets no `@id`, as two people can share a name.
+- `github` becomes `sameAs`, and `affiliations` the `affiliation`: each an `Organization`.
+
+The build warns of fields that only Myst uses (such as `email` or `roles`) and leaves them out. An email address therefore never gets into the JSON-LD.
+
+### Licence
+
+`license` is the URL of a licence or one of these identifiers of Creative Commons:
+
+- `CC-BY-4.0`, `CC-BY-SA-4.0`, `CC-BY-NC-4.0`, `CC-BY-NC-SA-4.0`, `CC-BY-ND-4.0` and `CC-BY-NC-ND-4.0`. The versions 2.0, 2.5 and 3.0 work as well.
+- `CC0-1.0` for a text without rights reserved, and `CC-PDM-1.0` for one in the public domain.
+
+The build stops at any other text: name such a licence by its URL. `site.license` in `blyss.config.js` is the licence of the website and of every page, post and doc without one of its own. The [not-found page](#not-found-page) has neither authors nor a licence.
+
+### Image
+
+`thumbnail` is the image that stands for the text: a path or a URL that starts with `https://`. A path is relative to the Markdown file or starts with `/`, such as `/assets/img/engine.jpg`. It becomes the `image` of the JSON-LD, which search engines can show beside a result. The build stops if the file is missing.
 
 ## Drafts
 
@@ -92,7 +158,7 @@ To publish a draft, remove the field or set it to `false`. Any other value stops
 
 Posts may have tags as `tags: [Blyss, Markdown]` or as a YAML block list. As in Myst, a text such as `tags: Blyss, Markdown` is no list and stops the build.
 
-A post may name its authors in `authors`: one name (as in `authors: Ada Lovelace`) or several (as in `authors: [Ada Lovelace, Grace Hopper]` or a YAML block list). A name may contain a comma, as in `authors: "Doe, Jane"`, since only a list names several. The post shows them beside its date, as in `2026-12-19 | Ada Lovelace`. Its JSON-LD names each as a `Person`, and its RSS feeds as `dc:creator`. Without `authors`, the publisher of the website is the author; a name that equals `site.publisher.name` is the publisher too.
+A post may name its [authors](#authors) in `authors`: one name (as in `authors: Ada Lovelace`) or several (as in `authors: [Ada Lovelace, Grace Hopper]` or a YAML block list). A name may contain a comma, as in `authors: "Doe, Jane"`, since only a list names several. The post shows them beside its date, as in `2026-12-19 | Ada Lovelace`. Its JSON-LD names each as a `Person`, and its RSS feeds as `dc:creator`. Without `authors`, the publisher of the website is the author; a name that equals `site.publisher.name` is the publisher too.
 
 Blyss lists the posts by itself:
 

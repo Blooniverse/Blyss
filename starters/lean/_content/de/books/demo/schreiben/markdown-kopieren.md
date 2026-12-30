@@ -9,7 +9,7 @@ Sie möchten ein Dokument in Ihren Notizen zitieren, es für Ihre eigene Website
 
 ## So sieht es aus
 
-Der Button steht oben rechts in diesem Dokument, neben seinem Titel. Klicken Sie darauf und fügen Sie den Text in einen beliebigen Editor ein: Sie erhalten den Titel als Überschrift, die URL und darunter den Text, mit seinen Überschriften, Listen und seinem Code. Bei einem Beitrag stehen vor der URL die Verfassenden und die Daten. So verraten Ihre Notizen stets, woher ein Text stammt. Front Matter und Navigation bleiben zurück.
+Der Button steht oben rechts in diesem Dokument, neben seinem Titel. Klicken Sie darauf und fügen Sie den Text in einen beliebigen Editor ein: Sie erhalten den Titel als Überschrift, die URL und darunter den Text, mit seinen Überschriften, Listen und seinem Code. Nennt ein Text Verfassende oder Daten, stehen sie vor der URL. So verraten Ihre Notizen stets, woher ein Text stammt. Front Matter und Navigation bleiben zurück.
 
 Der Button erscheint in jedem Dokument, auf jeder Seite und in jedem Beitrag. Startseiten, Listen und 404-Seiten kommen ohne ihn aus. Das Kopieren braucht eine sichere Verbindung (HTTPS oder Ihren eigenen Rechner während der [Live-Vorschau](/de/books/demo/schreiben/live-vorschau/)) und einen Browser, der es erlaubt. Andernfalls weist der Button beim Klick darauf hin.
 
@@ -20,7 +20,7 @@ Der Text stammt aus einer Datei mit eigener URL, für KI-Agenten und andere Prog
 | | Der Button | `index.md` |
 | --- | --- | --- |
 | Für | Lesende, die den Text einfügen | Programme, die ihn abrufen |
-| Beginnt mit | dem Titel als Überschrift und der URL, bei Beiträgen mit Verfassenden und Daten | dem Front Matter (Titel, Beschreibung, URL, Sprache, Daten, Verfassende und Schlagwörter), dann demselben wie beim Button |
+| Beginnt mit | dem Titel als Überschrift und der URL, mit Verfassenden und Daten, falls der Text sie nennt | dem Front Matter (Titel, Beschreibung, URL, Sprache, Daten, Verfassende und Schlagwörter), dann demselben wie beim Button |
 | Vorhanden bei | Dokumenten, Seiten und Beiträgen | diesen und den Startseiten, dort mit dem Hero |
 | Braucht | einen Klick, Javascript und eine sichere Verbindung | nur die URL |
 
@@ -36,7 +36,7 @@ Hier gibt es nichts zu schreiben: Die Vorlagen des Starters enthalten den Button
 Sie möchten ein Dokument in Ihren Notizen zitieren, es für Ihre eigene Website anpassen oder einem KI-Assistenten Fragen dazu stellen?
 ````
 
-Bei einem Beitrag enthält die Zeile unter dem Titel mehr:
+Nennt ein Text Verfassende und Daten, enthält die Zeile unter dem Titel mehr:
 
 ````markdown
 Ada Example · 2026-11-10 (aktualisiert am 2026-11-12) · <https://example.com/de/posts/mein-beitrag/>

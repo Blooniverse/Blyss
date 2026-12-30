@@ -24,7 +24,7 @@ Die Inhaltsvorlagen kennen diese Platzhalter:
 - `{{title}}` und `{{description}}`: Titel und Beschreibung der Seite.
 - `{{subtitle}}`: ihr `subtitle` oder, ohne ihn, ihre Beschreibung; `home.html` zeigt ihn unter dem Titel.
 - `{{dateBlock}}`: ihr `date` (falls vorhanden) und danach ihr `dateModified`, sofern es abweicht, wie in `2026-11-10 (aktualisiert am 2026-11-12)`. Ohne `date` steht das Änderungsdatum allein, wie in `Aktualisiert am 2026-11-12`; das Label `updated` benennt es.
-- `{{author}}`: die Namen in `authors` eines Beitrags (falls vorhanden) als `<p class="author">`; das Stylesheet des Starters setzt sie neben das Datum.
+- `{{author}}`: die Namen in `authors` einer Seite, eines Beitrags oder eines Dokuments (falls vorhanden) als `<p class="author">`; der Starter zeigt sie bei Beiträgen, neben dem Datum.
 - `{{tags}}`: die Schlagwörter eines Beitrags.
 - `{{content}}`: ihr Text; in `list.html` die Liste, die Blyss erzeugt.
 - `{{basePath}}`: der Pfad einer Website [unterhalb eines Pfads](/de/books/blyss/bereitstellung/#unterhalb-eines-pfads), sonst leer.

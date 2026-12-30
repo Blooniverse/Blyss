@@ -17,6 +17,10 @@ Blyss follows Myst wherever it can. This doc names the places where it does not,
 | The list of sources | follows the footnotes | stands before the footnotes | this is the order of the style that the list follows, that of the American Psychological Association (APA) |
 | A Digital Object Identifier (DOI) that no `.bib` file holds | is looked up at doi.org | stops the build | the build fetches nothing from other servers |
 | An unknown option of a directive | warns | stops the build, unless Myst knows the option | it is most likely misspelt |
+| The authors of the project | are the authors of each page without its own | belong only to the texts that name them | the publisher of a website answers for its other texts |
+| An author with an unknown `id` alone | the `id` becomes the name | stops the build | it is most likely misspelt |
+| A mistyped Open Researcher and Contributor ID (ORCID) | passes if its form is right | stops the build | it could name another person |
+| An unknown licence | warns | stops the build | the structured data need a URL |
 | Dollar signs in prices | `$5 and $10` becomes a formula | it stays a text | prices are more common on websites than such formulae |
 | Data of a widget | JSON or JSON5 | JSON | JSON5 would need a further package |
 | A widget of another website | is copied by the build | is loaded by the browser of the visitor | the build fetches nothing from other servers |

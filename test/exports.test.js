@@ -57,13 +57,15 @@ describe("the files for programs that read no HTML", () => {
     for (const path of ["en/posts", "en/tags"]) assert.ok(!(await readdir(join(site, "public", path))).includes("index.md"), path);
   });
 
-  test("tells the authors and the dates of a post as its page does, and only the URL of a page or a doc", async () => {
+  test("tells the authors and the dates of a post as its page does, those of a page and a doc, and only the URL without them", async () => {
     const posts = {
       "en/posts/byline-list": ["authors: 3. Klasse", "3\\. Klasse · "],
       "en/posts/byline-change": ['authors: "*Ada*"\ndateModified: 2031-01-03', "\\*Ada\\* · Updated 2031-01-03 · "],
       "de/posts/byline-german": ["authors: [Ada, Grace]\ndate: 2031-01-02\ndateModified: 2031-01-03", "Ada und Grace · 2031-01-02 (aktualisiert am 2031-01-03) · "],
       "en/posts/byline-none": ["date: 2031-01-02\ndateModified: 2031-01-02", "2031-01-02 · "],
-      "en/pages/byline-page": ["date: 2031-01-02", ""]
+      "en/pages/byline-page": ["author: Ada\ndate: 2031-01-02", "Ada · 2031-01-02 · "],
+      "en/books/exports/byline-doc": ["authors:\n  - name: Ada\n    github: ada\n  - Grace", "Ada and Grace · "],
+      "en/pages/byline-empty": ["authors:\ndate:", ""]
     };
     const fileOf = path => join(site, "_content", `${path}.md`);
     try {

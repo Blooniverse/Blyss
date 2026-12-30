@@ -60,7 +60,8 @@ Blyss takes no notice of `myst.yml`, the link or `_build/`: `npx blyss build` wo
 
    | In Myst | In Blyss |
    | --- | --- |
-   | authors with fields, such as `name` and `orcid` | a name, or a list of names |
+   | the authors, affiliations and licence of `myst.yml` | [`site`](/en/books/blyss/authoring/pages-and-posts/#authors-licence-and-image) in `blyss.config.js`; each text names its authors |
+   | `license: MIT` and other identifiers than those of Creative Commons | the URL of the licence |
    | `abstract: \|` and other texts of several lines in the front matter | a text on one line, or leave the field out |
    | a line `% remark` | `<!-- remark -->` |
    | a line `+++` | leave it out |
@@ -82,7 +83,7 @@ Blyss takes no notice of `myst.yml`, the link or `_build/`: `npx blyss build` wo
 
    - A directive or a role that Blyss does not know yet stays in the text as it is written. [Myst specs](/en/books/myst/specs/) shows which ones these are and what you can use instead.
    - A link with a text to a label that the page lacks leads nowhere.
-   - `authors` and `tags` have an effect on posts only, not on pages and docs.
+   - `tags` have an effect on posts only, not on pages and docs.
 
 ## Write for both
 

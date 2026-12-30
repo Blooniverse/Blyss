@@ -119,13 +119,18 @@ export function parseFrontMatter(source) {
   return { metadata: mapTexts(written, unquote), written, markdown: normalized.slice(end.index + end[0].length) };
 }
 
-// A field that holds a list, which may stand in square brackets, as in [Ada Lovelace, "Doe, Jane"]: its items, or the
-// value of the field if it is something else. Commas outside quotes separate the items, and an item in quotes is read
-// as a value is. Quotes around the brackets make a text of them, as in YAML, so the field is read as it is written.
-export function listOrValue({ metadata, written }, field) {
-  const [, list] = (typeof written[field] === "string" && /^\[(.*)\]$/.exec(written[field])) || [];
-  if (list === undefined) return metadata[field];
+// The items of a list in square brackets, as in [Ada Lovelace, "Doe, Jane"], or undefined for another text. Commas outside
+// quotes separate the items, and an item in quotes is read as a value is.
+export function itemsIn(text) {
+  const [, list] = /^\[(.*)\]$/.exec(text) ?? [];
+  if (list === undefined) return undefined;
   return [...list.matchAll(/\s*("(?:[^"\\]|\\.)*"|'(?:[^']|'')*'|[^,]*?)\s*(?:,|$)/g)].map(match => unquote(match[1]));
+}
+
+// A field that holds a list, which may stand in square brackets: its items, or the value of the field if it is something
+// else. Quotes around the brackets make a text of them, as in YAML, so the field is read as it is written.
+export function listOrValue({ metadata, written }, field) {
+  return (typeof written[field] === "string" ? itemsIn(written[field]) : undefined) ?? metadata[field];
 }
 
 // The front matter of a text of file, for the build. what names that front matter in the message of an error, and

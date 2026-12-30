@@ -1,4 +1,5 @@
 import { dirname, join } from "node:path";
+import { authorNamesOf } from "./byline.js";
 import { escapeHtml } from "./html.js";
 import { refuse } from "./settings.js";
 import { escapeXml } from "./sitemap.js";
@@ -40,7 +41,7 @@ function renderItem(record) {
   ];
   if (description) lines.push(`      ${describe(description)}`);
   // The author of RSS is an email address; dc:creator names a person, as WordPress has it.
-  for (const name of record.authors ?? []) lines.push(`      <dc:creator>${escapeXml(name)}</dc:creator>`);
+  for (const name of authorNamesOf(record)) lines.push(`      <dc:creator>${escapeXml(name)}</dc:creator>`);
   if (dateOf(record)) lines.push(`      <pubDate>${escapeXml(rssDate(dateOf(record)))}</pubDate>`);
   for (const tag of record.tags ?? []) lines.push(`      <category>${escapeXml(tag.name)}</category>`);
   return `    <item>\n${lines.join("\n")}\n    </item>`;

@@ -84,7 +84,7 @@
 - **Markdown for AI agents**: the build writes `index.md` beside the
   `index.html` of each page, post and doc: its Markdown, with its title,
   URL, language, dates and authors as front matter. Below the title stands
-  the full URL; in a post, the authors and the dates come before it. The
+  the full URL, after the authors and the dates if the text names them. The
   button "Copy Markdown" copies this line too. The file of a home page
   holds its hero too, with `heroAfter.md`. `/llms.txt` lists them
   all; a `static/llms.txt` of your own takes its place. To link each page
@@ -102,6 +102,19 @@
   `workTranslation`, by their `@id`, which connects the graphs of the
   languages. They come from `translationKey`, so websites have nothing to
   do.
+- **Authors, licence and image in the JSON-LD**: an author can have the
+  fields of Myst `id`, `name`, `orcid`, `url`, `github` and `affiliations`,
+  and pages and docs can name `authors` as posts do. `license` takes a URL or
+  an identifier of Creative Commons, and `thumbnail` an image. They become
+  `author`, `license` and `image` in the JSON-LD. `site.authors`,
+  `site.affiliations` and `site.license` in `blyss.config.js` describe
+  authors once and set the licence of the website. The templates show
+  nothing new. A field without a value counts as a missing one.
+  Blyss ignored these fields before: the build now stops at an
+  unknown licence and at an image that is missing, so correct or remove
+  them.
+- **Dates of pages in the JSON-LD**: the `date` and `dateModified` of a page
+  are now in its JSON-LD, as those of posts and docs were already.
 - **Copy Markdown on pages and posts**: the button now stands at the top
   right, beside the title, and also on pages and posts. It copies the
   `index.md` of the page without its front matter. HTML comments on lines

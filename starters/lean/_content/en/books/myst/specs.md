@@ -112,10 +112,10 @@ Myst lists its fields under [Front matter](https://mystmd.org/guide/frontmatter)
 | `title`, `subtitle`, `description` | Works | the names and the summary of a text | |
 | `date` | Works | the date of a text | only as `2026-12-26`, also with a time |
 | `tags` | Works | keywords for readers | on posts |
-| `authors`, `author` | Partly | the authors | their names, on posts; an author with fields on lines of their own, such as `orcid`, stops the build until issue 209 is done |
-| `affiliations` | Planned | the institutions of the authors | issue 209 |
-| `license` | Planned | the licence of a text | issue 209 |
-| `thumbnail` | Planned | an image that stands for the page | issue 209, for the structured data |
+| `authors`, `author` | Partly | the authors | names, or groups with `id`, `name`, `orcid`, `url`, `github` and `affiliations`; other fields of Myst cause a warning |
+| `affiliations` | Partly | the institutions of the authors | names, or groups with `id`, `name` and `url` |
+| `license` | Partly | the licence of a text | a URL or an identifier of Creative Commons, for the structured data |
+| `thumbnail` | Partly | an image that stands for the page | for the structured data; without the field, Blyss takes no image from the text |
 | `short_title`, `label`, `banner` | Considered | a short name, a label and a wide image of the page | |
 | `keywords`, `copyright`, `doi` | Considered | what search engines and libraries ask for | |
 | `abbreviations`, `parts`, `abstract` | Considered | abbreviations and parts such as an abstract | |

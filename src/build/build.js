@@ -1,5 +1,5 @@
 import { cp, lstat, mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
-import { basename, extname, join, relative, sep } from "node:path";
+import { basename, dirname, extname, join, relative, resolve, sep } from "node:path";
 import { loadConfig } from "../config.js";
 import { BlyssError, BlyssErrors } from "../errors.js";
 import { dateAdvice, isDate } from "./dates.js";
@@ -20,6 +20,7 @@ import { citeWith, readWith } from "./markdown.js";
 import { deletedOutputOf, isSystemFile, resolvePaths } from "./paths.js";
 import { kindOf, renderRecord, withRecentPosts } from "./render.js";
 import { assertSite, basePathOf, booksOf, isBookName, layoutOf, orderBooks, refuse } from "./settings.js";
+import { isEmpty, licenceRequirement, licenceUrl, peopleOf, readPeople } from "./people.js";
 import { arrangeRegions } from "./regions.js";
 import { renderSitemap } from "./sitemap.js";
 import { arrangeBooks } from "./book.js";
@@ -63,7 +64,7 @@ function assertTexts(file, metadata, fields) {
 // The fields of the front matter of a page, a post or a doc, as MyST names them where it has them. author is MyST's
 // other name of authors; dateModified, translationKey, draft, order, slug and type are Blyss's own.
 export const pageFields = ["title", "subtitle", "description", "date", "dateModified", "authors", "author", "tags", "translationKey", "draft",
-  "order", "slug", "type"];
+  "order", "slug", "type", "affiliations", "license", "thumbnail"];
 
 // A field that Blyss does not know changes nothing, such as a misspelt one or one that only MyST uses. As in MyST, the
 // build goes on and warns of it.
@@ -72,23 +73,39 @@ function unknownFieldsOf(file, metadata) {
     message: `Its field "${field}" is none that Blyss knows, so it changes nothing: the fields are ${pageFields.join(", ")}.` }));
 }
 
-// The authors of a post: authors, or author, names one, as in "authors: Ada Lovelace", or a list names several, as in
-// "authors: [Ada Lovelace, Grace Hopper]" or items that start with "- ". A name may hold a comma, as in "Doe, Jane",
-// so a text is a single name. Without authors, the publisher of the website wrote the post (see json-ld.js).
-function parseAuthors(file, author, authors) {
+// The authors of a page, a post or a doc: authors, or author, names one, as in "authors: Ada Lovelace", or a list names
+// several, as in "authors: [Ada Lovelace, Grace Hopper]" or items that start with "- ", each a name, an id or a group of
+// fields (see people.js). A name may hold a comma, as in "Doe, Jane", so a text is a single name. Without authors, the
+// publisher of the website wrote a post or a doc (see json-ld.js).
+function parseAuthors(file, frontMatter, site, warn) {
+  const [author, authors] = ["author", "authors"].map(field => listOrValue(frontMatter, field)).map(value => (isEmpty(value) ? undefined : value));
   if (author !== undefined && authors !== undefined) {
     throw new BlyssError(`Cannot build ${file}: it names its authors twice, in authors and in author.\nName them all in authors, and remove author.`);
   }
   const value = authors ?? author;
-  if (value === undefined || value === "") return [];
-  const names = [value].flat();
-  if (!names.every(name => typeof name === "string")) {
-    throw new BlyssError(`Cannot build ${file}: each of its authors is a name, but one of them is a field or a list.\n` +
-      'Put a name with a colon in quotes, as in - "Ada: the first programmer".');
+  const fail = problem => new BlyssError(`Cannot build ${file}: ${problem}`);
+  const people = readPeople({ authors: value, affiliations: listOrValue(frontMatter, "affiliations") }, { fail, warn, site }).authors;
+  if (value !== undefined && !people.length) {
+    throw fail('its authors name nobody.\nWrite a name, as in "authors: Ada Lovelace", or remove the field.');
   }
-  const people = [...new Set(names.map(name => name.trim()).filter(Boolean))];
-  if (!people.length) throw new BlyssError(`Cannot build ${file}: its authors name nobody.\nWrite a name, as in "authors: Ada Lovelace", or remove the field.`);
   return people;
+}
+
+// The URL of the licence of a text, or that of the website.
+function parseLicence(file, { license }, site) {
+  if (isEmpty(license)) return site.license;
+  const url = licenceUrl(license);
+  if (url) return url;
+  throw new BlyssError(`Cannot build ${file}: its license ${JSON.stringify(license)} must be ${licenceRequirement}.`);
+}
+
+// The settings of site that the texts share: the authors and affiliations that they name by an id, and the licence of
+// those without one of their own.
+function sharedOf({ site }, warn) {
+  const fail = problem => new BlyssError(`Cannot use site.authors and site.affiliations: ${problem}`);
+  const { license } = site;
+  if (!isEmpty(license) && !licenceUrl(license)) throw refuse("site.license", license, licenceRequirement);
+  return { people: peopleOf(site, { fail, warn }), license: licenceUrl(license) };
 }
 
 function assertDates(file, metadata) {
@@ -229,10 +246,12 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
     assertTexts(file, metadata, ["title", "subtitle", "description", "slug", "translationKey"]);
     assertDates(file, metadata);
     const tags = type === 'post' ? parseTags(listOrValue(frontMatter, "tags"), languageKey, file) : [];
-    const authors = type === 'post' ? parseAuthors(file, listOrValue(frontMatter, "author"), listOrValue(frontMatter, "authors")) : [];
+    const notices = new Set();
+    const authors = parseAuthors(file, frontMatter, config.site.people, message => notices.add(message));
+    const license = parseLicence(file, metadata, config.site);
     // pages/404.md becomes /<language>/404.html, the file name static hosts expect for "not found" pages.
     if (type === 'page' && !nested.length && filename === '404') {
-      return { sourceFile, languageKey, languageConfig, type, metadata, markdown, tags, draft, notFound: true, ...locate([languageKey], '404.html') };
+      return { sourceFile, languageKey, languageConfig, type, metadata, markdown, tags, notices: [...notices], draft, notFound: true, ...locate([languageKey], '404.html') };
     }
     const slug = metadata.slug || filename;
     // Each of these names is one part of the URL and one directory of the output: with a "/" or as "..", it would
@@ -250,7 +269,7 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
     if (type !== 'post' && filename === 'index') urlParts.pop();
     if (type === 'page' && !nested.length && filename === 'index') urlParts.pop();
     return { sourceFile, languageKey, languageConfig, type, ...(book ? { book } : {}),
-      metadata, markdown, tags, authors, draft, ...locate(urlParts) };
+      metadata, markdown, tags, authors, license, notices: [...notices], draft, ...locate(urlParts) };
   });
 }
 
@@ -330,8 +349,11 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   const loaded = await loadConfig(projectDir, configPath);
   assertSite(loaded);
   const reader = await readerOf(loaded);
-  // The whole build uses the checked languages, which have every label and a default language, and the books in order.
-  const config = { ...loaded, site: { ...loaded.site, ...languagesOf(loaded) }, books: booksOf(loaded) };
+  // The whole build uses the checked languages, which have every label and a default language, the authors by their ids,
+  // the URL of the licence, and the books in order.
+  const configNotices = new Set();
+  const shared = sharedOf(loaded, message => configNotices.add(message));
+  const config = { ...loaded, site: { ...loaded.site, ...languagesOf(loaded), ...shared }, books: booksOf(loaded) };
   readWith(reader, config.site.languages);
   const paths = resolvePaths(projectDir, config);
   const { componentsDirectory, contentDirectory, publicDirectory, staticDirectory, templatesDirectory } = paths;
@@ -381,6 +403,14 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   const leftOut = discovered.filter(record => record.type === 'draft').map(record => relative(projectDir, record.sourceFile));
   const fragmentRecords = discovered.filter(record => record.type === 'fragment');
   const files = await namedFiles(projectDir, paths, onFile);
+  // The image that stands for a text, by its URL on the website or elsewhere.
+  await eachChecked(content, record => relative(projectDir, record.sourceFile), async record => {
+    const { thumbnail } = record.metadata;
+    if (isEmpty(thumbnail)) return;
+    const { url, requirement } = await files.find(thumbnail, dirname(record.sourceFile));
+    if (!url) throw new BlyssError(`Cannot build ${relative(projectDir, record.sourceFile)}: its thumbnail ${JSON.stringify(thumbnail)} must be ${requirement}.`);
+    record.image = url;
+  });
   const components = await loadComponents(projectDir, config, componentsDirectory, discovered.filter(record => record.type === 'component'), files);
   const fragments = await readFragments(projectDir, fragmentRecords, config.site.languages, components);
   // The file of a template in messages, such as templates/document.html.
@@ -459,7 +489,10 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   for (const file of generated.filter(file => file.setting === "exports.graph")) {
     file.text = renderGraph(records.filter(record => record.languageKey === file.languageKey && !record.notFound).map(record => jsonLdOf.get(record)));
   }
-  const ignored = [...content.flatMap(record => unknownFieldsOf(fileOf(record), record.metadata)), ...takeIgnoredOptions(), ...files.warnings,
+  const configFile = relative(projectDir, resolve(projectDir, configPath));
+  const ignored = [...[...configNotices].map(message => ({ file: configFile, message })),
+    ...content.flatMap(record => [...unknownFieldsOf(fileOf(record), record.metadata), ...record.notices.map(message => ({ file: fileOf(record), message }))]),
+    ...takeIgnoredOptions(), ...files.warnings,
     ...bibliography.warnings];
   return { config, content, records, pages, leftOut, ignored, components, files, translationIndex, publicDirectory,
     staticDirectory, hosted, feeds, generated };

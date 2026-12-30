@@ -24,7 +24,7 @@ Content templates can use these placeholders:
 - `{{title}}` and `{{description}}`: the title and the description of the page.
 - `{{subtitle}}`: its `subtitle`, or its description if it has none; `home.html` shows it below the title.
 - `{{dateBlock}}`: its `date` (if it has one) and after it its `dateModified` unless they are the same, as in `2026-11-10 (updated 2026-11-12)`. Without a `date`, the modification date stands alone (as in `Updated 2026-11-12`). The label `updated` names it.
-- `{{author}}`: the authors of a post that names them in `authors`, as `<p class="author">`; the starter's stylesheet puts them beside the date.
+- `{{author}}`: the authors of a text that names them in `authors`, as `<p class="author">`; the starter shows them on posts, beside the date.
 - `{{tags}}`: the tags of a post.
 - `{{content}}`: its text; in `list.html`, the list that Blyss generates.
 - `{{basePath}}`: the path of a website [below a path](/en/books/blyss/deployment/#below-a-path), and empty otherwise.

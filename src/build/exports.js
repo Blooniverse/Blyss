@@ -1,7 +1,8 @@
 import { dirname, join } from "node:path";
-import { authorsOf, datesOf } from "./byline.js";
+import { authorNamesOf, authorsOf, datesOf } from "./byline.js";
 import { newestFirst } from "./feeds.js";
 import { escapeHtml } from "./html.js";
+import { uniteNodes } from "./json-ld.js";
 import { outlineOf } from "./markdown.js";
 import { refuse } from "./settings.js";
 
@@ -80,11 +81,10 @@ export function heroMarkdown(hero, fragments, names) {
   return [...parts.values()].filter(Boolean).join("\n\n");
 }
 
-// The paragraph below the title: the full URL of the page, and before it the authors and the dates of a post, as the page
-// shows them. A copied text thus tells where it is from. A name can start as a list does, such as "3. Klasse".
+// The paragraph below the title: the full URL of the page, and before it the authors and the dates that the text names,
+// as a post shows them. A copied text thus tells where it is from. A name can start as a list does, such as "3. Klasse".
 function bylineOf(record) {
-  const isPost = record.type === "post";
-  const parts = [...(isPost ? [escapeMarkdown(authorsOf(record)), datesOf(record, { text: escapeMarkdown })] : []), `<${record.canonicalUrl}>`];
+  const parts = [escapeMarkdown(authorsOf(record)), datesOf(record, { text: escapeMarkdown }), `<${record.canonicalUrl}>`];
   return parts.filter(Boolean).join(" · ").replace(/^(\d*)([-+.)])(?=\s)/, "$1\\$2");
 }
 
@@ -95,7 +95,7 @@ function bylineOf(record) {
 function renderMarkdown(record, site, hero, names) {
   const { title, description, date, dateModified } = record.metadata;
   const fields = { title: title || site.name, description, url: record.canonicalUrl, language: record.languageConfig.locale, date, dateModified,
-    authors: record.authors, tags: record.tags?.map(tag => tag.name) };
+    authors: record.authors && authorNamesOf(record), tags: record.tags?.map(tag => tag.name) };
   const lines = Object.entries(fields).filter(([, value]) => value?.length).map(([field, value]) =>
     (Array.isArray(value) ? `${field}:\n${value.map(item => `  - ${quoted(item)}`).join("\n")}` : `${field}: ${quoted(value)}`));
   const parts = [`---\n${lines.join("\n")}\n---`, title ? `# ${escapeMarkdown(title)}` : "", bylineOf(record),
@@ -167,7 +167,7 @@ export function locateGraphs(config, records, locate) {
 // itself tells all of it, so the fields of all are united.
 export function renderGraph(graphs) {
   const nodes = new Map();
-  for (const node of graphs.flatMap(graph => graph["@graph"])) nodes.set(node["@id"], { ...nodes.get(node["@id"]), ...node });
+  for (const node of graphs.flatMap(graph => graph["@graph"])) nodes.set(node["@id"], uniteNodes(nodes.get(node["@id"]), node));
   const lines = [...nodes.values()].map(node => `    ${JSON.stringify(node)}`);
   return `{\n  "@context": ${JSON.stringify(graphs[0]["@context"])},\n  "@graph": [\n${lines.join(",\n")}\n  ]\n}\n`;
 }

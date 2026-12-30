@@ -60,7 +60,8 @@ Blyss beachtet weder `myst.yml` noch den Link oder `_build/`: `npx blyss build` 
 
    | In Myst | In Blyss |
    | --- | --- |
-   | Verfassende mit Feldern wie `name` und `orcid` | ein Name oder eine Liste von Namen |
+   | die Verfassenden, Institutionen und Lizenz in `myst.yml` | [`site`](/de/books/blyss/verfassen/seiten-und-beitraege/#verfassende-lizenz-und-bild) in `blyss.config.js`; jeder Text nennt seine Verfassenden |
+   | `license: MIT` und andere Kennungen als die von Creative Commons | die URL der Lizenz |
    | `abstract: \|` und andere Texte aus mehreren Zeilen im Front Matter | ein Text in einer Zeile, oder lassen Sie das Feld weg |
    | eine Zeile `% Bemerkung` | `<!-- Bemerkung -->` |
    | eine Zeile `+++` | lassen Sie sie weg |
@@ -82,7 +83,7 @@ Blyss beachtet weder `myst.yml` noch den Link oder `_build/`: `npx blyss build` 
 
    - Eine Direktive oder eine Rolle, die Blyss noch nicht kennt, bleibt im Text, wie sie geschrieben ist. Welche das sind und was Sie stattdessen verwenden können, zeigt [Myst in Tabellen](/de/books/myst/tabellen/).
    - Ein Link mit Text auf ein Label, das der Seite fehlt, führt ins Leere.
-   - `authors` und `tags` wirken nur bei Beiträgen, nicht bei Seiten und Dokumenten.
+   - `tags` wirken nur bei Beiträgen, nicht bei Seiten und Dokumenten.
 
 ## Für beide schreiben
 

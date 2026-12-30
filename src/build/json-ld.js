@@ -14,6 +14,50 @@ function contributorsOf(contributions, publisherId) {
   return [...contributors.values()];
 }
 
+const oneOrMany = values => (values.length > 1 ? values : values[0]);
+const distinct = values => [...new Map(values.map(value => [JSON.stringify(value), value])).values()];
+
+// Unites two descriptions of the same node. Each can name other accounts and affiliations of a person, so those of both
+// count; of any other field, the later one does.
+export function uniteNodes(earlier = {}, later) {
+  const united = { ...earlier, ...later };
+  for (const field of ["sameAs", "affiliation"]) {
+    if (earlier[field] && later[field]) united[field] = oneOrMany(distinct([earlier[field], later[field]].flat()));
+  }
+  return united;
+}
+
+// Describes people and their affiliations (see people.js) as nodes of a graph. What an ORCID or an id identifies gets a
+// node of its own in nodes, which the graph names by its @id: an id of blyss.config.js counts for the whole website, one
+// of a text only for its page. Two people can share a name, so a name alone gives none. It is the publisher if it is
+// the publisher's name.
+function describePeople({ publisher, people }, { publisherId, siteUrl, canonicalUrl }) {
+  const nodes = new Map();
+  const isPerson = publisher.type === "Person";
+  // A publisher who is a person can be an author of blyss.config.js as well, by the same name.
+  const publishing = isPerson ? [...people?.authors.values() ?? []].find(({ name }) => name === publisher.name) : undefined;
+  // A field without a value would take that of another page away once their graphs are united (see renderGraph).
+  const add = fields => {
+    const node = Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== undefined));
+    if (!node["@id"]) return node;
+    nodes.set(node["@id"], uniteNodes(nodes.get(node["@id"]), node));
+    return { "@id": node["@id"] };
+  };
+  const idOf = (kind, { id, ofSite }) => id && `${ofSite ? siteUrl : canonicalUrl}#${kind}-${encodeURIComponent(id)}`;
+  const isPublisher = entry => entry === publishing || (entry.name === publisher.name && Object.keys(entry).length === 1);
+  const affiliationOf = ({ affiliations = [] }) => oneOrMany(affiliations.map(place => (!isPerson && isPublisher(place) ? { "@id": publisherId }
+    : add({ "@type": "Organization", "@id": idOf("organization", place), name: place.name, url: place.url }))));
+  const personOf = person => (isPublisher(person) ? { "@id": publisherId } : add({
+    "@type": "Person", "@id": person.orcid ?? idOf("person", person), name: person.name, url: person.url,
+    sameAs: person.github, affiliation: affiliationOf(person)
+  }));
+  const ofPublisher = publishing && {
+    sameAs: oneOrMany([publishing.orcid, publishing.url === publisher.url ? undefined : publishing.url, publishing.github].filter(Boolean)),
+    affiliation: affiliationOf(publishing)
+  };
+  return { nodes, personOf, ofPublisher };
+}
+
 const typeOf = record => record.metadata.type || { post: "BlogPosting", book: "TechArticle", list: "CollectionPage" }[record.type] || "WebPage";
 
 // trail names the pages from the top of a page's part of the website to the page itself: for a doc, the start pages
@@ -35,12 +79,14 @@ export function createJsonLd({ site, record, contributions = [], trail = [], tra
   // What the page at a depth below the start page of the book is part of; the start page itself is part of the website.
   const partOf = depth => ({ "@id": depth ? `${urlOf(above[depth - 1])}#webpage` : websiteId });
 
+  const { nodes, personOf, ofPublisher } = describePeople(site, { publisherId, siteUrl, canonicalUrl });
   const graph = [
     {
       "@type": site.publisher.type,
       "@id": publisherId,
       name: site.publisher.name,
-      url: site.publisher.url
+      url: site.publisher.url,
+      ...ofPublisher
     },
     {
       "@type": "WebSite",
@@ -48,7 +94,8 @@ export function createJsonLd({ site, record, contributions = [], trail = [], tra
       url: siteUrl,
       name: site.name,
       inLanguage: Object.values(site.languages).map(({ locale }) => locale),
-      publisher: { "@id": publisherId }
+      publisher: { "@id": publisherId },
+      license: site.license
     },
     {
       "@type": typeOf(record),
@@ -92,19 +139,23 @@ export function createJsonLd({ site, record, contributions = [], trail = [], tra
       }))
     });
   }
-  // Posts and docs are articles: they have a headline, an author and dates, and they are the main entity of their
-  // page. The author is the publisher of the website, unless a post names its own authors: each is a person, or the
-  // publisher if it bears the publisher's name.
+  // Posts and docs are articles: they have a headline and an author, and they are the main entity of their
+  // page. The author is the publisher of the website, unless the text names its own authors. A page that is no article
+  // has an author only if it names one.
+  const authors = distinct((record.authors ?? []).map(personOf));
+  if (authors.length) page.author = oneOrMany(authors);
   if (record.type === "post" || record.type === "book") {
     page.headline = page.name;
-    const authors = (record.authors ?? []).map(name => name === site.publisher.name ? { "@id": publisherId } : { "@type": "Person", name });
-    page.author = authors.length > 1 ? authors : authors[0] ?? { "@id": publisherId };
-    if (record.metadata.date) page.datePublished = record.metadata.date;
-    if (record.metadata.dateModified) page.dateModified = record.metadata.dateModified;
+    page.author ??= { "@id": publisherId };
     if (record.tags?.length) page.keywords = record.tags.map(tag => tag.name);
     page.mainEntityOfPage = { "@id": pageId };
   }
+  if (record.metadata.date) page.datePublished = record.metadata.date;
+  if (record.metadata.dateModified) page.dateModified = record.metadata.dateModified;
+  if (record.license) page.license = record.license;
+  if (record.image) page.image = absoluteUrl(site.baseUrl, record.image);
   if (contributions.length) page.contributor = contributorsOf(contributions, publisherId);
+  graph.push(...nodes.values());
 
   return { "@context": "https://schema.org", "@graph": graph };
 }

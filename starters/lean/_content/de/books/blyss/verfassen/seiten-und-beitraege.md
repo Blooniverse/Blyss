@@ -32,13 +32,13 @@ Für das Front Matter gilt:
 - `translationKey` verknüpft eine Seite mit ihren [Übersetzungen](/de/books/blyss/verfassen/uebersetzungen/) in den anderen Sprachen.
 - Ein Feld, das Blyss nicht kennt, ändert nichts. Das gilt etwa für ein falsch geschriebenes `titel` oder ein Feld, das nur Myst nutzt. Der Build und `blyss check` warnen vor solchen Feldern.
 
-Die Felder heißen wie in [Myst](https://mystmd.org/guide/frontmatter): `title`, `subtitle`, `description`, `date`, `authors` (auch `author` geschrieben) und `tags`. Blyss weicht von Myst ab, wo eine Website mehr braucht oder die Engine kleiner bleibt:
+Die Felder heißen wie in [Myst](https://mystmd.org/guide/frontmatter): `title`, `subtitle`, `description`, `date`, `authors` (auch `author` geschrieben), `affiliations`, `license`, `thumbnail` und `tags`. Blyss weicht von Myst ab, wo eine Website mehr braucht oder die Engine kleiner bleibt:
 
 - `translationKey`, `dateModified` und `draft` sind eigene Felder von Blyss: Myst verknüpft keine Übersetzungen, datiert keine Änderungen und kennt keine Entwürfe.
 - `slug` und `order` stehen auf der Seite. Myst nimmt dagegen die URL aus dem Namen der Datei und die Reihenfolge aus dem `toc` seiner `myst.yml`.
 - `type` ist ebenfalls ein eigenes Feld: Es gibt einer Seite in ihrem JSON-LD einen anderen Typ von Schema.org, etwa `type: AboutPage`.
 - Ein `date` darf eine Uhrzeit haben, die Myst weglässt.
-- Eine Autorin oder ein Autor ist ein Name, keine Gruppe von Feldern wie `orcid` und `affiliations`.
+- Die Verfassenden in `blyss.config.js` gehören nur zu den Texten, die sie nennen. In Myst haben die aus `myst.yml` jede Seite ohne eigene Angabe verfasst.
 
 Blyss veröffentlicht Inhalte nach ihrem Verzeichnis:
 
@@ -66,6 +66,72 @@ Der Starter hält seine eigenen Bilder in `static/assets/img/blyss/` und seine A
 Einen Ordner gibt es erst, wenn er eine Datei enthält. `gallery/` enthält die Platzhalterbilder der Galerie.
 
 Wie Sie Ihre eigenen Dateien ordnen, bleibt Ihnen überlassen: Blyss veröffentlicht jeden Ordner aus `static/` unverändert. Wir empfehlen dieselben Ordner neben `blyss/`, etwa `static/assets/img/posts/2026/hafen.jpg`. So bleiben Ihre Dateien von denen des Starters getrennt. Eine Datei in `blyss/` können Sie löschen, sobald kein Text, keine Vorlage, keine Komponente und keine Einstellung sie nennt.
+
+## Verfassende, Lizenz und Bild
+
+Jeder Text der Website kann seine Verfassenden und seine Lizenz nennen – und ein Bild, das für ihn steht. Die Felder heißen wie in Myst:
+
+```markdown
+---
+title: Das erste Programm
+authors:
+  - name: Ada Lovelace
+    orcid: 0000-0002-1825-0097
+    url: https://example.com/ada
+    github: ada
+    affiliations: [University of Examples]
+  - Grace Hopper
+license: CC-BY-4.0
+thumbnail: /assets/img/engine.jpg
+---
+```
+
+Der Build schreibt sie in das JSON-LD der Seite, für Suchmaschinen und andere Programme. Die Vorlagen des Starters zeigen nur die Namen der Verfassenden, und nur bei Beiträgen. Alle diese Felder sind optional: Ein Feld ohne Wert zählt als fehlend.
+
+### Verfassende
+
+`authors` enthält eine Person oder eine Liste. Jede ist ein Name oder eine Gruppe von Feldern:
+
+- `name` ist das einzige Feld, das nötig ist.
+- `orcid` ist die Open Researcher and Contributor ID (ORCID) der Person: eine Nummer, die Forschende eindeutig bezeichnet. Sie steht allein oder als URL. Bei einem Tippfehler darin stoppt der Build.
+- `url` ist die Website der Person und `github` der Name ihres Kontos auf Github.
+- `affiliations` nennt die Institutionen: eine Liste oder ein Text mit Semikolons dazwischen. Eine Institution ist ein Name oder eine Gruppe mit `name` und `url`.
+- `id` ist ein eigener kurzer Name für eine Person oder eine Institution. An anderer Stelle desselben Front Matters genügt diese `id`. Institutionen können auch in einem Feld `affiliations` der Seite stehen.
+
+Wer oft schreibt, wird einmal beschrieben, in `site` von `blyss.config.js`:
+
+```js
+authors: [
+  { id: "ada", name: "Ada Lovelace", orcid: "0000-0002-1825-0097", affiliations: ["examples"] }
+],
+affiliations: [
+  { id: "examples", name: "University of Examples", url: "https://example.com" }
+],
+license: "CC-BY-4.0",
+```
+
+Ein Text nennt diese Personen dann mit ihrer `id`, wie in `authors: ada` oder `authors: [ada, Grace Hopper]`. Ein Text ohne `authors` erhält sie nicht: Ein Beitrag oder ein Dokument stammt dann vom Publisher der Website, und eine Seite nennt niemanden. Ein Name, der `site.publisher.name` entspricht, ist ebenfalls der Publisher. Ist der Publisher eine `Person` und trägt jemand in `site.authors` denselben Namen, erhält der Publisher dessen Felder.
+
+Im JSON-LD ist jede dieser Personen eine `Person`:
+
+- Ihre `@id` ist die ORCID oder sonst eine URL aus der `id`, etwa `https://example.com/#person-ada`. Beschreibt nur ein Text eine `id`, gilt sie allein für dessen Seite.
+- Ein Name allein erhält keine `@id`, da zwei Menschen denselben Namen tragen können.
+- `github` wird zu `sameAs`, und `affiliations` wird zur `affiliation`: jeweils eine `Organization`.
+
+Der Build warnt vor Feldern, die nur Myst nutzt, etwa `email` oder `roles`, und lässt sie weg. Eine E-Mail-Adresse gelangt deshalb nie in das JSON-LD.
+
+### Lizenz
+
+`license` ist die URL einer Lizenz oder eine dieser Kennungen von Creative Commons:
+
+- `CC-BY-4.0`, `CC-BY-SA-4.0`, `CC-BY-NC-4.0`, `CC-BY-NC-SA-4.0`, `CC-BY-ND-4.0` und `CC-BY-NC-ND-4.0`. Auch die Versionen 2.0, 2.5 und 3.0 sind möglich.
+- `CC0-1.0` für einen Text ohne vorbehaltene Rechte und `CC-PDM-1.0` für einen gemeinfreien Text.
+
+Bei jedem anderen Text stoppt der Build: Nennen Sie eine solche Lizenz mit ihrer URL. `site.license` in `blyss.config.js` ist die Lizenz der Website. Sie gilt auch für jede Seite, jeden Beitrag und jedes Dokument ohne eigene Lizenz. Die [Fehlerseite](#fehlerseite) hat weder Verfassende noch eine Lizenz.
+
+### Bild
+
+`thumbnail` ist das Bild, das für den Text steht: ein Pfad oder eine URL mit `https://` am Anfang. Ein Pfad ist relativ zur Markdown-Datei oder beginnt mit `/`, etwa `/assets/img/engine.jpg`. Es wird zum `image` des JSON-LD, das Suchmaschinen neben einem Ergebnis zeigen können. Fehlt die Datei, stoppt der Build.
 
 ## Entwürfe
 
@@ -95,7 +161,7 @@ Um einen Entwurf zu veröffentlichen, entfernen Sie das Feld oder setzen es auf 
 
 Beiträge können Tags als `tags: [Blyss, Markdown]` oder als YAML-Liste erhalten. Wie in Myst ist ein Text wie `tags: Blyss, Markdown` keine Liste und stoppt den Build.
 
-Ein Beitrag kann in `authors` nennen, wer ihn verfasst hat: einen Namen (wie in `authors: Ada Lovelace`) oder mehrere (wie in `authors: [Ada Lovelace, Grace Hopper]` oder als YAML-Liste). Ein Name darf ein Komma enthalten, wie in `authors: "Doe, Jane"`, da nur eine Liste mehrere Namen nennt. Der Beitrag zeigt sie neben seinem Datum, wie in `2026-12-19 | Ada Lovelace`. Sein JSON-LD nennt jeden als `Person`, und seine RSS-Feeds nennen ihn als `dc:creator`. Ohne `authors` hat der Publisher der Website den Beitrag verfasst; ein Name, der `site.publisher.name` entspricht, ist ebenfalls der Publisher.
+Ein Beitrag kann in `authors` nennen, wer ihn [verfasst](#verfassende) hat: einen Namen (wie in `authors: Ada Lovelace`) oder mehrere (wie in `authors: [Ada Lovelace, Grace Hopper]` oder als YAML-Liste). Ein Name darf ein Komma enthalten, wie in `authors: "Doe, Jane"`, da nur eine Liste mehrere Namen nennt. Der Beitrag zeigt sie neben seinem Datum, wie in `2026-12-19 | Ada Lovelace`. Sein JSON-LD nennt jeden als `Person`, und seine RSS-Feeds nennen ihn als `dc:creator`. Ohne `authors` hat der Publisher der Website den Beitrag verfasst; ein Name, der `site.publisher.name` entspricht, ist ebenfalls der Publisher.
 
 Blyss listet die Beiträge von selbst auf:
 
