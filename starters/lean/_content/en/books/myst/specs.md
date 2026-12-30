@@ -7,7 +7,7 @@ translationKey: myst-specs
 
 These tables sum up what Myst offers to authors and what Blyss does with it. They are an outline: the [specification](https://mystmd.org/spec) and the [guide of Myst](https://mystmd.org/guide) have the details, and the [roadmap](/en/books/myst/roadmap/) has the plans.
 
-Status: 28 December 2026, with `mystmd` 1.15.0 and Blyss 2.0.0 (not yet released). Myst calls its specification unfinished, so its side can change as well.
+Status: 30 December 2026, with `mystmd` 1.15.0 and Blyss 2.0.0 (not yet released). Myst calls its specification unfinished, so its side can change as well.
 
 ## The status
 
@@ -112,10 +112,13 @@ Myst lists its fields under [Front matter](https://mystmd.org/guide/frontmatter)
 | `title`, `subtitle`, `description` | Works | the names and the summary of a text | |
 | `date` | Works | the date of a text | only as `2026-12-26`, also with a time |
 | `tags` | Works | keywords for readers | on posts |
-| `authors`, `author` | Partly | the authors | their names, on posts; an author with fields on lines of their own, such as `orcid`, stops the build |
-| `short_title`, `label`, `thumbnail`, `banner` | Considered | a short name, a label and images of the page | |
-| `keywords`, `license`, `copyright`, `doi` | Considered | what search engines and libraries ask for | |
-| `affiliations`, `abbreviations`, `parts`, `abstract` | Considered | institutions, abbreviations and parts such as an abstract | |
+| `authors`, `author` | Partly | the authors | their names, on posts; an author with fields on lines of their own, such as `orcid`, stops the build until issue 209 is done |
+| `affiliations` | Planned | the institutions of the authors | issue 209 |
+| `license` | Planned | the licence of a text | issue 209 |
+| `thumbnail` | Planned | an image that stands for the page | issue 209, for the structured data |
+| `short_title`, `label`, `banner` | Considered | a short name, a label and a wide image of the page | |
+| `keywords`, `copyright`, `doi` | Considered | what search engines and libraries ask for | |
+| `abbreviations`, `parts`, `abstract` | Considered | abbreviations and parts such as an abstract | |
 | `bibliography`, `math`, `numbering` | Considered | sources, short forms in LaTeX, and numbers | every `.bib` file in `_content/` counts, without a field |
 | `github`, `edit_url`, `source_url` | Considered | links to the source | |
 | `exports`, `downloads` | Not planned | PDF files, Word documents and other files | |

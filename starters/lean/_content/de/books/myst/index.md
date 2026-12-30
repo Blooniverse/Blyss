@@ -21,6 +21,6 @@ Direktiven und Rollen sind Ihnen neu? [Markdown und mehr](/de/books/blyss/markdo
 
 ## Über dieses Buch
 
-- **Stand**: 28. Dezember 2026, mit Blyss 2.0.0 (noch nicht erschienen), dem Werkzeug `mystmd` 1.15.0 von Myst und Jupyter Book 2.2.0.
+- **Stand**: 30. Dezember 2026, mit Blyss 2.0.0 (noch nicht erschienen), dem Werkzeug `mystmd` 1.15.0 von Myst und Jupyter Book 2.2.0.
 - **Ihre Kopie**: Dieses Buch gehört zum Starter. Ihre Website enthält deshalb den Stand der Version von Blyss, mit der sie angelegt wurde. Die [neueste Fassung](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/de/books/myst/index.md) steht auf Github. Löschen Sie das Buch, wenn Sie es nicht brauchen: Es liegt in `_content/<Sprache>/books/myst/`, und `books` in `blyss.config.js` nennt es.
 - **Prüfung**: Was dieses Buch über den Weg der Texte zu Myst und zurück sagt, wurde mit den echten Werkzeugen ausprobiert. Ein Test vergleicht die Direktiven, Rollen und Felder in [Myst in Tabellen](/de/books/myst/tabellen/) mit Blyss selbst. So können diese Tabellen nicht unbemerkt veralten.

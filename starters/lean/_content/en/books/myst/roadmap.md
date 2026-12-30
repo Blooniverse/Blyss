@@ -5,9 +5,9 @@ order: 3
 translationKey: myst-roadmap
 ---
 
-This roadmap gives an order, not dates. The issues on Github hold the details: [issue 145](https://github.com/Blooniverse/Blyss/issues/145) plans the building blocks and roles, [issue 161](https://github.com/Blooniverse/Blyss/issues/161) the front matter, the components and the widgets.
+This roadmap gives an order, not dates. The issues on Github hold the details: [issue 145](https://github.com/Blooniverse/Blyss/issues/145) plans the building blocks and roles, [issue 161](https://github.com/Blooniverse/Blyss/issues/161) the front matter, the components and the widgets. [Issue 209](https://github.com/Blooniverse/Blyss/issues/209) plans more structured data, with further fields of the front matter.
 
-Status: 28 December 2026. The [latest version](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/en/books/myst/roadmap.md) is on Github.
+Status: 30 December 2026. The [latest version](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/en/books/myst/roadmap.md) is on Github.
 
 ## What is done
 
@@ -47,6 +47,7 @@ Status: 28 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 1. **More building blocks**: tabs, dropdowns, asides and buttons. (Issue 145)
 2. **Advice on the building blocks**: which one helps when, for authors and for AI agents, and how HTML of one's own can match them. (Issue 145)
 3. **More directives**: tables with captions, tables from lists and from comma-separated values (CSV), code with a caption and a file name, quotations with their source, glossaries, and a table of contents. (Issue 145)
+4. **More about authors and texts** in the front matter: authors with fields such as `orcid` and `affiliations`, a licence and an image. They go into the structured data of the page. (Issue 209)
 
 </div>
 
@@ -69,7 +70,7 @@ These parts of Myst would suit Blyss, but no issue plans them. A place on this l
 - **Definition lists**, references with `@`, options in the braces (as in `{tip .dropdown}`), and the lines `^^^` and `+++` in cards.
 - **Numbered headings**, and references from one page to another.
 - **Including** other files and embedding parts of other pages, as well as theorems, proofs and exercises.
-- **More about authors and texts** in the front matter, such as affiliations, a licence, keywords and abbreviations.
+- **Further fields** of the front matter, such as keywords, abbreviations and an abstract.
 - **Myst's official test cases** as tests of Blyss.
 
 [Myst specs](/en/books/myst/specs/) shows the status of each directive, role and field.
