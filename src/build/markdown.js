@@ -314,7 +314,8 @@ function citeDocument(texts, file, labels) {
 // the text cites stand between the text and the footnotes, as APA has it, in a list of the same kind with the ids bib:1
 // and citeref:1. Their heading is a small one, but a table of contents lists it beside the sections of the text, not
 // within the last of them (backMatter). labels are those of the text's language, and names those of the components that it
-// can show (see lexMarkdown). texts holds the tokens of the text and those of each footnote that it shows.
+// can show (see lexMarkdown). texts holds the tokens of the text and those of each footnote that it shows,
+// and sources what they cite, in the order of the list.
 export function lexDocument(markdown, file, labels, names) {
   const tokens = read(file, labels, markdown, documents, names, true);
   const defined = new Map();
@@ -352,7 +353,7 @@ export function lexDocument(markdown, file, labels, names) {
       { type: "sources", raw: "", sources, labels }, html("</section>\n"));
   }
   if (notes.length) tokens.push({ type: "footnotes", raw: "", notes, labels });
-  return { tokens, texts: shown, ids, contributions };
+  return { tokens, texts: shown, ids, contributions, sources: sources.map(({ source }) => source) };
 }
 
 // The HTML of a text that is read like that of a page, of a post or of a doc, with its footnotes, labels, numbers

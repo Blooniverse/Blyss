@@ -59,7 +59,7 @@ Jede Art von Seite erhält den passenden Typ:
 - Das Archiv, die Schlagwörter und die Seite eines Schlagworts sind jeweils eine `CollectionPage` mit der Liste ihrer Inhalte.
 - Jede andere Seite ist eine `WebPage`.
 
-Ein Beitrag oder ein Dokument und die zugehörige Seite sind zwei Knoten, die einander nennen (`mainEntity` und `mainEntityOfPage`). Die Seite hat ihren Platz in der Website; der Artikel hat Verfassende, Daten und Lizenz.
+Ein Beitrag oder ein Dokument und die zugehörige Seite sind zwei Knoten, die einander nennen (`mainEntity` und `mainEntityOfPage`). Die Seite hat ihren Platz in der Website; der Artikel hat Verfassende, Daten und Lizenz. Er nennt auch seine Schlagwörter und seine Quellen.
 
 Ein Text nennt auch seine Übersetzungen (`workTranslation`), hier die englische Fassung dieses Dokuments.
 
