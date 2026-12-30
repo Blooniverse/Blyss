@@ -1,5 +1,5 @@
 import { cp, lstat, mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
-import { basename, dirname, extname, join, relative, sep } from "node:path";
+import { basename, extname, join, relative, sep } from "node:path";
 import { loadConfig } from "../config.js";
 import { BlyssError, BlyssErrors } from "../errors.js";
 import { dateAdvice, isDate } from "./dates.js";
@@ -391,17 +391,18 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   const records = [...content, ...createListRecords(config, content, locate)];
   assertUniqueUrls(projectDir, records);
   assertUniqueTranslations(projectDir, records);
-  // What stands in static/ in the place of a file that the build writes: that file, or one in the place of a directory
-  // above it. A static/ that is no directory holds nothing.
+  // What stands in static/ in the place of a file that the build writes: that file, or anything but a directory in the
+  // place of one above it. A link is none, as static/ is copied with its links, and the build would write where it leads.
   const inStatic = async file => {
-    if (file === ".") return undefined;
-    try {
-      await lstat(join(staticDirectory, file));
-      return file;
-    } catch (error) {
-      if (error.code === "ENOENT") return undefined;
-      if (error.code === "ENOTDIR") return inStatic(dirname(file));
-      throw error;
+    const names = file.split(sep);
+    for (let count = 1; count <= names.length; count++) {
+      const path = join(...names.slice(0, count));
+      const found = await lstat(join(staticDirectory, path)).catch(error => {
+        if (["ENOENT", "ENOTDIR"].includes(error.code)) return undefined;
+        throw error;
+      });
+      if (!found) return undefined;
+      if (count === names.length || !found.isDirectory()) return { path, isFile: found.isFile() };
     }
   };
   const exported = exportsSettingsOf(config);
@@ -418,14 +419,14 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   ];
   assertFileUrls(generated, records, record => (record.sourceFile ? relative(projectDir, record.sourceFile) : record.url));
   // As with the files of the hosts, such a file in static/ would replace the one that the build writes, or be replaced
-  // by it.
-  for (const { outputFile, name, setting } of generated) {
+  // by it. A page may replace a file, but no link, which would lead to another one.
+  for (const { outputFile, name, setting } of [...generated, ...records.map(({ url, outputFile }) => ({ outputFile, name: `the page ${url}` }))]) {
     const file = relative(publicDirectory, outputFile);
     const taken = await inStatic(file);
-    if (taken !== undefined) {
-      throw new BlyssError(`Cannot build with ${join(relative(projectDir, staticDirectory), taken)}: the build writes ${name}` +
-        (taken === file ? `.\nDelete the file, or set ${setting} to false in blyss.config.js.` : " into a directory of that name.\nRename or delete the file."));
-    }
+    if (!taken || (!setting && taken.path === file && taken.isFile)) continue;
+    const reason = taken.path !== file ? " into a directory of that name.\nRename or delete it."
+      : setting ? `.\nDelete the file, or set ${setting} to false in blyss.config.js.` : " there.\nRename or delete it.";
+    throw new BlyssError(`Cannot build with ${join(relative(projectDir, staticDirectory), taken.path)}: the build writes ${name}${reason}`);
   }
   const templates = { document, page, post, home, book, list };
   const translationIndex = indexTranslations(records, config.site.languages);

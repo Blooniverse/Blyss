@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { prepare } from "../src/build/build.js";
@@ -144,12 +144,28 @@ describe("the files for programs that read no HTML", () => {
     refuses(`Cannot build with ${join("static", "en", "index.md")}: the build writes the file /en/index.md.\nDelete the file, or set exports.markdown to false in blyss.config.js.\n`);
     await rm(join(site, "static/en"), { recursive: true });
     await output("en/index.html");
-    await writeFile(join(site, "static/en"), "");
-    const { status, stderr } = run("build");
-    assert.equal(status, 1);
-    assert.match(stderr, /^Cannot build with static.en: the build writes [^\n]+ into a directory of that name\.\nRename or delete the file\.\n$/);
-    await output("en/index.html"); // the output of the last build stays
-    await rm(join(site, "static/en"));
+    // Neither a file nor a link can be the directory of a page or of its files: the build would write where a link leads.
+    const outside = join(site, "outside");
+    await mkdir(outside);
+    for (const [path, put] of [["en", file => writeFile(file, "")], ["en", file => symlink(outside, file, "junction")], ["en/tags", file => writeFile(file, "")],
+      ["en/index.html", file => symlink(outside, file, "junction")]]) {
+      const file = join(site, "static", path);
+      await mkdir(dirname(file), { recursive: true });
+      await put(file);
+      const { status, stderr } = run("build");
+      assert.equal(status, 1, path);
+      assert.ok(stderr.startsWith(`Cannot build with ${join("static", path)}: the build writes the `), stderr);
+      assert.ok(stderr.endsWith(`${path.endsWith(".html") ? " there" : " into a directory of that name"}.\nRename or delete it.\n`), stderr);
+      await output("en/index.html"); // the output of the last build stays
+      await rm(join(site, "static/en"), { recursive: true });
+    }
+    assert.deepEqual(await readdir(outside), []);
+    // A page replaces a file of its name.
+    await mkdir(join(site, "static/en"));
+    await writeFile(join(site, "static/en/index.html"), "old");
+    build();
+    assert.match(await output("en/index.html"), /<h1/);
+    await rm(join(site, "static/en"), { recursive: true });
     // A static/ that is no directory holds no file in the way.
     await writeFile(join(site, "blyss.config.js"), config.replace('static: "static"', 'static: "package.json"').replace(/^  hosting: \[.*\]/m, "  hosting: []"));
     build();

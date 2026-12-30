@@ -323,6 +323,9 @@
   update a website, copy `static/assets/js/book-navigation.js` and add
   `<script src="/assets/js/book-navigation.js" defer></script>` to
   `templates/book.html`.
+- **Links in `static/`**: a link such as `static/en` led the build to write
+  pages outside `public/`. The build now stops at a link or a file in the
+  place of a directory that it writes, before it deletes the old output.
 - **Headings in Safari**: a link to a heading no longer leaves it partly
   below the top bar in large windows. To update a website, copy the two
   rules of `scroll-padding-top` from the starter's `main.css`.
