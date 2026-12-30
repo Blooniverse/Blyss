@@ -69,7 +69,7 @@ Bereit für KI und für Wissensmanagement-Systeme.
 - **Mehrsprachig**: EN/DE sind die Voreinstellung und lassen sich erweitern.
 - **AIO & SEO**: Semantischer RDF-Graph als JSON-LD, dazu eine klassische sitemap.xml.
 - **RSS-Feeds**: RSS-XML-Feeds der Beiträge jeder Sprache und der Dokumente jedes Buchs.
-- **KI-Agenten**: Das Markdown jeder Seite unter eigener URL, aufgeführt in `/llms.txt`.
+- **KI-Agenten**: Das Markdown jeder Seite unter eigener URL, aufgeführt in `/llms.txt`, und ein RDF-Graph je Sprache.
 - [ Inhalte im Browser bearbeiten mit [Decap CMS](https://decapcms.org/) oder [Tina](https://tina.io/). ]
 - ...
 - **Komponenten**: Native Markdown-Komponenten als Plug-ins – von der Engine entkoppelt und zwischen Websites übertragbar.

@@ -88,8 +88,14 @@
   all; a `static/llms.txt` of your own takes its place. To link each page
   to its Markdown, add `{{exportLinks}}` to `templates/document.html`
   below `{{feedLinks}}`. `exports: { markdown: false }` in
-  `blyss.config.js` turns all of this off. `blyss serve`, Azure Static Web
+  `blyss.config.js` turns these files off. `blyss serve`, Azure Static Web
   Apps and Apache send the files as `text/markdown`.
+- **One RDF graph per language**: the build writes
+  `/<language>/graph.jsonld`, which unites the JSON-LD of all pages of a
+  language, with each node once. `/llms.txt` lists it, and
+  `{{exportLinks}}` links each page to it. `exports: { graph: false }` in
+  `blyss.config.js` turns it off. `blyss serve`, Azure Static Web Apps and
+  Apache send it as `application/ld+json`.
 - **Copy Markdown on pages and posts**: the button now stands at the top
   right, beside the title, and also on pages and posts. It copies the
   `index.md` of the page without its front matter. HTML comments on lines

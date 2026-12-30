@@ -58,7 +58,7 @@ Ready for AI and for knowledge management systems.
 - **Multilingual**: EN/DE are defaults — they can be extended.
 - **AIO & SEO**: Semantic RDF graph as JSON-LD, plus a classic sitemap.xml.
 - **RSS feeds**: RSS XML feeds of the posts of each language and of the docs of each book.
-- **AI agents**: The Markdown of each page at its own URL, listed in `/llms.txt`.
+- **AI agents**: The Markdown of each page at its own URL, listed in `/llms.txt`, and one RDF graph per language.
 - [ In-browser content editing via: [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/). ]
 - ...
 - **Components**: Native Markdown components as plug-ins – engine-decoupled & transferable between websites.

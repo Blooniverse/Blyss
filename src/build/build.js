@@ -7,7 +7,7 @@ import { takeIgnoredOptions } from "./directives.js";
 import { loadComponents } from "./components.js";
 import { entriesOf, sourcesOf } from "./bibtex.js";
 import { indexSources } from "./citations.js";
-import { createMarkdownFiles, exportsSettingsOf, heroMarkdown } from "./exports.js";
+import { createMarkdownFiles, exportsSettingsOf, heroMarkdown, locateGraphs, renderGraph } from "./exports.js";
 import { createFeeds } from "./feeds.js";
 import { hostingFiles, hostingOf } from "./hosting.js";
 import { withBasePath, withExternalLinks } from "./html.js";
@@ -405,17 +405,19 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
       if (count === names.length || !found.isDirectory()) return { path, isFile: found.isFile() };
     }
   };
-  const exported = exportsSettingsOf(config);
+  const graphs = locateGraphs(config, records, locate);
+  const exported = { ...exportsSettingsOf(config), graphs };
   const feeds = createFeeds(config, records, locate, books.starts);
   // The hero belongs to a page only if document.html shows it.
   const heroOf = record => (document.includes("{{hero}}")
     ? heroMarkdown(regions.of(kindOf(record), record.languageKey).hero, fragments.markdownOf(record.languageKey), components.names) : "");
   const markdownFiles = createMarkdownFiles(config, content, {
-    locate, booksOf: books.sequences, heroOf, names: components.names, ownLlms: Boolean(await inStatic("llms.txt"))
+    locate, booksOf: books.sequences, heroOf, names: components.names, graphs, ownLlms: Boolean(await inStatic("llms.txt"))
   });
   const generated = [
     ...feeds.map(feed => ({ ...feed, text: feed.xml, name: `the feed ${feed.url}`, setting: "feeds.enabled" })),
-    ...markdownFiles.map(file => ({ ...file, name: `the file ${file.url}`, setting: "exports.markdown" }))
+    ...markdownFiles.map(file => ({ ...file, name: `the file ${file.url}`, setting: "exports.markdown" })),
+    ...graphs.map(graph => ({ ...graph, name: `the file ${graph.url}`, setting: "exports.graph" }))
   ];
   assertFileUrls(generated, records, record => (record.sourceFile ? relative(projectDir, record.sourceFile) : record.url));
   // As with the files of the hosts, such a file in static/ would replace the one that the build writes, or be replaced
@@ -435,6 +437,7 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   // Every page is rendered before anything is written, so that a block with settings that its component refuses, or
   // a template with a placeholder that it lacks, stops the build in time.
   const fileOf = record => record.sourceFile && relative(projectDir, record.sourceFile);
+  const jsonLdOf = new Map();
   const pages = await eachChecked(records, fileOf, async record => {
     // The components of the page, of its fragments and of its regions count their ids together.
     const placeholders = components.placeholders(record.languageKey);
@@ -443,6 +446,7 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
       mainNavigation,
       feeds,
       exported,
+      onJsonLd: jsonLd => jsonLdOf.set(record, jsonLd),
       bookStarts: books.starts(record.languageKey, config.books),
       fragments: fragments.valuesOf(record.languageKey, withRecentPosts(placeholders, record, content)),
       components,
@@ -452,6 +456,9 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
     });
     return { record, html: withBasePath(withExternalLinks(html, config.site.baseUrl), basePath) };
   }, { sequential: true });
+  for (const file of generated.filter(file => file.setting === "exports.graph")) {
+    file.text = renderGraph(records.filter(record => record.languageKey === file.languageKey && !record.notFound).map(record => jsonLdOf.get(record)));
+  }
   const ignored = [...content.flatMap(record => unknownFieldsOf(fileOf(record), record.metadata)), ...takeIgnoredOptions(), ...files.warnings,
     ...bibliography.warnings];
   return { config, content, records, pages, leftOut, ignored, components, files, translationIndex, publicDirectory,

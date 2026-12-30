@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { prepare } from "../src/build/build.js";
-import { heroMarkdown, withoutComments } from "../src/build/exports.js";
+import { createMarkdownFiles, heroMarkdown, renderGraph, withoutComments } from "../src/build/exports.js";
 import { parseFrontMatter } from "../src/build/front-matter.js";
 import { useTestContent } from "./site.js";
 
@@ -107,9 +107,45 @@ describe("the files for programs that read no HTML", () => {
     assert.ok(llms.includes("(https://example.com/docs/en/pages/a%28b%29/index.md)"));
     assert.doesNotMatch(llms, /Left out/);
     assert.ok(llms.indexOf("\n## English") < llms.indexOf("\n## Deutsch"));
-    const listed = [...llms.matchAll(/\]\(https:\/\/example\.com\/docs\/([^)]+)\)/g)].map(match => decodeURIComponent(match[1]));
+    const listed = [...llms.matchAll(/\]\(https:\/\/example\.com\/docs\/([^)]+\.md)\)/g)].map(match => decodeURIComponent(match[1]));
     const files = (await readdir(join(site, "public"), { recursive: true })).map(file => file.replaceAll("\\", "/")).filter(file => file.endsWith("index.md"));
     assert.deepEqual(listed.sort(), files.sort());
+  });
+
+  test("unites the JSON-LD of all pages of a language in one graph, with each node once, and links it", async () => {
+    const files = (await readdir(join(site, "public"), { recursive: true })).map(file => file.replaceAll("\\", "/")).filter(file => file.endsWith(".html"));
+    for (const language of ["en", "de"]) {
+      const { "@context": context, "@graph": graph } = JSON.parse(await output(`${language}/graph.jsonld`));
+      assert.equal(context, "https://schema.org");
+      const byId = new Map(graph.map(node => [node["@id"], node]));
+      assert.equal(byId.size, graph.length);
+      const ids = new Set();
+      for (const file of files.filter(file => file.startsWith(`${language}/`))) {
+        const html = await output(file);
+        const link = `<link rel="alternate" type="application/ld+json" href="/docs/${language}/graph.jsonld">`;
+        assert.equal(html.includes(link), !file.endsWith("404.html"), file);
+        if (file.endsWith("404.html")) continue;
+        for (const node of JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1])["@graph"]) {
+          ids.add(node["@id"]);
+          assert.deepEqual({ ...byId.get(node["@id"]), ...node }, byId.get(node["@id"]), `${file}: ${node["@id"]}`);
+        }
+      }
+      assert.deepEqual([...byId.keys()].sort(), [...ids].sort());
+      assert.ok((await output("llms.txt")).includes(`(https://example.com/docs/${language}/graph.jsonld)`));
+    }
+  });
+
+  test("writes no graph with exports.graph false", async () => {
+    try {
+      await withConfig("graph: true", "graph: false");
+      build();
+      await assert.rejects(output("en/graph.jsonld"), { code: "ENOENT" });
+      assert.doesNotMatch(await output("en/index.html"), /rel="alternate" type="application\/ld\+json"/);
+      assert.doesNotMatch(await output("llms.txt"), /graph\.jsonld/);
+    } finally {
+      await writeFile(join(site, "blyss.config.js"), config);
+    }
+    build();
   });
 
   test("writes none of them with exports.markdown false, and keeps a static/llms.txt", async () => {
@@ -176,6 +212,19 @@ describe("the files for programs that read no HTML", () => {
     refuses(`Cannot build ${doc}: its URL /en/books/exports/index.md/ lies below the file /en/books/exports/index.md.\nGive it another slug, or set exports.markdown to false in blyss.config.js.\n`);
     await rm(join(site, doc));
   });
+});
+
+test("keeps all that a page tells of itself where another one describes it in part, in either order", () => {
+  const own = { "@context": "c", "@graph": [{ "@id": "a", name: "A", description: "All" }] };
+  const part = { "@context": "c", "@graph": [{ "@id": "a", name: "A" }] };
+  for (const graphs of [[own, part], [part, own]]) assert.deepEqual(JSON.parse(renderGraph(graphs))["@graph"], own["@graph"]);
+});
+
+test("links the graphs in llms.txt below a base URL with a parenthesis", () => {
+  const config = { site: { name: "Site", defaultLanguage: "en", languages: { en: { label: "English", labels: {} } } } };
+  const [llms] = createMarkdownFiles(config, [], { locate: () => ({}), booksOf: () => [],
+    graphs: [{ languageKey: "en", canonicalUrl: "https://example.com/docs)archive/en/graph.jsonld" }] });
+  assert.ok(llms.text.includes("- [English: JSON-LD](https://example.com/docs%29archive/en/graph.jsonld)\n"), llms.text);
 });
 
 test("leaves out the comments on lines of their own, and keeps every other text as written", () => {
