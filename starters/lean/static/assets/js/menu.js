@@ -1,6 +1,6 @@
-// The menus of the top bar, such as that of the books, are <details>: a click elsewhere and Escape close them, and a
-// menu that would reach beyond the right edge of the window opens further left.
-const menus = document.querySelectorAll(".site-bar details");
+// The menus of the top bar, such as that of the books, and the details of a text are <details>: a click elsewhere and
+// Escape close them, and a menu that would reach beyond the right edge of the window opens further left.
+const menus = document.querySelectorAll(".site-bar details, .page-details");
 
 if (menus.length) {
   for (const menu of menus) {

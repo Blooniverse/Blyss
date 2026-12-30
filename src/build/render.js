@@ -234,6 +234,21 @@ function renderAuthors(record) {
   return authors && `    <p class="author">${escapeHtml(authors)}</p>`;
 }
 
+// The subtitle that a text has, below its title.
+function renderSubtitle({ metadata: { subtitle } }) {
+  return subtitle ? `    <p class="subtitle">${escapeHtml(subtitle)}</p>` : "";
+}
+
+// The dates, the authors and the tags of a text, folded below a button that names its date. The home and the not-found
+// page have none, and neither does a text without any of them.
+function renderDetails(record) {
+  const parts = [renderDates(record), renderAuthors(record), renderTags(record)].filter(Boolean);
+  if (!parts.length || ["home", "not-found"].includes(kindOf(record))) return "";
+  const date = escapeHtml(record.metadata.date ?? "");
+  return `    <details class="page-details">\n    <summary>${escapeHtml(record.languageConfig.labels.details)}` +
+    `${date && ` · <time datetime="${date}">${date}</time>`}</summary>\n    <div>\n${parts.join("\n")}\n    </div>\n    </details>`;
+}
+
 // file names the record's Markdown file in errors, and templateFile the file of a template, such as
 // templates/document.html for "document"; components are those of the website, and placeholders holds a function for each
 // of them, which renders it in the language of the record (see components.js); regions tells which of the hero and the overlay the page shows (see
@@ -272,7 +287,7 @@ export async function renderRecord({ record, file, templates, templateFile = nam
       .map(key => [`${key}Label`, escapeHtml(record.languageConfig.labels[key])])),
     bookToc: isBook ? renderToc(body.headings, record.languageConfig.labels.onThisPage) : "",
     title: escapeHtml(title), description: escapeHtml(description), subtitle: escapeHtml(subtitle), dateBlock: renderDates(record), author: renderAuthors(record),
-    tags: renderTags(record),
+    tags: renderTags(record), subtitleBlock: renderSubtitle(record), detailsBlock: renderDetails(record),
     basePath: escapeHtml(basePath),
     content: body.html
   }, templateFile(inner));

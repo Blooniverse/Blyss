@@ -25,9 +25,13 @@ The front matter follows these rules:
 - A field without a value holds what the lines below it hold: a list or a group of fields. The items of a list start with `- `. The fields of a group are indented deeper than the field they belong to. The [settings of a component](/en/books/blyss/components/#blocks) use this, and `tags` can be such a list.
 - The build stops at a field that stands twice, and at a line that is neither field nor list item. A line that starts with `#` is a comment.
 - A value may stand in quotes, as in `title: "Blyss: an introduction"`. In a list, quotes keep a text with a colon from being read as a field: `- "Blyss: an introduction"`.
-- `date` is the day of publication. Both it and `dateModified` are dates such as `2026-11-10`, or with their time as in `2026-11-10T09:30:00+01:00`. Any other value stops the build. A post shows its `dateModified` after its `date` if the two differ, as in `2026-11-10 (updated 2026-11-12)`. A post without a publication date shows only that of its modification, as in `Updated 2026-11-12`. The JSON-LD names both (the `date` as `datePublished`), the sitemap the `dateModified`.
+- `date` is the day of publication. Both it and `dateModified` are dates such as `2026-11-10`, or with their time as in `2026-11-10T09:30:00+01:00`. Any other value stops the build. The page shows its `dateModified` after its `date` if the two differ, as in `2026-11-10 (updated 2026-11-12)`. A text without a publication date shows only that of its modification, as in `Updated 2026-11-12`. The JSON-LD names both (the `date` as `datePublished`), the sitemap the `dateModified`.
+- `subtitle` is a line below the title. The JSON-LD names it as `alternativeHeadline`.
 - `translationKey` links a page to its [translations](/en/books/blyss/authoring/translations/) in the other languages.
 - A field that Blyss does not know (such as a misspelt `titel` or one that only Myst uses) changes nothing. The build and `blyss check` warn of it.
+- They also warn of two fields where these change nothing. Only docs have an `order`. The start page of a directory (`index.md`) and the not-found page take no `slug`.
+
+Pages, posts and docs share these fields, except for `order`. The starter shows them alike: the subtitle below the title, then the button "Details" with the date. A click on it opens the dates, the authors and the [tags](#posts-and-lists) over the text. A text without any of them has no button, and neither has the home page.
 
 The fields have the names of [Myst](https://mystmd.org/guide/frontmatter): `title`, `subtitle`, `description`, `date`, `authors` (also written `author`), `affiliations`, `license`, `thumbnail` and `tags`. Blyss differs from Myst where a website needs more or the engine stays smaller:
 
@@ -83,7 +87,7 @@ thumbnail: /assets/img/engine.jpg
 ---
 ```
 
-The build writes them into the JSON-LD of the page, for search engines and other programs. The templates of the starter show only the names of the authors, and only on posts. All these fields are optional: a field without a value counts as a missing one.
+The build writes them into the JSON-LD of the page, for search engines and other programs. The starter shows only the names of the authors, behind the button "Details". All these fields are optional: a field without a value counts as a missing one.
 
 ### Authors
 
@@ -144,7 +148,7 @@ draft: true
 The build leaves a draft out, as if its file did not exist. A draft:
 
 - has no page of its own;
-- appears in no list of posts, on no tag page and in no navigation;
+- appears in no archive, on no tag page and in no navigation;
 - is not among the translations of another page;
 - is not in `sitemap.xml`.
 
@@ -156,21 +160,21 @@ To publish a draft, remove the field or set it to `false`. Any other value stops
 
 ## Posts and lists
 
-Posts may have tags as `tags: [Blyss, Markdown]` or as a YAML block list. As in Myst, a text such as `tags: Blyss, Markdown` is no list and stops the build.
+Pages, posts and docs may have tags as `tags: [Blyss, Markdown]` or as a YAML block list. As in Myst, a text such as `tags: Blyss, Markdown` is no list and stops the build.
 
-A post may name its [authors](#authors) in `authors`: one name (as in `authors: Ada Lovelace`) or several (as in `authors: [Ada Lovelace, Grace Hopper]` or a YAML block list). A name may contain a comma, as in `authors: "Doe, Jane"`, since only a list names several. The post shows them beside its date, as in `2026-12-19 | Ada Lovelace`. Its JSON-LD names each as a `Person`, and its RSS feeds as `dc:creator`. Without `authors`, the publisher of the website is the author; a name that equals `site.publisher.name` is the publisher too.
+A text may name its [authors](#authors) in `authors`: one name (as in `authors: Ada Lovelace`) or several (as in `authors: [Ada Lovelace, Grace Hopper]` or a YAML block list). A name may contain a comma, as in `authors: "Doe, Jane"`, since only a list names several. Its page shows them below its dates. Its JSON-LD names each as a `Person`, and the RSS feeds of posts and docs as `dc:creator`. Without `authors`, the publisher of the website is the author of a post or a doc; a name that equals `site.publisher.name` is the publisher too.
 
-Blyss lists the posts by itself:
+Blyss lists the posts in the archive and all tagged texts on the pages of their tags:
 
 - It generates `/<language>/posts/`, `/<language>/tags/` and `/<language>/tags/<tag>/`; do not create content at those URLs.
 - Tag URLs use ASCII slugs, and matching slugs link across languages.
-- The newest post determines a tag's displayed spelling.
-- The tag index is a *tag cloud* across the whole width of the page: the tags stand in alphabetical order, each with the number of its posts. The more posts a tag has, the larger it is. Its `data-weight` runs in logarithmic steps from `1` for the rarest tag to `9` for the most used one. The differences among the rarer tags thus stay visible; if all tags have equally many posts, all get `1`. The starter's stylesheet sets the font size by this weight, and your own theme can do the same. That stylesheet also draws the cloud ragged, tinted from yellow to blue like the frame of the page.
+- The newest text determines a tag's displayed spelling.
+- The tag index is a *tag cloud* across the whole width of the page: the tags stand in alphabetical order, each with the number of its texts. The more texts a tag has, the larger it is. Its `data-weight` runs in logarithmic steps from `1` for the rarest tag to `9` for the most used one. The differences among the rarer tags thus stay visible; if all tags have equally many texts, all get `1`. The starter's stylesheet sets the font size by this weight, and your own theme can do the same. That stylesheet also draws the cloud ragged, tinted from yellow to blue like the frame of the page.
 - Archives and tag pages are ordered newest first and paginated by `pagination.pageSize`, with later pages at `page/2/` and so on.
-- Each page of such a list shows its posts as cards: the title, the date, a teaser (the `description`), the tags and a "Read more" link. A post without a description has a card without a teaser.
-- An index beside the cards lists every post of the list, folded by year. Every year stays closed until a reader opens it. The index needs no pager of its own.
+- Each page of such a list shows its texts as cards: the title, the date, a teaser (the `description`), the tags and a "Read more" link. A text without a description has a card without a teaser.
+- An index beside the cards lists every text of the list, folded by year. Every year stays closed until a reader opens it. The index needs no pager of its own.
 - With `alignOther: "centerLeft"`, the heading of a list lies at the start of the text column rather than of the wider list. The heading of any other page lies there too.
-- The starter's `static/assets/js/post-stream.js` continues the cards as one scrolls: when the pager comes into view, the script adds the cards of the next page. It does so twice in a row; after that, each click on "Older posts" adds one more page. Without Javascript, the pager leads from page to page. The labels `readMore`, `allPosts`, `undated` (the group of the posts without a date) and `loadingPosts` translate the texts of the lists.
+- The starter's `static/assets/js/post-stream.js` continues the cards as one scrolls: when the pager comes into view, the script adds the cards of the next page. It does so twice in a row; after that, each click on "Older posts" (or "Older texts" for a tag) adds one more page. Without Javascript, the pager leads from page to page. The labels `readMore`, `allPosts`, `undated` (the group of the texts without a date) and `loadingPosts` translate the words of the lists. The pages of the tags use `allTexts`, `newerTexts`, `olderTexts` and `loadingTexts` instead.
 - URL collisions stop the build.
 
 The [directive](/en/books/blyss/authoring/markdown-spice/#directives) `{recentPosts}` lists the three newest posts of its language, ordered by `date`. It works in pages, posts and docs, in fragments such as `footer.md` and in the hero and the overlay. Leave it empty, without options or a text:

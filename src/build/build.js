@@ -73,6 +73,16 @@ function unknownFieldsOf(file, metadata) {
     message: `Its field "${field}" is none that Blyss knows, so it changes nothing: the fields are ${pageFields.join(", ")}.` }));
 }
 
+// A field that Blyss knows but that changes nothing in this text: only the docs of a book have an order, and the
+// index.md of a directory of pages or docs and pages/404.md have a URL of their own, whatever their slug.
+function uselessFieldsOf({ order, slug }, type, isPage404) {
+  return [
+    !isEmpty(order) && type !== "book" && 'Its field "order" changes nothing: only the docs of a book have an order. Remove the field.',
+    !isEmpty(slug) && (isPage404 ? 'Its field "slug" changes nothing: hosts expect this page at its own URL. Remove the field.'
+      : 'Its field "slug" changes nothing: the URL of an index.md is that of its directory. Remove the field.')
+  ].filter(Boolean);
+}
+
 // The authors of a page, a post or a doc: authors, or author, names one, as in "authors: Ada Lovelace", or a list names
 // several, as in "authors: [Ada Lovelace, Grace Hopper]" or items that start with "- ", each a name, an id or a group of
 // fields (see people.js). A name may hold a comma, as in "Doe, Jane", so a text is a single name. Without authors, the
@@ -236,7 +246,7 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
     if (draft && !drafts) {
       let tags = [];
       try {
-        if (type === 'post') tags = parseTags(listOrValue(frontMatter, "tags"), languageKey, file);
+        tags = parseTags(listOrValue(frontMatter, "tags"), languageKey, file);
       } catch {
         // Tags that a page cannot have stop the build of the draft only.
       }
@@ -245,13 +255,17 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
     }
     assertTexts(file, metadata, ["title", "subtitle", "description", "slug", "translationKey"]);
     assertDates(file, metadata);
-    const tags = type === 'post' ? parseTags(listOrValue(frontMatter, "tags"), languageKey, file) : [];
+    const tags = parseTags(listOrValue(frontMatter, "tags"), languageKey, file);
     const notices = new Set();
     const authors = parseAuthors(file, frontMatter, config.site.people, message => notices.add(message));
     const license = parseLicence(file, metadata, config.site);
     // pages/404.md becomes /<language>/404.html, the file name static hosts expect for "not found" pages.
-    if (type === 'page' && !nested.length && filename === '404') {
-      return { sourceFile, languageKey, languageConfig, type, metadata, markdown, tags, notices: [...notices], draft, notFound: true, ...locate([languageKey], '404.html') };
+    const isPage404 = type === 'page' && !nested.length && filename === '404';
+    const isIndex = type !== 'post' && filename === 'index';
+    uselessFieldsOf({ ...metadata, slug: isIndex || isPage404 ? metadata.slug : undefined }, type, isPage404).forEach(message => notices.add(message));
+    if (isPage404) {
+      // No list leads to a missing page, so its tags are only checked.
+      return { sourceFile, languageKey, languageConfig, type, metadata, markdown, tags: [], notices: [...notices], draft, notFound: true, ...locate([languageKey], '404.html') };
     }
     const slug = metadata.slug || filename;
     // Each of these names is one part of the URL and one directory of the output: with a "/" or as "..", it would
@@ -266,8 +280,8 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
     // directory of their book in /<language>/books/, such as /<language>/books/guide/; the index.md of a directory of
     // pages or docs at the URL of the directory, except the home page, pages/index.md, at /<language>/.
     const urlParts = [languageKey, section, ...(book ? [book] : []), ...nested, slug];
-    if (type !== 'post' && filename === 'index') urlParts.pop();
-    if (type === 'page' && !nested.length && filename === 'index') urlParts.pop();
+    if (isIndex) urlParts.pop();
+    if (isIndex && type === 'page' && !nested.length) urlParts.pop();
     return { sourceFile, languageKey, languageConfig, type, ...(book ? { book } : {}),
       metadata, markdown, tags, authors, license, notices: [...notices], draft, ...locate(urlParts) };
   });

@@ -20,7 +20,7 @@ Der Text stammt aus einer Datei mit eigener URL, für KI-Agenten und andere Prog
 | | Der Button | `index.md` |
 | --- | --- | --- |
 | Für | Lesende, die den Text einfügen | Programme, die ihn abrufen |
-| Beginnt mit | dem Titel als Überschrift und der URL, mit Verfassenden und Daten, falls der Text sie nennt | dem Front Matter (Titel, Beschreibung, URL, Sprache, Daten, Verfassende und Schlagwörter), dann demselben wie beim Button |
+| Beginnt mit | dem Titel als Überschrift, dem Untertitel und der URL, mit Verfassenden und Daten, falls der Text sie nennt | dem Front Matter (Titel, Untertitel, Beschreibung, URL, Sprache, Daten, Verfassende und Schlagwörter), dann demselben wie beim Button |
 | Vorhanden bei | Dokumenten, Seiten und Beiträgen | diesen und den Startseiten, dort mit dem Hero |
 | Braucht | einen Klick, Javascript und eine sichere Verbindung | nur die URL |
 

@@ -14,7 +14,7 @@ Blyss liefert keine eingebauten Standardvorlagen; bearbeiten Sie die Kopien in `
 - `page.html`: die der Seiten und jedes anderen Seitentyps ohne eigene Vorlage.
 - `post.html`: die der Beiträge.
 - `book.html`: die der Dokumente.
-- `list.html`: die der Listen (Archiv der Beiträge, Index der Schlagwörter und Seiten der einzelnen Schlagwörter). Eine Liste ist kein eigener Artikel; daher setzt `list.html` des Starters sie direkt in `<main>`, während jede Karte eines Beitrags ein `<article>` ist.
+- `list.html`: die der Listen (Archiv der Beiträge, Index der Schlagwörter und Seiten der einzelnen Schlagwörter). Eine Liste ist kein eigener Artikel; daher setzt `list.html` des Starters sie direkt in `<main>`, während jede Karte eines Textes ein `<article>` ist.
 - `hero.html` und `overlay.html`: die Vorlagen der beiden Bereiche.
 
 Ohne `home.html`, `book.html` beziehungsweise `list.html` dient `page.html` als Ersatz; ohne die Vorlage eines Bereichs entfällt dieser.
@@ -23,9 +23,11 @@ Die Inhaltsvorlagen kennen diese Platzhalter:
 
 - `{{title}}` und `{{description}}`: Titel und Beschreibung der Seite.
 - `{{subtitle}}`: ihr `subtitle` oder, ohne ihn, ihre Beschreibung; `home.html` zeigt ihn unter dem Titel.
+- `{{subtitleBlock}}`: ihr `subtitle` als `<p class="subtitle">`, ohne ihn nichts; der Starter zeigt ihn unter dem Titel von Seiten, Beiträgen und Dokumenten.
+- `{{detailsBlock}}`: ein `<details>` mit den nächsten drei Platzhaltern darin. Sein Button zeigt das Label `details` und das `date`. Auf der Startseite, der Fehlerseite und bei einem Text ohne alle drei ist er leer.
 - `{{dateBlock}}`: ihr `date` (falls vorhanden) und danach ihr `dateModified`, sofern es abweicht, wie in `2026-11-10 (aktualisiert am 2026-11-12)`. Ohne `date` steht das Änderungsdatum allein, wie in `Aktualisiert am 2026-11-12`; das Label `updated` benennt es.
-- `{{author}}`: die Namen in `authors` einer Seite, eines Beitrags oder eines Dokuments (falls vorhanden) als `<p class="author">`; der Starter zeigt sie bei Beiträgen, neben dem Datum.
-- `{{tags}}`: die Schlagwörter eines Beitrags.
+- `{{author}}`: die Namen in `authors` einer Seite, eines Beitrags oder eines Dokuments (falls vorhanden) als `<p class="author">`.
+- `{{tags}}`: die Schlagwörter einer Seite, eines Beitrags oder eines Dokuments.
 - `{{content}}`: ihr Text; in `list.html` die Liste, die Blyss erzeugt.
 - `{{basePath}}`: der Pfad einer Website [unterhalb eines Pfads](/de/books/blyss/bereitstellung/#unterhalb-eines-pfads), sonst leer.
 - Die Platzhalter der [Komponenten](/de/books/blyss/komponenten/).

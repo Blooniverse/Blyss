@@ -18,7 +18,7 @@ Publish a new post: it moves by itself to the top of this list, the archive and 
 
 ## The code
 
-A post is a Markdown file in `_content/en/posts/`. Its front matter adds a date and tags to that of a page:
+A post is a Markdown file in `_content/en/posts/`. It has the front matter of a page, and its date places it in the lists:
 
 ````markdown
 ---

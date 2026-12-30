@@ -96,7 +96,7 @@ const germanPost = germanPosts.find(post => post.metadata.translationKey === eng
 const { default: starterConfig } = await import(pathToFileURL(join(starter, "blyss.config.js")).href);
 // The pages that the texts of a language make in a website with the starter's configuration, as paths in public/: one
 // for each page, post and doc that is no draft, with its section and its translationKey, and the lists of the posts and
-// of their tags, each with a page for every pageSize of its posts.
+// of the tags, each with a page for every pageSize of its texts.
 async function readPages(texts, language) {
   const directory = join(texts, language);
   const pageSize = starterConfig.pagination?.pageSize ?? 10;
@@ -104,7 +104,7 @@ async function readPages(texts, language) {
   let posts = 0;
   // Every language with a text has the lists, even without a post: its 404 page counts as well.
   let published = false;
-  // The number of posts with each tag, by its slug.
+  // The number of texts with each tag, by its slug.
   const tags = new Map();
   for (const section of ["pages", "posts", "books"]) {
     const files = await listStarterFiles(join(directory, section)).catch(error => error.code === "ENOENT" ? [] : Promise.reject(error));
@@ -120,10 +120,8 @@ async function readPages(texts, language) {
       const parts = [section, ...posix.dirname(file).split("/").filter(part => part !== "."), ...isIndex ? [] : [metadata.slug || name]];
       if (section === "pages" && parts.length === 1) parts.shift();
       pages.push({ path: `${language}/${parts.map(part => `${part}/`).join("")}index.html`, section, translationKey: metadata.translationKey });
-      if (section === "posts") {
-        posts += 1;
-        for (const tag of parseTags(listOrValue(frontMatter, "tags"), language, file)) tags.set(tag.slug, (tags.get(tag.slug) ?? 0) + 1);
-      }
+      if (section === "posts") posts += 1;
+      for (const tag of parseTags(listOrValue(frontMatter, "tags"), language, file)) tags.set(tag.slug, (tags.get(tag.slug) ?? 0) + 1);
     }
   }
   // The first page of a list keeps its path; the further ones add page/<n>/.
@@ -1512,6 +1510,10 @@ describe("a site with several tagged posts", () => {
     assert.ok((await main("en/posts")).includes(pager(null, "/en/posts/page/2/")));
     assert.ok((await main("en/posts/page/2")).includes(pager("/en/posts/", "/en/posts/page/3/")));
     assert.ok((await main("en/posts/page/3")).includes(pager("/en/posts/page/2/", null)));
+    // The page of a tag can list pages and docs too, so its words name no posts.
+    const tagged = await main("en/tags/blyss");
+    for (const words of ['rel="next">Older texts</a>', 'data-loading-label="Loading older texts…"', "<h2>All texts</h2>"]) assert.ok(tagged.includes(words), words);
+    assert.ok((await main("en/tags/blyss/page/2")).includes('rel="prev">Newer texts</a>'));
     assert.match(await page("en/posts/page/2"), /<title>Posts – Page 2 \| My Website<\/title>/);
     assert.doesNotMatch(await main("de/tags/markdown"), /<nav aria-label="Seitennavigation"/);
     assert.doesNotMatch(await main("en/tags/static-sites"), /<nav aria-label="Pagination"/);
@@ -1762,12 +1764,21 @@ describe("a site without templates/home.html", () => {
     const site = join(sandbox, "without-home-template");
     await createSite(site);
     await rm(join(site, "templates", "home.html"));
+    for (const [file, tag] of [["index.md", "Start"], ["404.md", "Missing"]]) {
+      const path = join(site, "_content", "en", "pages", file);
+      await writeFile(path, (await readFile(path, "utf8")).replace("---\n", `---\ndate: 2026-11-10\ntags: [${tag}]\n`));
+    }
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
     const html = await readFile(join(site, "public", "en", "index.html"), "utf8");
     assert.ok(html.includes('<body data-kind="home" '));
-    const { title } = await contentText("en", "pages", "index.md");
-    assert.ok(withoutCopy(html).replace(/>\s+</g, "><").includes(`<main><article><header><h1>${title}</h1></header>`));
+    const { title, subtitle } = await contentText("en", "pages", "index.md");
+    assert.ok(withoutCopy(html).replace(/>\s+</g, "><").includes(`<main><article><header><h1>${title}</h1><p class="subtitle">${subtitle}</p></header>`));
+    // Neither the home page nor the 404 page shows details, and no tag page lists the 404 page.
+    assert.ok(!html.includes("page-details"));
+    assert.ok(!(await readFile(join(site, "public", "en", "404.html"), "utf8")).includes("page-details"));
+    const tags = await readdir(join(site, "public", "en", "tags"));
+    assert.deepEqual([tags.includes("start"), tags.includes("missing")], [true, false]);
   });
 });
 
@@ -1860,7 +1871,7 @@ describe("a site with technical documentation", () => {
     assert.doesNotMatch(await page("en/books/manual/later"), /On this page/);
   });
 
-  test("describes docs as TechArticle and keeps them out of the posts and the tags", async () => {
+  test("describes docs as TechArticle, keeps them out of the posts and lists them with their tags", async () => {
     const html = await page("en/books/manual/apple");
     assert.ok(html.includes('<body data-kind="book" '));
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
@@ -1869,10 +1880,9 @@ describe("a site with technical documentation", () => {
     assert.equal(doc.headline, "Apple");
     assert.equal(doc.datePublished, "2026-11-01");
     assert.deepEqual(doc.mainEntityOfPage, { "@id": `${doc.url}#webpage` });
-    assert.equal(doc.keywords, undefined);
-    for (const path of ["en/posts", "en/tags", "en/tags/blyss"]) {
-      assert.doesNotMatch(part(await page(path), "<main>", "</main>"), /\/books\//, path);
-    }
+    assert.deepEqual(doc.keywords, ["Blyss"]);
+    assert.doesNotMatch(part(await page("en/posts"), "<main>", "</main>"), /\/books\//);
+    assert.ok(part(await page("en/tags/blyss"), "<main>", "</main>").includes('<a href="/en/books/manual/apple/">Apple</a>'));
     assert.ok((await readFile(join(site, "public", "sitemap.xml"), "utf8"))
       .includes("<loc>https://example.com/en/books/manual/guides/shipping/</loc>"));
   });
@@ -2301,9 +2311,9 @@ describe("a site with its own main navigation", () => {
     await writeFile(join(site, "_content", "en", "pages", "faq.md"), "---\ntitle: Questions & answers\ntranslationKey: faq\n---\n\n" +
       "[Other](https://example.org/a?b=1&c=2) [own](https://example.com/en/) [root](/en/) " +
       '<a href="https://example.org/b" target="_self">kept</a> <a href="https://example.org/c" rel="nofollow">merged</a>\n');
-    await writeFile(join(site, "_content", "en", "pages", "plans.md"), "---\ntitle: Plans\ntranslationKey: plans\ndraft: true\n---\n\nText.\n");
+    await writeFile(join(site, "_content", "en", "pages", "plans.md"), "---\ntitle: Plans\ntranslationKey: plans\ntags: [Roadmap]\ndraft: true\n---\n\nText.\n");
     await writeFile(join(site, "_content", "en", "posts", "roadmap.md"),
-      "---\ntitle: Roadmap\ndate: 2026-12-01\ntags: [Roadmap]\ndraft: true\n---\n\nText.\n");
+      "---\ntitle: Roadmap\ndate: 2026-12-01\ndraft: true\n---\n\nText.\n");
   });
 
   test("links the pages of each language in their order, by their labels or titles, and leaves out those it lacks", async () => {
@@ -3679,6 +3689,85 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
         assert.ok((await stat(join(site, "public", "en", "pages", "labels", "index.html"))).isFile());
       } finally {
         await writeFile(join(site, file), original);
+      }
+    }
+  });
+
+  test("shows and lists the subtitle, the dates, the authors and the tags of pages, posts and docs alike", async () => {
+    const texts = {
+      "pages/shared": ["subtitle: Below <it>\ndate: 2026-11-10\ndateModified: 2026-11-12\nauthor: Ada\ntags: [shared thing]", "WebPage"],
+      "pages/changed": ["dateModified: 2026-11-12\ntags: [Shared thing]", "WebPage"],
+      "pages/plain": ["description: No details.", "WebPage"],
+      "posts/shared": ["subtitle: Below <it>\ndate: 2026-11-11\nauthor: Ada\ntags: [shared thing]", "BlogPosting"],
+      [`books/${firstBook}/shared`]: ["subtitle: Below <it>\ndate: 2026-11-13\nauthor: Ada\ntags: [Shared Thing]", "TechArticle"]
+    };
+    const fileOf = path => join(site, "_content", "en", `${path}.md`);
+    for (const [path, [fields]] of Object.entries(texts)) await writeFile(fileOf(path), `---\ntitle: Shared\n${fields}\n---\n\nText.\n`);
+    try {
+      const result = run(["build"], site);
+      assert.equal(result.status, 0, result.stderr);
+      const tag = '    <p>Tags: <a href="/en/tags/shared-thing/" rel="tag">Shared Thing</a></p>\n    </div>\n    </details>';
+      const details = (date, dates) => `<details class="page-details">\n    <summary>Details${date && ` · <time datetime="${date}">${date}</time>`}</summary>\n    <div>\n${dates}`;
+      for (const [path, [fields, type]] of Object.entries(texts)) {
+        const html = await page(`en/${path}/index.html`);
+        const subtitle = fields.includes("subtitle");
+        assert.equal(html.includes('<p class="subtitle">Below &lt;it&gt;</p>'), subtitle, path);
+        assert.equal(html.includes("page-details"), path !== "pages/plain", path);
+        const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+        const url = `https://example.com/en/${path}/`;
+        const text = graph.find(node => node["@type"] === type && node["@id"].startsWith(`${url}#`));
+        assert.equal(text.alternativeHeadline, subtitle ? "Below <it>" : undefined, path);
+        assert.deepEqual(text.keywords, fields.includes("tags") ? ["Shared Thing"] : undefined, path);
+        const webPage = graph.find(node => node["@id"] === `${url}#webpage`);
+        if (webPage !== text) assert.deepEqual([webPage.alternativeHeadline, webPage.keywords], [undefined, undefined], path);
+      }
+      const shared = await page("en/pages/shared/index.html");
+      assert.ok(shared.includes(details("2026-11-10", '    <p><time datetime="2026-11-10">2026-11-10</time> (updated <time datetime="2026-11-12">2026-11-12</time>)</p>\n' +
+        `    <p class="author">Ada</p>\n${tag}`)), shared);
+      const changed = await page("en/pages/changed/index.html");
+      assert.ok(changed.includes(details("", '    <p>Updated <time datetime="2026-11-12">2026-11-12</time></p>\n' + tag)), changed);
+      // The newest text comes first and spells the tag; the text without a date comes last.
+      const cards = [...(await page("en/tags/shared-thing/index.html")).matchAll(/<article class="post-card">\n  <h2><a href="\/en\/([^"]+)\/">/g)].map(match => match[1]);
+      assert.deepEqual(cards, [`books/${firstBook}/shared`, "posts/shared", "pages/shared", "pages/changed"]);
+      assert.doesNotMatch(await page("en/posts/index.html"), /pages\/shared|books\/[^"]*shared/);
+    } finally {
+      await Promise.all(Object.keys(texts).map(path => rm(fileOf(path), { force: true })));
+    }
+  });
+
+  test("warns of an order and a slug that change nothing, and refuses tags of a page that are no list", async () => {
+    const files = {
+      "pages/useless.md": ["order: 1\nslug: own", ["order"]],
+      "posts/useless.md": ["order: 1", ["order"]],
+      "pages/useless/index.md": ["slug: own", ["slug"]],
+      [`books/${firstBook}/useless/index.md`]: ["order: 1\nslug: own", ["slug"]],
+      [`books/${firstBook}/useless/doc.md`]: ["order: 1\nslug: own", []]
+    };
+    const fileOf = file => join("_content", "en", file);
+    const notFound = fileOf("pages/404.md");
+    const original = await readFile(join(site, notFound), "utf8");
+    try {
+      for (const [file, [fields]] of Object.entries(files)) {
+        await mkdir(dirname(join(site, fileOf(file))), { recursive: true });
+        await writeFile(join(site, fileOf(file)), `---\ntitle: Useless\n${fields}\n---\n\nText.\n`);
+      }
+      await writeFile(join(site, notFound), original.replace("---\n", "---\nslug: own\n"));
+      const { ok, warnings } = JSON.parse(run(["check", "--json"], site).stdout);
+      assert.equal(ok, true);
+      assert.ok(warnings.some(({ file, message }) => file === notFound && message.startsWith('Its field "slug" changes nothing')));
+      for (const [file, [, fields]] of Object.entries(files)) {
+        assert.deepEqual(warnings.filter(warning => warning.file === fileOf(file)).flatMap(({ message }) =>
+          /^Its field "(\w+)" changes nothing/.exec(message)?.[1] ?? []), fields, file);
+      }
+      const file = fileOf("pages/useless.md");
+      await writeFile(join(site, file), "---\ntitle: Useless\ntags: Blyss\n---\n");
+      const result = run(["build"], site);
+      assert.equal(result.status, 1);
+      assert.ok(result.stderr.startsWith(`Cannot build ${file}: `) && result.stderr.includes("tags"), result.stderr);
+    } finally {
+      await writeFile(join(site, notFound), original);
+      for (const path of ["pages/useless.md", "posts/useless.md", "pages/useless", `books/${firstBook}/useless`]) {
+        await rm(join(site, fileOf(path)), { recursive: true, force: true });
       }
     }
   });

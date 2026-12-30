@@ -14,7 +14,7 @@ Blyss has no built-in templates: it renders the content of a page with a content
 - `page.html`: that of the pages, and of every other kind of page without a template of its own.
 - `post.html`: that of the posts.
 - `book.html`: that of the docs.
-- `list.html`: that of the lists (the archive of the posts, the tag index and the pages of each tag). A list is no article of its own. The starter's `list.html` therefore puts it directly into `<main>`, while each card of a post is an `<article>`.
+- `list.html`: that of the lists (the archive of the posts, the tag index and the pages of each tag). A list is no article of its own. The starter's `list.html` therefore puts it directly into `<main>`, while each card of a text is an `<article>`.
 - `hero.html` and `overlay.html`: the templates of the two regions.
 
 Without `home.html`, `book.html` or `list.html`, Blyss uses `page.html`; without a region template, that region is absent.
@@ -23,9 +23,11 @@ Content templates can use these placeholders:
 
 - `{{title}}` and `{{description}}`: the title and the description of the page.
 - `{{subtitle}}`: its `subtitle`, or its description if it has none; `home.html` shows it below the title.
+- `{{subtitleBlock}}`: its `subtitle` as `<p class="subtitle">`, and nothing without one; the starter shows it below the title of pages, posts and docs.
+- `{{detailsBlock}}`: a `<details>` with the next three placeholders inside. Its button shows the label `details` and the `date`. It is empty on the home page, on the not-found page and for a text without any of the three.
 - `{{dateBlock}}`: its `date` (if it has one) and after it its `dateModified` unless they are the same, as in `2026-11-10 (updated 2026-11-12)`. Without a `date`, the modification date stands alone (as in `Updated 2026-11-12`). The label `updated` names it.
-- `{{author}}`: the authors of a text that names them in `authors`, as `<p class="author">`; the starter shows them on posts, beside the date.
-- `{{tags}}`: the tags of a post.
+- `{{author}}`: the authors of a text that names them in `authors`, as `<p class="author">`.
+- `{{tags}}`: the tags of a page, a post or a doc.
 - `{{content}}`: its text; in `list.html`, the list that Blyss generates.
 - `{{basePath}}`: the path of a website [below a path](/en/books/blyss/deployment/#below-a-path), and empty otherwise.
 - The placeholders of the [components](/en/books/blyss/components/).

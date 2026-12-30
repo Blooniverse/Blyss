@@ -13,7 +13,9 @@ The terms of the website in each of its languages. Add a column for each further
 | AI agent | KI-Agent | The label of an agent's contribution |
 | turn | Wechsel | One `{contribution}` of a human or an agent |
 | brief | Briefing | A task for an agent in `_authoring/briefs/` |
-| tag | Schlagwort | A `tags` entry of a post |
+| tag | Schlagwort | A `tags` entry of a page, a post or a doc |
+| subtitle | Untertitel | The line below a title, `subtitle` |
+| details | Details | The button below a title that opens the dates, the authors and the tags |
 | directive | Direktive | A block that names its kind in braces, such as `{figure}`, `{card}` or `{contribution}` |
 | role | Rolle | A word in braces before a code span, such as `{ref}` |
 | callout | Hinweisbox | `{note}`, `{tip}` and the other kinds |

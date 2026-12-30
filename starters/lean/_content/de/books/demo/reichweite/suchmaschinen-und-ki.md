@@ -55,7 +55,7 @@ Dieses Dokument selbst trägt Schema.org-JSON-LD, einen kleinen Graphen von Anga
 Jede Art von Seite erhält den passenden Typ:
 
 - Ein Beitrag ist ein `BlogPosting`, mit seinen Daten und Schlagwörtern.
-- Ein Dokument ist ein `TechArticle`. Seine Seite ist Teil der Startseiten seines Kapitels und seines Buchs.
+- Ein Dokument ist ein `TechArticle`, mit denselben Angaben. Seine Seite ist Teil der Startseiten seines Kapitels und seines Buchs.
 - Das Archiv, die Schlagwörter und die Seite eines Schlagworts sind jeweils eine `CollectionPage` mit der Liste ihrer Inhalte.
 - Jede andere Seite ist eine `WebPage`.
 

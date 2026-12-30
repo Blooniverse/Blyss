@@ -18,6 +18,12 @@ const defaultLabels = {
   undated: "Undated",
   updated: "updated", // before the date of a change, as in "2026-11-10 (updated 2026-11-12)"
   loadingPosts: "Loading older posts…",
+  // The same words on the page of a tag, which lists texts of every type.
+  allTexts: "All texts",
+  newerTexts: "Newer texts",
+  olderTexts: "Older texts",
+  loadingTexts: "Loading older texts…",
+  details: "Details", // the button above the dates, the authors and the tags of a text
   book: "Book",
   onThisPage: "On this page",
   copyMarkdown: "Copy Markdown",

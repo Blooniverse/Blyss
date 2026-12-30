@@ -33,7 +33,7 @@ describe("the files for programs that read no HTML", () => {
     const file = join(site, "blyss.config.js");
     config = (await readFile(file, "utf8")).replace('baseUrl: "https://example.com"', 'baseUrl: "https://example.com/docs"');
     await writeFile(file, config);
-    await writeFile(join(site, "_content/en/posts/export-test.md"), '---\ntitle: "A \\"quoted\\" *title*"\ndescription: "What [it] says"\n' +
+    await writeFile(join(site, "_content/en/posts/export-test.md"), '---\ntitle: "A \\"quoted\\" *title*"\nsubtitle: 2. *Below*\ndescription: "What [it] says"\n' +
       "date: 2031-01-02\ndateModified: 2031-01-03\nauthors:\n  - Ada\n  - Grace\ntags: [Blyss, C++]\ntranslationKey: export-test\nremark: a note\n---\n\nText\n\n<!--\nhidden\n-->\n\n`<!-- code -->`\n");
     await writeFile(join(site, "_content/en/posts/export-draft.md"), "---\ntitle: Left out\ndraft: true\n---\nText.\n");
     await mkdir(join(site, "_content/en/books/exports"), { recursive: true });
@@ -47,8 +47,8 @@ describe("the files for programs that read no HTML", () => {
 
   test("writes the Markdown of a page with only the known fields and without comments, and links it", async () => {
     const markdown = await output("en/posts/export-test/index.md");
-    assert.equal(markdown, '---\ntitle: "A \\"quoted\\" *title*"\ndescription: "What [it] says"\nurl: "https://example.com/docs/en/posts/export-test/"\n' +
-      'language: "en"\ndate: "2031-01-02"\ndateModified: "2031-01-03"\nauthors:\n  - "Ada"\n  - "Grace"\ntags:\n  - "Blyss"\n  - "C++"\n---\n\n# A "quoted" \\*title\\*\n\n' +
+    assert.equal(markdown, '---\ntitle: "A \\"quoted\\" *title*"\nsubtitle: "2. *Below*"\ndescription: "What [it] says"\nurl: "https://example.com/docs/en/posts/export-test/"\n' +
+      'language: "en"\ndate: "2031-01-02"\ndateModified: "2031-01-03"\nauthors:\n  - "Ada"\n  - "Grace"\ntags:\n  - "Blyss"\n  - "C++"\n---\n\n# A "quoted" \\*title\\*\n\n2\\. \\*Below\\*\n\n' +
       'Ada and Grace · 2031-01-02 (updated 2031-01-03) · <https://example.com/docs/en/posts/export-test/>\n\nText\n\n`<!-- code -->`\n');
     assert.equal(parseFrontMatter(markdown).metadata.title, 'A "quoted" *title*');
     const link = '<link rel="alternate" type="text/markdown" href="/docs/en/posts/export-test/index.md">';

@@ -26,7 +26,7 @@ npx blyss check --json                   # check everything, drafts included, wi
 npm run dev                              # serve with drafts on http://localhost:3000, rebuild and reload on each change
 ```
 
-Run `npx blyss check --json` after every change and fix each entry in `errors`. Each names its `file` and (for a front matter, a `.bib` file or the source of a widget) its `line`. The `warnings` do not stop the build. They list missing translations and each field of a front matter that Blyss does not know. Correct such a field, which may be misspelt. They also list each `#` heading in a text, as the title is already its heading. Change such a heading to `##` or deeper. Create files with `blyss new` rather than by hand: it chooses the file name, the URL and the `translationKey`, and never replaces a file.
+Run `npx blyss check --json` after every change and fix each entry in `errors`. Each names its `file` and (for a front matter, a `.bib` file or the source of a widget) its `line`. The `warnings` do not stop the build. They list missing translations and each field of a front matter that Blyss does not know. Correct such a field, which may be misspelt. Remove an `order` or a `slug` that a warning names, as it changes nothing there. They also list each `#` heading in a text, as the title is already its heading. Change such a heading to `##` or deeper. Create files with `blyss new` rather than by hand: it chooses the file name, the URL and the `translationKey`, and never replaces a file.
 
 ## Front matter
 
@@ -41,16 +41,16 @@ Each file starts with a front matter between two lines of `---`. Blyss reads a s
 | --- | --- | --- |
 | `title` | all | The heading of the page. Do not repeat it as `# Heading` in the text. |
 | `description` | all | One sentence for search engines, link previews, the RSS feeds and `/llms.txt`. On a post, it is also the teaser in the archive and on the tag pages. |
-| `subtitle` | home pages mostly | A short line that `home.html` shows below the title in place of the description. |
+| `subtitle` | all | A short line below the title. A home page without it shows its description there. |
 | `translationKey` | all | The same key in every language links the translations. Unique per language. |
-| `date`, `dateModified` | all | `2026-11-26` or `2026-11-26T09:30:00+01:00`. A post shows them; a page or a doc has them in its JSON-LD. |
-| `tags` | posts | `[Tag one, Tag two]`, always a list |
+| `date`, `dateModified` | all | `2026-11-26` or `2026-11-26T09:30:00+01:00`. The page shows them behind its button "Details". |
+| `tags` | all | `[Tag one, Tag two]`, always a list. The page of a tag lists its pages, posts and docs. |
 | `authors` | all | `Ada Lovelace` or `[Ada Lovelace, Grace Hopper]`. An author can also be an `id` of `site.authors` in `blyss.config.js` or a group with `name` and optionally `id`, `orcid`, `url`, `github` and `affiliations`. Without it, the publisher wrote a post or a doc. Never invent such details. |
 | `affiliations` | all | The institutions that the authors name by their `id`: groups with `id`, `name` and `url`. |
 | `license` | all | The URL of a licence or an identifier such as `CC-BY-4.0`. Without it, `site.license` applies. Only a human decides on it. |
 | `thumbnail` | all | The image for search engines, such as `/assets/img/engine.jpg`. |
 | `order` | docs | A number that places the doc in the navigation. |
-| `slug` | all | Only for a URL other than the file name: lower-case letters, digits, hyphens. |
+| `slug` | all but `index.md` and `404.md` | Only for a URL other than the file name: lower-case letters, digits, hyphens. |
 | `draft` | all | `true` keeps the page out of the build. Only `true` or `false`. |
 
 ## Co-authoring in turns

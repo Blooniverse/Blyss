@@ -83,7 +83,6 @@ Blyss beachtet weder `myst.yml` noch den Link oder `_build/`: `npx blyss build` 
 
    - Eine Direktive oder eine Rolle, die Blyss noch nicht kennt, bleibt im Text, wie sie geschrieben ist. Welche das sind und was Sie stattdessen verwenden können, zeigt [Myst in Tabellen](/de/books/myst/tabellen/).
    - Ein Link mit Text auf ein Label, das der Seite fehlt, führt ins Leere.
-   - `tags` wirken nur bei Beiträgen, nicht bei Seiten und Dokumenten.
 
 ## Für beide schreiben
 

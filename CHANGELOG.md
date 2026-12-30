@@ -11,6 +11,10 @@
   `templates/home.html`; JSON-LD keeps `datePublished`. The build and
   `blyss check` warn of each field that Blyss does not know, such as an old
   one.
+- **Tags of pages and docs**: `tags` work on pages and docs as on posts, so
+  the build now stops there too at tags that are no list, or that a tag
+  cannot have. Blyss ignored them before: correct them, or remove those
+  that should not appear on the pages of the tags.
 - **Components as directives**: in Markdown, a component is a directive of
   its name, as in Myst: `` ```{componentSlider} `` in place of
   `` ```{{componentSlider}} ``, and, for a component as it is, the two
@@ -68,11 +72,25 @@
   `blyss new doc --book <name> --slug index "<title>"` starts a book.
 - **Post authors**: `authors` in the front matter of a post, one name or a
   list, names who wrote it in its JSON-LD, its RSS feeds and `{{author}}`,
-  which the starter shows beside the date, as in
-  `2026-12-19 | Ada Lovelace`. To show it, add `{{author}}` to
-  `templates/post.html` below `{{dateBlock}}`, and copy the starter's rule
-  `body[data-kind] article > header p` of `main.css`, in place of
-  `article > header p`, and the three rules below it.
+  which the starter shows with the date (see the next entry).
+- **One front matter for pages, posts and docs**: `subtitle`, `date`,
+  `dateModified`, `authors` and `tags` work alike on all three. The page of
+  a tag lists its pages, posts and docs, and the tag cloud counts them; the
+  archive, `{recentPosts}` and the feed of the posts still hold posts only.
+  The JSON-LD names the subtitle as `alternativeHeadline` and the tags as
+  `keywords`. The starter shows the subtitle below the title, then a button
+  "Details" with the date, which opens the dates, the authors and the tags.
+  The build and `blyss check` warn of an `order` on a page or a post and of a
+  `slug` on an `index.md` or `404.md`, as they change nothing there. To
+  update a website, add `{{subtitleBlock}}` and `{{detailsBlock}}` below the
+  `<h1>` of `templates/page.html`, `post.html` and `book.html`, and remove
+  `{{dateBlock}}`, `{{author}}` and `{{tags}}` there. Copy
+  `static/assets/js/menu.js` and, from the starter's `main.css`, the rules
+  from `body[data-kind] article > header p` to the last one of
+  `.page-details`, all others that name `.page-details`, and those of
+  `.outline-bar`. Add the labels `details`, `allTexts`, `newerTexts`,
+  `olderTexts` and `loadingTexts` to each language; without them, they are
+  in English.
 - **Date of a change**: `{{dateBlock}}` shows a `dateModified` that differs
   from `date` after it, as in `2026-11-10 (updated 2026-11-12)`,
   or alone, as in `Updated 2026-11-12`, with the new label `updated`: add
@@ -83,15 +101,15 @@
   `<head>` of `templates/document.html`.
 - **Markdown for AI agents**: the build writes `index.md` beside the
   `index.html` of each page, post and doc: its Markdown, with its title,
-  URL, language, dates and authors as front matter. Below the title stands
-  the full URL, after the authors and the dates if the text names them. The
-  button "Copy Markdown" copies this line too. The file of a home page
-  holds its hero too, with `heroAfter.md`. `/llms.txt` lists them
-  all; a `static/llms.txt` of your own takes its place. To link each page
-  to its Markdown, add `{{exportLinks}}` to `templates/document.html`
-  below `{{feedLinks}}`. `exports: { markdown: false }` in
-  `blyss.config.js` turns these files off. `blyss serve`, Azure Static Web
-  Apps and Apache send the files as `text/markdown`.
+  subtitle, URL, language, dates and authors as front matter. Below the
+  title and the subtitle stands the full URL, after the authors and the
+  dates if the text names them. The button "Copy Markdown" copies this
+  line too. The file of a home page holds its hero too, with `heroAfter.md`.
+  `/llms.txt` lists them all; a `static/llms.txt` of your own takes its place.
+  To link each page to its Markdown, add `{{exportLinks}}` to
+  `templates/document.html` below `{{feedLinks}}`. `exports: { markdown: false
+  }` in `blyss.config.js` turns these files off. `blyss serve`, Azure Static
+  Web Apps and Apache send the files as `text/markdown`.
 - **One RDF graph per language**: the build writes
   `/<language>/graph.jsonld`, which unites the JSON-LD of all pages of a
   language, with each node once. `/llms.txt` lists it, and
@@ -109,7 +127,8 @@
   `author`, `license` and `image` in the JSON-LD. `site.authors`,
   `site.affiliations` and `site.license` in `blyss.config.js` describe
   authors once and set the licence of the website. The templates show
-  nothing new. A field without a value counts as a missing one.
+  only the names of the authors. A field without a value counts as a
+  missing one.
   Blyss ignored these fields before: the build now stops at an
   unknown licence and at an image that is missing, so correct or remove
   them.
@@ -153,7 +172,7 @@
 - **Links**: a link that leads away from `site.baseUrl` opens in a new tab,
   with `rel=noopener`, also in components and the live demo; a link of
   `mainNavigation` can show an `icon` in place of its text.
-- **Page parts**: a page's `subtitle` fills `{{subtitle}}`;
+- **Page parts**: the `subtitle` of a home page fills `{{subtitle}}`;
   `_content/<language>/footer.md` fills `{{footerSections}}`, each `####`
   heading a column: add it to the footer of `templates/document.html`, as
   the starter has it; a dropdown with the class `commands` shows a list of

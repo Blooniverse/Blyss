@@ -192,10 +192,28 @@ time { color: var(--color202grey); }
 :is(article, body[data-kind="list"] main) > header { margin-bottom: 1rem; }
 /* body[data-kind] outweighs the class in :is(p, …, .admonition) above, so the lines below the title stay tight. */
 body[data-kind] article > header p { margin: 0; font-size: .9rem; }
+body[data-kind] article > header .subtitle { font-size: 1.1rem; }
 article > header p:has(> time) { color: var(--color202grey); }
-/* The date and the authors of a post share a line: 2026-12-19 | Ada Lovelace. */
-article > header p:has(> time):has(+ .author), article > header p:has(> time) + .author { display: inline-block; }
-article > header p:has(> time) + .author::before { content: "| "; content: "| " / ""; color: var(--color202grey); }
+/* {{dateBlock}} and {{author}} in a template share a line: 2026-12-19 | Ada Lovelace. */
+article > header > p:has(> time):has(+ .author), article > header > p:has(> time) + .author { display: inline-block; }
+article > header > p:has(> time) + .author::before { content: "| "; content: "| " / ""; color: var(--color202grey); }
+/* The details of a text, {{detailsBlock}}: a button at the far left opens its dates, authors and tags over the text;
+   assets/js/menu.js closes them as it closes the menus of the top bar. */
+.page:has(.page-details) { isolation: isolate; } /* keeps the details below the top bar */
+.page-details { position: relative; z-index: 4; width: fit-content; height: 2rem; padding: .3rem 0; text-align: start; }
+.page-details > summary { width: fit-content; list-style: none; white-space: nowrap; }
+.page-details > summary::-webkit-details-marker { display: none; }
+:is(.page-details > summary, .outline-bar button) {
+  padding: .15em .6em;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: .8rem;
+  color: var(--color202);
+  background: var(--card);
+  cursor: pointer;
+}
+body[data-kind] article > header .page-details p + p { margin-top: .25em; }
 /* The button "Copy Markdown" floats at the top right of the page, so that a long title wraps around it. */
 /* The heading beside the button is a box over the whole width, which would otherwise take the clicks. */
 .copy-markdown { position: relative; z-index: 1; float: right; margin-left: 1rem; font-size: .8rem; letter-spacing: normal; text-align: right; }
@@ -397,7 +415,7 @@ nav a:hover > img { opacity: .7; }
 .site-bar summary::after { content: "▾"; margin-left: .25em; }
 .site-bar summary > img { display: inline-block; width: auto; height: 1.25em; vertical-align: middle; }
 .site-bar details:has([aria-current]) > summary { font-weight: 700; }
-.site-bar details > ul {
+:is(.site-bar details > ul, .page-details > div) {
   position: absolute;
   top: calc(100% + .4rem);
   left: 0;
@@ -553,22 +571,15 @@ body[data-kind="book"] > .page { container-type: inline-size; isolation: isolate
       justify-content: flex-end;
       position: sticky;
       top: var(--bar-current-height, var(--bar-height));
-      z-index: 3; /* above the sticky heads of tables */
+      z-index: 3; /* above the sticky heads of tables, below the details */
       height: 2rem;
       margin-bottom: .5rem;
       padding: .3rem 0;
       background: #fff;
     }
-    .outline-bar button {
-      padding: .15em .6em;
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      font: inherit;
-      font-size: .8rem;
-      color: var(--color202);
-      background: var(--card);
-      cursor: pointer;
-    }
+    /* The strip starts in the row of the details, which lie above it, and leaves them behind as the text scrolls. */
+    .book article:has(> .outline-bar) > header:has(> .page-details) { margin-bottom: 0; }
+    .book article > header:has(> .page-details) ~ .outline-bar { margin-top: -2rem; }
     .book article > header + nav[popover]:not(:popover-open) { display: none; }
     .book article > header + nav:popover-open {
       position: fixed;
@@ -802,6 +813,16 @@ body[data-kind="list"][data-align="centerLeft"] main > header { max-width: var(-
 @media print {
   body[data-kind="home"] article > h3 { color: var(--color202); -webkit-text-fill-color: currentcolor; background: none; }
   :where(.hero-panel, .hero-after) h3 { color: var(--color202); background: none; }
+}
+/* Print shows the details of a text in full and without their button. A browser that cannot open closed details for
+   print keeps the button, which has the date. */
+@media print {
+  @supports selector(::details-content) {
+    .page-details { height: auto; padding: 0; }
+    .page-details > summary { display: none; }
+    .page-details::details-content { display: block; content-visibility: visible; }
+    article > header > .page-details > div { position: static; width: auto; max-width: none; padding: 0; border: 0; box-shadow: none; }
+  }
 }
 /* Each component brings its own styles from components/ and keeps its distance below itself. The last element of the
    hero, of the content after it and of the overlay leaves the space below it to their padding. */

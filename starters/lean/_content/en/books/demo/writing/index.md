@@ -17,7 +17,7 @@ With Blyss, you write plain text files and get a whole website: lasting pages, d
 
 1. [Pages](/en/books/demo/writing/pages/): lasting pages such as "About", each at a clean address.
 2. [Posts](/en/books/demo/writing/posts/): dated news and stories, with the newest wherever you want them.
-3. [Tags and the archive](/en/books/demo/writing/tags-and-archive/): every post found by its topic, in lists that keep on loading.
+3. [Tags and the archive](/en/books/demo/writing/tags-and-archive/): every text found by its topic, in lists that keep on loading.
 4. [Books](/en/books/demo/writing/books/): as many books as you like, each with its own navigation and feed.
 5. [Book navigation](/en/books/demo/writing/book-navigation/): the side navigation, "On this page" and the links to the previous and the next doc.
 6. [Copy Markdown](/en/books/demo/writing/copy-markdown/): one button hands the text of a doc, a page or a post to your notes or an AI assistant.

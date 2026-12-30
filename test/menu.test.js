@@ -28,7 +28,7 @@ function load({ clientWidth = 360, right = 300, menus = 1 } = {}) {
     activeElement: null,
     documentElement: { clientWidth, style: { setProperty: (name, value) => { properties[name] = value; } } },
     querySelector: selector => (selector === ".site-bar" ? bar : null),
-    querySelectorAll: selector => (selector === ".site-bar details" ? [menu].slice(0, menus) : []),
+    querySelectorAll: selector => (selector === ".site-bar details, .page-details" ? [menu].slice(0, menus) : []),
     addEventListener: (type, handler) => { handlers[type] = handler; }
   };
   class ResizeObserver {

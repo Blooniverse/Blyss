@@ -28,9 +28,13 @@ Für das Front Matter gilt:
 - Ein Feld ohne Wert enthält, was die Zeilen darunter enthalten: eine Liste oder eine Gruppe von Feldern. Die Einträge einer Liste beginnen mit `- `; die Felder einer Gruppe sind tiefer eingerückt als das Feld, zu dem sie gehören. Die [Einstellungen einer Komponente](/de/books/blyss/komponenten/#blöcke-pro-verwendung) nutzen dies, und `tags` kann eine solche Liste sein.
 - Der Build stoppt bei einem Feld, das zweimal vorkommt, und bei einer Zeile, die weder Feld noch Listeneintrag ist. Eine Zeile, die mit `#` beginnt, ist ein Kommentar.
 - Ein Wert darf in Anführungszeichen stehen, etwa `title: "Blyss: eine Einführung"`. In einer Liste verhindern sie, dass ein Text mit Doppelpunkt als Feld gelesen wird: `- "Blyss: eine Einführung"`.
-- `date` ist der Tag der Veröffentlichung. Es ist ebenso wie `dateModified` ein Datum, etwa `2026-11-10` oder mit Uhrzeit `2026-11-10T09:30:00+01:00`; jeder andere Wert stoppt den Build. Ein Beitrag zeigt sein `dateModified` nach seinem `date`, sofern es abweicht, wie in `2026-11-10 (aktualisiert am 2026-11-12)`. Ein Beitrag ohne Veröffentlichungsdatum zeigt nur das Datum seiner Änderung, wie in `Aktualisiert am 2026-11-12`. Das JSON-LD nennt beide (das `date` als `datePublished`), die Sitemap das `dateModified`.
+- `date` ist der Tag der Veröffentlichung. Es ist ebenso wie `dateModified` ein Datum, etwa `2026-11-10` oder mit Uhrzeit `2026-11-10T09:30:00+01:00`; jeder andere Wert stoppt den Build. Die Seite zeigt ihr `dateModified` nach ihrem `date`, sofern es abweicht, wie in `2026-11-10 (aktualisiert am 2026-11-12)`. Ein Text ohne Veröffentlichungsdatum zeigt nur das Datum seiner Änderung, wie in `Aktualisiert am 2026-11-12`. Das JSON-LD nennt beide (das `date` als `datePublished`), die Sitemap das `dateModified`.
+- `subtitle` ist eine Zeile unter dem Titel. Das JSON-LD nennt sie als `alternativeHeadline`.
 - `translationKey` verknüpft eine Seite mit ihren [Übersetzungen](/de/books/blyss/verfassen/uebersetzungen/) in den anderen Sprachen.
 - Ein Feld, das Blyss nicht kennt, ändert nichts. Das gilt etwa für ein falsch geschriebenes `titel` oder ein Feld, das nur Myst nutzt. Der Build und `blyss check` warnen vor solchen Feldern.
+- Beide warnen auch vor zwei Feldern, wo diese nichts ändern: Nur Dokumente haben ein `order`. Die Startseite eines Verzeichnisses (`index.md`) und die Fehlerseite haben keinen `slug`.
+
+Seiten, Beiträge und Dokumente teilen sich diese Felder, bis auf `order`. Der Starter zeigt sie überall gleich: den Untertitel unter dem Titel, dann den Button "Details" mit dem Datum. Ein Klick darauf öffnet die Daten, die Verfassenden und die [Schlagwörter](#beiträge-und-listen) über dem Text. Ein Text ohne diese Angaben hat keinen Button, ebenso wenig die Startseite.
 
 Die Felder heißen wie in [Myst](https://mystmd.org/guide/frontmatter): `title`, `subtitle`, `description`, `date`, `authors` (auch `author` geschrieben), `affiliations`, `license`, `thumbnail` und `tags`. Blyss weicht von Myst ab, wo eine Website mehr braucht oder die Engine kleiner bleibt:
 
@@ -86,7 +90,7 @@ thumbnail: /assets/img/engine.jpg
 ---
 ```
 
-Der Build schreibt sie in das JSON-LD der Seite, für Suchmaschinen und andere Programme. Die Vorlagen des Starters zeigen nur die Namen der Verfassenden, und nur bei Beiträgen. Alle diese Felder sind optional: Ein Feld ohne Wert zählt als fehlend.
+Der Build schreibt sie in das JSON-LD der Seite, für Suchmaschinen und andere Programme. Der Starter zeigt nur die Namen der Verfassenden, hinter dem Button "Details". Alle diese Felder sind optional: Ein Feld ohne Wert zählt als fehlend.
 
 ### Verfassende
 
@@ -147,7 +151,7 @@ draft: true
 Der Build lässt einen Entwurf aus, als gäbe es seine Datei nicht. Ein Entwurf:
 
 - hat keine eigene Seite;
-- erscheint in keiner Liste von Beiträgen, auf keiner Schlagwortseite und in keiner Navigation;
+- erscheint in keinem Archiv, auf keiner Schlagwortseite und in keiner Navigation;
 - steht nicht unter den Übersetzungen einer anderen Seite;
 - steht nicht in `sitemap.xml`.
 
@@ -159,21 +163,21 @@ Um einen Entwurf zu veröffentlichen, entfernen Sie das Feld oder setzen es auf 
 
 ## Beiträge und Listen
 
-Beiträge können Tags als `tags: [Blyss, Markdown]` oder als YAML-Liste erhalten. Wie in Myst ist ein Text wie `tags: Blyss, Markdown` keine Liste und stoppt den Build.
+Seiten, Beiträge und Dokumente können Schlagwörter als `tags: [Blyss, Markdown]` oder als YAML-Liste erhalten. Wie in Myst ist ein Text wie `tags: Blyss, Markdown` keine Liste und stoppt den Build.
 
-Ein Beitrag kann in `authors` nennen, wer ihn [verfasst](#verfassende) hat: einen Namen (wie in `authors: Ada Lovelace`) oder mehrere (wie in `authors: [Ada Lovelace, Grace Hopper]` oder als YAML-Liste). Ein Name darf ein Komma enthalten, wie in `authors: "Doe, Jane"`, da nur eine Liste mehrere Namen nennt. Der Beitrag zeigt sie neben seinem Datum, wie in `2026-12-19 | Ada Lovelace`. Sein JSON-LD nennt jeden als `Person`, und seine RSS-Feeds nennen ihn als `dc:creator`. Ohne `authors` hat der Publisher der Website den Beitrag verfasst; ein Name, der `site.publisher.name` entspricht, ist ebenfalls der Publisher.
+Ein Text kann in `authors` nennen, wer ihn [verfasst](#verfassende) hat: einen Namen (wie in `authors: Ada Lovelace`) oder mehrere (wie in `authors: [Ada Lovelace, Grace Hopper]` oder als YAML-Liste). Ein Name darf ein Komma enthalten, wie in `authors: "Doe, Jane"`, da nur eine Liste mehrere Namen nennt. Seine Seite zeigt sie unter seinen Daten. Sein JSON-LD nennt jeden als `Person`, und die RSS-Feeds der Beiträge und Dokumente nennen ihn als `dc:creator`. Ohne `authors` hat der Publisher der Website einen Beitrag oder ein Dokument verfasst; ein Name, der `site.publisher.name` entspricht, ist ebenfalls der Publisher.
 
-Blyss listet die Beiträge von selbst auf:
+Blyss listet die Beiträge im Archiv auf und alle Texte mit Schlagwörtern auf deren Seiten:
 
 - Es erzeugt pro Sprache das Archiv `/de/posts/`, den Index `/de/tags/` und Seiten wie `/de/tags/markdown/`. Belegen Sie diese URLs nicht mit eigenen Inhalten: Kollisionen mit anderen Dateien oder generierten Seiten stoppen den Build.
 - Tags erhalten ASCII-Slugs: `Über Blyss` wird `/de/tags/uber-blyss/`.
-- Gleiche Slugs verbinden Tagseiten über Sprachen hinweg; angezeigt wird die Schreibweise des neuesten Beitrags.
-- Der Index der Schlagwörter ist eine *Schlagwortwolke* über die ganze Breite der Seite: Die Schlagwörter stehen alphabetisch, jedes mit der Zahl seiner Beiträge. Je mehr Beiträge ein Schlagwort hat, desto größer ist es. Sein `data-weight` reicht in logarithmischen Stufen von `1` für das seltenste bis `9` für das häufigste Schlagwort. So bleiben auch die Unterschiede zwischen den selteneren sichtbar. Haben alle gleich viele Beiträge, erhalten alle `1`. Das Stylesheet des Starters richtet die Schriftgröße nach diesem Gewicht, und ein eigenes Theme kann es ebenso tun. Dieses Stylesheet zeichnet die Wolke außerdem zerzaust, getönt von Gelb zu Blau wie der Rahmen der Seite.
-- Archiv und Tagseiten sind nach Datum absteigend sortiert und zeigen `pagination.pageSize` Beiträge pro Seite; weitere Seiten liegen etwa unter `/de/posts/page/2/` und `/de/tags/markdown/page/2/`. Links führen zu neueren und älteren Beiträgen.
-- Jede Seite einer solchen Liste zeigt ihre Beiträge als Karten: mit Titel, Datum, Anreißer (der `description`), Schlagwörtern und einem Link "Weiterlesen". Ein Beitrag ohne Beschreibung erhält eine Karte ohne Anreißer.
-- Neben den Karten listet ein Index alle Beiträge der Liste auf, nach Jahren eingeklappt. Jedes Jahr bleibt geschlossen, bis Leserinnen und Leser es öffnen. Der Index braucht keine eigene Seitennavigation.
+- Gleiche Slugs verbinden Tagseiten über Sprachen hinweg; angezeigt wird die Schreibweise des neuesten Textes.
+- Der Index der Schlagwörter ist eine *Schlagwortwolke* über die ganze Breite der Seite: Die Schlagwörter stehen alphabetisch, jedes mit der Zahl seiner Texte. Je mehr Texte ein Schlagwort hat, desto größer ist es. Sein `data-weight` reicht in logarithmischen Stufen von `1` für das seltenste bis `9` für das häufigste Schlagwort. So bleiben auch die Unterschiede zwischen den selteneren sichtbar. Haben alle gleich viele Texte, erhalten alle `1`. Das Stylesheet des Starters richtet die Schriftgröße nach diesem Gewicht, und ein eigenes Theme kann es ebenso tun. Dieses Stylesheet zeichnet die Wolke außerdem zerzaust, getönt von Gelb zu Blau wie der Rahmen der Seite.
+- Archiv und Tagseiten sind nach Datum absteigend sortiert und zeigen `pagination.pageSize` Texte pro Seite; weitere Seiten liegen etwa unter `/de/posts/page/2/` und `/de/tags/markdown/page/2/`. Links führen zu neueren und älteren Texten.
+- Jede Seite einer solchen Liste zeigt ihre Texte als Karten: mit Titel, Datum, Anreißer (der `description`), Schlagwörtern und einem Link "Weiterlesen". Ein Text ohne Beschreibung erhält eine Karte ohne Anreißer.
+- Neben den Karten listet ein Index alle Texte der Liste auf, nach Jahren eingeklappt. Jedes Jahr bleibt geschlossen, bis Leserinnen und Leser es öffnen. Der Index braucht keine eigene Seitennavigation.
 - Mit `alignOther: "centerLeft"` steht die Überschrift einer Liste am Anfang der Textspalte, nicht der breiteren Liste. Dort steht auch die Überschrift jeder anderen Seite.
-- `static/assets/js/post-stream.js` des Starters setzt die Karten beim Scrollen fort: Kommt die Seitennavigation in Sicht, fügt das Skript die Karten der nächsten Seite an. Das geschieht zweimal hintereinander; danach fügt jeder Klick auf "Ältere Beiträge" eine weitere Seite an. Ohne Javascript führt die Seitennavigation von Seite zu Seite. Die Labels `readMore`, `allPosts`, `undated` (die Gruppe der Beiträge ohne Datum) und `loadingPosts` übersetzen die Texte der Listen.
+- `static/assets/js/post-stream.js` des Starters setzt die Karten beim Scrollen fort: Kommt die Seitennavigation in Sicht, fügt das Skript die Karten der nächsten Seite an. Das geschieht zweimal hintereinander; danach fügt jeder Klick auf "Ältere Beiträge" (bei einem Schlagwort "Ältere Texte") eine weitere Seite an. Ohne Javascript führt die Seitennavigation von Seite zu Seite. Die Labels `readMore`, `allPosts`, `undated` (die Gruppe der Texte ohne Datum) und `loadingPosts` übersetzen die Wörter der Listen. Die Seiten der Schlagwörter nutzen stattdessen `allTexts`, `newerTexts`, `olderTexts` und `loadingTexts`.
 
 Die [Direktive](/de/books/blyss/verfassen/markdown-wuerze/#direktiven) `{recentPosts}` zeigt die drei neuesten Beiträge ihrer Sprache, geordnet nach `date`. Sie funktioniert in Seiten, Beiträgen und Dokumenten, in Fragmenten wie `footer.md` sowie im Hero und im Overlay. Lassen Sie sie leer, ohne Optionen und ohne Text:
 
@@ -182,7 +186,7 @@ Die [Direktive](/de/books/blyss/verfassen/markdown-wuerze/#direktiven) `{recentP
 ```
 ````
 
-Dokumente gehören weder dazu noch ins Archiv oder zu Tags.
+Seiten und Dokumente gehören weder dazu noch ins Archiv.
 
 ## Fragmente und Komponenten
 

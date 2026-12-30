@@ -7,7 +7,7 @@ translationKey: blyss-authoring
 
 Alle Inhalte sind Markdown in `_content/<Sprache>/`, mit einem Verzeichnis für jede Art von Inhalt:
 
-- [Seiten und Beiträge](/de/books/blyss/verfassen/seiten-und-beitraege/): einzelne Seiten in `pages/` und datierte Beiträge mit Schlagwörtern in `posts/`, mit ihrem Front Matter und ihren URLs.
+- [Seiten und Beiträge](/de/books/blyss/verfassen/seiten-und-beitraege/): einzelne Seiten in `pages/` und datierte Beiträge in `posts/`, mit ihrem Front Matter, ihren Schlagwörtern und ihren URLs.
 - [Bücher](/de/books/blyss/verfassen/buecher/): die Dokumente einer Dokumentation wie dieser. Sie liegen im Verzeichnis jedes Buchs in `books/` und haben ihre [Abschnitte](/de/books/blyss/verfassen/buecher/dokumente/) und ihre [Navigation](/de/books/blyss/verfassen/buecher/navigation/).
 - [Übersetzungen](/de/books/blyss/verfassen/uebersetzungen/): wie Blyss die Fassungen einer Seite in mehreren Sprachen verknüpft.
 - [Markdown-Würze](/de/books/blyss/verfassen/markdown-wuerze/): Aufgabenlisten, Hinweisboxen, hervorgehobener Code, Formeln, Abbildungen, Diagramme, Quellenangaben und Fußnoten.

@@ -81,24 +81,28 @@ export function heroMarkdown(hero, fragments, names) {
   return [...parts.values()].filter(Boolean).join("\n\n");
 }
 
+// A text as a paragraph, not as the list that a start such as "3. Klasse" would make of it.
+const paragraphOf = text => text.replace(/^(\d*)([-+.)])(?=\s)/, "$1\\$2");
+
 // The paragraph below the title: the full URL of the page, and before it the authors and the dates that the text names,
-// as a post shows them. A copied text thus tells where it is from. A name can start as a list does, such as "3. Klasse".
+// as a post shows them. A copied text thus tells where it is from.
 function bylineOf(record) {
   const parts = [escapeMarkdown(authorsOf(record)), datesOf(record, { text: escapeMarkdown }), `<${record.canonicalUrl}>`];
-  return parts.filter(Boolean).join(" · ").replace(/^(\d*)([-+.)])(?=\s)/, "$1\\$2");
+  return paragraphOf(parts.filter(Boolean).join(" · "));
 }
 
-// The Markdown of a page as a file of its own, below its title as a heading, if it has one, and its byline, and above
-// that of its hero, if it shows one. Its front matter holds only these fields, never one that is meant for the build or
+// The Markdown of a page as a file of its own, below its title as a heading and its subtitle, if it has them, and its
+// byline, and above that of its hero, if it shows one. Its front matter holds only these fields, never one that is meant for the build or
 // that Blyss does not know, which can be a note of the author. The button "Copy Markdown" copies what follows the front
 // matter (see copy-markdown.js of the starter).
 function renderMarkdown(record, site, hero, names) {
-  const { title, description, date, dateModified } = record.metadata;
-  const fields = { title: title || site.name, description, url: record.canonicalUrl, language: record.languageConfig.locale, date, dateModified,
+  const { title, subtitle, description, date, dateModified } = record.metadata;
+  const fields = { title: title || site.name, subtitle, description, url: record.canonicalUrl, language: record.languageConfig.locale, date, dateModified,
     authors: record.authors && authorNamesOf(record), tags: record.tags?.map(tag => tag.name) };
   const lines = Object.entries(fields).filter(([, value]) => value?.length).map(([field, value]) =>
     (Array.isArray(value) ? `${field}:\n${value.map(item => `  - ${quoted(item)}`).join("\n")}` : `${field}: ${quoted(value)}`));
-  const parts = [`---\n${lines.join("\n")}\n---`, title ? `# ${escapeMarkdown(title)}` : "", bylineOf(record),
+  const parts = [`---\n${lines.join("\n")}\n---`, title ? `# ${escapeMarkdown(title)}` : "",
+    subtitle ? paragraphOf(escapeMarkdown(subtitle)) : "", bylineOf(record),
     trimmed(record.markdown, { names, followed: Boolean(hero) }), hero];
   return `${parts.filter(Boolean).join("\n\n")}\n`;
 }

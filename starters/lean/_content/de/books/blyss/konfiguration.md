@@ -11,7 +11,7 @@ Die Kommentare in `blyss.config.js` erklären die Einstellungen des Starters und
 
 Weitere Einstellungen:
 
-- `pagination.pageSize` legt die Anzahl der Beiträge je Archiv- und Schlagwortseite fest. Der Standard ist 10; erlaubt sind positive ganze Zahlen.
+- `pagination.pageSize` legt die Anzahl der Texte je Archiv- und Schlagwortseite fest. Der Standard ist 10; erlaubt sind positive ganze Zahlen.
 - `books` ordnet die [Bücher](/de/books/blyss/verfassen/buecher/#mehrere-bücher) der Website (die Verzeichnisse von `_content/<Sprache>/books/`). Die genannten kommen zuerst; die übrigen folgen nach ihrem Namen.
 - `mainNavigation` zählt die Links der Kopfleiste auf; siehe [Hauptnavigation](#hauptnavigation).
 - `site.authors`, `site.affiliations` und `site.license` beschreiben Verfassende und ihre Institutionen einmal und legen die Lizenz der Website fest. Alle drei sind optional; siehe [Verfassende, Lizenz und Bild](/de/books/blyss/verfassen/seiten-und-beitraege/#verfassende-lizenz-und-bild).
