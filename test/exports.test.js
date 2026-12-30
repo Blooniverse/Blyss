@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { prepare } from "../src/build/build.js";
-import { heroMarkdown, renderGraph, withoutComments } from "../src/build/exports.js";
+import { createMarkdownFiles, heroMarkdown, renderGraph, withoutComments } from "../src/build/exports.js";
 import { parseFrontMatter } from "../src/build/front-matter.js";
 import { useTestContent } from "./site.js";
 
@@ -218,6 +218,13 @@ test("keeps all that a page tells of itself where another one describes it in pa
   const own = { "@context": "c", "@graph": [{ "@id": "a", name: "A", description: "All" }] };
   const part = { "@context": "c", "@graph": [{ "@id": "a", name: "A" }] };
   for (const graphs of [[own, part], [part, own]]) assert.deepEqual(JSON.parse(renderGraph(graphs))["@graph"], own["@graph"]);
+});
+
+test("links the graphs in llms.txt below a base URL with a parenthesis", () => {
+  const config = { site: { name: "Site", defaultLanguage: "en", languages: { en: { label: "English", labels: {} } } } };
+  const [llms] = createMarkdownFiles(config, [], { locate: () => ({}), booksOf: () => [],
+    graphs: [{ languageKey: "en", canonicalUrl: "https://example.com/docs)archive/en/graph.jsonld" }] });
+  assert.ok(llms.text.includes("- [English: JSON-LD](https://example.com/docs%29archive/en/graph.jsonld)\n"), llms.text);
 });
 
 test("leaves out the comments on lines of their own, and keeps every other text as written", () => {

@@ -100,11 +100,11 @@ const graphName = "graph.jsonld";
 // pages, in a section for the pages, the posts and each book of each language. The default language comes first.
 function renderLlms(config, records, booksOf, graphs) {
   const { site } = config;
+  // A parenthesis in the URL would end that of the link.
+  const link = (text, url) => `[${text}](${url.replaceAll("(", "%28").replaceAll(")", "%29")})`;
   const line = record => {
     const { title, description } = record.metadata;
-    // A parenthesis in the URL would end that of the link.
-    const url = markdownUrlOf(record.canonicalUrl).replaceAll("(", "%28").replaceAll(")", "%29");
-    return `- [${escapeMarkdown(title || site.name)}](${url})${description ? `: ${escapeMarkdown(description)}` : ""}`;
+    return `- ${link(escapeMarkdown(title || site.name), markdownUrlOf(record.canonicalUrl))}${description ? `: ${escapeMarkdown(description)}` : ""}`;
   };
   const keys = Object.keys(site.languages).sort((left, right) => (right === site.defaultLanguage) - (left === site.defaultLanguage));
   const summary = site.languages[site.defaultLanguage].description;
@@ -121,7 +121,7 @@ function renderLlms(config, records, booksOf, graphs) {
   // llmstxt.org names the section of what a reader in a hurry can skip "Optional".
   if (graphs.length) {
     parts.push(`## Optional\n\n${graphs.map(({ languageKey, canonicalUrl }) =>
-      `- [${escapeMarkdown(site.languages[languageKey].label)}: JSON-LD](${canonicalUrl})`).join("\n")}`);
+      `- ${link(`${escapeMarkdown(site.languages[languageKey].label)}: JSON-LD`, canonicalUrl)}`).join("\n")}`);
   }
   return `${parts.join("\n\n")}\n`;
 }
