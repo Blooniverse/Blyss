@@ -3,11 +3,11 @@
       <main>
         <article>
           <header>
-            <h1>{{title}}</h1>
             <div class="copy-markdown" hidden data-markdown="{{markdownBase64}}" data-copied="{{markdownCopiedLabel}}" data-failed="{{markdownCopyFailedLabel}}" data-unavailable="{{markdownCopyUnavailableLabel}}">
               <button type="button">{{copyMarkdownLabel}}</button>
               <span role="status"></span>
             </div>
+            <h1>{{title}}</h1>
           </header>
 {{bookToc}}
           <script src="/assets/js/page-outline.js"></script>
@@ -17,4 +17,3 @@
       </main>
     </div>
     <script src="/assets/js/book-navigation.js" defer></script>
-    <script src="/assets/js/copy-markdown.js" defer></script>

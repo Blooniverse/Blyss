@@ -14,7 +14,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const cli = join(root, "bin", "blyss.js");
 const script = await readFile(join(root, "starters/lean/static/assets/js/copy-markdown.js"), "utf8");
 
-describe("copying documentation Markdown", () => {
+describe("copying Markdown", () => {
   let site;
   const body = '\nGrüße & <tag href="/hello"> "quoted"\n\n```{componentSlider}\n```\n\n```html\n</script>\n```\n';
   const title = 'Copy: "test" *bold* & <tag> [link](https://example.com) # person@example.com www.example.com';
@@ -59,10 +59,19 @@ describe("copying documentation Markdown", () => {
     const german = await page(`de/${book}/kopieren`);
     assert.equal(Buffer.from(german.match(/data-markdown="([^"]*)"/)[1], "base64").toString("utf8"), "# Kopieren\n\nDer *Text*.\n");
     assert.match(german, /<button type="button">Markdown kopieren<\/button>/);
-    for (const path of ["en", "en/pages/about", "en/posts/copy-test-post", "en/posts"]) {
-      assert.doesNotMatch(await page(path), /class="copy-markdown"/, path);
-    }
     assert.ok(!(await readdir(join(site, "public", "en", book))).includes("private-draft"));
+  });
+
+  test("copies the Markdown of pages and posts, but offers none on home pages, lists and not-found pages", async () => {
+    const post = await page("en/posts/copy-test-post");
+    assert.equal(Buffer.from(post.match(/data-markdown="([^"]*)"/)[1], "base64").toString("utf8"), "# Post\n\nPost body.\n");
+    assert.match(await page("en/pages/about"), /data-markdown="[^"]+"/);
+    for (const html of [await page("en"), await page("de"), await page("en/posts"), await readFile(join(site, "public", "en", "404.html"), "utf8")]) {
+      assert.doesNotMatch(html, /data-markdown="[^"]/);
+    }
+    const container = { hidden: true, dataset: { markdown: "" } };
+    runInNewContext(script, { document: { querySelector: () => container } });
+    assert.equal(container.hidden, true);
   });
 
   test("leaves out front matter when there is no authored title", async () => {
@@ -81,6 +90,7 @@ describe("copying documentation Markdown", () => {
   test("copies Unicode Markdown and reports success or failure", async () => {
     let clipboardText;
     let click;
+    let clear;
     const status = { textContent: "" };
     const button = { addEventListener: (event, handler) => { assert.equal(event, "click"); click = handler; } };
     const container = {
@@ -90,27 +100,31 @@ describe("copying documentation Markdown", () => {
     };
     const clipboard = { writeText: async text => { clipboardText = text; } };
     const context = { document: { querySelector: () => container }, navigator: { clipboard },
-      window: { isSecureContext: true }, atob, Uint8Array, TextDecoder };
+      window: { isSecureContext: true }, setTimeout: callback => { clear = callback; }, clearTimeout() {}, atob, Uint8Array, TextDecoder };
     runInNewContext(script, context);
     assert.equal(container.hidden, false);
     await click();
     assert.equal(clipboardText, copied);
     assert.equal(status.textContent, "Copied");
+    clear();
+    assert.equal(status.textContent, "");
     clipboard.writeText = async () => { throw new Error("Permission denied"); };
     await click();
     assert.equal(status.textContent, "Failed");
   });
 
-  test("disables copying and explains when clipboard access is unavailable", () => {
+  test("explains when clipboard access is unavailable", async () => {
     for (const [clipboard, isSecureContext] of [[undefined, true], [{ writeText() {} }, false]]) {
+      let click;
       const status = { textContent: "" };
-      const button = { disabled: false };
-      const container = { hidden: true, dataset: { unavailable: "Unavailable" },
+      const button = { addEventListener: (event, handler) => { click = handler; } };
+      const container = { hidden: true, dataset: { markdown: "QQ==", unavailable: "Unavailable" },
         querySelector: selector => selector === "button" ? button : status };
       runInNewContext(script, { document: { querySelector: () => container }, navigator: { clipboard },
-        window: { isSecureContext } });
+        window: { isSecureContext }, setTimeout() {}, clearTimeout() {} });
       assert.equal(container.hidden, false);
-      assert.equal(button.disabled, true);
+      assert.equal(status.textContent, "");
+      await click();
       assert.equal(status.textContent, "Unavailable");
     }
   });

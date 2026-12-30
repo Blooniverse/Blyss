@@ -30,7 +30,8 @@ Die Inhaltsvorlagen kennen diese Platzhalter:
 - `{{basePath}}`: der Pfad einer Website [unterhalb eines Pfads](/de/books/blyss/bereitstellung/#unterhalb-eines-pfads), sonst leer.
 - Die Platzhalter der [Komponenten](/de/books/blyss/komponenten/).
 - In `book.html` zusätzlich `{{bookNavigation}}`, `{{bookToc}}` und `{{bookPager}}`: Navigation, Inhaltsverzeichnis sowie vorheriges und nächstes Dokument. Außerhalb von Dokumenten sind sie leer. Mehr dazu unter [Navigation](/de/books/blyss/verfassen/buecher/navigation/).
-- `{{bookMarkdownBase64}}`: der geschriebene Text eines Dokuments ohne das Front Matter. Der `title` des Dokuments steht, falls vorhanden, als Markdown-Überschrift davor. Beides ist zusammen als UTF-8-Base64 kodiert. Außerhalb von Dokumenten ist der Platzhalter leer. Der Starter verwendet ihn für den Button zum Kopieren. Dessen Beschriftungen sind in `book.html` als `{{copyMarkdownLabel}}`, `{{markdownCopiedLabel}}`, `{{markdownCopyFailedLabel}}` und `{{markdownCopyUnavailableLabel}}` verfügbar.
+- `{{markdownBase64}}`: der geschriebene Text einer Seite, eines Beitrags oder eines Dokuments ohne das Front Matter und die HTML-Kommentare auf eigenen Zeilen. Der `title` steht, falls vorhanden, als Markdown-Überschrift davor. Beides ist zusammen als UTF-8-Base64 kodiert. Auf Startseiten, Listen und 404-Seiten ist der Platzhalter leer. Der Starter verwendet ihn für den Button zum Kopieren, den dessen Skript auf diesen Seiten ausblendet.
+- `{{copyMarkdownLabel}}`, `{{markdownCopiedLabel}}`, `{{markdownCopyFailedLabel}}` und `{{markdownCopyUnavailableLabel}}`: die Beschriftungen dieses Buttons.
 
 `document.html` kennt diese Platzhalter:
 
@@ -41,6 +42,7 @@ Die Inhaltsvorlagen kennen diese Platzhalter:
 - `{{locale}}` und `{{languageKey}}`: Locale und Schlüssel der Sprache der Seite.
 - `{{canonicalUrl}}`, `{{alternateLinks}}` und `{{jsonLd}}`: die kanonische URL der Seite, die Links zu ihren Übersetzungen und ihr JSON-LD.
 - `{{feedLinks}}`: die Links zu den [RSS-Feeds](/de/books/blyss/bereitstellung/). Der erste führt zum Feed der Beiträge in der Sprache der Seite; in einem Dokument folgt der seines Buchs. Der Platzhalter ist leer, wenn `feeds.enabled` `false` ist.
+- `{{exportLinks}}`: der Link zum [Markdown der Seite](/de/books/blyss/bereitstellung/#für-ki-agenten-und-andere-programme), für Programme. Der Platzhalter ist auf Listen und 404-Seiten leer, ebenso wenn `exports.markdown` `false` ist.
 - `{{languageSwitcher}}`: der Sprachwechsler, sofern `site.languageSwitcher` ihn nicht ausblendet.
 - `{{mainNavigation}}`: die Links der Kopfleiste, die `mainNavigation` in `blyss.config.js` aufzählt; siehe [Hauptnavigation](/de/books/blyss/konfiguration/#hauptnavigation).
 - `{{kind}}`: `home`, `page`, `post`, `book`, `list` oder `not-found`.

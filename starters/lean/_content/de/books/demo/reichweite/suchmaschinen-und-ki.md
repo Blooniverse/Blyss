@@ -88,3 +88,4 @@ site: {
 ## Mehr erfahren
 
 - [Veröffentlichung: Vor der Veröffentlichung](/de/books/blyss/bereitstellung/#vor-der-veröffentlichung)
+- [Veröffentlichung: Für KI-Agenten und andere Programme](/de/books/blyss/bereitstellung/#für-ki-agenten-und-andere-programme), über das Markdown jeder Seite und `/llms.txt`

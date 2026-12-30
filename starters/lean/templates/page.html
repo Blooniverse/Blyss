@@ -1,6 +1,10 @@
     <main>
       <article>
         <header>
+          <div class="copy-markdown" hidden data-markdown="{{markdownBase64}}" data-copied="{{markdownCopiedLabel}}" data-failed="{{markdownCopyFailedLabel}}" data-unavailable="{{markdownCopyUnavailableLabel}}">
+            <button type="button">{{copyMarkdownLabel}}</button>
+            <span role="status"></span>
+          </div>
           <h1>{{title}}</h1>
         </header>
 {{content}}

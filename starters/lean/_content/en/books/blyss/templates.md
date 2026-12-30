@@ -30,7 +30,8 @@ Content templates can use these placeholders:
 - `{{basePath}}`: the path of a website [below a path](/en/books/blyss/deployment/#below-a-path), and empty otherwise.
 - The placeholders of the [components](/en/books/blyss/components/).
 - In `book.html` also `{{bookNavigation}}`, `{{bookToc}}` and `{{bookPager}}`: the book's navigation, the doc's table of contents and the links to the previous and next doc. They are empty outside docs. See [Navigation](/en/books/blyss/authoring/books/navigation/).
-- `{{bookMarkdownBase64}}`: the authored body of a doc without its front matter. The doc's `title`, if present, precedes the body as a Markdown heading. Both are encoded together as UTF-8 Base64. Outside docs, the placeholder is empty. The starter uses it for the Copy Markdown button. The button's labels are available in `book.html` as `{{copyMarkdownLabel}}`, `{{markdownCopiedLabel}}`, `{{markdownCopyFailedLabel}}` and `{{markdownCopyUnavailableLabel}}`.
+- `{{markdownBase64}}`: the text of a page, a post or a doc as written, without its front matter and the HTML comments on lines of their own. The `title`, if present, precedes the text as a Markdown heading. Both are encoded together as UTF-8 Base64. The placeholder is empty on home pages, lists and 404 pages. The starter uses it for the Copy Markdown button, whose script hides it on these pages.
+- `{{copyMarkdownLabel}}`, `{{markdownCopiedLabel}}`, `{{markdownCopyFailedLabel}}` and `{{markdownCopyUnavailableLabel}}`: the labels of that button.
 
 `document.html` can use these placeholders:
 
@@ -41,6 +42,7 @@ Content templates can use these placeholders:
 - `{{locale}}` and `{{languageKey}}`: the locale and the key of the page's language.
 - `{{canonicalUrl}}`, `{{alternateLinks}}` and `{{jsonLd}}`: the canonical URL of the page, the links to its translations and its JSON-LD.
 - `{{feedLinks}}`: the links to the [RSS feeds](/en/books/blyss/deployment/). The first leads to the feed of the posts in the page's language. In a doc, that of its book follows. The placeholder is empty if `feeds.enabled` is `false`.
+- `{{exportLinks}}`: the link to the [Markdown of the page](/en/books/blyss/deployment/#for-ai-agents-and-other-programs), for programs. The placeholder is empty on lists and 404 pages, and if `exports.markdown` is `false`.
 - `{{languageSwitcher}}`: the language switcher, unless `site.languageSwitcher` hides it.
 - `{{mainNavigation}}`: the links of the top bar, which `mainNavigation` in `blyss.config.js` lists; see [Main navigation](/en/books/blyss/configuration/#main-navigation).
 - `{{kind}}`: `home`, `page`, `post`, `book`, `list` or `not-found`.

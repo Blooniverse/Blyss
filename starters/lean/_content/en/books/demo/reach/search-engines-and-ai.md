@@ -88,3 +88,4 @@ site: {
 ## Learn more
 
 - [Deployment and SEO: before production](/en/books/blyss/deployment/#before-production)
+- [Deployment and SEO: for AI agents and other programs](/en/books/blyss/deployment/#for-ai-agents-and-other-programs), on the Markdown of each page and `/llms.txt`
