@@ -45,7 +45,7 @@ Ready for AI and for knowledge management systems.
 - **Front matter**: Title, description, date, tags – with the fields named as in [Myst](https://mystmd.org/guide).
 - **Tables**: Cells between vertical bars – as in Github Flavored Markdown.
 - **Timelines**: Lists along a line, such as the steps of a project.
-- **Copy Markdown**: One button copies the Markdown of a doc – for notes, emails or AI assistants.
+- **Copy Markdown**: One button copies the Markdown of a doc, a page or a post – for notes, emails or AI assistants.
 :::
 
 :::{card} Authoring, components & widgets
@@ -58,6 +58,7 @@ Ready for AI and for knowledge management systems.
 - **Multilingual**: EN/DE are defaults — they can be extended.
 - **AIO & SEO**: Semantic RDF graph as JSON-LD, plus a classic sitemap.xml.
 - **RSS feeds**: RSS XML feeds of the posts of each language and of the docs of each book.
+- **AI agents**: The Markdown of each page at its own URL, listed in `/llms.txt`, and one RDF graph per language.
 - [ In-browser content editing via: [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/). ]
 - ...
 - **Components**: Native Markdown components as plug-ins – engine-decoupled & transferable between websites.

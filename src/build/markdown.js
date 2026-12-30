@@ -10,8 +10,9 @@ import { hljs, Marked, temml } from "./libraries.js";
 
 // The text that is being read: its file, which the errors of its formulas and of its directives name, the labels of
 // its language, which title its callouts, whether it is the text of a page, of a post or of a doc, which alone has
-// labels and numbers, and the names of the components that it can show (see directives.js).
-const reading = { file: undefined, labels: undefined, document: false, names: undefined, sources: undefined };
+// labels and numbers, the names of the components that it can show (see directives.js), and whether only its outline
+// is read (see outlineOf).
+const reading = { file: undefined, labels: undefined, document: false, names: undefined, sources: undefined, outline: false };
 
 // Formulas are LaTeX, which Temml turns into MathML. As in Pandoc, $…$ is a formula within a text: no space follows
 // its first $ or precedes its second, and no digit follows that one, so that "$5 and $10" stays a text; it ends
@@ -214,7 +215,7 @@ export const withoutSources = labels => {
 };
 
 function read(file, labels, markdown, marked, names, document = false) {
-  Object.assign(reading, { file, labels, document, names, sources: bibliographies.get(labels) });
+  Object.assign(reading, { file, labels, document, names, sources: bibliographies.get(labels), outline: false });
   const reader = readers.get(labels);
   return reader ? reader(markdown, reading) : marked.lexer(markdown);
 }
@@ -226,6 +227,13 @@ export const lexMarkdown = (markdown, file, labels, names) => read(file, labels,
 export const renderTokens = tokens => documents.parser(tokens);
 export const renderInlineTokens = tokens => documents.Parser.parseInline(tokens, documents.defaults);
 export const renderMarkdown = (markdown, file, labels) => renderTokens(lexMarkdown(markdown, file, labels));
+
+// The blocks of a text, which are no part of another block, each with its type and its Markdown as it is written, raw:
+// together, these are the text. What a directive holds is not read, so that no mistake in it stops this.
+export function outlineOf(markdown, names) {
+  Object.assign(reading, { file: undefined, labels: {}, document: true, names, sources: undefined, outline: true });
+  return new documents.Lexer(documents.defaults).blockTokens(markdown, []);
+}
 
 // Calls visit for every token of a text but those within a footnote, which count only once the footnote is shown.
 // Unlike marked's walkTokens, it takes no longer for each further token of a long text.
