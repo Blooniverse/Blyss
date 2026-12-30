@@ -37,7 +37,7 @@ Status: 30 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 - [Widgets in JSX and Typescript](/en/books/blyss/components/widgets-with-packages/), with React and other packages of npm; finished modules, `.mjs` and `.js`, are published as they are, as in Myst ([#170](https://github.com/Blooniverse/Blyss/pull/170))
 - [Small roles](/en/books/blyss/authoring/markdown-spice/#roles): abbreviations, keys, subscript and superscript, deleted and underlined text, and small capitals ([#179](https://github.com/Blooniverse/Blyss/pull/179))
 - [Citations](/en/books/blyss/authoring/markdown-spice/#citations) with `{cite}`, `{cite:p}` and `{cite:t}`, from `.bib` files ([#186](https://github.com/Blooniverse/Blyss/pull/186))
-- [More about authors and texts](/en/books/blyss/authoring/pages-and-posts/#authors-licence-and-image) in the front matter: authors with fields such as `orcid` and `affiliations`; also a licence and an image for the structured data ([#PRNUM](https://github.com/Blooniverse/Blyss/pull/PRNUM))
+- [More about authors and texts](/en/books/blyss/authoring/pages-and-posts/#authors-licence-and-image) in the front matter: authors with fields such as `orcid` and `affiliations`; also a licence and an image for the structured data ([#215](https://github.com/Blooniverse/Blyss/pull/215))
 
 </div>
 
