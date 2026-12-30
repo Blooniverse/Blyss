@@ -36,7 +36,7 @@ Die Felder heißen wie in [Myst](https://mystmd.org/guide/frontmatter): `title`,
 
 - `translationKey`, `dateModified` und `draft` sind eigene Felder von Blyss: Myst verknüpft keine Übersetzungen, datiert keine Änderungen und kennt keine Entwürfe.
 - `slug` und `order` stehen auf der Seite. Myst nimmt dagegen die URL aus dem Namen der Datei und die Reihenfolge aus dem `toc` seiner `myst.yml`.
-- `type` ist ebenfalls ein eigenes Feld: Es gibt einer Seite in ihrem JSON-LD einen anderen Typ von Schema.org, etwa `type: AboutPage`.
+- `type` ist ebenfalls ein eigenes Feld: Es gibt einer Seite in ihrem JSON-LD einen anderen Typ von Schema.org, etwa `type: AboutPage`. Endet der Typ eines Beitrags oder Dokuments auf `Page`, beschreibt er die Seite. Jeder andere Typ beschreibt den Artikel, etwa `type: NewsArticle`.
 - Ein `date` darf eine Uhrzeit haben, die Myst weglässt.
 - Die Verfassenden in `blyss.config.js` gehören nur zu den Texten, die sie nennen. In Myst haben die aus `myst.yml` jede Seite ohne eigene Angabe verfasst.
 

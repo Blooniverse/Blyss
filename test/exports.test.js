@@ -173,7 +173,7 @@ describe("the files for programs that read no HTML", () => {
       }
     }
     // A page without a translation names none, even if it has a translationKey.
-    const untranslated = graphs[0].find(node => node["@id"] === "https://example.com/docs/en/posts/export-test/#webpage");
+    const untranslated = graphs[0].find(node => node["@id"] === "https://example.com/docs/en/posts/export-test/#article");
     assert.ok(untranslated && !untranslated.workTranslation);
     // The graphs leave out the not-found pages, so these name no translations.
     for (const language of ["en", "de"]) assert.doesNotMatch(await output(`${language}/404.html`), /workTranslation/);

@@ -33,7 +33,7 @@ The fields have the names of [Myst](https://mystmd.org/guide/frontmatter): `titl
 
 - `translationKey`, `dateModified` and `draft` are Blyss's own: Myst links no translations, dates no changes and has no drafts.
 - `slug` and `order` belong to the page. Myst, by contrast, takes the URL from the name of the file and the order from the `toc` of its `myst.yml`.
-- `type` is Blyss's own too: it gives a page another type of Schema.org in its JSON-LD, as in `type: AboutPage`.
+- `type` is Blyss's own too: it gives a page another type of Schema.org in its JSON-LD, as in `type: AboutPage`. If the type of a post or a doc ends in `Page`, it describes the page. Any other type describes the article, as in `type: NewsArticle`.
 - A `date` may have a time, which Myst drops.
 - The authors in `blyss.config.js` belong only to the texts that name them. In Myst, those of `myst.yml` are the authors of every page without its own.
 
