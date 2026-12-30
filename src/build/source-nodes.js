@@ -1,6 +1,7 @@
 import { plainOf, urlOfSource } from "./citations.js";
 
-// Describes the sources that a text cites (see citations.js) for its JSON-LD, with the same details as the list below it.
+// Describes the sources that a text cites (see citations.js) for its JSON-LD, with the details of the list below it that
+// Schema.org has a property for. It has none for the volume of a book, for instance.
 
 // The types of Schema.org for the types of BibTeX and BibLaTeX. Any other, such as misc, tells too little for one of these.
 const types = {

@@ -309,10 +309,11 @@ describe("the build of a website with .bib files", () => {
   });
 
   test("names the sources of a text in its JSON-LD, once each: one with a DOI as a node that the texts share", async () => {
-    await writeFile(join(site, "_content", "doi.bib"), "@article{x-doi, title={Shared}, doi={10.1/S<1>}}\n");
+    await writeFile(join(site, "_content", "doi.bib"), "@article{x-doi, title={Shared}, doi={10.1/S<1>}}\n" +
+      [1, 2].map(volume => `@incollection{x-intro-${volume}, title={Introduction}, booktitle={Whole}, volume=${volume}}\n`).join(""));
     const post = "---\ntitle: Cited post\ndate: 2026-11-10\n---\n\n{cite}`x-doi`[^n] {cite}`x-one` {cite}`x-one`\n\n[^n]: {cite}`x-two`\n\n[^unused]: {cite}`x-talk`\n";
     await writeFile(join(site, "_content", "en", "posts", "cited-post.md"), post);
-    await writeFile(join(site, "_content", "en", "pages", "cited-page.md"), "---\ntitle: Cited page\n---\n\n{cite}`10.1/s<1>`\n");
+    await writeFile(join(site, "_content", "en", "pages", "cited-page.md"), "---\ntitle: Cited page\n---\n\n{cite}`10.1/s<1>; x-intro-1; x-intro-2`\n");
     const result = run("build");
     assert.equal(result.status, 0, result.stderr);
     const graph = JSON.parse(await readFile(join(site, "public", "en", "graph.jsonld"), "utf8"))["@graph"];
@@ -320,7 +321,9 @@ describe("the build of a website with .bib files", () => {
     const shared = { "@id": "https://doi.org/10.1/s%3C1%3E" };
     assert.deepEqual(citationsOf("/en/posts/cited-post/#article"), [shared, { "@type": "CreativeWork", name: "One", datePublished: "2000" },
       { "@type": "Book", name: "Two", bookEdition: "2nd" }]);
-    assert.deepEqual(citationsOf("/en/pages/cited-page/#webpage"), [shared]);
+    // Two sources stay two, even if their descriptions are the same.
+    const introduction = { "@type": "Chapter", name: "Introduction", isPartOf: { "@type": "Book", name: "Whole" } };
+    assert.deepEqual(citationsOf("/en/pages/cited-page/#webpage"), [shared, introduction, introduction]);
     assert.equal(citationsOf("/en/posts/cited-post/#webpage"), undefined);
     assert.deepEqual(graph.filter(node => node["@id"] === shared["@id"]),
       [{ "@type": "ScholarlyArticle", ...shared, name: "Shared", url: "https://doi.org/10.1/S%3C1%3E" }]);

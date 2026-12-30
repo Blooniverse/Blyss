@@ -172,7 +172,7 @@ export function createJsonLd({ site, record, contributions = [], sources = [], t
   if (record.tags?.length) {
     text.keywords = record.tags.map(tag => addNode({ "@type": "DefinedTerm", "@id": `${urlOf(tag)}#term`, name: tag.name, url: urlOf(tag) }));
   }
-  if (sources.length) text.citation = distinct(sources.map(source => addNode(describeSource(source))));
+  if (sources.length) text.citation = sources.map(source => addNode(describeSource(source)));
   if (record.metadata.date) text.datePublished = record.metadata.date;
   if (record.metadata.dateModified) text.dateModified = record.metadata.dateModified;
   if (record.license) text.license = record.license;

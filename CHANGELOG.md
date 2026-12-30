@@ -134,7 +134,7 @@
   unknown licence and at an image that is missing, so correct or remove
   them.
 - **Sources and tags in the JSON-LD**: a text names the sources that it
-  cites in `citation`, such as a `ScholarlyArticle` or a `Book`, with the
+  cites in `citation`, such as a `ScholarlyArticle` or a `Book`, with most
   details of their `.bib` entries. A DOI is the `@id` of its source. Each
   tag in `keywords` is now a `DefinedTerm` with the URL of its page, no
   longer a text. Websites have nothing to do; a program that reads
