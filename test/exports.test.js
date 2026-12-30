@@ -150,10 +150,10 @@ describe("the files for programs that read no HTML", () => {
     assert.match(stderr, /^Cannot build with static.en: the build writes [^\n]+ into a directory of that name\.\nRename or delete the file\.\n$/);
     await output("en/index.html"); // the output of the last build stays
     await rm(join(site, "static/en"));
-    // A static/ that is no directory holds no file in the way, wherever it stands.
-    await withConfig('static: "static"', 'static: "package.json/static"');
-    const { generated } = await prepare(site);
-    assert.ok(generated.length);
+    // A static/ that is no directory holds no file in the way.
+    await writeFile(join(site, "blyss.config.js"), config.replace('static: "static"', 'static: "package.json"').replace(/^  hosting: \[.*\]/m, "  hosting: []"));
+    build();
+    await output("en/index.md");
     await writeFile(join(site, "blyss.config.js"), config);
     const doc = join("_content", "en", "books", "exports", "taken.md");
     await writeFile(join(site, doc), "---\ntitle: Taken\nslug: index.md\n---\n");
