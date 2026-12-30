@@ -216,11 +216,12 @@ test("closes a code block that lacks its closing line only if a text follows, an
 });
 
 test("shows the title of a fragment where the template of the hero does, and its text once", () => {
-  const fragments = { heroAfter: { title: "After", markdown: "Text." }, heroMore: { title: "More", markdown: "" } };
+  const fragments = { heroAfter: { title: "After", markdown: "Text." }, heroMore: { title: "More", markdown: "" }, content: { markdown: "Own." } };
   for (const [template, expected] of [
     ["{{heroMoreTitle}}{{content}}", "### More\n\nHero."],
     ["{{heroAfterContent}}{{heroAfterTitle}}", "Text.\n\n### After"],
     ["{{heroAfterTitle}}{{content}}{{heroAfterSections}}{{heroAfterContent}}", "### After\n\nHero.\n\nText."],
+    ["{{content}}{{contentContent}}", "Hero.\n\nOwn."],
     ["{{heroOtherTitle}}{{site}}", ""]
   ]) assert.equal(heroMarkdown({ template, markdown: "Hero." }, fragments), expected, template);
 });

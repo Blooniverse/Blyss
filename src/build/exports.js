@@ -70,7 +70,7 @@ export function heroMarkdown(hero, fragments, names) {
     else if (name && Object.hasOwn(fragments, name)) {
       const { title, markdown } = fragments[name];
       if (part === "Title") parts.set(key, title ? `### ${escapeMarkdown(title)}` : "");
-      else parts.set(name, text(markdown));
+      else parts.set(`${name}:text`, text(markdown)); // no key of a placeholder, such as content
     }
   }
   return [...parts.values()].filter(Boolean).join("\n\n");
