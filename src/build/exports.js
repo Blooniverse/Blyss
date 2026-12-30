@@ -2,6 +2,7 @@ import { dirname, join } from "node:path";
 import { authorsOf, datesOf } from "./byline.js";
 import { newestFirst } from "./feeds.js";
 import { escapeHtml } from "./html.js";
+import { uniteNodes } from "./json-ld.js";
 import { outlineOf } from "./markdown.js";
 import { refuse } from "./settings.js";
 
@@ -166,7 +167,7 @@ export function locateGraphs(config, records, locate) {
 // itself tells all of it, so the fields of all are united.
 export function renderGraph(graphs) {
   const nodes = new Map();
-  for (const node of graphs.flatMap(graph => graph["@graph"])) nodes.set(node["@id"], { ...nodes.get(node["@id"]), ...node });
+  for (const node of graphs.flatMap(graph => graph["@graph"])) nodes.set(node["@id"], uniteNodes(nodes.get(node["@id"]), node));
   const lines = [...nodes.values()].map(node => `    ${JSON.stringify(node)}`);
   return `{\n  "@context": ${JSON.stringify(graphs[0]["@context"])},\n  "@graph": [\n${lines.join(",\n")}\n  ]\n}\n`;
 }

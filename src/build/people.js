@@ -52,7 +52,7 @@ const githubUrl = value => {
 // blyss.config.js, of which each author has an id. An author is { name, id, orcid, url, github, affiliations }, with URLs
 // for orcid and github, and an affiliation { name, id, url }; ofSite marks those of blyss.config.js, whose ids count for
 // the whole website, unlike an id of one text. fail makes the error of a problem, and warn learns of what is ignored.
-export function readPeople({ authors = [], affiliations }, { fail, warn, site }) {
+export function readPeople({ authors, affiliations }, { fail, warn, site }) {
   // The fields of a group by their names in Blyss, each a text, save the affiliations of an author.
   function fieldsOf(kind, group) {
     const { known, ignores, aliases } = kinds[kind];
@@ -69,8 +69,8 @@ export function readPeople({ authors = [], affiliations }, { fail, warn, site })
         throw fail(`${shown} has the field ${quoted(written)}, which Blyss does not know.\nAn ${kind} can have ${listOf(known, "and")}; ` +
           `put a name with a colon in quotes, as in - "Ada: the first programmer".`);
       }
-      if (field in fields) throw fail(`${shown} has the field "${field}" twice, once as "${written}".\nRemove one of the two.`);
       if (isEmpty(value)) continue;
+      if (field in fields) throw fail(`${shown} has the field "${field}" twice, once as "${written}".\nRemove one of the two.`);
       if (field !== "affiliations") {
         if (typeof value !== "string") throw fail(`${shown} has a "${written}" that is no text.\nWrite the text on the line of the field.`);
         if (!value.trim()) continue;
@@ -127,7 +127,7 @@ export function readPeople({ authors = [], affiliations }, { fail, warn, site })
     return described;
   }
 
-  const people = [authors].flat().map(value => (typeof value === "string" ? value.trim() : value)).filter(value => value !== "");
+  const people = (isEmpty(authors) ? [] : [authors].flat()).map(value => (typeof value === "string" ? value.trim() : value)).filter(value => value !== "");
   const listed = affiliationsIn(affiliations);
   for (const value of listed) if (!isName(value) && !isGroup(value)) throw refuseValue("affiliation", value);
   const places = describedIn("affiliation", [...listed, ...people.filter(isGroup).flatMap(person => affiliationsIn(isEmpty(person.affiliations) ? person.affiliation : person.affiliations))]);

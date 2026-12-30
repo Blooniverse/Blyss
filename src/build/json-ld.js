@@ -15,6 +15,17 @@ function contributorsOf(contributions, publisherId) {
 }
 
 const oneOrMany = values => (values.length > 1 ? values : values[0]);
+const distinct = values => [...new Map(values.map(value => [JSON.stringify(value), value])).values()];
+
+// Unites two descriptions of the same node. Each can name other accounts and affiliations of a person, so those of both
+// count; of any other field, the later one does.
+export function uniteNodes(earlier = {}, later) {
+  const united = { ...earlier, ...later };
+  for (const field of ["sameAs", "affiliation"]) {
+    if (earlier[field] && later[field]) united[field] = oneOrMany(distinct([earlier[field], later[field]].flat()));
+  }
+  return united;
+}
 
 // Describes people and their affiliations (see people.js) as nodes of a graph. What an ORCID or an id identifies gets a
 // node of its own in nodes, which the graph names by its @id: an id of blyss.config.js counts for the whole website, one
@@ -29,7 +40,7 @@ function describePeople({ publisher, people }, { publisherId, siteUrl, canonical
   const add = fields => {
     const node = Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== undefined));
     if (!node["@id"]) return node;
-    nodes.set(node["@id"], node);
+    nodes.set(node["@id"], uniteNodes(nodes.get(node["@id"]), node));
     return { "@id": node["@id"] };
   };
   const idOf = (kind, { id, ofSite }) => id && `${ofSite ? siteUrl : canonicalUrl}#${kind}-${encodeURIComponent(id)}`;
@@ -131,8 +142,8 @@ export function createJsonLd({ site, record, contributions = [], trail = [], tra
   // Posts and docs are articles: they have a headline and an author, and they are the main entity of their
   // page. The author is the publisher of the website, unless the text names its own authors. A page that is no article
   // has an author only if it names one.
-  const authors = new Map((record.authors ?? []).map(personOf).map(author => [JSON.stringify(author), author]));
-  if (authors.size) page.author = oneOrMany([...authors.values()]);
+  const authors = distinct((record.authors ?? []).map(personOf));
+  if (authors.length) page.author = oneOrMany(authors);
   if (record.type === "post" || record.type === "book") {
     page.headline = page.name;
     page.author ??= { "@id": publisherId };

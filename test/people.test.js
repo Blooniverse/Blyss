@@ -115,7 +115,7 @@ describe("the authors, the licence and the image of a text", () => {
     const files = ["", ' ""', " null"].map((value, index) => [`en/books/blyss/empty-${index}`, `license:${value}\nthumbnail:${value}`]);
     try {
       for (const [path, fields] of files) await text(`${path}.md`, `${fields}\n${fields.replace("license", "authors").replace("thumbnail", "affiliations")}\ndate:\ndateModified:`);
-      await text("en/pages/empty.md", "authors: ~\nauthor:\n  name: Eve\n  url: null\n  affiliations: ~");
+      await text("en/pages/empty.md", "authors: ~\nauthor:\n  name: Eve\n  url: null\n  affiliation: MIT\n  affiliations: ~");
       await text("en/pages/alias.md", "authors:\n  - name: Eve\n    affiliations:\n    affiliation:\n      id: mit\n      name: MIT\n  - name: Bob\n    affiliation: mit");
       for (const [settings, license] of [[register, "https://creativecommons.org/licenses/by-sa/4.0/"], [register.replace('"CC-BY-SA-4.0"', '""'), undefined]]) {
         await configure(settings);
@@ -124,11 +124,14 @@ describe("the authors, the licence and the image of a text", () => {
           const page = await pageOf(path);
           assert.deepEqual([page.license, page.image, page.author, page.datePublished, page.dateModified], [license, undefined, publisher, undefined, undefined]);
         }
-        assert.deepEqual((await pageOf("en/pages/empty")).author, { "@type": "Person", name: "Eve" });
+        assert.deepEqual((await pageOf("en/pages/empty")).author, { "@type": "Person", name: "Eve", affiliation: { "@type": "Organization", name: "MIT" } });
         const [eve, bob] = (await pageOf("en/pages/alias")).author;
         assert.ok(bob.affiliation["@id"].endsWith("#organization-mit"));
         assert.deepEqual(bob.affiliation, eve.affiliation);
       }
+      // Without its authors, only the texts that name one by its id stop the build.
+      await configure("authors: null, affiliations: null, license: null,");
+      assert.match(run("build").stderr, /^Cannot build .*its author "ada" has no name/);
     } finally {
       for (const name of ["empty", "alias"]) await rm(join(site, `_content/en/pages/${name}.md`), { force: true });
       for (const [path] of files) await rm(join(site, "_content", `${path}.md`));
@@ -160,14 +163,29 @@ describe("the authors, the licence and the image of a text", () => {
   test("unites what the pages tell of a person with an ORCID", async () => {
     const files = ["united-a", "united-b"].map(name => `en/posts/${name}.md`);
     try {
-      await text(files[0], "author:\n  name: Eve\n  orcid: https://orcid.org/0000-0001-5109-3700\n  github: eve");
-      await text(files[1], "author:\n  name: Eve\n  orcid: 0000-0001-5109-3700");
+      await text(files[0], "author:\n  name: Eve\n  orcid: https://orcid.org/0000-0001-5109-3700\n  github: eve\n  affiliations: [MIT, Yale]");
+      await text(files[1], "author:\n  name: Eve\n  orcid: 0000-0001-5109-3700\n  affiliations: [Yale, Penn State]");
       build();
       const nodes = JSON.parse(await readFile(join(site, "public/en/graph.jsonld"), "utf8"))["@graph"];
       assert.deepEqual(nodes.filter(({ name }) => name === "Eve"),
-        [{ "@type": "Person", "@id": "https://orcid.org/0000-0001-5109-3700", name: "Eve", sameAs: "https://github.com/eve" }]);
+        [{ "@type": "Person", "@id": "https://orcid.org/0000-0001-5109-3700", name: "Eve", sameAs: "https://github.com/eve",
+          affiliation: ["MIT", "Yale", "Penn State"].map(name => ({ "@type": "Organization", name })) }]);
     } finally {
       for (const file of files) await rm(join(site, "_content", file));
+    }
+  });
+
+  test("keeps the fields of an author of blyss.config.js whom the same text also describes by the ORCID", async () => {
+    const file = join(site, "_content/en/pages/twice.md");
+    try {
+      await text("en/pages/twice.md", "authors:\n  - ada\n  - name: Ada Lovelace\n    orcid: 0000-0002-1825-0097\n    github: countess\n    affiliation: Penn State");
+      build();
+      assert.deepEqual((await pageOf("en/pages/twice")).author, { "@id": ada });
+      assert.deepEqual(await nodeOf("en/pages/twice", ada), { "@type": "Person", "@id": ada, name: "Ada Lovelace", url: "https://ada.example/",
+        sameAs: ["https://github.com/ada", "https://github.com/countess"],
+        affiliation: [{ "@id": `${url}#organization-engines` }, publisher, { "@type": "Organization", name: "Penn State" }] });
+    } finally {
+      await rm(file, { force: true });
     }
   });
 
