@@ -15,13 +15,13 @@ The button appears on every doc, page and post. The home pages, the lists and th
 
 ### The button and `index.md`
 
-The same text also has a URL, for AI agents and other programs: add `index.md` to the URL of the page, as in [this doc's Markdown](/en/books/demo/writing/copy-markdown/index.md). Both leave out HTML comments on lines of their own. They differ in how they begin and whom they serve:
+The text comes from a file with a URL of its own, for AI agents and other programs. Add `index.md` to the URL of the page, as in [this doc's Markdown](/en/books/demo/writing/copy-markdown/index.md). The button copies this file without the front matter at its top:
 
 | | The button | `index.md` |
 | --- | --- | --- |
 | For | readers, who paste the text | programs, which fetch it |
-| Begins with | the title as a heading | front matter: title, description, URL, language, dates, authors and tags |
-| Found on | docs, pages and posts | these and the home pages |
+| Begins with | the title as a heading | front matter (title, description, URL, language, dates, authors and tags), then the title as a heading |
+| Found on | docs, pages and posts | these and the home pages, there with the hero |
 | Needs | a click, Javascript and a secure connection | only the URL |
 
 ## The code

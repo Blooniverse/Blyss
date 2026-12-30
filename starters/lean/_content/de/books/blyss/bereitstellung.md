@@ -25,7 +25,8 @@ Für Feedreader schreibt Blyss RSS-2.0-Feeds für jede Sprache. Die Beiträge ei
 
 Für Programme, die kein HTML lesen, schreibt Blyss das Markdown der Website neben ihre Seiten:
 
-- `index.md` neben der `index.html` jeder Seite, jedes Beitrags und jedes Dokuments, etwa `/de/pages/about/index.md`. Das Front Matter enthält den Titel, die Beschreibung, die vollständige URL, die Sprache, die Daten, die Namen der Verfassenden und die Schlagwörter. Der Text folgt, wie er geschrieben ist, aber ohne HTML-Kommentare, die unter einer Leerzeile auf eigenen Zeilen stehen. Ein Kommentar vor einer Liste oder eingerücktem Text bleibt, da er zwei Listen trennen kann. Geheim sind die Kommentare nicht: Das HTML der Seite enthält sie.
+- `index.md` neben der `index.html` jeder Seite, jedes Beitrags und jedes Dokuments, etwa `/de/pages/about/index.md`. Das Front Matter enthält den Titel, die Beschreibung, die vollständige URL, die Sprache, die Daten, die Namen der Verfassenden und die Schlagwörter. Darauf folgen der Titel als Überschrift und der Text, wie er geschrieben ist. Es fehlen nur HTML-Kommentare, die unter einer Leerzeile auf eigenen Zeilen stehen. Ein Kommentar vor einer Liste oder eingerücktem Text bleibt, da er zwei Listen trennen kann. Geheim sind die Kommentare nicht: Das HTML der Seite enthält sie. Der Button [Markdown kopieren](/de/books/demo/schreiben/markdown-kopieren/) des Starters kopiert diese Datei ohne ihr Front Matter.
+- Bei einer Startseite folgt auf den Text der Hero: `hero.md` und jedes Fragment, das `templates/hero.html` zeigt, etwa `heroAfter.md`. Sie behalten die Reihenfolge der Vorlage.
 - `/llms.txt`, eine Liste all dieser Dateien mit ihren Titeln und Beschreibungen. Sie hat je Sprache einen Abschnitt für die Seiten, die Beiträge und jedes Buch, wie [llmstxt.org](https://llmstxt.org/) es vorschlägt. Eine eigene Datei `static/llms.txt` tritt an ihre Stelle.
 
 Die Listen der Beiträge und Schlagwörter sowie die 404-Seiten haben kein Markdown. `{{exportLinks}}` in `templates/document.html` verknüpft jede Seite mit ihrem eigenen.
@@ -34,9 +35,9 @@ Dreierlei weicht von dem ab, was Besuchende sehen:
 
 - Eine Komponente und jede andere Direktive stehen dort so, wie sie geschrieben sind. Ein Block wie `{componentSlider}` ohne eigenen Text sagt nichts darüber, was der Slider zeigt.
 - Links bleiben, wie sie geschrieben sind. Bei einer Website [unterhalb eines Pfads](#unterhalb-eines-pfads) fehlt einem Link wie `/de/posts/` im Markdown der Pfad. Die URLs in `/llms.txt` und im Front Matter sind vollständig.
-- Der Hero und das Overlay fehlen, da sie zur Website gehören und nicht zu einer einzelnen Seite.
+- Das Overlay fehlt, da es zur Website gehört und nicht zu einer einzelnen Seite.
 
-Sollen diese Dateien fehlen, setzen Sie `exports.markdown` in `blyss.config.js` auf `false`.
+Sollen diese Dateien fehlen, setzen Sie `exports.markdown` in `blyss.config.js` auf `false`. Der Button Markdown kopieren ist dann ausgeblendet, da es nichts zu kopieren gibt.
 
 Kontrollieren Sie URLs und strukturierte Daten nach dem Build.
 

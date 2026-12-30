@@ -55,10 +55,10 @@
 - **Components**: `components/shared/` holds the browser files that several
   components share, so a component named `shared` stops the build. Rename
   it.
-- **Placeholder of the button Copy Markdown**: `{{markdownBase64}}` replaces
-  `{{bookMarkdownBase64}}`, as pages and posts now have the button too. To
-  update a website, rename the placeholder in `templates/book.html`; the
-  build stops at the old name.
+- **Placeholder of the button Copy Markdown**: `{{bookMarkdownBase64}}` is
+  gone, and the build stops at it: the button now copies the `index.md`
+  beside the page. To update a website, follow the steps of "Copy Markdown
+  on pages and posts" below.
 
 ### New features
 
@@ -83,20 +83,23 @@
   `<head>` of `templates/document.html`.
 - **Markdown for AI agents**: the build writes `index.md` beside the
   `index.html` of each page, post and doc: its Markdown, with its title,
-  URL, language, dates and authors as front matter. `/llms.txt` lists them
+  URL, language, dates and authors as front matter. That of a home page
+  holds its hero too, with `heroAfter.md`. `/llms.txt` lists them
   all; a `static/llms.txt` of your own takes its place. To link each page
   to its Markdown, add `{{exportLinks}}` to `templates/document.html`
   below `{{feedLinks}}`. `exports: { markdown: false }` in
   `blyss.config.js` turns all of this off. `blyss serve`, Azure Static Web
   Apps and Apache send the files as `text/markdown`.
 - **Copy Markdown on pages and posts**: the button now stands at the top
-  right, beside the title, and also on pages and posts. It leaves out HTML
-  comments on lines of their own, which the HTML of a page still has. To
+  right, beside the title, and also on pages and posts. It copies the
+  `index.md` of the page without its front matter. HTML comments on lines
+  of their own are missing there, though the HTML of a page has them. To
   update a website, copy the block `<div class="copy-markdown">` above the
   `<h1>` of `templates/page.html`, `post.html` and `book.html`, the rules of
   `.copy-markdown` in `main.css` and `static/assets/js/copy-markdown.js`.
   Then move the `<script>` of that file from `book.html` to the `<head>` of
-  `document.html`.
+  `document.html`, and add `{{exportLinks}}` there, which names the
+  `index.md`: without it, the button stays hidden.
 - **Files of the hosts**: `hosting` in `blyss.config.js` makes the build
   write the files of Azure Static Web Apps, Apache, Netlify and Cloudflare
   Pages: the 302 redirect of `/` and the 404 page, also below a path. A file

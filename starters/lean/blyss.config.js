@@ -375,7 +375,7 @@ export default {
 
   // 13. Exports: the files that the build writes beside the pages for programs that read no HTML, such as AI agents.
   exports: {
-    markdown: true // or false, which writes neither index.md beside the index.html of each page, post and doc nor /llms.txt, which lists them; a file static/llms.txt of your own takes the place of that list
+    markdown: true // or false, which writes neither index.md beside the index.html of each page, post and doc nor /llms.txt, which lists them, and hides the button Copy Markdown; a file static/llms.txt of your own takes the place of that list
   },
 
   // 14. Markdown: marked reads it, unless "myst" names myst-parser, an experimental option, once the website has installed

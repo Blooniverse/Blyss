@@ -15,13 +15,13 @@ Der Button erscheint in jedem Dokument, auf jeder Seite und in jedem Beitrag. St
 
 ### Der Button und `index.md`
 
-Derselbe Text hat auch eine URL, für KI-Agenten und andere Programme: Hängen Sie `index.md` an die URL der Seite an, wie beim [Markdown dieses Dokuments](/de/books/demo/schreiben/markdown-kopieren/index.md). Beide lassen HTML-Kommentare auf eigenen Zeilen aus. Sie unterscheiden sich darin, wie sie beginnen und wem sie dienen:
+Der Text stammt aus einer Datei mit eigener URL, für KI-Agenten und andere Programme. Hängen Sie `index.md` an die URL der Seite an, wie beim [Markdown dieses Dokuments](/de/books/demo/schreiben/markdown-kopieren/index.md). Der Button kopiert diese Datei ohne das Front Matter an ihrem Anfang:
 
 | | Der Button | `index.md` |
 | --- | --- | --- |
 | Für | Lesende, die den Text einfügen | Programme, die ihn abrufen |
-| Beginnt mit | dem Titel als Überschrift | dem Front Matter: Titel, Beschreibung, URL, Sprache, Daten, Verfassende und Schlagwörter |
-| Vorhanden bei | Dokumenten, Seiten und Beiträgen | diesen und den Startseiten |
+| Beginnt mit | dem Titel als Überschrift | dem Front Matter (Titel, Beschreibung, URL, Sprache, Daten, Verfassende und Schlagwörter), dann dem Titel als Überschrift |
+| Vorhanden bei | Dokumenten, Seiten und Beiträgen | diesen und den Startseiten, dort mit dem Hero |
 | Braucht | einen Klick, Javascript und eine sichere Verbindung | nur die URL |
 
 ## Der Code

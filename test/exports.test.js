@@ -47,12 +47,48 @@ describe("the files for programs that read no HTML", () => {
   test("writes the Markdown of a page with only the known fields and without comments, and links it", async () => {
     const markdown = await output("en/posts/export-test/index.md");
     assert.equal(markdown, '---\ntitle: "A \\"quoted\\" *title*"\ndescription: "What [it] says"\nurl: "https://example.com/docs/en/posts/export-test/"\n' +
-      'language: "en"\ndate: "2031-01-02"\ndateModified: "2031-01-03"\nauthors:\n  - "Ada"\n  - "Grace"\ntags:\n  - "Blyss"\n  - "C++"\n---\n\nText\n\n`<!-- code -->`\n');
+      'language: "en"\ndate: "2031-01-02"\ndateModified: "2031-01-03"\nauthors:\n  - "Ada"\n  - "Grace"\ntags:\n  - "Blyss"\n  - "C++"\n---\n\n# A "quoted" \\*title\\*\n\nText\n\n`<!-- code -->`\n');
     assert.equal(parseFrontMatter(markdown).metadata.title, 'A "quoted" *title*');
     const link = '<link rel="alternate" type="text/markdown" href="/docs/en/posts/export-test/index.md">';
     assert.ok((await output("en/posts/export-test/index.html")).includes(link));
     for (const path of ["en/posts/index.html", "en/404.html"]) assert.doesNotMatch(await output(path), /type="text\/markdown"/, path);
     for (const path of ["en/posts", "en/tags"]) assert.ok(!(await readdir(join(site, "public", path))).includes("index.md"), path);
+  });
+
+  test("adds the hero of a home page with the fragments that its template shows, in every language", async () => {
+    const template = join(site, "templates/hero.html");
+    const documentFile = join(site, "templates/document.html");
+    const files = [template, documentFile, ...["en", "de"].flatMap(key => ["hero", "heroAfter"].map(name => join(site, `_content/${key}/${name}.md`)))];
+    const originals = await Promise.all(files.map(file => readFile(file, "utf8")));
+    const below = async path => (await output(path)).replace(/^---\n[\s\S]*?\n---\n\n/, "");
+    try {
+      for (const key of ["en", "de"]) {
+        await writeFile(join(site, `_content/${key}/pages/index.md`), `---\ntitle: Home ${key}\ntranslationKey: home\n---\n\nText ${key}.\n`);
+        await writeFile(join(site, `_content/${key}/hero.md`), `<!--\na note\n-->\n\n### Why ${key}\n\n<!--\n\`\`\`{componentSlider}\n\`\`\`\n\nhidden --> still\n-->\n\n- a\n\n<!--\nx\ny\n-->\n\n- b\n`);
+        await writeFile(join(site, `_content/${key}/heroAfter.md`), `---\ntitle: Start *now* ${key}\n---\n\n<!--\na note\n-->\n\nAfter ${key}.\n`);
+      }
+      build();
+      const hero = key => `### Why ${key}\n\n<!---->\n\n- a\n\n<!---->\n\n- b`;
+      for (const key of ["en", "de"]) {
+        assert.equal(await below(`${key}/index.md`), `# Home ${key}\n\nText ${key}.\n\n${hero(key)}\n\n### Start \\*now\\* ${key}\n\nAfter ${key}.\n`);
+      }
+      assert.doesNotMatch(await output("en/posts/export-test/index.md"), /Why en|After en/);
+      // The template decides what the hero shows, and in which order.
+      await writeFile(template, "<div>{{heroAfterContent}}</div>\n<aside>{{content}}</aside>\n");
+      build();
+      assert.equal(await below("en/index.md"), `# Home en\n\nText en.\n\nAfter en.\n\n${hero("en")}\n`);
+      // A language whose hero shows nothing has none, nor has a website that shows none.
+      await writeFile(join(site, "_content/de/hero.md"), "<!--\nnothing\n-->\n");
+      await writeFile(documentFile, originals[1].replace("{{hero}}", ""));
+      build();
+      for (const key of ["en", "de"]) assert.equal(await below(`${key}/index.md`), `# Home ${key}\n\nText ${key}.\n`);
+      await writeFile(documentFile, originals[1]);
+      build();
+      assert.equal(await below("de/index.md"), "# Home de\n\nText de.\n");
+    } finally {
+      await Promise.all(files.map((file, index) => writeFile(file, originals[index])));
+    }
+    build();
   });
 
   test("lists each Markdown file once in llms.txt, the docs in reading order", async () => {
@@ -124,4 +160,16 @@ test("leaves out the comments on lines of their own, and keeps every other text 
     ["a\n\n<!-- x"],
     ["a\n\n<!-- x --> b"]
   ]) assert.equal(withoutComments(markdown), expected ?? markdown, markdown);
+});
+
+test("closes a code block that lacks its closing line only if a text follows, and none that ends by itself", () => {
+  for (const [markdown, expected] of [
+    ["a\n\n~~~~js\ncode\n", "a\n\n~~~~js\ncode\n~~~~"],
+    ["```\ncode", "```\ncode\n```"],
+    ["```\ncode\n```\n"],
+    ["> ```\n> code\n"]
+  ]) {
+    assert.equal(withoutComments(markdown), markdown);
+    assert.equal(withoutComments(markdown, true), expected ?? markdown);
+  }
 });

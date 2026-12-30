@@ -1,6 +1,6 @@
 import { BlyssError } from "../errors.js";
 import { isDirective, recentPosts } from "./directives.js";
-import { copiedMarkdown, hasMarkdown, renderExportLinks } from "./exports.js";
+import { renderExportLinks } from "./exports.js";
 import { renderFeedLinks } from "./feeds.js";
 import { escapeHtml } from "./html.js";
 import { createJsonLd, renderJsonLd } from "./json-ld.js";
@@ -212,7 +212,7 @@ async function renderBody(record, file, components, show, takenIds, isBook) {
 // kind, e.g. with <body data-kind="{{kind}}">.
 export const kinds = ["home", "page", "post", "book", "list", "not-found"];
 
-function kindOf(record) {
+export function kindOf(record) {
   if (record.notFound) return "not-found";
   return record.type === "page" && record.url === `/${record.languageKey}/` ? "home" : record.type;
 }
@@ -271,15 +271,12 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   const takenIds = new Set(idsOf(templates.document + innerTemplate + regionTemplates));
   const show = withRecentPosts(placeholders, record, records);
   const body = await renderBody(record, file, components, show, takenIds, isBook);
-  // The home pages offer no Markdown to copy, even where page.html shows them; lists and not-found pages have none.
-  const markdownBase64 = !home && hasMarkdown(record) ? Buffer.from(copiedMarkdown(record), "utf8").toString("base64") : "";
   const content = applyTemplate(innerTemplate, {
     ...placeholders,
     ...book,
     ...Object.fromEntries(["copyMarkdown", "markdownCopied", "markdownCopyFailed", "markdownCopyUnavailable"]
       .map(key => [`${key}Label`, escapeHtml(record.languageConfig.labels[key])])),
     bookToc: isBook ? renderToc(body.headings, record.languageConfig.labels.onThisPage) : "",
-    markdownBase64,
     title: escapeHtml(title), description: escapeHtml(description), subtitle: escapeHtml(subtitle), dateBlock, author: renderAuthors(record),
     tags: renderTags(record),
     basePath: escapeHtml(basePath),

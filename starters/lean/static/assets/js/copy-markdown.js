@@ -1,7 +1,9 @@
 const copyMarkdown = document.querySelector(".copy-markdown");
+// The link of {{exportLinks}} to the index.md of the page. A list has none, nor has any page with exports.markdown false.
+const source = document.querySelector('link[rel="alternate"][type="text/markdown"]');
 
-// A page that offers no Markdown, such as a list that page.html shows, has nothing to copy.
-if (copyMarkdown?.dataset.markdown) {
+// A home page offers no Markdown to copy, even where page.html shows it.
+if (copyMarkdown && source && document.body.dataset.kind !== "home") {
   const button = copyMarkdown.querySelector("button");
   const status = copyMarkdown.querySelector('[role="status"]');
   let timer;
@@ -10,6 +12,12 @@ if (copyMarkdown?.dataset.markdown) {
     status.textContent = text;
     clearTimeout(timer);
     timer = setTimeout(() => { status.textContent = ""; }, 5000);
+  };
+  // The front matter is for programs; the title follows it as a heading.
+  const load = async () => {
+    const response = await fetch(source.href);
+    if (!response.ok) throw new Error(`${source.href}: ${response.status}`);
+    return (await response.text()).replace(/^---\n[\s\S]*?\n---\n+/, "");
   };
   copyMarkdown.hidden = false;
 
@@ -20,8 +28,13 @@ if (copyMarkdown?.dataset.markdown) {
       return;
     }
     try {
-      const bytes = Uint8Array.from(atob(copyMarkdown.dataset.markdown), character => character.charCodeAt(0));
-      await navigator.clipboard.writeText(new TextDecoder().decode(bytes));
+      // Safari lets a page write only right after the click: it takes the promise of a text, but no text that comes later.
+      if (window.ClipboardItem && navigator.clipboard.write) {
+        const blob = load().then(text => new Blob([text], { type: "text/plain" }));
+        await navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })]);
+      } else {
+        await navigator.clipboard.writeText(await load());
+      }
       show(copyMarkdown.dataset.copied);
     } catch {
       show(copyMarkdown.dataset.failed);

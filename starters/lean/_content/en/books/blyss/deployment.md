@@ -25,7 +25,8 @@ For feed readers, Blyss writes RSS 2.0 feeds for each language. The posts of a l
 
 For programs that read no HTML, Blyss writes the Markdown of the website beside its pages:
 
-- `index.md` beside the `index.html` of each page, post and doc, such as `/en/pages/about/index.md`. Its front matter holds the title, the description, the full URL, the language, the dates, the authors and the tags. The text follows as written, but without HTML comments on lines of their own below an empty line. A comment before a list or indented text stays, as it can separate two lists. The comments are no secret: the HTML of the page has them.
+- `index.md` beside the `index.html` of each page, post and doc, such as `/en/pages/about/index.md`. Its front matter holds the title, the description, the full URL, the language, the dates, the authors and the tags. The title follows as a heading, then the text as written. Only HTML comments on lines of their own below an empty line are missing. A comment before a list or indented text stays, as it can separate two lists. The comments are no secret: the HTML of the page has them. The starter's [Copy Markdown button](/en/books/demo/writing/copy-markdown/) copies this file without its front matter.
+- On a home page, the hero follows the text: `hero.md` and each fragment that `templates/hero.html` shows, such as `heroAfter.md`. They keep the order of the template.
 - `/llms.txt`, a list of all these files with their titles and descriptions. As [llmstxt.org](https://llmstxt.org/) proposes, it has sections: in each language one for the pages, one for the posts and one for each book. A file `static/llms.txt` of your own takes its place.
 
 The lists of posts and tags as well as the 404 pages have no Markdown. `{{exportLinks}}` in `templates/document.html` links each page to its own.
@@ -34,9 +35,9 @@ Three things differ from what visitors see:
 
 - A component and any other directive stand there as written. A block such as `{componentSlider}` without a text of its own says nothing of what the slider shows.
 - Links stay as written. On a website [below a path](#below-a-path), a link such as `/en/posts/` lacks the path in the Markdown. The URLs in `/llms.txt` and in the front matter are complete.
-- The hero and the overlay are missing, since they belong to the website rather than to a single page.
+- The overlay is missing, since it belongs to the website rather than to a single page.
 
-To write none of these files, set `exports.markdown` to `false` in `blyss.config.js`.
+To write none of these files, set `exports.markdown` to `false` in `blyss.config.js`. The Copy Markdown button then hides, as it has nothing to copy.
 
 ## Hosting
 

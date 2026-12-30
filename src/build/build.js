@@ -7,7 +7,7 @@ import { takeIgnoredOptions } from "./directives.js";
 import { loadComponents } from "./components.js";
 import { entriesOf, sourcesOf } from "./bibtex.js";
 import { indexSources } from "./citations.js";
-import { createMarkdownFiles, exportsSettingsOf } from "./exports.js";
+import { createMarkdownFiles, exportsSettingsOf, heroMarkdown } from "./exports.js";
 import { createFeeds } from "./feeds.js";
 import { hostingFiles, hostingOf } from "./hosting.js";
 import { withBasePath, withExternalLinks } from "./html.js";
@@ -18,7 +18,7 @@ import { listOrValue, readFrontMatter } from "./front-matter.js";
 import { languagesOf } from "./languages.js";
 import { citeWith, readWith } from "./markdown.js";
 import { deletedOutputOf, isSystemFile, resolvePaths } from "./paths.js";
-import { renderRecord, withRecentPosts } from "./render.js";
+import { kindOf, renderRecord, withRecentPosts } from "./render.js";
 import { assertSite, basePathOf, booksOf, isBookName, layoutOf, orderBooks, refuse } from "./settings.js";
 import { arrangeRegions } from "./regions.js";
 import { renderSitemap } from "./sitemap.js";
@@ -397,8 +397,11 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   });
   const exported = exportsSettingsOf(config);
   const feeds = createFeeds(config, records, locate, books.starts);
+  // The hero belongs to a page only if document.html shows it.
+  const heroOf = record => (document.includes("{{hero}}")
+    ? heroMarkdown(regions.of(kindOf(record), record.languageKey).hero, fragments.markdownOf(record.languageKey)) : "");
   const markdownFiles = createMarkdownFiles(config, content, {
-    locate, booksOf: books.sequences, ownLlms: await inStatic("llms.txt")
+    locate, booksOf: books.sequences, heroOf, ownLlms: await inStatic("llms.txt")
   });
   const generated = [
     ...feeds.map(feed => ({ ...feed, text: feed.xml, name: `the feed ${feed.url}`, setting: "feeds.enabled" })),
@@ -430,7 +433,7 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
       feeds,
       exported,
       bookStarts: books.starts(record.languageKey, config.books),
-      fragments: fragments(record.languageKey, withRecentPosts(placeholders, record, content)),
+      fragments: fragments.valuesOf(record.languageKey, withRecentPosts(placeholders, record, content)),
       components,
       placeholders,
       book: books.placeholders(record),

@@ -76,6 +76,9 @@ const withoutMarks = tokens => tokens.flatMap(token => {
   return Array.isArray(token.tokens) ? [{ ...token, tokens: withoutMarks(token.tokens) }] : [token];
 });
 
+// Several empty comments in a row, of which one parts the blocks around them just as well.
+const hiddenRuns = new RegExp(`^${hiddenLine}(?:\\n${hiddenLine})+$`, "gm");
+
 // The Markdown of a file outside the pages, a fragment or a region, read once for all the pages of its language that
 // show it: its tokens, without what its comments hide (see withoutHidden), and the values that each of its directives
 // gives its component (see componentsIn in render.js), prepared at once, so that invalid settings stop the build before
@@ -83,7 +86,7 @@ const withoutMarks = tokens => tokens.flatMap(token => {
 // or below the cards of the region. languages are those of site.languages, and components those of the website (see
 // components.js). Returns whether the file shows nothing, blank, and tokensFor, which gives its tokens for one page,
 // given its placeholders, which show each component with the next id of the page: they are to be rendered at once,
-// before the next page sets its own. Its errors name the file, so that blyss check reports it even if its path has a
+// before the next page sets its own, and markdown, the Markdown that it shows. Its errors name the file, so that blyss check reports it even if its path has a
 // space.
 export function readText(projectDir, text, languages, components, region) {
   const file = relative(projectDir, text.sourceFile);
@@ -95,7 +98,8 @@ export function readText(projectDir, text, languages, components, region) {
 
 async function tokensOf(file, { languageKey, markdown, markdownLine }, languages, components, region) {
   const { names } = components;
-  const tokens = withoutMarks(lexMarkdown(withoutHidden(markdown, file, markdownLine, names), file, languages[languageKey].labels, names));
+  const visible = withoutHidden(markdown, file, markdownLine, names);
+  const tokens = withoutMarks(lexMarkdown(visible, file, languages[languageKey].labels, names));
   const shown = [];
   for (const token of componentsIn([tokens], file, components, region)) {
     const { name, own } = token;
@@ -109,6 +113,7 @@ async function tokensOf(file, { languageKey, markdown, markdownLine }, languages
   renderTokens(tokens);
   return {
     blank: tokens.every(isBlank),
+    markdown: visible.replace(hiddenRuns, hiddenLine),
     tokensFor(placeholders) {
       for (const { token, values } of shown) token.html = placeholders[token.name](values);
       return tokens;
@@ -133,8 +138,9 @@ function sectionsOf(tokens) {
 // its content split into sections at its #### headings (see sectionsOf). It shows components as a page does (see
 // readText). hero.md and overlay.md beside the fragments are none: they hold the hero and the overlay (see
 // regions.js). languages are those of site.languages, and components those of the website (see components.js).
-// Returns the values of a page in a language, given its placeholders: empty for a fragment that the language lacks,
-// and rendered only where a template shows them.
+// Returns valuesOf, which gives the values of a page in a language, given its placeholders: empty for a fragment that the
+// language lacks, and rendered only where a template shows them; and markdownOf, which gives the title and the Markdown
+// of each fragment of a language, by name.
 export async function readFragments(projectDir, fragments, languages, components) {
   const empty = {};
   const read = [];
@@ -146,13 +152,16 @@ export async function readFragments(projectDir, fragments, languages, components
         "with a Latin letter and contain only Latin letters and digits, such as footer.md."), { file });
     }
     Object.assign(empty, { [`${name}Title`]: "", [`${name}Content`]: "", [`${name}Sections`]: "" });
-    const { tokensFor } = await readText(projectDir, fragment, languages, components);
-    read.push({ languageKey, name, title: escapeHtml(metadata.title), tokensFor });
+    const { tokensFor, markdown } = await readText(projectDir, fragment, languages, components);
+    read.push({ languageKey, name, title: metadata.title, markdown, tokensFor });
   }
-  return (languageKey, placeholders) => Object.assign({ ...empty }, ...read.filter(fragment => fragment.languageKey === languageKey)
-    .map(({ name, title, tokensFor }) => ({
-      [`${name}Title`]: title,
+  const of = languageKey => read.filter(fragment => fragment.languageKey === languageKey);
+  return {
+    valuesOf: (languageKey, placeholders) => Object.assign({ ...empty }, ...of(languageKey).map(({ name, title, tokensFor }) => ({
+      [`${name}Title`]: escapeHtml(title),
       [`${name}Content`]: () => renderTokens(tokensFor(placeholders)),
       [`${name}Sections`]: () => sectionsOf(tokensFor(placeholders))
-    })));
+    }))),
+    markdownOf: languageKey => Object.fromEntries(of(languageKey).map(({ name, title, markdown }) => [name, { title, markdown }]))
+  };
 }
