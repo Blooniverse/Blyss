@@ -107,9 +107,10 @@
   line too. The file of a home page holds its hero too, with `heroAfter.md`.
   `/llms.txt` lists them all; a `static/llms.txt` of your own takes its place.
   To link each page to its Markdown, add `{{exportLinks}}` to
-  `templates/document.html` below `{{feedLinks}}`. `exports: { markdown: false
-  }` in `blyss.config.js` turns these files off. `blyss serve`, Azure Static
-  Web Apps and Apache send the files as `text/markdown`.
+  `templates/document.html` below `{{feedLinks}}`. Setting
+  `exports: { markdown: false }` in `blyss.config.js` turns these files off.
+  `blyss serve`, Azure Static Web Apps and Apache send the files as
+  `text/markdown`.
 - **One RDF graph per language**: the build writes
   `/<language>/graph.jsonld`, which unites the JSON-LD of all pages of a
   language, with each node once. `/llms.txt` lists it, and
