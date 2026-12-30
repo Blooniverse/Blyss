@@ -199,6 +199,7 @@ Each version of Blyss gets a post in the starter. The posts on all versions stay
 
 - Put the results into the closing message of a task, complete and in plain words. The chat can collapse earlier messages, so a result that stands only there gets lost.
 - Name in it what the maintainer has to do or decide, and what stays open.
+- Stay active while a long command runs, such as the full validation: wait for its result before you end your turn. A cloud container can stop while the session is idle, which kills the command without an error. If a result is missing, check `uptime` first: after a restart, run only the missing steps again.
 
 ## Websites: the content workflow
 
