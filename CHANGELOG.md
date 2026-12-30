@@ -379,6 +379,9 @@
   update a website, copy `static/assets/js/book-navigation.js` and add
   `<script src="/assets/js/book-navigation.js" defer></script>` to
   `templates/book.html`.
+- **Order of the lists**: the archive, the pages of the tags and
+  `{recentPosts}` compare dates with a time as points in time. Before, two
+  dates with different offsets could stand in the wrong order.
 - **Links in `static/`**: a link such as `static/en` led the build to write
   pages outside `public/`. The build now stops at a link or a file in the
   place of a directory that it writes, before it deletes the old output.

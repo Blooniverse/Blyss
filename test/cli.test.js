@@ -3698,6 +3698,11 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
       "pages/shared": ["subtitle: Below <it>\ndate: 2026-11-10\ndateModified: 2026-11-12\nauthor: Ada\ntags: [shared thing]", "WebPage"],
       "pages/changed": ["dateModified: 2026-11-12\ntags: [Shared thing]", "WebPage"],
       "pages/plain": ["description: No details.", "WebPage"],
+      // The later one shows the earlier year.
+      "pages/new-year": ["date: 2027-01-01T00:30:00+02:00\ntags: [New Year]", "WebPage"],
+      "pages/old-year": ["date: 2026-12-31T23:00:00Z\ntags: [New Year]", "WebPage"],
+      // An hour before the doc below, although its date reads as a later one.
+      "pages/offset": ["date: 2026-11-13T01:00:00+02:00\ntags: [shared thing]", "WebPage"],
       "posts/shared": ["subtitle: Below <it>\ndate: 2026-11-11\nauthor: Ada\ntags: [shared thing]", "BlogPosting"],
       [`books/${firstBook}/shared`]: ["subtitle: Below <it>\ndate: 2026-11-13\nauthor: Ada\ntags: [Shared Thing]", "TechArticle"]
     };
@@ -3717,7 +3722,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
         const url = `https://example.com/en/${path}/`;
         const text = graph.find(node => node["@type"] === type && node["@id"].startsWith(`${url}#`));
         assert.equal(text.alternativeHeadline, subtitle ? "Below <it>" : undefined, path);
-        assert.deepEqual(text.keywords, fields.includes("tags") ? ["Shared Thing"] : undefined, path);
+        assert.deepEqual(text.keywords, fields.includes("New Year") ? ["New Year"] : fields.includes("tags") ? ["Shared Thing"] : undefined, path);
         const webPage = graph.find(node => node["@id"] === `${url}#webpage`);
         if (webPage !== text) assert.deepEqual([webPage.alternativeHeadline, webPage.keywords], [undefined, undefined], path);
       }
@@ -3728,7 +3733,9 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
       assert.ok(changed.includes(details("", '    <p>Updated <time datetime="2026-11-12">2026-11-12</time></p>\n' + tag)), changed);
       // The newest text comes first and spells the tag; the text without a date comes last.
       const cards = [...(await page("en/tags/shared-thing/index.html")).matchAll(/<article class="post-card">\n  <h2><a href="\/en\/([^"]+)\/">/g)].map(match => match[1]);
-      assert.deepEqual(cards, [`books/${firstBook}/shared`, "posts/shared", "pages/shared", "pages/changed"]);
+      assert.deepEqual(cards, [`books/${firstBook}/shared`, "pages/offset", "posts/shared", "pages/shared", "pages/changed"]);
+      const years = [...(await page("en/tags/new-year/index.html")).matchAll(/<summary>(\d{4}) \(1\)<\/summary>/g)].map(match => match[1]);
+      assert.deepEqual(years, ["2027", "2026"]);
       assert.doesNotMatch(await page("en/posts/index.html"), /pages\/shared|books\/[^"]*shared/);
     } finally {
       await Promise.all(Object.keys(texts).map(path => rm(fileOf(path), { force: true })));

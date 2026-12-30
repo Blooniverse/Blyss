@@ -35,10 +35,11 @@ export function labelValues(labels) {
 
 const compare = (left, right) => (left < right ? -1 : left > right ? 1 : 0);
 
-// Undated posts come last; posts with the same date are ordered by URL for reproducible output.
+// Undated posts come last; posts with the same date are ordered by URL for reproducible output. The dates are compared as
+// points in time, as their offsets can differ.
 export function newestFirst(posts) {
-  const date = post => post.metadata.date || "";
-  return [...posts].sort((left, right) => compare(date(right), date(left)) || compare(left.url, right.url));
+  const time = ({ metadata: { date } }) => (date ? Date.parse(date) : -Infinity);
+  return [...posts].sort((left, right) => compare(time(right), time(left)) || compare(left.url, right.url));
 }
 
 // The list of the newest posts of each language. A fragment can show it on every page, so it is made once for the posts

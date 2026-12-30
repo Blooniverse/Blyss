@@ -80,12 +80,13 @@ function renderPostCard(post, labels) {
 function renderPostIndex(posts, labels, words) {
   const years = new Map();
   for (const post of posts) {
-    const year = /^\d{4}/.exec(post.metadata.date ?? "")?.[0] ?? labels.undated;
+    const year = /^\d{4}/.exec(post.metadata.date ?? "")?.[0] ?? "";
     if (!years.has(year)) years.set(year, []);
     years.get(year).push(post);
   }
-  const groups = [...years].map(([year, listed]) => "<details>\n" +
-    `<summary>${escapeHtml(year)} (${listed.length})</summary>\n${renderList(listed.map(renderPostItem))}</details>\n`);
+  // The years are those that the dates show, whose order around New Year can differ from that of the points in time.
+  const groups = [...years].sort(([left], [right]) => right.localeCompare(left)).map(([year, listed]) => "<details>\n" +
+    `<summary>${escapeHtml(year || labels.undated)} (${listed.length})</summary>\n${renderList(listed.map(renderPostItem))}</details>\n`);
   return `<nav aria-label="${escapeHtml(words.all)}">\n<h2>${escapeHtml(words.all)}</h2>\n${groups.join("")}</nav>\n`;
 }
 
