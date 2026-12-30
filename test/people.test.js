@@ -176,14 +176,20 @@ describe("the authors, the licence and the image of a text", () => {
   });
 
   test("keeps the fields of an author of blyss.config.js whom the same text also describes by the ORCID", async () => {
-    const file = join(site, "_content/en/pages/twice.md");
+    const file = join(site, "_content/en/posts/twice.md");
     try {
-      await text("en/pages/twice.md", "authors:\n  - ada\n  - name: Ada Lovelace\n    orcid: 0000-0002-1825-0097\n    github: countess\n    affiliation: Penn State");
+      await text("en/posts/twice.md", "authors:\n  - ada\n  - name: Ada Lovelace\n    orcid: 0000-0002-1825-0097\n    github: countess\n    affiliation: Penn State");
       build();
-      assert.deepEqual((await pageOf("en/pages/twice")).author, { "@id": ada });
-      assert.deepEqual(await nodeOf("en/pages/twice", ada), { "@type": "Person", "@id": ada, name: "Ada Lovelace", url: "https://ada.example/",
+      assert.deepEqual((await pageOf("en/posts/twice")).author, { "@id": ada });
+      assert.deepEqual(await nodeOf("en/posts/twice", ada), { "@type": "Person", "@id": ada, name: "Ada Lovelace", url: "https://ada.example/",
         sameAs: ["https://github.com/ada", "https://github.com/countess"],
         affiliation: [{ "@id": `${url}#organization-engines` }, publisher, { "@type": "Organization", name: "Penn State" }] });
+      const names = [await html("en/posts/twice"), await readFile(join(site, "public/en/posts/twice/index.md"), "utf8")]
+        .map(output => output.replace(/<script[\s\S]*?<\/script>/g, "").match(/Ada Lovelace/g)?.length);
+      // The Markdown names its authors in its front matter and in its byline.
+      assert.deepEqual(names, [1, 2]);
+      const [item] = (await readFile(join(site, "public/en/feed.xml"), "utf8")).split("<item>").filter(part => part.includes("/en/posts/twice/"));
+      assert.equal(item.match(/<dc:creator>/g).length, 1);
     } finally {
       await rm(file, { force: true });
     }

@@ -1,5 +1,5 @@
 import { dirname, join } from "node:path";
-import { authorsOf, datesOf } from "./byline.js";
+import { authorNamesOf, authorsOf, datesOf } from "./byline.js";
 import { newestFirst } from "./feeds.js";
 import { escapeHtml } from "./html.js";
 import { uniteNodes } from "./json-ld.js";
@@ -95,7 +95,7 @@ function bylineOf(record) {
 function renderMarkdown(record, site, hero, names) {
   const { title, description, date, dateModified } = record.metadata;
   const fields = { title: title || site.name, description, url: record.canonicalUrl, language: record.languageConfig.locale, date, dateModified,
-    authors: record.authors?.map(author => author.name), tags: record.tags?.map(tag => tag.name) };
+    authors: record.authors && authorNamesOf(record), tags: record.tags?.map(tag => tag.name) };
   const lines = Object.entries(fields).filter(([, value]) => value?.length).map(([field, value]) =>
     (Array.isArray(value) ? `${field}:\n${value.map(item => `  - ${quoted(item)}`).join("\n")}` : `${field}: ${quoted(value)}`));
   const parts = [`---\n${lines.join("\n")}\n---`, title ? `# ${escapeMarkdown(title)}` : "", bylineOf(record),
