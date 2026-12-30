@@ -194,8 +194,8 @@ export function componentsIn(texts, file, { names, languages, unknown, former },
 // of the text can be. In a doc, the headings are returned too, each with its id or a marker in its place until the
 // whole page is rendered (see markHeadings).
 async function renderBody(record, file, components, show, takenIds, isBook) {
-  if (record.type === "list") return { html: record.html, headings: [], contributions: [] };
-  const { tokens, texts, ids, contributions } = lexDocument(record.markdown, file, record.languageConfig.labels, components.names);
+  if (record.type === "list") return { html: record.html, headings: [], contributions: [], sources: [] };
+  const { tokens, texts, ids, contributions, sources } = lexDocument(record.markdown, file, record.languageConfig.labels, components.names);
   for (const id of ids) {
     if (takenIds.has(id)) {
       throw new BlyssError(`Cannot build ${file}: its label "${id}" is the id of an element of its templates, so it needs another name.`);
@@ -207,7 +207,7 @@ async function renderBody(record, file, components, show, takenIds, isBook) {
     token.html = show[token.name](values);
   }
   const headings = isBook ? markHeadings(tokens) : [];
-  return { html: renderTokens(tokens), headings, contributions };
+  return { html: renderTokens(tokens), headings, contributions, sources };
 }
 
 // The kinds of pages: "home" is the index page of a language, "list" an archive or tag page. Templates can style each
@@ -279,7 +279,7 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   const takenIds = new Set(idsOf(templates.document + innerTemplate + regionTemplates));
   const show = withRecentPosts(placeholders, record, records);
   const body = await renderBody(record, file, components, show, takenIds, isBook);
-  const jsonLd = createJsonLd({ site, record, contributions: body.contributions, trail, translations: translationsOf(record, translationIndex) });
+  const jsonLd = createJsonLd({ site, record, contributions: body.contributions, sources: body.sources, trail, translations: translationsOf(record, translationIndex) });
   onJsonLd(jsonLd);
   const content = applyTemplate(innerTemplate, {
     ...placeholders,

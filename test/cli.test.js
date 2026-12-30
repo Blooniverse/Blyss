@@ -1755,7 +1755,10 @@ describe("a site with several tagged posts", () => {
     const jsonLd = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const post = jsonLd["@graph"].find(node => node["@type"] === "BlogPosting");
     assert.equal(post.name, "</script><script>alert(1)</script>");
-    assert.deepEqual(post.keywords, ["Static Sites", "Über Blyss"]);
+    // Each tag is a term of the graph, which names the page of the tag.
+    assert.deepEqual(post.keywords.map(({ "@id": id }) => jsonLd["@graph"].find(node => node["@id"] === id)),
+      [["Static Sites", "static-sites"], ["Über Blyss", "uber-blyss"]].map(([name, slug]) =>
+        ({ "@type": "DefinedTerm", "@id": `https://example.com/en/tags/${slug}/#term`, name, url: `https://example.com/en/tags/${slug}/` })));
   });
 });
 
@@ -1880,7 +1883,7 @@ describe("a site with technical documentation", () => {
     assert.equal(doc.headline, "Apple");
     assert.equal(doc.datePublished, "2026-11-01");
     assert.deepEqual(doc.mainEntityOfPage, { "@id": `${doc.url}#webpage` });
-    assert.deepEqual(doc.keywords, ["Blyss"]);
+    assert.deepEqual(doc.keywords, [{ "@id": "https://example.com/en/tags/blyss/#term" }]);
     assert.doesNotMatch(part(await page("en/posts"), "<main>", "</main>"), /\/books\//);
     assert.ok(part(await page("en/tags/blyss"), "<main>", "</main>").includes('<a href="/en/books/manual/apple/">Apple</a>'));
     assert.ok((await readFile(join(site, "public", "sitemap.xml"), "utf8"))
@@ -3722,7 +3725,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
         const url = `https://example.com/en/${path}/`;
         const text = graph.find(node => node["@type"] === type && node["@id"].startsWith(`${url}#`));
         assert.equal(text.alternativeHeadline, subtitle ? "Below <it>" : undefined, path);
-        assert.deepEqual(text.keywords, fields.includes("New Year") ? ["New Year"] : fields.includes("tags") ? ["Shared Thing"] : undefined, path);
+        assert.deepEqual(text.keywords?.map(({ "@id": id }) => graph.find(node => node["@id"] === id).name), fields.includes("New Year") ? ["New Year"] : fields.includes("tags") ? ["Shared Thing"] : undefined, path);
         const webPage = graph.find(node => node["@id"] === `${url}#webpage`);
         if (webPage !== text) assert.deepEqual([webPage.alternativeHeadline, webPage.keywords], [undefined, undefined], path);
       }

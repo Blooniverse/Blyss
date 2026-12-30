@@ -59,7 +59,7 @@ Each kind of page gets the type that fits it:
 - The archive, the tags and the page of a tag are each a `CollectionPage` with the list of what they show.
 - Every other page is a `WebPage`.
 
-A post or a doc and its page are two nodes, which name each other (`mainEntity` and `mainEntityOfPage`). The page has its place in the website; the article has its author, dates and licence.
+A post or a doc and its page are two nodes, which name each other (`mainEntity` and `mainEntityOfPage`). The page has its place in the website; the article has its author, dates and licence. It also names its tags and the sources that it cites.
 
 A text also names its translations (`workTranslation`), here the German version of this doc.
 
