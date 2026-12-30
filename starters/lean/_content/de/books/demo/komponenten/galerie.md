@@ -16,12 +16,12 @@ Ein Tag am See, vom Morgengrauen bis zur Nacht. Blättern Sie mit den Pfeilen od
 title: Ein Tag am See
 ---
 
-- ![Ein See im Morgengrauen unter einem pfirsichfarbenen Himmel, die Sonne knapp über den Hügeln](/assets/img/demo/components/dawn.svg) Morgengrauen: das erste Licht auf dem Wasser
-- ![Der See am Morgen unter einem hellblauen Himmel, mit grünen Hügeln](/assets/img/demo/components/morning.svg) Morgen: Die Hügel werden grün
-- ![Der See am Mittag unter einem leuchtend blauen Himmel, die Sonne hoch oben](/assets/img/demo/components/noon.svg) Mittag: die Sonne im Zenit
-- ![Der See bei Sonnenuntergang unter einem orangefarbenen Himmel, die rote Sonne tief rechts](/assets/img/demo/components/sunset.svg) Sonnenuntergang: Das Wasser leuchtet *orange*
-- ![Der See in der Abenddämmerung unter einem violetten Himmel, mit dem ersten Stern](/assets/img/demo/components/dusk.svg) Abenddämmerung: Der erste Stern erscheint
-- ![Der See bei Nacht unter einer Mondsichel und Sternen](/assets/img/demo/components/night.svg) Nacht: Mondlicht auf dem See
+- ![Ein See im Morgengrauen unter einem pfirsichfarbenen Himmel, die Sonne knapp über den Hügeln](/assets/img/blyss/books/demo/components/dawn.svg) Morgengrauen: das erste Licht auf dem Wasser
+- ![Der See am Morgen unter einem hellblauen Himmel, mit grünen Hügeln](/assets/img/blyss/books/demo/components/morning.svg) Morgen: Die Hügel werden grün
+- ![Der See am Mittag unter einem leuchtend blauen Himmel, die Sonne hoch oben](/assets/img/blyss/books/demo/components/noon.svg) Mittag: die Sonne im Zenit
+- ![Der See bei Sonnenuntergang unter einem orangefarbenen Himmel, die rote Sonne tief rechts](/assets/img/blyss/books/demo/components/sunset.svg) Sonnenuntergang: Das Wasser leuchtet *orange*
+- ![Der See in der Abenddämmerung unter einem violetten Himmel, mit dem ersten Stern](/assets/img/blyss/books/demo/components/dusk.svg) Abenddämmerung: Der erste Stern erscheint
+- ![Der See bei Nacht unter einer Mondsichel und Sternen](/assets/img/blyss/books/demo/components/night.svg) Nacht: Mondlicht auf dem See
 ```
 
 Dieselbe Galerie kann ganz anders aussehen. Diese zeigt nur den Abend, mit höheren Bildern, einer kaum wachsenden Mitte und langsamerem Blättern:
@@ -34,9 +34,9 @@ heightCenter: 110%
 animationSpeedScrolling: 800ms
 ---
 
-- ![Der See bei Sonnenuntergang unter einem orangefarbenen Himmel, die rote Sonne tief rechts](/assets/img/demo/components/sunset.svg) Sonnenuntergang
-- ![Der See in der Abenddämmerung unter einem violetten Himmel, mit dem ersten Stern](/assets/img/demo/components/dusk.svg) Abenddämmerung
-- ![Der See bei Nacht unter einer Mondsichel und Sternen](/assets/img/demo/components/night.svg) Nacht
+- ![Der See bei Sonnenuntergang unter einem orangefarbenen Himmel, die rote Sonne tief rechts](/assets/img/blyss/books/demo/components/sunset.svg) Sonnenuntergang
+- ![Der See in der Abenddämmerung unter einem violetten Himmel, mit dem ersten Stern](/assets/img/blyss/books/demo/components/dusk.svg) Abenddämmerung
+- ![Der See bei Nacht unter einer Mondsichel und Sternen](/assets/img/blyss/books/demo/components/night.svg) Nacht
 ```
 
 ## Der Code
@@ -49,12 +49,12 @@ Jede Galerie ist ein Block namens `{componentGallery}`. Ihre Einstellungen stehe
 title: Ein Tag am See
 ---
 
-- ![Ein See im Morgengrauen unter einem pfirsichfarbenen Himmel, die Sonne knapp über den Hügeln](/assets/img/demo/components/dawn.svg) Morgengrauen: das erste Licht auf dem Wasser
-- ![Der See am Morgen unter einem hellblauen Himmel, mit grünen Hügeln](/assets/img/demo/components/morning.svg) Morgen: Die Hügel werden grün
-- ![Der See am Mittag unter einem leuchtend blauen Himmel, die Sonne hoch oben](/assets/img/demo/components/noon.svg) Mittag: die Sonne im Zenit
-- ![Der See bei Sonnenuntergang unter einem orangefarbenen Himmel, die rote Sonne tief rechts](/assets/img/demo/components/sunset.svg) Sonnenuntergang: Das Wasser leuchtet *orange*
-- ![Der See in der Abenddämmerung unter einem violetten Himmel, mit dem ersten Stern](/assets/img/demo/components/dusk.svg) Abenddämmerung: Der erste Stern erscheint
-- ![Der See bei Nacht unter einer Mondsichel und Sternen](/assets/img/demo/components/night.svg) Nacht: Mondlicht auf dem See
+- ![Ein See im Morgengrauen unter einem pfirsichfarbenen Himmel, die Sonne knapp über den Hügeln](/assets/img/blyss/books/demo/components/dawn.svg) Morgengrauen: das erste Licht auf dem Wasser
+- ![Der See am Morgen unter einem hellblauen Himmel, mit grünen Hügeln](/assets/img/blyss/books/demo/components/morning.svg) Morgen: Die Hügel werden grün
+- ![Der See am Mittag unter einem leuchtend blauen Himmel, die Sonne hoch oben](/assets/img/blyss/books/demo/components/noon.svg) Mittag: die Sonne im Zenit
+- ![Der See bei Sonnenuntergang unter einem orangefarbenen Himmel, die rote Sonne tief rechts](/assets/img/blyss/books/demo/components/sunset.svg) Sonnenuntergang: Das Wasser leuchtet *orange*
+- ![Der See in der Abenddämmerung unter einem violetten Himmel, mit dem ersten Stern](/assets/img/blyss/books/demo/components/dusk.svg) Abenddämmerung: Der erste Stern erscheint
+- ![Der See bei Nacht unter einer Mondsichel und Sternen](/assets/img/blyss/books/demo/components/night.svg) Nacht: Mondlicht auf dem See
 ```
 
 ```{componentGallery}
@@ -65,9 +65,9 @@ heightCenter: 110%
 animationSpeedScrolling: 800ms
 ---
 
-- ![Der See bei Sonnenuntergang unter einem orangefarbenen Himmel, die rote Sonne tief rechts](/assets/img/demo/components/sunset.svg) Sonnenuntergang
-- ![Der See in der Abenddämmerung unter einem violetten Himmel, mit dem ersten Stern](/assets/img/demo/components/dusk.svg) Abenddämmerung
-- ![Der See bei Nacht unter einer Mondsichel und Sternen](/assets/img/demo/components/night.svg) Nacht
+- ![Der See bei Sonnenuntergang unter einem orangefarbenen Himmel, die rote Sonne tief rechts](/assets/img/blyss/books/demo/components/sunset.svg) Sonnenuntergang
+- ![Der See in der Abenddämmerung unter einem violetten Himmel, mit dem ersten Stern](/assets/img/blyss/books/demo/components/dusk.svg) Abenddämmerung
+- ![Der See bei Nacht unter einer Mondsichel und Sternen](/assets/img/blyss/books/demo/components/night.svg) Nacht
 ```
 ````
 

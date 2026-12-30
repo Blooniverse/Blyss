@@ -26,5 +26,5 @@ labelSettings: Settings
 labelMore: More controls
 ---
 
-- [Dawn](/assets/media/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) The sky turns from orange to blue [English](/assets/media/demo/dawn.en.vtt)
-- [Dusk](/assets/media/demo/dusk.mp4) ![The lake at dusk below a violet sky](/assets/img/demo/components/dusk.svg) Violet light over dark water
+- [Dawn](/assets/media/blyss/books/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/blyss/books/demo/components/dawn.svg) The sky turns from orange to blue [English](/assets/media/blyss/books/demo/dawn.en.vtt)
+- [Dusk](/assets/media/blyss/books/demo/dusk.mp4) ![The lake at dusk below a violet sky](/assets/img/blyss/books/demo/components/dusk.svg) Violet light over dark water

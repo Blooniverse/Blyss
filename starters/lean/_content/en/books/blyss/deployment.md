@@ -69,7 +69,7 @@ The content, the templates and the components stay as they are: write links and 
 - The build puts the path before every `href`, `src`, `poster` and `action` that starts with a single `/`.
 - `blyss serve` serves the website below the path, at `http://localhost:3000/repository/`.
 - Where a URL stands elsewhere (as in an inline script or a `data-` attribute), write `{{basePath}}` before it. This works in a template and in the template of a component. The placeholder holds the path, here `/repository`, and is empty for a website at the root of its domain.
-- A stylesheet refers to its files with relative URLs, such as `url(../img/logo.svg)`.
+- A stylesheet refers to its files with relative URLs, such as `url(../img/blyss/logo.svg)`.
 - The starter's diagrams add the path to their libraries in `static/` themselves.
 - For Apache, upload `public/` into the directory of the path; `.htaccess` matches the path. Azure Static Web Apps, Netlify and Cloudflare Pages serve `public/` at the root of a domain of their own. A proxy in front of them adds the path: their files therefore match `/` and `/404.html` without it, and redirect the browser to the path.
 

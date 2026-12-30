@@ -26,5 +26,5 @@ labelSettings: Einstellungen
 labelMore: Weitere Bedienelemente
 ---
 
-- [Morgengrauen](/assets/media/demo/dawn.mp4) ![Ein See im Morgengrauen unter einem pfirsichfarbenen Himmel](/assets/img/demo/components/dawn.svg) Der Himmel wird von Orange zu Blau [Deutsch](/assets/media/demo/dawn.de.vtt)
-- [Abenddämmerung](/assets/media/demo/dusk.mp4) ![Der See in der Abenddämmerung unter einem violetten Himmel](/assets/img/demo/components/dusk.svg) Violettes Licht über dunklem Wasser
+- [Morgengrauen](/assets/media/blyss/books/demo/dawn.mp4) ![Ein See im Morgengrauen unter einem pfirsichfarbenen Himmel](/assets/img/blyss/books/demo/components/dawn.svg) Der Himmel wird von Orange zu Blau [Deutsch](/assets/media/blyss/books/demo/dawn.de.vtt)
+- [Abenddämmerung](/assets/media/blyss/books/demo/dusk.mp4) ![Der See in der Abenddämmerung unter einem violetten Himmel](/assets/img/blyss/books/demo/components/dusk.svg) Violettes Licht über dunklem Wasser

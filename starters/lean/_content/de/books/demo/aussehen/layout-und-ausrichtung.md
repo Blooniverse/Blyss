@@ -12,10 +12,10 @@ Zentriert wie ein Magazincover oder linksbündig wie ein Bericht? Sieben Einstel
 Die vier Ausrichtungen nebeneinander. Die gestrichelte Linie zeigt die Textspalte:
 
 :::{figure}
-![Linksbündig: Textspalte und Text beginnen am linken Rand der Seite](/assets/img/demo/look/align-left.svg)
-![Zentriert: Die Textspalte steht in der Mitte, jede Zeile ist darin zentriert](/assets/img/demo/look/align-center.svg)
-![Zentrierte Spalte, linksbündiger Text: Die Textspalte steht in der Mitte, ihre Zeilen beginnen links](/assets/img/demo/look/align-center-left.svg)
-![Zentriert außer den Karten: Überschrift und Komponente des Heros sind zentriert, die Karten darunter behalten ihren Text links](/assets/img/demo/look/align-center-extra.svg)
+![Linksbündig: Textspalte und Text beginnen am linken Rand der Seite](/assets/img/blyss/books/demo/look/align-left.svg)
+![Zentriert: Die Textspalte steht in der Mitte, jede Zeile ist darin zentriert](/assets/img/blyss/books/demo/look/align-center.svg)
+![Zentrierte Spalte, linksbündiger Text: Die Textspalte steht in der Mitte, ihre Zeilen beginnen links](/assets/img/blyss/books/demo/look/align-center-left.svg)
+![Zentriert außer den Karten: Überschrift und Komponente des Heros sind zentriert, die Karten darunter behalten ihren Text links](/assets/img/blyss/books/demo/look/align-center-extra.svg)
 
 `left`, `center`, `centerLeft` für Seiten und `centerExtra` für Hero und Overlay.
 :::

@@ -12,10 +12,10 @@ Centred like a magazine cover or left-aligned like a report? Seven settings deci
 The four alignments side by side. The dashed line marks the text column:
 
 :::{figure}
-![Left-aligned: the text column and its text start at the left edge of the page](/assets/img/demo/look/align-left.svg)
-![Centred: the text column stands in the middle, and every line is centred in it](/assets/img/demo/look/align-center.svg)
-![Centred column, left-aligned text: the text column stands in the middle, and its lines start on its left](/assets/img/demo/look/align-center-left.svg)
-![Centred except the cards: the heading and the component of the hero are centred, the cards below keep their text on the left](/assets/img/demo/look/align-center-extra.svg)
+![Left-aligned: the text column and its text start at the left edge of the page](/assets/img/blyss/books/demo/look/align-left.svg)
+![Centred: the text column stands in the middle, and every line is centred in it](/assets/img/blyss/books/demo/look/align-center.svg)
+![Centred column, left-aligned text: the text column stands in the middle, and its lines start on its left](/assets/img/blyss/books/demo/look/align-center-left.svg)
+![Centred except the cards: the heading and the component of the hero are centred, the cards below keep their text on the left](/assets/img/blyss/books/demo/look/align-center-extra.svg)
 
 `left`, `center`, `centerLeft` for pages, and `centerExtra` for the hero and the overlay.
 :::

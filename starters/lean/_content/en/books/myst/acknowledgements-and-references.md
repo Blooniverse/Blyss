@@ -21,7 +21,7 @@ Do you use these tools in scientific work? Their makers ask you to cite them:
 
 - **The document engine of Myst**: its entry at Zenodo, an archive for research {cite:p}`mystmd`. Each version has its own Digital Object Identifier (DOI); name the version that you use.
 
-  [![DOI 10.5281/zenodo.14805610](/assets/img/doi-mystmd.svg)](https://doi.org/10.5281/zenodo.14805610)
+  [![DOI 10.5281/zenodo.14805610](/assets/img/blyss/books/myst/doi-mystmd.svg)](https://doi.org/10.5281/zenodo.14805610)
 
 - **Jupyter Book 2 and Myst**: the paper on both {cite:p}`jupyter2025book`.
 - **Myst in scientific publishing**: the paper on the ideas behind it {cite:p}`cockett2024continuous`.

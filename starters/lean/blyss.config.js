@@ -186,7 +186,7 @@ export default {
     { translationKey: "blyss:tags", label: "tags" },
     { translationKey: "blyss:books", label: "books" },
     { translationKey: "about", label: "about" },
-    { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/github.svg" } // CHANGE BEFORE PRODUCTION: your repository, or remove the link
+    { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/blyss/github.svg" } // CHANGE BEFORE PRODUCTION: your repository, or remove the link
   ],
 
   // 5. Layout: each length is a CSS length in px, rem, vw, vh, vmin or vmax.

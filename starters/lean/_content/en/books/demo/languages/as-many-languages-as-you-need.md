@@ -9,7 +9,7 @@ English and German are only where the starter begins. Perhaps your readers also 
 
 ## See it
 
-![Three pages side by side, each marked with its own shape and joined below by one line to a single point](/assets/img/demo/languages/three-languages.svg)
+![Three pages side by side, each marked with its own shape and joined below by one line to a single point](/assets/img/blyss/books/demo/languages/three-languages.svg)
 
 Each language is one entry in `blyss.config.js` and one directory in `_content/`. The order of the entries is the order of the language switcher. The key of each language, such as `fr`, names its directory and starts its URLs. Nothing in Blyss itself knows English or German: it takes every language from the configuration.
 

@@ -9,7 +9,7 @@ Schreiben fällt leichter, wenn Sie das Ergebnis sehen. Mit der Live-Vorschau l�
 
 ## So sieht es aus
 
-```{image} /assets/img/demo/writing/live-preview.svg
+```{image} /assets/img/blyss/books/demo/writing/live-preview.svg
 :alt: Ein Editor und ein Browser nebeneinander, verbunden durch einen kreisförmigen Pfeil
 :width: 60%
 :align: center

@@ -29,7 +29,7 @@ mainNavigation: [
   { translationKey: "blyss:posts", label: "posts" },
   { translationKey: "blyss:books", label: "books" },
   { translationKey: "about" },
-  { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/github.svg" }
+  { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/blyss/github.svg" }
 ],
 ```
 
@@ -37,7 +37,7 @@ mainNavigation: [
 - `blyss:books` links the [books](/en/books/blyss/authoring/books/): with several books in a language, it is a menu that lists the start page of each book. The start pages stand in the order of the books, each with its title. The button of the menu shows the label of the link, or the label `book` without one. A click elsewhere or Escape closes the menu, by the starter's `static/assets/js/menu.js`. With one book in a language, it is an ordinary link to the start page of that book.
 - An `href` links another website.
 - `label` names a label of `site.languages`, such as `home`. It is the text of the link in each language; a label of your own, such as `github`, needs a text in each language. Without a label, a link to a page shows the title of that page; a link to another website needs a label.
-- `icon` is the path of an image in `static/`, such as `/assets/img/github.svg`. The link shows that image instead of the text, which becomes its alternative text. The starter's stylesheet makes the image as high as the text. The starter's Github mark is `static/assets/img/github.svg`.
+- `icon` is the path of an image in `static/`, such as `/assets/img/blyss/github.svg`. The link shows that image instead of the text, which becomes its alternative text. The starter's stylesheet makes the image as high as the text. The starter's Github mark is `static/assets/img/blyss/github.svg`.
 - The link to the current page has `aria-current="page"`. A link to a page that holds the current one has `aria-current="true"`. Examples are the start page of its book and the archive of the posts. The starter's stylesheet also marks the button of the books menu while a page of a book is shown. The home page holds every page, but is marked on itself only.
 - A `translationKey` that no page has (such as a misspelt one) stops the build. Without links, the placeholder is empty.
 

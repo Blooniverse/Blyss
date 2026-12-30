@@ -15,7 +15,7 @@ breaks. Signs such as \*, \_ and \$ stay, as do snake_case_names, 2 * 3 * 4, &am
 
 Schema.org and example.org stay words.
 
-![A logo](/assets/img/logo.svg) and [![A linked logo](/assets/img/logo.svg)](/en/)
+![A logo](/assets/img/blyss/logo.svg) and [![A linked logo](/assets/img/blyss/logo.svg)](/en/)
 
 [one]: https://example.org/one "One"
 
@@ -177,13 +177,13 @@ $$
 
 ## Images and figures
 
-```{image} /assets/img/logo.svg
+```{image} /assets/img/blyss/logo.svg
 :alt: A logo
 :width: 100px
 :align: right
 ```
 
-```{figure} /assets/img/gallery/rings.svg
+```{figure} /assets/img/blyss/gallery/rings.svg
 :label: fig-rings
 :alt: Rings
 :width: 30%
@@ -195,8 +195,8 @@ A **caption**.
 :::{figure}
 :label: fig-views
 
-![A sunrise](/assets/img/gallery/sunrise.svg)
-![Waves](/assets/img/gallery/waves.svg)
+![A sunrise](/assets/img/blyss/gallery/sunrise.svg)
+![Waves](/assets/img/blyss/gallery/waves.svg)
 
 Two images.
 :::
@@ -222,7 +222,7 @@ Text.
 :::
 
 :::{grid-item}
-![A logo](/assets/img/logo.svg)
+![A logo](/assets/img/blyss/logo.svg)
 :::
 ::::
 

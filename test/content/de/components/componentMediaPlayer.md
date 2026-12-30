@@ -31,8 +31,8 @@ labelImage: Bild
 labelText: Text
 ---
 
-- [Morgengrauen](/assets/media/demo/dawn.mp4) ![Ein See im Morgengrauen unter einem pfirsichfarbenen Himmel](/assets/img/demo/components/dawn.svg) Der Himmel wird von Orange zu Blau [Deutsch](/assets/media/demo/dawn.de.vtt)
-- ![Der See am Mittag unter einem hellblauen Himmel](/assets/img/demo/components/noon.svg) Mittag: die Sonne steht am höchsten
-- [Glockenspiel](/assets/media/demo/chimes.mp3) Drei Glocken am Mittag
+- [Morgengrauen](/assets/media/blyss/books/demo/dawn.mp4) ![Ein See im Morgengrauen unter einem pfirsichfarbenen Himmel](/assets/img/blyss/books/demo/components/dawn.svg) Der Himmel wird von Orange zu Blau [Deutsch](/assets/media/blyss/books/demo/dawn.de.vtt)
+- ![Der See am Mittag unter einem hellblauen Himmel](/assets/img/blyss/books/demo/components/noon.svg) Mittag: die Sonne steht am höchsten
+- [Glockenspiel](/assets/media/blyss/books/demo/chimes.mp3) Drei Glocken am Mittag
 - **Der Abend bricht an.** Der Medienplayer zeigt einen Text wie diesen eine Weile lang und spielt dann das nächste Element.
-- [Abenddämmerung](/assets/media/demo/dusk.mp4) ![Der See in der Abenddämmerung unter einem violetten Himmel](/assets/img/demo/components/dusk.svg) Violettes Licht über dunklem Wasser
+- [Abenddämmerung](/assets/media/blyss/books/demo/dusk.mp4) ![Der See in der Abenddämmerung unter einem violetten Himmel](/assets/img/blyss/books/demo/components/dusk.svg) Violettes Licht über dunklem Wasser

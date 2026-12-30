@@ -15,4 +15,4 @@ New to Github? With a free account, you can report issues and propose changes.
 
 Authors, users and developers are welcome to contribute: report a bug, suggest an idea, or improve the documentation or the code.
 
-<a href="https://github.com/Blooniverse/Blyss"><img src="/assets/img/github.svg" alt="Blyss on Github" width="32" height="32"></a>
+<a href="https://github.com/Blooniverse/Blyss"><img src="/assets/img/blyss/github.svg" alt="Blyss on Github" width="32" height="32"></a>

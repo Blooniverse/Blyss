@@ -7,7 +7,7 @@ translationKey: demo-languages
 
 Bei Blyss ist keine Sprache nur ein Anhängsel. Englisch und Deutsch bringt der Starter mit; ergänzen Sie so viele weitere, wie Ihre Leserinnen und Leser sprechen: Jede Sprache bekommt eigene Texte und eigene Adressen, und Blyss verknüpft die Fassungen einer Seite miteinander.
 
-![Zwei Fassungen einer Seite nebeneinander, mit Pfeilen, die von jeder zur anderen führen](/assets/img/demo/languages/linked-pages.svg)
+![Zwei Fassungen einer Seite nebeneinander, mit Pfeilen, die von jeder zur anderen führen](/assets/img/blyss/books/demo/languages/linked-pages.svg)
 
 ## In diesem Kapitel
 

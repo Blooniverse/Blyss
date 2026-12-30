@@ -73,7 +73,7 @@ Blyss has no theme of its own. The lean theme is the files that `blyss init` cop
 
 The sticky top bar in `document.html` holds:
 
-- A placeholder logo. Replace `static/assets/img/logo.svg` and adjust its image's alt text and dimensions in the template.
+- A placeholder logo. Replace `static/assets/img/blyss/logo.svg` and adjust its image's alt text and dimensions in the template.
 - The main navigation, whose links `mainNavigation` in `blyss.config.js` lists.
 - A search field, which is not functional and sends nothing.
 - The language switcher.
@@ -88,7 +88,7 @@ The size of the text follows the window: `main.css` sets it to 3% of the shorter
 - **Little room**: a window that has become narrow for its text shows the navigation above the text. In a low one, the top bar scrolls away with the page.
 - **Firefox**: it doesn't let a page tell its zoom from the density of the display. Texts there only grow at a high zoom, eg from about 200% on in a Full HD window. Readers can turn on "Zoom text only" in the settings of Firefox, which works at each step.
 
-The head of `document.html` links the placeholder favicon, the logo's mark. Replace `static/assets/img/favicon.svg` with your own.
+The head of `document.html` links the placeholder favicon, the logo's mark. Replace `static/assets/img/blyss/favicon.svg` with your own.
 
 The template loads Fira Sans Condensed (for text) and Fira Mono (for code) from Google Fonts, which exposes visitors' IP addresses to Google. For privacy, host the fonts yourself:
 

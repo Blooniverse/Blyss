@@ -159,7 +159,7 @@ Formeln funktionieren auch in Komponententexten, Fragmenten und den Karten der B
 - `{figure}` zeigt es mit einer Bildunterschrift, dem Inhalt der Direktive.
 
 ````markdown
-```{figure} /assets/img/gallery/lighthouse.svg
+```{figure} /assets/img/blyss/gallery/lighthouse.svg
 :alt: Ein Leuchtturm vor einem orangefarbenen Himmel
 :width: 30%
 :align: center
@@ -168,7 +168,7 @@ Ein Leuchtturm aus der **Galerie** des Starters.
 ```
 ````
 
-```{figure} /assets/img/gallery/lighthouse.svg
+```{figure} /assets/img/blyss/gallery/lighthouse.svg
 :alt: Ein Leuchtturm vor einem orangefarbenen Himmel
 :width: 30%
 :align: center
@@ -189,16 +189,16 @@ Eine Abbildung ohne URL zeigt die Bilder ihres Inhalts nebeneinander. Jedes hat 
 
 ````markdown
 :::{figure}
-![Eine Sonne geht über blauen Hügeln auf](/assets/img/gallery/sunrise.svg)
-![Wellen in drei Blautönen](/assets/img/gallery/waves.svg)
+![Eine Sonne geht über blauen Hügeln auf](/assets/img/blyss/gallery/sunrise.svg)
+![Wellen in drei Blautönen](/assets/img/blyss/gallery/waves.svg)
 
 Zwei Bilder der Galerie.
 :::
 ````
 
 :::{figure}
-![Eine Sonne geht über blauen Hügeln auf](/assets/img/gallery/sunrise.svg)
-![Wellen in drei Blautönen](/assets/img/gallery/waves.svg)
+![Eine Sonne geht über blauen Hügeln auf](/assets/img/blyss/gallery/sunrise.svg)
+![Wellen in drei Blautönen](/assets/img/blyss/gallery/waves.svg)
 
 Zwei Bilder der Galerie.
 :::

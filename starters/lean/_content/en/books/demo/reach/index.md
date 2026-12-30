@@ -7,7 +7,7 @@ translationKey: demo-reach
 
 A good text deserves readers. Each build writes what search engines, feed readers and web hosts need. They can then find your website, follow it and serve it. Your visitors keep their privacy, and the website itself stays lean.
 
-```{figure} /assets/img/demo/reach/graph.svg
+```{figure} /assets/img/blyss/books/demo/reach/graph.svg
 :alt: A page beside a graph of linked dots, the structured facts that it carries for search engines
 :width: 60%
 :align: center

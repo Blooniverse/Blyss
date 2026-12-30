@@ -7,7 +7,7 @@ translationKey: demo-reach
 
 Ein guter Text verdient Leserinnen und Leser. Bei jedem Build schreibt Blyss alles, was Suchmaschinen, Feedreader und Hosts brauchen. So können sie Ihre Website finden, ihr folgen und sie ausliefern. Dabei bleibt die Privatsphäre der Besuchenden gewahrt und die Website selbst schlank.
 
-```{figure} /assets/img/demo/reach/graph.svg
+```{figure} /assets/img/blyss/books/demo/reach/graph.svg
 :alt: Eine Seite neben einem Graphen verbundener Punkte, den strukturierten Angaben, die sie für Suchmaschinen mitbringt
 :width: 60%
 :align: center

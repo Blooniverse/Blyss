@@ -47,7 +47,7 @@ A component gets its values and is shown as follows:
 - A [block](#blocks) displays the component in a page, a post, a doc or a [fragment](/en/books/blyss/authoring/pages-and-posts/#fragments-and-components) and can give that occurrence values of its own.
 - Components can appear several times on one page.
 
-The starter's components keep their localised default texts in `_content/<language>/components/`; `blyss.config.js` explains their settings. Gallery images are in `static/assets/img/gallery/`. Each occurrence is an independent custom element.
+The starter's components keep their localised default texts in `_content/<language>/components/`; `blyss.config.js` explains their settings. Gallery images are in `static/assets/img/blyss/gallery/`. Each occurrence is an independent custom element.
 
 ## Components of the hero and the overlay
 

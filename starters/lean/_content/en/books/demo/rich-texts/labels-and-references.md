@@ -9,7 +9,7 @@ Move a figure up, add a formula before another: the numbers change, and your ref
 
 ## See it
 
-```{figure} /assets/img/demo/rich-texts/tree.svg
+```{figure} /assets/img/blyss/books/demo/rich-texts/tree.svg
 :label: fig-tree
 :alt: A round blue tree under a white sun on a yellow sky
 :width: 30%
@@ -35,7 +35,7 @@ Any block can have a label, as this paragraph does, and a link with a text of yo
 ## The code
 
 ````markdown
-```{figure} /assets/img/demo/rich-texts/tree.svg
+```{figure} /assets/img/blyss/books/demo/rich-texts/tree.svg
 :label: fig-tree
 :alt: A round blue tree under a white sun on a yellow sky
 :width: 30%

@@ -9,7 +9,7 @@ There is no special program to learn and no database to log in to. Every page, p
 
 ## See it
 
-```{image} /assets/img/demo/writing/any-editor.svg
+```{image} /assets/img/blyss/books/demo/writing/any-editor.svg
 :alt: A folder of text files, opened in three different editors
 :width: 60%
 :align: center

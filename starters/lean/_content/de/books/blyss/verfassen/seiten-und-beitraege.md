@@ -52,6 +52,21 @@ Der *Slug* ist der Name der Datei ohne `.md`: `posts/261110-init-hallo-welt.md` 
 
 Bilder und andere Dateien einer Seite liegen in `static/`, etwa in `static/assets/img/`. Eine Seite verlinkt sie von der Wurzel der Website aus, etwa mit `![Der Hafen](/assets/img/hafen.jpg)`. Eine [Abbildung](/de/books/blyss/verfassen/markdown-wuerze/#bilder-und-abbildungen) gibt einem Bild eine Bildunterschrift, eine Breite und eine Ausrichtung. Blyss veröffentlicht nur die Markdown-Dateien aus `_content/`, nicht die anderen Dateien daneben. Die `.bib`-Dateien dort liest es für die [Quellenangaben](/de/books/blyss/verfassen/markdown-wuerze/#quellenangaben).
 
+### Ordner für Bilder und Medien
+
+Der Starter hält seine eigenen Bilder in `static/assets/img/blyss/` und seine Audio- und Videodateien in `static/assets/media/blyss/`. Beide sind gleich aufgebaut:
+
+| Ordner in `blyss/` | Enthält |
+| --- | --- |
+| der Ordner selbst | was die ganze Website verwendet, etwa `logo.svg` und `favicon.svg` |
+| `books/<buch>/` | die Dateien eines Buchs |
+| `pages/` | die Dateien der Seiten |
+| `posts/<jahr>/` | die Dateien der Beiträge nach dem Jahr ihres `date`, etwa `posts/2026/` |
+
+Einen Ordner gibt es erst, wenn er eine Datei enthält. `gallery/` enthält die Platzhalterbilder der Galerie.
+
+Wie Sie Ihre eigenen Dateien ordnen, bleibt Ihnen überlassen: Blyss veröffentlicht jeden Ordner aus `static/` unverändert. Wir empfehlen dieselben Ordner neben `blyss/`, etwa `static/assets/img/posts/2026/hafen.jpg`. So bleiben Ihre Dateien von denen des Starters getrennt. Eine Datei in `blyss/` können Sie löschen, sobald kein Text, keine Vorlage, keine Komponente und keine Einstellung sie nennt.
+
 ## Entwürfe
 
 `draft: true` im Front Matter macht eine Seite, einen Beitrag oder ein Dokument zu einem *Entwurf*:

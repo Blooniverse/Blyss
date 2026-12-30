@@ -9,7 +9,7 @@ Sie verschieben eine Abbildung nach oben oder fügen eine Formel vor einer ander
 
 ## So sieht es aus
 
-```{figure} /assets/img/demo/rich-texts/tree.svg
+```{figure} /assets/img/blyss/books/demo/rich-texts/tree.svg
 :label: abb-baum
 :alt: Ein runder blauer Baum unter einer weißen Sonne vor gelbem Himmel
 :width: 30%
@@ -35,7 +35,7 @@ Jeder Block kann ein Label haben, wie dieser Absatz, und ein Link mit eigenem Te
 ## Der Code
 
 ````markdown
-```{figure} /assets/img/demo/rich-texts/tree.svg
+```{figure} /assets/img/blyss/books/demo/rich-texts/tree.svg
 :label: abb-baum
 :alt: Ein runder blauer Baum unter einer weißen Sonne vor gelbem Himmel
 :width: 30%

@@ -11,7 +11,7 @@ The *overlay* keeps something useful one click away on every page, without takin
 
 Try it now: the button **Overlay** sits at the bottom right of this window. Click it, and a panel opens. It shows the media player "Blyss in under a minute", a slider and the cards "Good to know". Close the panel with its button **Close**, with Escape or with a click outside.
 
-```{figure} /assets/img/demo/look/overlay.svg
+```{figure} /assets/img/blyss/books/demo/look/overlay.svg
 :alt: Two sketches of a page. On the left, the overlay is closed: a bar with a button at the bottom of the window; on the right, the panel with a component and three cards is open.
 :width: 80%
 :align: center

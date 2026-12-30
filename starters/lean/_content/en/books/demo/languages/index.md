@@ -7,7 +7,7 @@ translationKey: demo-languages
 
 Blyss treats no language as an afterthought. English and German come with the starter, and you can add as many more as your readers speak: each gets its own texts and addresses, and Blyss links the versions of a page to each other.
 
-![Two versions of one page, side by side, with arrows that lead from each to the other](/assets/img/demo/languages/linked-pages.svg)
+![Two versions of one page, side by side, with arrows that lead from each to the other](/assets/img/blyss/books/demo/languages/linked-pages.svg)
 
 ## In this chapter
 

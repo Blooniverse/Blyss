@@ -92,9 +92,9 @@ describe("the renderer of Blyss in the browser", () => {
       assert.equal(html, renderDocument(markdown, "code.md", labels), language);
       assert.match(html, /class="hljs-/, language);
     }
-    const html = '<a href="/en/">Home</a> <img src="/assets/img/logo.svg" alt=""> <a href="//example.com/">Other</a>';
+    const html = '<a href="/en/">Home</a> <img src="/assets/img/blyss/logo.svg" alt=""> <a href="//example.com/">Other</a>';
     assert.equal(browser.withBasePath(html, "/docs"), withBasePath(html, "/docs"));
-    assert.ok(browser.withBasePath(html, "/docs").includes('src="/docs/assets/img/logo.svg"'));
+    assert.ok(browser.withBasePath(html, "/docs").includes('src="/docs/assets/img/blyss/logo.svg"'));
     assert.equal(browser.withExternalLinks(html, "https://example.org/"), withExternalLinks(html, "https://example.org/"));
     assert.ok(browser.withExternalLinks(html, "https://example.org/").includes('<a target=_blank rel=noopener href="//example.com/">'));
   });

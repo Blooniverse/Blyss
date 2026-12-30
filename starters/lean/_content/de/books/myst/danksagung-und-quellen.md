@@ -21,7 +21,7 @@ Nutzen Sie diese Werkzeuge für eine wissenschaftliche Arbeit? Dann bitten die P
 
 - **Die Document Engine von Myst**: ihr Eintrag bei Zenodo, einem Archiv für die Forschung {cite:p}`mystmd`. Jede Version hat ihren eigenen Digital Object Identifier (DOI); nennen Sie die Version, die Sie nutzen.
 
-  [![DOI 10.5281/zenodo.14805610](/assets/img/doi-mystmd.svg)](https://doi.org/10.5281/zenodo.14805610)
+  [![DOI 10.5281/zenodo.14805610](/assets/img/blyss/books/myst/doi-mystmd.svg)](https://doi.org/10.5281/zenodo.14805610)
 
 - **Jupyter Book 2 und Myst**: der Aufsatz über beide {cite:p}`jupyter2025book`.
 - **Myst in der Wissenschaft**: der Aufsatz über die Ideen dahinter {cite:p}`cockett2024continuous`.

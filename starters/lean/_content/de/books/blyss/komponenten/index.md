@@ -47,7 +47,7 @@ Eine Komponente erhält ihre Werte und erscheint so:
 - Ein [Block](#blöcke-pro-verwendung) zeigt die Komponente in einer Seite, einem Beitrag, einem Dokument oder einem [Fragment](/de/books/blyss/verfassen/seiten-und-beitraege/#fragmente-und-komponenten). Er kann diesem Vorkommen eigene Werte geben.
 - Eine Komponente kann mehrfach auf einer Seite vorkommen.
 
-Die Komponenten des Starters halten ihre sprachabhängigen Standardtexte in `_content/<Sprache>/components/`; `blyss.config.js` erklärt ihre Einstellungen. Die Bilder der Galerie liegen in `static/assets/img/gallery/`. Jedes Vorkommen ist ein eigenständiges Custom Element.
+Die Komponenten des Starters halten ihre sprachabhängigen Standardtexte in `_content/<Sprache>/components/`; `blyss.config.js` erklärt ihre Einstellungen. Die Bilder der Galerie liegen in `static/assets/img/blyss/gallery/`. Jedes Vorkommen ist ein eigenständiges Custom Element.
 
 ## Komponenten in Hero und Overlay
 

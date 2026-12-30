@@ -159,7 +159,7 @@ Formulas also work in component texts, fragments and the cards of the regions. T
 - `{figure}` shows it with a caption, the body of the directive.
 
 ````markdown
-```{figure} /assets/img/gallery/lighthouse.svg
+```{figure} /assets/img/blyss/gallery/lighthouse.svg
 :alt: A lighthouse in front of an orange sky
 :width: 30%
 :align: center
@@ -168,7 +168,7 @@ A lighthouse from the **gallery** of the starter.
 ```
 ````
 
-```{figure} /assets/img/gallery/lighthouse.svg
+```{figure} /assets/img/blyss/gallery/lighthouse.svg
 :alt: A lighthouse in front of an orange sky
 :width: 30%
 :align: center
@@ -189,16 +189,16 @@ A figure without a URL shows the images of its body side by side. Each has a let
 
 ````markdown
 :::{figure}
-![A sun rising over blue hills](/assets/img/gallery/sunrise.svg)
-![Waves in three shades of blue](/assets/img/gallery/waves.svg)
+![A sun rising over blue hills](/assets/img/blyss/gallery/sunrise.svg)
+![Waves in three shades of blue](/assets/img/blyss/gallery/waves.svg)
 
 Two images of the gallery.
 :::
 ````
 
 :::{figure}
-![A sun rising over blue hills](/assets/img/gallery/sunrise.svg)
-![Waves in three shades of blue](/assets/img/gallery/waves.svg)
+![A sun rising over blue hills](/assets/img/blyss/gallery/sunrise.svg)
+![Waves in three shades of blue](/assets/img/blyss/gallery/waves.svg)
 
 Two images of the gallery.
 :::

@@ -21,7 +21,7 @@ Ein kurzes Beispiel, das Blyss und Myst gleich lesen:
 Lesen Sie zuerst [](#abb-ringe).
 :::
 
-```{figure} /assets/img/gallery/rings.svg
+```{figure} /assets/img/blyss/gallery/rings.svg
 :label: abb-ringe
 :alt: Ringe in Orange und Blau
 

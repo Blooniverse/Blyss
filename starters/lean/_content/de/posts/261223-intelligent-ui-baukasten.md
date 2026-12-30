@@ -18,7 +18,7 @@ Bisher konnte Chatgpt mit reinem Text, einer fertigen Karte wie einem Wetterberi
 
 Blyss verwandelt Markdown-Texte in Websites und kennt eine ähnliche Wahl. Markdown ist einfach zu schreiben, Komponenten wie ein Slider sind ausgereift und HTML lässt viel Freiheit. Doch für ein neues Layout braucht es oft eine neue Komponente oder viel HTML. Ein Kasten mit kleineren Bausteinen schließt diese Lücke, für Autorinnen und Autoren ebenso wie für KI-Agenten.
 
-![Eine Person schreibt ein Raster mit zwei Wetterkarten; in einer breiten Ansicht stehen sie nebeneinander, auf einem Telefon untereinander. Zu sehen sind sechs Bausteine: Raster, Karte, Tabs, Aufklapptext, Randnotiz und Schaltfläche.](/assets/img/intelligent-ui-bricks.svg)
+![Eine Person schreibt ein Raster mit zwei Wetterkarten; in einer breiten Ansicht stehen sie nebeneinander, auf einem Telefon untereinander. Zu sehen sind sechs Bausteine: Raster, Karte, Tabs, Aufklapptext, Randnotiz und Schaltfläche.](/assets/img/blyss/posts/2026/intelligent-ui-bricks.svg)
 
 Die englisch beschriftete Abbildung zeigt den ganzen Baukasten. Raster und Karten sind fertig; Tabs, Aufklapptexte, Randnotizen und Schaltflächen sind noch geplant.
 
@@ -88,7 +88,7 @@ Der Text nennt das Programm und enthält das Rezept; [Widgets](/de/books/demo/wi
 
 ## Was Blyss anders macht
 
-![Markdown ist einfach zu schreiben, Komponenten sind ausgereift und HTML ist flexibel. Die vorgeschlagenen Bausteine verbinden ihre Stärken. Chatgpt erstellt Antworten live; Blyss würde Seiten im Voraus erstellen.](/assets/img/intelligent-ui-assessment.svg)
+![Markdown ist einfach zu schreiben, Komponenten sind ausgereift und HTML ist flexibel. Die vorgeschlagenen Bausteine verbinden ihre Stärken. Chatgpt erstellt Antworten live; Blyss würde Seiten im Voraus erstellen.](/assets/img/blyss/posts/2026/intelligent-ui-assessment.svg)
 
 Chatgpt erstellt eine Antwort, während Sie zusehen. Blyss baut eine Seite im Voraus und liefert dann allen die fertige Seite aus. Raster und Karten sind deshalb einfaches HTML und CSS, ohne Skript. Ein Widget braucht sein Programm. Dieses lädt nur auf Seiten, die das Widget zeigen.
 

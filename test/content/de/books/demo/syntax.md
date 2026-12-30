@@ -15,7 +15,7 @@ bricht um. Zeichen wie \*, \_ und \$ bleiben, ebenso snake_case_names, 2 * 3 * 4
 
 Schema.org und example.org bleiben Wörter.
 
-![Ein Logo](/assets/img/logo.svg) und [![Ein verlinktes Logo](/assets/img/logo.svg)](/de/)
+![Ein Logo](/assets/img/blyss/logo.svg) und [![Ein verlinktes Logo](/assets/img/blyss/logo.svg)](/de/)
 
 [one]: https://example.org/one "One"
 
@@ -177,13 +177,13 @@ $$
 
 ## Bilder und Abbildungen
 
-```{image} /assets/img/logo.svg
+```{image} /assets/img/blyss/logo.svg
 :alt: Ein Logo
 :width: 100px
 :align: right
 ```
 
-```{figure} /assets/img/gallery/rings.svg
+```{figure} /assets/img/blyss/gallery/rings.svg
 :label: fig-rings
 :alt: Ringe
 :width: 30%
@@ -195,8 +195,8 @@ Eine **Bildunterschrift**.
 :::{figure}
 :label: fig-views
 
-![Ein Sonnenaufgang](/assets/img/gallery/sunrise.svg)
-![Wellen](/assets/img/gallery/waves.svg)
+![Ein Sonnenaufgang](/assets/img/blyss/gallery/sunrise.svg)
+![Wellen](/assets/img/blyss/gallery/waves.svg)
 
 Zwei Bilder.
 :::
@@ -222,7 +222,7 @@ Ein Text.
 :::
 
 :::{grid-item}
-![Ein Logo](/assets/img/logo.svg)
+![Ein Logo](/assets/img/blyss/logo.svg)
 :::
 ::::
 

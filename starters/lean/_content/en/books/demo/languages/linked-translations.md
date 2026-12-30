@@ -11,7 +11,7 @@ Readers who arrive in the wrong language reach the right one in a single click. 
 
 In the language switcher of the top bar, choose Deutsch: you land on the German version of this very doc, not on the German home page. Both versions share one key, and Blyss does the rest.
 
-![Two versions of one page, side by side, with arrows that lead from each to the other](/assets/img/demo/languages/linked-pages.svg)
+![Two versions of one page, side by side, with arrows that lead from each to the other](/assets/img/blyss/books/demo/languages/linked-pages.svg)
 
 Blyss names each version as an `hreflang` alternate for search engines, both in the head of the page and in `sitemap.xml`. The version in the default language also stands in for every other language, as `x-default`:
 

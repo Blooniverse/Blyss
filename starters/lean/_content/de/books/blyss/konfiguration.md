@@ -36,7 +36,7 @@ mainNavigation: [
   { translationKey: "blyss:posts", label: "posts" },
   { translationKey: "blyss:books", label: "books" },
   { translationKey: "about" },
-  { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/github.svg" }
+  { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/blyss/github.svg" }
 ],
 ```
 
@@ -44,7 +44,7 @@ mainNavigation: [
 - `blyss:books` verlinkt die [Bücher](/de/books/blyss/verfassen/buecher/): Bei mehreren Büchern in einer Sprache ist es ein Menü, das die Startseite jedes Buchs aufzählt. Die Startseiten stehen in der Reihenfolge der Bücher, jeweils mit ihrem Titel. Die Schaltfläche des Menüs zeigt das Label des Links, ohne Label das Label `book`. Ein Klick daneben oder Escape schließt das Menü, dank `static/assets/js/menu.js` des Starters. Bei einem Buch in einer Sprache ist es ein gewöhnlicher Link zu dessen Startseite.
 - Eine `href` verlinkt eine andere Website.
 - `label` nennt ein Label aus `site.languages`, etwa `home`. Es ist in jeder Sprache der Text des Links. Ein eigenes Label wie `github` braucht einen Text in jeder Sprache. Ohne Label zeigt ein Link zu einer Seite deren Titel; ein Link zu einer anderen Website braucht ein Label.
-- `icon` ist der Pfad eines Bildes in `static/`, etwa `/assets/img/github.svg`. Der Link zeigt dieses Bild statt des Textes, der zu seinem Alternativtext wird. Das Stylesheet des Starters macht das Bild so hoch wie den Text; das Github-Zeichen des Starters ist `static/assets/img/github.svg`.
+- `icon` ist der Pfad eines Bildes in `static/`, etwa `/assets/img/blyss/github.svg`. Der Link zeigt dieses Bild statt des Textes, der zu seinem Alternativtext wird. Das Stylesheet des Starters macht das Bild so hoch wie den Text; das Github-Zeichen des Starters ist `static/assets/img/blyss/github.svg`.
 - Der Link zur aktuellen Seite erhält `aria-current="page"`. Ein Link zu einer Seite, die sie enthält, erhält `aria-current="true"`. Beispiele sind die Startseite ihres Buchs und das Archiv der Beiträge. Das Stylesheet des Starters hebt außerdem die Schaltfläche des Menüs der Bücher hervor, solange eine Seite eines Buchs angezeigt wird. Die Startseite enthält jede Seite, wird aber nur auf sich selbst markiert.
 - Ein `translationKey`, den keine Seite hat (etwa ein falsch geschriebener), stoppt den Build. Ohne Links ist der Platzhalter leer.
 

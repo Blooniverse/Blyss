@@ -12,9 +12,9 @@ Eine *Komponente* ist eine native Markdown-Komponente von Blyss: ein fertiger Ba
 heightOverall: 5rem
 ---
 
-- ![Ein See im Morgengrauen unter einem pfirsichfarbenen Himmel](/assets/img/demo/components/dawn.svg) Morgengrauen
-- ![Der See am Mittag unter einem leuchtend blauen Himmel](/assets/img/demo/components/noon.svg) Mittag
-- ![Der See bei Nacht unter einer Mondsichel](/assets/img/demo/components/night.svg) Nacht
+- ![Ein See im Morgengrauen unter einem pfirsichfarbenen Himmel](/assets/img/blyss/books/demo/components/dawn.svg) Morgengrauen
+- ![Der See am Mittag unter einem leuchtend blauen Himmel](/assets/img/blyss/books/demo/components/noon.svg) Mittag
+- ![Der See bei Nacht unter einer Mondsichel](/assets/img/blyss/books/demo/components/night.svg) Nacht
 ```
 
 [Widgets](/de/books/demo/widgets/) sind etwas anderes: kleine Programme in Javascript, die ein Text mit der Direktive `{anywidget}` von Myst zeigt.

@@ -38,7 +38,7 @@ Für ein Label gelten diese Regeln:
 Ein `{figure}` mit Label wird nummeriert, und seine Nummer steht am Anfang seiner Bildunterschrift:
 
 ````markdown
-```{figure} /assets/img/gallery/rings.svg
+```{figure} /assets/img/blyss/gallery/rings.svg
 :label: abb-ringe
 :alt: Ringe in Orange und Blau
 :width: 30%
@@ -48,7 +48,7 @@ Ringe aus der Galerie des Starters.
 ```
 ````
 
-```{figure} /assets/img/gallery/rings.svg
+```{figure} /assets/img/blyss/gallery/rings.svg
 :label: abb-ringe
 :alt: Ringe in Orange und Blau
 :width: 30%
@@ -68,8 +68,8 @@ Die Bilder einer [Abbildung ohne URL](/de/books/blyss/verfassen/markdown-wuerze/
 :::{figure}
 :label: abb-ansichten
 
-![Eine Sonne geht über blauen Hügeln auf](/assets/img/gallery/sunrise.svg)
-![Blaue Berge mit einem verschneiten Gipfel](/assets/img/gallery/mountains.svg)
+![Eine Sonne geht über blauen Hügeln auf](/assets/img/blyss/gallery/sunrise.svg)
+![Blaue Berge mit einem verschneiten Gipfel](/assets/img/blyss/gallery/mountains.svg)
 
 Zwei Ansichten aus der Galerie.
 :::
@@ -78,8 +78,8 @@ Zwei Ansichten aus der Galerie.
 :::{figure}
 :label: abb-ansichten
 
-![Eine Sonne geht über blauen Hügeln auf](/assets/img/gallery/sunrise.svg)
-![Blaue Berge mit einem verschneiten Gipfel](/assets/img/gallery/mountains.svg)
+![Eine Sonne geht über blauen Hügeln auf](/assets/img/blyss/gallery/sunrise.svg)
+![Blaue Berge mit einem verschneiten Gipfel](/assets/img/blyss/gallery/mountains.svg)
 
 Zwei Ansichten aus der Galerie.
 :::

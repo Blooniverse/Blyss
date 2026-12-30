@@ -7,7 +7,7 @@ translationKey: 000000-init-hello-world
 tags: [Blyss, Markdown]
 ---
 
-![Blyss illustration](/assets/img/blyss-showcase-github.svg)
+![Blyss illustration](/assets/img/blyss/blyss-showcase-github.svg)
 
 ## Your words, your website
 

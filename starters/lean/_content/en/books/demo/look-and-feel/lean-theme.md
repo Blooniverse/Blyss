@@ -11,7 +11,7 @@ Every new Blyss website starts with the lean theme: a clean, quiet design that p
 
 You are looking at it. This page shows every part of the lean theme:
 
-```{figure} /assets/img/demo/look/lean-theme.svg
+```{figure} /assets/img/blyss/books/demo/look/lean-theme.svg
 :alt: A sketch of a page of the lean theme with a frame from amber to light blue. The top bar has a logo, links, a search field and a language switcher. Below it are a text column, the footer and the button of the overlay.
 :width: 80%
 :align: center
@@ -48,7 +48,7 @@ title: Footer
 
 ## How to
 
-1. Replace the logo (`static/assets/img/logo.svg`) and the favicon (`static/assets/img/favicon.svg`) with your own.
+1. Replace the logo (`static/assets/img/blyss/logo.svg`) and the favicon (`static/assets/img/blyss/favicon.svg`) with your own.
 2. Write your footer in `_content/<language>/footer.md` for each language; a short one stays a single line.
 3. Choose the links of the top bar with `mainNavigation` in `blyss.config.js`.
 4. For privacy, host the two fonts yourself instead of loading them from Google Fonts; the Documentation describes how.

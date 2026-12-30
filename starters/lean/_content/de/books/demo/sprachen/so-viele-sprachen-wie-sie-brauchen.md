@@ -9,7 +9,7 @@ Englisch und Deutsch sind nur der Anfang des Starters. Vielleicht spricht Ihr Pu
 
 ## So sieht es aus
 
-![Drei Seiten nebeneinander, jede mit einer eigenen Form markiert und unten durch eine Linie mit einem gemeinsamen Punkt verbunden](/assets/img/demo/languages/three-languages.svg)
+![Drei Seiten nebeneinander, jede mit einer eigenen Form markiert und unten durch eine Linie mit einem gemeinsamen Punkt verbunden](/assets/img/blyss/books/demo/languages/three-languages.svg)
 
 Jede Sprache ist ein Eintrag in `blyss.config.js` und ein Verzeichnis in `_content/`. Die Reihenfolge der Einträge ist die Reihenfolge des Sprachwechslers. Der Schlüssel jeder Sprache, etwa `fr`, benennt ihr Verzeichnis und beginnt ihre URLs. Blyss selbst kennt weder Englisch noch Deutsch: Es übernimmt jede Sprache aus der Konfiguration.
 

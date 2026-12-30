@@ -9,7 +9,7 @@ Your website should not depend on one provider. Blyss builds it into `public/`: 
 
 ## See it
 
-```{figure} /assets/img/demo/reach/anywhere.svg
+```{figure} /assets/img/blyss/books/demo/reach/anywhere.svg
 :alt: A yellow folder of files with arrows to three web servers
 :width: 70%
 :align: center

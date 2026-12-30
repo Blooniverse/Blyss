@@ -31,8 +31,8 @@ labelImage: Image
 labelText: Text
 ---
 
-- [Dawn](/assets/media/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) The sky turns from orange to blue [English](/assets/media/demo/dawn.en.vtt)
-- ![The lake at noon below a bright blue sky](/assets/img/demo/components/noon.svg) Noon: the sun at its highest
-- [Chimes](/assets/media/demo/chimes.mp3) Three bells at noon
+- [Dawn](/assets/media/blyss/books/demo/dawn.mp4) ![A lake at dawn below a peach sky](/assets/img/blyss/books/demo/components/dawn.svg) The sky turns from orange to blue [English](/assets/media/blyss/books/demo/dawn.en.vtt)
+- ![The lake at noon below a bright blue sky](/assets/img/blyss/books/demo/components/noon.svg) Noon: the sun at its highest
+- [Chimes](/assets/media/blyss/books/demo/chimes.mp3) Three bells at noon
 - **Evening falls.** The media player shows a text like this one for a while, then plays the next item.
-- [Dusk](/assets/media/demo/dusk.mp4) ![The lake at dusk below a violet sky](/assets/img/demo/components/dusk.svg) Violet light over dark water
+- [Dusk](/assets/media/blyss/books/demo/dusk.mp4) ![The lake at dusk below a violet sky](/assets/img/blyss/books/demo/components/dusk.svg) Violet light over dark water

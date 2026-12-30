@@ -15,8 +15,8 @@ title: Sounds of the lake
 repeat: all
 ---
 
-- [Chimes](/assets/media/demo/chimes.mp3) Three bells, one after another
-- [Waves](/assets/media/demo/waves.mp3) The sea on a calm day
+- [Chimes](/assets/media/blyss/books/demo/chimes.mp3) Three bells, one after another
+- [Waves](/assets/media/blyss/books/demo/waves.mp3) The sea on a calm day
 ```
 
 With `repeat: all`, the playlist starts again after its last item.
@@ -30,8 +30,8 @@ title: Sounds of the lake
 repeat: all
 ---
 
-- [Chimes](/assets/media/demo/chimes.mp3) Three bells, one after another
-- [Waves](/assets/media/demo/waves.mp3) The sea on a calm day
+- [Chimes](/assets/media/blyss/books/demo/chimes.mp3) Three bells, one after another
+- [Waves](/assets/media/blyss/books/demo/waves.mp3) The sea on a calm day
 ```
 ````
 

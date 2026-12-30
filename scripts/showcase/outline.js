@@ -4,7 +4,7 @@
 //   node scripts/showcase/outline.js
 //
 // Edit the texts in scripts/showcase/blyss-showcase-github.svg, then run this script: it writes
-// starters/lean/static/assets/img/blyss-showcase-github.svg. The source may use the typefaces of FONTS only, with
+// starters/lean/static/assets/img/blyss/blyss-showcase-github.svg. The source may use the typefaces of FONTS only, with
 // a <text> element on one line each; a <g> passes on its font-family and font-size.
 //
 // Needs an internet connection: it downloads the fonts from Google Fonts and opentype.js from npm into a temporary
@@ -17,7 +17,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const source = "scripts/showcase/blyss-showcase-github.svg";
-const target = "starters/lean/static/assets/img/blyss-showcase-github.svg";
+const target = "starters/lean/static/assets/img/blyss/blyss-showcase-github.svg";
 const OPENTYPE = "opentype.js@1.3.4";
 const FONTS = {
   "Fira Sans Condensed": "Fira+Sans+Condensed:wght@400;600;700",

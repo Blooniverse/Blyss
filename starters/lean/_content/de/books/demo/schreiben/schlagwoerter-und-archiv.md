@@ -17,7 +17,7 @@ Wer einen Beitrag mag, möchte oft mehr davon lesen. Blyss bietet Ihren Leserinn
 
 Jede Liste zeigt ihre Beiträge als Karten, mit Titel, Datum, Beschreibung, Schlagwörtern und einem Link "Weiterlesen". Daneben fasst ein Index alle Beiträge nach Jahren zusammen. Scrollen Lesende nach unten, kommen die nächsten Karten von selbst hinzu. Danach bringt ein Klick auf "Ältere Beiträge" weitere:
 
-```{image} /assets/img/demo/writing/post-stream.svg
+```{image} /assets/img/blyss/books/demo/writing/post-stream.svg
 :alt: Karten von Beiträgen in einer Spalte, von unten kommen weitere hinzu
 :width: 60%
 :align: center
