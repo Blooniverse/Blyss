@@ -29,6 +29,11 @@ export default {
       name: "Example Publisher", // CHANGE BEFORE PRODUCTION
       url: "https://example.com" // CHANGE BEFORE PRODUCTION
     },
+    // Optional: authors whom a text names by their id, as in "authors: ada", their institutions, and the licence of all
+    // texts without one of their own; _content/en/books/blyss/authoring/pages-and-posts.md tells more.
+    // authors: [{ id: "ada", name: "Ada Lovelace", orcid: "0000-0002-1825-0097", affiliations: ["examples"] }],
+    // affiliations: [{ id: "examples", name: "University of Examples", url: "https://example.com" }],
+    // license: "CC-BY-4.0", // or the URL of a licence
     // The languages, in the order of the language switcher. A key such as "en" names the language's directory in _content/
     // and starts its URLs; every language needs a label, a locale and the same labels.
     // _content/en/books/blyss/configuration.md tells how to add one.

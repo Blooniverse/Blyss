@@ -15,7 +15,7 @@ Diese Website hat auf Deutsch diese Feeds, jeder eine einfache Datei, die jeder 
 - [Der Feed dieses Demo-Buchs](/de/books/demo/feed.xml), unter `/de/books/demo/feed.xml`.
 - [Der Feed der Dokumentation](/de/books/blyss/feed.xml), unter `/de/books/blyss/feed.xml`.
 
-Die englischen Seiten haben eigene Feeds, etwa `/en/feed.xml`. Ein Feed nennt die neuesten Einträge zuerst, jeden mit Titel, Link, `description` und Datum. Bei einem Beitrag kommen die Namen in seinem `authors` und seine Schlagwörter hinzu. Der Anfang des Feeds dieses Buchs:
+Die englischen Seiten haben eigene Feeds, etwa `/en/feed.xml`. Ein Feed nennt die neuesten Einträge zuerst, jeden mit Titel, Link, `description` und Datum. Bei Beiträgen und Dokumenten kommen die Namen in `authors` hinzu, bei Beiträgen auch ihre Schlagwörter. Der Anfang des Feeds dieses Buchs:
 
 ```xml
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">

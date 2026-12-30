@@ -43,9 +43,12 @@ Each file starts with a front matter between two lines of `---`. Blyss reads a s
 | `description` | all | One sentence for search engines, link previews, the RSS feeds and `/llms.txt`. On a post, it is also the teaser in the archive and on the tag pages. |
 | `subtitle` | home pages mostly | A short line that `home.html` shows below the title in place of the description. |
 | `translationKey` | all | The same key in every language links the translations. Unique per language. |
-| `date`, `dateModified` | posts mostly | `2026-11-26` or `2026-11-26T09:30:00+01:00` |
+| `date`, `dateModified` | all | `2026-11-26` or `2026-11-26T09:30:00+01:00`. A post shows them; a page or a doc has them in its JSON-LD. |
 | `tags` | posts | `[Tag one, Tag two]`, always a list |
-| `authors` | posts | `Ada Lovelace` or `[Ada Lovelace, Grace Hopper]`. Without it, the publisher wrote the post. |
+| `authors` | all | `Ada Lovelace` or `[Ada Lovelace, Grace Hopper]`. An author can also be an `id` of `site.authors` in `blyss.config.js` or a group with `name` and optionally `id`, `orcid`, `url`, `github` and `affiliations`. Without it, the publisher wrote a post or a doc. Never invent such details. |
+| `affiliations` | all | The institutions that the authors name by their `id`: groups with `id`, `name` and `url`. |
+| `license` | all | The URL of a licence or an identifier such as `CC-BY-4.0`. Without it, `site.license` applies. Only a human decides on it. |
+| `thumbnail` | all | The image for search engines, such as `/assets/img/engine.jpg`. |
 | `order` | docs | A number that places the doc in the navigation. |
 | `slug` | all | Only for a URL other than the file name: lower-case letters, digits, hyphens. |
 | `draft` | all | `true` keeps the page out of the build. Only `true` or `false`. |

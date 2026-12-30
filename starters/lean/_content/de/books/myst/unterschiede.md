@@ -17,6 +17,10 @@ Blyss folgt Myst, wo immer es kann. Dieses Dokument nennt die Ausnahmen, damit S
 | Die Liste der Quellen | folgt auf die Fußnoten | steht vor den Fußnoten | so ordnet es der Stil der American Psychological Association (APA), dem die Liste folgt |
 | Ein Digital Object Identifier (DOI), der in keiner `.bib`-Datei steht | wird bei doi.org nachgeschlagen | stoppt den Build | der Build holt nichts von anderen Servern |
 | Eine unbekannte Option einer Direktive | warnt | stoppt den Build, außer wenn Myst die Option kennt | sie ist höchstwahrscheinlich ein Tippfehler |
+| Die Verfassenden des Projekts | haben jede Seite ohne eigene Angabe verfasst | gehören nur zu den Texten, die sie nennen | für die übrigen Texte steht der Publisher der Website ein |
+| Eine Person nur mit unbekannter `id` | die `id` wird zum Namen | stoppt den Build | sie ist höchstwahrscheinlich ein Tippfehler |
+| Eine Open Researcher and Contributor ID (ORCID) mit Tippfehler | wird angenommen, wenn die Form stimmt | stoppt den Build | sie könnte jemand anderen bezeichnen |
+| Eine unbekannte Lizenz | führt zu einer Warnung | stoppt den Build | die strukturierten Daten brauchen eine URL |
 | Dollarzeichen in Preisen | `$5 und $10` wird zur Formel | es bleibt ein Text | Preise sind auf Websites häufiger als solche Formeln |
 | Daten eines Widgets | JSON oder JSON5 | JSON | JSON5 bräuchte ein weiteres Paket |
 | Ein Widget einer anderen Website | wird vom Build kopiert | wird vom Browser der Besuchenden geladen | der Build holt nichts von anderen Servern |

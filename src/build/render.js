@@ -234,10 +234,10 @@ function renderDates(record) {
   return `${time(published)} (${escapeHtml(labels.updated)} ${time(dateModified)})`;
 }
 
-// The authors of a post, as the language lists them, such as "Ada and Grace".
+// The authors of a page, as the language lists them, such as "Ada and Grace".
 function renderAuthors(record) {
   if (!record.authors?.length) return "";
-  const names = new Intl.ListFormat(record.languageConfig.locale, { type: "conjunction" }).format(record.authors);
+  const names = new Intl.ListFormat(record.languageConfig.locale, { type: "conjunction" }).format(record.authors.map(({ name }) => name));
   return `    <p class="author">${escapeHtml(names)}</p>`;
 }
 

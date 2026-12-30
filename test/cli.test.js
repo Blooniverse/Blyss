@@ -3812,11 +3812,29 @@ describe("invalid content", () => {
       `Cannot build ${open}: each of its tags is a text, but one of them is a field or a list.\n` +
       'Put a tag with a colon in quotes, as in - "Blyss: an introduction".\n'],
     ["a post with an author that is a field", open, "---\ntitle: Author\nauthors:\n  - Ada: the first programmer\n---\n",
-      `Cannot build ${open}: each of its authors is a name, but one of them is a field or a list.\n` +
-      'Put a name with a colon in quotes, as in - "Ada: the first programmer".\n'],
-    ["a post whose authors are a group of fields, as MyST allows", open, "---\ntitle: Author\nauthors:\n  name: Ada\n---\n",
-      `Cannot build ${open}: each of its authors is a name, but one of them is a field or a list.\n` +
-      'Put a name with a colon in quotes, as in - "Ada: the first programmer".\n'],
+      `Cannot build ${open}: its author has the field "Ada", which Blyss does not know.\nAn author can have "id", "name", "orcid", "url", ` +
+      '"github" and "affiliations"; put a name with a colon in quotes, as in - "Ada: the first programmer".\n'],
+    ["an author with a mistyped ORCID", open, "---\ntitle: Author\nauthor:\n  name: Ada\n  orcid: 0000-0002-1825-0098\n---\n",
+      `Cannot build ${open}: its author "Ada" has the orcid "0000-0002-1825-0098", which must be an ORCID such as 0000-0002-1825-0097, ` +
+      "whose last character checks the others.\n"],
+    ["an author with the id of nobody", open, "---\ntitle: Author\nauthors:\n  - id: ada\n---\n",
+      `Cannot build ${open}: its author "ada" has no name, and no other author has that id.\n` +
+      'Give it a "name", or describe it in site.authors of blyss.config.js.\n'],
+    ["an author whose id is known, with a further field but no name", open,
+      "---\ntitle: Author\nauthors:\n  - id: ada\n    name: Ada\n  - id: ada\n    github: ada\n---\n",
+      `Cannot build ${open}: its author "ada" has further fields but no name.\n` +
+      'Leave only the id, to use what describes it elsewhere, or give it a "name" too.\n'],
+    ["an author whose fields stand in braces", open, "---\ntitle: Author\nauthor: {name: Ada}\n---\n",
+      `Cannot build ${open}: its author "{name: Ada}" looks like a group of fields in braces.\n` +
+      'Write each field on a line of its own, as in "- name: Ada Lovelace".\n'],
+    ["two affiliations with one id", open, "---\ntitle: Author\naffiliations:\n  - id: a\n    name: One\n  - id: a\n    name: Two\n---\n",
+      `Cannot build ${open}: it describes two affiliations with the id "a".\nGive each an id of its own.\n`],
+    ["a post with an unknown licence", open, "---\ntitle: Licence\nlicense: Mine\n---\n",
+      `Cannot build ${open}: its license "Mine" must be the URL of a licence or an identifier of Creative Commons, such as "CC-BY-4.0", ` +
+      '"CC-BY-SA-4.0" or "CC0-1.0".\n'],
+    ["a post whose thumbnail is missing", open, "---\ntitle: Image\nthumbnail: /assets/none.jpg\n---\n",
+      `Cannot build ${open}: its thumbnail "/assets/none.jpg" must be the path of a file: there is no ${join("static", "assets", "none.jpg")} ` +
+      `and no ${join("assets", "none.jpg")}.\n`],
     ["a post whose author names nobody", open, "---\ntitle: Author\nauthor: [ ]\n---\n",
       `Cannot build ${open}: its authors name nobody.\nWrite a name, as in "authors: Ada Lovelace", or remove the field.\n`],
     ["a post with both names of its authors", open, "---\ntitle: Author\nauthor: Ada\nauthors: [Grace]\n---\n",

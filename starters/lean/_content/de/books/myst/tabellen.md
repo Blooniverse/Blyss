@@ -112,10 +112,10 @@ Myst führt seine Felder unter [Frontmatter](https://mystmd.org/guide/frontmatte
 | `title`, `subtitle`, `description` | Funktioniert | die Namen und die Zusammenfassung eines Textes | |
 | `date` | Funktioniert | das Datum eines Textes | nur als `2026-12-26`, auch mit Uhrzeit |
 | `tags` | Funktioniert | Schlagwörter für Lesende | bei Beiträgen |
-| `authors`, `author` | Teilweise | die Verfassenden | ihre Namen, bei Beiträgen; Verfassende mit Feldern in eigenen Zeilen, etwa `orcid`, stoppen den Build, bis Issue 209 erledigt ist |
-| `affiliations` | Geplant | die Institutionen der Verfassenden | Issue 209 |
-| `license` | Geplant | die Lizenz eines Textes | Issue 209 |
-| `thumbnail` | Geplant | ein Bild, das für die Seite steht | Issue 209, für die strukturierten Daten |
+| `authors`, `author` | Teilweise | die Verfassenden | Namen oder Gruppen mit `id`, `name`, `orcid`, `url`, `github` und `affiliations`; andere Felder von Myst führen zu einer Warnung |
+| `affiliations` | Teilweise | die Institutionen der Verfassenden | Namen oder Gruppen mit `id`, `name` und `url` |
+| `license` | Teilweise | die Lizenz eines Textes | eine URL oder eine Kennung von Creative Commons, für die strukturierten Daten |
+| `thumbnail` | Teilweise | ein Bild, das für die Seite steht | für die strukturierten Daten; ohne das Feld nimmt Blyss kein Bild aus dem Text |
 | `short_title`, `label`, `banner` | Erwogen | ein kurzer Name, ein Label und ein breites Bild der Seite | |
 | `keywords`, `copyright`, `doi` | Erwogen | wonach Suchmaschinen und Bibliotheken fragen | |
 | `abbreviations`, `parts`, `abstract` | Erwogen | Abkürzungen und Teile wie eine Kurzfassung | |

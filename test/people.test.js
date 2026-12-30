@@ -1,0 +1,164 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after, before, describe, test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { useTestContent } from "./site.js";
+
+const cli = fileURLToPath(new URL("../bin/blyss.js", import.meta.url));
+const url = "https://example.com/docs/";
+const publisher = { "@id": `${url}#publisher` };
+const ada = "https://orcid.org/0000-0002-1825-0097";
+
+describe("the authors, the licence and the image of a text", () => {
+  let site;
+  let config;
+  const run = (...args) => spawnSync(process.execPath, [cli, ...args], { cwd: site, encoding: "utf8" });
+  const text = (path, frontMatter) => writeFile(join(site, "_content", path), `---\ntitle: Title\n${frontMatter}\n---\n\nText.\n`);
+  const html = path => readFile(join(site, "public", path, "index.html"), "utf8");
+  const graphOf = async path => JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(await html(path))[1])["@graph"];
+  const pageOf = async path => (await graphOf(path)).find(node => node["@id"] === `${url}${path}/#webpage`);
+  const nodeOf = async (path, id) => (await graphOf(path)).find(node => node["@id"] === id);
+  // The configuration with these settings of site, and with a publisher of this type and name.
+  const configure = (settings, type = "Organization", name = "Example Publisher") => writeFile(join(site, "blyss.config.js"),
+    config.replace('type: "Organization"', `type: "${type}"`).replace('name: "Example Publisher"', `name: "${name}"`).replace("  site: {", `  site: {\n    ${settings}`));
+  const build = () => {
+    const result = run("build");
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.split("\n").filter(line => line.startsWith("Warning: "));
+  };
+  const register = `authors: [
+      { id: "ada", name: "Ada Lovelace", orcid: "0000-0002-1825-0097", url: "https://ada.example/", github: "@ada", affiliations: ["engines", "Example Publisher"], email: "ada@example.com" },
+      { id: "jean b", name: "Jean Bartik", affiliations: [{ name: "Example Publisher" }, "Penn"] }
+    ],
+    affiliations: [{ id: "engines", name: "Analytical Engines", url: "https://engines.example/" }, { name: "Penn", url: "https://penn.example/" }],
+    license: "CC-BY-SA-4.0",`;
+  const own = `authors:
+  - name: Grace Hopper
+    affiliation: navy; Yale
+  - id: jean
+    name: Jean
+    affiliations:
+      - id: navy
+        institution: US Navy
+        city: Arlington
+  - ada`;
+  let warnings;
+
+  before(async () => {
+    site = await mkdtemp(join(tmpdir(), "blyss-people-"));
+    assert.equal(run("init", ".").status, 0);
+    await useTestContent(site);
+    config = (await readFile(join(site, "blyss.config.js"), "utf8")).replace('baseUrl: "https://example.com"', 'baseUrl: "https://example.com/docs"');
+    await configure(register);
+    await mkdir(join(site, "static/assets/img"), { recursive: true });
+    await writeFile(join(site, "static/assets/img/people test.png"), "image");
+    await writeFile(join(site, "_content/en/posts/beside.png"), "beside");
+    for (const language of ["en", "de"]) {
+      await text(`${language}/posts/known.md`, "authors: [ada, jean b, Ada Lovelace]\nthumbnail: /assets/img/people test.png");
+      await text(`${language}/pages/own.md`, `${own}\nlicense: https://example.com/terms\nthumbnail: https://example.com/image.jpg\ndate: 2026-11-10\ndateModified: 2026-11-12`);
+      await text(`${language}/books/blyss/doc.md`, "author:\n  id: ada\nlicense: CC0");
+    }
+    await text("en/posts/beside.md", "thumbnail: beside.png\nlicense: cc-by");
+    warnings = build();
+  });
+  after(() => rm(site, { recursive: true, force: true }));
+
+  test("describes an author of blyss.config.js by the ORCID or the id, in each language", async () => {
+    for (const language of ["en", "de"]) {
+      const path = `${language}/posts/known`;
+      assert.deepEqual((await pageOf(path)).author, [{ "@id": ada }, { "@id": `${url}#person-jean%20b` }, { "@type": "Person", name: "Ada Lovelace" }]);
+      assert.deepEqual(await nodeOf(path, ada), { "@type": "Person", "@id": ada, name: "Ada Lovelace", url: "https://ada.example/", sameAs: "https://github.com/ada",
+        affiliation: [{ "@id": `${url}#organization-engines` }, publisher] });
+      assert.deepEqual(await nodeOf(path, `${url}#organization-engines`), { "@type": "Organization", "@id": `${url}#organization-engines`,
+        name: "Analytical Engines", url: "https://engines.example/" });
+      assert.deepEqual((await nodeOf(path, `${url}#person-jean%20b`)).affiliation,
+        [publisher, { "@type": "Organization", name: "Penn", url: "https://penn.example/" }]);
+      assert.deepEqual((await pageOf(`${language}/books/blyss/doc`)).author, { "@id": ada });
+    }
+    assert.ok((await html("en/posts/known")).includes('<p class="author">Ada Lovelace, Jean Bartik, and Ada Lovelace</p>'));
+  });
+
+  test("describes the authors of a page, whose ids count for that page only, and an affiliation named before it is described", async () => {
+    for (const language of ["en", "de"]) {
+      const page = `${language}/pages/own`;
+      const navy = { "@id": `${url}${page}/#organization-navy` };
+      assert.deepEqual((await pageOf(page)).author, [{ "@type": "Person", name: "Grace Hopper", affiliation: [navy, { "@type": "Organization", name: "Yale" }] },
+        { "@id": `${url}${page}/#person-jean` }, { "@id": ada }]);
+      assert.deepEqual(await nodeOf(page, navy["@id"]), { "@type": "Organization", ...navy, name: "US Navy" });
+    }
+    assert.equal((await pageOf("en/pages/about")).author, undefined);
+    assert.deepEqual((await pageOf("en/books/blyss")).author, publisher);
+  });
+
+  test("names the licence of a text or else that of the website, its image, and the dates of a page too", async () => {
+    const shareAlike = "https://creativecommons.org/licenses/by-sa/4.0/";
+    const beside = await pageOf("en/posts/beside");
+    assert.equal(beside.license, "https://creativecommons.org/licenses/by/4.0/");
+    assert.match(beside.image, /^https:\/\/example\.com\/docs\/components\/blyss-files\/beside-[\da-f]{10}\.png$/);
+    assert.equal(await readFile(join(site, "public", beside.image.slice(url.length)), "utf8"), "beside");
+    for (const language of ["en", "de"]) {
+      const known = await pageOf(`${language}/posts/known`);
+      assert.deepEqual([known.license, known.image], [shareAlike, `${url}assets/img/people%20test.png`]);
+      const own = await pageOf(`${language}/pages/own`);
+      assert.deepEqual([own.license, own.image], ["https://example.com/terms", "https://example.com/image.jpg"]);
+      assert.deepEqual([own.datePublished, own.dateModified], ["2026-11-10", "2026-11-12"]);
+      assert.equal((await pageOf(`${language}/books/blyss/doc`)).license, "https://creativecommons.org/publicdomain/zero/1.0/");
+      assert.equal((await nodeOf(`${language}/posts/known`, `${url}#website`)).license, shareAlike);
+    }
+    assert.equal((await pageOf("en/posts")).license, undefined);
+  });
+
+  test("warns of the fields that only MyST uses, and publishes no email address", async () => {
+    const ignored = (file, kind, field) => `Warning: ${file}: Its ${kind} have the MyST field "${field}", which Blyss ignores.`;
+    assert.deepEqual(warnings, [ignored("blyss.config.js", "authors", "email"),
+      ...["de", "en"].map(language => ignored(join("_content", language, "pages/own.md"), "affiliations", "city"))]);
+    assert.doesNotMatch(await readFile(join(site, "public/en/graph.jsonld"), "utf8"), /ada@/);
+  });
+
+  test("gives a person who publishes the website the fields of the author of that name", async () => {
+    try {
+      await configure(register, "Person", "Ada Lovelace");
+      build();
+      assert.deepEqual((await pageOf("en/posts/known")).author, [publisher, { "@id": `${url}#person-jean%20b` }]);
+      const { sameAs, affiliation } = await nodeOf("en/pages/about", publisher["@id"]);
+      assert.deepEqual(sameAs, [ada, "https://ada.example/", "https://github.com/ada"]);
+      assert.deepEqual(affiliation, [{ "@id": `${url}#organization-engines` }, { "@type": "Organization", name: "Example Publisher" }]);
+      assert.ok(await nodeOf("en/pages/about", `${url}#organization-engines`));
+    } finally {
+      await configure(register);
+    }
+  });
+
+  test("unites what the pages tell of a person with an ORCID", async () => {
+    const files = ["united-a", "united-b"].map(name => `en/posts/${name}.md`);
+    try {
+      await text(files[0], "author:\n  name: Eve\n  orcid: https://orcid.org/0000-0001-5109-3700\n  github: eve");
+      await text(files[1], "author:\n  name: Eve\n  orcid: 0000-0001-5109-3700");
+      build();
+      const nodes = JSON.parse(await readFile(join(site, "public/en/graph.jsonld"), "utf8"))["@graph"];
+      assert.deepEqual(nodes.filter(({ name }) => name === "Eve"),
+        [{ "@type": "Person", "@id": "https://orcid.org/0000-0001-5109-3700", name: "Eve", sameAs: "https://github.com/eve" }]);
+    } finally {
+      for (const file of files) await rm(join(site, "_content", file));
+    }
+  });
+
+  test("refuses an author without an id and an unknown licence in blyss.config.js", async () => {
+    try {
+      for (const [settings, message] of [
+        ['authors: ["Ada"],', 'Cannot use site.authors and site.affiliations: its author "Ada" has no id, by which a text can name it.\n'],
+        ['license: "MIT",', 'Cannot use site.license "MIT": it must be the URL of a licence or an identifier of Creative Commons, such as']
+      ]) {
+        await configure(settings);
+        const result = run("build");
+        assert.equal(result.status, 1);
+        assert.ok(result.stderr.startsWith(message), result.stderr);
+      }
+    } finally {
+      await configure(register);
+    }
+  });
+});

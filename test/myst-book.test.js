@@ -137,7 +137,7 @@ describe("the tables of the book on Myst", () => {
       assert.equal(run(["init", "."]).status, 0);
       await useTestContent(site);
       const told = new Set(books.flatMap(({ fields }) => fields.map(({ part }) => part)));
-      const values = { date: "2026-12-26", tags: "[Myst]" };
+      const values = { date: "2026-12-26", tags: "[Myst]", license: "CC-BY-4.0", thumbnail: "https://example.com/image.jpg" };
       // author is another name of authors, and a text has only one of the two. Blyss knows no field "none", and names
       // those that it knows.
       for (const [file, fields] of [["one", ["none", ...[...told].filter(name => name !== "author")]], ["two", ["title", "author"]]]) {
