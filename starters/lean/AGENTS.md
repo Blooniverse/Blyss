@@ -81,7 +81,7 @@ Your text, in Markdown.
 Blyss reads Github Flavored Markdown with a few additions; the starter's book documents them in `_content/en/books/blyss/authoring/`:
 
 - Callouts: `:::{note}` … `:::` or `> [!NOTE]`. The `:::` form also takes `tip`, `warning`, `important`, `caution` and the other kinds of Myst.
-- Images and figures: `:::{figure} /assets/img/name.jpg` with `:alt:` and a caption as the body. Files lie in `static/`, linked from `/`.
+- Images and figures: `:::{figure} /assets/img/name.jpg` with `:alt:` and a caption as the body. Files lie in `static/`, linked from `/`. Put new ones into `books/<book>/`, `pages/` or `posts/<year>/` of `static/assets/img/` or `static/assets/media/`, unless the website has its own order. The `blyss/` folder in both holds the files of the starter; add none there.
 - Grids and cards: `:::{card} Title` … `:::` blocks within `::::{grid} 1 1 3` … `::::`. The numbers give the columns from the narrowest grid to the widest. `:link:` makes a whole card a link to a URL, never to a label; `:link-type:` can thus only be `url`. `:header:` and `:footer:` add a line above and below.
 - Roles: `` {kbd}`Ctrl` `` for a key, `` {abbr}`HTML (HyperText Markup Language)` `` for an abbreviation with its meaning, and `{sub}`, `{sup}`, `{del}`, `{u}` and `{sc}` (small capitals), whose backticks can hold Markdown.
 - Formulas: `$…$` within a line, `$$…$$` on lines of their own.

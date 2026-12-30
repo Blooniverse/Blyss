@@ -11,7 +11,7 @@ Der *Hero* ist das Schaufenster Ihrer Startseite. Er steht unter ihrem Text und 
 
 Der Hero gehört allein zur Startseite. Öffnen Sie die [Startseite](/de/) und scrollen Sie nach unten: Auf den Text folgt der Hero. Er zeigt die Überschrift "Warum Blyss", ein Widget des Sonnensystems und drei Karten. Weiter unten steht "Jetzt starten", der Inhalt nach dem Hero: drei Karten, die Links sind, und der Medienplayer "Blyss in unter einer Minute". Der Player hat einfache Bedienelemente, und seine Wiedergabeliste wartet hinter ihrer Schaltfläche.
 
-```{figure} /assets/img/demo/look/hero.svg
+```{figure} /assets/img/blyss/books/demo/look/hero.svg
 :alt: Skizze einer Startseite mit Titel und Text. Darunter steht der Hero in einem getönten Feld mit Überschrift, einer Komponente und drei Karten.
 :width: 60%
 :align: center

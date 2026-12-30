@@ -336,6 +336,13 @@ describe("blyss init <new-directory>", () => {
     }
   });
 
+  test("keeps the images and media of the starter in blyss/, apart from those of the authors", async () => {
+    for (const type of ["img", "media"]) {
+      const files = await listStarterFiles(join(starter, "static", "assets", type));
+      assert.deepEqual(files.filter(file => !file.startsWith("blyss/")), []);
+    }
+  });
+
   test("leaves no replacement tokens in package.json", async () => {
     assert.doesNotMatch(await readFile(join(site, "package.json"), "utf8"), /__[A-Z_]+__/);
   });
@@ -729,7 +736,7 @@ describe("a built website", () => {
       '        <li><a href="/en/">Home</a></li>\n        <li><a href="/en/posts/">Posts</a></li>\n' +
       '        <li><a href="/en/tags/">Tags</a></li>\n' + books +
       '        <li><a href="/en/pages/about/" aria-current="page">About</a></li>\n' +
-      `        <li><a target=_blank rel=noopener href="https://github.com/Blooniverse/Blyss"><img src="/assets/img/github.svg" alt="${starterConfig.site.languages.en.labels.github}"></a></li>\n      </ul>\n    </nav>`);
+      `        <li><a target=_blank rel=noopener href="https://github.com/Blooniverse/Blyss"><img src="/assets/img/blyss/github.svg" alt="${starterConfig.site.languages.en.labels.github}"></a></li>\n      </ul>\n    </nav>`);
     // The home page holds every page, but is current on itself only.
     const first = async directory => `en/${directory}/${(await readdir(join(site, "public", "en", directory), { withFileTypes: true }))
       .find(entry => entry.isDirectory() && entry.name !== "page").name}`;
@@ -784,7 +791,7 @@ describe("a built website", () => {
       'style="--height-overall: 8rem; --scale-center: 1.4; --height-expanded: 70; --speed-scrolling: 400ms; --speed-enlargement: 300ms; ' +
       '--font-size-text: 0.8">'));
     for (const label of ["Vorheriges Bild", "Nächstes Bild"]) assert.ok(html.includes(`<button type="button" aria-label="${label}">`), label);
-    const images = [...html.matchAll(/<li><figure><img loading="lazy" src="\/(assets\/img\/gallery\/[^"]+)" alt="[^"]+"><figcaption>[^\n]+<\/figcaption><\/figure><\/li>/g)]
+    const images = [...html.matchAll(/<li><figure><img loading="lazy" src="\/(assets\/img\/blyss\/gallery\/[^"]+)" alt="[^"]+"><figcaption>[^\n]+<\/figcaption><\/figure><\/li>/g)]
       .map(match => match[1]);
     assert.equal(images.length, 7);
     for (const image of images) assert.ok((await stat(join(full, "public", image))).isFile(), image);
@@ -893,7 +900,7 @@ describe("a built website", () => {
       assert.equal(home.status, 302);
       assert.equal(home.headers.get("location"), "/en/");
       for (const [path, status] of [["/en/", 200], [`/de/posts/${germanPost.slug}/`, 200], ["/en/posts/", 200], ["/de/tags/", 200],
-        [`/${deepGermanDoc.replace(/index\.html$/, "")}`, 200], ["/de/404.html", 200], ["/sitemap.xml", 200], ["/assets/css/main.css", 200], ["/assets/img/logo.svg", 200],
+        [`/${deepGermanDoc.replace(/index\.html$/, "")}`, 200], ["/de/404.html", 200], ["/sitemap.xml", 200], ["/assets/css/main.css", 200], ["/assets/img/blyss/logo.svg", 200],
         ["/components/componentSlider/componentSlider.js", 200], ["/components/componentSlider/componentSlider.html", 404],
         ["/components/componentSlider/componentSlider.data.js", 404], ["/missing/", 404]]) {
         const response = await fetch(base + path);
@@ -989,7 +996,7 @@ describe("blyss serve", () => {
   });
 
   test("sends a video with its content type, and the part of it that a range asks for", { timeout: 15_000 }, async () => {
-    const path = "/assets/media/demo/dawn.mp4";
+    const path = "/assets/media/blyss/books/demo/dawn.mp4";
     const file = await readFile(join(site, "public", path));
     const stderr = await whileServing(site, async base => {
       const whole = await fetch(base + path);
@@ -1181,7 +1188,7 @@ describe("a website below a path", () => {
     const document = join(site, "templates", "document.html");
     await writeFile(document, (await readFile(document, "utf8")).replace("<body ", '<body data-base="{{basePath}}" '));
     await writeFile(join(site, "_content", "en", "pages", "paths.md"), "---\ntitle: Paths\n---\n\n[Posts](/en/posts/)\n\n" +
-      "```{figure} /assets/img/logo.svg\n---\nalt: Logo\n---\nThe logo.\n```\n\n```mermaid\ngraph TD\n```\n");
+      "```{figure} /assets/img/blyss/logo.svg\n---\nalt: Logo\n---\nThe logo.\n```\n\n```mermaid\ngraph TD\n```\n");
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
   });
@@ -1194,7 +1201,7 @@ describe("a website below a path", () => {
     }
     const home = await page("en", "index.html");
     for (const expected of ['<link rel="canonical" href="https://example.com/docs/en/">', '<link rel="stylesheet" href="/docs/assets/css/main.css">',
-      '<a class="logo" href="/docs/en/"><img src="/docs/assets/img/logo.svg"', '<li><a href="/docs/en/posts/">Posts</a></li>',
+      '<a class="logo" href="/docs/en/"><img src="/docs/assets/img/blyss/logo.svg"', '<li><a href="/docs/en/posts/">Posts</a></li>',
       '<script type="module" src="/docs/components/componentSlider/componentSlider.js"></script>', '<body data-base="/docs" ']) {
       assert.ok(home.includes(expected), expected);
     }
@@ -1202,7 +1209,7 @@ describe("a website below a path", () => {
     // into a data attribute.
     const paths = await page("en", "pages", "paths", "index.html");
     assert.ok(paths.includes('<a href="/docs/en/posts/">'));
-    assert.ok(paths.includes('<img src="/docs/assets/img/logo.svg" '));
+    assert.ok(paths.includes('<img src="/docs/assets/img/blyss/logo.svg" '));
     assert.ok(paths.includes('data-library="/docs/assets/mermaid/mermaid.esm.min.mjs"'));
     assert.ok((await page("sitemap.xml")).includes("<loc>https://example.com/docs/en/</loc>"));
     assert.ok((await page("en", "feed.xml")).includes('<atom:link href="https://example.com/docs/en/feed.xml" rel="self"'));
@@ -2457,8 +2464,8 @@ describe("a site with its own fragments", () => {
       '<div class="note"><textarea>\nKept in another text area.\n<!--\nHidden in another text area.\n-->\n</textarea></div>\n\n' +
       "<!-- An old note\n<!--\nHidden in an old note.\n-->\nafter it. -->\n\n" +
       '<div class="todo">\n<!-- To do: a link to Mastodon\n<!--\n<a href="/x">Hidden in a block.</a>\n-->\n<a href="/y">Y</a>\n</div>\n\n' +
-      ":::{image} /assets/img/logo.svg\n:alt: Logo\n<!--\n:width: 200\n-->\n:align: center\n:::\n\n" +
-      ":::{figure} /assets/img/logo.svg\n<!--\nHidden before the options.\n-->\n---\nalt: A logo\n<!--\nwidth: 200\n-->\n---\nThe caption.\n:::\n\n" +
+      ":::{image} /assets/img/blyss/logo.svg\n:alt: Logo\n<!--\n:width: 200\n-->\n:align: center\n:::\n\n" +
+      ":::{figure} /assets/img/blyss/logo.svg\n<!--\nHidden before the options.\n-->\n---\nalt: A logo\n<!--\nwidth: 200\n-->\n---\nThe caption.\n:::\n\n" +
       ":::{tip} Remember to save.\n\n<!--\nHidden in a tip.\n-->\n:::\n");
     await writeFile(join(site, "_content", "en", "pages", "sliders.md"), "---\ntitle: Sliders\n---\n\n```{componentSlider}\n```\n");
     await writeFile(join(site, "_content", "en", "footer.md"),
@@ -2500,8 +2507,8 @@ describe("a site with its own fragments", () => {
     assert.ok(banner.includes("<pre>\nKept in a pre.\nAlso kept.\n</pre>"), banner);
     assert.ok(banner.includes('<div class="form">\n  <textarea>\nKept in a text area.\n  </textarea>\n</div>'), banner);
     assert.ok(banner.includes('<div class="note"><textarea>\nKept in another text area.\n</textarea></div>'), banner);
-    assert.ok(banner.includes('<p class="align-center"><img src="/assets/img/logo.svg" alt="Logo"></p>'), banner);
-    assert.ok(banner.includes('<figure>\n<img src="/assets/img/logo.svg" alt="A logo">\n<figcaption>\n<p>The caption.</p>\n</figcaption>\n</figure>'), banner);
+    assert.ok(banner.includes('<p class="align-center"><img src="/assets/img/blyss/logo.svg" alt="Logo"></p>'), banner);
+    assert.ok(banner.includes('<figure>\n<img src="/assets/img/blyss/logo.svg" alt="A logo">\n<figcaption>\n<p>The caption.</p>\n</figcaption>\n</figure>'), banner);
     assert.ok(banner.includes('<div class="admonition tip" role="note">\n<p class="admonition-title">Tip</p>\n<p>Remember to save.</p>\n</div>'), banner);
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
     assert.equal(ids.length, new Set(ids).size);
@@ -2985,9 +2992,9 @@ export default ({ settings, languageKey, escapeHtml, refuse }) => {
       "```{notice}\n```\n\n```{notice}\n---\n---\n```\n\n:::{notice}\n:hours: [1, 2]\n:::\n\n~~~{notice}\nCode\n~~~\n\n```{{missing}}\ntext\n```\n");
     await writeFile(join(site, "_content", "de", "pages", "blocks.md"), "---\ntitle: Blöcke\n---\n\n" +
       "```{componentFlower}\n---\npetals: 3\ncolourSystem: complementary\nfontSizeText: 80%\n---\n\n### Eins\n\nText.\n\n### Zwei\n```\n\n" +
-      "```{componentGallery}\n---\nfontSizeText: 90%\n---\n\n- ![Sonne](/assets/img/gallery/sunrise.svg) Ein *Text*\n\n" +
-      "- ![Wellen](/assets/img/gallery/waves.svg)\n\n- ![Ringe](/assets/img/gallery/rings.svg)\n\n  Ein Absatz\n\n" +
-      "- ![Dünen](/assets/img/gallery/dunes.svg) Text\n\n  und mehr\n```\n");
+      "```{componentGallery}\n---\nfontSizeText: 90%\n---\n\n- ![Sonne](/assets/img/blyss/gallery/sunrise.svg) Ein *Text*\n\n" +
+      "- ![Wellen](/assets/img/blyss/gallery/waves.svg)\n\n- ![Ringe](/assets/img/blyss/gallery/rings.svg)\n\n  Ein Absatz\n\n" +
+      "- ![Dünen](/assets/img/blyss/gallery/dunes.svg) Text\n\n  und mehr\n```\n");
     const result = run(["build"], site);
     assert.equal(result.status, 0, result.stderr);
   });
@@ -3121,7 +3128,7 @@ export default ({ settings, languageKey, escapeHtml, refuse }) => {
     const html = await page("de/pages/blocks/index.html");
     const gallery = html.slice(html.indexOf("<component-gallery "), html.indexOf("</component-gallery>"));
     assert.match(gallery, /^<component-gallery [^>]+; --font-size-text: 0\.9">/);
-    const image = (name, description) => `<img loading="lazy" src="/assets/img/gallery/${name}.svg" alt="${description}">`;
+    const image = (name, description) => `<img loading="lazy" src="/assets/img/blyss/gallery/${name}.svg" alt="${description}">`;
     assert.ok(gallery.includes(`<ul>\n<li><figure>${image("sunrise", "Sonne")}<figcaption>Ein <em>Text</em></figcaption></figure></li>\n` +
       `<li><p>${image("waves", "Wellen")}</p>\n</li>\n` +
       `<li><figure>${image("rings", "Ringe")}<figcaption>Ein Absatz</figcaption></figure></li>\n` +
@@ -3355,8 +3362,8 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     "> :::{tip}\n> Quoted.\n> :::",
     // An image and figures, with options of both forms and without any.
     `${fence}{image} /assets/img/my logo.svg\n:alt: A & B\n:width: 300\n:align: right\n${fence}`,
-    ':::{figure} /assets/img/logo.svg\n---\nalt: "The logo"\nwidth: 50%\nalign: center\n---\nThe **caption**.\n\nIts second paragraph.\n:::',
-    `${fence}{figure} /assets/img/logo.svg\n${fence}`,
+    ':::{figure} /assets/img/blyss/logo.svg\n---\nalt: "The logo"\nwidth: 50%\nalign: center\n---\nThe **caption**.\n\nIts second paragraph.\n:::',
+    `${fence}{figure} /assets/img/blyss/logo.svg\n${fence}`,
     // Formulas within a text and on lines of their own.
     "A role {math}`a*b*c`, one with a dollar sign {math}`\\$5` and a longer run {math}``x``, but \\{math}`f` and {abc}`g` stay.",
     `${fence}{math}\n\\frac{1}{2}\n${fence}`,
@@ -3380,7 +3387,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
   const labelled = join("_content", "en", "pages", "labels.md");
   const labels = `---\ntitle: Labels\n---\n\n${[
     // A footnote follows the text, and so do the numbers of its formula and of its figure.
-    "A text with a footnote[^last].\n\n[^last]: Shown last, with [](#fig-note).\n\n    $$ z $$ (eq-note)\n\n    :::{figure} /assets/img/logo.svg\n    :label: fig-note\n    :::",
+    "A text with a footnote[^last].\n\n[^last]: Shown last, with [](#fig-note).\n\n    $$ z $$ (eq-note)\n\n    :::{figure} /assets/img/blyss/logo.svg\n    :label: fig-note\n    :::",
     "[^unused]: $$ u $$ (eq-unused)",
     // References, above the elements that they name: without a text, with {number} and {name}, and as roles.
     "See [](#fig-logo), [](#pair-b), [](#eq:dollar), [](#eq-own), [](#intro), [](#more) and [](#plain).",
@@ -3388,10 +3395,10 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     "{ref}`fig-logo`, {numref}`Fig. %s <fig-logo>`, {eq}`eq-latex` and {ref}`the start <intro>`.",
     "(intro)=\n## Introduction",
     "(par)=\nA paragraph with a label.",
-    ":::{figure} /assets/img/logo.svg\n:label: fig-logo\nThe logo.\n:::",
-    ":::{figure} /assets/img/logo.svg\nNot numbered.\n:::",
-    ":::{figure} /assets/img/logo.svg\n:enumerated:\n:::",
-    `${fence}{image} /assets/img/logo.svg\n:name: img-logo\n${fence}`,
+    ":::{figure} /assets/img/blyss/logo.svg\n:label: fig-logo\nThe logo.\n:::",
+    ":::{figure} /assets/img/blyss/logo.svg\nNot numbered.\n:::",
+    ":::{figure} /assets/img/blyss/logo.svg\n:enumerated:\n:::",
+    `${fence}{image} /assets/img/blyss/logo.svg\n:name: img-logo\n${fence}`,
     `${fence}{math}\n:label: eq-half\n\\frac{1}{2}\n${fence}`,
     "$$\n\\frac{3}{4}\n$$ (eq:dollar)",
     "$$\n\\label{eq-latex} \\frac{5}{6}\n$$",
@@ -3401,7 +3408,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     "$$ g \\tag{*} $$ (eq-own)",
     `${fence}{math}\n:enumerated: false\n\\begin{equation} h \\end{equation}\n${fence}`,
     `${fence}{math}\n:enumerated:\n\\begin{aligned} i &= j \\\\ k &= l \\end{aligned} % as a whole\n${fence}`,
-    ":::{figure}\n:label: pair\n:align: center\n\n![The logo](/assets/img/logo.svg)\n![](/assets/img/logo.svg)\n\nTwo **logos**.\n:::",
+    ":::{figure}\n:label: pair\n:align: center\n\n![The logo](/assets/img/blyss/logo.svg)\n![](/assets/img/blyss/logo.svg)\n\nTwo **logos**.\n:::",
     ":::{note} Click me\n:class: dropdown\n:label: more\nHidden.\n:::",
     ":::{warning}\n:open:\nShown.\n:::",
     ":::{admonition} A *title* of its own\n:class: tip wide\nAdvice.\n:::",
@@ -3412,7 +3419,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
     // The label of a block of a component, which stays one.
     `(flow)=\n${fence}mermaid\ngraph TD\n${fence}`,
     // A figure without a number, which a reference names by its caption.
-    ":::{figure} /assets/img/logo.svg\n:label: plain\n:enumerated: false\nA **plain** caption.\n\nIts second paragraph.\n:::",
+    ":::{figure} /assets/img/blyss/logo.svg\n:label: plain\n:enumerated: false\nA **plain** caption.\n\nIts second paragraph.\n:::",
     "[The figure](#fig-logo), [the formula](#eq:dollar) and [the heading](#intro)."
   ].join("\n\n")}\n`;
 
@@ -3429,7 +3436,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
       "### Formel\n\n$$\n\\begin{equation} E \\end{equation}\n$$\n\nKein Verweis: {ref}`formel`.\n");
     await writeFile(join(site, labelled), labels);
     await writeFile(join(site, "_content", "de", "pages", "labels.md"),
-      "---\ntitle: Labels\n---\n\n:::{figure} /assets/img/logo.svg\n:label: logo\nDas Logo.\n:::\n\n> [!TIP]\n> Ein Rat.\n\nSiehe [](#logo).\n");
+      "---\ntitle: Labels\n---\n\n:::{figure} /assets/img/blyss/logo.svg\n:label: logo\nDas Logo.\n:::\n\n> [!TIP]\n> Ein Rat.\n\nSiehe [](#logo).\n");
     // In a doc, a heading with a label has it as its id, which the heading below it leaves alone; the title of a card
     // is no heading.
     await writeFile(join(site, "_content", "en", "books", firstBook, "labelled.md"),
@@ -3484,9 +3491,9 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
   test("shows an image and a figure with their description, width and alignment, and the body of a figure as its caption", async () => {
     const html = await page("en/pages/directives/index.html");
     assert.ok(html.includes('<p class="align-right"><img src="/assets/img/my%20logo.svg" alt="A &amp; B" style="width: 300px"></p>'));
-    assert.ok(html.includes('<figure class="align-center">\n<img src="/assets/img/logo.svg" alt="The logo" style="width: 50%">\n' +
+    assert.ok(html.includes('<figure class="align-center">\n<img src="/assets/img/blyss/logo.svg" alt="The logo" style="width: 50%">\n' +
       "<figcaption>\n<p>The <strong>caption</strong>.</p>\n<p>Its second paragraph.</p>\n</figcaption>\n</figure>"));
-    assert.ok(html.includes('<figure>\n<img src="/assets/img/logo.svg" alt="">\n</figure>'));
+    assert.ok(html.includes('<figure>\n<img src="/assets/img/blyss/logo.svg" alt="">\n</figure>'));
   });
 
   test("turns {math} into MathML, within a text and as a directive", async () => {
@@ -3535,13 +3542,13 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
 
   test("gives an element with a label its id, and a number to a figure and a formula with a label or with enumerated", async () => {
     const html = await page("en/pages/labels/index.html");
-    const image = '<img src="/assets/img/logo.svg" alt="">';
+    const image = '<img src="/assets/img/blyss/logo.svg" alt="">';
     const numbered = (number, text = "") => `<span class="caption-number">Figure ${number}${text && ":"}</span>${text && ` ${text}`}`;
     assert.ok(html.includes('<h2 id="intro">Introduction</h2>\n<div id="par">\n<p>A paragraph with a label.</p>\n</div>\n' +
       `<figure id="fig-logo">\n${image}\n<figcaption>\n<p>${numbered(1, "The logo.")}</p>\n</figcaption>\n</figure>\n` +
       `<figure>\n${image}\n<figcaption>\n<p>Not numbered.</p>\n</figcaption>\n</figure>\n` +
       `<figure>\n${image}\n<figcaption>\n<p>${numbered(2)}</p>\n</figcaption>\n</figure>\n` +
-      '<p><img id="img-logo" src="/assets/img/logo.svg" alt=""></p>'));
+      '<p><img id="img-logo" src="/assets/img/blyss/logo.svg" alt=""></p>'));
     // A label is an option, follows $$ in brackets or is the \label of LaTeX; a number stands beside its formula.
     for (const [id, numerator, number] of [["eq-half", 1, 1], ["eq:dollar", 3, 2], ["eq-latex", 5, 3]]) {
       assert.match(html, new RegExp(`<div class="math" id="${id}"><math [^>]+><mtable [^\\n]+<mfrac><mn>${numerator}</mn>[^\\n]+<mtext class="tml-tag">\\(${number}\\)</mtext>`));
@@ -3587,7 +3594,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
   });
 
   test("shows the images of a figure without a URL as figures within it, each with a letter and its description", async () => {
-    const part = (letter, description) => `<figure id="pair-${letter}">\n<img src="/assets/img/logo.svg" alt="${description}">\n` +
+    const part = (letter, description) => `<figure id="pair-${letter}">\n<img src="/assets/img/blyss/logo.svg" alt="${description}">\n` +
       `<figcaption><span class="caption-number">(${letter})</span>${description && ` ${description}`}</figcaption>\n</figure>\n`;
     assert.ok((await page("en/pages/labels/index.html")).includes(`<figure id="pair" class="subfigures align-center">\n${part("a", "The logo")}${part("b", "")}` +
       '<figcaption>\n<p><span class="caption-number">Figure 3:</span> Two <strong>logos</strong>.</p>\n</figcaption>\n</figure>'));
@@ -3634,12 +3641,12 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
         "Write \\\\\\{name\\} to show these characters themselves\\.\\n$"],
       [labelled, labels, link, "[](/en/pages/about/#team)", "its link to /en/pages/about/#team has no text\\.\\n" +
         "Only a reference needs none: a link to a label of its own page, such as \\[\\]\\(#fig-harbour\\)\\.\\n$"],
-      [labelled, labels, "![The logo](/assets/img/logo.svg)\n![](/assets/img/logo.svg)\n\n", "", "its \\{figure\\} directive lacks its image: the URL of one follows its name, " +
+      [labelled, labels, "![The logo](/assets/img/blyss/logo.svg)\n![](/assets/img/blyss/logo.svg)\n\n", "", "its \\{figure\\} directive lacks its image: the URL of one follows its name, " +
         "as in \\{figure\\} /assets/img/harbour\\.jpg, or its body holds images, each as !\\[description\\]\\(URL\\)\\.\\n$"],
       [labelled, labels, ":class: dropdown", ":class: drop.down", 'its \\{note\\} directive cannot use class "drop\\.down", which must be the names of classes, ' +
         'each of letters, digits, hyphens and underscores, such as "dropdown"\\.\\n$'],
       [labelled, labels, ":open:", ":open: maybe", 'its \\{warning\\} directive cannot use open "maybe", which must be true or false\\.\\n$'],
-      [heroFile, hero, hero, `${hero}\n:::{figure} /assets/img/logo.svg\n:label: hero\n:::\n`, "its \\{figure\\} directive has a label or a number, " +
+      [heroFile, hero, hero, `${hero}\n:::{figure} /assets/img/blyss/logo.svg\n:label: hero\n:::\n`, "its \\{figure\\} directive has a label or a number, " +
         "but only the text of a page, of a post or of a doc has labels and numbers\\.\\n$"]
     ]) {
       assert.ok(original.includes(search), search);

@@ -11,7 +11,7 @@ The top bar takes your readers everywhere that matters, in their own language. Y
 
 Look at the top of this page:
 
-```{figure} /assets/img/demo/look/main-navigation.svg
+```{figure} /assets/img/blyss/books/demo/look/main-navigation.svg
 :alt: A sketch of the top bar. It shows the logo, links with the current one marked, an icon link, the search field and the language switcher. The menu of the books is open below its button.
 :width: 80%
 :align: center
@@ -34,7 +34,7 @@ mainNavigation: [
   { translationKey: "blyss:tags", label: "tags" },
   { translationKey: "blyss:books", label: "books" },
   { translationKey: "about", label: "about" },
-  { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/github.svg" }
+  { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/blyss/github.svg" }
 ],
 ```
 

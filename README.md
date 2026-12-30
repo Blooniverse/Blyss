@@ -25,7 +25,7 @@ Rich texts, charts & diagrams, LaTeX maths, MyST directives, MyST roles, automat
 **↪︎ Creative story telling**
 <br>Multimedia player for visual and textual storytelling: text, graphics & videos all in one playlist.
 
-![Blyss illustrative overview: local Markdown becomes charts, diagrams and mathematical notation.](starters/lean/static/assets/img/blyss-showcase-github.svg)
+![Blyss illustrative overview: local Markdown becomes charts, diagrams and mathematical notation.](starters/lean/static/assets/img/blyss/blyss-showcase-github.svg)
 
 
 ## Features
@@ -115,7 +115,7 @@ npm run start                                # serve public/ on localhost:3000
 
 Think of a kitchen:
 
-![A crate of ingredients for init, an oven for npm install, and a web page on a plate for npm run build](starters/lean/static/assets/img/blyss/first-steps.svg)
+![A crate of ingredients for init, an oven for npm install, and a web page on a plate for npm run build](starters/lean/static/assets/img/blyss/books/blyss/first-steps.svg)
 
 | Step | Gives you | What you can do then |
 | --- | --- | --- |
@@ -238,4 +238,4 @@ The widgets of Blyss follow the specification of [anywidget](https://anywidget.d
 
 ## Licence
 
-Blyss and its starter are licensed under the [GNU General Public License v3.0](LICENSE). The starter also ships the stylesheet and the font of [Temml](https://temml.org/) under the [MIT License](starters/lean/static/assets/temml/LICENSE.txt). Its widget `widgets/packing-list.mjs` holds a copy of [Preact](https://preactjs.com/), under the MIT License that the file includes. The starter's Github mark (`static/assets/img/github.svg`) is from [Primer Octicons](https://github.com/primer/octicons), under the MIT License that the file includes.
+Blyss and its starter are licensed under the [GNU General Public License v3.0](LICENSE). The starter also ships the stylesheet and the font of [Temml](https://temml.org/) under the [MIT License](starters/lean/static/assets/temml/LICENSE.txt). Its widget `widgets/packing-list.mjs` holds a copy of [Preact](https://preactjs.com/), under the MIT License that the file includes. The starter's Github mark (`static/assets/img/blyss/github.svg`) is from [Primer Octicons](https://github.com/primer/octicons), under the MIT License that the file includes.

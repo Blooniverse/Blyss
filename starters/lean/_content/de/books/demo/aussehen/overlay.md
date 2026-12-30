@@ -11,7 +11,7 @@ Das *Overlay* hält auf jeder Seite etwas Nützliches einen Klick entfernt berei
 
 Probieren Sie es gleich aus: Die Schaltfläche **Overlay** sitzt unten rechts in diesem Fenster. Klicken Sie darauf, und ein Panel öffnet sich. Es zeigt den Medienplayer "Blyss in unter einer Minute", einen Schieberegler und die Karten "Gut zu wissen". Schließen Sie das Panel mit seiner Schaltfläche **Schließen**, mit Escape oder mit einem Klick daneben.
 
-```{figure} /assets/img/demo/look/overlay.svg
+```{figure} /assets/img/blyss/books/demo/look/overlay.svg
 :alt: Zwei Skizzen einer Seite. Links ist das Overlay geschlossen: eine Leiste mit Schaltfläche am unteren Fensterrand; rechts ist das Panel mit einer Komponente und drei Karten geöffnet.
 :width: 80%
 :align: center

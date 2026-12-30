@@ -9,7 +9,7 @@ The lean theme is a starting point, not a cage. Its templates, styles and compon
 
 ## See it
 
-```{figure} /assets/img/demo/look/own-theme.svg
+```{figure} /assets/img/blyss/books/demo/look/own-theme.svg
 :alt: A sketch of a text, a template with placeholders and a palette of colours. Together, they make a page in a look of its own.
 :width: 80%
 :align: center

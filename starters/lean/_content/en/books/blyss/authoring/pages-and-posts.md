@@ -49,6 +49,21 @@ The *slug* is the name of the file without `.md`: `posts/261110-hello-world.md` 
 
 Images and other files of a page lie in `static/`, as in `static/assets/img/`. A page links to them from the root of the website, as in `![The harbour](/assets/img/harbour.jpg)`. A [figure](/en/books/blyss/authoring/markdown-spice/#images-and-figures) gives an image a caption, a width and an alignment. Blyss publishes only the Markdown files of `_content/`, not the other files beside them. It reads the `.bib` files there for the [citations](/en/books/blyss/authoring/markdown-spice/#citations).
 
+### Folders for images and media
+
+The starter keeps its own images in `static/assets/img/blyss/` and its audio and video files in `static/assets/media/blyss/`. Both are arranged alike:
+
+| Folder in `blyss/` | Holds |
+| --- | --- |
+| the folder itself | what the whole website uses, such as `logo.svg` and `favicon.svg` |
+| `books/<book>/` | the files of a book |
+| `pages/` | the files of the pages |
+| `posts/<year>/` | the files of the posts by the year of their `date`, such as `posts/2026/` |
+
+A folder exists only once it holds a file. `gallery/` holds the placeholder images of the gallery.
+
+How you arrange your own files is up to you: Blyss publishes any folder of `static/` as it is. We suggest the same folders beside `blyss/`, such as `static/assets/img/posts/2026/harbour.jpg`. Your files then stay apart from those of the starter. You can delete a file in `blyss/` as soon as no text, template, component or setting names it.
+
 ## Drafts
 
 `draft: true` in its front matter makes a page, a post or a doc a *draft*:

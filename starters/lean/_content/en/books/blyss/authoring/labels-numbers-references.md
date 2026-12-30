@@ -38,7 +38,7 @@ A label follows these rules:
 A `{figure}` with a label is numbered, and its number starts its caption:
 
 ````markdown
-```{figure} /assets/img/gallery/rings.svg
+```{figure} /assets/img/blyss/gallery/rings.svg
 :label: fig-rings
 :alt: Rings in orange and blue
 :width: 30%
@@ -48,7 +48,7 @@ Rings from the gallery of the starter.
 ```
 ````
 
-```{figure} /assets/img/gallery/rings.svg
+```{figure} /assets/img/blyss/gallery/rings.svg
 :label: fig-rings
 :alt: Rings in orange and blue
 :width: 30%
@@ -68,8 +68,8 @@ The images of a [figure without a URL](/en/books/blyss/authoring/markdown-spice/
 :::{figure}
 :label: fig-views
 
-![A sun rising over blue hills](/assets/img/gallery/sunrise.svg)
-![Blue mountains with a snow-capped peak](/assets/img/gallery/mountains.svg)
+![A sun rising over blue hills](/assets/img/blyss/gallery/sunrise.svg)
+![Blue mountains with a snow-capped peak](/assets/img/blyss/gallery/mountains.svg)
 
 Two views from the gallery.
 :::
@@ -78,8 +78,8 @@ Two views from the gallery.
 :::{figure}
 :label: fig-views
 
-![A sun rising over blue hills](/assets/img/gallery/sunrise.svg)
-![Blue mountains with a snow-capped peak](/assets/img/gallery/mountains.svg)
+![A sun rising over blue hills](/assets/img/blyss/gallery/sunrise.svg)
+![Blue mountains with a snow-capped peak](/assets/img/blyss/gallery/mountains.svg)
 
 Two views from the gallery.
 :::

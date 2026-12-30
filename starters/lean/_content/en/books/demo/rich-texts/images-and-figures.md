@@ -9,7 +9,7 @@ A picture says more with a caption. A *figure* gives an image a caption, a size 
 
 ## See it
 
-```{figure} /assets/img/demo/rich-texts/balloon.svg
+```{figure} /assets/img/blyss/books/demo/rich-texts/balloon.svg
 :label: fig-balloon
 :alt: A yellow and blue hot-air balloon drifting past white clouds
 :width: 35%
@@ -21,8 +21,8 @@ A hot-air balloon over the **morning clouds**.
 :::{figure}
 :label: fig-outdoors
 
-![A yellow kite flying above blue hills](/assets/img/demo/rich-texts/kite.svg)
-![A sailing boat with white sails on a blue sea](/assets/img/demo/rich-texts/boat.svg)
+![A yellow kite flying above blue hills](/assets/img/blyss/books/demo/rich-texts/kite.svg)
+![A sailing boat with white sails on a blue sea](/assets/img/blyss/books/demo/rich-texts/boat.svg)
 
 Two days outdoors: one on the hills, one on the sea.
 :::
@@ -30,7 +30,7 @@ Two days outdoors: one on the hills, one on the sea.
 ## The code
 
 ````markdown
-```{figure} /assets/img/demo/rich-texts/balloon.svg
+```{figure} /assets/img/blyss/books/demo/rich-texts/balloon.svg
 :label: fig-balloon
 :alt: A yellow and blue hot-air balloon drifting past white clouds
 :width: 35%
@@ -42,8 +42,8 @@ A hot-air balloon over the **morning clouds**.
 :::{figure}
 :label: fig-outdoors
 
-![A yellow kite flying above blue hills](/assets/img/demo/rich-texts/kite.svg)
-![A sailing boat with white sails on a blue sea](/assets/img/demo/rich-texts/boat.svg)
+![A yellow kite flying above blue hills](/assets/img/blyss/books/demo/rich-texts/kite.svg)
+![A sailing boat with white sails on a blue sea](/assets/img/blyss/books/demo/rich-texts/boat.svg)
 
 Two days outdoors: one on the hills, one on the sea.
 :::

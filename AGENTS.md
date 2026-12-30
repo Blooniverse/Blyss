@@ -12,6 +12,7 @@ Blyss is a lean multilingual (bilingual by default) static site generator for No
 | `src/server/` | `blyss serve` and its `--watch` |
 | `src/init/`, `src/new/` | `blyss init` and `blyss new` |
 | `starters/lean/` | The bundled starter, a complete website; its book in `_content/<language>/books/blyss/` documents Blyss, and the one in `books/myst/` its way to Myst |
+| `starters/lean/static/assets/img/blyss/`, `…/media/blyss/` | All images and media of the starter: those of a book in `books/<book>/`, of a page in `pages/` and of a post in `posts/<year of its date>/`; what several of them share lies in `blyss/` itself. The folders beside `blyss/` belong to the authors of websites |
 | `test/` | The tests, run with `node:test` |
 | `test/content/` | The texts of the website that the tests build, in place of those of the starter; `test/site.js` puts them there |
 | `scripts/local-testing-package.sh` | A test of the packed npm package, as its users get it |

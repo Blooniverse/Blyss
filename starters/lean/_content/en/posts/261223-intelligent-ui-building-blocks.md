@@ -18,7 +18,7 @@ Chatgpt could once answer with plain text, a ready-made card (such as a weather 
 
 Blyss turns Markdown text into websites and faces a similar choice. Markdown is easy to write, components (such as a slider) are polished, and HTML gives authors freedom. But a new layout can mean a new component or a lot of HTML. A box of smaller blocks closes that gap, for authors and AI agents alike.
 
-![An author writes a grid with two weather cards; a wide view shows them side by side and a phone stacks them. Six blocks are pictured: grid, card, tabs, dropdown, aside and button.](/assets/img/intelligent-ui-bricks.svg)
+![An author writes a grid with two weather cards; a wide view shows them side by side and a phone stacks them. Six blocks are pictured: grid, card, tabs, dropdown, aside and button.](/assets/img/blyss/posts/2026/intelligent-ui-bricks.svg)
 
 The illustration shows the whole box. Grids and cards are ready; tabs, dropdowns, asides and buttons are still planned.
 
@@ -88,7 +88,7 @@ The text names the program and holds the recipe; [Widgets](/en/books/demo/widget
 
 ## What Blyss does differently
 
-![Markdown is easy to write, components are polished and HTML is flexible. The proposed blocks combine their strengths. Chatgpt creates answers live; Blyss would build pages ahead of time.](/assets/img/intelligent-ui-assessment.svg)
+![Markdown is easy to write, components are polished and HTML is flexible. The proposed blocks combine their strengths. Chatgpt creates answers live; Blyss would build pages ahead of time.](/assets/img/blyss/posts/2026/intelligent-ui-assessment.svg)
 
 Chatgpt creates an answer while you watch. Blyss builds a page ahead of time, then serves the finished page to everyone. Grids and cards are therefore simple HTML and CSS, without a script. A widget needs its program, which loads only on a page that shows it.
 

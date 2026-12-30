@@ -11,7 +11,7 @@ A mistyped address or an old link should not leave your readers stranded. Blyss 
 
 Open the [English not-found page](/en/404.html). On your published website, a host shows this page with the status 404 at every address that does not exist. The local preview of Blyss does so too.
 
-```{figure} /assets/img/demo/look/not-found.svg
+```{figure} /assets/img/blyss/books/demo/look/not-found.svg
 :alt: A sketch of a page with a signpost whose arrows point back to the home page and to the posts
 :width: 50%
 :align: center

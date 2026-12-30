@@ -15,8 +15,8 @@ title: Klänge vom See
 repeat: all
 ---
 
-- [Glocken](/assets/media/demo/chimes.mp3) Drei Glocken nacheinander
-- [Wellen](/assets/media/demo/waves.mp3) Das Meer an einem ruhigen Tag
+- [Glocken](/assets/media/blyss/books/demo/chimes.mp3) Drei Glocken nacheinander
+- [Wellen](/assets/media/blyss/books/demo/waves.mp3) Das Meer an einem ruhigen Tag
 ```
 
 Mit `repeat: all` beginnt die Wiedergabeliste nach ihrem letzten Element von vorn.
@@ -30,8 +30,8 @@ title: Klänge vom See
 repeat: all
 ---
 
-- [Glocken](/assets/media/demo/chimes.mp3) Drei Glocken nacheinander
-- [Wellen](/assets/media/demo/waves.mp3) Das Meer an einem ruhigen Tag
+- [Glocken](/assets/media/blyss/books/demo/chimes.mp3) Drei Glocken nacheinander
+- [Wellen](/assets/media/blyss/books/demo/waves.mp3) Das Meer an einem ruhigen Tag
 ```
 ````
 

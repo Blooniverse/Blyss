@@ -11,7 +11,7 @@ translationKey: demo-look-cards
 
 Open the overlay with the button **Overlay** at the bottom of this window: its three cards "Good to know" stand side by side below the slider. The hero of the [home page](/en/) shows the cards "Why Blyss" with lists, links and a callout.
 
-```{figure} /assets/img/demo/look/cards.svg
+```{figure} /assets/img/blyss/books/demo/look/cards.svg
 :alt: A sketch of three cards side by side under a dark heading. Each has a blue title and a list, and one has a callout.
 :width: 60%
 :align: center

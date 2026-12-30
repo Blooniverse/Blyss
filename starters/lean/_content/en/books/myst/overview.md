@@ -21,7 +21,7 @@ A short example, which Blyss and Myst read alike:
 Read [](#fig-rings) first.
 :::
 
-```{figure} /assets/img/gallery/rings.svg
+```{figure} /assets/img/blyss/gallery/rings.svg
 :label: fig-rings
 :alt: Rings in orange and blue
 

@@ -16,12 +16,12 @@ A day at the lake, from dawn to night. Use the arrows or the arrow keys to move 
 title: A day at the lake
 ---
 
-- ![A lake at dawn below a peach sky, the sun just above the hills](/assets/img/demo/components/dawn.svg) Dawn: the first light on the water
-- ![The lake in the morning below a light blue sky, with green hills](/assets/img/demo/components/morning.svg) Morning: the hills turn green
-- ![The lake at noon below a bright blue sky, the sun high above](/assets/img/demo/components/noon.svg) Noon: the sun at its highest
-- ![The lake at sunset below an orange sky, the red sun low on the right](/assets/img/demo/components/sunset.svg) Sunset: the water glows *orange*
-- ![The lake at dusk below a violet sky, with the first star](/assets/img/demo/components/dusk.svg) Dusk: the first star appears
-- ![The lake at night below a crescent moon and stars](/assets/img/demo/components/night.svg) Night: moonlight on the lake
+- ![A lake at dawn below a peach sky, the sun just above the hills](/assets/img/blyss/books/demo/components/dawn.svg) Dawn: the first light on the water
+- ![The lake in the morning below a light blue sky, with green hills](/assets/img/blyss/books/demo/components/morning.svg) Morning: the hills turn green
+- ![The lake at noon below a bright blue sky, the sun high above](/assets/img/blyss/books/demo/components/noon.svg) Noon: the sun at its highest
+- ![The lake at sunset below an orange sky, the red sun low on the right](/assets/img/blyss/books/demo/components/sunset.svg) Sunset: the water glows *orange*
+- ![The lake at dusk below a violet sky, with the first star](/assets/img/blyss/books/demo/components/dusk.svg) Dusk: the first star appears
+- ![The lake at night below a crescent moon and stars](/assets/img/blyss/books/demo/components/night.svg) Night: moonlight on the lake
 ```
 
 The same gallery can look quite different. This one shows only the evening, with taller images, a centre that hardly grows and slower scrolling:
@@ -34,9 +34,9 @@ heightCenter: 110%
 animationSpeedScrolling: 800ms
 ---
 
-- ![The lake at sunset below an orange sky, the red sun low on the right](/assets/img/demo/components/sunset.svg) Sunset
-- ![The lake at dusk below a violet sky, with the first star](/assets/img/demo/components/dusk.svg) Dusk
-- ![The lake at night below a crescent moon and stars](/assets/img/demo/components/night.svg) Night
+- ![The lake at sunset below an orange sky, the red sun low on the right](/assets/img/blyss/books/demo/components/sunset.svg) Sunset
+- ![The lake at dusk below a violet sky, with the first star](/assets/img/blyss/books/demo/components/dusk.svg) Dusk
+- ![The lake at night below a crescent moon and stars](/assets/img/blyss/books/demo/components/night.svg) Night
 ```
 
 ## The code
@@ -49,12 +49,12 @@ Each gallery is a block named `{componentGallery}`. Its settings stand between t
 title: A day at the lake
 ---
 
-- ![A lake at dawn below a peach sky, the sun just above the hills](/assets/img/demo/components/dawn.svg) Dawn: the first light on the water
-- ![The lake in the morning below a light blue sky, with green hills](/assets/img/demo/components/morning.svg) Morning: the hills turn green
-- ![The lake at noon below a bright blue sky, the sun high above](/assets/img/demo/components/noon.svg) Noon: the sun at its highest
-- ![The lake at sunset below an orange sky, the red sun low on the right](/assets/img/demo/components/sunset.svg) Sunset: the water glows *orange*
-- ![The lake at dusk below a violet sky, with the first star](/assets/img/demo/components/dusk.svg) Dusk: the first star appears
-- ![The lake at night below a crescent moon and stars](/assets/img/demo/components/night.svg) Night: moonlight on the lake
+- ![A lake at dawn below a peach sky, the sun just above the hills](/assets/img/blyss/books/demo/components/dawn.svg) Dawn: the first light on the water
+- ![The lake in the morning below a light blue sky, with green hills](/assets/img/blyss/books/demo/components/morning.svg) Morning: the hills turn green
+- ![The lake at noon below a bright blue sky, the sun high above](/assets/img/blyss/books/demo/components/noon.svg) Noon: the sun at its highest
+- ![The lake at sunset below an orange sky, the red sun low on the right](/assets/img/blyss/books/demo/components/sunset.svg) Sunset: the water glows *orange*
+- ![The lake at dusk below a violet sky, with the first star](/assets/img/blyss/books/demo/components/dusk.svg) Dusk: the first star appears
+- ![The lake at night below a crescent moon and stars](/assets/img/blyss/books/demo/components/night.svg) Night: moonlight on the lake
 ```
 
 ```{componentGallery}
@@ -65,9 +65,9 @@ heightCenter: 110%
 animationSpeedScrolling: 800ms
 ---
 
-- ![The lake at sunset below an orange sky, the red sun low on the right](/assets/img/demo/components/sunset.svg) Sunset
-- ![The lake at dusk below a violet sky, with the first star](/assets/img/demo/components/dusk.svg) Dusk
-- ![The lake at night below a crescent moon and stars](/assets/img/demo/components/night.svg) Night
+- ![The lake at sunset below an orange sky, the red sun low on the right](/assets/img/blyss/books/demo/components/sunset.svg) Sunset
+- ![The lake at dusk below a violet sky, with the first star](/assets/img/blyss/books/demo/components/dusk.svg) Dusk
+- ![The lake at night below a crescent moon and stars](/assets/img/blyss/books/demo/components/night.svg) Night
 ```
 ````
 

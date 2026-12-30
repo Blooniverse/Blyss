@@ -17,7 +17,7 @@ Open the lists of this website:
 
 Each list shows its posts as cards. Each card has the title, the date, the description, the tags and a "Read more" link. Beside the cards, an index folds all posts by year. As your readers scroll down, the next cards join by themselves. A click on "Older posts" brings more after that:
 
-```{image} /assets/img/demo/writing/post-stream.svg
+```{image} /assets/img/blyss/books/demo/writing/post-stream.svg
 :alt: Cards of posts in a column, with more cards joining from below
 :width: 60%
 :align: center

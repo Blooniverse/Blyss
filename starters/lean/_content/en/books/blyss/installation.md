@@ -25,7 +25,7 @@ Open `http://localhost:3000` to see it.
 
 Think of a kitchen:
 
-![A crate of ingredients for init, an oven for npm install, and a web page on a plate for npm run build](/assets/img/blyss/first-steps.svg)
+![A crate of ingredients for init, an oven for npm install, and a web page on a plate for npm run build](/assets/img/blyss/books/blyss/first-steps.svg)
 
 | Step | Gives you | What you can do then |
 | --- | --- | --- |

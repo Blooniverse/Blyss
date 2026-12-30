@@ -9,7 +9,7 @@ Die Arbeit mit einem KI-Agenten bleibt entspannt, wenn jeder Schritt seinen Plat
 
 ## So sieht es aus
 
-```{figure} /assets/img/demo/agentic/turns-cycle.svg
+```{figure} /assets/img/blyss/books/demo/agentic/turns-cycle.svg
 :alt: Fünf runde Symbole in einer Reihe, durch Pfeile verbunden. Es sind ein Dokument, eine Person, ein Roboter mit Häkchen, ein Browserfenster mit einem Auge und zwei Zweige, die sich vereinen. Ein gestrichelter Pfeil führt vom Fenster zurück zum Roboter.
 :width: 80%
 :align: center
@@ -33,7 +33,7 @@ flowchart LR
 ## Der Code
 
 ````markdown
-```{figure} /assets/img/demo/agentic/turns-cycle.svg
+```{figure} /assets/img/blyss/books/demo/agentic/turns-cycle.svg
 :alt: Fünf runde Symbole in einer Reihe, durch Pfeile verbunden. …
 :width: 80%
 :align: center

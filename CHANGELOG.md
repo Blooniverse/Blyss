@@ -199,6 +199,15 @@
   as plugin, module, widget and island. A third book, The Myst Compass,
   tells why Blyss follows Myst, what it reads of it, what is planned, and
   how to take texts to Myst and Jupyter Book and back.
+- **Images and media of the starter**: they all lie in
+  `static/assets/img/blyss/` and `static/assets/media/blyss/`, those of a
+  book in `books/<book>/`, of a page in `pages/` and of a post in
+  `posts/<year>/`; the logo, for instance, is
+  `static/assets/img/blyss/logo.svg`. The folders beside `blyss/` are free
+  for the files of a website, and the book suggests how to arrange them.
+  Existing websites need no change. To copy a template, component or text
+  from the new starter, copy the files that it names too, or adapt its
+  paths.
 - **Starter look**: Fira Sans Condensed and Fira Mono, a favicon, a flat
   footer behind the bar of the overlay, a brush stroke behind headings,
   quieter underlines of links, centred code blocks in centred text and

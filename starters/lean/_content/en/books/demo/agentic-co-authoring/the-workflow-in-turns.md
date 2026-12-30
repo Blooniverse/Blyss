@@ -9,7 +9,7 @@ Working with an AI agent stays relaxed when every step has its place: you set th
 
 ## See it
 
-```{figure} /assets/img/demo/agentic/turns-cycle.svg
+```{figure} /assets/img/blyss/books/demo/agentic/turns-cycle.svg
 :alt: Five round icons in a row, joined by arrows. They are a document, a person, a robot with a tick, a browser window with an eye and two branches that join. A dashed arrow leads from the window back to the robot.
 :width: 80%
 :align: center
@@ -33,7 +33,7 @@ flowchart LR
 ## The code
 
 ````markdown
-```{figure} /assets/img/demo/agentic/turns-cycle.svg
+```{figure} /assets/img/blyss/books/demo/agentic/turns-cycle.svg
 :alt: Five round icons in a row, joined by arrows. …
 :width: 80%
 :align: center

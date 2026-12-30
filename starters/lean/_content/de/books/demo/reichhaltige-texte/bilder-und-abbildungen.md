@@ -9,7 +9,7 @@ Mit einer Bildunterschrift sagt ein Bild mehr. Eine *Abbildung* gibt einem Bild 
 
 ## So sieht es aus
 
-```{figure} /assets/img/demo/rich-texts/balloon.svg
+```{figure} /assets/img/blyss/books/demo/rich-texts/balloon.svg
 :label: abb-ballon
 :alt: Ein gelb-blauer Heißluftballon schwebt an weißen Wolken vorbei
 :width: 35%
@@ -21,8 +21,8 @@ Ein Heißluftballon über den **Morgenwolken**.
 :::{figure}
 :label: abb-draussen
 
-![Ein gelber Drachen fliegt über blauen Hügeln](/assets/img/demo/rich-texts/kite.svg)
-![Ein Segelboot mit weißen Segeln auf blauem Meer](/assets/img/demo/rich-texts/boat.svg)
+![Ein gelber Drachen fliegt über blauen Hügeln](/assets/img/blyss/books/demo/rich-texts/kite.svg)
+![Ein Segelboot mit weißen Segeln auf blauem Meer](/assets/img/blyss/books/demo/rich-texts/boat.svg)
 
 Zwei Tage draußen: einer in den Hügeln, einer auf dem Meer.
 :::
@@ -30,7 +30,7 @@ Zwei Tage draußen: einer in den Hügeln, einer auf dem Meer.
 ## Der Code
 
 ````markdown
-```{figure} /assets/img/demo/rich-texts/balloon.svg
+```{figure} /assets/img/blyss/books/demo/rich-texts/balloon.svg
 :label: abb-ballon
 :alt: Ein gelb-blauer Heißluftballon schwebt an weißen Wolken vorbei
 :width: 35%
@@ -42,8 +42,8 @@ Ein Heißluftballon über den **Morgenwolken**.
 :::{figure}
 :label: abb-draussen
 
-![Ein gelber Drachen fliegt über blauen Hügeln](/assets/img/demo/rich-texts/kite.svg)
-![Ein Segelboot mit weißen Segeln auf blauem Meer](/assets/img/demo/rich-texts/boat.svg)
+![Ein gelber Drachen fliegt über blauen Hügeln](/assets/img/blyss/books/demo/rich-texts/kite.svg)
+![Ein Segelboot mit weißen Segeln auf blauem Meer](/assets/img/blyss/books/demo/rich-texts/boat.svg)
 
 Zwei Tage draußen: einer in den Hügeln, einer auf dem Meer.
 :::

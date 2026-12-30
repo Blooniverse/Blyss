@@ -9,7 +9,7 @@ Das Lean-Theme ist ein Ausgangspunkt, kein Korsett. Seine Vorlagen, Stylesheets 
 
 ## So sieht es aus
 
-```{figure} /assets/img/demo/look/own-theme.svg
+```{figure} /assets/img/blyss/books/demo/look/own-theme.svg
 :alt: Skizze: ein Text und eine Vorlage mit Platzhaltern ergeben zusammen mit einer Farbpalette eine Seite mit eigenem Auftritt
 :width: 80%
 :align: center

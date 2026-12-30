@@ -25,7 +25,7 @@ npm run start
 
 Stellen Sie sich eine Küche vor:
 
-![Eine Kiste mit Zutaten für init, ein Ofen für npm install und eine Webseite auf einem Teller für npm run build](/assets/img/blyss/first-steps.svg)
+![Eine Kiste mit Zutaten für init, ein Ofen für npm install und eine Webseite auf einem Teller für npm run build](/assets/img/blyss/books/blyss/first-steps.svg)
 
 | Schritt | Gibt Ihnen | Was Sie dann tun können |
 | --- | --- | --- |

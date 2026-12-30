@@ -9,7 +9,7 @@ Writing is easier when you see the result. With the live preview, your website r
 
 ## See it
 
-```{image} /assets/img/demo/writing/live-preview.svg
+```{image} /assets/img/blyss/books/demo/writing/live-preview.svg
 :alt: An editor and a browser side by side, linked by a circular arrow
 :width: 60%
 :align: center

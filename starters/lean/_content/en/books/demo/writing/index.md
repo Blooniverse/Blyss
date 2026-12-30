@@ -7,7 +7,7 @@ translationKey: demo-writing
 
 With Blyss, you write plain text files and get a whole website: lasting pages, dated and tagged posts, and books like this one. You see each change in your browser as you save it, and one command checks everything before it goes live.
 
-```{image} /assets/img/demo/writing/writing.svg
+```{image} /assets/img/blyss/books/demo/writing/writing.svg
 :alt: A sheet of text beside a pencil
 :width: 50%
 :align: center

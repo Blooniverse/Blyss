@@ -9,7 +9,7 @@ Kein Spezialprogramm zum Lernen, keine Datenbank zum Anmelden: Jede Seite, jeder
 
 ## So sieht es aus
 
-```{image} /assets/img/demo/writing/any-editor.svg
+```{image} /assets/img/blyss/books/demo/writing/any-editor.svg
 :alt: Ein Ordner mit Textdateien, geöffnet in drei verschiedenen Editoren
 :width: 60%
 :align: center

@@ -12,9 +12,9 @@ A *component* is a native Markdown component of Blyss: a ready-made building blo
 heightOverall: 5rem
 ---
 
-- ![A lake at dawn below a peach sky](/assets/img/demo/components/dawn.svg) Dawn
-- ![The lake at noon below a bright blue sky](/assets/img/demo/components/noon.svg) Noon
-- ![The lake at night below a crescent moon](/assets/img/demo/components/night.svg) Night
+- ![A lake at dawn below a peach sky](/assets/img/blyss/books/demo/components/dawn.svg) Dawn
+- ![The lake at noon below a bright blue sky](/assets/img/blyss/books/demo/components/noon.svg) Noon
+- ![The lake at night below a crescent moon](/assets/img/blyss/books/demo/components/night.svg) Night
 ```
 
 [Widgets](/en/books/demo/widgets/) are something else: small programs in Javascript, which a text shows with Myst's directive `{anywidget}`.

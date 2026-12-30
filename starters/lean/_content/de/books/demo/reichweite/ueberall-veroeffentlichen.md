@@ -9,7 +9,7 @@ Ihre Website soll nicht von einem einzigen Anbieter abhängen. Blyss erstellt si
 
 ## So sieht es aus
 
-```{figure} /assets/img/demo/reach/anywhere.svg
+```{figure} /assets/img/blyss/books/demo/reach/anywhere.svg
 :alt: Ein gelber Ordner mit Dateien, von dem Pfeile zu drei Webservern führen
 :width: 70%
 :align: center

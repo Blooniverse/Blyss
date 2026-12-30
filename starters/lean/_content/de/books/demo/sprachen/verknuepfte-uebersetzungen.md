@@ -11,7 +11,7 @@ Wer in der falschen Sprache ankommt, wechselt mit einem Klick zur richtigen. Der
 
 Wählen Sie im Sprachwechsler der oberen Leiste English: Sie landen dann auf der englischen Fassung genau dieses Dokuments, nicht auf der englischen Startseite. Beide Fassungen teilen einen Schlüssel, den Rest erledigt Blyss.
 
-![Zwei Fassungen einer Seite nebeneinander, mit Pfeilen, die von jeder zur anderen führen](/assets/img/demo/languages/linked-pages.svg)
+![Zwei Fassungen einer Seite nebeneinander, mit Pfeilen, die von jeder zur anderen führen](/assets/img/blyss/books/demo/languages/linked-pages.svg)
 
 Suchmaschinen nennt Blyss jede Fassung als `hreflang`-Alternative, im Kopf der Seite und ebenso in `sitemap.xml`. Die Fassung in der Standardsprache steht zudem als `x-default` für alle übrigen Sprachen:
 

@@ -11,7 +11,7 @@ Die Kopfleiste führt Ihre Leserinnen und Leser überallhin, wo es wichtig ist, 
 
 Sehen Sie oben auf diese Seite:
 
-```{figure} /assets/img/demo/look/main-navigation.svg
+```{figure} /assets/img/blyss/books/demo/look/main-navigation.svg
 :alt: Skizze der Kopfleiste. Sie zeigt das Logo, Links mit hervorgehobenem aktuellem Link, einen Link als Symbol, das Suchfeld und den Sprachwechsler. Das Menü der Bücher ist unter seiner Schaltfläche geöffnet.
 :width: 80%
 :align: center
@@ -34,7 +34,7 @@ mainNavigation: [
   { translationKey: "blyss:tags", label: "tags" },
   { translationKey: "blyss:books", label: "books" },
   { translationKey: "about", label: "about" },
-  { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/github.svg" }
+  { href: "https://github.com/Blooniverse/Blyss", label: "github", icon: "/assets/img/blyss/github.svg" }
 ],
 ```
 

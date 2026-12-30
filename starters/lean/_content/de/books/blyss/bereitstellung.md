@@ -71,7 +71,7 @@ Inhalte, Vorlagen und Komponenten bleiben, wie sie sind: Schreiben Sie Links und
 - Der Build setzt den Pfad vor jedes `href`, `src`, `poster` und `action`, das mit einem einzelnen `/` beginnt.
 - `blyss serve` liefert die Website unterhalb des Pfads aus, unter `http://localhost:3000/repository/`.
 - Steht eine URL an anderer Stelle (etwa in einem Inline-Skript oder einem `data-`-Attribut), schreiben Sie `{{basePath}}` davor. Das geht in einer Vorlage und in der Vorlage einer Komponente. Der Platzhalter enthält den Pfad, hier `/repository`, und ist bei einer Website an der Wurzel ihrer Domain leer.
-- Ein Stylesheet verweist mit relativen URLs auf seine Dateien, etwa `url(../img/logo.svg)`.
+- Ein Stylesheet verweist mit relativen URLs auf seine Dateien, etwa `url(../img/blyss/logo.svg)`.
 - Die Diagramme des Starters ergänzen den Pfad ihrer Bibliotheken in `static/` selbst.
 - Für Apache laden Sie `public/` in das Verzeichnis des Pfads hoch; `.htaccess` prüft den Pfad. Azure Static Web Apps, Netlify und Cloudflare Pages liefern `public/` an der Wurzel einer eigenen Domain aus. Ein Proxy davor ergänzt den Pfad. Ihre Dateien prüfen deshalb `/` und `/404.html` ohne ihn und leiten den Browser auf den Pfad weiter.
 

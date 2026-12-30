@@ -11,7 +11,7 @@ Eine vertippte Adresse oder ein veralteter Link soll niemanden im Regen stehen l
 
 Öffnen Sie die [deutsche Fehlerseite](/de/404.html). Auf Ihrer veröffentlichten Website zeigt der Hoster bei jeder nicht vorhandenen Adresse die Fehlerseite der Standardsprache mit dem Status 404. Die lokale Vorschau von Blyss tut es ebenso.
 
-```{figure} /assets/img/demo/look/not-found.svg
+```{figure} /assets/img/blyss/books/demo/look/not-found.svg
 :alt: Skizze einer Seite mit einem Wegweiser, dessen Pfeile zurück zur Startseite und zu den Beiträgen zeigen
 :width: 50%
 :align: center

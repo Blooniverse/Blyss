@@ -21,5 +21,5 @@ labelSettings: Einstellungen
 labelMore: Weitere Bedienelemente
 ---
 
-- [Glockenspiel](/assets/media/demo/chimes.mp3) Drei Glocken nacheinander
-- [Wellen](/assets/media/demo/waves.mp3) Das Meer an einem ruhigen Tag
+- [Glockenspiel](/assets/media/blyss/books/demo/chimes.mp3) Drei Glocken nacheinander
+- [Wellen](/assets/media/blyss/books/demo/waves.mp3) Das Meer an einem ruhigen Tag

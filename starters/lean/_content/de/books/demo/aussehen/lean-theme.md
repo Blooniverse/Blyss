@@ -11,7 +11,7 @@ Jede neue Blyss-Website beginnt mit dem Lean-Theme: einer klaren, ruhigen Gestal
 
 Sie sehen es gerade vor sich. Diese Seite zeigt jeden Teil des Lean-Themes:
 
-```{figure} /assets/img/demo/look/lean-theme.svg
+```{figure} /assets/img/blyss/books/demo/look/lean-theme.svg
 :alt: Skizze einer Seite des Lean-Themes mit einem Rahmen von Bernstein zu Hellblau. Die Kopfleiste hat Logo, Links, Suchfeld und Sprachwechsler. Darunter folgen eine Textspalte, die Fußzeile und die Schaltfläche des Overlays.
 :width: 80%
 :align: center
@@ -48,7 +48,7 @@ title: Fußzeile
 
 ## So geht's
 
-1. Ersetzen Sie das Logo (`static/assets/img/logo.svg`) und das Favicon (`static/assets/img/favicon.svg`) durch Ihre eigenen.
+1. Ersetzen Sie das Logo (`static/assets/img/blyss/logo.svg`) und das Favicon (`static/assets/img/blyss/favicon.svg`) durch Ihre eigenen.
 2. Schreiben Sie Ihre Fußzeile für jede Sprache in `_content/<Sprache>/footer.md`; eine kurze bleibt einzeilig.
 3. Wählen Sie die Links der Kopfleiste mit `mainNavigation` in `blyss.config.js`.
 4. Hosten Sie die beiden Schriften für den Datenschutz selbst, statt sie von Google Fonts zu laden; die Dokumentation beschreibt, wie.
