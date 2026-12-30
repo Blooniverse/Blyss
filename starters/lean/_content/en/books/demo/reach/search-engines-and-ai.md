@@ -55,7 +55,7 @@ This very doc carries Schema.org JSON-LD, a small graph of facts. It stands in a
 Each kind of page gets the type that fits it:
 
 - A post is a `BlogPosting`, with its dates and tags.
-- A doc is a `TechArticle`. Its page is part of the start pages of its chapter and its book.
+- A doc is a `TechArticle`, with the same data. Its page is part of the start pages of its chapter and its book.
 - The archive, the tags and the page of a tag are each a `CollectionPage` with the list of what they show.
 - Every other page is a `WebPage`.
 

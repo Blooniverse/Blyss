@@ -111,7 +111,7 @@ Myst führt seine Felder unter [Frontmatter](https://mystmd.org/guide/frontmatte
 | --- | --- | --- | --- |
 | `title`, `subtitle`, `description` | Funktioniert | die Namen und die Zusammenfassung eines Textes | |
 | `date` | Funktioniert | das Datum eines Textes | nur als `2026-12-26`, auch mit Uhrzeit |
-| `tags` | Funktioniert | Schlagwörter für Lesende | bei Beiträgen |
+| `tags` | Funktioniert | Schlagwörter für Lesende | |
 | `authors`, `author` | Teilweise | die Verfassenden | Namen oder Gruppen mit `id`, `name`, `orcid`, `url`, `github` und `affiliations`; andere Felder von Myst führen zu einer Warnung |
 | `affiliations` | Teilweise | die Institutionen der Verfassenden | Namen oder Gruppen mit `id`, `name` und `url` |
 | `license` | Teilweise | die Lizenz eines Textes | eine URL oder eine Kennung von Creative Commons, für die strukturierten Daten |

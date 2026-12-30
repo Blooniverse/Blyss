@@ -10,7 +10,7 @@ const script = await readFile(join(root, "starters/lean/static/assets/js/menu.js
 
 // A top bar with one menu, a <details> with its button, its list and a link, in a window clientWidth wide whose bar
 // has a padding of 8px. The list reaches as far right as right, moved by its style.left.
-function load({ clientWidth = 360, right = 300, menus = 1 } = {}) {
+function load({ clientWidth = 360, right = 300, menus = 1, hasBar = true } = {}) {
   const handlers = {};
   const summary = { focus: () => { document.activeElement = summary; } };
   const list = { style: { left: "" }, getBoundingClientRect: () => ({ right: right + (parseFloat(list.style.left) || 0) }) };
@@ -20,15 +20,14 @@ function load({ clientWidth = 360, right = 300, menus = 1 } = {}) {
   const menu = {
     open: false,
     addEventListener: (type, handler) => { handlers[`menu ${type}`] = handler; },
-    querySelector: selector => ({ summary, ul: list })[selector],
-    contains: node => [menu, summary, list, link].includes(node),
-    closest: selector => (selector === ".site-bar" ? bar : null)
+    querySelector: selector => ({ summary, "summary + *": list })[selector],
+    contains: node => [menu, summary, list, link].includes(node)
   };
   const document = {
     activeElement: null,
     documentElement: { clientWidth, style: { setProperty: (name, value) => { properties[name] = value; } } },
-    querySelector: selector => (selector === ".site-bar" ? bar : null),
-    querySelectorAll: selector => (selector === ".site-bar details" ? [menu].slice(0, menus) : []),
+    querySelector: selector => (hasBar && selector === ".site-bar" ? bar : null),
+    querySelectorAll: selector => (selector === ".site-bar details, .page-details" ? [menu].slice(0, menus) : []),
     addEventListener: (type, handler) => { handlers[type] = handler; }
   };
   class ResizeObserver {
@@ -80,6 +79,11 @@ describe("the menus of the top bar", () => {
     fitting.list.style.left = "-10px";
     fitting.handlers["menu toggle"]();
     assert.equal(fitting.list.style.left, "");
+    // The details of a text open on a website without a top bar, too.
+    const details = load({ clientWidth: 360, right: 400, hasBar: false });
+    details.menu.open = true;
+    details.handlers["menu toggle"]();
+    assert.equal(details.list.style.left, "-40px");
   });
 
   test("leave a page without menus alone", () => {

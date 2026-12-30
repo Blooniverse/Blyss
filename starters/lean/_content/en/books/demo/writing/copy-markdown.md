@@ -20,7 +20,7 @@ The text comes from a file with a URL of its own, for AI agents and other progra
 | | The button | `index.md` |
 | --- | --- | --- |
 | For | readers, who paste the text | programs, which fetch it |
-| Begins with | the title as a heading and the URL, with authors and dates if the text names them | front matter (title, description, URL, language, dates, authors and tags), then the same as the button |
+| Begins with | the title as a heading, the subtitle and the URL, with authors and dates if the text names them | front matter (title, subtitle, description, URL, language, dates, authors and tags), then the same as the button |
 | Found on | docs, pages and posts | these and the home pages, there with the hero |
 | Needs | a click, Javascript and a secure connection | only the URL |
 

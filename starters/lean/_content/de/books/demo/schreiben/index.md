@@ -17,7 +17,7 @@ Mit Blyss schreiben Sie einfache Textdateien und erhalten eine ganze Website: bl
 
 1. [Seiten](/de/books/demo/schreiben/seiten/): bleibende Seiten wie "Über uns", jede unter einer klaren Adresse.
 2. [Beiträge](/de/books/demo/schreiben/beitraege/): Neuigkeiten und Geschichten mit Datum, die neuesten genau dort, wo Sie sie haben möchten.
-3. [Schlagwörter und Archiv](/de/books/demo/schreiben/schlagwoerter-und-archiv/): jeder Beitrag über sein Thema zu finden, in Listen, die von selbst weiterladen.
+3. [Schlagwörter und Archiv](/de/books/demo/schreiben/schlagwoerter-und-archiv/): jeder Text über sein Thema zu finden, in Listen, die von selbst weiterladen.
 4. [Bücher](/de/books/demo/schreiben/buecher/): so viele Bücher, wie Sie möchten, jedes mit eigener Navigation und eigenem Feed.
 5. [Navigation im Buch](/de/books/demo/schreiben/navigation-im-buch/): die Navigation am Rand, "Auf dieser Seite" und die Links zum vorigen und zum nächsten Dokument.
 6. [Markdown kopieren](/de/books/demo/schreiben/markdown-kopieren/): Ein Klick übergibt den Text eines Dokuments, einer Seite oder eines Beitrags an Ihre Notizen oder einen KI-Assistenten.

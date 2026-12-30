@@ -18,7 +18,7 @@ Veröffentlichen Sie einen neuen Beitrag: Er rückt von selbst an die Spitze die
 
 ## Der Code
 
-Ein Beitrag ist eine Markdown-Datei in `_content/de/posts/`. Sein Front Matter ergänzt das einer Seite um ein Datum und Schlagwörter:
+Ein Beitrag ist eine Markdown-Datei in `_content/de/posts/`. Er hat das Front Matter einer Seite, und sein Datum ordnet ihn in die Listen ein:
 
 ````markdown
 ---

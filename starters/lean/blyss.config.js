@@ -56,11 +56,16 @@ export default {
           pagination: "Pagination",
           newerPosts: "Newer posts",
           olderPosts: "Older posts",
-          readMore: "Read more", // the cards of the archive and the tag pages, down to loadingPosts
+          readMore: "Read more", // the cards of the archive and the tag pages; the labels below, down to loadingPosts, are those of the archive
           allPosts: "All posts",
           undated: "Undated",
-          updated: "updated", // before the dateModified of a post, as in "2026-11-10 (updated 2026-11-12)"
+          updated: "updated", // before the dateModified of a text, as in "2026-11-10 (updated 2026-11-12)"
           loadingPosts: "Loading older posts…",
+          allTexts: "All texts", // the tag pages, which list pages and docs too, down to loadingTexts
+          newerTexts: "Newer texts",
+          olderTexts: "Older texts",
+          loadingTexts: "Loading older texts…",
+          details: "Details", // the button above the dates, the authors and the tags of a text
           book: "Documentation",
           books: "Books", // the button of the menu of the books in the top bar
           onThisPage: "On this page",
@@ -125,6 +130,11 @@ export default {
           undated: "Ohne Datum",
           updated: "aktualisiert am",
           loadingPosts: "Ältere Beiträge werden geladen …",
+          allTexts: "Alle Texte",
+          newerTexts: "Neuere Texte",
+          olderTexts: "Ältere Texte",
+          loadingTexts: "Ältere Texte werden geladen …",
+          details: "Details",
           book: "Dokumentation",
           books: "Bücher",
           onThisPage: "Auf dieser Seite",
@@ -170,7 +180,7 @@ export default {
   },
 
   // 2. Pagination
-  pagination: { pageSize: 10 }, // posts per archive and tag page, shown as cards, which post-stream.js continues while one scrolls; later pages are at <list>/page/<n>/
+  pagination: { pageSize: 10 }, // texts per archive and tag page, shown as cards, which post-stream.js continues while one scrolls; later pages are at <list>/page/<n>/
 
   // 3. Books: each directory of _content/<language>/books/ is a book, its name the start of its URLs, as "blyss" is in
   // /en/books/blyss/. Each book has its own start page, index.md, its own navigation and its own links to the previous

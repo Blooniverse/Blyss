@@ -164,8 +164,9 @@ export function createJsonLd({ site, record, contributions = [], trail = [], tra
   if (article) {
     article.headline = article.name;
     article.author ??= { "@id": publisherId };
-    if (record.tags?.length) article.keywords = record.tags.map(tag => tag.name);
   }
+  if (record.metadata.subtitle) text.alternativeHeadline = record.metadata.subtitle;
+  if (record.tags?.length) text.keywords = record.tags.map(tag => tag.name);
   if (record.metadata.date) text.datePublished = record.metadata.date;
   if (record.metadata.dateModified) text.dateModified = record.metadata.dateModified;
   if (record.license) text.license = record.license;

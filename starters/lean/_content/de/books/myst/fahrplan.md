@@ -38,6 +38,7 @@ Stand: 30. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 - [Kleine Rollen](/de/books/blyss/verfassen/markdown-wuerze/#rollen): Abkürzungen, Tasten, tief- und hochgestellter, gelöschter und unterstrichener Text sowie Kapitälchen ([#179](https://github.com/Blooniverse/Blyss/pull/179))
 - [Quellenangaben](/de/books/blyss/verfassen/markdown-wuerze/#quellenangaben) mit `{cite}`, `{cite:p}` und `{cite:t}`, aus `.bib`-Dateien ([#186](https://github.com/Blooniverse/Blyss/pull/186))
 - [Mehr über Verfassende und Texte](/de/books/blyss/verfassen/seiten-und-beitraege/#verfassende-lizenz-und-bild) im Front Matter: Verfassende mit Feldern wie `orcid` und `affiliations`; dazu eine Lizenz und ein Bild für die strukturierten Daten ([#215](https://github.com/Blooniverse/Blyss/pull/215))
+- [Ein Front Matter](/de/books/blyss/verfassen/seiten-und-beitraege/#front-matter-und-urls) für Seiten, Beiträge und Dokumente: Untertitel, Daten, Verfassende und Schlagwörter wirken bei allen gleich ([#218](https://github.com/Blooniverse/Blyss/pull/218))
 
 </div>
 

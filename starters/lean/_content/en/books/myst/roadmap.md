@@ -38,6 +38,7 @@ Status: 30 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 - [Small roles](/en/books/blyss/authoring/markdown-spice/#roles): abbreviations, keys, subscript and superscript, deleted and underlined text, and small capitals ([#179](https://github.com/Blooniverse/Blyss/pull/179))
 - [Citations](/en/books/blyss/authoring/markdown-spice/#citations) with `{cite}`, `{cite:p}` and `{cite:t}`, from `.bib` files ([#186](https://github.com/Blooniverse/Blyss/pull/186))
 - [More about authors and texts](/en/books/blyss/authoring/pages-and-posts/#authors-licence-and-image) in the front matter: authors with fields such as `orcid` and `affiliations`; also a licence and an image for the structured data ([#215](https://github.com/Blooniverse/Blyss/pull/215))
+- [One front matter](/en/books/blyss/authoring/pages-and-posts/#front-matter-and-urls) for pages, posts and docs: subtitle, dates, authors and tags work alike on all three ([#218](https://github.com/Blooniverse/Blyss/pull/218))
 
 </div>
 

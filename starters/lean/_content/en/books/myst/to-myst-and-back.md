@@ -83,7 +83,6 @@ Blyss takes no notice of `myst.yml`, the link or `_build/`: `npx blyss build` wo
 
    - A directive or a role that Blyss does not know yet stays in the text as it is written. [Myst specs](/en/books/myst/specs/) shows which ones these are and what you can use instead.
    - A link with a text to a label that the page lacks leads nowhere.
-   - `tags` have an effect on posts only, not on pages and docs.
 
 ## Write for both
 

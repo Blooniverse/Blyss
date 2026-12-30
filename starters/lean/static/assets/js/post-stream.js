@@ -1,6 +1,6 @@
-// The archive and the tag pages show the cards of their posts, page by page, with a pager below them. When the pager
+// The archive and the tag pages show the cards of their texts, page by page, with a pager below them. When the pager
 // comes into view, this script loads the next page and adds its cards, a few pages in a row; after that, or when
-// one clicks "Older posts", it loads one more page each time. Without this script, the pager leads from page to page.
+// one clicks the link to the older ones, it loads one more page each time. Without this script, the pager leads from page to page.
 const stream = document.querySelector("[data-post-stream]");
 const automaticPages = 2;
 
