@@ -22,23 +22,30 @@ const escapeMarkdown = text => String(text).replaceAll("&", "&amp;").replace(/[\
 // The Markdown that a page is written in, without the comments that stand on lines of their own after an empty line, as
 // notes of its authors do. (They are no secrets: the HTML of the page has them.) Only there is a comment surely one, and
 // a block that nothing around it misses, unless a list or indented text follows; every other stays as written, also in
-// code blocks and directives. A code block may lack its closing line at the end of a file: if a text follows, followed
-// adds that line, as the block would swallow the text.
+// code blocks, directives and elements such as <textarea>, which show it or keep their empty lines. A code block may lack
+// its closing line at the end of a file: if a text follows, followed adds that line, as the block would swallow the text.
 export function withoutComments(markdown, followed = false) {
   const lines = markdown.split("\n");
   const lastEnd = lines.findLastIndex(line => line.includes("-->"));
   const shown = [];
   let fence; // the opening one of the code block or the directive that is being read
+  let closingTag; // that of the element that is being read, which Markdown reads up to there, over empty lines
   for (let index = 0; index < lines.length; index++) {
     const line = lines[index];
-    const [, before, marks] = /^([ \t>]*(?:(?:[-*+]|\d+[.)])[ \t]+)*)(`{3,}(?=[^`]*$)|~{3,}|:{3,}(?=\{|[ \t]*$))/.exec(line) ?? [];
-    if (fence) {
-      // It ends at a line of the same marks, at least as many, which is quoted only if the opening one is.
-      const ends = marks?.startsWith(fence.marks) && line.trim().endsWith(marks) && before.length <= fence.before.length + 3 &&
+    const [, before, marks] = /^([ \t>]*(?:(?:[-*+]|\d+[.)])[ \t]+)*)(`{3,}(?=[^`]*$)|~{3,}|:{3,}(?=[ \t]*(?:\{|$)))/.exec(line) ?? [];
+    // A line of HTML starts with a tag, as a line of text can too, whose code names tags.
+    const [, element] = /^[ \t]*(?:<(?!!--).*)?<(pre|script|style|textarea)(?=[\s>]|$)(?!.*<\/\1>)/i.exec(line.replace(/(?<!`)`+[^`]+`+/g, "")) ?? [];
+    if (closingTag) {
+      if (line.toLowerCase().includes(closingTag)) closingTag = undefined;
+    } else if (fence) {
+      // It ends at a line of only the same marks, at least as many, which is quoted only if the opening one is.
+      const ends = marks?.startsWith(fence.marks) && /^[ \t>]*(\S)\1*[ \t]*$/.test(line) && before.length <= fence.before.length + 3 &&
         (fence.before.includes(">") || !before.includes(">"));
       if (ends) fence = undefined;
     } else if (marks) {
       fence = { before, marks };
+    } else if (element) {
+      closingTag = `</${element.toLowerCase()}>`;
     } else if (line.startsWith("<!--") && !shown.at(-1)?.trim()) {
       let end = index;
       while (end <= lastEnd && !lines[end].includes("-->")) end++;

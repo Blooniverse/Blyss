@@ -151,6 +151,16 @@ test("leaves out the comments on lines of their own, and keeps every other text 
     ["```\n\n<!-- x -->\n```\n\n<!-- y -->\n\nb", "```\n\n<!-- x -->\n```\n\nb"],
     ["```md\n> ```\n\n<!-- x -->\n```\n\n<!-- y -->", "```md\n> ```\n\n<!-- x -->\n```\n"],
     [":::{note}\na\n\n<!-- x -->\n:::\n\n<!-- y -->\nb", ":::{note}\na\n\n<!-- x -->\n:::\n\nb"],
+    ["::: {note}\na\n\n<!-- x -->\n:::\n\n<!-- y -->\nb", "::: {note}\na\n\n<!-- x -->\n:::\n\nb"],
+    ["```md\n- ```\n\n<!-- x -->\n```\n\n<!-- y -->\nb", "```md\n- ```\n\n<!-- x -->\n```\n\nb"],
+    ["~~~\n~~~a~~~\n\n<!-- x -->\n~~~\n\n<!-- y -->\nb", "~~~\n~~~a~~~\n\n<!-- x -->\n~~~\n\nb"],
+    ["- ```\n  a\n  ```\n\n<!-- x -->\nb", "- ```\n  a\n  ```\n\nb"],
+    ["<textarea>\n\n<!-- x -->\n\n</textarea>\n\n<!-- y -->\nb", "<textarea>\n\n<!-- x -->\n\n</textarea>\n\nb"],
+    ["<p>a <textarea\n name=\"a\">\n\n```\n\n<!-- x -->\n\n</textarea></p>\n\n<!-- y -->\nb",
+      "<p>a <textarea\n name=\"a\">\n\n```\n\n<!-- x -->\n\n</textarea></p>\n\nb"],
+    ["<script>a</script>\n\n<!-- <pre> -->\n\n<!-- x -->\nb", "<script>a</script>\n\nb"],
+    ["<kbd>Tab</kbd> leaves a `<textarea>`:\n\n```\n<textarea></textarea>\n\n<!-- x -->\n```\n\n<!-- y -->\nb",
+      "<kbd>Tab</kbd> leaves a `<textarea>`:\n\n```\n<textarea></textarea>\n\n<!-- x -->\n```\n\nb"],
     ["a <!-- x --> `b\nc` <!-- y -->"],
     ["a\n<!-- x -->\nb"],
     ["- a\n\n    <!-- x -->\n- b"],
@@ -167,6 +177,7 @@ test("closes a code block that lacks its closing line only if a text follows, an
     ["a\n\n~~~~js\ncode\n", "a\n\n~~~~js\ncode\n~~~~"],
     ["```\ncode", "```\ncode\n```"],
     ["```\ncode\n```\n"],
+    ["::: {note}\na\n:::\n"],
     ["> ```\n> code\n"]
   ]) {
     assert.equal(withoutComments(markdown), markdown);
