@@ -48,7 +48,7 @@ describe("copying Markdown", () => {
   let site;
   const body = '\nGrüße & <tag href="/hello"> "quoted"\n\n```{componentSlider}\n```\n\n```html\n</script>\n```\n';
   const title = 'Copy: "test" *bold* & <tag> [link](https://example.com) # person@example.com www.example.com $HOME/$USER';
-  const copied = `# Copy: "test" \\*bold\\* &amp; \\<tag\\> \\[link\\](https\\://example.com) \\# person\\@example.com www\\.example.com \\$HOME/\\$USER\n${body}`;
+  const copied = `# Copy: "test" \\*bold\\* &amp; \\<tag\\> \\[link\\](https\\://example.com) \\# person\\@example.com www\\.example.com \\$HOME/\\$USER\n\n<https://example.com/docs/en/books/manual/copy-test/>\n${body}`;
   const run = args => spawnSync(process.execPath, [cli, ...args], { cwd: site, encoding: "utf8" });
   const page = path => readFile(join(site, "public", path, "index.html"), "utf8");
   // A book of the test's own, beside those of the content.
@@ -81,11 +81,11 @@ describe("copying Markdown", () => {
 
   const markdown = path => readFile(join(site, "public", path, "index.md"), "utf8");
 
-  test("copies the title as a heading and the authored body, in both languages", async () => {
+  test("copies the title as a heading, the URL and the authored body, in both languages", async () => {
     assert.equal(await copyOf(await markdown(`en/${book}/copy-test`)), copied);
     assert.equal(marked.parse(copied).split("\n")[0], `<h1>${escapeHtml(title)}</h1>`);
-    assert.equal(await copyOf(await markdown(`de/${book}/kopieren`)), "# Kopieren\n\nDer *Text*.\n");
-    assert.equal(await copyOf(await markdown("en/posts/copy-test-post")), "# Post\n\nPost body.\n");
+    assert.equal(await copyOf(await markdown(`de/${book}/kopieren`)), "# Kopieren\n\n<https://example.com/docs/de/books/manual/kopieren/>\n\nDer *Text*.\n");
+    assert.equal(await copyOf(await markdown("en/posts/copy-test-post")), "# Post\n\n<https://example.com/docs/en/posts/copy-test-post/>\n\nPost body.\n");
     const html = await page(`en/${book}/copy-test`);
     assert.match(html, /<button type="button">Copy Markdown<\/button>/);
     assert.match(html, /src="\/docs\/assets\/js\/copy-markdown\.js"/);
@@ -93,9 +93,9 @@ describe("copying Markdown", () => {
   });
 
   test("leaves out the front matter, and no other text between lines of ---", async () => {
-    for (const [path, expected] of [["untitled", "Untitled body.\n"], ["no-front-matter", "No front matter.\n"],
-      ["no-blank-line", "# Tight\n\nBody immediately follows.\n"], ["code", "# Code\n\n    code\n\n---\n\nText.\n"]]) {
-      assert.equal(await copyOf(await markdown(`en/${book}/${path}`)), expected);
+    for (const [path, heading, text] of [["untitled", "", "Untitled body.\n"], ["no-front-matter", "", "No front matter.\n"],
+      ["no-blank-line", "# Tight\n\n", "Body immediately follows.\n"], ["code", "# Code\n\n", "    code\n\n---\n\nText.\n"]]) {
+      assert.equal(await copyOf(await markdown(`en/${book}/${path}`)), `${heading}<https://example.com/docs/en/${book}/${path}/>\n\n${text}`);
     }
   });
 

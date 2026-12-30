@@ -83,7 +83,9 @@
   `<head>` of `templates/document.html`.
 - **Markdown for AI agents**: the build writes `index.md` beside the
   `index.html` of each page, post and doc: its Markdown, with its title,
-  URL, language, dates and authors as front matter. That of a home page
+  URL, language, dates and authors as front matter. Below the title stands
+  the full URL; in a post, the authors and the dates come before it. The
+  button "Copy Markdown" copies this line too. The file of a home page
   holds its hero too, with `heroAfter.md`. `/llms.txt` lists them
   all; a `static/llms.txt` of your own takes its place. To link each page
   to its Markdown, add `{{exportLinks}}` to `templates/document.html`
