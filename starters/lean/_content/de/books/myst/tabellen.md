@@ -7,7 +7,7 @@ translationKey: myst-specs
 
 Diese Tabellen fassen zusammen, was Myst Schreibenden bietet und was Blyss daraus macht. Sie sind ein Überblick: Die Einzelheiten stehen in der [Spezifikation](https://mystmd.org/spec) und im [Leitfaden von Myst](https://mystmd.org/guide) (beide auf Englisch), die Pläne im [Fahrplan](/de/books/myst/fahrplan/).
 
-Stand: 28. Dezember 2026, mit `mystmd` 1.15.0 und Blyss 2.0.0 (noch nicht erschienen). Myst nennt seine Spezifikation unfertig, also kann sich auch seine Seite ändern.
+Stand: 30. Dezember 2026, mit `mystmd` 1.15.0 und Blyss 2.0.0 (noch nicht erschienen). Myst nennt seine Spezifikation unfertig, also kann sich auch seine Seite ändern.
 
 ## Der Stand
 
@@ -112,10 +112,13 @@ Myst führt seine Felder unter [Frontmatter](https://mystmd.org/guide/frontmatte
 | `title`, `subtitle`, `description` | Funktioniert | die Namen und die Zusammenfassung eines Textes | |
 | `date` | Funktioniert | das Datum eines Textes | nur als `2026-12-26`, auch mit Uhrzeit |
 | `tags` | Funktioniert | Schlagwörter für Lesende | bei Beiträgen |
-| `authors`, `author` | Teilweise | die Verfassenden | ihre Namen, bei Beiträgen; Verfassende mit Feldern in eigenen Zeilen, etwa `orcid`, stoppen den Build |
-| `short_title`, `label`, `thumbnail`, `banner` | Erwogen | ein kurzer Name, ein Label und Bilder der Seite | |
-| `keywords`, `license`, `copyright`, `doi` | Erwogen | wonach Suchmaschinen und Bibliotheken fragen | |
-| `affiliations`, `abbreviations`, `parts`, `abstract` | Erwogen | Institutionen, Abkürzungen und Teile wie eine Kurzfassung | |
+| `authors`, `author` | Teilweise | die Verfassenden | ihre Namen, bei Beiträgen; Verfassende mit Feldern in eigenen Zeilen, etwa `orcid`, stoppen den Build, bis Issue 209 erledigt ist |
+| `affiliations` | Geplant | die Institutionen der Verfassenden | Issue 209 |
+| `license` | Geplant | die Lizenz eines Textes | Issue 209 |
+| `thumbnail` | Geplant | ein Bild, das für die Seite steht | Issue 209, für die strukturierten Daten |
+| `short_title`, `label`, `banner` | Erwogen | ein kurzer Name, ein Label und ein breites Bild der Seite | |
+| `keywords`, `copyright`, `doi` | Erwogen | wonach Suchmaschinen und Bibliotheken fragen | |
+| `abbreviations`, `parts`, `abstract` | Erwogen | Abkürzungen und Teile wie eine Kurzfassung | |
 | `bibliography`, `math`, `numbering` | Erwogen | Quellen, Kurzformen in LaTeX und Nummern | jede `.bib`-Datei in `_content/` zählt, ohne ein Feld |
 | `github`, `edit_url`, `source_url` | Erwogen | Links zur Quelle | |
 | `exports`, `downloads` | Nicht geplant | PDF-Dateien, Word-Dokumente und andere Dateien | |

@@ -5,9 +5,9 @@ order: 3
 translationKey: myst-roadmap
 ---
 
-Dieser Fahrplan nennt eine Reihenfolge, keine Termine. Die Einzelheiten stehen in den Issues auf Github: [Issue 145](https://github.com/Blooniverse/Blyss/issues/145) plant die Bausteine und Rollen, [Issue 161](https://github.com/Blooniverse/Blyss/issues/161) das Front Matter, die Komponenten und die Widgets.
+Dieser Fahrplan nennt eine Reihenfolge, keine Termine. Die Einzelheiten stehen in den Issues auf Github: [Issue 145](https://github.com/Blooniverse/Blyss/issues/145) plant die Bausteine und Rollen, [Issue 161](https://github.com/Blooniverse/Blyss/issues/161) das Front Matter, die Komponenten und die Widgets. [Issue 209](https://github.com/Blooniverse/Blyss/issues/209) plant mehr strukturierte Daten, mit weiteren Feldern im Front Matter.
 
-Stand: 28. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/de/books/myst/fahrplan.md) steht auf Github.
+Stand: 30. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/de/books/myst/fahrplan.md) steht auf Github.
 
 ## Was getan ist
 
@@ -47,6 +47,7 @@ Stand: 28. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 1. **Weitere Bausteine**: Tabs, Aufklapptexte, Randnotizen und Buttons. (Issue 145)
 2. **Rat zu den Bausteinen**: welcher wann hilft, für Autorinnen, Autoren und KI-Agenten, und wie eigenes HTML zu ihnen passt. (Issue 145)
 3. **Weitere Direktiven**: Tabellen mit Beschriftung, Tabellen aus Listen und aus kommagetrennten Werten (CSV), Code mit Beschriftung und Dateinamen, Zitate mit ihrer Quelle, Glossare und ein Inhaltsverzeichnis. (Issue 145)
+4. **Mehr über Verfassende und Texte** im Front Matter: Verfassende mit Feldern wie `orcid` und `affiliations`, eine Lizenz und ein Bild. Sie gelangen in die strukturierten Daten der Seite. (Issue 209)
 
 </div>
 
@@ -69,7 +70,7 @@ Diese Teile von Myst würden zu Blyss passen, aber kein Issue plant sie. Ein Pla
 - **Definitionslisten**, Verweise mit `@`, Optionen in den Klammern wie in `{tip .dropdown}` und die Zeilen `^^^` und `+++` in Karten.
 - **Nummerierte Überschriften** und Verweise von einer Seite auf eine andere.
 - **Andere Dateien einfügen**, Teile anderer Seiten einbetten, Sätze, Beweise und Übungen.
-- **Mehr über Verfassende und Texte** im Front Matter, etwa Institutionen, eine Lizenz, Stichwörter und Abkürzungen.
+- **Weitere Felder** im Front Matter, etwa Stichwörter, Abkürzungen und eine Kurzfassung.
 - **Die offiziellen Testfälle von Myst** als Tests von Blyss.
 
 [Myst in Tabellen](/de/books/myst/tabellen/) zeigt den Stand jeder Direktive, jeder Rolle und jedes Feldes.
