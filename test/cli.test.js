@@ -607,10 +607,11 @@ describe("a generated starter", () => {
       for (const [, name] of html.matchAll(/{{(\w+)}}/g)) assert.ok(!placeholders.has(name), `${page}: {{${name}}}`);
       const jsonLd = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
       assert.ok(Array.isArray(jsonLd["@graph"]), page);
-      // Every node that the graph refers to, such as the start page of a doc's book, is in it.
+      // Every node that the graph refers to, such as the start page of a doc's book, is in it, except the translations
+      // of the page: they are in the graphs of their languages.
       const ids = new Set(jsonLd["@graph"].map(node => node["@id"]));
       const references = value => typeof value !== "object" || value === null ? []
-        : Object.keys(value).length === 1 && value["@id"] ? [value["@id"]] : Object.values(value).flatMap(references);
+        : Object.keys(value).length === 1 && value["@id"] ? [value["@id"]] : Object.entries(value).flatMap(([key, item]) => key === "workTranslation" ? [] : references(item));
       for (const id of references(jsonLd["@graph"])) assert.ok(ids.has(id), `${page}: ${id}`);
       // Only the not-found pages ask search engines to leave them out.
       assert.equal(html.includes('<meta name="robots" content="noindex">'), notFoundPages.includes(page), page);
@@ -618,12 +619,15 @@ describe("a generated starter", () => {
   });
 
   test("links each page, post and doc to its translations", async () => {
-    const url = path => escapeHtml(new URL(path.replace(/index\.html$/, ""), `${starterConfig.site.baseUrl}/`).href);
+    const url = path => new URL(path.replace(/index\.html$/, ""), `${starterConfig.site.baseUrl}/`).href;
     for (const page of pages.filter(page => page.translationKey)) {
       const html = await readFile(join(site, "public", page.path), "utf8");
-      for (const other of pages.filter(other => other !== page && other.translationKey === page.translationKey)) {
-        assert.ok(html.includes(`hreflang="${other.language}" href="${url(other.path)}"`), `${page.path}: ${other.path}`);
+      const others = pages.filter(other => other !== page && other.translationKey === page.translationKey);
+      for (const other of others) {
+        assert.ok(html.includes(`hreflang="${other.language}" href="${escapeHtml(url(other.path))}"`), `${page.path}: ${other.path}`);
       }
+      const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+      assert.deepEqual((graph[2].workTranslation ?? []).map(node => node["@id"]).sort(), others.map(other => `${url(other.path)}#webpage`).sort(), page.path);
     }
   });
 

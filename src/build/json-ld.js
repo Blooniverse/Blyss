@@ -21,7 +21,9 @@ const typeOf = record => record.metadata.type || { post: "BlogPosting", book: "T
 // tags (see lists.js). A BreadcrumbList follows a trail of two pages or more. A doc is part of the start page above
 // it, up to the start page of its book, which is part of the website; a post is only listed in the archive, so it
 // and every other page are part of the website.
-export function createJsonLd({ site, record, contributions = [], trail = [] }) {
+// translations are the pages that translate the page (see translations.js). Which text is the original is unknown, so
+// each page names the others as its workTranslation, by their @id: their nodes are in the graphs of their languages.
+export function createJsonLd({ site, record, contributions = [], trail = [], translations = [] }) {
   const siteUrl = absoluteUrl(site.baseUrl, "/");
   const canonicalUrl = absoluteUrl(site.baseUrl, record.url);
   const publisherId = `${siteUrl}#publisher`;
@@ -75,6 +77,7 @@ export function createJsonLd({ site, record, contributions = [], trail = [] }) {
   }
 
   const page = graph[2];
+  if (translations.length) page.workTranslation = translations.map(item => ({ "@id": `${urlOf(item)}#webpage` }));
   // A list is a CollectionPage whose main entity is the list of the pages that it shows, each by its URL, as in a
   // BreadcrumbList: the nodes of those pages are in their own graphs.
   if (record.itemList?.items.length) {

@@ -7,7 +7,7 @@ import { createJsonLd, renderJsonLd } from "./json-ld.js";
 import { lexDocument, renderInlineTokens, renderTokens } from "./markdown.js";
 import { renderMainNavigation } from "./navigation.js";
 import { isBlank } from "./texts.js";
-import { renderAlternateLinks, renderLanguageSwitcher } from "./translations.js";
+import { renderAlternateLinks, renderLanguageSwitcher, translationsOf } from "./translations.js";
 
 export { escapeHtml };
 
@@ -271,7 +271,7 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   const takenIds = new Set(idsOf(templates.document + innerTemplate + regionTemplates));
   const show = withRecentPosts(placeholders, record, records);
   const body = await renderBody(record, file, components, show, takenIds, isBook);
-  const jsonLd = createJsonLd({ site, record, contributions: body.contributions, trail });
+  const jsonLd = createJsonLd({ site, record, contributions: body.contributions, trail, translations: translationsOf(record, translationIndex) });
   onJsonLd(jsonLd);
   const content = applyTemplate(innerTemplate, {
     ...placeholders,

@@ -135,6 +135,25 @@ describe("the files for programs that read no HTML", () => {
     }
   });
 
+  test("connects the graphs of the languages: translations name each other, and each is in the graph of its language", async () => {
+    const graphs = await Promise.all(["en", "de"].map(async language => JSON.parse(await output(`${language}/graph.jsonld`))["@graph"]));
+    for (const [own, other] of [graphs, graphs.toReversed()]) {
+      const byId = new Map(other.map(node => [node["@id"], node]));
+      const translated = own.filter(node => node.workTranslation);
+      // Not only the texts have translations, but also the lists that the build makes.
+      for (const type of ["WebPage", "BlogPosting", "TechArticle", "CollectionPage"]) assert.ok(translated.some(node => node["@type"] === type), type);
+      for (const node of translated) {
+        assert.equal(node.workTranslation.length, 1, node["@id"]);
+        assert.deepEqual(byId.get(node.workTranslation[0]["@id"])?.workTranslation, [{ "@id": node["@id"] }], node["@id"]);
+      }
+    }
+    // A page without a translation names none, even if it has a translationKey.
+    const untranslated = graphs[0].find(node => node["@id"] === "https://example.com/docs/en/posts/export-test/#webpage");
+    assert.ok(untranslated && !untranslated.workTranslation);
+    // The graphs leave out the not-found pages, so these name no translations.
+    for (const language of ["en", "de"]) assert.doesNotMatch(await output(`${language}/404.html`), /workTranslation/);
+  });
+
   test("writes no graph with exports.graph false", async () => {
     try {
       await withConfig("graph: true", "graph: false");
