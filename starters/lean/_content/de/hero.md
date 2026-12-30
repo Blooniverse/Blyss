@@ -56,7 +56,7 @@ Bereit für KI und für Wissensmanagement-Systeme.
 - **Front Matter**: Titel, Beschreibung, Datum, Schlagwörter – mit Feldnamen wie in [Myst](https://mystmd.org/guide).
 - **Tabellen**: Zellen zwischen senkrechten Strichen – wie in Github Flavored Markdown.
 - **Zeitleisten**: Listen entlang einer Linie, etwa die Schritte eines Projekts.
-- **Markdown kopieren**: Ein Klick kopiert das Markdown eines Dokuments – für Notizen, E-Mails oder KI-Assistenten.
+- **Markdown kopieren**: Ein Klick kopiert das Markdown eines Dokuments, einer Seite oder eines Beitrags – für Notizen, E-Mails oder KI-Assistenten.
 :::
 
 :::{card} Inhalte, Komponenten und Widgets
@@ -69,6 +69,7 @@ Bereit für KI und für Wissensmanagement-Systeme.
 - **Mehrsprachig**: EN/DE sind die Voreinstellung und lassen sich erweitern.
 - **AIO & SEO**: Semantischer RDF-Graph als JSON-LD, dazu eine klassische sitemap.xml.
 - **RSS-Feeds**: RSS-XML-Feeds der Beiträge jeder Sprache und der Dokumente jedes Buchs.
+- **KI-Agenten**: Das Markdown jeder Seite unter eigener URL, aufgeführt in `/llms.txt`.
 - [ Inhalte im Browser bearbeiten mit [Decap CMS](https://decapcms.org/) oder [Tina](https://tina.io/). ]
 - ...
 - **Komponenten**: Native Markdown-Komponenten als Plug-ins – von der Engine entkoppelt und zwischen Websites übertragbar.

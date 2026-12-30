@@ -117,6 +117,13 @@ export function arrangeBooks(projectDir, contentDirectory, records, drafts = [])
     // The start pages of the books of a language, in the order of names, which leaves out those that it lacks.
     starts(languageKey, names) {
       return names.flatMap(name => roots.get(`${languageKey}/${name}`)?.record ?? []);
+    },
+    // The docs of each of these books, in reading order.
+    sequences(languageKey, names) {
+      return names.flatMap(name => {
+        const sequence = sequences.get(`${languageKey}/${name}`);
+        return sequence ? [sequence.map(doc => doc.record)] : [];
+      });
     }
   };
 }

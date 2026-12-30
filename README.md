@@ -56,6 +56,7 @@ Rich texts, charts & diagrams, LaTeX maths, MyST directives, MyST roles, automat
 - **Themeable**: Own templates, styles and native MD-components; a lean starter included — see [your own theme](starters/lean/_content/en/books/blyss/templates.md#your-own-theme).
 - **AIO & SEO**: Semantic RDF graph as JSON-LD, plus a classic sitemap.xml.
 - **RSS feeds**: RSS XML feeds of the posts of each language and of the docs of each book.
+- **AI agents**: The Markdown of each page at its own URL, listed in `/llms.txt`.
 - [ In-browser content editing via: [Decap CMS](https://decapcms.org/) or [Tina](https://tina.io/). ]
 
 > [!IMPORTANT]

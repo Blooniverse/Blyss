@@ -12,7 +12,7 @@ Eine Seite ist mehr als ihr Text: Es gibt Schaltflächen, Überschriften von Lis
 Die Hinweisbox unten trägt einen Titel, den niemand in dieses Dokument geschrieben hat. Blyss nimmt ihn aus den Labels der Sprache: "Anmerkung" auf Deutsch und "Note" auf Englisch.
 
 ```{note}
-Sehen Sie sich in diesem Dokument um. Unter seinem Titel steht die Schaltfläche "Markdown kopieren", und sein Inhaltsverzeichnis heißt "Auf dieser Seite". An seinem Ende steht "Zurück" im Link zum Dokument davor. All das stammt aus den Labels. Wechseln Sie zu English, und dort steht "Copy Markdown", "On this page" und "Previous".
+Sehen Sie sich in diesem Dokument um. Neben seinem Titel steht die Schaltfläche "Markdown kopieren", und sein Inhaltsverzeichnis heißt "Auf dieser Seite". An seinem Ende steht "Zurück" im Link zum Dokument davor. All das stammt aus den Labels. Wechseln Sie zu English, und dort steht "Copy Markdown", "On this page" und "Previous".
 ```
 
 ## Der Code
@@ -21,7 +21,7 @@ Die Hinweisbox im Markdown dieses Dokuments, gekürzt:
 
 ````markdown
 ```{note}
-Sehen Sie sich in diesem Dokument um. Unter seinem Titel steht die Schaltfläche "Markdown kopieren", …
+Sehen Sie sich in diesem Dokument um. Neben seinem Titel steht die Schaltfläche "Markdown kopieren", …
 ```
 ````
 

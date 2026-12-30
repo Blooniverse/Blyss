@@ -727,7 +727,8 @@ export const ownRoles = ["math", ...inlineRoles];
 
 // The extension of marked that reads the directives. reading holds the file of the text that is being read, which
 // the errors name, the labels of its language, whether it is the text of a page, of a post or of a doc, and the names
-// of the components that it can show; interrupts tells where a block starts within a paragraph (see markdown.js).
+// of the components that it can show, or that only its outline counts, so that a directive stays as it is written;
+// interrupts tells where a block starts within a paragraph (see markdown.js).
 export function directives(reading, interrupts) {
   const fence = interrupts(` {0,3}:{3,}${named}`);
   return {
@@ -751,10 +752,8 @@ export function directives(reading, interrupts) {
         const closing = new RegExp(`^ {0,3}${fence[0]}{${fence.length},}[ \\t]*(?:\\n|$)`, "m").exec(below);
         // Like the lines of a code block, those of a directive lose the indentation of its opening fence.
         const content = (closing ? below.slice(0, closing.index) : below).replace(new RegExp(`^ {0,${indent.length}}`, "gm"), "");
-        return {
-          raw: closing ? src.slice(0, line.length + closing.index + closing[0].length) : src,
-          ...readDirective(name, argument, content, reading, this.lexer)
-        };
+        const raw = closing ? src.slice(0, line.length + closing.index + closing[0].length) : src;
+        return reading.outline ? { type: "directive", raw } : { raw, ...readDirective(name, argument, content, reading, this.lexer) };
       }
     }, {
       name: "alert",
