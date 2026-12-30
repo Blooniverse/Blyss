@@ -24,6 +24,7 @@ Dieses Dokument selbst trägt Schema.org-JSON-LD, einen kleinen Graphen von Anga
       "inLanguage": "de",
       "isPartOf": { "@id": "https://example.com/de/books/demo/reichweite/#webpage" },
       "publisher": { "@id": "https://example.com/#publisher" },
+      "workTranslation": [{ "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#webpage" }],
       "headline": "Von Suchmaschinen und KI gefunden",
       "author": { "@id": "https://example.com/#publisher" },
       "mainEntityOfPage": { "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#webpage" }
@@ -47,6 +48,8 @@ Jede Art von Seite erhält den passenden Typ:
 - Ein Dokument ist ein `TechArticle`, Teil der Startseiten seines Kapitels und seines Buchs.
 - Das Archiv, die Schlagwörter und die Seite eines Schlagworts sind jeweils eine `CollectionPage` mit der Liste ihrer Inhalte.
 - Jede andere Seite ist eine `WebPage`.
+
+Eine Seite nennt auch ihre Übersetzungen (`workTranslation`), hier die englische Fassung dieses Dokuments.
 
 Den ganzen Graphen sehen Sie im Quelltext dieser Seite: Suchen Sie dort nach `<script type="application/ld+json">`. Die Graphen aller deutschen Seiten stehen auch zusammen in einer Datei, [`/de/graph.jsonld`](/de/graph.jsonld).
 

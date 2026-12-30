@@ -18,6 +18,13 @@ export function indexTranslations(records, languages) {
   return index;
 }
 
+// The pages that translate a record into the other languages. A not-found page has none: it is no page to read, and no
+// graph of a language describes it (see exports.js).
+export function translationsOf(record, translationIndex) {
+  if (record.notFound) return [];
+  return (translationIndex.get(record.metadata.translationKey) || []).filter(item => item !== record);
+}
+
 // Shared by the HTML head and sitemap.xml so that both declare the same alternates: the translations of the page
 // and, as x-default for the visitors of any other language, its translation in the default language, if it has one.
 export function alternatesFor(record, translationIndex, defaultLanguage) {

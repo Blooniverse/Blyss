@@ -24,6 +24,7 @@ This very doc carries Schema.org JSON-LD, a small graph of facts. It stands in a
       "inLanguage": "en",
       "isPartOf": { "@id": "https://example.com/en/books/demo/reach/#webpage" },
       "publisher": { "@id": "https://example.com/#publisher" },
+      "workTranslation": [{ "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#webpage" }],
       "headline": "Found by search engines and AI",
       "author": { "@id": "https://example.com/#publisher" },
       "mainEntityOfPage": { "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#webpage" }
@@ -47,6 +48,8 @@ Each kind of page gets the type that fits it:
 - A doc is a `TechArticle`, part of the start pages of its chapter and its book.
 - The archive, the tags and the page of a tag are each a `CollectionPage` with the list of what they show.
 - Every other page is a `WebPage`.
+
+A page also names its translations (`workTranslation`), here the German version of this doc.
 
 To see the whole graph, open the source of this page in your browser and look for `<script type="application/ld+json">`. The graphs of all English pages also stand together in one file, [`/en/graph.jsonld`](/en/graph.jsonld).
 
