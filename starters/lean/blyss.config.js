@@ -14,7 +14,8 @@
 //  10. server                  the address and port of the local server
 //  11. hosting                 the hosts that the build writes configuration files for
 //  12. feeds                   the RSS feeds of the posts and of the books
-//  13. markdown                what reads the Markdown
+//  13. exports                 the Markdown of each page and /llms.txt, for AI agents and other programs
+//  14. markdown                what reads the Markdown
 export default {
   // 1. Site
   site: {
@@ -372,7 +373,12 @@ export default {
     maxItems: 20 // the newest items of each feed, from 1 up
   },
 
-  // 13. Markdown: marked reads it, unless "myst" names myst-parser, an experimental option, once the website has installed
+  // 13. Exports: the files that the build writes beside the pages for programs that read no HTML, such as AI agents.
+  exports: {
+    markdown: true // or false, which writes neither index.md beside the index.html of each page, post and doc nor /llms.txt, which lists them; a file static/llms.txt of your own takes the place of that list
+  },
+
+  // 14. Markdown: marked reads it, unless "myst" names myst-parser, an experimental option, once the website has installed
   // its packages; _content/en/books/blyss/markdown-and-more.md tells more.
   markdown: "marked" // or "myst"
 };

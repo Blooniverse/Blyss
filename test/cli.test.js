@@ -133,6 +133,9 @@ async function readPages(texts, language) {
   return [...pages, ...lists.map(path => ({ path, section: "lists" }))];
 }
 
+// The HTML of a page without its button "Copy Markdown", which copies the text as it is written.
+const withoutCopy = html => html.replace(/\s*<div class="copy-markdown"[\s\S]*?<\/div>/, "");
+
 const contentPages = { en: await readPages(content, "en"), de: await readPages(content, "de") };
 // The doc of the German books that lies deepest within its sections.
 const deepGermanDoc = contentPages.de.filter(page => page.section === "books")
@@ -596,7 +599,9 @@ describe("a generated starter", () => {
     assert.deepEqual(await listFiles(join(site, "public")), [...await listStarterFiles(join(starter, "static")),
       ...[...componentFiles, ...rendererFiles].map(file => `components/${file}`),
       ...(await listStarterFiles(join(starter, "widgets"))).filter(file => !file.startsWith("sources/")).map(file => `widgets/${file}`), "sitemap.xml", "staticwebapp.config.json", ...paths,
-      ...notFoundPages, ...feeds].sort());
+      ...notFoundPages, ...feeds, "llms.txt",
+      // The Markdown of each page, post and doc; the build makes the lists itself.
+      ...pages.filter(page => page.section !== "lists").map(page => page.path.replace(/index\.html$/, "index.md"))].sort());
     for (const page of [...paths, ...notFoundPages]) {
       const html = await readFile(join(site, "public", page), "utf8");
       for (const [, name] of html.matchAll(/{{(\w+)}}/g)) assert.ok(!placeholders.has(name), `${page}: {{${name}}}`);
@@ -1527,7 +1532,7 @@ describe("a site with several tagged posts", () => {
   });
 
   test("renders the lists with list.html, and with page.html without it", async () => {
-    const opening = async path => (await main(path)).replace(/\s+/g, "");
+    const opening = async path => withoutCopy(await main(path)).replace(/\s+/g, "");
     for (const path of ["en/posts", "en/posts/page/2", "en/tags", "en/tags/blyss"]) {
       assert.match(await opening(path), /^<main><header><h1>[^<]+<\/h1><\/header><(?:ul|div)/, path);
     }
@@ -1747,7 +1752,7 @@ describe("a site without templates/home.html", () => {
     const html = await readFile(join(site, "public", "en", "index.html"), "utf8");
     assert.ok(html.includes('<body data-kind="home" '));
     const { title } = await contentText("en", "pages", "index.md");
-    assert.ok(html.replace(/>\s+</g, "><").includes(`<main><article><header><h1>${title}</h1></header>`));
+    assert.ok(withoutCopy(html).replace(/>\s+</g, "><").includes(`<main><article><header><h1>${title}</h1></header>`));
   });
 });
 
@@ -1888,7 +1893,7 @@ describe("a site with technical documentation", () => {
       const result = run(["build"], site);
       assert.equal(result.status, 0, result.stderr);
       const html = await page("en/books/manual/guides/setup");
-      assert.match(html, /<main>\s*<article>\s*<header>\s*<h1>Setup<\/h1>\s*<\/header>\s*<h2 id="overview">Overview<\/h2>/);
+      assert.match(withoutCopy(html), /<main>\s*<article>\s*<header>\s*<h1>Setup<\/h1>\s*<\/header>\s*<h2 id="overview">Overview<\/h2>/);
       assert.doesNotMatch(html, /<nav aria-label="(?:Documentation|On this page|Pagination)">/);
     } finally {
       await writeFile(template, source);
@@ -3684,7 +3689,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
   });
 
   test("ignores an option that MyST gives a directive but Blyss does not use, and warns of it once for each file, directive and option", async () => {
-    const html = await page("en/pages/directives/index.html");
+    const html = withoutCopy(await page("en/pages/directives/index.html"));
     const myst = [["A note.", ":icon: false\nA note."], ["**Bold title**", ":icon: false\n**Bold title**"],
       [":alt: A & B", ":alt: A & B\n:height: 2em\n:class: small"], ["align: center\n---", "align: center\nclass:\n  - small\n---"], ["{math}\n\\frac{1}{2}", "{math}\n:typst: 1/2\n\\frac{1}{2}"],
       ["{grid} 1 1 2 3", "{grid} 1 1 2 3\n:gutter: 2"], [":link: https", ":shadow: md\n:link: https"]]
@@ -3699,7 +3704,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
       const result = run(["build"], site);
       assert.equal(result.status, 0, result.stderr);
       assert.deepEqual(result.stdout.split("\n").filter(line => line.startsWith("Warning: ")), warnings.map(message => `Warning: ${file}: ${message}`));
-      assert.equal(await page("en/pages/directives/index.html"), html);
+      assert.equal(withoutCopy(await page("en/pages/directives/index.html")), html);
       const check = run(["check", "--json"], site);
       assert.equal(check.status, 0, check.stderr);
       assert.deepEqual(JSON.parse(check.stdout).warnings.filter(warning => warning.file === file), warnings.map(message => ({ file, message })));
@@ -4139,9 +4144,11 @@ describe("invalid configuration", () => {
       // Apache serves it from the directory of the path, which it matches decoded.
       assert.deepEqual(JSON.parse(azure), {
         routes: [{ route: "/", redirect: "/my%20.docs%245/de/", statusCode: 302 }],
-        responseOverrides: { 404: { rewrite: "/404.html" } }
+        responseOverrides: { 404: { rewrite: "/404.html" } },
+        mimeTypes: { ".md": "text/markdown; charset=utf-8", ".txt": "text/plain; charset=utf-8" }
       });
-      assert.equal(apache, '# Generated by Blyss from blyss.config.js.\nRedirectMatch 302 "^(/my \\\\.docs\\\\$5)/?$" "$1/de/"\nErrorDocument 404 /my%20.docs%245/404.html\n');
+      assert.equal(apache, '# Generated by Blyss from blyss.config.js.\nRedirectMatch 302 "^(/my \\\\.docs\\\\$5)/?$" "$1/de/"\nErrorDocument 404 /my%20.docs%245/404.html\n' +
+        '<IfModule mod_mime.c>\n  AddType "text/markdown; charset=utf-8" .md\n  AddType "text/plain; charset=utf-8" .txt\n</IfModule>\n');
       assert.equal(redirects, "/ /my%20.docs%245/de/ 302\n");
       // Each target, without the path that the proxy or the directory adds, is a page of the build.
       for (const target of ["/de/", "/404.html"]) {

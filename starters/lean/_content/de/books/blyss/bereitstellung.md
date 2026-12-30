@@ -21,6 +21,23 @@ Für Suchmaschinen enthält die Website:
 
 Für Feedreader schreibt Blyss RSS-2.0-Feeds für jede Sprache. Die Beiträge einer Sprache stehen in `/<sprache>/feed.xml`. Jedes Buch hat einen Feed mit seinen Dokumenten: `feed.xml` unter der URL seiner Startseite, etwa `/<sprache>/books/blyss/feed.xml`. Seiten stehen in keinem Feed. Jeder Eintrag hat den Titel, die URL und die `description` seiner Seite. Die Schlagwörter eines Beitrags sind seine Kategorien. Das Datum eines Eintrags ist das `date` seiner Seite, ohne dieses ihr `dateModified`. Die neuesten Einträge stehen vorne, undatierte am Ende; eine spätere Änderung rückt eine Seite nicht nach vorne. Dienste, die neue Feed-Einträge teilen (etwa Bridgy Fed), teilen sie deshalb nicht erneut. `{{feedLinks}}` in `templates/document.html` verlinkt jede Seite zuerst mit dem Feed der Beiträge. In einem Dokument folgt der Link zum Feed seines Buchs. `feeds` in `blyss.config.js` legt die Zahl der Einträge jedes Feeds fest (`maxItems`, standardmäßig 20) oder schaltet die Feeds mit `enabled: false` ab. Eine Datei in `static/` am Pfad eines Feeds bricht den Build ab.
 
+### Für KI-Agenten und andere Programme
+
+Für Programme, die kein HTML lesen, schreibt Blyss das Markdown der Website neben ihre Seiten:
+
+- `index.md` neben der `index.html` jeder Seite, jedes Beitrags und jedes Dokuments, etwa `/de/pages/about/index.md`. Das Front Matter enthält den Titel, die Beschreibung, die vollständige URL, die Sprache, die Daten, die Namen der Verfassenden und die Schlagwörter. Der Text folgt, wie er geschrieben ist, aber ohne HTML-Kommentare, die unter einer Leerzeile auf eigenen Zeilen stehen. Ein Kommentar vor einer Liste oder eingerücktem Text bleibt, da er zwei Listen trennen kann. Geheim sind die Kommentare nicht: Das HTML der Seite enthält sie.
+- `/llms.txt`, eine Liste all dieser Dateien mit ihren Titeln und Beschreibungen. Sie hat je Sprache einen Abschnitt für die Seiten, die Beiträge und jedes Buch, wie [llmstxt.org](https://llmstxt.org/) es vorschlägt. Eine eigene Datei `static/llms.txt` tritt an ihre Stelle.
+
+Die Listen der Beiträge und Schlagwörter sowie die 404-Seiten haben kein Markdown. `{{exportLinks}}` in `templates/document.html` verknüpft jede Seite mit ihrem eigenen.
+
+Dreierlei weicht von dem ab, was Besuchende sehen:
+
+- Eine Komponente und jede andere Direktive stehen dort so, wie sie geschrieben sind. Ein Block wie `{componentSlider}` ohne eigenen Text sagt nichts darüber, was der Slider zeigt.
+- Links bleiben, wie sie geschrieben sind. Bei einer Website [unterhalb eines Pfads](#unterhalb-eines-pfads) fehlt einem Link wie `/de/posts/` im Markdown der Pfad. Die URLs in `/llms.txt` und im Front Matter sind vollständig.
+- Der Hero und das Overlay fehlen, da sie zur Website gehören und nicht zu einer einzelnen Seite.
+
+Sollen diese Dateien fehlen, setzen Sie `exports.markdown` in `blyss.config.js` auf `false`.
+
 Kontrollieren Sie URLs und strukturierte Daten nach dem Build.
 
 ## Statisches Hosting
@@ -34,7 +51,7 @@ Komponenten liegen unter `/components/`.
 
 ### Dateien der Hosts
 
-`hosting` in `blyss.config.js` nennt die Hosts, für die der Build eine Konfigurationsdatei schreibt. Jede Datei leitet `/` weiter und beantwortet unbekannte URLs wie oben beschrieben; sie folgt dabei von selbst `site.defaultLanguage` und dem Pfad von `site.baseUrl`:
+`hosting` in `blyss.config.js` nennt die Hosts, für die der Build eine Konfigurationsdatei schreibt. Jede Datei leitet `/` weiter und beantwortet unbekannte URLs wie oben beschrieben; sie folgt dabei von selbst `site.defaultLanguage` und dem Pfad von `site.baseUrl`. Die Dateien von Azure Static Web Apps und Apache lassen den Host außerdem Markdown-Dateien als `text/markdown` und Textdateien als UTF-8 senden:
 
 | Wert | Datei in `public/` | Host |
 |---|---|---|

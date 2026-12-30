@@ -7,7 +7,8 @@ import { takeIgnoredOptions } from "./directives.js";
 import { loadComponents } from "./components.js";
 import { entriesOf, sourcesOf } from "./bibtex.js";
 import { indexSources } from "./citations.js";
-import { assertFeedUrls, createFeeds } from "./feeds.js";
+import { createMarkdownFiles, exportsSettingsOf } from "./exports.js";
+import { createFeeds } from "./feeds.js";
 import { hostingFiles, hostingOf } from "./hosting.js";
 import { withBasePath, withExternalLinks } from "./html.js";
 import { createListRecords, parseTags, postsKey, tagKey, tagsKey, trailOf } from "./lists.js";
@@ -305,6 +306,20 @@ async function readerOf(config) {
   }
 }
 
+// A page whose URL lies below that of a file which the build writes, as a doc with the slug "feed.xml" would, needs the
+// directory that is this file.
+function assertFileUrls(files, records, nameOf) {
+  const byUrl = new Map(files.map(file => [file.url, file]));
+  for (const record of records) {
+    for (let end = record.url.indexOf("/", 1); end !== -1; end = record.url.indexOf("/", end + 1)) {
+      const file = byUrl.get(record.url.slice(0, end));
+      if (!file) continue;
+      throw new BlyssError(`Cannot build ${nameOf(record)}: its URL ${record.url} lies below ${file.name}.\n` +
+        `Give it another slug, or set ${file.setting} to false in blyss.config.js.`);
+    }
+  }
+}
+
 // Reads, checks and renders the website without writing anything: what blyss build writes and blyss check checks.
 // With drafts, it includes the pages, posts and docs that draft: true leaves out of every other build. The errors
 // of the files are gathered (see eachChecked), those of the files of the content first: a page of a faulty website
@@ -376,14 +391,27 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   const records = [...content, ...createListRecords(config, content, locate)];
   assertUniqueUrls(projectDir, records);
   assertUniqueTranslations(projectDir, records);
+  const inStatic = file => lstat(join(staticDirectory, file)).then(() => true, error => {
+    if (["ENOENT", "ENOTDIR"].includes(error.code)) return false;
+    throw error;
+  });
+  const exported = exportsSettingsOf(config);
   const feeds = createFeeds(config, records, locate, books.starts);
-  assertFeedUrls(feeds, records, record => (record.sourceFile ? relative(projectDir, record.sourceFile) : record.url));
-  // As with the files of the hosts, a feed in static/ would replace the one that the build writes, or be replaced by it.
-  for (const feed of feeds) {
-    const file = relative(publicDirectory, feed.outputFile);
-    if (await lstat(join(staticDirectory, file)).then(() => true, error => error.code === 'ENOENT' ? false : Promise.reject(error))) {
-      throw new BlyssError(`Cannot build with ${join(relative(projectDir, staticDirectory), file)}: the build writes the feed ${feed.url}.\n` +
-        'Delete the file, or set feeds.enabled to false in blyss.config.js.');
+  const markdownFiles = createMarkdownFiles(config, content, {
+    locate, booksOf: books.sequences, ownLlms: await inStatic("llms.txt")
+  });
+  const generated = [
+    ...feeds.map(feed => ({ ...feed, text: feed.xml, name: `the feed ${feed.url}`, setting: "feeds.enabled" })),
+    ...markdownFiles.map(file => ({ ...file, name: `the file ${file.url}`, setting: "exports.markdown" }))
+  ];
+  assertFileUrls(generated, records, record => (record.sourceFile ? relative(projectDir, record.sourceFile) : record.url));
+  // As with the files of the hosts, such a file in static/ would replace the one that the build writes, or be replaced
+  // by it.
+  for (const { outputFile, name, setting } of generated) {
+    const file = relative(publicDirectory, outputFile);
+    if (await inStatic(file)) {
+      throw new BlyssError(`Cannot build with ${join(relative(projectDir, staticDirectory), file)}: the build writes ${name}.\n` +
+        `Delete the file, or set ${setting} to false in blyss.config.js.`);
     }
   }
   const templates = { document, page, post, home, book, list };
@@ -400,6 +428,7 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
       record, file: fileOf(record), templates, templateFile, translationIndex, site: config.site, records: content, layout, regions, basePath,
       mainNavigation,
       feeds,
+      exported,
       bookStarts: books.starts(record.languageKey, config.books),
       fragments: fragments(record.languageKey, withRecentPosts(placeholders, record, content)),
       components,
@@ -412,14 +441,14 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   const ignored = [...content.flatMap(record => unknownFieldsOf(fileOf(record), record.metadata)), ...takeIgnoredOptions(), ...files.warnings,
     ...bibliography.warnings];
   return { config, content, records, pages, leftOut, ignored, components, files, translationIndex, publicDirectory,
-    staticDirectory, hosted, feeds };
+    staticDirectory, hosted, generated };
 }
 
 // With drafts, the build includes the pages, posts and docs that draft: true leaves out of every other build. onFile
 // learns of the files that its texts name (see files.js).
 export async function build(projectDir, configPath = './blyss.config.js', { drafts = false, onFile } = {}) {
   // Content is read, validated and rendered before the previous output is deleted.
-  const { config, records, pages, leftOut, ignored, components, files, translationIndex, publicDirectory, staticDirectory, hosted, feeds } =
+  const { config, records, pages, leftOut, ignored, components, files, translationIndex, publicDirectory, staticDirectory, hosted, generated } =
     await prepare(projectDir, configPath, { drafts, onFile });
 
   // Without a static directory, there are no files to copy.
@@ -457,10 +486,10 @@ export async function build(projectDir, configPath = './blyss.config.js', { draf
   const sitemapRecords = records.filter(record => !record.notFound);
   await writeFile(join(publicDirectory, 'sitemap.xml'), renderSitemap(sitemapRecords, translationIndex, config.site.defaultLanguage), 'utf8');
   console.log('Built /sitemap.xml');
-  for (const feed of feeds) {
-    await mkdir(join(feed.outputFile, '..'), { recursive: true });
-    await writeFile(feed.outputFile, feed.xml, 'utf8');
-    console.log(`Built ${feed.url}`);
+  for (const { url, outputFile, text } of generated) {
+    await mkdir(join(outputFile, '..'), { recursive: true });
+    await writeFile(outputFile, text, 'utf8');
+    console.log(`Built ${url}`);
   }
   for (const [name, text] of Object.entries(hosted)) {
     await writeFile(join(publicDirectory, name), text, 'utf8');

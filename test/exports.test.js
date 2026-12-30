@@ -1,0 +1,127 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after, before, describe, test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { withoutComments } from "../src/build/exports.js";
+import { parseFrontMatter } from "../src/build/front-matter.js";
+import { useTestContent } from "./site.js";
+
+const cli = fileURLToPath(new URL("../bin/blyss.js", import.meta.url));
+
+describe("the files for programs that read no HTML", () => {
+  let site;
+  let config;
+  const run = (...args) => spawnSync(process.execPath, [cli, ...args], { cwd: site, encoding: "utf8" });
+  const output = path => readFile(join(site, "public", path), "utf8");
+  const build = () => {
+    const result = run("build");
+    assert.equal(result.status, 0, result.stderr);
+  };
+  const withConfig = (search, replacement) => {
+    assert.ok(config.includes(search), search);
+    return writeFile(join(site, "blyss.config.js"), config.replace(search, replacement));
+  };
+
+  before(async () => {
+    site = await mkdtemp(join(tmpdir(), "blyss-exports-"));
+    assert.equal(run("init", ".").status, 0);
+    await useTestContent(site);
+    const file = join(site, "blyss.config.js");
+    config = (await readFile(file, "utf8")).replace('baseUrl: "https://example.com"', 'baseUrl: "https://example.com/docs"');
+    await writeFile(file, config);
+    await writeFile(join(site, "_content/en/posts/export-test.md"), '---\ntitle: "A \\"quoted\\" *title*"\ndescription: "What [it] says"\n' +
+      "date: 2031-01-02\ndateModified: 2031-01-03\nauthors:\n  - Ada\n  - Grace\ntags: [Blyss, C++]\ntranslationKey: export-test\nremark: a note\n---\n\nText\n\n<!--\nhidden\n-->\n\n`<!-- code -->`\n");
+    await writeFile(join(site, "_content/en/posts/export-draft.md"), "---\ntitle: Left out\ndraft: true\n---\nText.\n");
+    await mkdir(join(site, "_content/en/books/exports"), { recursive: true });
+    for (const [name, title, order] of [["index", "Exports (all)", 1], ["a", "Second", 2], ["b", "First", 1]]) {
+      await writeFile(join(site, `_content/en/books/exports/${name}.md`), `---\ntitle: ${title}\norder: ${order}\n---\nText.\n`);
+    }
+    await writeFile(join(site, "_content/en/pages/brackets.md"), "---\ntitle: Brackets\nslug: a(b)\n---\nText.\n");
+    build();
+  });
+  after(() => rm(site, { recursive: true, force: true }));
+
+  test("writes the Markdown of a page with only the known fields and without comments, and links it", async () => {
+    const markdown = await output("en/posts/export-test/index.md");
+    assert.equal(markdown, '---\ntitle: "A \\"quoted\\" *title*"\ndescription: "What [it] says"\nurl: "https://example.com/docs/en/posts/export-test/"\n' +
+      'language: "en"\ndate: "2031-01-02"\ndateModified: "2031-01-03"\nauthors:\n  - "Ada"\n  - "Grace"\ntags:\n  - "Blyss"\n  - "C++"\n---\n\nText\n\n`<!-- code -->`\n');
+    assert.equal(parseFrontMatter(markdown).metadata.title, 'A "quoted" *title*');
+    const link = '<link rel="alternate" type="text/markdown" href="/docs/en/posts/export-test/index.md">';
+    assert.ok((await output("en/posts/export-test/index.html")).includes(link));
+    for (const path of ["en/posts/index.html", "en/404.html"]) assert.doesNotMatch(await output(path), /type="text\/markdown"/, path);
+    for (const path of ["en/posts", "en/tags"]) assert.ok(!(await readdir(join(site, "public", path))).includes("index.md"), path);
+  });
+
+  test("lists each Markdown file once in llms.txt, the docs in reading order", async () => {
+    const llms = await output("llms.txt");
+    assert.match(llms, /^# My Website\n\n> [^\n]+\n\n## English\n\n- \[/);
+    assert.ok(llms.includes('- [A "quoted" \\*title\\*](https://example.com/docs/en/posts/export-test/index.md): What \\[it\\] says\n'));
+    assert.ok(llms.includes("## English – Exports (all)\n\n- [Exports (all)](https://example.com/docs/en/books/exports/index.md)\n" +
+      "- [First](https://example.com/docs/en/books/exports/b/index.md)\n- [Second](https://example.com/docs/en/books/exports/a/index.md)\n"));
+    assert.ok(llms.includes("(https://example.com/docs/en/pages/a%28b%29/index.md)"));
+    assert.doesNotMatch(llms, /Left out/);
+    assert.ok(llms.indexOf("\n## English") < llms.indexOf("\n## Deutsch"));
+    const listed = [...llms.matchAll(/\]\(https:\/\/example\.com\/docs\/([^)]+)\)/g)].map(match => decodeURIComponent(match[1]));
+    const files = (await readdir(join(site, "public"), { recursive: true })).map(file => file.replaceAll("\\", "/")).filter(file => file.endsWith("index.md"));
+    assert.deepEqual(listed.sort(), files.sort());
+  });
+
+  test("writes none of them with exports.markdown false, and keeps a static/llms.txt", async () => {
+    try {
+      await writeFile(join(site, "static/llms.txt"), "My own list\n");
+      build();
+      assert.equal(await output("llms.txt"), "My own list\n");
+      await output("en/index.md");
+      await rm(join(site, "static/llms.txt"));
+      await withConfig("markdown: true", "markdown: false");
+      build();
+      for (const path of ["llms.txt", "en/index.md"]) await assert.rejects(output(path), { code: "ENOENT" });
+      assert.doesNotMatch(await output("en/index.html"), /type="text\/markdown"/);
+    } finally {
+      await rm(join(site, "static/llms.txt"), { force: true });
+      await writeFile(join(site, "blyss.config.js"), config);
+    }
+    build();
+  });
+
+  test("refuses a setting that is no boolean, a file in static/ and a page in the place of its files", async () => {
+    const refuses = message => {
+      const result = run("build");
+      assert.equal(result.status, 1);
+      assert.equal(result.stderr, message);
+    };
+    await withConfig("markdown: true", 'markdown: "yes"');
+    refuses('Cannot use exports.markdown "yes": it must be true or false.\n');
+    await writeFile(join(site, "blyss.config.js"), config);
+    await mkdir(join(site, "static/en"), { recursive: true });
+    await writeFile(join(site, "static/en/index.md"), "");
+    refuses(`Cannot build with ${join("static", "en", "index.md")}: the build writes the file /en/index.md.\nDelete the file, or set exports.markdown to false in blyss.config.js.\n`);
+    await rm(join(site, "static/en"), { recursive: true });
+    const doc = join("_content", "en", "books", "exports", "taken.md");
+    await writeFile(join(site, doc), "---\ntitle: Taken\nslug: index.md\n---\n");
+    refuses(`Cannot build ${doc}: its URL /en/books/exports/index.md/ lies below the file /en/books/exports/index.md.\nGive it another slug, or set exports.markdown to false in blyss.config.js.\n`);
+    await rm(join(site, doc));
+  });
+});
+
+test("leaves out the comments on lines of their own, and keeps every other text as written", () => {
+  for (const [markdown, expected] of [
+    ["<!-- x -->\na", "a"],
+    ["a\n\n<!--\nx\n\ny\n-->\n\nb", "a\n\nb"],
+    ["a\n\n<!-- x -->\n<!-- y -->\n\nb", "a\n\nb"],
+    ["```\n\n<!-- x -->\n```\n\n<!-- y -->\n\nb", "```\n\n<!-- x -->\n```\n\nb"],
+    ["```md\n> ```\n\n<!-- x -->\n```\n\n<!-- y -->", "```md\n> ```\n\n<!-- x -->\n```\n"],
+    [":::{note}\na\n\n<!-- x -->\n:::\n\n<!-- y -->\nb", ":::{note}\na\n\n<!-- x -->\n:::\n\nb"],
+    ["a <!-- x --> `b\nc` <!-- y -->"],
+    ["a\n<!-- x -->\nb"],
+    ["- a\n\n    <!-- x -->\n- b"],
+    ["<div>\n<!-- x -->\na\n</div>"],
+    ["1. a\n\n<!-- x -->\n\n1. b"],
+    ["- a\n\n<!-- x -->\n\n    b"],
+    ["a\n\n<!-- x"],
+    ["a\n\n<!-- x --> b"]
+  ]) assert.equal(withoutComments(markdown), expected ?? markdown, markdown);
+});
