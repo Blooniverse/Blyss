@@ -5,7 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { withoutComments } from "../src/build/exports.js";
+import { prepare } from "../src/build/build.js";
+import { heroMarkdown, withoutComments } from "../src/build/exports.js";
 import { parseFrontMatter } from "../src/build/front-matter.js";
 import { useTestContent } from "./site.js";
 
@@ -91,6 +92,12 @@ describe("the files for programs that read no HTML", () => {
     build();
   });
 
+  test("gives the feeds and all generated files to a program that prepares a website", async () => {
+    const { feeds, generated } = await prepare(site);
+    assert.ok(feeds.length && feeds.every(feed => feed.outputFile.endsWith("feed.xml") && generated.some(file => file.outputFile === feed.outputFile)));
+    assert.ok(generated.some(file => file.outputFile.endsWith("llms.txt")));
+  });
+
   test("lists each Markdown file once in llms.txt, the docs in reading order", async () => {
     const llms = await output("llms.txt");
     assert.match(llms, /^# My Website\n\n> [^\n]+\n\n## English\n\n- \[/);
@@ -136,6 +143,18 @@ describe("the files for programs that read no HTML", () => {
     await writeFile(join(site, "static/en/index.md"), "");
     refuses(`Cannot build with ${join("static", "en", "index.md")}: the build writes the file /en/index.md.\nDelete the file, or set exports.markdown to false in blyss.config.js.\n`);
     await rm(join(site, "static/en"), { recursive: true });
+    await output("en/index.html");
+    await writeFile(join(site, "static/en"), "");
+    const { status, stderr } = run("build");
+    assert.equal(status, 1);
+    assert.match(stderr, /^Cannot build with static.en: the build writes [^\n]+ into a directory of that name\.\nRename or delete the file\.\n$/);
+    await output("en/index.html"); // the output of the last build stays
+    await rm(join(site, "static/en"));
+    // A static/ that is no directory holds no file in the way, wherever it stands.
+    await withConfig('static: "static"', 'static: "package.json/static"');
+    const { generated } = await prepare(site);
+    assert.ok(generated.length);
+    await writeFile(join(site, "blyss.config.js"), config);
     const doc = join("_content", "en", "books", "exports", "taken.md");
     await writeFile(join(site, doc), "---\ntitle: Taken\nslug: index.md\n---\n");
     refuses(`Cannot build ${doc}: its URL /en/books/exports/index.md/ lies below the file /en/books/exports/index.md.\nGive it another slug, or set exports.markdown to false in blyss.config.js.\n`);
@@ -149,15 +168,23 @@ test("leaves out the comments on lines of their own, and keeps every other text 
     ["a\n\n<!--\nx\n\ny\n-->\n\nb", "a\n\nb"],
     ["a\n\n<!-- x -->\n<!-- y -->\n\nb", "a\n\nb"],
     ["```\n\n<!-- x -->\n```\n\n<!-- y -->\n\nb", "```\n\n<!-- x -->\n```\n\nb"],
-    ["```md\n> ```\n\n<!-- x -->\n```\n\n<!-- y -->", "```md\n> ```\n\n<!-- x -->\n```\n"],
+    ["```md\n> ```\n\n<!-- x -->\n```\n\n<!-- y -->", "```md\n> ```\n\n<!-- x -->\n```\n\n"],
     [":::{note}\na\n\n<!-- x -->\n:::\n\n<!-- y -->\nb", ":::{note}\na\n\n<!-- x -->\n:::\n\nb"],
     ["::: {note}\na\n\n<!-- x -->\n:::\n\n<!-- y -->\nb", "::: {note}\na\n\n<!-- x -->\n:::\n\nb"],
     ["```md\n- ```\n\n<!-- x -->\n```\n\n<!-- y -->\nb", "```md\n- ```\n\n<!-- x -->\n```\n\nb"],
     ["~~~\n~~~a~~~\n\n<!-- x -->\n~~~\n\n<!-- y -->\nb", "~~~\n~~~a~~~\n\n<!-- x -->\n~~~\n\nb"],
     ["- ```\n  a\n  ```\n\n<!-- x -->\nb", "- ```\n  a\n  ```\n\nb"],
     ["<textarea>\n\n<!-- x -->\n\n</textarea>\n\n<!-- y -->\nb", "<textarea>\n\n<!-- x -->\n\n</textarea>\n\nb"],
-    ["<p>a <textarea\n name=\"a\">\n\n```\n\n<!-- x -->\n\n</textarea></p>\n\n<!-- y -->\nb",
-      "<p>a <textarea\n name=\"a\">\n\n```\n\n<!-- x -->\n\n</textarea></p>\n\nb"],
+    ["<p>a <textarea\n name=\"a\">\n\n```\n\n<!-- x -->\n\n</textarea></p>\n\n<!-- y -->\nb"],
+    ["    ```\n\n<!-- x -->\nb", "    ```\n\nb"],
+    ["```\n    ```\n\n<!-- x -->\n```\n\n<!-- y -->\nb", "```\n    ```\n\n<!-- x -->\n```\n\nb"],
+    ["- ```\n  a\n\n<!-- x -->\nb", "- ```\n  a\n\nb"],
+    ["> ```\n> a\n\n<!-- x -->\nb", "> ```\n> a\n\nb"],
+    ["a\n<!--\n```\n-->\n\n<!-- x -->\nb", "a\n<!--\n```\n-->\n\nb"],
+    ["a\n\n<!-- x --!>\n\nb\n\n<!-- y -->\n\nc", "a\n\n<!-- x --!>\n\nb\n\n<!-- y -->\n\nc"],
+    ["a\n\n<!-->\n\nb\n\n<!-- x -->\n\nc", "a\n\n<!-->\n\nb\n\nc"],
+    ["> [!NOTE]\n> a\n\n<!-- y -->\nb", "> [!NOTE]\n> a\n\nb"],
+    ["$$\na\n\n<!-- x -->\n$$\n\n[^1]: a\n\n<!-- y -->\nb", "$$\na\n\n<!-- x -->\n$$\n\n[^1]: a\n\nb"],
     ["<script>a</script>\n\n<!-- <pre> -->\n\n<!-- x -->\nb", "<script>a</script>\n\nb"],
     ["<kbd>Tab</kbd> leaves a `<textarea>`:\n\n```\n<textarea></textarea>\n\n<!-- x -->\n```\n\n<!-- y -->\nb",
       "<kbd>Tab</kbd> leaves a `<textarea>`:\n\n```\n<textarea></textarea>\n\n<!-- x -->\n```\n\nb"],
@@ -178,9 +205,22 @@ test("closes a code block that lacks its closing line only if a text follows, an
     ["```\ncode", "```\ncode\n```"],
     ["```\ncode\n```\n"],
     ["::: {note}\na\n:::\n"],
-    ["> ```\n> code\n"]
+    ["::: {note}\na", "::: {note}\na\n:::"],
+    ["```\ncode\n    ```\n", "```\ncode\n    ```\n```"],
+    ["> ```\n> code\n"],
+    ["- ```\n  code\n"]
   ]) {
     assert.equal(withoutComments(markdown), markdown);
-    assert.equal(withoutComments(markdown, true), expected ?? markdown);
+    assert.equal(withoutComments(markdown, { followed: true }), expected ?? markdown);
   }
+});
+
+test("shows the title of a fragment where the template of the hero does, and its text once", () => {
+  const fragments = { heroAfter: { title: "After", markdown: "Text." }, heroMore: { title: "More", markdown: "" } };
+  for (const [template, expected] of [
+    ["{{heroMoreTitle}}{{content}}", "### More\n\nHero."],
+    ["{{heroAfterContent}}{{heroAfterTitle}}", "Text.\n\n### After"],
+    ["{{heroAfterTitle}}{{content}}{{heroAfterSections}}{{heroAfterContent}}", "### After\n\nHero.\n\nText."],
+    ["{{heroOtherTitle}}{{site}}", ""]
+  ]) assert.equal(heroMarkdown({ template, markdown: "Hero." }, fragments), expected, template);
 });

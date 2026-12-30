@@ -47,8 +47,8 @@ async function copyOf(text) {
 describe("copying Markdown", () => {
   let site;
   const body = '\nGrüße & <tag href="/hello"> "quoted"\n\n```{componentSlider}\n```\n\n```html\n</script>\n```\n';
-  const title = 'Copy: "test" *bold* & <tag> [link](https://example.com) # person@example.com www.example.com';
-  const copied = `# Copy: "test" \\*bold\\* &amp; \\<tag\\> \\[link\\](https\\://example.com) \\# person\\@example.com www\\.example.com\n${body}`;
+  const title = 'Copy: "test" *bold* & <tag> [link](https://example.com) # person@example.com www.example.com $HOME/$USER';
+  const copied = `# Copy: "test" \\*bold\\* &amp; \\<tag\\> \\[link\\](https\\://example.com) \\# person\\@example.com www\\.example.com \\$HOME/\\$USER\n${body}`;
   const run = args => spawnSync(process.execPath, [cli, ...args], { cwd: site, encoding: "utf8" });
   const page = path => readFile(join(site, "public", path, "index.html"), "utf8");
   // A book of the test's own, beside those of the content.

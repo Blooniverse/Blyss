@@ -1,5 +1,5 @@
 import { cp, lstat, mkdir, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
-import { basename, extname, join, relative, sep } from "node:path";
+import { basename, dirname, extname, join, relative, sep } from "node:path";
 import { loadConfig } from "../config.js";
 import { BlyssError, BlyssErrors } from "../errors.js";
 import { dateAdvice, isDate } from "./dates.js";
@@ -391,17 +391,26 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   const records = [...content, ...createListRecords(config, content, locate)];
   assertUniqueUrls(projectDir, records);
   assertUniqueTranslations(projectDir, records);
-  const inStatic = file => lstat(join(staticDirectory, file)).then(() => true, error => {
-    if (["ENOENT", "ENOTDIR"].includes(error.code)) return false;
-    throw error;
-  });
+  // What stands in static/ in the place of a file that the build writes: that file, or one in the place of a directory
+  // above it. A static/ that is no directory holds nothing.
+  const inStatic = async file => {
+    if (file === ".") return undefined;
+    try {
+      await lstat(join(staticDirectory, file));
+      return file;
+    } catch (error) {
+      if (error.code === "ENOENT") return undefined;
+      if (error.code === "ENOTDIR") return inStatic(dirname(file));
+      throw error;
+    }
+  };
   const exported = exportsSettingsOf(config);
   const feeds = createFeeds(config, records, locate, books.starts);
   // The hero belongs to a page only if document.html shows it.
   const heroOf = record => (document.includes("{{hero}}")
-    ? heroMarkdown(regions.of(kindOf(record), record.languageKey).hero, fragments.markdownOf(record.languageKey)) : "");
+    ? heroMarkdown(regions.of(kindOf(record), record.languageKey).hero, fragments.markdownOf(record.languageKey), components.names) : "");
   const markdownFiles = createMarkdownFiles(config, content, {
-    locate, booksOf: books.sequences, heroOf, ownLlms: await inStatic("llms.txt")
+    locate, booksOf: books.sequences, heroOf, names: components.names, ownLlms: Boolean(await inStatic("llms.txt"))
   });
   const generated = [
     ...feeds.map(feed => ({ ...feed, text: feed.xml, name: `the feed ${feed.url}`, setting: "feeds.enabled" })),
@@ -412,9 +421,10 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   // by it.
   for (const { outputFile, name, setting } of generated) {
     const file = relative(publicDirectory, outputFile);
-    if (await inStatic(file)) {
-      throw new BlyssError(`Cannot build with ${join(relative(projectDir, staticDirectory), file)}: the build writes ${name}.\n` +
-        `Delete the file, or set ${setting} to false in blyss.config.js.`);
+    const taken = await inStatic(file);
+    if (taken !== undefined) {
+      throw new BlyssError(`Cannot build with ${join(relative(projectDir, staticDirectory), taken)}: the build writes ${name}` +
+        (taken === file ? `.\nDelete the file, or set ${setting} to false in blyss.config.js.` : " into a directory of that name.\nRename or delete the file."));
     }
   }
   const templates = { document, page, post, home, book, list };
@@ -444,7 +454,7 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   const ignored = [...content.flatMap(record => unknownFieldsOf(fileOf(record), record.metadata)), ...takeIgnoredOptions(), ...files.warnings,
     ...bibliography.warnings];
   return { config, content, records, pages, leftOut, ignored, components, files, translationIndex, publicDirectory,
-    staticDirectory, hosted, generated };
+    staticDirectory, hosted, feeds, generated };
 }
 
 // With drafts, the build includes the pages, posts and docs that draft: true leaves out of every other build. onFile
