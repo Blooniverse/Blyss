@@ -1,4 +1,5 @@
 import { BlyssError } from "../errors.js";
+import { authorsOf, datesOf } from "./byline.js";
 import { isDirective, recentPosts } from "./directives.js";
 import { renderExportLinks } from "./exports.js";
 import { renderFeedLinks } from "./feeds.js";
@@ -223,22 +224,14 @@ function renderTags(record) {
   return `    <p>${escapeHtml(record.languageConfig.labels.tags)}: ${links.join(", ")}</p>`;
 }
 
-// The date of a record, and that of its change after it, as in "2026-11-10 (updated 2026-11-12)"; a record with
-// only the date of a change shows it on its own, as in "Updated 2026-11-12".
 function renderDates(record) {
-  const { date: published, dateModified } = record.metadata;
-  const { labels, locale } = record.languageConfig;
-  const time = date => `<time datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>`;
-  if (!dateModified || dateModified === published) return time(published);
-  if (!published) return `${escapeHtml(labels.updated.charAt(0).toLocaleUpperCase(locale) + labels.updated.slice(1))} ${time(dateModified)}`;
-  return `${time(published)} (${escapeHtml(labels.updated)} ${time(dateModified)})`;
+  const dates = datesOf(record, { text: escapeHtml, time: date => `<time datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>` });
+  return dates && `    <p>${dates}</p>`;
 }
 
-// The authors of a page, as the language lists them, such as "Ada and Grace".
 function renderAuthors(record) {
-  if (!record.authors?.length) return "";
-  const names = new Intl.ListFormat(record.languageConfig.locale, { type: "conjunction" }).format(record.authors.map(({ name }) => name));
-  return `    <p class="author">${escapeHtml(names)}</p>`;
+  const authors = authorsOf(record);
+  return authors && `    <p class="author">${escapeHtml(authors)}</p>`;
 }
 
 // file names the record's Markdown file in errors, and templateFile the file of a template, such as
@@ -261,7 +254,6 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   const kind = kindOf(record);
   const home = kind === "home";
   const isBook = record.type === "book";
-  const dateBlock = metadata.date || metadata.dateModified ? `    <p>${renderDates(record)}</p>` : "";
   // Without a home.html, a book.html or a list.html template, home pages, docs and lists use page.html.
   const inner = (record.type === "post" && templates.post && "post") || (isBook && templates.book && "book") || (home && templates.home && "home") ||
     (kind === "list" && templates.list && "list") || "page";
@@ -279,7 +271,7 @@ export async function renderRecord({ record, file, templates, templateFile = nam
     ...Object.fromEntries(["copyMarkdown", "markdownCopied", "markdownCopyFailed", "markdownCopyUnavailable"]
       .map(key => [`${key}Label`, escapeHtml(record.languageConfig.labels[key])])),
     bookToc: isBook ? renderToc(body.headings, record.languageConfig.labels.onThisPage) : "",
-    title: escapeHtml(title), description: escapeHtml(description), subtitle: escapeHtml(subtitle), dateBlock, author: renderAuthors(record),
+    title: escapeHtml(title), description: escapeHtml(description), subtitle: escapeHtml(subtitle), dateBlock: renderDates(record), author: renderAuthors(record),
     tags: renderTags(record),
     basePath: escapeHtml(basePath),
     content: body.html

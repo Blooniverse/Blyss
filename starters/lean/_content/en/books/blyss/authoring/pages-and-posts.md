@@ -83,7 +83,7 @@ thumbnail: /assets/img/engine.jpg
 ---
 ```
 
-The build writes them into the JSON-LD of the page, for search engines and other programs. The templates of the starter show only the names of the authors, and only on posts.
+The build writes them into the JSON-LD of the page, for search engines and other programs. The templates of the starter show only the names of the authors, and only on posts. All these fields are optional: a field without a value counts as a missing one.
 
 ### Authors
 

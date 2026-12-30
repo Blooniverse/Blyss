@@ -25,8 +25,11 @@ const kinds = {
 const isGroup = value => typeof value === "object" && value !== null && !Array.isArray(value);
 const quoted = value => JSON.stringify(value);
 
+// Whether a field has no value, also as YAML writes that.
+export const isEmpty = value => value === undefined || value === null || ["", "null", "~"].includes(value);
+
 // The affiliations that a value names: a list, a list in square brackets, or a text with semicolons between them.
-const affiliationsIn = value => (typeof value === "string" ? itemsIn(value) ?? value.split(";") : value === undefined ? [] : [value].flat())
+const affiliationsIn = value => (isEmpty(value) ? [] : typeof value === "string" ? itemsIn(value) ?? value.split(";") : [value].flat())
   .map(item => (typeof item === "string" ? item.trim() : item)).filter(item => item !== "");
 
 // An ORCID as its URL, or undefined for anything else. Its last character is a check digit (ISO 7064, MOD 11-2), so that a
@@ -67,6 +70,7 @@ export function readPeople({ authors = [], affiliations }, { fail, warn, site })
           `put a name with a colon in quotes, as in - "Ada: the first programmer".`);
       }
       if (field in fields) throw fail(`${shown} has the field "${field}" twice, once as "${written}".\nRemove one of the two.`);
+      if (isEmpty(value)) continue;
       if (field !== "affiliations") {
         if (typeof value !== "string") throw fail(`${shown} has a "${written}" that is no text.\nWrite the text on the line of the field.`);
         if (!value.trim()) continue;
@@ -126,7 +130,7 @@ export function readPeople({ authors = [], affiliations }, { fail, warn, site })
   const people = [authors].flat().map(value => (typeof value === "string" ? value.trim() : value)).filter(value => value !== "");
   const listed = affiliationsIn(affiliations);
   for (const value of listed) if (!isName(value) && !isGroup(value)) throw refuseValue("affiliation", value);
-  const places = describedIn("affiliation", [...listed, ...people.filter(isGroup).flatMap(person => affiliationsIn(person.affiliations ?? person.affiliation))]);
+  const places = describedIn("affiliation", [...listed, ...people.filter(isGroup).flatMap(person => affiliationsIn(isEmpty(person.affiliations) ? person.affiliation : person.affiliations))]);
   // An affiliation of the list without an id goes by its name, or its fields would get lost.
   for (const value of listed.filter(isGroup)) {
     const fields = fieldsOf("affiliation", value);

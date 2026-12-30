@@ -83,7 +83,9 @@
   `<head>` of `templates/document.html`.
 - **Markdown for AI agents**: the build writes `index.md` beside the
   `index.html` of each page, post and doc: its Markdown, with its title,
-  URL, language, dates and authors as front matter. That of a home page
+  URL, language, dates and authors as front matter. Below the title stands
+  the full URL, after the authors and the dates if the text names them. The
+  button "Copy Markdown" copies this line too. The file of a home page
   holds its hero too, with `heroAfter.md`. `/llms.txt` lists them
   all; a `static/llms.txt` of your own takes its place. To link each page
   to its Markdown, add `{{exportLinks}}` to `templates/document.html`
@@ -107,7 +109,8 @@
   `author`, `license` and `image` in the JSON-LD. `site.authors`,
   `site.affiliations` and `site.license` in `blyss.config.js` describe
   authors once and set the licence of the website. The templates show
-  nothing new. Blyss ignored these fields before: the build now stops at an
+  nothing new. A field without a value counts as a missing one.
+  Blyss ignored these fields before: the build now stops at an
   unknown licence and at an image that is missing, so correct or remove
   them.
 - **Dates of pages in the JSON-LD**: the `date` and `dateModified` of a page

@@ -20,7 +20,7 @@ import { citeWith, readWith } from "./markdown.js";
 import { deletedOutputOf, isSystemFile, resolvePaths } from "./paths.js";
 import { kindOf, renderRecord, withRecentPosts } from "./render.js";
 import { assertSite, basePathOf, booksOf, isBookName, layoutOf, orderBooks, refuse } from "./settings.js";
-import { licenceRequirement, licenceUrl, peopleOf, readPeople } from "./people.js";
+import { isEmpty, licenceRequirement, licenceUrl, peopleOf, readPeople } from "./people.js";
 import { arrangeRegions } from "./regions.js";
 import { renderSitemap } from "./sitemap.js";
 import { arrangeBooks } from "./book.js";
@@ -78,14 +78,14 @@ function unknownFieldsOf(file, metadata) {
 // fields (see people.js). A name may hold a comma, as in "Doe, Jane", so a text is a single name. Without authors, the
 // publisher of the website wrote a post or a doc (see json-ld.js).
 function parseAuthors(file, frontMatter, site, warn) {
-  const { author, authors } = frontMatter.metadata;
+  const [author, authors] = ["author", "authors"].map(field => listOrValue(frontMatter, field)).map(value => (isEmpty(value) ? undefined : value));
   if (author !== undefined && authors !== undefined) {
     throw new BlyssError(`Cannot build ${file}: it names its authors twice, in authors and in author.\nName them all in authors, and remove author.`);
   }
-  const value = listOrValue(frontMatter, authors === undefined ? "author" : "authors");
+  const value = authors ?? author;
   const fail = problem => new BlyssError(`Cannot build ${file}: ${problem}`);
   const people = readPeople({ authors: value, affiliations: listOrValue(frontMatter, "affiliations") }, { fail, warn, site }).authors;
-  if (value !== undefined && value !== "" && !people.length) {
+  if (value !== undefined && !people.length) {
     throw fail('its authors name nobody.\nWrite a name, as in "authors: Ada Lovelace", or remove the field.');
   }
   return people;
@@ -93,7 +93,7 @@ function parseAuthors(file, frontMatter, site, warn) {
 
 // The URL of the licence of a text, or that of the website.
 function parseLicence(file, { license }, site) {
-  if (license === undefined || license === "") return site.license;
+  if (isEmpty(license)) return site.license;
   const url = licenceUrl(license);
   if (url) return url;
   throw new BlyssError(`Cannot build ${file}: its license ${JSON.stringify(license)} must be ${licenceRequirement}.`);
@@ -104,7 +104,7 @@ function parseLicence(file, { license }, site) {
 function sharedOf({ site }, warn) {
   const fail = problem => new BlyssError(`Cannot use site.authors and site.affiliations: ${problem}`);
   const { license } = site;
-  if (license !== undefined && !licenceUrl(license)) throw refuse("site.license", license, licenceRequirement);
+  if (!isEmpty(license) && !licenceUrl(license)) throw refuse("site.license", license, licenceRequirement);
   return { people: peopleOf(site, { fail, warn }), license: licenceUrl(license) };
 }
 
@@ -406,7 +406,7 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   // The image that stands for a text, by its URL on the website or elsewhere.
   await eachChecked(content, record => relative(projectDir, record.sourceFile), async record => {
     const { thumbnail } = record.metadata;
-    if (thumbnail === undefined || ["", "null", "~"].includes(thumbnail)) return;
+    if (isEmpty(thumbnail)) return;
     const { url, requirement } = await files.find(thumbnail, dirname(record.sourceFile));
     if (!url) throw new BlyssError(`Cannot build ${relative(projectDir, record.sourceFile)}: its thumbnail ${JSON.stringify(thumbnail)} must be ${requirement}.`);
     record.image = url;

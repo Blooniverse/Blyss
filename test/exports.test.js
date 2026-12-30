@@ -48,12 +48,37 @@ describe("the files for programs that read no HTML", () => {
   test("writes the Markdown of a page with only the known fields and without comments, and links it", async () => {
     const markdown = await output("en/posts/export-test/index.md");
     assert.equal(markdown, '---\ntitle: "A \\"quoted\\" *title*"\ndescription: "What [it] says"\nurl: "https://example.com/docs/en/posts/export-test/"\n' +
-      'language: "en"\ndate: "2031-01-02"\ndateModified: "2031-01-03"\nauthors:\n  - "Ada"\n  - "Grace"\ntags:\n  - "Blyss"\n  - "C++"\n---\n\n# A "quoted" \\*title\\*\n\nText\n\n`<!-- code -->`\n');
+      'language: "en"\ndate: "2031-01-02"\ndateModified: "2031-01-03"\nauthors:\n  - "Ada"\n  - "Grace"\ntags:\n  - "Blyss"\n  - "C++"\n---\n\n# A "quoted" \\*title\\*\n\n' +
+      'Ada and Grace · 2031-01-02 (updated 2031-01-03) · <https://example.com/docs/en/posts/export-test/>\n\nText\n\n`<!-- code -->`\n');
     assert.equal(parseFrontMatter(markdown).metadata.title, 'A "quoted" *title*');
     const link = '<link rel="alternate" type="text/markdown" href="/docs/en/posts/export-test/index.md">';
     assert.ok((await output("en/posts/export-test/index.html")).includes(link));
     for (const path of ["en/posts/index.html", "en/404.html"]) assert.doesNotMatch(await output(path), /type="text\/markdown"/, path);
     for (const path of ["en/posts", "en/tags"]) assert.ok(!(await readdir(join(site, "public", path))).includes("index.md"), path);
+  });
+
+  test("tells the authors and the dates of a post as its page does, those of a page and a doc, and only the URL without them", async () => {
+    const posts = {
+      "en/posts/byline-list": ["authors: 3. Klasse", "3\\. Klasse · "],
+      "en/posts/byline-change": ['authors: "*Ada*"\ndateModified: 2031-01-03', "\\*Ada\\* · Updated 2031-01-03 · "],
+      "de/posts/byline-german": ["authors: [Ada, Grace]\ndate: 2031-01-02\ndateModified: 2031-01-03", "Ada und Grace · 2031-01-02 (aktualisiert am 2031-01-03) · "],
+      "en/posts/byline-none": ["date: 2031-01-02\ndateModified: 2031-01-02", "2031-01-02 · "],
+      "en/pages/byline-page": ["author: Ada\ndate: 2031-01-02", "Ada · 2031-01-02 · "],
+      "en/books/exports/byline-doc": ["authors:\n  - name: Ada\n    github: ada\n  - Grace", "Ada and Grace · "],
+      "en/pages/byline-empty": ["authors:\ndate:", ""]
+    };
+    const fileOf = path => join(site, "_content", `${path}.md`);
+    try {
+      for (const [path, [fields]] of Object.entries(posts)) await writeFile(fileOf(path), `---\ntitle: Byline\n${fields}\n---\nText.\n`);
+      build();
+      for (const [path, [, byline]] of Object.entries(posts)) {
+        assert.ok((await output(`${path}/index.md`)).endsWith(`\n---\n\n# Byline\n\n${byline}<https://example.com/docs/${path}/>\n\nText.\n`), path);
+      }
+      assert.ok((await output("en/books/exports/a/index.md")).endsWith("# Second\n\n<https://example.com/docs/en/books/exports/a/>\n\nText.\n"));
+    } finally {
+      await Promise.all(Object.keys(posts).map(path => rm(fileOf(path), { force: true })));
+    }
+    build();
   });
 
   test("adds the hero of a home page with the fragments that its template shows, in every language", async () => {
@@ -71,21 +96,21 @@ describe("the files for programs that read no HTML", () => {
       build();
       const hero = key => `### Why ${key}\n\n<!---->\n\n- a\n\n<!---->\n\n- b`;
       for (const key of ["en", "de"]) {
-        assert.equal(await below(`${key}/index.md`), `# Home ${key}\n\nText ${key}.\n\n${hero(key)}\n\n### Start \\*now\\* ${key}\n\nAfter ${key}.\n`);
+        assert.equal(await below(`${key}/index.md`), `# Home ${key}\n\n<https://example.com/docs/${key}/>\n\nText ${key}.\n\n${hero(key)}\n\n### Start \\*now\\* ${key}\n\nAfter ${key}.\n`);
       }
       assert.doesNotMatch(await output("en/posts/export-test/index.md"), /Why en|After en/);
       // The template decides what the hero shows, and in which order.
       await writeFile(template, "<div>{{heroAfterContent}}</div>\n<aside>{{content}}</aside>\n");
       build();
-      assert.equal(await below("en/index.md"), `# Home en\n\nText en.\n\nAfter en.\n\n${hero("en")}\n`);
+      assert.equal(await below("en/index.md"), `# Home en\n\n<https://example.com/docs/en/>\n\nText en.\n\nAfter en.\n\n${hero("en")}\n`);
       // A language whose hero shows nothing has none, nor has a website that shows none.
       await writeFile(join(site, "_content/de/hero.md"), "<!--\nnothing\n-->\n");
       await writeFile(documentFile, originals[1].replace("{{hero}}", ""));
       build();
-      for (const key of ["en", "de"]) assert.equal(await below(`${key}/index.md`), `# Home ${key}\n\nText ${key}.\n`);
+      for (const key of ["en", "de"]) assert.equal(await below(`${key}/index.md`), `# Home ${key}\n\n<https://example.com/docs/${key}/>\n\nText ${key}.\n`);
       await writeFile(documentFile, originals[1]);
       build();
-      assert.equal(await below("de/index.md"), "# Home de\n\nText de.\n");
+      assert.equal(await below("de/index.md"), "# Home de\n\n<https://example.com/docs/de/>\n\nText de.\n");
     } finally {
       await Promise.all(files.map((file, index) => writeFile(file, originals[index])));
     }

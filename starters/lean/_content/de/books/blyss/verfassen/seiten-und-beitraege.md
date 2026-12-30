@@ -86,7 +86,7 @@ thumbnail: /assets/img/engine.jpg
 ---
 ```
 
-Der Build schreibt sie in das JSON-LD der Seite, für Suchmaschinen und andere Programme. Die Vorlagen des Starters zeigen nur die Namen der Verfassenden, und nur bei Beiträgen.
+Der Build schreibt sie in das JSON-LD der Seite, für Suchmaschinen und andere Programme. Die Vorlagen des Starters zeigen nur die Namen der Verfassenden, und nur bei Beiträgen. Alle diese Felder sind optional: Ein Feld ohne Wert zählt als fehlend.
 
 ### Verfassende
 
