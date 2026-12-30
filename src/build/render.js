@@ -1,5 +1,6 @@
 import { BlyssError } from "../errors.js";
 import { isDirective, recentPosts } from "./directives.js";
+import { renderExportLinks } from "./exports.js";
 import { renderFeedLinks } from "./feeds.js";
 import { escapeHtml } from "./html.js";
 import { createJsonLd, renderJsonLd } from "./json-ld.js";
@@ -211,7 +212,7 @@ async function renderBody(record, file, components, show, takenIds, isBook) {
 // kind, e.g. with <body data-kind="{{kind}}">.
 export const kinds = ["home", "page", "post", "book", "list", "not-found"];
 
-function kindOf(record) {
+export function kindOf(record) {
   if (record.notFound) return "not-found";
   return record.type === "page" && record.url === `/${record.languageKey}/` ? "home" : record.type;
 }
@@ -247,10 +248,11 @@ function renderAuthors(record) {
 // BreadcrumbList leads through (see json-ld.js); mainNavigation holds the links of the top bar, and bookStarts the
 // start pages of the books of the record's language (see navigation.js); basePath is the path below which the
 // website is hosted, {{basePath}} in every template; feeds are the RSS feeds of the website, which {{feedLinks}} links
-// to (see feeds.js).
+// to (see feeds.js); exported tells which files {{exportLinks}} links to, the Markdown of the page and the graph of its
+// language (see exports.js), which takes the JSON-LD of the page from onJsonLd.
 export async function renderRecord({ record, file, templates, templateFile = name => `${name}.html`, translationIndex, site, records = [],
   layout, fragments = {}, components, placeholders = {}, regions = { of: () => ({}) }, book = {},
-  trail = [], mainNavigation = [], bookStarts = [], basePath = "", feeds = [] }) {
+  trail = [], mainNavigation = [], bookStarts = [], basePath = "", feeds = [], exported = {}, onJsonLd = () => {} }) {
   const metadata = record.metadata;
   const title = metadata.title || site.name;
   const description = metadata.description || record.languageConfig.description;
@@ -269,19 +271,14 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   const takenIds = new Set(idsOf(templates.document + innerTemplate + regionTemplates));
   const show = withRecentPosts(placeholders, record, records);
   const body = await renderBody(record, file, components, show, takenIds, isBook);
-  const copyTitle = isBook && metadata.title
-    ? `# ${String(metadata.title).replaceAll("&", "&amp;").replace(/[\\`*_[\]<>#~@]/g, "\\$&")
-      .replace(/\b(https?|ftp):(?=\/\/)/gi, "$1\\:").replace(/\bwww\.(?=\S)/gi, "www\\.")}\n${record.markdown.startsWith("\n") ? "" : "\n"}`
-    : "";
+  const jsonLd = createJsonLd({ site, record, contributions: body.contributions, trail });
+  onJsonLd(jsonLd);
   const content = applyTemplate(innerTemplate, {
     ...placeholders,
     ...book,
-    ...(inner === "book" ? Object.fromEntries(
-      ["copyMarkdown", "markdownCopied", "markdownCopyFailed", "markdownCopyUnavailable"]
-        .map(key => [`${key}Label`, escapeHtml(record.languageConfig.labels[key])])
-    ) : {}),
+    ...Object.fromEntries(["copyMarkdown", "markdownCopied", "markdownCopyFailed", "markdownCopyUnavailable"]
+      .map(key => [`${key}Label`, escapeHtml(record.languageConfig.labels[key])])),
     bookToc: isBook ? renderToc(body.headings, record.languageConfig.labels.onThisPage) : "",
-    bookMarkdownBase64: isBook ? Buffer.from(copyTitle + record.markdown, "utf8").toString("base64") : "",
     title: escapeHtml(title), description: escapeHtml(description), subtitle: escapeHtml(subtitle), dateBlock, author: renderAuthors(record),
     tags: renderTags(record),
     basePath: escapeHtml(basePath),
@@ -303,7 +300,8 @@ export async function renderRecord({ record, file, templates, templateFile = nam
     canonicalUrl: escapeHtml(record.canonicalUrl),
     alternateLinks: renderAlternateLinks(record, translationIndex, site.defaultLanguage),
     feedLinks: renderFeedLinks(record, feeds),
-    jsonLd: renderJsonLd(createJsonLd({ site, record, contributions: body.contributions, trail })),
+    exportLinks: renderExportLinks(record, exported),
+    jsonLd: renderJsonLd(jsonLd),
     languageKey: escapeHtml(record.languageKey),
     kind,
     mainNavigation: renderMainNavigation(record, mainNavigation, translationIndex, bookStarts),

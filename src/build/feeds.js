@@ -1,5 +1,4 @@
 import { dirname, join } from "node:path";
-import { BlyssError } from "../errors.js";
 import { escapeHtml } from "./html.js";
 import { refuse } from "./settings.js";
 import { escapeXml } from "./sitemap.js";
@@ -24,7 +23,7 @@ const compare = (left, right) => (left < right ? -1 : left > right ? 1 : 0);
 
 // Dated items come first, the newest first, and undated ones last; items of the same date are ordered by URL for
 // reproducible output.
-const newestFirst = records => [...records].sort((left, right) => compare(timeOf(right), timeOf(left)) || compare(left.url, right.url));
+export const newestFirst = records => [...records].sort((left, right) => compare(timeOf(right), timeOf(left)) || compare(left.url, right.url));
 
 // RSS dates are those of RFC 822, such as "Tue, 10 Nov 2026 00:00:00 GMT"; a date without a time is midnight UTC.
 const rssDate = date => new Date(date).toUTCString();
@@ -89,18 +88,6 @@ export function createFeeds(config, records, locate, bookStarts) {
     }
   }
   return feeds;
-}
-
-// A page whose URL lies below that of a feed, as a doc with the slug "feed.xml" would, needs the directory that is
-// the feed's file.
-export function assertFeedUrls(feeds, records, nameOf) {
-  for (const feed of feeds) {
-    const record = records.find(item => item.url.startsWith(`${feed.url}/`));
-    if (record) {
-      throw new BlyssError(`Cannot build ${nameOf(record)}: its URL ${record.url} lies below the feed ${feed.url}.\n` +
-        'Give it another slug, or set feeds.enabled to false in blyss.config.js.');
-    }
-  }
 }
 
 // The <link rel="alternate"> elements that lead feed readers from a page to the feed of the posts of its language and,

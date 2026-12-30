@@ -21,6 +21,25 @@ For search engines, Blyss generates:
 
 For feed readers, Blyss writes RSS 2.0 feeds for each language. The posts of a language are in `/<language>/feed.xml`. Each book has a feed with its docs: `feed.xml` at the URL of its start page, such as `/<language>/books/blyss/feed.xml`. Pages are in no feed. Each item has the title, the URL and the `description` of its page. The tags of a post are its categories. The date of an item is the `date` of its page, or the `dateModified` without one. The newest items come first and undated ones last; a later edit of a page does not move it up. Services that share the new items of a feed (such as Bridgy Fed) therefore do not share it again. `{{feedLinks}}` in `templates/document.html` links each page to the feed of the posts first. In a doc, the link to the feed of its book follows. `feeds` in `blyss.config.js` sets the number of items of each feed (`maxItems`, 20 by default) or turns the feeds off with `enabled: false`. A file in `static/` at the path of a feed stops the build.
 
+### For AI agents and other programs
+
+For programs that read no HTML, Blyss writes the Markdown and the JSON-LD of the website beside its pages:
+
+- `index.md` beside the `index.html` of each page, post and doc, such as `/en/pages/about/index.md`. Its front matter holds the title, the description, the full URL, the language, the dates, the authors and the tags. The title follows as a heading, then the text as written. Only HTML comments on lines of their own below an empty line are missing. A comment before a list or indented text stays, as it can separate two lists. The comments are no secret: the HTML of the page has them. The starter's [Copy Markdown button](/en/books/demo/writing/copy-markdown/) copies this file without its front matter.
+- On a home page, the hero follows the text: `hero.md` and each fragment that `templates/hero.html` shows, such as `heroAfter.md`. They keep the order of the template.
+- `/llms.txt`, a list of all these files with their titles and descriptions. As [llmstxt.org](https://llmstxt.org/) proposes, it has sections: in each language one for the pages, one for the posts and one for each book. A file `static/llms.txt` of your own takes its place.
+- `graph.jsonld` in the directory of each language, such as `/en/graph.jsonld`. It unites the JSON-LD of all pages of the language in one RDF graph, with each node once. A program thus reads it with a single request, for instance into a triple store.
+
+The lists of posts and tags as well as the 404 pages have no Markdown; the graph describes the lists as well. `{{exportLinks}}` in `templates/document.html` links each page to its Markdown and to the graph of its language.
+
+In the Markdown, three things differ from what visitors see:
+
+- A component and any other directive stand there as written. A block such as `{componentSlider}` without a text of its own says nothing of what the slider shows.
+- Links stay as written. On a website [below a path](#below-a-path), a link such as `/en/posts/` lacks the path in the Markdown. The URLs in `/llms.txt` and in the front matter are complete.
+- The overlay is missing, since it belongs to the website rather than to a single page.
+
+To write no Markdown and no `/llms.txt`, set `exports.markdown` to `false` in `blyss.config.js`. The Copy Markdown button then hides, as it has nothing to copy. To write no graphs, set `exports.graph` to `false`.
+
 ## Hosting
 
 Deploy `public/`, not the source directories. Blyss does not generate `public/index.html`, so configure the host as `blyss serve` already does:
@@ -32,7 +51,7 @@ Component files are published below `/components/`.
 
 ### Files of the hosts
 
-`hosting` in `blyss.config.js` lists the hosts that the build writes a configuration file for. Each file redirects `/` and answers missing routes as above. It follows `site.defaultLanguage` and the path of `site.baseUrl` by itself:
+`hosting` in `blyss.config.js` lists the hosts that the build writes a configuration file for. Each file redirects `/` and answers missing routes as above. It follows `site.defaultLanguage` and the path of `site.baseUrl` by itself. Those of Azure Static Web Apps and Apache also have the host send Markdown files as `text/markdown`, the graphs as `application/ld+json` and text files as UTF-8:
 
 | Value | File in `public/` | Host |
 |---|---|---|

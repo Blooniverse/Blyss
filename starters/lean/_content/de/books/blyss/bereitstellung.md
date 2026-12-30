@@ -21,6 +21,25 @@ Für Suchmaschinen enthält die Website:
 
 Für Feedreader schreibt Blyss RSS-2.0-Feeds für jede Sprache. Die Beiträge einer Sprache stehen in `/<sprache>/feed.xml`. Jedes Buch hat einen Feed mit seinen Dokumenten: `feed.xml` unter der URL seiner Startseite, etwa `/<sprache>/books/blyss/feed.xml`. Seiten stehen in keinem Feed. Jeder Eintrag hat den Titel, die URL und die `description` seiner Seite. Die Schlagwörter eines Beitrags sind seine Kategorien. Das Datum eines Eintrags ist das `date` seiner Seite, ohne dieses ihr `dateModified`. Die neuesten Einträge stehen vorne, undatierte am Ende; eine spätere Änderung rückt eine Seite nicht nach vorne. Dienste, die neue Feed-Einträge teilen (etwa Bridgy Fed), teilen sie deshalb nicht erneut. `{{feedLinks}}` in `templates/document.html` verlinkt jede Seite zuerst mit dem Feed der Beiträge. In einem Dokument folgt der Link zum Feed seines Buchs. `feeds` in `blyss.config.js` legt die Zahl der Einträge jedes Feeds fest (`maxItems`, standardmäßig 20) oder schaltet die Feeds mit `enabled: false` ab. Eine Datei in `static/` am Pfad eines Feeds bricht den Build ab.
 
+### Für KI-Agenten und andere Programme
+
+Für Programme, die kein HTML lesen, schreibt Blyss das Markdown und das JSON-LD der Website neben ihre Seiten:
+
+- `index.md` neben der `index.html` jeder Seite, jedes Beitrags und jedes Dokuments, etwa `/de/pages/about/index.md`. Das Front Matter enthält den Titel, die Beschreibung, die vollständige URL, die Sprache, die Daten, die Namen der Verfassenden und die Schlagwörter. Darauf folgen der Titel als Überschrift und der Text, wie er geschrieben ist. Es fehlen nur HTML-Kommentare, die unter einer Leerzeile auf eigenen Zeilen stehen. Ein Kommentar vor einer Liste oder eingerücktem Text bleibt, da er zwei Listen trennen kann. Geheim sind die Kommentare nicht: Das HTML der Seite enthält sie. Der Button [Markdown kopieren](/de/books/demo/schreiben/markdown-kopieren/) des Starters kopiert diese Datei ohne ihr Front Matter.
+- Bei einer Startseite folgt auf den Text der Hero: `hero.md` und jedes Fragment, das `templates/hero.html` zeigt, etwa `heroAfter.md`. Sie behalten die Reihenfolge der Vorlage.
+- `/llms.txt`, eine Liste all dieser Dateien mit ihren Titeln und Beschreibungen. Sie hat je Sprache einen Abschnitt für die Seiten, die Beiträge und jedes Buch, wie [llmstxt.org](https://llmstxt.org/) es vorschlägt. Eine eigene Datei `static/llms.txt` tritt an ihre Stelle.
+- `graph.jsonld` im Verzeichnis jeder Sprache, etwa `/de/graph.jsonld`. Die Datei vereint das JSON-LD aller Seiten der Sprache in einem RDF-Graphen, in dem jeder Knoten einmal steht. Ein Programm liest ihn so mit einer einzigen Anfrage, zum Beispiel in einen Triplestore.
+
+Die Listen der Beiträge und Schlagwörter sowie die 404-Seiten haben kein Markdown; der Graph beschreibt auch die Listen. `{{exportLinks}}` in `templates/document.html` verknüpft jede Seite mit ihrem Markdown und mit dem Graphen ihrer Sprache.
+
+Im Markdown weicht dreierlei von dem ab, was Besuchende sehen:
+
+- Eine Komponente und jede andere Direktive stehen dort so, wie sie geschrieben sind. Ein Block wie `{componentSlider}` ohne eigenen Text sagt nichts darüber, was der Slider zeigt.
+- Links bleiben, wie sie geschrieben sind. Bei einer Website [unterhalb eines Pfads](#unterhalb-eines-pfads) fehlt einem Link wie `/de/posts/` im Markdown der Pfad. Die URLs in `/llms.txt` und im Front Matter sind vollständig.
+- Das Overlay fehlt, da es zur Website gehört und nicht zu einer einzelnen Seite.
+
+Sollen das Markdown und `/llms.txt` fehlen, setzen Sie `exports.markdown` in `blyss.config.js` auf `false`. Der Button Markdown kopieren ist dann ausgeblendet, da es nichts zu kopieren gibt. Sollen die Graphen fehlen, setzen Sie `exports.graph` auf `false`.
+
 Kontrollieren Sie URLs und strukturierte Daten nach dem Build.
 
 ## Statisches Hosting
@@ -34,7 +53,7 @@ Komponenten liegen unter `/components/`.
 
 ### Dateien der Hosts
 
-`hosting` in `blyss.config.js` nennt die Hosts, für die der Build eine Konfigurationsdatei schreibt. Jede Datei leitet `/` weiter und beantwortet unbekannte URLs wie oben beschrieben; sie folgt dabei von selbst `site.defaultLanguage` und dem Pfad von `site.baseUrl`:
+`hosting` in `blyss.config.js` nennt die Hosts, für die der Build eine Konfigurationsdatei schreibt. Jede Datei leitet `/` weiter und beantwortet unbekannte URLs wie oben beschrieben; sie folgt dabei von selbst `site.defaultLanguage` und dem Pfad von `site.baseUrl`. Die Dateien von Azure Static Web Apps und Apache lassen den Host außerdem Markdown-Dateien als `text/markdown`, die Graphen als `application/ld+json` und Textdateien als UTF-8 senden:
 
 | Wert | Datei in `public/` | Host |
 |---|---|---|

@@ -12,7 +12,7 @@ A page is more than its text: there are also buttons, the headings of lists and 
 The callout below has a title that nobody wrote into this doc. Blyss takes it from the labels of the language: "Note" in English and "Anmerkung" in German.
 
 ```{note}
-Look around this doc. Below its title is the button "Copy Markdown", and its table of contents is named "On this page". At its end, the link to the doc before it says "Previous". All of these come from the labels. Switch to Deutsch, and they read "Markdown kopieren", "Auf dieser Seite" and "Zurück".
+Look around this doc. Beside its title is the button "Copy Markdown", and its table of contents is named "On this page". At its end, the link to the doc before it says "Previous". All of these come from the labels. Switch to Deutsch, and they read "Markdown kopieren", "Auf dieser Seite" and "Zurück".
 ```
 
 ## The code
@@ -21,7 +21,7 @@ The callout in this doc's Markdown, shortened:
 
 ````markdown
 ```{note}
-Look around this doc. Below its title is the button "Copy Markdown", …
+Look around this doc. Beside its title is the button "Copy Markdown", …
 ```
 ````
 

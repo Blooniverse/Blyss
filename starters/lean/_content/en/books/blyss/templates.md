@@ -30,7 +30,7 @@ Content templates can use these placeholders:
 - `{{basePath}}`: the path of a website [below a path](/en/books/blyss/deployment/#below-a-path), and empty otherwise.
 - The placeholders of the [components](/en/books/blyss/components/).
 - In `book.html` also `{{bookNavigation}}`, `{{bookToc}}` and `{{bookPager}}`: the book's navigation, the doc's table of contents and the links to the previous and next doc. They are empty outside docs. See [Navigation](/en/books/blyss/authoring/books/navigation/).
-- `{{bookMarkdownBase64}}`: the authored body of a doc without its front matter. The doc's `title`, if present, precedes the body as a Markdown heading. Both are encoded together as UTF-8 Base64. Outside docs, the placeholder is empty. The starter uses it for the Copy Markdown button. The button's labels are available in `book.html` as `{{copyMarkdownLabel}}`, `{{markdownCopiedLabel}}`, `{{markdownCopyFailedLabel}}` and `{{markdownCopyUnavailableLabel}}`.
+- `{{copyMarkdownLabel}}`, `{{markdownCopiedLabel}}`, `{{markdownCopyFailedLabel}}` and `{{markdownCopyUnavailableLabel}}`: the labels of the Copy Markdown button.
 
 `document.html` can use these placeholders:
 
@@ -41,6 +41,7 @@ Content templates can use these placeholders:
 - `{{locale}}` and `{{languageKey}}`: the locale and the key of the page's language.
 - `{{canonicalUrl}}`, `{{alternateLinks}}` and `{{jsonLd}}`: the canonical URL of the page, the links to its translations and its JSON-LD.
 - `{{feedLinks}}`: the links to the [RSS feeds](/en/books/blyss/deployment/). The first leads to the feed of the posts in the page's language. In a doc, that of its book follows. The placeholder is empty if `feeds.enabled` is `false`.
+- `{{exportLinks}}`: the links to the [Markdown of the page and the graph of its language](/en/books/blyss/deployment/#for-ai-agents-and-other-programs), for programs. The Copy Markdown button of the starter reads its text there and hides without the link to the Markdown. Lists only link to the graph, and the 404 pages to neither. `exports` in `blyss.config.js` turns off each of the two.
 - `{{languageSwitcher}}`: the language switcher, unless `site.languageSwitcher` hides it.
 - `{{mainNavigation}}`: the links of the top bar, which `mainNavigation` in `blyss.config.js` lists; see [Main navigation](/en/books/blyss/configuration/#main-navigation).
 - `{{kind}}`: `home`, `page`, `post`, `book`, `list` or `not-found`.

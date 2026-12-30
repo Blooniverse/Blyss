@@ -196,10 +196,20 @@ article > header p:has(> time) { color: var(--color202grey); }
 /* The date and the authors of a post share a line: 2026-12-19 | Ada Lovelace. */
 article > header p:has(> time):has(+ .author), article > header p:has(> time) + .author { display: inline-block; }
 article > header p:has(> time) + .author::before { content: "| "; content: "| " / ""; color: var(--color202grey); }
-.copy-markdown { margin-top: .75rem; font-size: .8rem; }
+/* The button "Copy Markdown" floats at the top right of the page, so that a long title wraps around it. */
+/* The heading beside the button is a box over the whole width, which would otherwise take the clicks. */
+.copy-markdown { position: relative; z-index: 1; float: right; margin-left: 1rem; font-size: .8rem; letter-spacing: normal; text-align: right; }
 .copy-markdown button { padding: .3em .65em; border: 1px solid var(--color202); border-radius: 4px; color: var(--color202); background: white; font: inherit; cursor: pointer; }
-.copy-markdown button:disabled { opacity: .65; cursor: not-allowed; }
-.copy-markdown [role="status"] { margin-left: .5em; }
+.copy-markdown [role="status"]:not(:empty) { position: absolute; z-index: 1; top: 100%; right: 0; padding: .1em .3em; border-radius: 4px; background: white; width: max-content; max-width: 14rem; }
+/* A centered title stays in the middle of the page, with the same room on both sides. */
+@media (min-width: 48rem) {
+  [data-align="center"] header:has(> .copy-markdown:not([hidden])) {
+    position: relative;
+    & > .copy-markdown { position: absolute; top: 0; right: 0; }
+    & > h1 { max-width: calc(100% - 18rem); margin-inline: auto; }
+  }
+}
+@media print { .copy-markdown { display: none; } }
 
 /* Formulas are MathML, laid out by Temml's stylesheet, static/assets/temml/Temml-Local.css. A formula on lines of
    its own scrolls sideways where it is wider than the text, and its number stands at the end of its line, where

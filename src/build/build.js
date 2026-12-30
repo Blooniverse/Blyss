@@ -7,7 +7,8 @@ import { takeIgnoredOptions } from "./directives.js";
 import { loadComponents } from "./components.js";
 import { entriesOf, sourcesOf } from "./bibtex.js";
 import { indexSources } from "./citations.js";
-import { assertFeedUrls, createFeeds } from "./feeds.js";
+import { createMarkdownFiles, exportsSettingsOf, heroMarkdown, locateGraphs, renderGraph } from "./exports.js";
+import { createFeeds } from "./feeds.js";
 import { hostingFiles, hostingOf } from "./hosting.js";
 import { withBasePath, withExternalLinks } from "./html.js";
 import { createListRecords, parseTags, postsKey, tagKey, tagsKey, trailOf } from "./lists.js";
@@ -17,7 +18,7 @@ import { listOrValue, readFrontMatter } from "./front-matter.js";
 import { languagesOf } from "./languages.js";
 import { citeWith, readWith } from "./markdown.js";
 import { deletedOutputOf, isSystemFile, resolvePaths } from "./paths.js";
-import { renderRecord, withRecentPosts } from "./render.js";
+import { kindOf, renderRecord, withRecentPosts } from "./render.js";
 import { assertSite, basePathOf, booksOf, isBookName, layoutOf, orderBooks, refuse } from "./settings.js";
 import { arrangeRegions } from "./regions.js";
 import { renderSitemap } from "./sitemap.js";
@@ -305,6 +306,20 @@ async function readerOf(config) {
   }
 }
 
+// A page whose URL lies below that of a file which the build writes, as a doc with the slug "feed.xml" would, needs the
+// directory that is this file.
+function assertFileUrls(files, records, nameOf) {
+  const byUrl = new Map(files.map(file => [file.url, file]));
+  for (const record of records) {
+    for (let end = record.url.indexOf("/", 1); end !== -1; end = record.url.indexOf("/", end + 1)) {
+      const file = byUrl.get(record.url.slice(0, end));
+      if (!file) continue;
+      throw new BlyssError(`Cannot build ${nameOf(record)}: its URL ${record.url} lies below ${file.name}.\n` +
+        `Give it another slug, or set ${file.setting} to false in blyss.config.js.`);
+    }
+  }
+}
+
 // Reads, checks and renders the website without writing anything: what blyss build writes and blyss check checks.
 // With drafts, it includes the pages, posts and docs that draft: true leaves out of every other build. The errors
 // of the files are gathered (see eachChecked), those of the files of the content first: a page of a faulty website
@@ -376,15 +391,44 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   const records = [...content, ...createListRecords(config, content, locate)];
   assertUniqueUrls(projectDir, records);
   assertUniqueTranslations(projectDir, records);
-  const feeds = createFeeds(config, records, locate, books.starts);
-  assertFeedUrls(feeds, records, record => (record.sourceFile ? relative(projectDir, record.sourceFile) : record.url));
-  // As with the files of the hosts, a feed in static/ would replace the one that the build writes, or be replaced by it.
-  for (const feed of feeds) {
-    const file = relative(publicDirectory, feed.outputFile);
-    if (await lstat(join(staticDirectory, file)).then(() => true, error => error.code === 'ENOENT' ? false : Promise.reject(error))) {
-      throw new BlyssError(`Cannot build with ${join(relative(projectDir, staticDirectory), file)}: the build writes the feed ${feed.url}.\n` +
-        'Delete the file, or set feeds.enabled to false in blyss.config.js.');
+  // What stands in static/ in the place of a file that the build writes: that file, or anything but a directory in the
+  // place of one above it. A link is none, as static/ is copied with its links, and the build would write where it leads.
+  const inStatic = async file => {
+    const names = file.split(sep);
+    for (let count = 1; count <= names.length; count++) {
+      const path = join(...names.slice(0, count));
+      const found = await lstat(join(staticDirectory, path)).catch(error => {
+        if (["ENOENT", "ENOTDIR"].includes(error.code)) return undefined;
+        throw error;
+      });
+      if (!found) return undefined;
+      if (count === names.length || !found.isDirectory()) return { path, isFile: found.isFile() };
     }
+  };
+  const graphs = locateGraphs(config, records, locate);
+  const exported = { ...exportsSettingsOf(config), graphs };
+  const feeds = createFeeds(config, records, locate, books.starts);
+  // The hero belongs to a page only if document.html shows it.
+  const heroOf = record => (document.includes("{{hero}}")
+    ? heroMarkdown(regions.of(kindOf(record), record.languageKey).hero, fragments.markdownOf(record.languageKey), components.names) : "");
+  const markdownFiles = createMarkdownFiles(config, content, {
+    locate, booksOf: books.sequences, heroOf, names: components.names, graphs, ownLlms: Boolean(await inStatic("llms.txt"))
+  });
+  const generated = [
+    ...feeds.map(feed => ({ ...feed, text: feed.xml, name: `the feed ${feed.url}`, setting: "feeds.enabled" })),
+    ...markdownFiles.map(file => ({ ...file, name: `the file ${file.url}`, setting: "exports.markdown" })),
+    ...graphs.map(graph => ({ ...graph, name: `the file ${graph.url}`, setting: "exports.graph" }))
+  ];
+  assertFileUrls(generated, records, record => (record.sourceFile ? relative(projectDir, record.sourceFile) : record.url));
+  // As with the files of the hosts, such a file in static/ would replace the one that the build writes, or be replaced
+  // by it. A page may replace a file, but no link, which would lead to another one.
+  for (const { outputFile, name, setting } of [...generated, ...records.map(({ url, outputFile }) => ({ outputFile, name: `the page ${url}` }))]) {
+    const file = relative(publicDirectory, outputFile);
+    const taken = await inStatic(file);
+    if (!taken || (!setting && taken.path === file && taken.isFile)) continue;
+    const reason = taken.path !== file ? " into a directory of that name.\nRename or delete it."
+      : setting ? `.\nDelete the file, or set ${setting} to false in blyss.config.js.` : " there.\nRename or delete it.";
+    throw new BlyssError(`Cannot build with ${join(relative(projectDir, staticDirectory), taken.path)}: the build writes ${name}${reason}`);
   }
   const templates = { document, page, post, home, book, list };
   const translationIndex = indexTranslations(records, config.site.languages);
@@ -393,6 +437,7 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   // Every page is rendered before anything is written, so that a block with settings that its component refuses, or
   // a template with a placeholder that it lacks, stops the build in time.
   const fileOf = record => record.sourceFile && relative(projectDir, record.sourceFile);
+  const jsonLdOf = new Map();
   const pages = await eachChecked(records, fileOf, async record => {
     // The components of the page, of its fragments and of its regions count their ids together.
     const placeholders = components.placeholders(record.languageKey);
@@ -400,8 +445,10 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
       record, file: fileOf(record), templates, templateFile, translationIndex, site: config.site, records: content, layout, regions, basePath,
       mainNavigation,
       feeds,
+      exported,
+      onJsonLd: jsonLd => jsonLdOf.set(record, jsonLd),
       bookStarts: books.starts(record.languageKey, config.books),
-      fragments: fragments(record.languageKey, withRecentPosts(placeholders, record, content)),
+      fragments: fragments.valuesOf(record.languageKey, withRecentPosts(placeholders, record, content)),
       components,
       placeholders,
       book: books.placeholders(record),
@@ -409,17 +456,20 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
     });
     return { record, html: withBasePath(withExternalLinks(html, config.site.baseUrl), basePath) };
   }, { sequential: true });
+  for (const file of generated.filter(file => file.setting === "exports.graph")) {
+    file.text = renderGraph(records.filter(record => record.languageKey === file.languageKey && !record.notFound).map(record => jsonLdOf.get(record)));
+  }
   const ignored = [...content.flatMap(record => unknownFieldsOf(fileOf(record), record.metadata)), ...takeIgnoredOptions(), ...files.warnings,
     ...bibliography.warnings];
   return { config, content, records, pages, leftOut, ignored, components, files, translationIndex, publicDirectory,
-    staticDirectory, hosted, feeds };
+    staticDirectory, hosted, feeds, generated };
 }
 
 // With drafts, the build includes the pages, posts and docs that draft: true leaves out of every other build. onFile
 // learns of the files that its texts name (see files.js).
 export async function build(projectDir, configPath = './blyss.config.js', { drafts = false, onFile } = {}) {
   // Content is read, validated and rendered before the previous output is deleted.
-  const { config, records, pages, leftOut, ignored, components, files, translationIndex, publicDirectory, staticDirectory, hosted, feeds } =
+  const { config, records, pages, leftOut, ignored, components, files, translationIndex, publicDirectory, staticDirectory, hosted, generated } =
     await prepare(projectDir, configPath, { drafts, onFile });
 
   // Without a static directory, there are no files to copy.
@@ -457,10 +507,10 @@ export async function build(projectDir, configPath = './blyss.config.js', { draf
   const sitemapRecords = records.filter(record => !record.notFound);
   await writeFile(join(publicDirectory, 'sitemap.xml'), renderSitemap(sitemapRecords, translationIndex, config.site.defaultLanguage), 'utf8');
   console.log('Built /sitemap.xml');
-  for (const feed of feeds) {
-    await mkdir(join(feed.outputFile, '..'), { recursive: true });
-    await writeFile(feed.outputFile, feed.xml, 'utf8');
-    console.log(`Built ${feed.url}`);
+  for (const { url, outputFile, text } of generated) {
+    await mkdir(join(outputFile, '..'), { recursive: true });
+    await writeFile(outputFile, text, 'utf8');
+    console.log(`Built ${url}`);
   }
   for (const [name, text] of Object.entries(hosted)) {
     await writeFile(join(publicDirectory, name), text, 'utf8');

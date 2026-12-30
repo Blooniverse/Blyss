@@ -48,7 +48,7 @@ Each kind of page gets the type that fits it:
 - The archive, the tags and the page of a tag are each a `CollectionPage` with the list of what they show.
 - Every other page is a `WebPage`.
 
-To see the whole graph, open the source of this page in your browser and look for `application/ld+json`.
+To see the whole graph, open the source of this page in your browser and look for `<script type="application/ld+json">`. The graphs of all English pages also stand together in one file, [`/en/graph.jsonld`](/en/graph.jsonld).
 
 ## The code
 
@@ -88,3 +88,4 @@ site: {
 ## Learn more
 
 - [Deployment and SEO: before production](/en/books/blyss/deployment/#before-production)
+- [Deployment and SEO: for AI agents and other programs](/en/books/blyss/deployment/#for-ai-agents-and-other-programs), on the Markdown of each page, `/llms.txt` and `graph.jsonld`
