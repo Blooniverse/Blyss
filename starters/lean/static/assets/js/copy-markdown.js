@@ -13,7 +13,7 @@ if (copyMarkdown && source && document.body.dataset.kind !== "home") {
     clearTimeout(timer);
     timer = setTimeout(() => { status.textContent = ""; }, 5000);
   };
-  // The front matter is for programs; the title follows it as a heading.
+  // The front matter is for programs; the title follows it as a heading, then the URL, in a post with its authors and dates.
   const load = async () => {
     const response = await fetch(source.href);
     if (!response.ok) throw new Error(`${source.href}: ${response.status}`);
