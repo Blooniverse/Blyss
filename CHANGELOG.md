@@ -207,6 +207,8 @@
   `npm install --save-exact markdown-it-dollarmath@0.5.0 myst-parser@1.8.1`,
   and nothing changes for other websites. The option may change or go in
   any version.
+- **Security policy**: `SECURITY.md` says how to report a vulnerability in
+  private, what Blyss trusts and what counts as a vulnerability.
 
 ### Changes
 

@@ -214,6 +214,11 @@ npm run start   # preview public/ locally at http://localhost:3000 - via `blyss 
 > In a built starter, visit `/en/books/blyss/` or `/de/books/blyss/`.
 
 
+## Security
+
+Please report a vulnerability in private, never in a public issue: the [security policy](SECURITY.md) says how. It also says what Blyss trusts and what counts as a vulnerability.
+
+
 ---
 
 
