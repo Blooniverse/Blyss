@@ -231,6 +231,15 @@
 
 ### Changes
 
+- **Page and article in the JSON-LD**: a post or a doc and its page are now
+  two nodes. The `WebPage` keeps the `@id` that ends in `#webpage` and its
+  place in the website (`isPartOf`). The article, such as a `BlogPosting` or
+  a `TechArticle`, has an `@id` that ends in `#article` and all that belongs
+  to the text, such as its headline, authors and dates. They name each other
+  in `mainEntity` and `mainEntityOfPage`. A `type` in the front matter that
+  ends in `Page` describes the page, any other the article. Websites have
+  nothing to do, but a program that looks for an article by its `@id` needs
+  the new one.
 - **Table of contents of a doc**: "On this page" stays in reach while a
   visitor reads. It stands to the right of the text in a wide window, and
   with less room, a button at the top right opens it over the text; the box

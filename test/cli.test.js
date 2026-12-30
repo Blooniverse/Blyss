@@ -627,7 +627,10 @@ describe("a generated starter", () => {
         assert.ok(html.includes(`hreflang="${other.language}" href="${escapeHtml(url(other.path))}"`), `${page.path}: ${other.path}`);
       }
       const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
-      assert.deepEqual((graph[2].workTranslation ?? []).map(node => node["@id"]).sort(), others.map(other => `${url(other.path)}#webpage`).sort(), page.path);
+      const isArticle = ({ section }) => ["posts", "books"].includes(section);
+      const text = graph.find(node => node["@id"] === `${url(page.path)}#${isArticle(page) ? "article" : "webpage"}`);
+      assert.deepEqual((text.workTranslation ?? []).map(node => node["@id"]).sort(),
+        others.map(other => `${url(other.path)}#${isArticle(other) ? "article" : "webpage"}`).sort(), page.path);
     }
   });
 
@@ -1671,6 +1674,14 @@ describe("a site with several tagged posts", () => {
     assert.equal(post.headline, "Oldest");
     assert.equal(post.datePublished, "2025-12-31");
     assert.deepEqual(post.author, { "@id": "https://example.com/#publisher" });
+    // The page of the post is a node of its own, and what belongs to the text is only in the post.
+    const url = "https://example.com/en/posts/oldest/";
+    assert.equal(post["@id"], `${url}#article`);
+    assert.deepEqual(post.mainEntityOfPage, { "@id": `${url}#webpage` });
+    const { name, description, inLanguage, ...rest } = graph.find(node => node["@id"] === `${url}#webpage`);
+    assert.deepEqual([name, description, inLanguage], [post.name, post.description, post.inLanguage]);
+    assert.deepEqual(rest, { "@type": "WebPage", "@id": `${url}#webpage`, url, publisher: { "@id": "https://example.com/#publisher" },
+      isPartOf: { "@id": "https://example.com/#website" }, mainEntity: { "@id": post["@id"] } });
   });
 
   test("names the authors of a post on its page, in its JSON-LD and in its feed", async () => {
@@ -1871,10 +1882,11 @@ describe("a site with technical documentation", () => {
     const id = path => `https://example.com/${path}/#webpage`;
     const graph = await graphOf("de/books/manual/teil/unter/erst");
     assert.deepEqual(graph.slice(2).map(node => [node["@type"], node["@id"], node.name, node.isPartOf?.["@id"]]), [
-      ["TechArticle", id("de/books/manual/teil/unter/erst"), "Erst", id("de/books/manual/teil/unter")],
-      ["TechArticle", id("de/books/manual"), "Doku", "https://example.com/#website"],
-      ["TechArticle", id("de/books/manual/teil"), "Teil", id("de/books/manual")],
-      ["TechArticle", id("de/books/manual/teil/unter"), "Unter", id("de/books/manual/teil")],
+      ["WebPage", id("de/books/manual/teil/unter/erst"), "Erst", id("de/books/manual/teil/unter")],
+      ["TechArticle", "https://example.com/de/books/manual/teil/unter/erst/#article", "Erst", undefined],
+      ["WebPage", id("de/books/manual"), "Doku", "https://example.com/#website"],
+      ["WebPage", id("de/books/manual/teil"), "Teil", id("de/books/manual")],
+      ["WebPage", id("de/books/manual/teil/unter"), "Unter", id("de/books/manual/teil")],
       ["BreadcrumbList", "https://example.com/de/books/manual/teil/unter/erst/#breadcrumb", undefined, undefined]
     ]);
     assert.deepEqual(graph.at(-1).itemListElement, [["Doku", "de/books/manual"], ["Teil", "de/books/manual/teil"],
@@ -1885,7 +1897,7 @@ describe("a site with technical documentation", () => {
       "https://example.com/en/books/manual/guides/shipping/");
     // The start page of a book is part of the website and has no BreadcrumbList, which needs two items.
     const start = await graphOf("en/books/manual");
-    assert.equal(start.length, 3);
+    assert.deepEqual(start.slice(2).map(node => node["@type"]), ["WebPage", "TechArticle"]);
     assert.deepEqual(start[2].isPartOf, { "@id": "https://example.com/#website" });
   });
 

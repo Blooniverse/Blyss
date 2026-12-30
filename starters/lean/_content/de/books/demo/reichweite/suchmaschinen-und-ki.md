@@ -16,18 +16,28 @@ Dieses Dokument selbst trägt Schema.org-JSON-LD, einen kleinen Graphen von Anga
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "TechArticle",
+      "@type": "WebPage",
       "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#webpage",
       "url": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/",
       "name": "Von Suchmaschinen und KI gefunden",
       "description": "Jede Seite trägt strukturierte Daten nach Schema.org in einem Graphen, den Suchmaschinen und KI-Assistenten ohne Plugin lesen.",
       "inLanguage": "de",
-      "isPartOf": { "@id": "https://example.com/de/books/demo/reichweite/#webpage" },
       "publisher": { "@id": "https://example.com/#publisher" },
-      "workTranslation": [{ "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#webpage" }],
+      "isPartOf": { "@id": "https://example.com/de/books/demo/reichweite/#webpage" },
+      "mainEntity": { "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#article" }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#article",
+      "url": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/",
+      "name": "Von Suchmaschinen und KI gefunden",
+      "description": "Jede Seite trägt strukturierte Daten nach Schema.org in einem Graphen, den Suchmaschinen und KI-Assistenten ohne Plugin lesen.",
+      "inLanguage": "de",
+      "publisher": { "@id": "https://example.com/#publisher" },
+      "mainEntityOfPage": { "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#webpage" },
+      "workTranslation": [{ "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#article" }],
       "headline": "Von Suchmaschinen und KI gefunden",
-      "author": { "@id": "https://example.com/#publisher" },
-      "mainEntityOfPage": { "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#webpage" }
+      "author": { "@id": "https://example.com/#publisher" }
     },
     {
       "@type": "BreadcrumbList",
@@ -45,11 +55,13 @@ Dieses Dokument selbst trägt Schema.org-JSON-LD, einen kleinen Graphen von Anga
 Jede Art von Seite erhält den passenden Typ:
 
 - Ein Beitrag ist ein `BlogPosting`, mit seinen Daten und Schlagwörtern.
-- Ein Dokument ist ein `TechArticle`, Teil der Startseiten seines Kapitels und seines Buchs.
+- Ein Dokument ist ein `TechArticle`. Seine Seite ist Teil der Startseiten seines Kapitels und seines Buchs.
 - Das Archiv, die Schlagwörter und die Seite eines Schlagworts sind jeweils eine `CollectionPage` mit der Liste ihrer Inhalte.
 - Jede andere Seite ist eine `WebPage`.
 
-Eine Seite nennt auch ihre Übersetzungen (`workTranslation`), hier die englische Fassung dieses Dokuments.
+Ein Beitrag oder ein Dokument und die zugehörige Seite sind zwei Knoten, die einander nennen (`mainEntity` und `mainEntityOfPage`). Die Seite hat ihren Platz in der Website; der Artikel hat Verfassende, Daten und Lizenz.
+
+Ein Text nennt auch seine Übersetzungen (`workTranslation`), hier die englische Fassung dieses Dokuments.
 
 Den ganzen Graphen sehen Sie im Quelltext dieser Seite: Suchen Sie dort nach `<script type="application/ld+json">`. Die Graphen aller deutschen Seiten stehen auch zusammen in einer Datei, [`/de/graph.jsonld`](/de/graph.jsonld).
 

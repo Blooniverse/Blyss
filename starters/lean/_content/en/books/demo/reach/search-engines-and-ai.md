@@ -16,18 +16,28 @@ This very doc carries Schema.org JSON-LD, a small graph of facts. It stands in a
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "TechArticle",
+      "@type": "WebPage",
       "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#webpage",
       "url": "https://example.com/en/books/demo/reach/search-engines-and-ai/",
       "name": "Found by search engines and AI",
       "description": "Every page carries Schema.org structured data in one graph, which search engines and AI assistants read without a plugin.",
       "inLanguage": "en",
-      "isPartOf": { "@id": "https://example.com/en/books/demo/reach/#webpage" },
       "publisher": { "@id": "https://example.com/#publisher" },
-      "workTranslation": [{ "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#webpage" }],
+      "isPartOf": { "@id": "https://example.com/en/books/demo/reach/#webpage" },
+      "mainEntity": { "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#article" }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#article",
+      "url": "https://example.com/en/books/demo/reach/search-engines-and-ai/",
+      "name": "Found by search engines and AI",
+      "description": "Every page carries Schema.org structured data in one graph, which search engines and AI assistants read without a plugin.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://example.com/#publisher" },
+      "mainEntityOfPage": { "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#webpage" },
+      "workTranslation": [{ "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#article" }],
       "headline": "Found by search engines and AI",
-      "author": { "@id": "https://example.com/#publisher" },
-      "mainEntityOfPage": { "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#webpage" }
+      "author": { "@id": "https://example.com/#publisher" }
     },
     {
       "@type": "BreadcrumbList",
@@ -45,11 +55,13 @@ This very doc carries Schema.org JSON-LD, a small graph of facts. It stands in a
 Each kind of page gets the type that fits it:
 
 - A post is a `BlogPosting`, with its dates and tags.
-- A doc is a `TechArticle`, part of the start pages of its chapter and its book.
+- A doc is a `TechArticle`. Its page is part of the start pages of its chapter and its book.
 - The archive, the tags and the page of a tag are each a `CollectionPage` with the list of what they show.
 - Every other page is a `WebPage`.
 
-A page also names its translations (`workTranslation`), here the German version of this doc.
+A post or a doc and its page are two nodes, which name each other (`mainEntity` and `mainEntityOfPage`). The page has its place in the website; the article has its author, dates and licence.
+
+A text also names its translations (`workTranslation`), here the German version of this doc.
 
 To see the whole graph, open the source of this page in your browser and look for `<script type="application/ld+json">`. The graphs of all English pages also stand together in one file, [`/en/graph.jsonld`](/en/graph.jsonld).
 

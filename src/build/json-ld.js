@@ -58,7 +58,18 @@ function describePeople({ publisher, people }, { publisherId, siteUrl, canonical
   return { nodes, personOf, ofPublisher };
 }
 
-const typeOf = record => record.metadata.type || { post: "BlogPosting", book: "TechArticle", list: "CollectionPage" }[record.type] || "WebPage";
+// Posts and docs are articles: each is a node of its own, apart from the page that shows it. Any other page is one node.
+const articleTypes = { post: "BlogPosting", book: "TechArticle" };
+const isArticle = record => Object.hasOwn(articleTypes, record.type);
+// The type that a post or a doc gives itself is that of its page if it is a type of page, such as FAQPage, or else that
+// of the article.
+const isPageType = type => /Page$/.test(type);
+const articleTypeOf = ({ type, metadata }) => (metadata.type && !isPageType(metadata.type) ? metadata.type : articleTypes[type]);
+function pageTypeOf(record) {
+  const { type } = record.metadata;
+  if (type && (!isArticle(record) || isPageType(type))) return type;
+  return record.type === "list" ? "CollectionPage" : "WebPage";
+}
 
 // trail names the pages from the top of a page's part of the website to the page itself: for a doc, the start pages
 // of its book and of its sections (see book.js); for a post or a list, the lists above it, from the archive or the
@@ -66,20 +77,35 @@ const typeOf = record => record.metadata.type || { post: "BlogPosting", book: "T
 // it, up to the start page of its book, which is part of the website; a post is only listed in the archive, so it
 // and every other page are part of the website.
 // translations are the pages that translate the page (see translations.js). Which text is the original is unknown, so
-// each page names the others as its workTranslation, by their @id: their nodes are in the graphs of their languages.
+// each names the others as its workTranslation, by their @id: their nodes are in the graphs of their languages.
 export function createJsonLd({ site, record, contributions = [], trail = [], translations = [] }) {
   const siteUrl = absoluteUrl(site.baseUrl, "/");
   const canonicalUrl = absoluteUrl(site.baseUrl, record.url);
   const publisherId = `${siteUrl}#publisher`;
   const websiteId = `${siteUrl}#website`;
-  const pageId = `${canonicalUrl}#webpage`;
   const urlOf = item => absoluteUrl(site.baseUrl, item.url);
+  const pageIdOf = item => `${urlOf(item)}#webpage`;
+  // The node of what a page says: its article, or the page itself.
+  const textIdOf = item => (isArticle(item) ? `${urlOf(item)}#article` : pageIdOf(item));
   const nameOf = item => item.metadata.title || site.name;
   const above = record.type === "book" ? trail.slice(0, -1) : [];
   // What the page at a depth below the start page of the book is part of; the start page itself is part of the website.
-  const partOf = depth => ({ "@id": depth ? `${urlOf(above[depth - 1])}#webpage` : websiteId });
+  const partOf = depth => ({ "@id": depth ? pageIdOf(above[depth - 1]) : websiteId });
 
   const { nodes, personOf, ofPublisher } = describePeople(site, { publisherId, siteUrl, canonicalUrl });
+  const described = {
+    url: canonicalUrl,
+    name: nameOf(record),
+    description: record.metadata.description || record.languageConfig.description,
+    inLanguage: record.languageConfig.locale,
+    publisher: { "@id": publisherId }
+  };
+  const page = { "@type": pageTypeOf(record), "@id": pageIdOf(record), ...described, isPartOf: partOf(above.length) };
+  const article = isArticle(record) ? { "@type": articleTypeOf(record), "@id": textIdOf(record), ...described } : undefined;
+  if (article) {
+    page.mainEntity = { "@id": article["@id"] };
+    article.mainEntityOfPage = { "@id": page["@id"] };
+  }
   const graph = [
     {
       "@type": site.publisher.type,
@@ -97,19 +123,11 @@ export function createJsonLd({ site, record, contributions = [], trail = [], tra
       publisher: { "@id": publisherId },
       license: site.license
     },
-    {
-      "@type": typeOf(record),
-      "@id": pageId,
-      url: canonicalUrl,
-      name: nameOf(record),
-      description: record.metadata.description || record.languageConfig.description,
-      inLanguage: record.languageConfig.locale,
-      isPartOf: partOf(above.length),
-      publisher: { "@id": publisherId }
-    },
+    page,
+    ...(article ? [article] : []),
     ...above.map((item, depth) => ({
-      "@type": typeOf(item),
-      "@id": `${urlOf(item)}#webpage`,
+      "@type": pageTypeOf(item),
+      "@id": pageIdOf(item),
       url: urlOf(item),
       name: nameOf(item),
       isPartOf: partOf(depth)
@@ -123,8 +141,6 @@ export function createJsonLd({ site, record, contributions = [], trail = [], tra
     });
   }
 
-  const page = graph[2];
-  if (translations.length) page.workTranslation = translations.map(item => ({ "@id": `${urlOf(item)}#webpage` }));
   // A list is a CollectionPage whose main entity is the list of the pages that it shows, each by its URL, as in a
   // BreadcrumbList: the nodes of those pages are in their own graphs.
   if (record.itemList?.items.length) {
@@ -139,22 +155,22 @@ export function createJsonLd({ site, record, contributions = [], trail = [], tra
       }))
     });
   }
-  // Posts and docs are articles: they have a headline and an author, and they are the main entity of their
-  // page. The author is the publisher of the website, unless the text names its own authors. A page that is no article
-  // has an author only if it names one.
+  // What belongs to the text. The author of an article is the publisher of the website, unless the text names its own
+  // authors. A page that is no article has an author only if it names one.
+  const text = article ?? page;
+  if (translations.length) text.workTranslation = translations.map(item => ({ "@id": textIdOf(item) }));
   const authors = distinct((record.authors ?? []).map(personOf));
-  if (authors.length) page.author = oneOrMany(authors);
-  if (record.type === "post" || record.type === "book") {
-    page.headline = page.name;
-    page.author ??= { "@id": publisherId };
-    if (record.tags?.length) page.keywords = record.tags.map(tag => tag.name);
-    page.mainEntityOfPage = { "@id": pageId };
+  if (authors.length) text.author = oneOrMany(authors);
+  if (article) {
+    article.headline = article.name;
+    article.author ??= { "@id": publisherId };
+    if (record.tags?.length) article.keywords = record.tags.map(tag => tag.name);
   }
-  if (record.metadata.date) page.datePublished = record.metadata.date;
-  if (record.metadata.dateModified) page.dateModified = record.metadata.dateModified;
-  if (record.license) page.license = record.license;
-  if (record.image) page.image = absoluteUrl(site.baseUrl, record.image);
-  if (contributions.length) page.contributor = contributorsOf(contributions, publisherId);
+  if (record.metadata.date) text.datePublished = record.metadata.date;
+  if (record.metadata.dateModified) text.dateModified = record.metadata.dateModified;
+  if (record.license) text.license = record.license;
+  if (record.image) text.image = absoluteUrl(site.baseUrl, record.image);
+  if (contributions.length) text.contributor = contributorsOf(contributions, publisherId);
   graph.push(...nodes.values());
 
   return { "@context": "https://schema.org", "@graph": graph };
