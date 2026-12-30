@@ -2,9 +2,10 @@ import { BlyssError } from "../errors.js";
 import { listOf, refuse } from "./settings.js";
 
 // The files that tell a host what blyss serve does by itself: redirect / to the default language with HTTP 302, and
-// answer a missing route with /404.html and HTTP 404. Azure Static Web Apps and Apache also learn the type of the Markdown
-// files, which they may not know, and that the text files are UTF-8 (see exports.js). Each takes the default language and the base path, such as
-// /docs, or nothing for a website at the root of its domain.
+// answer a missing route with /404.html and HTTP 404. Azure Static Web Apps and Apache also learn the
+// types of the Markdown and the JSON-LD files, which they may not know, and that the text files are UTF-8 (see
+// exports.js). Each takes the default language and the base path, such as /docs, or nothing for a website at the root of
+// its domain.
 // Azure Static Web Apps, Netlify and Cloudflare Pages serve public/ at the root of a domain of their own; below a path,
 // a proxy in front of them adds the path and removes it again. Their files therefore match routes without the path and
 // redirect the browser to it. Apache serves public/ from the directory of the path, so its file matches the path too.
@@ -13,7 +14,7 @@ const hosts = {
     "staticwebapp.config.json": `${JSON.stringify({
       routes: [{ route: "/", redirect: `${basePath}/${language}/`, statusCode: 302 }],
       responseOverrides: { 404: { rewrite: "/404.html" } },
-      mimeTypes: { ".md": "text/markdown; charset=utf-8", ".txt": "text/plain; charset=utf-8" }
+      mimeTypes: { ".jsonld": "application/ld+json", ".md": "text/markdown; charset=utf-8", ".txt": "text/plain; charset=utf-8" }
     }, null, 2)}\n`
   }),
   apache: (language, basePath) => {
@@ -23,7 +24,7 @@ const hosts = {
         `RedirectMatch 302 "^(${quoted(path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))})/?$" "$1/${language}/"\n` +
         `ErrorDocument 404 ${basePath}/404.html\n` +
         // AddType belongs to mod_mime, which a server can lack; .htaccess would then break the website.
-        '<IfModule mod_mime.c>\n  AddType "text/markdown; charset=utf-8" .md\n  AddType "text/plain; charset=utf-8" .txt\n</IfModule>\n'
+        '<IfModule mod_mime.c>\n  AddType application/ld+json .jsonld\n  AddType "text/markdown; charset=utf-8" .md\n  AddType "text/plain; charset=utf-8" .txt\n</IfModule>\n'
     };
   },
   // Netlify and Cloudflare Pages answer a missing route with /404.html by themselves.

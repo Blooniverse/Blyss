@@ -6,14 +6,17 @@ import { refuse } from "./settings.js";
 
 const isObject = value => typeof value === "object" && value !== null && !Array.isArray(value);
 
-// The files beside the pages for programs that read no HTML, such as AI agents. exports.markdown, true unless set, has
-// the build write the Markdown of each page and /llms.txt, which lists it.
+// The files beside the pages for programs that read no HTML, such as AI agents. exports.markdown has the build write the
+// Markdown of each page and /llms.txt, which lists it; exports.graph has it write the JSON-LD of all pages of a language
+// as one file. Both are true unless set.
 export function exportsSettingsOf(config) {
   const { exports = {} } = config;
-  if (!isObject(exports)) throw refuse("exports", exports, "an object such as { markdown: true }");
-  const { markdown = true } = exports;
-  if (typeof markdown !== "boolean") throw refuse("exports.markdown", markdown, "true or false");
-  return { markdown };
+  if (!isObject(exports)) throw refuse("exports", exports, "an object such as { markdown: true, graph: true }");
+  const { markdown = true, graph = true } = exports;
+  for (const [name, value] of Object.entries({ markdown, graph })) {
+    if (typeof value !== "boolean") throw refuse(`exports.${name}`, value, "true or false");
+  }
+  return { markdown, graph };
 }
 
 // A title is text, but the text of a heading or of a link is Markdown, which would read "*", a formula or a URL in it.
@@ -91,10 +94,11 @@ function renderMarkdown(record, site, hero, names) {
 }
 
 const markdownUrlOf = url => `${url}index.md`;
+const graphName = "graph.jsonld";
 
 // /llms.txt, as https://llmstxt.org describes it: the name of the website, what it is, and links to the Markdown of its
 // pages, in a section for the pages, the posts and each book of each language. The default language comes first.
-function renderLlms(config, records, booksOf) {
+function renderLlms(config, records, booksOf, graphs) {
   const { site } = config;
   const line = record => {
     const { title, description } = record.metadata;
@@ -114,6 +118,11 @@ function renderLlms(config, records, booksOf) {
     add(`${label} – ${labels.posts}`, newestFirst(own.filter(record => record.type === "post")));
     for (const docs of booksOf(key, config.books)) add(`${label} – ${docs[0].metadata.title || labels.book}`, docs);
   }
+  // llmstxt.org names the section of what a reader in a hurry can skip "Optional".
+  if (graphs.length) {
+    parts.push(`## Optional\n\n${graphs.map(({ languageKey, canonicalUrl }) =>
+      `- [${escapeMarkdown(site.languages[languageKey].label)}: JSON-LD](${canonicalUrl})`).join("\n")}`);
+  }
   return `${parts.join("\n\n")}\n`;
 }
 
@@ -121,20 +130,43 @@ function renderLlms(config, records, booksOf) {
 // has one of the website's own, ownLlms. The lists are made by the build and have no Markdown, and a not-found page is
 // none to read. locate places a file in the website (see createLocator in build.js), booksOf returns the docs of each
 // book of a language in reading order (see book.js), and heroOf the Markdown of the hero of a page; names are those of
-// the components. Returns each file with its URL, its path and its text.
-export function createMarkdownFiles(config, records, { locate, booksOf, heroOf, names, ownLlms }) {
+// the components, and /llms.txt lists the graphs too. Returns each file with its URL, its path and its text.
+export function createMarkdownFiles(config, records, { locate, booksOf, heroOf, names, ownLlms, graphs = [] }) {
   if (!exportsSettingsOf(config).markdown) return [];
   const published = records.filter(hasMarkdown);
   const files = published.map(record => ({
     url: markdownUrlOf(record.url), outputFile: join(dirname(record.outputFile), "index.md"),
     text: renderMarkdown(record, config.site, heroOf(record), names)
   }));
-  if (!ownLlms) files.push({ ...locate([], "llms.txt"), text: renderLlms(config, published, booksOf) });
+  if (!ownLlms) files.push({ ...locate([], "llms.txt"), text: renderLlms(config, published, booksOf, graphs) });
   return files;
 }
 
 export const hasMarkdown = record => ["page", "post", "book"].includes(record.type) && !record.notFound;
 
-// The <link rel="alternate"> that leads from a page to its Markdown.
-export const renderExportLinks = (record, { markdown }) => (markdown && hasMarkdown(record)
-  ? `  <link rel="alternate" type="text/markdown" href="${escapeHtml(markdownUrlOf(record.url))}">` : "");
+// The files of exports.graph, /<language>/graph.jsonld for each language with pages, still without their text, which
+// needs the rendered pages (see renderGraph).
+export function locateGraphs(config, records, locate) {
+  if (!exportsSettingsOf(config).graph) return [];
+  return Object.keys(config.site.languages).filter(key => records.some(record => record.languageKey === key && !record.notFound))
+    .map(languageKey => ({ languageKey, ...locate([languageKey], graphName) }));
+}
+
+// Unites the graphs of the pages of a language (see json-ld.js) in one, with a node on each line. Several graphs describe
+// the same node, such as the website or a page above others: they tell the same of it, but only the graph of a page
+// itself tells all of it, so the fields of all are united.
+export function renderGraph(graphs) {
+  const nodes = new Map();
+  for (const node of graphs.flatMap(graph => graph["@graph"])) nodes.set(node["@id"], { ...nodes.get(node["@id"]), ...node });
+  const lines = [...nodes.values()].map(node => `    ${JSON.stringify(node)}`);
+  return `{\n  "@context": ${JSON.stringify(graphs[0]["@context"])},\n  "@graph": [\n${lines.join(",\n")}\n  ]\n}\n`;
+}
+
+// The <link rel="alternate"> of a page to its Markdown and to the graph of its language, which also describes the lists.
+export function renderExportLinks(record, { markdown, graphs = [] }) {
+  const graph = !record.notFound && graphs.find(({ languageKey }) => languageKey === record.languageKey);
+  return [
+    ...(markdown && hasMarkdown(record) ? [["text/markdown", markdownUrlOf(record.url)]] : []),
+    ...(graph ? [["application/ld+json", graph.url]] : [])
+  ].map(([type, url]) => `  <link rel="alternate" type="${type}" href="${escapeHtml(url)}">`).join("\n");
+}

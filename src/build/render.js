@@ -248,11 +248,11 @@ function renderAuthors(record) {
 // BreadcrumbList leads through (see json-ld.js); mainNavigation holds the links of the top bar, and bookStarts the
 // start pages of the books of the record's language (see navigation.js); basePath is the path below which the
 // website is hosted, {{basePath}} in every template; feeds are the RSS feeds of the website, which {{feedLinks}} links
-// to (see feeds.js); exported tells which files stand beside the page, whose Markdown {{exportLinks}} links to (see
-// exports.js).
+// to (see feeds.js); exported tells which files {{exportLinks}} links to, the Markdown of the page and the graph of its
+// language (see exports.js), which takes the JSON-LD of the page from onJsonLd.
 export async function renderRecord({ record, file, templates, templateFile = name => `${name}.html`, translationIndex, site, records = [],
   layout, fragments = {}, components, placeholders = {}, regions = { of: () => ({}) }, book = {},
-  trail = [], mainNavigation = [], bookStarts = [], basePath = "", feeds = [], exported = {} }) {
+  trail = [], mainNavigation = [], bookStarts = [], basePath = "", feeds = [], exported = {}, onJsonLd = () => {} }) {
   const metadata = record.metadata;
   const title = metadata.title || site.name;
   const description = metadata.description || record.languageConfig.description;
@@ -271,6 +271,8 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   const takenIds = new Set(idsOf(templates.document + innerTemplate + regionTemplates));
   const show = withRecentPosts(placeholders, record, records);
   const body = await renderBody(record, file, components, show, takenIds, isBook);
+  const jsonLd = createJsonLd({ site, record, contributions: body.contributions, trail });
+  onJsonLd(jsonLd);
   const content = applyTemplate(innerTemplate, {
     ...placeholders,
     ...book,
@@ -299,7 +301,7 @@ export async function renderRecord({ record, file, templates, templateFile = nam
     alternateLinks: renderAlternateLinks(record, translationIndex, site.defaultLanguage),
     feedLinks: renderFeedLinks(record, feeds),
     exportLinks: renderExportLinks(record, exported),
-    jsonLd: renderJsonLd(createJsonLd({ site, record, contributions: body.contributions, trail })),
+    jsonLd: renderJsonLd(jsonLd),
     languageKey: escapeHtml(record.languageKey),
     kind,
     mainNavigation: renderMainNavigation(record, mainNavigation, translationIndex, bookStarts),

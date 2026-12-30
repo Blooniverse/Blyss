@@ -41,7 +41,7 @@ Content templates can use these placeholders:
 - `{{locale}}` and `{{languageKey}}`: the locale and the key of the page's language.
 - `{{canonicalUrl}}`, `{{alternateLinks}}` and `{{jsonLd}}`: the canonical URL of the page, the links to its translations and its JSON-LD.
 - `{{feedLinks}}`: the links to the [RSS feeds](/en/books/blyss/deployment/). The first leads to the feed of the posts in the page's language. In a doc, that of its book follows. The placeholder is empty if `feeds.enabled` is `false`.
-- `{{exportLinks}}`: the link to the [Markdown of the page](/en/books/blyss/deployment/#for-ai-agents-and-other-programs), for programs. The Copy Markdown button of the starter reads its text there and hides without this link. The placeholder is empty on lists and 404 pages, and if `exports.markdown` is `false`.
+- `{{exportLinks}}`: the links to the [Markdown of the page and the graph of its language](/en/books/blyss/deployment/#for-ai-agents-and-other-programs), for programs. The Copy Markdown button of the starter reads its text there and hides without the link to the Markdown. Lists only link to the graph, and the 404 pages to neither. `exports` in `blyss.config.js` turns off each of the two.
 - `{{languageSwitcher}}`: the language switcher, unless `site.languageSwitcher` hides it.
 - `{{mainNavigation}}`: the links of the top bar, which `mainNavigation` in `blyss.config.js` lists; see [Main navigation](/en/books/blyss/configuration/#main-navigation).
 - `{{kind}}`: `home`, `page`, `post`, `book`, `list` or `not-found`.

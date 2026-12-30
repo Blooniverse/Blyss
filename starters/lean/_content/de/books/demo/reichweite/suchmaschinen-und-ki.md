@@ -48,7 +48,7 @@ Jede Art von Seite erhält den passenden Typ:
 - Das Archiv, die Schlagwörter und die Seite eines Schlagworts sind jeweils eine `CollectionPage` mit der Liste ihrer Inhalte.
 - Jede andere Seite ist eine `WebPage`.
 
-Den ganzen Graphen sehen Sie im Quelltext dieser Seite: Suchen Sie dort nach `application/ld+json`.
+Den ganzen Graphen sehen Sie im Quelltext dieser Seite: Suchen Sie dort nach `<script type="application/ld+json">`. Die Graphen aller deutschen Seiten stehen auch zusammen in einer Datei, [`/de/graph.jsonld`](/de/graph.jsonld).
 
 ## Der Code
 
@@ -88,4 +88,4 @@ site: {
 ## Mehr erfahren
 
 - [Veröffentlichung: Vor der Veröffentlichung](/de/books/blyss/bereitstellung/#vor-der-veröffentlichung)
-- [Veröffentlichung: Für KI-Agenten und andere Programme](/de/books/blyss/bereitstellung/#für-ki-agenten-und-andere-programme), über das Markdown jeder Seite und `/llms.txt`
+- [Veröffentlichung: Für KI-Agenten und andere Programme](/de/books/blyss/bereitstellung/#für-ki-agenten-und-andere-programme), über das Markdown jeder Seite, `/llms.txt` und `graph.jsonld`

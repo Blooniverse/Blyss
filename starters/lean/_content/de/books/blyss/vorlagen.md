@@ -41,7 +41,7 @@ Die Inhaltsvorlagen kennen diese Platzhalter:
 - `{{locale}}` und `{{languageKey}}`: Locale und Schlüssel der Sprache der Seite.
 - `{{canonicalUrl}}`, `{{alternateLinks}}` und `{{jsonLd}}`: die kanonische URL der Seite, die Links zu ihren Übersetzungen und ihr JSON-LD.
 - `{{feedLinks}}`: die Links zu den [RSS-Feeds](/de/books/blyss/bereitstellung/). Der erste führt zum Feed der Beiträge in der Sprache der Seite; in einem Dokument folgt der seines Buchs. Der Platzhalter ist leer, wenn `feeds.enabled` `false` ist.
-- `{{exportLinks}}`: der Link zum [Markdown der Seite](/de/books/blyss/bereitstellung/#für-ki-agenten-und-andere-programme), für Programme. Der Button Markdown kopieren des Starters liest dort seinen Text und ist ohne diesen Link ausgeblendet. Der Platzhalter ist auf Listen und 404-Seiten leer, ebenso wenn `exports.markdown` `false` ist.
+- `{{exportLinks}}`: die Links zum [Markdown der Seite und zum Graphen ihrer Sprache](/de/books/blyss/bereitstellung/#für-ki-agenten-und-andere-programme), für Programme. Der Button Markdown kopieren des Starters liest dort seinen Text und ist ohne den Link zum Markdown ausgeblendet. Listen verweisen nur auf den Graphen, die 404-Seiten auf keines von beiden. `exports` in `blyss.config.js` schaltet beides einzeln ab.
 - `{{languageSwitcher}}`: der Sprachwechsler, sofern `site.languageSwitcher` ihn nicht ausblendet.
 - `{{mainNavigation}}`: die Links der Kopfleiste, die `mainNavigation` in `blyss.config.js` aufzählt; siehe [Hauptnavigation](/de/books/blyss/konfiguration/#hauptnavigation).
 - `{{kind}}`: `home`, `page`, `post`, `book`, `list` oder `not-found`.
