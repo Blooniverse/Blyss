@@ -203,8 +203,9 @@ describe("the authors, the licence and the image of a text", () => {
       assert.deepEqual(await nodeOf("en/posts/twice", ada), { "@type": "Person", "@id": ada, name: "Ada Lovelace", url: "https://ada.example/",
         sameAs: ["https://github.com/ada", "https://github.com/countess"],
         affiliation: [{ "@id": `${url}#organization-engines` }, publisher, { "@type": "Organization", name: "Penn State" }] });
-      const names = [await html("en/posts/twice"), await readFile(join(site, "public/en/posts/twice/index.md"), "utf8")]
-        .map(output => output.replace(/<script[\s\S]*?<\/script>/g, "").match(/Ada Lovelace/g)?.length);
+      // The JSON-LD, which names her too, is in the head.
+      const [, body] = (await html("en/posts/twice")).split("<body");
+      const names = [body, await readFile(join(site, "public/en/posts/twice/index.md"), "utf8")].map(output => output.match(/Ada Lovelace/g)?.length);
       // The Markdown names its authors in its front matter and in its byline.
       assert.deepEqual(names, [1, 2]);
       const [item] = (await readFile(join(site, "public/en/feed.xml"), "utf8")).split("<item>").filter(part => part.includes("/en/posts/twice/"));
