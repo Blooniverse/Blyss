@@ -1,6 +1,11 @@
 ---
 title: Blyss entwickeln
 description: Engine, Starter und Tests im Blyss-Repository bearbeiten.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 9
 translationKey: blyss-development
 ---

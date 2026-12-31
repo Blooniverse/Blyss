@@ -1,6 +1,11 @@
 ---
 title: Demo Book
 description: A tour of everything Blyss does for authors and readers – each feature shown live, with its code and a short how-to.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 translationKey: demo
 ---
 

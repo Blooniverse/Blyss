@@ -1,6 +1,11 @@
 ---
 title: Templates and the lean theme
 description: Customise templates, layout, regions and fonts.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 5
 translationKey: blyss-templates
 ---

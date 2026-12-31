@@ -1,6 +1,11 @@
 ---
 title: Karten
 description: Kurze Texte nebeneinander in einer Seite, einem Beitrag, einem Dokument, dem Hero oder dem Overlay, geschrieben als Raster aus Karten.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 6
 translationKey: demo-look-cards
 ---

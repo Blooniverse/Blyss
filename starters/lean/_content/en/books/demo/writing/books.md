@@ -1,6 +1,11 @@
 ---
 title: Books
 description: As many books as you like (such as a user guide or a course), each with its own navigation, start page and feed.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 4
 translationKey: demo-writing-books
 ---

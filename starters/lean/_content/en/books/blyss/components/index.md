@@ -1,6 +1,11 @@
 ---
 title: Components
 description: Use, configure and develop reusable components.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 4
 translationKey: blyss-components
 ---

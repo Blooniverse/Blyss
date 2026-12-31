@@ -1,6 +1,11 @@
 ---
 title: The reason why
 description: Six reasons why Blyss follows Myst, from texts that outlast their tool to the high standards of science.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 2
 translationKey: myst-reasons
 ---

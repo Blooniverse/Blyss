@@ -1,6 +1,11 @@
 ---
 title: Checked on every pull request
 description: A workflow of the starter runs blyss check on every pull request, and its JSON report tells an AI agent exactly what to fix.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 4
 translationKey: demo-agentic-check
 ---

@@ -1,6 +1,11 @@
 ---
 title: Posts
 description: Dated posts for news and stories, and a list of the newest ones on any page you choose.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 2
 translationKey: demo-writing-posts
 ---

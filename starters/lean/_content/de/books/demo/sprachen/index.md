@@ -1,6 +1,11 @@
 ---
 title: Jede Sprache zuerst
 description: Eine Website in mehreren Sprachen, jede mit eigenen Texten, eigenen URLs und eigenem Platz im Sprachwechsler.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 7
 translationKey: demo-languages
 ---

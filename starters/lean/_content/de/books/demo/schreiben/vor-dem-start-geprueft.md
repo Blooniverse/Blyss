@@ -1,6 +1,11 @@
 ---
 title: Geprüft, bevor es online geht
 description: Ein Befehl prüft die ganze Website samt Entwürfen und nennt alle Probleme auf einmal, mit dem Weg zur Lösung.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 10
 translationKey: demo-writing-check
 ---

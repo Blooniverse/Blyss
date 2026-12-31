@@ -1,6 +1,11 @@
 ---
 title: Write with ease
 description: Pages, posts, books, drafts and a live preview – everything you need from the first word to the finished text.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: demo-writing
 ---

@@ -1,6 +1,11 @@
 ---
 title: Jeder Editor, den Sie mögen
 description: Ihre Website besteht aus einfachen Markdown-Dateien in Ordnern, darum schreiben Sie mit dem Editor, den Sie schon kennen.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 11
 translationKey: demo-writing-editors
 ---

@@ -1,6 +1,11 @@
 ---
 title: Myst specs
 description: The syntax, directives, roles and front matter of Myst in tables, each with its status in Blyss and a link to its description.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 5
 translationKey: myst-specs
 ---

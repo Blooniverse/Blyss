@@ -1,6 +1,11 @@
 ---
 title: Friendly not-found pages
 description: A helpful page in the reader's language for every address that leads nowhere, written in Markdown like any other page.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 7
 translationKey: demo-look-not-found
 ---

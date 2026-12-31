@@ -1,6 +1,11 @@
 ---
 title: Roadmap
 description: The way of Blyss to Myst, from the first callouts to the next steps, in order and with links to the issues.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 3
 translationKey: myst-roadmap
 ---

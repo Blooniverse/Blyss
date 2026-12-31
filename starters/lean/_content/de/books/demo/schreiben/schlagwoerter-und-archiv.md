@@ -1,9 +1,13 @@
 ---
 title: Schlagwörter und Archiv
 description: Jeder Beitrag im Archiv und jeder Text auf den Seiten seiner Schlagwörter, als Karten, die beim Scrollen von selbst weiterladen.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 3
 translationKey: demo-writing-tags
-date: 2026-12-30
 tags: [blyss, markdown]
 ---
 

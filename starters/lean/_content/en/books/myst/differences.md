@@ -1,6 +1,11 @@
 ---
 title: Differences and limits
 description: Where Blyss deliberately departs from Myst and why, what it leaves out, and when Jupyter Book is the better choice.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 7
 translationKey: myst-differences
 ---

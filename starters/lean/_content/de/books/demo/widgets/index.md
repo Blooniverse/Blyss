@@ -1,6 +1,11 @@
 ---
 title: Widgets
 description: Ein kleines interaktives Programm auf einer Seite mit der Direktive {anywidget} von Myst, etwa ein Rezept, das mit Ihrer Gästezahl wächst.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 3
 translationKey: demo-widgets
 ---

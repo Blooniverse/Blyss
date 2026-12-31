@@ -1,6 +1,11 @@
 ---
 title: Mermaid-Diagramme
 description: Zeichnen Sie Flussdiagramme, Tortendiagramme und Zeitleisten mit Mermaid aus wenigen Zeilen Text, auf Wunsch mit Titel.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 6
 translationKey: demo-components-mermaid
 ---

@@ -1,6 +1,11 @@
 ---
 title: Github alerts
 description: Callouts written as on Github, so the same Markdown looks right on your website and in a repository.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 3
 translationKey: demo-rich-texts-alerts
 ---

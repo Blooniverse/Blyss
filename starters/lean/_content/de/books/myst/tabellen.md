@@ -1,6 +1,11 @@
 ---
 title: Myst in Tabellen
 description: Syntax, Direktiven, Rollen und Front Matter von Myst in Tabellen, jeweils mit ihrem Stand in Blyss und einem Link zur Beschreibung.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 5
 translationKey: myst-specs
 ---

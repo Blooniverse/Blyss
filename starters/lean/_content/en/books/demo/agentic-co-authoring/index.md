@@ -1,6 +1,11 @@
 ---
 title: Agentic co-authoring
 description: Write with an AI agent in turns, and let every reader see who wrote what, and when.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 5
 translationKey: demo-agentic
 ---

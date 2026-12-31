@@ -1,6 +1,11 @@
 ---
 title: Blume
 description: Eine experimentelle, verspielte Komponente, die bei jedem Klick ein Blütenblatt fallen lässt und dessen Text zeigt.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 10
 translationKey: demo-components-flower
 ---

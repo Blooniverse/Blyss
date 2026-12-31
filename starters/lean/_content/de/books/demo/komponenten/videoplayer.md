@@ -1,6 +1,11 @@
 ---
 title: Videoplayer
 description: Spielen Sie Videos von Ihrer Website, anderen Websites, Youtube und Vimeo sowie Streams als Liste in einem Player ab.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 2
 translationKey: demo-components-video-player
 ---

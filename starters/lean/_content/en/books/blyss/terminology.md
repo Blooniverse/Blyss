@@ -1,6 +1,11 @@
 ---
 title: Terminology
 description: The terms of Blyss, compared with plugins, extensions, modules, widgets, blocks and islands elsewhere.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 0
 translationKey: blyss-terminology
 ---

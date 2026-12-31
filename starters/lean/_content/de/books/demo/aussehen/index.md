@@ -1,6 +1,11 @@
 ---
 title: Aussehen
 description: Das Lean-Theme, sein Layout, die Navigation, der Hero, das Overlay, die Karten und ein Theme ganz nach Ihrem Geschmack.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 6
 translationKey: demo-look
 ---

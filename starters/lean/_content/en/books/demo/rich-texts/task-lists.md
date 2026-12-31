@@ -1,6 +1,11 @@
 ---
 title: Task lists
 description: Checklists with real checkboxes, for plans, packing lists and the progress of a project.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: demo-rich-texts-task-lists
 ---

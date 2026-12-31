@@ -1,6 +1,11 @@
 ---
 title: Pages and posts
 description: Write pages and posts, with their front matter, their URLs, their tags and their lists.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: blyss-pages-and-posts
 ---

@@ -1,6 +1,11 @@
 ---
 title: Rich texts
 description: Task lists, callouts, highlighted code, formulae, figures, references, citations and footnotes – all written in plain Markdown.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 2
 translationKey: demo-rich-texts
 ---
