@@ -81,6 +81,22 @@ statements:
     }
   });
 
+  test("gives each type of a list to the article or to its page, in any order", async () => {
+    const path = join(site, "_content/en/posts/typed.md");
+    try {
+      for (const [types, article, page] of [["NewsArticle, FAQPage", "NewsArticle", "FAQPage"], ["FAQPage, NewsArticle", "NewsArticle", "FAQPage"],
+        ["FAQPage, AboutPage", "BlogPosting", ["FAQPage", "AboutPage"]], ["NewsArticle, Report", ["NewsArticle", "Report"], "WebPage"]]) {
+        await text("en/posts/typed.md", `type: [${types}]`);
+        assert.equal(run("build").status, 0);
+        const graph = await jsonLdOf("en/posts/typed");
+        const typeOf = name => nodeOf(graph, `${url}en/posts/typed/#${name}`)["@type"];
+        assert.deepEqual([typeOf("article"), typeOf("webpage")], [article, page], types);
+      }
+    } finally {
+      await rm(path);
+    }
+  });
+
   test("adds those of a not-found page, also where hosts look for it", async () => {
     for (const [path, language] of [["en/404.html", "en"], ["de/404.html", "de"], ["404.html", "en"]]) {
       const html = await readFile(join(site, "public", path), "utf8");

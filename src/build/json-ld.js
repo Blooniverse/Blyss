@@ -97,13 +97,13 @@ function describePeople({ publisher, people }, { publisherId, siteUrl, canonical
 const articleTypes = { post: "BlogPosting", book: "TechArticle" };
 const isArticle = record => Object.hasOwn(articleTypes, record.type);
 // The type that a post or a doc gives itself is that of its page if it is a type of page, such as FAQPage, or else that
-// of the article.
+// of the article. Of several types, each goes where it belongs.
 const isPageType = type => /Page$/.test(type);
-const articleTypeOf = ({ type, metadata }) => (metadata.type && !isPageType(metadata.type) ? metadata.type : articleTypes[type]);
+const typesOf = ({ metadata }) => [metadata.type || []].flat();
+const articleTypeOf = record => oneOrMany(typesOf(record).filter(type => !isPageType(type))) ?? articleTypes[record.type];
 function pageTypeOf(record) {
-  const { type } = record.metadata;
-  if (type && (!isArticle(record) || isPageType(type))) return type;
-  return record.type === "list" ? "CollectionPage" : "WebPage";
+  const types = typesOf(record).filter(type => !isArticle(record) || isPageType(type));
+  return oneOrMany(types) ?? (record.type === "list" ? "CollectionPage" : "WebPage");
 }
 
 // trail names the pages from the top of a page's part of the website to the page itself: for a doc, the start pages
