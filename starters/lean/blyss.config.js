@@ -38,6 +38,9 @@ export default {
     // the same file tells more.
     // vocabularies: { dcterms: "http://purl.org/dc/terms/" },
     // statements: [{ "@id": "#publisher", "dcterms:subject": { "@id": "https://example.com/topics/computing" } }],
+    // Optional: true describes the turns of humans and AI agents in the JSON-LD with PROV-O, a vocabulary for provenance;
+    // _content/en/books/blyss/agentic-co-authoring.md tells more.
+    // provenance: true,
     // The languages, in the order of the language switcher. A key such as "en" names the language's directory in _content/
     // and starts its URLs; every language needs a label, a locale and the same labels.
     // _content/en/books/blyss/configuration.md tells how to add one.

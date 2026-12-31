@@ -4,7 +4,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { siteStatementsOf } from "../src/build/statements.js";
 import { useTestContent } from "./site.js";
 
@@ -123,6 +123,8 @@ describe("the statements that a website adds to its JSON-LD", () => {
         [{ vocabularies: { schema: "https://schema.org/" } }, "Cannot use site.vocabularies.schema: it is Schema.org"],
         [{ vocabularies: { ...vocabularies, headline: "https://example.org/" } }, "Cannot use site.vocabularies.headline: the JSON-LD has a term of Schema.org with that name."],
         [{ vocabularies: { ...vocabularies, WebSite: "https://example.org/" } }, "Cannot use site.vocabularies.WebSite: the JSON-LD has a term"],
+        [{ provenance: "yes" }, 'Cannot use site.provenance "yes": it must be true or false.'],
+        [{ provenance: true, vocabularies: { ...vocabularies, prov: "https://example.org/" } }, 'Cannot use site.vocabularies.prov "https://example.org/": it must be "http://www.w3.org/ns/prov#"'],
         [{ statements: { "@id": "#publisher" } }, "Cannot use site.statements: they must be a list of nodes"],
         [{ statements: [{ about: "A" }] }, "Cannot use site.statements: one of its nodes has no @id."],
         [{ statements: [{ "@id": "publisher" }] }, 'Cannot use site.statements: the @id "publisher" must be a URL'],
@@ -143,6 +145,54 @@ describe("the statements that a website adds to its JSON-LD", () => {
         refuses(message);
       }
     } finally {
+      await configure({ vocabularies });
+    }
+  });
+
+  test("attributes the contributions of a text to humans and AI agents with site.provenance", async () => {
+    const turn = (options, body) => `:::{contribution}\n${options}\n${body}\n:::\n`;
+    const paths = ["en", "de"].map(language => join(site, "_content", language, "posts", "attributed.md"));
+    try {
+      await configure({ vocabularies, provenance: true });
+      for (const path of paths) {
+        await writeFile(path, "---\ntitle: Turns\nstatements:\n  prov:value: A text\n---\n\n(article)=\n" + [
+          turn(":by: human\n:author: Ada\n:date: 2026-12-04", "A question."),
+          turn(":by: agent\n:author: Claude B\n:date: 2026-12-04T10:15+01:00", "An answer."),
+          turn(":by: human", "Thanks."),
+          turn(":by: agent\n:author: Claude B\n:date: 2026-12-05T08:00:30Z", "Bye."),
+          turn(":by: agent", "Unnamed.")
+        ].join("\n"));
+      }
+      const result = run("build");
+      assert.equal(result.status, 0, result.stderr);
+      const { default: { site: { languages } } } = await import(pathToFileURL(join(site, "blyss.config.js")).href);
+      for (const language of ["en", "de"]) {
+        const id = `${url}${language}/posts/attributed/`;
+        const word = languages[language].labels.contributionAgent ?? "AI agent";
+        const [ada, claude, unnamed] = ["human-Ada", "agent-Claude%20B", `agent-${encodeURIComponent(word)}`].map(name => ({ "@id": `${id}#${name}` }));
+        const publisher = { "@id": `${url}#publisher` };
+        for (const graph of [await jsonLdOf(`${language}/posts/attributed`), await graphOf(language)]) {
+          assert.deepEqual(graph["@context"][1], { prov: "http://www.w3.org/ns/prov#", xsd: "http://www.w3.org/2001/XMLSchema#", ...vocabularies });
+          // The label of the first turn is also the name of this node.
+          const article = nodeOf(graph, `${id}#article`);
+          assert.equal(article["@type"], "BlogPosting");
+          assert.equal(article["prov:value"], "A text");
+          assert.deepEqual(article.contributor, [ada, publisher]);
+          assert.deepEqual(article["prov:wasAttributedTo"], [ada, claude, publisher, unnamed]);
+          assert.deepEqual(nodeOf(graph, ada["@id"]), { "@type": "Person", ...ada, name: "Ada" });
+          assert.deepEqual(nodeOf(graph, claude["@id"]), { "@type": ["SoftwareApplication", "prov:SoftwareAgent"], ...claude, name: "Claude B" });
+          const at = value => ({ "@value": value, "@type": "xsd:dateTime" });
+          assert.deepEqual(article.hasPart.map(part => nodeOf(graph, part["@id"])), [
+            { url: `${id}#article`, dateCreated: "2026-12-04", "prov:wasAttributedTo": ada },
+            { dateCreated: "2026-12-04T10:15+01:00", "prov:generatedAtTime": at("2026-12-04T10:15:00+01:00"), "prov:wasAttributedTo": claude },
+            { "prov:wasAttributedTo": publisher },
+            { dateCreated: "2026-12-05T08:00:30Z", "prov:generatedAtTime": at("2026-12-05T08:00:30Z"), "prov:wasAttributedTo": claude },
+            { "prov:wasAttributedTo": unnamed }
+          ].map((part, index) => ({ "@type": "CreativeWork", "@id": `${id}#contribution-${index + 1}`, ...part })));
+        }
+      }
+    } finally {
+      for (const path of paths) await rm(path, { force: true });
       await configure({ vocabularies });
     }
   });

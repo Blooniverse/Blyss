@@ -16,6 +16,7 @@ Weitere Einstellungen:
 - `mainNavigation` zählt die Links der Kopfleiste auf; siehe [Hauptnavigation](#hauptnavigation).
 - `site.authors`, `site.affiliations` und `site.license` beschreiben Verfassende und ihre Institutionen einmal und legen die Lizenz der Website fest. Alle drei sind optional; siehe [Verfassende, Lizenz und Bild](/de/books/blyss/verfassen/seiten-und-beitraege/#verfassende-lizenz-und-bild).
 - `site.vocabularies` und `site.statements` ergänzen das JSON-LD um Aussagen mit Begriffen anderer Vokabulare. Beide sind optional; siehe [Eigene Aussagen](/de/books/blyss/verfassen/seiten-und-beitraege/#eigene-aussagen).
+- `site.provenance: true` beschreibt die Wechsel von Menschen und KI-Agenten im JSON-LD mit PROV-O; siehe [Herkunft für Programme](/de/books/blyss/agentisches-co-authoring/#herkunft-für-programme).
 - `markdown` bestimmt, was das Markdown liest: `"marked"` (der Standard) oder `"myst"` (eine experimentelle Option). Siehe [Mit myst-parser lesen](/de/books/blyss/markdown-und-mehr/#mit-myst-parser-lesen).
 - `layout` steuert Abstände und Ausrichtung; Hero und Overlay sowie ihre Schalter beschreibt [Vorlagen](/de/books/blyss/vorlagen/).
 - `components` enthält die Einstellungen einzelner Komponenten; ein [Block](/de/books/blyss/komponenten/) kann sie für eine einzelne Verwendung ersetzen.
