@@ -262,6 +262,8 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
     const notices = new Set();
     const authors = parseAuthors(file, frontMatter, config.site.people, message => notices.add(message));
     const license = parseLicence(file, metadata, config.site);
+    const types = [listOrValue(frontMatter, "type")].flat().filter(type => !isEmpty(type));
+    metadata.type = types.length > 1 ? types : types[0];
     assertType(metadata.type, config.site.vocabularies, `Cannot build ${file}`);
     const statements = statementsOf(file, frontMatter, config.site.vocabularies);
     // pages/404.md becomes /<language>/404.html, the file name static hosts expect for "not found" pages.

@@ -43,7 +43,8 @@ describe("the statements that a website adds to its JSON-LD", () => {
       ]
     });
     for (const language of ["en", "de"]) {
-      await text(`${language}/posts/stated.md`, `statements:
+      await text(`${language}/posts/stated.md`, `type: [NewsArticle, "skos:Concept"]
+statements:
   dcterms:subject: ${topic["@id"]}
   skos:note: "A text: with a colon"
   skos:remark: https://example.org/a explains this
@@ -68,6 +69,7 @@ describe("the statements that a website adds to its JSON-LD", () => {
       const id = `${url}${language}/posts/stated/`;
       for (const graph of [await jsonLdOf(`${language}/posts/stated`), await graphOf(language)]) {
         const article = nodeOf(graph, `${id}#article`);
+        assert.deepEqual(article["@type"], ["NewsArticle", "skos:Concept"]);
         assert.deepEqual(article["dcterms:subject"], topic);
         assert.equal(article["skos:note"], "A text: with a colon");
         assert.equal(article["skos:remark"], "https://example.org/a explains this");
@@ -218,6 +220,7 @@ describe("the statements that a website adds to its JSON-LD", () => {
       for (const [lines, message] of [
         ["type: foaf:Document", 'its type "foaf:Document" has the prefix "foaf", which site.vocabularies does not declare.'],
         ["type:\n  - WebPage\n  - foaf:Document", 'its type "foaf:Document" has the prefix "foaf"'],
+        ["type: [WebPage, foaf:Document]", 'its type "foaf:Document" has the prefix "foaf"'],
         ["type: schema:NewsArticle", 'its type "schema:NewsArticle" has the prefix "schema", which site.vocabularies does not declare.\nWrite a term of Schema.org without a prefix'],
         ["statements: A text", "its statements must be a group of fields."],
         ["statements:\n  prov:value: 1", 'in its statements, "prov:value" has the prefix "prov", which site.vocabularies does not declare.'],
