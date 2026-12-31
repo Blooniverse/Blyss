@@ -1,6 +1,11 @@
 ---
 title: Deployment and SEO
 description: Prepare and deploy the generated website.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 8
 translationKey: blyss-deployment
 ---

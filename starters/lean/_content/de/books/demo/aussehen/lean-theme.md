@@ -1,6 +1,11 @@
 ---
 title: Das Lean-Theme
 description: So sieht eine Blyss-Website von Anfang an aus, vom farbigen Rahmen und der Kopfleiste bis zu Karten und Fußzeile.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: demo-look-theme
 ---

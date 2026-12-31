@@ -4,7 +4,7 @@ description: Where the templates, the stylesheet and the components of this webs
 date: 2026-11-12
 authors: Blyss SSG
 translationKey: 261112-init-templates-styles-components
-tags: [Blyss]
+tags: [blyss]
 ---
 
 The HTML around the content comes from the templates in `templates/`: `document.html` holds the frame of every page with the navigation and the footer. `hero.html` and `overlay.html` hold the hero of the home pages and the overlay. Three others arrange the content itself: `home.html` for the home pages, `page.html` for the other pages and `post.html` for the posts.

@@ -1,6 +1,11 @@
 ---
 title: Datenschutz von Grund auf
 description: Blyss fügt kein Tracking und keine Cookies hinzu, und die wenigen externen Abrufe des Starters können auf Ihrem eigenen Server bleiben.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 6
 translationKey: demo-reach-private-by-design
 ---

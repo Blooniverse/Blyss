@@ -4,7 +4,7 @@ description: Blyss 1.0.0 brings the multilingual static site generator to npm, w
 date: 2026-11-29
 authors: Blyss SSG
 translationKey: 261129-blyss-release-v1-0-0
-tags: [Blyss]
+tags: [blyss]
 ---
 
 Blyss 1.0.0 is the first release of Blyss on npm, as [`@blooniverse/blyss`](https://www.npmjs.com/package/@blooniverse/blyss), and on [Github](https://github.com/Blooniverse/Blyss/releases/tag/v1.0.0). It turns Markdown into a static website in as many languages as you need, English and German to start with. It runs on Node.js 24 or newer and depends on three packages only: marked, highlight.js and Temml. None of them has dependencies of its own.

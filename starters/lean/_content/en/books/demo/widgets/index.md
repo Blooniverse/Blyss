@@ -1,6 +1,11 @@
 ---
 title: Widgets
 description: Put a small interactive program on a page with Myst's directive {anywidget}, such as a recipe that scales with your guests.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 3
 translationKey: demo-widgets
 ---

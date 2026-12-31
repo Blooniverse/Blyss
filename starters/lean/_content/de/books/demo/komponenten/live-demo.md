@@ -1,6 +1,11 @@
 ---
 title: Live-Demo
 description: Lassen Sie Besuchende Markdown mit Beispielen Ihrer Wahl direkt in der Seite bearbeiten und sofort sehen, was Blyss daraus macht.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 9
 translationKey: demo-components-live-demo
 ---

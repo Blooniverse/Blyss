@@ -1,6 +1,11 @@
 ---
 title: Translations
 description: How Blyss links the versions of a page in several languages.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 3
 translationKey: blyss-translations
 ---

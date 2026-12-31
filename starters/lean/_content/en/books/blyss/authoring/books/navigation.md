@@ -1,6 +1,11 @@
 ---
 title: Navigation
 description: How Blyss links the docs and their headings.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 2
 translationKey: blyss-navigation
 ---

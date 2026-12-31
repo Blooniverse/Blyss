@@ -1,6 +1,11 @@
 ---
 title: Vega-Lite-Diagramme
 description: Machen Sie aus Ihren eigenen Zahlen Balken-, Linien- und andere Diagramme mit Vega-Lite, so breit wie der Text und mit Titel.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 8
 translationKey: demo-components-vega-lite
 ---

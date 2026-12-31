@@ -1,6 +1,11 @@
 ---
 title: Fahrplan
 description: Der Weg von Blyss zu Myst, von den ersten Hinweisboxen bis zu den nächsten Schritten, der Reihe nach und mit Links zu den Issues.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 3
 translationKey: myst-roadmap
 ---

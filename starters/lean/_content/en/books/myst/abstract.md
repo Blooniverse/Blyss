@@ -1,6 +1,11 @@
 ---
 title: Abstract
 description: The Myst Compass in two minutes, from the reasons for following Myst to the limits of the compatibility.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: myst-abstract
 ---

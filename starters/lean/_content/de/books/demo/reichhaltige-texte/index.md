@@ -1,6 +1,11 @@
 ---
 title: Reichhaltige Texte
 description: Aufgabenlisten, Hinweisboxen, hervorgehobener Code, Formeln, Abbildungen, Verweise, Quellenangaben und Fußnoten – alles in schlichtem Markdown.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 2
 translationKey: demo-rich-texts
 ---

@@ -1,6 +1,11 @@
 ---
 title: As many languages as you need
 description: Add a third language, or a tenth, with one entry in the configuration and one directory of content.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 4
 translationKey: demo-languages-more
 ---

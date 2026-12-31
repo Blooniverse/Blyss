@@ -1,6 +1,11 @@
 ---
 title: Reach your readers
 description: How search engines, feed readers and any web host find, follow and serve your Blyss website, with your visitors' privacy intact.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 8
 translationKey: demo-reach
 ---

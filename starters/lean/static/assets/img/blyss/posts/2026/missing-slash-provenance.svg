@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="268" viewBox="0 0 640 268" role="img" aria-labelledby="title desc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
+  <title id="title">Each turn with its author and its date</title>
+  <desc id="desc">A text of three parts. Arrows with dates lead from the first and the third part to a person and from the second to a robot.</desc>
+  <rect x="1" y="1" width="638" height="266" rx="12" fill="#f8fafb" stroke="#c9d6de"/>
+  <rect x="30" y="22" width="272" height="224" rx="8" fill="#fff" stroke="#c9d6de" stroke-width="2"/>
+  <rect x="48" y="36" width="236" height="58" rx="8" fill="#dcebf4" stroke="#005180" stroke-width="2"/>
+  <path d="M64 56h150M64 74h110" stroke="#005180" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+  <path d="M296 65H520" stroke="#005180" stroke-width="3" fill="none"/><path d="M511 57l10 8-10 8" stroke="#005180" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="346" y="49" width="118" height="32" rx="16" fill="#fff" stroke="#005180" stroke-width="2"/>
+  <text x="405" y="70" font-size="14" fill="#005180" text-anchor="middle" font-weight="700" textLength="84.3" lengthAdjust="spacingAndGlyphs">2026-12-04</text>
+  <g transform="translate(566 68) scale(0.95)" fill="#005180"><circle cx="0" cy="-15" r="11"/><path d="M-21 21a21 20 0 0 1 42 0z"/></g>
+  <rect x="48" y="105" width="236" height="58" rx="8" fill="#fff3d6" stroke="#9a6700" stroke-width="2"/>
+  <path d="M64 125h150M64 143h110" stroke="#9a6700" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+  <path d="M296 134H520" stroke="#9a6700" stroke-width="3" fill="none"/><path d="M511 126l10 8-10 8" stroke="#9a6700" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="346" y="118" width="118" height="32" rx="16" fill="#fff" stroke="#9a6700" stroke-width="2"/>
+  <text x="405" y="139" font-size="14" fill="#9a6700" text-anchor="middle" font-weight="700" textLength="84.3" lengthAdjust="spacingAndGlyphs">2026-12-04</text>
+  <g transform="translate(566 138) scale(0.95)"><path d="M0-17v-9" stroke="#9a6700" stroke-width="3"/><circle cy="-27" r="4" fill="#9a6700"/><rect x="-20" y="-17" width="40" height="34" rx="8" fill="#9a6700"/><circle cx="-8" cy="-2" r="4" fill="#fff"/><circle cx="8" cy="-2" r="4" fill="#fff"/><path d="M-8 9h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+  <rect x="48" y="174" width="236" height="58" rx="8" fill="#dcebf4" stroke="#005180" stroke-width="2"/>
+  <path d="M64 194h150M64 212h110" stroke="#005180" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+  <path d="M296 203H520" stroke="#005180" stroke-width="3" fill="none"/><path d="M511 195l10 8-10 8" stroke="#005180" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="346" y="187" width="118" height="32" rx="16" fill="#fff" stroke="#005180" stroke-width="2"/>
+  <text x="405" y="208" font-size="14" fill="#005180" text-anchor="middle" font-weight="700" textLength="84.3" lengthAdjust="spacingAndGlyphs">2026-12-05</text>
+  <g transform="translate(566 206) scale(0.95)" fill="#005180"><circle cx="0" cy="-15" r="11"/><path d="M-21 21a21 20 0 0 1 42 0z"/></g>
+</svg>

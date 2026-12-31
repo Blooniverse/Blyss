@@ -1,6 +1,11 @@
 ---
 title: Schlank und sicher
 description: Drei Abhängigkeiten, ein Server ohne jede und einfache statische Dateien bieten wenig Angriffsfläche, und Links zu anderen Websites bleiben sicher.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 7
 translationKey: demo-reach-lean-and-secure
 ---

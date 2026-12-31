@@ -1,6 +1,11 @@
 ---
 title: Hinweisboxen
 description: Anmerkungen, Tipps und Warnungen, die sich vom Text abheben, in zehn Arten und vier Farben.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 2
 translationKey: demo-rich-texts-callouts
 ---

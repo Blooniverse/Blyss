@@ -1,6 +1,11 @@
 ---
 title: Citations
 description: Sources cited by a short key and listed below the text, in one style and linked both ways.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 8
 translationKey: demo-rich-texts-citations
 ---

@@ -1,6 +1,11 @@
 ---
 title: Github-Alerts
 description: Hinweisboxen in der Schreibweise von Github, damit dasselbe Markdown auf Ihrer Website und in einem Repository gut aussieht.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 3
 translationKey: demo-rich-texts-alerts
 ---

@@ -1,6 +1,11 @@
 ---
 title: Components
 description: Galleries, sliders, diagrams, charts, players and a live Markdown editor, each placed on a page with its own block.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 4
 translationKey: demo-components
 ---

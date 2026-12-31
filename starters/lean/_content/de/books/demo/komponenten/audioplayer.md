@@ -1,6 +1,11 @@
 ---
 title: Audioplayer
 description: Spielen Sie eine Liste von Klängen, Musik oder Podcastfolgen in einem kompakten Player ab.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 3
 translationKey: demo-components-audio-player
 ---

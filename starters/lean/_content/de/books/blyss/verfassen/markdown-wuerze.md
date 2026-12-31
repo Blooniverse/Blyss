@@ -1,6 +1,11 @@
 ---
 title: Markdown-Würze
 description: Wie Sie Aufgabenlisten, Hinweisboxen und hervorgehobenen Code sowie Formeln, Abbildungen, Karten, Diagramme, kleine Rollen, Quellenangaben und Fußnoten in Markdown schreiben.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 4
 translationKey: blyss-markdown-spice
 ---

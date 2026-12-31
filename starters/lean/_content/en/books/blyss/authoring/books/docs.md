@@ -1,6 +1,11 @@
 ---
 title: Docs
 description: How to add a doc and a section to the documentation.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: blyss-docs
 ---

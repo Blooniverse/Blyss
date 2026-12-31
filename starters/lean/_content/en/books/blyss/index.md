@@ -1,6 +1,11 @@
 ---
 title: Documentation
 description: Write the content of a Blyss website, and configure, design, install and publish it.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 translationKey: blyss
 ---
 

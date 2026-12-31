@@ -1,6 +1,11 @@
 ---
 title: The lean theme
 description: How a Blyss website looks out of the box, from the coloured frame and top bar to the cards and footer.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: demo-look-theme
 ---

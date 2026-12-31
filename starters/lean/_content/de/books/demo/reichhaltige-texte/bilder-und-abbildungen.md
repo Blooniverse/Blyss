@@ -1,6 +1,11 @@
 ---
 title: Bilder und Abbildungen
 description: Bilder mit Bildunterschrift, Größe und Ausrichtung, automatisch nummeriert und nebeneinander gezeigt.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 6
 translationKey: demo-rich-texts-figures
 ---

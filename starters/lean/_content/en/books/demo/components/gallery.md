@@ -1,6 +1,11 @@
 ---
 title: Gallery
 description: Show a series of images as a strip that visitors browse, enlarge and read the captions of.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 4
 translationKey: demo-components-gallery
 ---

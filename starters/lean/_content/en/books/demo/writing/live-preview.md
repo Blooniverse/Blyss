@@ -1,6 +1,11 @@
 ---
 title: Live preview
 description: Save a file, and your browser shows the change a moment later, drafts included.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 8
 translationKey: demo-writing-live-preview
 ---

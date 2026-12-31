@@ -1,6 +1,11 @@
 ---
 title: Vorlagen und Gestaltung
 description: HTML-Vorlagen, Layout, Hero, Overlay und Schriften anpassen.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 5
 translationKey: blyss-templates
 ---

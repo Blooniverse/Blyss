@@ -1,6 +1,11 @@
 ---
 title: Drafts
 description: Mark a text as a draft, and it shows up in your preview but never on the live website.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 7
 translationKey: demo-writing-drafts
 ---

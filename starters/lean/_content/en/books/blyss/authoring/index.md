@@ -1,6 +1,11 @@
 ---
 title: Authoring
 description: Write docs, pages and posts, translate them and spice up their Markdown.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 2
 translationKey: blyss-authoring
 ---

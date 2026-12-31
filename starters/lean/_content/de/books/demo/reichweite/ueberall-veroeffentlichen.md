@@ -1,6 +1,11 @@
 ---
 title: Überall veröffentlichen
 description: Eine Blyss-Website ist ein Ordner einfacher Dateien, den jeder Webserver ausliefert, mit fertigen Einstellungen für verbreitete Hosts.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 4
 translationKey: demo-reach-publish-anywhere
 ---

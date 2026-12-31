@@ -1,6 +1,11 @@
 ---
 title: Agentic co-authoring
 description: How a human and an AI agent write a text together, in turns that the page attributes and dates.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 3
 translationKey: blyss-agentic-co-authoring
 ---

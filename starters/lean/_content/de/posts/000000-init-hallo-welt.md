@@ -4,7 +4,7 @@ description: Small source. Big expression.
 date: 2000-01-01
 authors: Blyss SSG
 translationKey: 000000-init-hello-world
-tags: [Blyss, Markdown]
+tags: [blyss, markdown]
 ---
 
 ![Blyss-Illustration](/assets/img/blyss/blyss-showcase-github.svg)

@@ -1,6 +1,11 @@
 ---
 title: Veröffentlichung
 description: SEO, Datenschutz und statisches Hosting einschließlich Azure vorbereiten.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 8
 translationKey: blyss-deployment
 ---
