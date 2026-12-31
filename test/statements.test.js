@@ -97,6 +97,11 @@ describe("the statements that a website adds to its JSON-LD", () => {
       about: [{ "@id": `${vocabularies.dcterms}a/1` }, { "@id": "urn:isbn:1" }, { "@id": "https://example.org/" }] }]);
   });
 
+  test("takes a declared prefix in an @id that could not start a URL", () => {
+    const [node] = siteStatementsOf({ statements: [{ "@id": "my_terms:a" }], baseUrl: url }, { my_terms: "https://example.org/terms#" });
+    assert.equal(node["@id"], "https://example.org/terms#a");
+  });
+
   test("adds those of the website to the home pages and the graphs, not to every page", async () => {
     for (const language of ["en", "de"]) {
       for (const graph of [await jsonLdOf(language), await graphOf(language)]) {

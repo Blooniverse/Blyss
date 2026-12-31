@@ -66,7 +66,7 @@ export function siteStatementsOf({ statements = [], baseUrl }, vocabularies) {
     if (!isObject(value)) throw fail(`${quoted(value) ?? String(value)} is no value.\nWrite a text, a number, true, false, a node or a list of these.`);
     return Object.fromEntries(Object.entries(value).map(([term, item]) => {
       if (term === "@id") {
-        if (typeof item !== "string" || !(/^#./.test(item) || URL.canParse(item))) {
+        if (typeof item !== "string" || !(/^#./.test(item) || URL.canParse(expandId(item, vocabularies)))) {
           throw fail(`the @id ${quoted(item)} must be a URL, or start with # for a node of the website, as in "#publisher".`);
         }
         return [term, item.startsWith("#") ? siteUrl + item : expandId(item, vocabularies)];
