@@ -23,7 +23,7 @@ import { assertSite, basePathOf, booksOf, isBookName, layoutOf, orderBooks, refu
 import { isEmpty, licenceRequirement, licenceUrl, peopleOf, readPeople } from "./people.js";
 import { arrangeRegions } from "./regions.js";
 import { renderSitemap } from "./sitemap.js";
-import { assertAdds, siteStatementsOf, statementsOf, vocabulariesOf } from "./statements.js";
+import { assertSiteAdds, siteStatementsOf, statementsOf, vocabulariesOf } from "./statements.js";
 import { arrangeBooks } from "./book.js";
 import { assertMainNavigation, mainNavigationOf } from "./navigation.js";
 import { indexTranslations } from "./translations.js";
@@ -268,7 +268,7 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
     uselessFieldsOf({ ...metadata, slug: isIndex || isPage404 ? metadata.slug : undefined }, type, isPage404).forEach(message => notices.add(message));
     if (isPage404) {
       // No list leads to a missing page, so its tags are only checked.
-      return { sourceFile, languageKey, languageConfig, type, metadata, markdown, tags: [], notices: [...notices], draft, notFound: true, ...locate([languageKey], '404.html') };
+      return { sourceFile, languageKey, languageConfig, type, metadata, markdown, tags: [], statements, notices: [...notices], draft, notFound: true, ...locate([languageKey], '404.html') };
     }
     const slug = metadata.slug || filename;
     // Each of these names is one part of the URL and one directory of the output: with a "/" or as "..", it would
@@ -505,12 +505,7 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   }, { sequential: true });
   // The home pages have the statements of the website, so that they are also about nodes that only other pages describe.
   const { statements } = config.site;
-  for (const record of records.filter(record => kindOf(record) !== "home")) {
-    for (const node of jsonLdOf.get(record)["@graph"]) {
-      const added = statements.find(({ "@id": id }) => id === node["@id"]);
-      if (added) assertAdds(node, added, "Cannot use site.statements");
-    }
-  }
+  for (const record of records.filter(record => kindOf(record) !== "home")) assertSiteAdds(jsonLdOf.get(record)["@graph"], statements);
   for (const file of generated.filter(file => file.setting === "exports.graph")) {
     const own = records.filter(record => record.languageKey === file.languageKey && !record.notFound).map(record => jsonLdOf.get(record));
     file.text = renderGraph([...own, { "@graph": statements }]);

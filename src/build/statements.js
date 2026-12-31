@@ -83,6 +83,8 @@ export function siteStatementsOf({ statements = [], baseUrl }, vocabularies) {
     if (ids.has(id)) throw fail(`two of its nodes have the @id ${quoted(id)}.\nUnite them.`);
     ids.add(id);
   }
+  // Without a home page, no page has these terms, only the graph of its language.
+  contextOf(vocabularies, nodes);
   return nodes;
 }
 
@@ -114,6 +116,18 @@ export function assertAdds(node, statements, where) {
   const taken = Object.keys(statements).find(term => term !== "@id" && node[term] !== undefined);
   if (taken !== undefined) {
     throw new BlyssError(`${where}: Blyss already writes ${quoted(taken)} of ${node["@id"]}.\nRemove that statement: statements only add to the JSON-LD.`);
+  }
+}
+
+// The nodes that statements describe, also within one another. An @id alone only names a node.
+const describedIn = value => (Array.isArray(value) ? value.flatMap(describedIn) : !isObject(value) ? []
+  : [...(value["@id"] !== undefined && Object.keys(value).length > 1 ? [value] : []), ...Object.values(value).flatMap(describedIn)]);
+
+// Refuses the statements of the website that set what a graph tells of its nodes, before they are added to it.
+export function assertSiteAdds(graph, statements) {
+  for (const described of describedIn(statements)) {
+    const node = graph.find(({ "@id": id }) => id === described["@id"]);
+    if (node) assertAdds(node, described, "Cannot use site.statements");
   }
 }
 

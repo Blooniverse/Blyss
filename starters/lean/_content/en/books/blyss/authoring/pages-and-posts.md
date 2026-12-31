@@ -171,6 +171,7 @@ statements: [
 
 - `vocabularies` gives each prefix the URL that its terms start with. That URL ends in `/` or `#`: otherwise the URL and the term would run into one word. The `@context` of every page then lists the prefixes after Schema.org.
 - `statements` is a list of nodes in JSON-LD. The `@id` tells what a node describes: a URL or (with `#` at its start) a part of the website. Blyss itself writes `#publisher` and `#website`.
+- A node can hold others, as `about: { "@id": "#topics" }` does. The same rules apply to them.
 - These nodes stand on the home pages and in the [graph of each language](/en/books/blyss/deployment/#for-ai-agents-and-other-programs), not on every page.
 
 Statements only add. The build stops if one sets a field that Blyss already writes, such as `headline`. It also stops at a prefix without a declaration. Blyss does not check whether a vocabulary has a term. The [validator of Schema.org](https://validator.schema.org/) finds misspelt terms of Schema.org.

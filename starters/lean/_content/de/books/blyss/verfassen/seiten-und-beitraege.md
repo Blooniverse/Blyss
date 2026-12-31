@@ -174,6 +174,7 @@ statements: [
 
 - `vocabularies` gibt jedem Präfix die URL, mit der seine Begriffe beginnen. Diese URL endet auf `/` oder `#`: Sonst verschmelzen die URL und der Begriff zu einem Wort. Der `@context` jeder Seite nennt die Präfixe dann nach Schema.org.
 - `statements` ist eine Liste von Knoten in JSON-LD. Die `@id` sagt, was ein Knoten beschreibt: eine URL oder, mit `#` am Anfang, einen Teil der Website. Blyss selbst schreibt `#publisher` und `#website`.
+- Ein Knoten kann andere enthalten, wie `about: { "@id": "#topics" }`. Für sie gelten dieselben Regeln.
 - Diese Knoten stehen auf den Startseiten und im [Graphen jeder Sprache](/de/books/blyss/bereitstellung/#für-ki-agenten-und-andere-programme), nicht auf jeder Seite.
 
 Aussagen ergänzen nur. Der Build stoppt, wenn eine von ihnen ein Feld setzt, das Blyss bereits schreibt, etwa `headline`. Er stoppt auch bei einem Präfix, das nicht festgelegt ist. Blyss prüft nicht, ob ein Vokabular einen Begriff kennt. Falsch geschriebene Begriffe von Schema.org findet der [Validator von Schema.org](https://validator.schema.org/).

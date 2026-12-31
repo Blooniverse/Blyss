@@ -1,5 +1,5 @@
 import { describeSource } from "./source-nodes.js";
-import { assertAdds, contextOf } from "./statements.js";
+import { assertAdds, assertSiteAdds, contextOf } from "./statements.js";
 
 function absoluteUrl(baseUrl, pathname = "/") {
   return new URL(pathname.replace(/^\//, ""), `${baseUrl.replace(/\/$/, "")}/`).href;
@@ -185,9 +185,9 @@ export function createJsonLd({ site, record, file, contributions = [], sources =
     Object.assign(text, record.statements);
   }
   graph.push(...nodes.values());
+  assertSiteAdds(graph, statements);
   for (const added of statements) {
     const node = graph.find(({ "@id": id }) => id === added["@id"]);
-    if (node) assertAdds(node, added, "Cannot use site.statements");
     if (node) Object.assign(node, added);
     else graph.push(added);
   }

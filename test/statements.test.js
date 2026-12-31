@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { siteStatementsOf } from "../src/build/statements.js";
 import { useTestContent } from "./site.js";
 
 const cli = fileURLToPath(new URL("../bin/blyss.js", import.meta.url));
@@ -48,6 +49,7 @@ describe("the statements that a website adds to its JSON-LD", () => {
   about: [${topic["@id"]}, A topic]
   skos:example:`);
       await text(`${language}/pages/stated.md`, "statements:\n  about: A topic");
+      await text(`${language}/pages/404.md`, "statements:\n  about: A missing page");
     }
     const result = run("build");
     assert.equal(result.status, 0, result.stderr);
@@ -74,6 +76,19 @@ describe("the statements that a website adds to its JSON-LD", () => {
       }
       assert.equal(nodeOf(await jsonLdOf(`${language}/pages/stated`), `${url}${language}/pages/stated/#webpage`).about, "A topic");
     }
+  });
+
+  test("adds those of a not-found page, also where hosts look for it", async () => {
+    for (const [path, language] of [["en/404.html", "en"], ["de/404.html", "de"], ["404.html", "en"]]) {
+      const html = await readFile(join(site, "public", path), "utf8");
+      const graph = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1]);
+      assert.equal(nodeOf(graph, `${url}${language}/404.html#webpage`).about, "A missing page", path);
+    }
+  });
+
+  test("refuses a prefix that is a term of the website's statements, also without a home page", () => {
+    const vocabularies = { about: "https://example.org/" };
+    assert.throws(() => siteStatementsOf({ statements: [{ "@id": "#a", about: "A" }], baseUrl: url }, vocabularies), { name: "BlyssError", message: /^Cannot use site\.vocabularies\.about: / });
   });
 
   test("adds those of the website to the home pages and the graphs, not to every page", async () => {
@@ -106,6 +121,8 @@ describe("the statements that a website adds to its JSON-LD", () => {
         [{ statements: [{ "@id": "#a", about: { "prov:value": 1 } }] }, '"prov:value" has the prefix "prov", which site.vocabularies does not declare.'],
         [{ statements: [{ "@id": "#a", "@type": "prov:Agent" }] }, '"prov:Agent" has the prefix "prov"'],
         [{ statements: [{ "@id": "#publisher", name: "Another" }] }, `Cannot use site.statements: Blyss already writes "name" of ${url}#publisher.`],
+        [{ statements: [{ "@id": "#website", about: [{ "@id": "#publisher", name: "Another" }] }] }, `Cannot use site.statements: Blyss already writes "name" of ${url}#publisher.`],
+        [{ statements: [{ "@id": "#a", about: { "@id": `${url}en/posts/stated/#article`, headline: "Another" } }], vocabularies }, 'Blyss already writes "headline" of'],
         // Only the post describes this node.
         [{ vocabularies, statements: [{ "@id": `${url}en/posts/stated/#article`, headline: "Another" }] }, `Cannot use site.statements: Blyss already writes "headline" of ${url}en/posts/stated/#article.`]
       ]) {
