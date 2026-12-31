@@ -47,6 +47,12 @@ function assertTerm(term, vocabularies, fail) {
   }
 }
 
+// An @id with its URL in place of a prefix, so that ex:publisher and the URL that it stands for are the same node.
+function expandId(id, vocabularies) {
+  const [, prefix, rest] = /^([^:]+):(?!\/\/)(.*)$/.exec(id) ?? [];
+  return prefix !== undefined && Object.hasOwn(vocabularies, prefix) ? vocabularies[prefix] + rest : id;
+}
+
 // The nodes of site.statements, in JSON-LD. An @id that starts with # is one of the website, such as #publisher.
 export function siteStatementsOf({ statements = [], baseUrl }, vocabularies) {
   const fail = problem => new BlyssError(`Cannot use site.statements: ${problem}`);
@@ -63,7 +69,7 @@ export function siteStatementsOf({ statements = [], baseUrl }, vocabularies) {
         if (typeof item !== "string" || !(/^#./.test(item) || URL.canParse(item))) {
           throw fail(`the @id ${quoted(item)} must be a URL, or start with # for a node of the website, as in "#publisher".`);
         }
-        return [term, item.startsWith("#") ? siteUrl + item : item];
+        return [term, item.startsWith("#") ? siteUrl + item : expandId(item, vocabularies)];
       }
       if (term === "@type") {
         for (const type of [item].flat()) {

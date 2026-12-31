@@ -91,6 +91,12 @@ describe("the statements that a website adds to its JSON-LD", () => {
     assert.throws(() => siteStatementsOf({ statements: [{ "@id": "#a", about: "A" }], baseUrl: url }, vocabularies), { name: "BlyssError", message: /^Cannot use site\.vocabularies\.about: / });
   });
 
+  test("writes an @id with a prefix as its URL, also within a node, and any other as it is", () => {
+    const statements = [{ "@id": "skos:Concept", about: [{ "@id": "dcterms:a/1" }, { "@id": "urn:isbn:1" }, { "@id": "https://example.org/" }] }];
+    assert.deepEqual(siteStatementsOf({ statements, baseUrl: url }, vocabularies), [{ "@id": `${vocabularies.skos}Concept`,
+      about: [{ "@id": `${vocabularies.dcterms}a/1` }, { "@id": "urn:isbn:1" }, { "@id": "https://example.org/" }] }]);
+  });
+
   test("adds those of the website to the home pages and the graphs, not to every page", async () => {
     for (const language of ["en", "de"]) {
       for (const graph of [await jsonLdOf(language), await graphOf(language)]) {
@@ -123,6 +129,8 @@ describe("the statements that a website adds to its JSON-LD", () => {
         [{ statements: [{ "@id": "#publisher", name: "Another" }] }, `Cannot use site.statements: Blyss already writes "name" of ${url}#publisher.`],
         [{ statements: [{ "@id": "#website", about: [{ "@id": "#publisher", name: "Another" }] }] }, `Cannot use site.statements: Blyss already writes "name" of ${url}#publisher.`],
         [{ statements: [{ "@id": "#a", about: { "@id": `${url}en/posts/stated/#article`, headline: "Another" } }], vocabularies }, 'Blyss already writes "headline" of'],
+        [{ vocabularies: { ...vocabularies, ex: `${url}#` }, statements: [{ "@id": "ex:publisher", name: "Another" }] }, `Blyss already writes "name" of ${url}#publisher.`],
+        [{ vocabularies: { ...vocabularies, ex: `${url}#` }, statements: [{ "@id": "#a" }, { "@id": "ex:a" }] }, `two of its nodes have the @id "${url}#a".`],
         // Only the post describes this node.
         [{ vocabularies, statements: [{ "@id": `${url}en/posts/stated/#article`, headline: "Another" }] }, `Cannot use site.statements: Blyss already writes "headline" of ${url}en/posts/stated/#article.`]
       ]) {
