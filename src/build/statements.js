@@ -16,8 +16,12 @@ const termPattern = new RegExp(`^(?:(${name}):)?${name}$`, "u");
 const aliases = ["id", "type"];
 const keywords = ["@id", "@type", "@value", "@language", "@list", "@set"];
 
-// The prefixes of site.vocabularies, each with the URL that its terms start with.
-export function vocabulariesOf({ vocabularies = {} }) {
+// What site.provenance describes contributions with (see json-ld.js), PROV-O, and the types of its dates.
+const ofProvenance = { prov: "http://www.w3.org/ns/prov#", xsd: "http://www.w3.org/2001/XMLSchema#" };
+
+// The prefixes of site.vocabularies, each with the URL that its terms start with, and those that site.provenance needs.
+export function vocabulariesOf({ vocabularies = {}, provenance = false }) {
+  if (typeof provenance !== "boolean") throw refuse("site.provenance", provenance, "true or false");
   if (!isObject(vocabularies)) {
     throw refuse("site.vocabularies", vocabularies, 'an object of prefixes and their URLs, such as { dcterms: "http://purl.org/dc/terms/" }');
   }
@@ -33,7 +37,13 @@ export function vocabulariesOf({ vocabularies = {} }) {
       throw new BlyssError(`Cannot use site.vocabularies.${prefix}: it is Schema.org, whose terms need no prefix.\nRemove it, and write a term as in "about".`);
     }
   }
-  return vocabularies;
+  if (!provenance) return vocabularies;
+  for (const [prefix, url] of Object.entries(ofProvenance)) {
+    if (Object.hasOwn(vocabularies, prefix) && vocabularies[prefix] !== url) {
+      throw refuse(`site.vocabularies.${prefix}`, vocabularies[prefix], `"${url}" with site.provenance, which uses that prefix`);
+    }
+  }
+  return { ...ofProvenance, ...vocabularies };
 }
 
 function assertTerm(term, vocabularies, fail) {

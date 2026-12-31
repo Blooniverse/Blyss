@@ -40,6 +40,7 @@ Stand: 31. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 - [Mehr über Verfassende und Texte](/de/books/blyss/verfassen/seiten-und-beitraege/#verfassende-lizenz-und-bild) im Front Matter: Verfassende mit Feldern wie `orcid` und `affiliations`; dazu eine Lizenz und ein Bild für die strukturierten Daten ([#215](https://github.com/Blooniverse/Blyss/pull/215))
 - [Ein Front Matter](/de/books/blyss/verfassen/seiten-und-beitraege/#front-matter-und-urls) für Seiten, Beiträge und Dokumente: Untertitel, Daten, Verfassende und Schlagwörter wirken bei allen gleich ([#218](https://github.com/Blooniverse/Blyss/pull/218))
 - [Eigene Aussagen](/de/books/blyss/verfassen/seiten-und-beitraege/#eigene-aussagen) in den strukturierten Daten, mit dem Feld `statements`, einem Zusatz von Blyss ([#223](https://github.com/Blooniverse/Blyss/pull/223))
+- [Die Herkunft](/de/books/blyss/agentisches-co-authoring/#herkunft-für-programme) der Wechsel von Menschen und KI-Agenten in den strukturierten Daten, ein Zusatz von Blyss ([#224](https://github.com/Blooniverse/Blyss/pull/224))
 
 </div>
 

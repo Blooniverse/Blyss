@@ -179,7 +179,7 @@ statements: [
 
 Aussagen ergänzen nur. Der Build stoppt, wenn eine von ihnen ein Feld setzt, das Blyss bereits schreibt, etwa `headline`. Er stoppt auch bei einem Präfix, das nicht festgelegt ist. Blyss prüft nicht, ob ein Vokabular einen Begriff kennt. Falsch geschriebene Begriffe von Schema.org findet der [Validator von Schema.org](https://validator.schema.org/).
 
-Ohne diese Einstellungen nutzt das JSON-LD allein Schema.org.
+Ohne diese Einstellungen und [`site.provenance`](/de/books/blyss/agentisches-co-authoring/#herkunft-für-programme) nutzt das JSON-LD allein Schema.org.
 
 ## Entwürfe
 

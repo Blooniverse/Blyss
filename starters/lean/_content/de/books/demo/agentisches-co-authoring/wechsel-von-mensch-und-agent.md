@@ -46,7 +46,7 @@ Auch Suchmaschinen erfahren, wer mitgeschrieben hat: aus den strukturierten Date
 ]
 ```
 
-Ein Mensch ist eine `Person`, ein Agent eine `SoftwareApplication`. Ein Wechsel eines Menschen ohne Namen (wie der letzte) gehört dem Herausgeber der Website.
+Ein Mensch ist eine `Person`, ein Agent eine `SoftwareApplication`. Ein Wechsel eines Menschen ohne Namen (wie der letzte) gehört dem Herausgeber der Website. Mit `site.provenance` beschreibt Blyss auch jeden Wechsel mit seinem Datum; siehe [Herkunft für Programme](/de/books/blyss/agentisches-co-authoring/#herkunft-für-programme).
 
 ## Der Code
 

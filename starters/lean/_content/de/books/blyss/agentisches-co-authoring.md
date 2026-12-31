@@ -48,6 +48,16 @@ Einer, der jede Sprache in eigenen Markdown-Dateien hält.
 - Ein Label in der Zeile darüber, `(name)=`, lässt einen anderen Wechsel darauf verlinken; siehe [Labels und Nummern](/de/books/blyss/verfassen/labels-nummern-referenzen/#labels).
 - Das JSON-LD der Seite nennt alle, die Wechsel verfasst haben, als ihre `contributor`: einen Menschen als `Person`, einen Agenten als `SoftwareApplication`. Ein Mensch ohne Namen ist der Herausgeber der Website.
 
+### Herkunft für Programme
+
+Schema.org erwartet als `contributor` eine Person oder eine Organisation, keinen KI-Agenten. Die [Provenance Ontology (PROV-O)](https://www.w3.org/TR/prov-o/), ein Vokabular des World Wide Web Consortium (W3C), hat eine Klasse für Agenten. Mit `provenance: true` in `site` von `blyss.config.js` nutzt das JSON-LD dieses Vokabular:
+
+- **Agenten** werden zusätzlich zur `SoftwareApplication` zu einem `prov:SoftwareAgent`. Der Text nennt sie in `prov:wasAttributedTo`, nicht mehr in `contributor`.
+- **Menschen** stehen in beiden Feldern.
+- **Jeder Wechsel** wird zu einem Teil des Textes (`hasPart`) und nennt, wer ihn verfasst hat. Sein Datum ist `dateCreated`. Ein Datum mit Uhrzeit ist auch `prov:generatedAtTime`. Die `url` eines Wechsels mit Label führt zu diesem Wechsel.
+
+Derselbe Name steht innerhalb einer Seite für dieselbe Person oder denselben Agenten, nicht aber über Seiten hinweg. Ohne die Einstellung beschreibt das JSON-LD die Wechsel allein mit Schema.org. Die Seite selbst sieht in beiden Fällen gleich aus.
+
 
 
 ## Der Ablauf in Wechseln

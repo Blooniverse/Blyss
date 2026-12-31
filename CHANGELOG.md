@@ -147,6 +147,11 @@
   matter, the name of a field can now have a prefix, as in
   `skos:note: A text`. A line such as `title:Foo: bar`, without a space
   after its first colon, is thus the field `title:Foo`, as in YAML.
+- **Provenance of contributions in the JSON-LD**: `site.provenance: true` in
+  `blyss.config.js` describes each `{contribution}` as a part of its text,
+  with its author and its date, in the vocabulary PROV-O. An AI agent is
+  then a `prov:SoftwareAgent` in `prov:wasAttributedTo`, no longer a
+  `contributor`. Without the setting, the JSON-LD stays as it is.
 - **Dates of pages in the JSON-LD**: the `date` and `dateModified` of a page
   are now in its JSON-LD, as those of posts and docs were already.
 - **Copy Markdown on pages and posts**: the button now stands at the top

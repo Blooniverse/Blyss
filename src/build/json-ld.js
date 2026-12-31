@@ -17,6 +17,38 @@ function contributorsOf(contributions, publisherId) {
   return [...contributors.values()];
 }
 
+// xsd:dateTime needs the seconds, which a date may lack.
+const dateTimeOf = date => date.replace(/(T\d{2}:\d{2})(?!:)/, "$1:00");
+
+// The contributions of a page with their authors in PROV-O, for site.provenance: each contribution is a part of the text
+// that is attributed to its author, an agent as a prov:SoftwareAgent. The same name of the same kind is the same author
+// within the page, by an @id of its own. Returns the parts, all authors and the humans among them, each by its @id.
+function attribute(contributions, { publisherId, canonicalUrl, addNode }) {
+  const authors = new Map();
+  const humans = new Map();
+  const parts = contributions.map(({ by, author, word, date, label }, index) => {
+    const isAgent = by === "agent";
+    const name = author || (isAgent ? word : undefined);
+    const reference = name === undefined ? { "@id": publisherId } : addNode({
+      "@type": isAgent ? ["SoftwareApplication", "prov:SoftwareAgent"] : "Person",
+      "@id": `${canonicalUrl}#${by}-${encodeURIComponent(name)}`, name
+    });
+    authors.set(reference["@id"], reference);
+    if (!isAgent) humans.set(reference["@id"], reference);
+    return addNode({
+      "@type": "CreativeWork",
+      // Not its label, which could be the name of another node, such as article.
+      "@id": `${canonicalUrl}#contribution-${index + 1}`,
+      url: label === undefined ? undefined : `${canonicalUrl}#${encodeURIComponent(label)}`,
+      dateCreated: date,
+      // Only a date with its time tells when.
+      "prov:generatedAtTime": date?.includes("T") ? { "@value": dateTimeOf(date), "@type": "xsd:dateTime" } : undefined,
+      "prov:wasAttributedTo": reference
+    });
+  });
+  return { parts, authors: [...authors.values()], humans: [...humans.values()] };
+}
+
 const oneOrMany = values => (values.length > 1 ? values : values[0]);
 const distinct = values => [...new Map(values.map(value => [JSON.stringify(value), value])).values()];
 
@@ -179,7 +211,14 @@ export function createJsonLd({ site, record, file, contributions = [], sources =
   if (record.metadata.dateModified) text.dateModified = record.metadata.dateModified;
   if (record.license) text.license = record.license;
   if (record.image) text.image = absoluteUrl(site.baseUrl, record.image);
-  if (contributions.length) text.contributor = contributorsOf(contributions, publisherId);
+  if (contributions.length && site.provenance) {
+    const { parts, authors: attributed, humans } = attribute(contributions, { publisherId, canonicalUrl, addNode });
+    if (humans.length) text.contributor = humans;
+    text["prov:wasAttributedTo"] = attributed;
+    text.hasPart = parts;
+  } else if (contributions.length) {
+    text.contributor = contributorsOf(contributions, publisherId);
+  }
   if (record.statements) {
     assertAdds(text, record.statements, `Cannot build ${file}`);
     Object.assign(text, record.statements);

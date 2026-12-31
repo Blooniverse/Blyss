@@ -176,7 +176,7 @@ statements: [
 
 Statements only add. The build stops if one sets a field that Blyss already writes, such as `headline`. It also stops at a prefix without a declaration. Blyss does not check whether a vocabulary has a term. The [validator of Schema.org](https://validator.schema.org/) finds misspelt terms of Schema.org.
 
-Without these settings, the JSON-LD uses Schema.org alone.
+Without these settings and [`site.provenance`](/en/books/blyss/agentic-co-authoring/#provenance-for-programs), the JSON-LD uses Schema.org alone.
 
 ## Drafts
 
