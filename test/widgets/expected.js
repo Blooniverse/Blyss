@@ -20,6 +20,6 @@ export const expected = {
   exports: { blyss: ["render", false], myst: ["render", false] }
 };
 
-// The errors that nothing catches, on the page with all of these widgets. Myst calls what initialize has returned once
-// the widget goes, even if it is an object, as that of exports.mjs.
+// The errors on the page with all of these widgets that none of them catches; one from a widget starts with its name.
+// Myst calls what initialize has returned once the widget goes, even if it is an object, as that of exports.mjs.
 export const errors = { blyss: [], myst: ["TypeError: it is not a function"] };

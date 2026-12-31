@@ -98,11 +98,21 @@ async function freePort() {
   return port;
 }
 
-// Runs in Chrome, in the page of the widgets before its own scripts: keeps the errors that nothing catches.
+// Runs in Chrome, in the page of the widgets before its own scripts: keeps the errors that nothing catches, and those
+// that Blyss or Myst catches and logs, as when a widget fails to show. Each names the widget that it comes from, if any.
 function watch() {
   window.afmErrors = [];
-  window.addEventListener("error", event => window.afmErrors.push(event.message));
-  window.addEventListener("unhandledrejection", event => window.afmErrors.push(String(event.reason)));
+  const keep = error => {
+    const [, name] = String(error?.stack).match(/\/([\w-]+?)(?:-[0-9a-f]{8,})?\.mjs/) ?? []; // Myst adds a hash
+    window.afmErrors.push(`${name ? `${name}: ` : ""}${error}`);
+  };
+  window.addEventListener("error", event => keep(event.error ?? event.message));
+  window.addEventListener("unhandledrejection", event => keep(event.reason));
+  const { error: log } = console;
+  console.error = (...given) => {
+    for (const value of given) if (value instanceof Error) keep(value);
+    log.apply(console, given);
+  };
   document.currentScript.remove(); // React expects the page as Myst has made it
 }
 const watched = body => String(body).replace(/<head[^>]*>/, head => `${head}<script>(${watch})()</script>`);
@@ -203,8 +213,8 @@ try {
     const site = await build(join(folder, host));
     const { seen, errors: thrown } = await record(site, host, folder);
     await site.stop?.();
-    // The theme of Myst is minified and can show a widget more than once: neither names nor numbers mean anything.
-    const kinds = [...new Set(thrown.map(message => message.replace(/[\w$.]+ is not a function/, "it is not a function")))];
+    // The theme of Myst is minified and can show a widget more than once: neither its names nor the numbers mean anything.
+    const kinds = [...new Set(thrown.map(message => message.replace(/^TypeError: [\w$.]+ is not a function/, "TypeError: it is not a function")))];
     const results = [...names.map(name => [name, seen[name] ?? [], expected[name][host]]), ["(errors)", kinds, errors[host]]];
     for (const [name, found, given] of results) {
       const wanted = given.map(value => (value === undefined ? "(undefined)" : value));

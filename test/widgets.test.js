@@ -419,7 +419,9 @@ describe("the host of the widgets of the starter", () => {
     assert.deepEqual(names.sort(), Object.keys(expected).sort());
     try {
       for (const name of names) {
-        await leave(await place(await readFile(join(directory, `${name}.mjs`), "utf8"), { data: JSON.stringify(fixtureData) }));
+        const widget = await place(await readFile(join(directory, `${name}.mjs`), "utf8"), { data: JSON.stringify(fixtureData) });
+        assert.equal(widget.querySelector('[role="alert"]')?.textContent, undefined, name);
+        await leave(widget);
         assert.deepEqual(globalThis.afm?.[name], expected[name].blyss, name);
       }
     } finally {
