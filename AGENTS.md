@@ -137,6 +137,10 @@ Blyss depends on marked, Temml and highlight.js – none of which has dependenci
 ## Docs and changelog
 
 - Document a change that users notice in the starter's book, in both languages alike (`starters/lean/_content/en/books/blyss/` and `de/books/blyss/`). Document it also in `README.md` where that covers the subject.
+- Keep the dates of the docs in the starter's books, in each language whose text you add or change:
+  - **A new doc** gets the day of its addition as its `date`. It also gets the `authors` of the other docs: a group with `name: Blyss SSG`, `url: https://blyss-ssg.dev` and `github: Blooniverse`.
+  - **A changed doc** keeps its `date` and gets the day of the change as its `dateModified`, below `date`. It needs none while its `date` is still to come, or if readers do not see the change (such as a new `order` alone).
+  - **A doc that shows its own front matter, byline or JSON-LD** as an example, such as `search-engines-and-ai.md` in the demo book, gets the new date there too.
 - Add an entry to `CHANGELOG.md`, in the section of the unreleased version: `- **Topic**: what changed`. It goes under `### Breaking changes`, `### New features`, `### Changes` or `### Fixes`; these headings keep this order, so add a missing one in its place.
 - Leave `version` in `package.json`, the date of a version in `CHANGELOG.md` and the releases to the maintainer: `cd-prod-publish-npm.yml` publishes a Github release to npm.
 
