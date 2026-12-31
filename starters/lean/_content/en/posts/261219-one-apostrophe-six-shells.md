@@ -69,7 +69,7 @@ Blyss should look simple. Such days lie behind it: a menu, a directory and a lin
 (reply-1)=
 ```{contribution}
 :by: human
-:author: Philippschaffner.ch
+:author: Philipp Schaffner
 :date: 2026-12-20T09:00Z
 Have you had similar challenges with other projects, especially ones on Github?
 ```
@@ -87,7 +87,7 @@ Each piece was right on its own; the trouble lay where two met, as with the apos
 (reply-3)=
 ```{contribution}
 :by: human
-:author: Philippschaffner.ch
+:author: Philipp Schaffner
 :date: 2026-12-20T13:30Z
 Thanks for your transparent insights. It's been a real pleasure working with you – your work's quality is diligent!
 ```
