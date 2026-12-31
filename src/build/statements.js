@@ -51,10 +51,25 @@ function assertTerm(term, vocabularies, fail) {
   if (match === undefined || aliases.includes(term)) {
     throw fail(`${quoted(term)} is no term.\nWrite a term of Schema.org, as in "about", or one with a prefix, as in "dcterms:subject".`);
   }
-  if (prefix !== undefined && !Object.hasOwn(vocabularies, prefix)) {
-    throw fail(`${quoted(term)} has the prefix "${prefix}", which site.vocabularies does not declare.\n` +
-      `Add it to site.vocabularies of blyss.config.js, with the URL that its terms start with.`);
-  }
+  if (prefix !== undefined && !Object.hasOwn(vocabularies, prefix)) throw undeclared(term, prefix, fail);
+}
+
+const undeclared = (value, prefix, fail) => fail(`${quoted(value)} has the prefix "${prefix}", which site.vocabularies does not declare.\n` +
+  (prefix === "schema" ? 'Write a term of Schema.org without a prefix, as in "Person", or as its URL.'
+    : "Add it to site.vocabularies of blyss.config.js, with the URL that its terms start with."));
+
+// The prefixes that the context of Schema.org declares. The pages have that context, but the graphs do not (see
+// renderGraph in exports.js), so a value with one of these would mean something else there.
+const ofSchema = new RegExp("^(?:bibo|brick|cmns-(?:cls|col|dt|ge|id|loc|q|txt)|csvw|dc|dcam|dcat|dct|dctype|doap|eli|" +
+  "fibo-(?:be|fbc|fnd|pay)(?:-[a-z]+)+|foaf|gleif-L1|gs1|hydra|lcc-(?:3166-1|4217|cr|lr)|lrmoo|mo|odrl|og|org|owl|prof|prov|qb|rdf|rdfs|" +
+  "sarif|schema|sh|skos|snomed|sosa|ssn|time|unece|vann|vcard|void|wgs|xml|xsd)$");
+
+// Refuses an @id or a type whose prefix the website does not declare, such as foaf:Document, but no other URI, such as
+// urn:isbn:… or mailto:….
+function assertPrefix(value, vocabularies, fail) {
+  const [, prefix] = /^([^:]+):(?!\/\/)/.exec(value) ?? [];
+  if (prefix === undefined || Object.hasOwn(vocabularies, prefix)) return;
+  if (termPattern.test(value) || ofSchema.test(prefix)) throw undeclared(value, prefix, fail);
 }
 
 // An @id with its URL in place of a prefix, so that ex:publisher and the URL that it stands for are the same node.
@@ -79,14 +94,17 @@ export function siteStatementsOf({ statements = [], baseUrl }, vocabularies) {
         if (typeof item !== "string" || !(/^#./.test(item) || URL.canParse(expandId(item, vocabularies)))) {
           throw fail(`the @id ${quoted(item)} must be a URL, or start with # for a node of the website, as in "#publisher".`);
         }
+        assertPrefix(item, vocabularies, fail);
         return [term, item.startsWith("#") ? siteUrl + item : expandId(item, vocabularies)];
       }
       if (term === "@type") {
         for (const type of [item].flat()) {
           if (typeof type !== "string") throw fail(`the @type ${quoted(type)} is no text.\nWrite a type, as in "Organization".`);
-          if (!isWebAddress(type)) assertTerm(type, vocabularies, fail);
+          if (type.includes(":")) assertPrefix(type, vocabularies, fail);
+          else assertTerm(type, vocabularies, fail);
         }
-        return [term, item];
+        // The type of a text in HTML is the only term of Schema.org's context that is not one of Schema.org itself.
+        return [term, item === "HTML" ? "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML" : item];
       }
       if (!keywords.includes(term)) assertTerm(term, vocabularies, fail);
       return [term, read(item)];
@@ -102,6 +120,13 @@ export function siteStatementsOf({ statements = [], baseUrl }, vocabularies) {
   // Without a home page, no page has these terms, only the graph of its language.
   contextOf(vocabularies, nodes);
   return nodes;
+}
+
+// Refuses a type, or one of a list, with a prefix that the website does not declare. where starts the message.
+export function assertType(type, vocabularies, where) {
+  for (const value of [type].flat()) {
+    if (typeof value === "string") assertPrefix(value, vocabularies, problem => new BlyssError(`${where}: its type ${problem}`));
+  }
 }
 
 // The fields of the JSON-LD that the field statements of a text gives it: a web address names another node, and

@@ -23,7 +23,7 @@ import { assertSite, basePathOf, booksOf, isBookName, layoutOf, orderBooks, refu
 import { isEmpty, licenceRequirement, licenceUrl, peopleOf, readPeople } from "./people.js";
 import { arrangeRegions } from "./regions.js";
 import { renderSitemap } from "./sitemap.js";
-import { assertSiteAdds, siteStatementsOf, statementsOf, vocabulariesOf } from "./statements.js";
+import { assertSiteAdds, assertType, siteStatementsOf, statementsOf, vocabulariesOf } from "./statements.js";
 import { arrangeBooks } from "./book.js";
 import { assertMainNavigation, mainNavigationOf } from "./navigation.js";
 import { indexTranslations } from "./translations.js";
@@ -117,6 +117,7 @@ function sharedOf({ site }, warn) {
   const { license } = site;
   if (!isEmpty(license) && !licenceUrl(license)) throw refuse("site.license", license, licenceRequirement);
   const vocabularies = vocabulariesOf(site);
+  assertType(site.publisher.type, vocabularies, "Cannot use site.publisher");
   return { people: peopleOf(site, { fail, warn }), license: licenceUrl(license), vocabularies, statements: siteStatementsOf(site, vocabularies) };
 }
 
@@ -261,6 +262,7 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
     const notices = new Set();
     const authors = parseAuthors(file, frontMatter, config.site.people, message => notices.add(message));
     const license = parseLicence(file, metadata, config.site);
+    assertType(metadata.type, config.site.vocabularies, `Cannot build ${file}`);
     const statements = statementsOf(file, frontMatter, config.site.vocabularies);
     // pages/404.md becomes /<language>/404.html, the file name static hosts expect for "not found" pages.
     const isPage404 = type === 'page' && !nested.length && filename === '404';

@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { siteStatementsOf } from "../src/build/statements.js";
+import { assertType, siteStatementsOf } from "../src/build/statements.js";
 import { useTestContent } from "./site.js";
 
 const cli = fileURLToPath(new URL("../bin/blyss.js", import.meta.url));
@@ -38,7 +38,8 @@ describe("the statements that a website adds to its JSON-LD", () => {
       vocabularies,
       statements: [
         { "@id": "#publisher", sameAs: ["https://example.org/a", "https://example.org/b"], "dcterms:subject": { "@id": "#topics" } },
-        { "@id": "#topics", "@type": ["DefinedTermSet", "skos:ConceptScheme"], name: "Topics </script>" }
+        { "@id": "#topics", "@type": ["DefinedTermSet", "skos:ConceptScheme"], name: "Topics </script>" },
+        { "@id": "urn:isbn:9780141439761", about: { "@id": "skos:Concept" } }
       ]
     });
     for (const language of ["en", "de"]) {
@@ -59,7 +60,7 @@ describe("the statements that a website adds to its JSON-LD", () => {
 
   test("declares the vocabularies in the context of every page and graph", async () => {
     for (const path of ["en", "de", "en/posts/stated", "en/posts"]) assert.deepEqual((await jsonLdOf(path))["@context"], ["https://schema.org", vocabularies], path);
-    for (const language of ["en", "de"]) assert.deepEqual((await graphOf(language))["@context"], ["https://schema.org", vocabularies]);
+    for (const language of ["en", "de"]) assert.deepEqual((await graphOf(language))["@context"], { "@vocab": "http://schema.org/", ...vocabularies });
   });
 
   test("adds those of a text to its article or, without one, to its page", async () => {
@@ -102,6 +103,13 @@ describe("the statements that a website adds to its JSON-LD", () => {
     assert.equal(node["@id"], "https://example.org/terms#a");
   });
 
+  test("takes a type that is a URI, and gives a text in HTML the URL of its type, as the graphs lack that of Schema.org", () => {
+    const html = type => [{ "@id": "https://example.org/", "@type": ["urn:example:Document", "https://example.org/Document"], text: { "@value": "<p>A</p>", "@type": type } }];
+    assert.deepEqual(siteStatementsOf({ statements: html("HTML"), baseUrl: url }, {}), html("http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"));
+    for (const type of ["urn:example:Document", "https://example.org/Document", ["WebPage", "skos:Concept"]]) assertType(type, vocabularies, "Refused");
+    assert.throws(() => assertType("foaf:Organization", vocabularies, "Cannot use site.publisher"), { name: "BlyssError", message: /^Cannot use site\.publisher: its type "foaf:Organization" has the prefix/ });
+  });
+
   test("adds those of the website to the home pages and the graphs, not to every page", async () => {
     for (const language of ["en", "de"]) {
       for (const graph of [await jsonLdOf(language), await graphOf(language)]) {
@@ -132,6 +140,9 @@ describe("the statements that a website adds to its JSON-LD", () => {
         [{ statements: [{ "@id": "#a", "@context": {} }] }, '"@context" is no term.'],
         [{ statements: [{ "@id": "#a", about: null }] }, "null is no value."],
         [{ statements: [{ "@id": "#a", about: { "prov:value": 1 } }] }, '"prov:value" has the prefix "prov", which site.vocabularies does not declare.'],
+        [{ statements: [{ "@id": "#a", about: { "@id": "prov:Agent" } }] }, '"prov:Agent" has the prefix "prov"'],
+        [{ statements: [{ "@id": "#a", about: { "@id": "foaf:people/alice" } }] }, '"foaf:people/alice" has the prefix "foaf"'],
+        [{ statements: [{ "@id": "snomed:73211009" }] }, '"snomed:73211009" has the prefix "snomed"'],
         [{ statements: [{ "@id": "#a", "@type": "prov:Agent" }] }, '"prov:Agent" has the prefix "prov"'],
         [{ statements: [{ "@id": "#publisher", name: "Another" }] }, `Cannot use site.statements: Blyss already writes "name" of ${url}#publisher.`],
         [{ statements: [{ "@id": "#website", about: [{ "@id": "#publisher", name: "Another" }] }] }, `Cannot use site.statements: Blyss already writes "name" of ${url}#publisher.`],
@@ -171,8 +182,11 @@ describe("the statements that a website adds to its JSON-LD", () => {
         const word = languages[language].labels.contributionAgent ?? "AI agent";
         const [ada, claude, unnamed] = ["human-Ada", "agent-Claude%20B", `agent-${encodeURIComponent(word)}`].map(name => ({ "@id": `${id}#${name}` }));
         const publisher = { "@id": `${url}#publisher` };
-        for (const graph of [await jsonLdOf(`${language}/posts/attributed`), await graphOf(language)]) {
-          assert.deepEqual(graph["@context"][1], { prov: "http://www.w3.org/ns/prov#", xsd: "http://www.w3.org/2001/XMLSchema#", ...vocabularies });
+        const declared = { prov: "http://www.w3.org/ns/prov#", xsd: "http://www.w3.org/2001/XMLSchema#", ...vocabularies };
+        const [ofPage, ofLanguage] = [await jsonLdOf(`${language}/posts/attributed`), await graphOf(language)];
+        assert.deepEqual(ofPage["@context"], ["https://schema.org", declared]);
+        assert.deepEqual(ofLanguage["@context"], { "@vocab": "http://schema.org/", ...declared });
+        for (const graph of [ofPage, ofLanguage]) {
           // The label of the first turn is also the name of this node.
           const article = nodeOf(graph, `${id}#article`);
           assert.equal(article["@type"], "BlogPosting");
@@ -202,6 +216,9 @@ describe("the statements that a website adds to its JSON-LD", () => {
     const file = join("_content", path);
     try {
       for (const [lines, message] of [
+        ["type: foaf:Document", 'its type "foaf:Document" has the prefix "foaf", which site.vocabularies does not declare.'],
+        ["type:\n  - WebPage\n  - foaf:Document", 'its type "foaf:Document" has the prefix "foaf"'],
+        ["type: schema:NewsArticle", 'its type "schema:NewsArticle" has the prefix "schema", which site.vocabularies does not declare.\nWrite a term of Schema.org without a prefix'],
         ["statements: A text", "its statements must be a group of fields."],
         ["statements:\n  prov:value: 1", 'in its statements, "prov:value" has the prefix "prov", which site.vocabularies does not declare.'],
         ["statements:\n  id: A", 'in its statements, "id" is no term.'],
