@@ -2,8 +2,9 @@
 title: Agentisches Co-Authoring
 description: Schreiben Sie mit einem KI-Agenten im Wechsel, und alle Lesenden sehen, wer was wann geschrieben hat.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 5

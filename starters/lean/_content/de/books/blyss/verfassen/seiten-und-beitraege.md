@@ -2,8 +2,9 @@
 title: Seiten und Beiträge
 description: Seiten und Beiträge schreiben, mit ihrem Front Matter, ihren URLs, ihren Schlagwörtern und ihren Listen.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 1
@@ -46,7 +47,7 @@ Die Felder heißen wie in [Myst](https://mystmd.org/guide/frontmatter): `title`,
 - `translationKey`, `dateModified` und `draft` sind eigene Felder von Blyss: Myst verknüpft keine Übersetzungen, datiert keine Änderungen und kennt keine Entwürfe.
 - `slug` und `order` stehen auf der Seite. Myst nimmt dagegen die URL aus dem Namen der Datei und die Reihenfolge aus dem `toc` seiner `myst.yml`.
 - `type` ist ebenfalls ein eigenes Feld: Es gibt einer Seite in ihrem JSON-LD einen anderen Typ von Schema.org, etwa `type: AboutPage`. Endet der Typ eines Beitrags oder Dokuments auf `Page`, beschreibt er die Seite. Jeder andere Typ beschreibt den Artikel, etwa `type: NewsArticle`.
-- `by` kennzeichnet einen [KI-Agenten](#verfassende) unter den Verfassenden, wofür Myst kein Feld hat.
+- `by` kennzeichnet eine Organisation oder einen KI-Agenten unter den [Verfassenden](#verfassende), wofür Myst kein Feld hat.
 - `statements` ergänzt das JSON-LD um [eigene Aussagen](#eigene-aussagen), für die Myst kein Feld hat.
 - Ein `date` darf eine Uhrzeit haben, die Myst weglässt.
 - Die Verfassenden in `blyss.config.js` gehören nur zu den Texten, die sie nennen. In Myst haben die aus `myst.yml` jede Seite ohne eigene Angabe verfasst.
@@ -108,7 +109,7 @@ Der Build schreibt sie in das JSON-LD der Seite, für Suchmaschinen und andere P
 - `url` ist die Website der Person und `github` der Name ihres Kontos auf Github.
 - `affiliations` nennt die Institutionen: eine Liste oder ein Text mit Semikolons dazwischen. Eine Institution ist ein Name oder eine Gruppe mit `name` und `url`.
 - `id` ist ein eigener kurzer Name für eine Person oder eine Institution. An anderer Stelle desselben Front Matters genügt diese `id`. Institutionen können auch in einem Feld `affiliations` der Seite stehen.
-- `by: agent` besagt, dass ein KI-Agent den Text verfasst hat. Ein Agent hat weder eine `orcid` noch `affiliations`. Ohne das Feld oder mit `by: human` ist es ein Mensch.
+- `by` besagt, wer den Text verfasst hat: `human` (ein Mensch, der Standard), `organization` (eine Organisation) oder `agent` (ein KI-Agent). Nur ein Mensch hat eine `orcid` und `affiliations`.
 
 Wer oft schreibt, wird einmal beschrieben, in `site` von `blyss.config.js`:
 
@@ -130,7 +131,9 @@ Im JSON-LD ist jeder dieser Menschen eine `Person`:
 - Ein Name allein erhält keine `@id`, da zwei Menschen denselben Namen tragen können.
 - `github` wird zu `sameAs`, und `affiliations` wird zur `affiliation`: jeweils eine `Organization`.
 
-Ein KI-Agent ist dort kein `author`, da Schema.org eine Person oder eine Organisation erwartet. Der Text nennt ihn in `prov:wasAttributedTo`, als `prov:SoftwareAgent`; siehe [Herkunft für Programme](/de/books/blyss/agentisches-co-authoring/#herkunft-für-programme). Nennt ein Beitrag oder ein Dokument keinen Menschen, ist der `author` der Publisher der Website.
+Mit `by: organization` ist es eine `Organization`, ebenso mit `url` und `github`. Eine Organisation mit einer `id` hat eine `@id` wie `https://example.com/#organization-examples`.
+
+Ein KI-Agent ist dort kein `author`, da Schema.org eine Person oder eine Organisation erwartet. Der Text nennt ihn in `prov:wasAttributedTo`, als `prov:SoftwareAgent`; siehe [Herkunft für Programme](/de/books/blyss/agentisches-co-authoring/#herkunft-für-programme). Nennt ein Beitrag oder ein Dokument sonst niemanden, ist der `author` der Publisher der Website.
 
 Der Build warnt vor Feldern, die nur Myst nutzt, etwa `email` oder `roles`, und lässt sie weg. Eine E-Mail-Adresse gelangt deshalb nie in das JSON-LD.
 

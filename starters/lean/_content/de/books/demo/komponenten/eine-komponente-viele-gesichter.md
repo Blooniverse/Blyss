@@ -2,8 +2,9 @@
 title: Eine Komponente, viele Gesichter
 description: Verwenden Sie dieselbe Komponente mehrmals auf einer Seite und dazu in Hero und Overlay, jeweils mit eigenen Texten und Einstellungen.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 11

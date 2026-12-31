@@ -2,8 +2,9 @@
 title: Der Ablauf in Wechseln
 description: "Vom Briefing zum veröffentlichten Beitrag: Mensch und KI-Agent wechseln sich ab, mit Prüfung und Vorschau vor jedem Merge."
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 2

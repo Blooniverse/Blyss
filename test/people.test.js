@@ -214,8 +214,8 @@ describe("the authors, the licence and the image of a text", () => {
         assert.deepEqual(context, { "@vocab": "http://schema.org/", prov: "http://www.w3.org/ns/prov#" });
       }
       for (const [settings, lines, message] of [
-        [register, "authors:\n  - name: Claude\n    by: robot", 'its author "Claude" has the by "robot", which must be "human" or "agent"'],
-        [register, "authors:\n  - name: Claude\n    by: agent\n    affiliation: MIT", 'its author "Claude" is an AI agent with the field "affiliations"'],
+        [register, "authors:\n  - name: Claude\n    by: robot", 'its author "Claude" has the by "robot", which must be "human", "organization" or "agent"'],
+        [register, "authors:\n  - name: Claude\n    by: agent\n    affiliation: MIT", 'its author "Claude" has by: agent and the field "affiliations", which only a human can have.'],
         [`${register}\n    vocabularies: { prov: "https://example.org/" },`, agents, 'Cannot use site.vocabularies.prov "https://example.org/": it must be "http://www.w3.org/ns/prov#"']
       ]) {
         await configure(settings);
@@ -223,6 +223,30 @@ describe("the authors, the licence and the image of a text", () => {
         const { stderr } = run("check");
         assert.ok(stderr.includes(message), stderr);
       }
+    } finally {
+      for (const file of files) await rm(join(site, "_content", file), { force: true });
+      await configure(register);
+      build();
+    }
+  });
+
+  test("describes an organization that writes as one, and as the publisher by its name", async () => {
+    const files = ["en", "de"].map(language => `${language}/posts/organization.md`);
+    const authors = "authors:\n  - name: Blyss\n    by: organization\n    url: https://blyss.example/\n    github: blyss\n  - name: Example Publisher\n    by: organization\n  - name: Penn\n    id: penn\n    by: organization";
+    try {
+      for (const file of files) await text(file, authors);
+      build();
+      for (const language of ["en", "de"]) {
+        const path = `${language}/posts/organization`;
+        const penn = `${url}${path}/#organization-penn`;
+        assert.deepEqual((await textOf(path)).author,
+          [{ "@type": "Organization", name: "Blyss", url: "https://blyss.example/", sameAs: "https://github.com/blyss" }, publisher, { "@id": penn }]);
+        assert.deepEqual(await nodeOf(path, penn), { "@type": "Organization", "@id": penn, name: "Penn" });
+      }
+      // A person who publishes the website is no organization of that name.
+      await configure(register, "Person");
+      build();
+      assert.deepEqual((await textOf("en/posts/organization")).author[1], { "@type": "Organization", name: "Example Publisher" });
     } finally {
       for (const file of files) await rm(join(site, "_content", file), { force: true });
       await configure(register);

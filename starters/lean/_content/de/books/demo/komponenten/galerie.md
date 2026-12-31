@@ -2,8 +2,9 @@
 title: Galerie
 description: Zeigen Sie eine Bildserie als Streifen, den Besuchende durchblättern, vergrößern und dessen Bildtexte sie lesen.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 4

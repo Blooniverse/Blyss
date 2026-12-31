@@ -2,7 +2,9 @@
 title: "Widgets that travel: what a standard promises, and what it takes"
 description: The same widget should run in Blyss, in Myst and in Jupyter. We tried twelve small ones and wrote down what holds.
 date: 2026-12-31
-authors: Blyss SSG
+authors:
+  - name: Blooniverse
+    by: organization
 translationKey: 261231-widgets-that-travel
 tags: [blyss, markdown]
 ---

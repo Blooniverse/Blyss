@@ -2,8 +2,9 @@
 title: Pages
 description: Lasting pages such as "About" or "Privacy", each a Markdown file with a short header and a clean address.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 1

@@ -2,8 +2,9 @@
 title: Media player
 description: Mix videos, sounds, images and texts in one playlist, with shuffle, repeat, speed, subtitles and full screen.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 1

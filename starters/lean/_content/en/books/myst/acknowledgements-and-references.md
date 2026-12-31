@@ -2,8 +2,9 @@
 title: Acknowledgements and references
 description: The people and projects that Blyss owes its language to, how to cite them, and the sources of this book.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 8

@@ -57,7 +57,7 @@ function describePeople({ publisher, people }, { publisherId, siteUrl, canonical
   const nodes = new Map();
   const isPerson = publisher.type === "Person";
   // A publisher who is a person can be an author of blyss.config.js as well, by the same name.
-  const publishing = isPerson ? [...people?.authors.values() ?? []].find(({ name }) => name === publisher.name) : undefined;
+  const publishing = isPerson ? [...people?.authors.values() ?? []].find(({ name, by }) => name === publisher.name && !by) : undefined;
   // A field without a value would take that of another page away once their graphs are united (see renderGraph).
   const add = fields => {
     const node = Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== undefined));
@@ -69,7 +69,10 @@ function describePeople({ publisher, people }, { publisherId, siteUrl, canonical
   const isPublisher = entry => entry === publishing || (entry.name === publisher.name && Object.keys(entry).length === 1);
   const affiliationOf = ({ affiliations = [] }) => oneOrMany(affiliations.map(place => (!isPerson && isPublisher(place) ? { "@id": publisherId }
     : add({ "@type": "Organization", "@id": idOf("organization", place), name: place.name, url: place.url }))));
-  const personOf = person => (isPublisher(person) ? { "@id": publisherId } : add({
+  const organizationOf = ({ by, ...organization }) => (!isPerson && isPublisher(organization) ? { "@id": publisherId } : add({
+    "@type": "Organization", "@id": idOf("organization", organization), name: organization.name, url: organization.url, sameAs: organization.github
+  }));
+  const personOf = person => (person.by === "organization" ? organizationOf(person) : isPublisher(person) ? { "@id": publisherId } : add({
     "@type": "Person", "@id": person.orcid ?? idOf("person", person), name: person.name, url: person.url,
     sameAs: person.github, affiliation: affiliationOf(person)
   }));

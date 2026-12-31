@@ -2,8 +2,9 @@
 title: Aufgabenlisten
 description: Checklisten mit echten Kontrollkästchen, für Pläne, Packlisten und den Fortschritt eines Projekts.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 1

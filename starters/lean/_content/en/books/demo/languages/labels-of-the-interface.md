@@ -2,8 +2,9 @@
 title: Labels of the interface
 description: The buttons, headings and links that Blyss adds around your texts speak the language of each page.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 5

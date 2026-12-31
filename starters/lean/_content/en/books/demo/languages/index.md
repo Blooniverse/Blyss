@@ -2,8 +2,9 @@
 title: Every language first
 description: A website in several languages, each with its own texts, its own URLs and its own place in the language switcher.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 7

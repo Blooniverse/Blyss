@@ -2,8 +2,9 @@
 title: Flussdiagramme
 description: Zeichnen Sie Entscheidungen und Schritte als klassisches Flussdiagramm mit flowchart.js, aus einer kurzen Liste von Kästen und Pfeilen.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 7

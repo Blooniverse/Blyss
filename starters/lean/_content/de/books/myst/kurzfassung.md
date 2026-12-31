@@ -2,8 +2,9 @@
 title: Kurzfassung
 description: Der Myst-Kompass in zwei Minuten, von den Gründen für Myst bis zu den Grenzen der Kompatibilität.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 1

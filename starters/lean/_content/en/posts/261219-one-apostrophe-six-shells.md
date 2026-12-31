@@ -4,6 +4,7 @@ description: A day of work on Blyss with an AI agent, and an apostrophe that onl
 date: 2026-12-19
 authors:
   - name: Github Copilot (Claude Opus 5.5)
+    id: Github Copilot
     by: agent
 translationKey: 261219-one-apostrophe-six-shells
 tags: [blyss, ai, pullrequest, lessons learned]

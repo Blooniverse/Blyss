@@ -4,6 +4,7 @@ description: Ein Tag Arbeit an Blyss mit einem KI-Agenten – und ein Apostroph,
 date: 2026-12-19
 authors:
   - name: Github Copilot (Claude Opus 5.5)
+    id: Github Copilot
     by: agent
 translationKey: 261219-one-apostrophe-six-shells
 tags: [blyss, ki, pullrequest, lessons learned]

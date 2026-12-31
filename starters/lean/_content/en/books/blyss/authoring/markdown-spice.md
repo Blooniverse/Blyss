@@ -2,8 +2,9 @@
 title: Markdown spice
 description: How to author task lists, callouts and highlighted code as well as formulae, figures, cards, diagrams, small roles, citations and footnotes in Markdown.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 4

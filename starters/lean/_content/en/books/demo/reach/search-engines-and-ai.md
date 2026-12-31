@@ -2,8 +2,9 @@
 title: Found by search engines and AI
 description: Every page carries Schema.org structured data in one graph, which search engines and AI assistants read without a plugin.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 1
@@ -43,9 +44,9 @@ This very doc carries Schema.org JSON-LD, a small graph of facts. It stands in a
       "workTranslation": [{ "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#article" }],
       "headline": "Found by search engines and AI",
       "author": {
-        "@type": "Person",
-        "name": "Blyss SSG",
-        "url": "https://blyss-ssg.dev",
+        "@type": "Organization",
+        "name": "Blooniverse",
+        "url": "https://blooniverse.com",
         "sameAs": "https://github.com/Blooniverse"
       },
       "datePublished": "2027-01-01"
@@ -85,8 +86,9 @@ The graph comes from the front matter and from `blyss.config.js`, which you writ
 title: Found by search engines and AI
 description: Every page carries Schema.org structured data in one graph, which search engines and AI assistants read without a plugin.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 1

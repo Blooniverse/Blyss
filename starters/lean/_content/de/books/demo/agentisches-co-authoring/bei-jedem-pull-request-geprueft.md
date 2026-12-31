@@ -2,8 +2,9 @@
 title: Bei jedem Pull Request geprüft
 description: Ein Workflow des Starters führt blyss check bei jedem Pull Request aus, und sein JSON-Bericht sagt einem KI-Agenten genau, was zu beheben ist.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 4

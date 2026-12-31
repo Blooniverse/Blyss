@@ -2,8 +2,9 @@
 title: A new text in one command
 description: One command creates a page, a post or a doc as a draft, with a front matter that is ready to fill.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 9

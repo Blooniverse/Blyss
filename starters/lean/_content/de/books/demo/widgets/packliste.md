@@ -2,8 +2,9 @@
 title: Eine Packliste mit Preact
 description: Ein kleines, fertig gebautes Widget mit dem npm-Paket Preact, für das Ihre Website weder das Paket noch ein Werkzeug zum Bauen braucht.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 1

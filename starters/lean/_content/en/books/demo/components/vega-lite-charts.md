@@ -2,8 +2,9 @@
 title: Vega-Lite charts
 description: Turn your own figures into bar, line and other charts with Vega-Lite, as wide as the text and with a title.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 8

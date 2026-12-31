@@ -2,8 +2,9 @@
 title: Roadmap
 description: The way of Blyss to Myst, from the first callouts to the next steps, in order and with links to the issues.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 3
@@ -46,7 +47,7 @@ Status: 31 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 - [One front matter](/en/books/blyss/authoring/pages-and-posts/#front-matter-and-urls) for pages, posts and docs: subtitle, dates, authors and tags work alike on all three ([#218](https://github.com/Blooniverse/Blyss/pull/218))
 - [Statements of your own](/en/books/blyss/authoring/pages-and-posts/#statements-of-your-own) in the structured data, with the field `statements`, an addition of Blyss ([#223](https://github.com/Blooniverse/Blyss/pull/223))
 - [Provenance](/en/books/blyss/agentic-co-authoring/#provenance-for-programs) of the turns of humans and AI agents in the structured data, an addition of Blyss ([#224](https://github.com/Blooniverse/Blyss/pull/224))
-- [AI agents as authors](/en/books/blyss/authoring/pages-and-posts/#authors), with `by: agent`, an addition of Blyss ([#229](https://github.com/Blooniverse/Blyss/pull/229))
+- [Organisations and AI agents as authors](/en/books/blyss/authoring/pages-and-posts/#authors), with `by`, an addition of Blyss ([#229](https://github.com/Blooniverse/Blyss/pull/229))
 - [What a widget can rely on](/en/books/blyss/components/#what-a-widget-can-rely-on): the supported part of the specification of anywidget, tried with the same widgets in Blyss and in Myst ([#227](https://github.com/Blooniverse/Blyss/pull/227))
 
 </div>

@@ -2,8 +2,9 @@
 title: Quellenangaben
 description: Quellen, mit einem kurzen Schlüssel genannt und unter dem Text aufgelistet, einheitlich und in beide Richtungen verlinkt.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 8

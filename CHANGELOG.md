@@ -154,10 +154,11 @@
 - **Provenance of contributions in the JSON-LD**: `site.provenance: true` in
   `blyss.config.js` describes each `{contribution}` as a part of its text,
   with its author and its date, in the vocabulary PROV-O.
-- **AI agents as authors**: `by: agent` in a group of `authors` marks an AI
-  agent. The JSON-LD attributes the text to it in `prov:wasAttributedTo`;
-  its `author` are the humans. Without one, the publisher is the `author` of
-  a post or a doc.
+- **Organisations and AI agents as authors**: `by` in a group of `authors`
+  tells who writes. With `by: organization`, the `author` in the JSON-LD is
+  an `Organization` rather than a `Person`. With `by: agent`, the JSON-LD
+  attributes the text to an AI agent in `prov:wasAttributedTo`. If a post or
+  a doc has no other author, the publisher is its `author`.
 - **Dates of pages in the JSON-LD**: the `date` and `dateModified` of a page
   are now in its JSON-LD, as those of posts and docs were already.
 - **Copy Markdown on pages and posts**: the button now stands at the top

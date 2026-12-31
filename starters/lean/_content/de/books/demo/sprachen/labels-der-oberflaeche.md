@@ -2,8 +2,9 @@
 title: Labels der Oberfläche
 description: Die Schaltflächen, Überschriften und Links, die Blyss um Ihre Texte ergänzt, sprechen die Sprache jeder Seite.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 5

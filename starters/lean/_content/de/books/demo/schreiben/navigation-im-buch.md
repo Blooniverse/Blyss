@@ -2,8 +2,9 @@
 title: Navigation im Buch
 description: Die Navigation am Rand, "Auf dieser Seite" und die Links zum vorigen und zum nächsten Dokument – alles aus Ihren Ordnern und Überschriften.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 5
@@ -46,8 +47,9 @@ _content/de/books/demo/
 title: Navigation im Buch
 description: Die Navigation am Rand, "Auf dieser Seite" und die Links zum vorigen und zum nächsten Dokument.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 5

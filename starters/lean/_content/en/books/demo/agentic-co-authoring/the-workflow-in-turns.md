@@ -2,8 +2,9 @@
 title: The workflow in turns
 description: "From a brief to a published post: a human and an AI agent take turns, with a check and a preview before every merge."
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 2

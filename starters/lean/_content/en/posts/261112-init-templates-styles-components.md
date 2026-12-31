@@ -2,7 +2,9 @@
 title: Templates, styles, components
 description: Where the templates, the stylesheet and the components of this website live.
 date: 2026-11-12
-authors: Blyss SSG
+authors:
+  - name: Blooniverse
+    by: organization
 translationKey: 261112-init-templates-styles-components
 tags: [blyss]
 ---

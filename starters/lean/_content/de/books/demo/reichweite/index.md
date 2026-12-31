@@ -2,8 +2,9 @@
 title: Ihre Leserschaft erreichen
 description: Wie Suchmaschinen, Feedreader und jeder Host Ihre Blyss-Website finden, abonnieren und ausliefern, ohne die Privatsphäre der Besuchenden anzutasten.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 8

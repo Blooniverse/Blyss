@@ -2,8 +2,9 @@
 title: Myst in Tabellen
 description: Syntax, Direktiven, Rollen und Front Matter von Myst in Tabellen, jeweils mit ihrem Stand in Blyss und einem Link zur Beschreibung.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 5
@@ -156,5 +157,5 @@ Für diese hat Myst keine Entsprechung. Ein solches Feld lässt es mit einer War
 | `{recentPosts}` | die neuesten Beiträge |
 | `{componentSlider}` und die anderen Komponenten | siehe [Komponenten](/de/books/blyss/komponenten/) |
 | `dateModified`, `translationKey`, `draft`, `order`, `slug`, `type` | Felder des Front Matters |
-| `by` in `authors` | besagt, ob ein Mensch oder ein KI-Agent schreibt; siehe [Verfassende](/de/books/blyss/verfassen/seiten-und-beitraege/#verfassende) |
+| `by` in `authors` | besagt, ob ein Mensch, eine Organisation oder ein KI-Agent schreibt; siehe [Verfassende](/de/books/blyss/verfassen/seiten-und-beitraege/#verfassende) |
 | `statements` | Aussagen für die strukturierten Daten, auch mit anderen Vokabularen; siehe [Eigene Aussagen](/de/books/blyss/verfassen/seiten-und-beitraege/#eigene-aussagen) |

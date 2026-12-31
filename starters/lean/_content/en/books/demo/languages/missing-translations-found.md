@@ -2,8 +2,9 @@
 title: Missing translations found
 description: One command lists every page that still lacks a translation, with the command that creates it.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 3

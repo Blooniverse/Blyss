@@ -2,8 +2,9 @@
 title: Books
 description: The docs of the books of a website and how they are arranged.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 2

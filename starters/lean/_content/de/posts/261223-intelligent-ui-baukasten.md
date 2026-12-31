@@ -3,7 +3,9 @@ title: "Intelligent UI: Ein Baukasten für das Web"
 description: Was die Bausteine von Chatgpt für Blyss anregen, welche Sie schon heute nutzen können und warum alles mit Myst begann.
 date: 2026-12-23
 dateModified: 2026-12-27
-authors: Blyss SSG
+authors:
+  - name: Blooniverse
+    by: organization
 translationKey: 261223-intelligent-ui-building-blocks
 tags: [blyss, ki, markdown]
 ---

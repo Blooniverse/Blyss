@@ -2,8 +2,9 @@
 title: Konfiguration und Sprachen
 description: Website, Sprachen, Verzeichnisse und Darstellung konfigurieren.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 6

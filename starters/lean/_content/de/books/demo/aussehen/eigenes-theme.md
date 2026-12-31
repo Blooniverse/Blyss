@@ -2,8 +2,9 @@
 title: Ihr eigenes Theme
 description: Gestalten Sie Ihre Website mit eigenen Vorlagen, Stylesheets und Komponenten, ohne Blyss selbst zu ändern.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 8

@@ -2,8 +2,9 @@
 title: Myst im Überblick
 description: Was Myst und Jupyter Book 2 sind, woher sie kommen, welche Werkzeuge Myst lesen und wie sie sich zu Blyss verhalten.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 4

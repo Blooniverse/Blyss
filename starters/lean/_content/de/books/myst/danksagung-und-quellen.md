@@ -2,8 +2,9 @@
 title: Danksagung und Quellen
 description: Wem Blyss seine Sprache verdankt, wie Sie diese Projekte zitieren und worauf sich dieses Buch stützt.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 8

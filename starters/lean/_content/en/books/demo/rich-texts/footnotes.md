@@ -2,8 +2,9 @@
 title: Footnotes
 description: Asides, sources and details below the text, numbered for you and linked both ways.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 9
