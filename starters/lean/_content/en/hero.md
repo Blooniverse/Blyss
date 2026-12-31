@@ -15,18 +15,16 @@ A block, a directive too, shows the component that its first line names:
 
 ::::{grid} 3
 
-:::{card} Foo
-:::
-
 :::{card} Markdown++
 Write in Markdown. Add interactive components & widgets — without mixing code into content.
-
-Blyss builds multilingual static sites from composable, MyST-oriented Markdown++. Most authors can stay entirely in Markdown. When you need custom behavior, embed JS/MJS-widgets or even JSX/TS-widgets – all via {anywidget} directive; optional esbuild bundles JSX at build time. On top, Blyss provides native MD-components! Clear separation | No MDX.
-
-Build and preview locally, then publish the static site: The Blyss SSG (static site generator) ships with a versatile and dependency-free Node.js server!
 :::
 
-:::{card} Bar
+:::{card} Build any{widget|thing}
+Blyss builds multilingual static sites from composable, MyST-oriented Markdown++. Most authors can stay entirely in Markdown. When you need custom behavior, embed JS/MJS-widgets or even JSX/TS-widgets – all via {anywidget} directive; optional esbuild bundles JSX at build time. On top, Blyss provides native MD-components! Clear separation | No MDX.
+:::
+
+:::{card} Local first
+Build and preview locally, then publish the static site: The Blyss SSG (static site generator) ships with a versatile and dependency-free Node.js server!
 :::
 
 ::::
