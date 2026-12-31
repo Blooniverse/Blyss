@@ -156,4 +156,5 @@ Für diese hat Myst keine Entsprechung. Ein solches Feld lässt es mit einer War
 | `{recentPosts}` | die neuesten Beiträge |
 | `{componentSlider}` und die anderen Komponenten | siehe [Komponenten](/de/books/blyss/komponenten/) |
 | `dateModified`, `translationKey`, `draft`, `order`, `slug`, `type` | Felder des Front Matters |
+| `by` in `authors` | besagt, ob ein Mensch oder ein KI-Agent schreibt; siehe [Verfassende](/de/books/blyss/verfassen/seiten-und-beitraege/#verfassende) |
 | `statements` | Aussagen für die strukturierten Daten, auch mit anderen Vokabularen; siehe [Eigene Aussagen](/de/books/blyss/verfassen/seiten-und-beitraege/#eigene-aussagen) |

@@ -9,7 +9,7 @@ const otherLinks = { website: "url", x: "twitter", bsky: "bluesky", instagram: "
 const contact = ["email", "phone", "fax"];
 const kinds = {
   author: {
-    known: ["id", "name", "orcid", "url", "github", "affiliations"],
+    known: ["id", "name", "by", "orcid", "url", "github", "affiliations"],
     ignores: ["userId", "nameParsed", "corresponding", "equal_contributor", "equal-contributor", "deceased", "roles", "role", "collaborations",
       "collaboration", "note", ...contact, ...links],
     aliases: { ref: "id", affiliation: "affiliations", ...otherLinks }
@@ -49,8 +49,8 @@ const githubUrl = value => {
 
 // The people of a front matter or, without site, of blyss.config.js, which describes authors and affiliations once for all
 // texts: { authors, affiliations }, the authors in their order and the affiliations by id. site holds those of
-// blyss.config.js, of which each author has an id. An author is { name, id, orcid, url, github, affiliations }, with URLs
-// for orcid and github, and an affiliation { name, id, url }; ofSite marks those of blyss.config.js, whose ids count for
+// blyss.config.js, of which each author has an id. An author is { name, id, by, orcid, url, github, affiliations }, with URLs
+// for orcid and github and with by only for an AI agent, as "agent", and an affiliation { name, id, url }; ofSite marks those of blyss.config.js, whose ids count for
 // the whole website, unlike an id of one text. fail makes the error of a problem, and warn learns of what is ignored.
 export function readPeople({ authors, affiliations }, { fail, warn, site }) {
   // The fields of a group by their names in Blyss, each a text, save the affiliations of an author.
@@ -86,6 +86,13 @@ export function readPeople({ authors, affiliations }, { fail, warn, site }) {
     check("url", value => isWebAddress(value) && value, "a URL such as https://example.com");
     check("orcid", orcidUrl, "an ORCID such as 0000-0002-1825-0097, whose last character checks the others");
     check("github", githubUrl, "the name of an account on Github, such as ada");
+    check("by", value => ["human", "agent"].includes(value) && value, '"human" or "agent", which tells whether a human or an AI agent writes');
+    if (fields.by === "agent") {
+      const ofHumans = ["orcid", "affiliations"].find(field => fields[field] !== undefined);
+      if (ofHumans) throw fail(`${shown} is an AI agent with the field "${ofHumans}", which only a human can have.\nRemove the field, or by: agent.`);
+    } else {
+      delete fields.by;
+    }
     return fields;
   }
 

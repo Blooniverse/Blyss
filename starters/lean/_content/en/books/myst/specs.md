@@ -156,4 +156,5 @@ Myst has no counterpart for these. It leaves such a field out with a warning, an
 | `{recentPosts}` | the newest posts |
 | `{componentSlider}` and the other components | see [Components](/en/books/blyss/components/) |
 | `dateModified`, `translationKey`, `draft`, `order`, `slug`, `type` | fields of the front matter |
+| `by` of an author | tells whether a human or an AI agent writes; see [Authors](/en/books/blyss/authoring/pages-and-posts/#authors) |
 | `statements` | facts for the structured data, also with other vocabularies; see [Statements of your own](/en/books/blyss/authoring/pages-and-posts/#statements-of-your-own) |

@@ -61,7 +61,7 @@ statements:
 
   test("declares the vocabularies in the context of every page and graph", async () => {
     for (const path of ["en", "de", "en/posts/stated", "en/posts"]) assert.deepEqual((await jsonLdOf(path))["@context"], ["https://schema.org", vocabularies], path);
-    for (const language of ["en", "de"]) assert.deepEqual((await graphOf(language))["@context"], { "@vocab": "http://schema.org/", ...vocabularies });
+    for (const language of ["en", "de"]) assert.deepEqual((await graphOf(language))["@context"], { "@vocab": "http://schema.org/", ...vocabularies, prov: "http://www.w3.org/ns/prov#" });
   });
 
   test("adds those of a text to its article or, without one, to its page", async () => {

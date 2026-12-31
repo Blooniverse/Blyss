@@ -21,7 +21,7 @@ The comments in `blyss.config.js` describe the starter's settings, including the
 - `mainNavigation` lists the links of the top bar; see [Main navigation](#main-navigation).
 - `site.authors` and `site.affiliations` describe authors and their institutions once. `site.license` sets the licence of the website. All three are optional; see [Authors, licence and image](/en/books/blyss/authoring/pages-and-posts/#authors-licence-and-image).
 - `site.vocabularies` and `site.statements` add facts with terms of other vocabularies to the JSON-LD. Both are optional; see [Statements of your own](/en/books/blyss/authoring/pages-and-posts/#statements-of-your-own).
-- `site.provenance: true` describes the turns of humans and AI agents with PROV-O in the JSON-LD; see [Provenance for programs](/en/books/blyss/agentic-co-authoring/#provenance-for-programs).
+- `site.provenance: true` describes each turn of a human or an AI agent in the JSON-LD, with its author and its date; see [Provenance for programs](/en/books/blyss/agentic-co-authoring/#provenance-for-programs).
 - `markdown` chooses what reads the Markdown: `"marked"` (the default) or `"myst"` (an experimental option). See [Reading with myst-parser](/en/books/blyss/markdown-and-more/#reading-with-myst-parser).
 - Invalid configuration stops the build before the previous output is deleted.
 

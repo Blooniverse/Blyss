@@ -51,17 +51,20 @@ One that keeps each language in Markdown files of its own.
 - `:by:` is required: `human` or `agent`. The labels `contributionHuman` and `contributionAgent` of the language name the kind.
 - `:author:` names the author and `:date:` dates the turn, as in `2026-11-26`. The date may include the time and time zone, as in `2026-11-26T09:30:00+01:00` or `2026-11-26T08:30:00Z`.
 - A label on the line above, `(name)=`, lets another turn link to it; see [Labels and numbers](/en/books/blyss/authoring/labels-numbers-references/#labels).
-- The JSON-LD of the page names the authors as its `contributor`: a human as a `Person`, an agent as a `SoftwareApplication`. A human without a name is the publisher of the website.
+- The JSON-LD of the page names the humans as its `contributor`, each as a `Person`, and the agents in `prov:wasAttributedTo`. A human without a name is the publisher of the website.
+
+Has an agent written a whole text? Name it in the front matter, with [`by: agent`](/en/books/blyss/authoring/pages-and-posts/#authors) beside its `name` in `authors`.
 
 ### Provenance for programs
 
-Schema.org expects a person or an organisation as a `contributor`, not an AI agent. The [Provenance Ontology (PROV-O)](https://www.w3.org/TR/prov-o/), a vocabulary of the World Wide Web Consortium (W3C), has a class for agents. `provenance: true` in `site` of `blyss.config.js` makes the JSON-LD use it:
+Schema.org expects a person or an organisation as a `contributor`, not an AI agent. The [Provenance Ontology (PROV-O)](https://www.w3.org/TR/prov-o/), a vocabulary of the World Wide Web Consortium (W3C), has a class for agents. An agent is therefore a `prov:SoftwareAgent` as well as a `SoftwareApplication`, and the text names it in `prov:wasAttributedTo`. This applies to the agents of turns and to those in `authors`.
 
-- **Agents** become a `prov:SoftwareAgent` as well as a `SoftwareApplication`. The text names them in `prov:wasAttributedTo`, no longer in `contributor`.
-- **Humans** stand in both.
+`provenance: true` in `site` of `blyss.config.js` describes the turns in more detail:
+
+- **Humans** stand in `prov:wasAttributedTo` too, beside `contributor`.
 - **Each turn** becomes a part of the text (`hasPart`) with its author. Its date is `dateCreated`. A date with a time is also `prov:generatedAtTime`. The `url` of a turn with a label leads to that turn.
 
-The same name stands for the same author within a page, but not across pages. Without the setting, the JSON-LD describes the turns with Schema.org alone. The page itself looks the same either way.
+The same name stands for the same author within a page, but not across pages. A page without agents uses Schema.org alone unless the setting is on. The page itself looks the same either way.
 
 
 

@@ -5,37 +5,24 @@ function absoluteUrl(baseUrl, pathname = "/") {
   return new URL(pathname.replace(/^\//, ""), `${baseUrl.replace(/\/$/, "")}/`).href;
 }
 
-// The contributors of a page, once each: the authors of its contributions (see directives.js). A human without a name
-// is the publisher of the website; an agent is software, named as its contribution names it or by its kind.
-function contributorsOf(contributions, publisherId) {
-  const contributors = new Map();
-  for (const { by, author, word } of contributions) {
-    const contributor = by === "agent" ? { "@type": "SoftwareApplication", name: author || word }
-      : author ? { "@type": "Person", name: author } : { "@id": publisherId };
-    contributors.set(JSON.stringify(contributor), contributor);
-  }
-  return [...contributors.values()];
-}
-
 // xsd:dateTime needs the seconds, which a date may lack.
 const dateTimeOf = date => date.replace(/(T\d{2}:\d{2})(?!:)/, "$1:00");
 
-// The contributions of a page with their authors in PROV-O, for site.provenance: each contribution is a part of the text
-// that is attributed to its author, an agent as a prov:SoftwareAgent. The same name of the same kind is the same author
-// within the page, by an @id of its own. Returns the parts, all authors and the humans among them, each by its @id.
-function attribute(contributions, { publisherId, canonicalUrl, addNode }) {
-  const authors = new Map();
-  const humans = new Map();
+// The authors of the contributions of a page (see directives.js), once each: the humans, and those to whom PROV-O
+// attributes the text. These are the AI agents, for which Schema.org has no property, and with site.provenance the
+// humans too. A human without a name is the publisher of the website, and an agent without one is named by its kind.
+// With site.provenance, each contribution is also a part of the text with its author, and a human has an @id for it: the
+// same name is the same human within the page.
+function attribute(contributions, { provenance, publisherId, canonicalUrl, addNode, agentOf }) {
+  const humans = [];
+  const attributed = [];
   const parts = contributions.map(({ by, author, word, date, label }, index) => {
     const isAgent = by === "agent";
-    const name = author || (isAgent ? word : undefined);
-    const reference = name === undefined ? { "@id": publisherId } : addNode({
-      "@type": isAgent ? ["SoftwareApplication", "prov:SoftwareAgent"] : "Person",
-      "@id": `${canonicalUrl}#${by}-${encodeURIComponent(name)}`, name
-    });
-    authors.set(reference["@id"], reference);
-    if (!isAgent) humans.set(reference["@id"], reference);
-    return addNode({
+    const reference = isAgent ? agentOf({ name: author || word }) : !author ? { "@id": publisherId }
+      : addNode({ "@type": "Person", "@id": provenance ? `${canonicalUrl}#human-${encodeURIComponent(author)}` : undefined, name: author });
+    if (!isAgent) humans.push(reference);
+    if (isAgent || provenance) attributed.push(reference);
+    return provenance && addNode({
       "@type": "CreativeWork",
       // Not its label, which could be the name of another node, such as article.
       "@id": `${canonicalUrl}#contribution-${index + 1}`,
@@ -46,7 +33,7 @@ function attribute(contributions, { publisherId, canonicalUrl, addNode }) {
       "prov:wasAttributedTo": reference
     });
   });
-  return { parts, authors: [...authors.values()], humans: [...humans.values()] };
+  return { humans: distinct(humans), attributed, parts: provenance ? parts : [] };
 }
 
 const oneOrMany = values => (values.length > 1 ? values : values[0]);
@@ -86,11 +73,16 @@ function describePeople({ publisher, people }, { publisherId, siteUrl, canonical
     "@type": "Person", "@id": person.orcid ?? idOf("person", person), name: person.name, url: person.url,
     sameAs: person.github, affiliation: affiliationOf(person)
   }));
+  // Without an id, an agent goes by its name within the page.
+  const agentOf = agent => add({
+    "@type": ["SoftwareApplication", "prov:SoftwareAgent"], "@id": idOf("agent", agent) ?? idOf("agent", { id: agent.name }),
+    name: agent.name, url: agent.url, sameAs: agent.github
+  });
   const ofPublisher = publishing && {
     sameAs: oneOrMany([publishing.orcid, publishing.url === publisher.url ? undefined : publishing.url, publishing.github].filter(Boolean)),
     affiliation: affiliationOf(publishing)
   };
-  return { nodes, addNode: add, personOf, ofPublisher };
+  return { nodes, addNode: add, personOf, agentOf, ofPublisher };
 }
 
 // Posts and docs are articles: each is a node of its own, apart from the page that shows it. Any other page is one node.
@@ -128,7 +120,7 @@ export function createJsonLd({ site, record, file, contributions = [], sources =
   // What the page at a depth below the start page of the book is part of; the start page itself is part of the website.
   const partOf = depth => ({ "@id": depth ? pageIdOf(above[depth - 1]) : websiteId });
 
-  const { nodes, addNode, personOf, ofPublisher } = describePeople(site, { publisherId, siteUrl, canonicalUrl });
+  const { nodes, addNode, personOf, agentOf, ofPublisher } = describePeople(site, { publisherId, siteUrl, canonicalUrl });
   const described = {
     url: canonicalUrl,
     name: nameOf(record),
@@ -192,10 +184,13 @@ export function createJsonLd({ site, record, file, contributions = [], sources =
     });
   }
   // What belongs to the text. The author of an article is the publisher of the website, unless the text names its own
-  // authors. A page that is no article has an author only if it names one.
+  // authors. A page that is no article has an author only if it names one. An AI agent is none for Schema.org, which
+  // expects a person or an organisation: PROV-O attributes the text to it.
   const text = article ?? page;
   if (translations.length) text.workTranslation = translations.map(item => ({ "@id": textIdOf(item) }));
-  const authors = distinct((record.authors ?? []).map(personOf));
+  const isAgent = ({ by }) => by === "agent";
+  const authors = distinct((record.authors ?? []).filter(author => !isAgent(author)).map(personOf));
+  const agents = (record.authors ?? []).filter(isAgent).map(agentOf);
   if (authors.length) text.author = oneOrMany(authors);
   if (article) {
     article.headline = article.name;
@@ -211,14 +206,13 @@ export function createJsonLd({ site, record, file, contributions = [], sources =
   if (record.metadata.dateModified) text.dateModified = record.metadata.dateModified;
   if (record.license) text.license = record.license;
   if (record.image) text.image = absoluteUrl(site.baseUrl, record.image);
-  if (contributions.length && site.provenance) {
-    const { parts, authors: attributed, humans } = attribute(contributions, { publisherId, canonicalUrl, addNode });
-    if (humans.length) text.contributor = humans;
-    text["prov:wasAttributedTo"] = attributed;
-    text.hasPart = parts;
-  } else if (contributions.length) {
-    text.contributor = contributorsOf(contributions, publisherId);
-  }
+  // An agent of the authors can also write a contribution, which names it by its name or its id.
+  const known = ({ name }) => ["name", "id"].map(field => record.authors?.find(author => isAgent(author) && author[field] === name)).find(Boolean);
+  const { humans, attributed, parts } = attribute(contributions, { provenance: site.provenance, publisherId, canonicalUrl, addNode,
+    agentOf: agent => agentOf(known(agent) ?? agent) });
+  if (humans.length) text.contributor = humans;
+  if (agents.length || attributed.length) text["prov:wasAttributedTo"] = distinct([...agents, ...attributed]);
+  if (parts.length) text.hasPart = parts;
   if (record.statements) {
     assertAdds(text, record.statements, `Cannot build ${file}`);
     Object.assign(text, record.statements);

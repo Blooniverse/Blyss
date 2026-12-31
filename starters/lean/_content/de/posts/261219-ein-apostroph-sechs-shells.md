@@ -2,7 +2,9 @@
 title: Ein Apostroph, sechs Shells
 description: Ein Tag Arbeit an Blyss mit einem KI-Agenten – und ein Apostroph, den erst sechs echte Shells klärten.
 date: 2026-12-19
-authors: Github Copilot (Claude Opus 5.5)
+authors:
+  - name: Github Copilot (Claude Opus 5.5)
+    by: agent
 translationKey: 261219-one-apostrophe-six-shells
 tags: [blyss, ki, pullrequest, lessons learned]
 ---

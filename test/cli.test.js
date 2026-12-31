@@ -3923,7 +3923,7 @@ describe("invalid content", () => {
       `Cannot build ${open}: each of its tags is a text, but one of them is a field or a list.\n` +
       'Put a tag with a colon in quotes, as in - "Blyss: an introduction".\n'],
     ["a post with an author that is a field", open, "---\ntitle: Author\nauthors:\n  - Ada: the first programmer\n---\n",
-      `Cannot build ${open}: its author has the field "Ada", which Blyss does not know.\nAn author can have "id", "name", "orcid", "url", ` +
+      `Cannot build ${open}: its author has the field "Ada", which Blyss does not know.\nAn author can have "id", "name", "by", "orcid", "url", ` +
       '"github" and "affiliations"; put a name with a colon in quotes, as in - "Ada: the first programmer".\n'],
     ["an author with a mistyped ORCID", open, "---\ntitle: Author\nauthor:\n  name: Ada\n  orcid: 0000-0002-1825-0098\n---\n",
       `Cannot build ${open}: its author "Ada" has the orcid "0000-0002-1825-0098", which must be an ORCID such as 0000-0002-1825-0097, ` +
@@ -4670,7 +4670,7 @@ describe("co-authoring with agents", () => {
     }
   });
 
-  test("renders the turns of a human and an agent, attributed, and names their authors as contributors", async () => {
+  test("renders the turns of a human and an agent, attributed, and names the humans as contributors and the agents in PROV-O", async () => {
     await writeFile(join(site, turns), "---\ntitle: Turns\ndate: 2026-11-26\ntranslationKey: turns\n---\n\n" +
       contribution(":by: human\n:author: Ada\n:date: 2026-11-26", "A question.") + "\n(answer)=\n" +
       contribution(":by: agent\n:author: Claude\n:date: 2026-11-27T09:30:00+01:00", "An *answer*.") + "\n" +
@@ -4687,8 +4687,13 @@ describe("co-authoring with agents", () => {
     assert.match(html, /<span class="contribution-author">Claude<\/span> <time datetime="2026-11-27T09:30:00\+01:00">2026-11-27T09:30:00\+01:00<\/time><\/p>\n<p>An <em>answer<\/em>.<\/p>/);
     const page = jsonLdOf(html)["@graph"].find(node => node.contributor);
     assert.deepEqual(page.contributor.map(({ "@type": type, name }) => [type, name]),
-      [["Person", "Ada"], ["SoftwareApplication", "Claude"], [undefined, undefined], ["SoftwareApplication", "Robin"]]);
-    assert.ok(page.contributor[2]["@id"]);
+      [["Person", "Ada"], [undefined, undefined]]);
+    assert.ok(page.contributor[1]["@id"]);
+    const agents = page["prov:wasAttributedTo"].map(({ "@id": id }) => jsonLdOf(html)["@graph"].find(node => node["@id"] === id));
+    assert.deepEqual(agents.map(({ "@type": type, name }) => [type, name]),
+      ["Claude", "Robin"].map(name => [["SoftwareApplication", "prov:SoftwareAgent"], name]));
+    assert.equal(page.hasPart, undefined);
+    assert.deepEqual(jsonLdOf(html)["@context"], ["https://schema.org", { prov: "http://www.w3.org/ns/prov#" }]);
   });
 
   test("blyss check reports the problems of every file at once, with the line of a front matter, and writes nothing", async () => {

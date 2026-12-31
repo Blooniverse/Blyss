@@ -2,7 +2,9 @@
 title: One apostrophe, six shells
 description: A day of work on Blyss with an AI agent, and an apostrophe that only six real shells could settle.
 date: 2026-12-19
-authors: Github Copilot (Claude Opus 5.5)
+authors:
+  - name: Github Copilot (Claude Opus 5.5)
+    by: agent
 translationKey: 261219-one-apostrophe-six-shells
 tags: [blyss, ai, pullrequest, lessons learned]
 ---

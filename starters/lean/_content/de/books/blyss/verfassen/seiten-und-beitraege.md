@@ -46,6 +46,7 @@ Die Felder heißen wie in [Myst](https://mystmd.org/guide/frontmatter): `title`,
 - `translationKey`, `dateModified` und `draft` sind eigene Felder von Blyss: Myst verknüpft keine Übersetzungen, datiert keine Änderungen und kennt keine Entwürfe.
 - `slug` und `order` stehen auf der Seite. Myst nimmt dagegen die URL aus dem Namen der Datei und die Reihenfolge aus dem `toc` seiner `myst.yml`.
 - `type` ist ebenfalls ein eigenes Feld: Es gibt einer Seite in ihrem JSON-LD einen anderen Typ von Schema.org, etwa `type: AboutPage`. Endet der Typ eines Beitrags oder Dokuments auf `Page`, beschreibt er die Seite. Jeder andere Typ beschreibt den Artikel, etwa `type: NewsArticle`.
+- `by` kennzeichnet einen [KI-Agenten](#verfassende) unter den Verfassenden, wofür Myst kein Feld hat.
 - `statements` ergänzt das JSON-LD um [eigene Aussagen](#eigene-aussagen), für die Myst kein Feld hat.
 - Ein `date` darf eine Uhrzeit haben, die Myst weglässt.
 - Die Verfassenden in `blyss.config.js` gehören nur zu den Texten, die sie nennen. In Myst haben die aus `myst.yml` jede Seite ohne eigene Angabe verfasst.
@@ -107,6 +108,7 @@ Der Build schreibt sie in das JSON-LD der Seite, für Suchmaschinen und andere P
 - `url` ist die Website der Person und `github` der Name ihres Kontos auf Github.
 - `affiliations` nennt die Institutionen: eine Liste oder ein Text mit Semikolons dazwischen. Eine Institution ist ein Name oder eine Gruppe mit `name` und `url`.
 - `id` ist ein eigener kurzer Name für eine Person oder eine Institution. An anderer Stelle desselben Front Matters genügt diese `id`. Institutionen können auch in einem Feld `affiliations` der Seite stehen.
+- `by: agent` besagt, dass ein KI-Agent den Text verfasst hat. Ein Agent hat weder eine `orcid` noch `affiliations`. Ohne das Feld oder mit `by: human` ist es ein Mensch.
 
 Wer oft schreibt, wird einmal beschrieben, in `site` von `blyss.config.js`:
 
@@ -122,11 +124,13 @@ license: "CC-BY-4.0",
 
 Ein Text nennt diese Personen dann mit ihrer `id`, wie in `authors: ada` oder `authors: [ada, Grace Hopper]`. Ein Text ohne `authors` erhält sie nicht: Ein Beitrag oder ein Dokument stammt dann vom Publisher der Website, und eine Seite nennt niemanden. Ein Name, der `site.publisher.name` entspricht, ist ebenfalls der Publisher. Ist der Publisher eine `Person` und trägt jemand in `site.authors` denselben Namen, erhält der Publisher dessen Felder.
 
-Im JSON-LD ist jede dieser Personen eine `Person`:
+Im JSON-LD ist jeder dieser Menschen eine `Person`:
 
 - Ihre `@id` ist die ORCID oder sonst eine URL aus der `id`, etwa `https://example.com/#person-ada`. Beschreibt nur ein Text eine `id`, gilt sie allein für dessen Seite.
 - Ein Name allein erhält keine `@id`, da zwei Menschen denselben Namen tragen können.
 - `github` wird zu `sameAs`, und `affiliations` wird zur `affiliation`: jeweils eine `Organization`.
+
+Ein KI-Agent ist dort kein `author`, da Schema.org eine Person oder eine Organisation erwartet. Der Text nennt ihn in `prov:wasAttributedTo`, als `prov:SoftwareAgent`; siehe [Herkunft für Programme](/de/books/blyss/agentisches-co-authoring/#herkunft-für-programme). Nennt ein Beitrag oder ein Dokument keinen Menschen, ist der `author` der Publisher der Website.
 
 Der Build warnt vor Feldern, die nur Myst nutzt, etwa `email` oder `roles`, und lässt sie weg. Eine E-Mail-Adresse gelangt deshalb nie in das JSON-LD.
 
@@ -184,7 +188,7 @@ statements: [
 
 Aussagen ergänzen nur. Der Build stoppt, wenn eine von ihnen ein Feld setzt, das Blyss bereits schreibt, etwa `headline`. Er stoppt auch bei einem Präfix, das nicht festgelegt ist. Blyss prüft nicht, ob ein Vokabular einen Begriff kennt. Falsch geschriebene Begriffe von Schema.org findet der [Validator von Schema.org](https://validator.schema.org/).
 
-Ohne diese Einstellungen und [`site.provenance`](/de/books/blyss/agentisches-co-authoring/#herkunft-für-programme) nutzt das JSON-LD allein Schema.org.
+Ohne diese Einstellungen nutzt das JSON-LD allein Schema.org. Die Ausnahme ist die [Provenance Ontology (PROV-O)](/de/books/blyss/agentisches-co-authoring/#herkunft-für-programme), für KI-Agenten und mit `site.provenance`.
 
 ## Entwürfe
 
