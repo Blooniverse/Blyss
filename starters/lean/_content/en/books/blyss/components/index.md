@@ -367,13 +367,14 @@ Blyss supports a named part of the [specification of anywidget](https://anywidge
 | `off` | yes | no: it throws an error |
 | `save_changes` and `send` | do nothing, as no Python listens | no: they throw an error |
 | `host.getWidget` and `host.getModel`, for other widgets | no: they refuse with an error | no: `host` is missing |
-| An object that `initialize` returns for other widgets | no: it is ignored | no: it is ignored |
+| An object that `initialize` returns for other widgets | no: it is ignored | no: it causes an error once the widget goes |
 
 The two also differ in details. Blyss calls a listener without an argument, as the specification asks, while Myst hands it an event. In Blyss, `set` with the same value is no change; in Myst, it is one.
 
 A widget runs in both if it keeps to these rules:
 
 - Export an object with `render`, not a function.
+- Return nothing or a function from `initialize`, never an object.
 - Read the new value in a listener with `model.get`, not from an argument.
 - Return a function from `render` for what is to be cleaned up. If you use `signal`, write `signal?.addEventListener(…)`.
 - Call `save_changes` only for Jupyter, and catch its error: `try { model.save_changes(); } catch {}`.

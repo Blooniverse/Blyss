@@ -9,14 +9,13 @@
 // mystmd, and mystmd its theme. The version of mystmd is fixed below, but the theme is always the newest.
 import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
-import { rmSync } from "node:fs";
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { extname, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
-import { data, expected } from "../test/widgets/expected.js";
+import { data, errors, expected } from "../test/widgets/expected.js";
 
 const MYSTMD = "1.15.0";
 const CHROME = process.env.CHROME ?? "/usr/bin/google-chrome";
@@ -24,12 +23,31 @@ const TYPES = { ".css": "text/css", ".html": "text/html", ".js": "text/javascrip
 const root = fileURLToPath(new URL("..", import.meta.url));
 const fixtures = join(root, "test", "widgets");
 const names = Object.keys(expected);
-const running = []; // what stops each process that the script has started
+const running = new Set(); // what stops each process that the script has started
+let interrupted = false;
 const markdown = names.map(name => `\`\`\`{anywidget} /widgets/${name}.mjs\n${JSON.stringify(data)}\n\`\`\`\n`).join("\n");
 
 function run(command, args, cwd) {
   const { status, error, stdout, stderr } = spawnSync(command, args, { cwd, encoding: "utf8" });
   if (status !== 0) throw error ?? new Error(`${command} ${args.join(" ")} failed:\n${stdout}${stderr}`);
+}
+
+// Starts a process that runs beside the script, and returns it with a function that stops it and waits until it has gone.
+// It gets a group of its own, as npx starts further processes, which its end alone would leave.
+function start(command, args, options) {
+  if (interrupted) throw new Error("The script was interrupted.");
+  const child = spawn(command, args, { ...options, detached: true });
+  const signal = name => { try { return process.kill(-child.pid, name); } catch { return false; } };
+  const stop = async () => {
+    if (child.pid) {
+      signal("SIGTERM");
+      for (let left = 50; left && signal(0); left--) await new Promise(resolve => setTimeout(resolve, 100));
+      signal("SIGKILL");
+    }
+    running.delete(stop);
+  };
+  running.add(stop);
+  return { child, stop };
 }
 
 async function copyWidgets(site) {
@@ -55,19 +73,14 @@ async function buildMyst(site) {
   // widgets go. A built website loads each page anew. Both show widgets with the same code.
   const [port, contentPort] = [await freePort(), await freePort()];
   const args = ["-y", `mystmd@${MYSTMD}`, "start", "--port", port, "--server-port", contentPort];
-  const server = spawn("npx", args.map(String), { cwd: site, detached: true, stdio: ["ignore", "pipe", "pipe"] });
-  const stop = () => { try { process.kill(-server.pid); } catch {} };
-  running.push(stop);
+  const { child: server, stop } = start("npx", args.map(String), { cwd: site, stdio: ["ignore", "pipe", "pipe"] });
   const origin = `http://localhost:${port}`;
   let log = "";
   for (const stream of [server.stdout, server.stderr]) stream.on("data", chunk => { log += chunk; });
   let failed;
   server.on("error", error => { failed = error; });
   for (let left = 240; !(await fetch(origin).then(response => response.ok, () => false)); left--) {
-    if (failed || server.exitCode !== null || !left) {
-      stop();
-      throw failed ?? new Error(`mystmd did not start:\n${log}`);
-    }
+    if (failed || server.exitCode !== null || !left) throw failed ?? new Error(`mystmd did not start:\n${log}`);
     await new Promise(resolve => setTimeout(resolve, 500));
   }
   // The theme names no version: mystmd fetches the newest commit of this repository.
@@ -85,6 +98,15 @@ async function freePort() {
   return port;
 }
 
+// Runs in Chrome, in the page of the widgets before its own scripts: keeps the errors that nothing catches.
+function watch() {
+  window.afmErrors = [];
+  window.addEventListener("error", event => window.afmErrors.push(event.message));
+  window.addEventListener("unhandledrejection", event => window.afmErrors.push(String(event.reason)));
+  document.currentScript.remove(); // React expects the page as Myst has made it
+}
+const watched = body => String(body).replace(/<head[^>]*>/, head => `${head}<script>(${watch})()</script>`);
+
 // Runs in Chrome, in a page around that of the widgets: waits for them, lets them go and sends what they recorded.
 async function collect(path, waited) {
   const wait = time => new Promise(resolve => setTimeout(resolve, time));
@@ -94,7 +116,7 @@ async function collect(path, waited) {
   await until(() => waited.every(name => frame.contentWindow.afm?.[name]));
   await wait(500);
   const page = frame.contentDocument;
-  const { afm } = frame.contentWindow;
+  const { afm, afmErrors: errors } = frame.contentWindow;
   const own = page.querySelectorAll("component-anywidget");
   // A page of Blyss never lets a widget go by itself, but its scripts can. The server of Myst changes to another page in place.
   if (own.length) for (const widget of own) widget.remove();
@@ -104,7 +126,7 @@ async function collect(path, waited) {
   }
   await wait(500);
   // JSON has no undefined.
-  await fetch("/results", { method: "POST", body: JSON.stringify(afm ?? {}, (_key, value) => (value === undefined ? "(undefined)" : value)) });
+  await fetch("/results", { method: "POST", body: JSON.stringify({ seen: afm ?? {}, errors }, (_key, value) => (value === undefined ? "(undefined)" : value)) });
 }
 
 async function record({ files, origin, path }, host, folder) {
@@ -122,16 +144,17 @@ async function record({ files, origin, path }, host, folder) {
         `<script type="module">(${collect})(${JSON.stringify(path)}, ${JSON.stringify(waited)}).catch(error => ` +
         'fetch("/results", { method: "POST", body: JSON.stringify({ error: String(error) }) }));</script>');
     }
+    const page = body => (pathname === path ? watched(body) : body);
     if (origin) {
       // The page of the widgets has to share its origin with the page around it.
       const answer = await fetch(origin + request.url).catch(() => undefined);
       if (!answer) return response.writeHead(502).end();
-      return response.writeHead(answer.status, { "content-type": answer.headers.get("content-type") ?? "application/octet-stream" }).end(Buffer.from(await answer.arrayBuffer()));
+      return response.writeHead(answer.status, { "content-type": answer.headers.get("content-type") ?? "application/octet-stream" }).end(page(Buffer.from(await answer.arrayBuffer())));
     }
     const asked = join(files, decodeURIComponent(pathname));
     for (const file of extname(asked) ? [asked] : [join(asked, "index.html"), `${asked}.html`]) {
       const body = file.startsWith(files + sep) && await readFile(file).catch(() => undefined);
-      if (body) return response.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" }).end(body);
+      if (body) return response.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" }).end(page(body));
     }
     response.writeHead(404).end();
   });
@@ -141,8 +164,7 @@ async function record({ files, origin, path }, host, folder) {
     "--disable-extensions", "--no-first-run", "--no-default-browser-check", "--disable-component-update"];
   // Chrome refuses to start its sandbox as root, as in a container.
   if (process.getuid?.() === 0) flags.push("--no-sandbox");
-  const chrome = spawn(CHROME, [...flags, "--remote-debugging-port=0", `http://127.0.0.1:${server.address().port}/collect`], { stdio: "ignore" });
-  running.push(() => chrome.kill());
+  const { child: chrome, stop } = start(CHROME, [...flags, "--remote-debugging-port=0", `http://127.0.0.1:${server.address().port}/collect`], { stdio: "ignore" });
   const ended = new Promise((_, reject) => {
     chrome.on("error", reject);
     chrome.on("exit", code => reject(new Error(`Chrome exited with ${code} before the widgets of ${host} were done.`)));
@@ -156,10 +178,7 @@ async function record({ files, origin, path }, host, folder) {
   } finally {
     clearTimeout(timer);
     ended.catch(() => {});
-    if (chrome.exitCode === null && chrome.signalCode === null && chrome.pid) {
-      chrome.kill();
-      await once(chrome, "exit");
-    }
+    await stop();
     server.closeAllConnections();
     server.close();
   }
@@ -168,11 +187,13 @@ async function record({ files, origin, path }, host, folder) {
 const missing = (await readdir(fixtures)).filter(file => file.endsWith(".mjs") && !expected[file.slice(0, -4)]);
 if (missing.length) throw new Error(`test/widgets/expected.js lacks ${missing.join(", ")}.`);
 const folder = await mkdtemp(join(tmpdir(), "blyss-compare-widgets-"));
-// The server of Myst has a process group of its own, which an interrupt in the terminal does not reach.
+const cleanUp = async () => {
+  await Promise.all([...running].map(stop => stop()));
+  await rm(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+};
 for (const [name, code] of [["SIGINT", 130], ["SIGTERM", 143]]) process.once(name, async () => {
-  for (const stop of running) stop();
-  await new Promise(resolve => setTimeout(resolve, 1000)); // until they no longer write into the folder
-  rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  interrupted = true;
+  await cleanUp();
   process.exit(code);
 });
 try {
@@ -180,22 +201,25 @@ try {
   let differ = 0;
   for (const [host, build] of [["blyss", buildBlyss], ["myst", buildMyst]]) {
     const site = await build(join(folder, host));
-    let seen;
-    try {
-      seen = await record(site, host, folder);
-    } finally {
-      site.stop?.();
-    }
-    for (const name of names) {
-      const wanted = expected[name][host].map(value => (value === undefined ? "(undefined)" : value));
-      const same = isDeepStrictEqual(seen[name] ?? [], wanted);
+    const { seen, errors: thrown } = await record(site, host, folder);
+    await site.stop?.();
+    // The theme of Myst is minified and can show a widget more than once: neither names nor numbers mean anything.
+    const kinds = [...new Set(thrown.map(message => message.replace(/[\w$.]+ is not a function/, "it is not a function")))];
+    const results = [...names.map(name => [name, seen[name] ?? [], expected[name][host]]), ["(errors)", kinds, errors[host]]];
+    for (const [name, found, given] of results) {
+      const wanted = given.map(value => (value === undefined ? "(undefined)" : value));
+      const same = isDeepStrictEqual(found, wanted);
       if (!same) differ++;
-      (rows[name] ??= {})[host] = `${(seen[name] ?? []).join(", ") || "nothing"}${same ? "" : `; expected ${wanted.join(", ") || "nothing"}`}`;
+      (rows[name] ??= {})[host] = `${found.join(", ") || "nothing"}${same ? "" : `; expected ${wanted.join(", ") || "nothing"}`}`;
     }
   }
   console.table(rows);
   console.log(differ ? `${differ} results differ from test/widgets/expected.js.` : "All results are as expected.");
   process.exitCode = differ ? 1 : 0;
+} catch (error) {
+  // What an interrupt stops fails as well: the script then ends with the code of the interrupt.
+  if (interrupted) await new Promise(() => {});
+  throw error;
 } finally {
-  await rm(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  await cleanUp();
 }

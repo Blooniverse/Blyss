@@ -70,7 +70,7 @@ Diese Teile von Myst würden zu Blyss passen, aber kein Issue plant sie. Ein Pla
 - **Mehr Warnungen**: vor Direktiven und Rollen von Myst, die Blyss noch nicht kennt. Auch Links auf Labels, die einer Seite fehlen, könnten eine Warnung auslösen. Beides bleibt heute unbemerkt.
 - **Bilder neben dem Text**, genannt mit einem relativen Pfad.
 - **Definitionslisten**, Verweise mit `@`, Optionen in den Klammern wie in `{tip .dropdown}` und die Zeilen `^^^` und `+++` in Karten.
-- **Widgets, die andere Widgets verwenden**, wie die Spezifikation von anywidget sie beschreibt. Myst kann ein Widget einer Seite noch nicht benennen.
+- **Widgets, die andere Widgets verwenden**, wie die Spezifikation von anywidget sie beschreibt. Myst kann ein Widget einer Seite noch nicht benennen, [erwägt dafür aber dessen Label](https://github.com/jupyter-book/mystmd/issues/2961).
 - **Nummerierte Überschriften** und Verweise von einer Seite auf eine andere.
 - **Andere Dateien einfügen**, Teile anderer Seiten einbetten, Sätze, Beweise und Übungen.
 - **Weitere Felder** im Front Matter, etwa Stichwörter, Abkürzungen und eine Kurzfassung.

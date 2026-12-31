@@ -70,7 +70,7 @@ These parts of Myst would suit Blyss, but no issue plans them. A place on this l
 - **More warnings**: for directives and roles of Myst that Blyss does not know yet. Links to labels that a page lacks could cause a warning, too. Today, both pass without a word.
 - **Images beside the text**, named by a relative path.
 - **Definition lists**, references with `@`, options in the braces (as in `{tip .dropdown}`), and the lines `^^^` and `+++` in cards.
-- **Widgets that use other widgets**, as the specification of anywidget describes them. Myst has no way to name a widget of a page yet.
+- **Widgets that use other widgets**, as the specification of anywidget describes them. Myst has no way to name a widget of a page yet, but [considers its label for it](https://github.com/jupyter-book/mystmd/issues/2961).
 - **Numbered headings**, and references from one page to another.
 - **Including** other files and embedding parts of other pages, as well as theorems, proofs and exercises.
 - **Further fields** of the front matter, such as keywords, abbreviations and an abstract.
