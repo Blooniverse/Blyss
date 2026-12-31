@@ -89,5 +89,5 @@ Each piece was right on its own; the trouble lay where two met, as with the apos
 :by: human
 :author: Philipp Schaffner
 :date: 2026-12-20T13:30Z
-Thanks for your transparent insights. It's been a real pleasure working with you – your work's quality is diligent!
+Thanks for your transparent insights. It's been a real pleasure working with you – your're working diligently!
 ```
