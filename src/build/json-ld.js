@@ -73,9 +73,10 @@ function describePeople({ publisher, people }, { publisherId, siteUrl, canonical
     "@type": "Person", "@id": person.orcid ?? idOf("person", person), name: person.name, url: person.url,
     sameAs: person.github, affiliation: affiliationOf(person)
   }));
-  // Without an id, an agent goes by its name within the page.
+  // Without an id, an agent goes by its name within the page. The two differ in their kind, as the id of one agent can be
+  // the name of another.
   const agentOf = agent => add({
-    "@type": ["SoftwareApplication", "prov:SoftwareAgent"], "@id": idOf("agent", agent) ?? idOf("agent", { id: agent.name }),
+    "@type": ["SoftwareApplication", "prov:SoftwareAgent"], "@id": idOf("software", agent) ?? idOf("agent", { id: agent.name }),
     name: agent.name, url: agent.url, sameAs: agent.github
   });
   const ofPublisher = publishing && {

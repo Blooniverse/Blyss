@@ -204,8 +204,8 @@ describe("the authors, the licence and the image of a text", () => {
         const both = await textOf(`${language}/posts/both`);
         assert.deepEqual(both.author, { "@type": "Person", name: "Grace Hopper" });
         assert.deepEqual(both.contributor, [{ "@type": "Person", name: "Ada" }]);
-        assert.deepEqual(both["prov:wasAttributedTo"], [claude("posts/both"), { "@id": `${url}#agent-bot` }]);
-        assert.equal((await nodeOf(`${language}/posts/both`, `${url}#agent-bot`)).name, "Bot");
+        assert.deepEqual(both["prov:wasAttributedTo"], [claude("posts/both"), { "@id": `${url}#software-bot` }]);
+        assert.equal((await nodeOf(`${language}/posts/both`, `${url}#software-bot`)).name, "Bot");
         assert.match(await html(`${language}/posts/both`), /Claude B, Grace Hopper,? (?:and|und) Bot/);
         // Only the pages that name an agent have the prefix, but the graph unites them all.
         assert.match(await html(`${language}/posts/agent`), /"prov": "http:\/\/www\.w3\.org\/ns\/prov#"/);
@@ -227,6 +227,19 @@ describe("the authors, the licence and the image of a text", () => {
       for (const file of files) await rm(join(site, "_content", file), { force: true });
       await configure(register);
       build();
+    }
+  });
+
+  test("keeps two AI agents apart if the id of one is the name of the other", async () => {
+    const file = "en/posts/namesake.md";
+    try {
+      await text(file, "authors:\n  - name: Claude\n    id: Ada\n    by: agent\n  - name: Ada\n    by: agent");
+      build();
+      const path = "en/posts/namesake";
+      const agents = await Promise.all((await textOf(path))["prov:wasAttributedTo"].map(({ "@id": id }) => nodeOf(path, id)));
+      assert.deepEqual(agents.map(({ name }) => name), ["Claude", "Ada"]);
+    } finally {
+      await rm(join(site, "_content", file), { force: true });
     }
   });
 
