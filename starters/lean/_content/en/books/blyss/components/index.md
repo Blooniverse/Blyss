@@ -309,7 +309,7 @@ By default the libraries come from Jsdelivr, exposing the visitor's IP address t
 
 ## Widgets
 
-A *widget* is a module of Javascript that fills its place on a page with something of its own. Examples are a form, a game or a calculator. A widget follows the [specification of anywidget](https://anywidget.dev/en/afm/), like widgets in [Myst](https://mystmd.org/guide/widgets), Jupyter Book 2 and Jupyter notebooks. One module can therefore serve them all. The directive `{anywidget}` of Myst shows it:
+A *widget* is a module of Javascript that fills its place on a page with something of its own. Examples are a form, a game or a calculator. A widget follows the [specification of anywidget](https://anywidget.dev/en/afm/), like widgets in [Myst](https://mystmd.org/guide/widgets), Jupyter Book 2 and Jupyter notebooks. One module can therefore serve them all, within the [limits of each](#what-a-widget-can-rely-on). The directive `{anywidget}` of Myst shows it:
 
 ````markdown
 ```{anywidget} /widgets/counter.mjs
@@ -352,6 +352,34 @@ export default {
 - A module can also export `initialize`, which runs before `render`. Alternatively, it exports one function that returns both.
 
 A module in Javascript (`.mjs` or `.js`) is finished: Blyss publishes it as it is, as Myst does, and a browser runs it without further help. A widget can also be written in JSX or Typescript and use packages of npm, such as React. Blyss then makes the module of it: see [Widgets with packages and React](/en/books/blyss/components/widgets-with-packages/).
+
+### What a widget can rely on
+
+Blyss supports a named part of the [specification of anywidget](https://anywidget.dev/en/afm/) as of anywidget 0.11: all that one widget needs for itself. It does not support widgets that use other widgets, and therefore does not claim the whole specification. The theme of Myst supports a smaller part so far:
+
+| Part of the specification | Blyss | Theme of Myst |
+| --- | --- | --- |
+| `render` with `model` and `el`, and the function for cleaning up that it returns | yes | yes |
+| `get`, `set` and `on` with `change:<name>` | yes | yes |
+| `initialize`, which ends before `render` starts | yes | yes |
+| A function as the default export, which returns both | yes | no: the widget stays empty |
+| `signal` | yes | no: it is missing |
+| `off` | yes | no: it throws an error |
+| `save_changes` and `send` | do nothing, as no Python listens | no: they throw an error |
+| `host.getWidget` and `host.getModel`, for other widgets | no: they refuse with an error | no: `host` is missing |
+| An object that `initialize` returns for other widgets | no: it is ignored | no: it is ignored |
+
+The two also differ in details. Blyss calls a listener without an argument, as the specification asks, while Myst hands it an event. In Blyss, `set` with the same value is no change; in Myst, it is one.
+
+A widget runs in both if it keeps to these rules:
+
+- Export an object with `render`, not a function.
+- Read the new value in a listener with `model.get`, not from an argument.
+- Return a function from `render` for what is to be cleaned up. If you use `signal`, write `signal?.addEventListener(…)`.
+- Call `save_changes` only for Jupyter, and catch its error: `try { model.save_changes(); } catch {}`.
+- Do without `off`: the listeners of a model go with its widget.
+
+This table was tried, not only read: the same small widgets run in Blyss and in Myst (`mystmd` 1.15.0, 31 December 2026). They lie in [`test/widgets/`](https://github.com/Blooniverse/Blyss/tree/main/test/widgets) of the repository. A website that Myst has built loads each page anew, so its widgets clean up nothing there; those of its live server do.
 
 ### Files of a widget
 

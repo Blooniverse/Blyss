@@ -7,7 +7,7 @@ translationKey: myst-specs
 
 These tables sum up what Myst offers to authors and what Blyss does with it. They are an outline: the [specification](https://mystmd.org/spec) and the [guide of Myst](https://mystmd.org/guide) have the details, and the [roadmap](/en/books/myst/roadmap/) has the plans.
 
-Status: 30 December 2026, with `mystmd` 1.15.0 and Blyss 2.0.0 (not yet released). Myst calls its specification unfinished, so its side can change as well.
+Status: 31 December 2026, with `mystmd` 1.15.0 and Blyss 2.0.0 (not yet released). Myst calls its specification unfinished, so its side can change as well.
 
 ## The status
 
@@ -62,7 +62,7 @@ Myst lists them in its [reference of directives](https://mystmd.org/guide/direct
 | `{math}` | Works | [formulae](https://mystmd.org/guide/math) | see [Formulae](/en/books/blyss/authoring/labels-numbers-references/#formulae) |
 | `{grid}`, `{grid-item}`, `{card}`, `{grid-item-card}` | Works | [grids and cards](https://mystmd.org/guide/dropdowns-cards-and-tabs) | with `header`, `footer` and `url`; the lines `^^^` and `+++` are considered. See [Grids and cards](/en/books/blyss/authoring/markdown-spice/#grids-and-cards) |
 | `{mermaid}` | Works | [diagrams](https://mystmd.org/guide/diagrams) | by a component of the starter; see [Mermaid](/en/books/blyss/authoring/markdown-spice/#mermaid) |
-| `{anywidget}` | Works | [widgets](https://mystmd.org/guide/widgets) | by a component of the starter; see [Widgets](/en/books/blyss/components/#widgets) |
+| `{anywidget}` | Works | [widgets](https://mystmd.org/guide/widgets) | by a component of the starter; see [Widgets](/en/books/blyss/components/#widgets) and [what a widget can rely on](/en/books/blyss/components/#what-a-widget-can-rely-on) |
 | `{tab-set}`, `{tab-item}` | Planned | [tabs](https://mystmd.org/guide/dropdowns-cards-and-tabs) | issue 145 |
 | `{dropdown}` | Planned | [a title that opens a text](https://mystmd.org/guide/dropdowns-cards-and-tabs) | issue 145; until then, a callout with `:class: dropdown` |
 | `{aside}`, `{margin}`, `{sidebar}`, `{topic}` | Planned | [notes beside the text](https://mystmd.org/guide/asides) | issue 145 |

@@ -7,7 +7,7 @@ translationKey: myst-specs
 
 Diese Tabellen fassen zusammen, was Myst Schreibenden bietet und was Blyss daraus macht. Sie sind ein Überblick: Die Einzelheiten stehen in der [Spezifikation](https://mystmd.org/spec) und im [Leitfaden von Myst](https://mystmd.org/guide) (beide auf Englisch), die Pläne im [Fahrplan](/de/books/myst/fahrplan/).
 
-Stand: 30. Dezember 2026, mit `mystmd` 1.15.0 und Blyss 2.0.0 (noch nicht erschienen). Myst nennt seine Spezifikation unfertig, also kann sich auch seine Seite ändern.
+Stand: 31. Dezember 2026, mit `mystmd` 1.15.0 und Blyss 2.0.0 (noch nicht erschienen). Myst nennt seine Spezifikation unfertig, also kann sich auch seine Seite ändern.
 
 ## Der Stand
 
@@ -62,7 +62,7 @@ Myst führt sie in seinem [Verzeichnis der Direktiven](https://mystmd.org/guide/
 | `{math}` | Funktioniert | [Formeln](https://mystmd.org/guide/math) | siehe [Formeln](/de/books/blyss/verfassen/labels-nummern-referenzen/#formeln) |
 | `{grid}`, `{grid-item}`, `{card}`, `{grid-item-card}` | Funktioniert | [Raster und Karten](https://mystmd.org/guide/dropdowns-cards-and-tabs) | mit `header`, `footer` und `url`; die Zeilen `^^^` und `+++` werden erwogen. Siehe [Raster und Karten](/de/books/blyss/verfassen/markdown-wuerze/#raster-und-karten) |
 | `{mermaid}` | Funktioniert | [Diagramme](https://mystmd.org/guide/diagrams) | durch eine Komponente des Starters; siehe [Mermaid](/de/books/blyss/verfassen/markdown-wuerze/#mermaid) |
-| `{anywidget}` | Funktioniert | [Widgets](https://mystmd.org/guide/widgets) | durch eine Komponente des Starters; siehe [Widgets](/de/books/blyss/komponenten/#widgets) |
+| `{anywidget}` | Funktioniert | [Widgets](https://mystmd.org/guide/widgets) | durch eine Komponente des Starters; siehe [Widgets](/de/books/blyss/komponenten/#widgets) und [worauf sich ein Widget verlassen kann](/de/books/blyss/komponenten/#worauf-sich-ein-widget-verlassen-kann) |
 | `{tab-set}`, `{tab-item}` | Geplant | [Tabs](https://mystmd.org/guide/dropdowns-cards-and-tabs) | Issue 145 |
 | `{dropdown}` | Geplant | [ein Titel, der einen Text aufklappt](https://mystmd.org/guide/dropdowns-cards-and-tabs) | Issue 145; bis dahin eine Hinweisbox mit `:class: dropdown` |
 | `{aside}`, `{margin}`, `{sidebar}`, `{topic}` | Geplant | [Randnotizen](https://mystmd.org/guide/asides) | Issue 145 |

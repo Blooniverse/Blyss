@@ -7,7 +7,7 @@ translationKey: myst-roadmap
 
 Dieser Fahrplan nennt eine Reihenfolge, keine Termine. Die Einzelheiten stehen in den Issues auf Github: [Issue 145](https://github.com/Blooniverse/Blyss/issues/145) plant die Bausteine und Rollen, [Issue 161](https://github.com/Blooniverse/Blyss/issues/161) das Front Matter, die Komponenten und die Widgets. [Issue 209](https://github.com/Blooniverse/Blyss/issues/209) plant mehr strukturierte Daten, mit weiteren Feldern im Front Matter.
 
-Stand: 30. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/de/books/myst/fahrplan.md) steht auf Github.
+Stand: 31. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/de/books/myst/fahrplan.md) steht auf Github.
 
 ## Was getan ist
 
@@ -39,6 +39,7 @@ Stand: 30. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 - [Quellenangaben](/de/books/blyss/verfassen/markdown-wuerze/#quellenangaben) mit `{cite}`, `{cite:p}` und `{cite:t}`, aus `.bib`-Dateien ([#186](https://github.com/Blooniverse/Blyss/pull/186))
 - [Mehr über Verfassende und Texte](/de/books/blyss/verfassen/seiten-und-beitraege/#verfassende-lizenz-und-bild) im Front Matter: Verfassende mit Feldern wie `orcid` und `affiliations`; dazu eine Lizenz und ein Bild für die strukturierten Daten ([#215](https://github.com/Blooniverse/Blyss/pull/215))
 - [Ein Front Matter](/de/books/blyss/verfassen/seiten-und-beitraege/#front-matter-und-urls) für Seiten, Beiträge und Dokumente: Untertitel, Daten, Verfassende und Schlagwörter wirken bei allen gleich ([#218](https://github.com/Blooniverse/Blyss/pull/218))
+- [Worauf sich ein Widget verlassen kann](/de/books/blyss/komponenten/#worauf-sich-ein-widget-verlassen-kann): der unterstützte Teil der Spezifikation von anywidget, erprobt mit denselben Widgets in Blyss und in Myst ([#227](https://github.com/Blooniverse/Blyss/pull/227))
 
 </div>
 
@@ -69,6 +70,7 @@ Diese Teile von Myst würden zu Blyss passen, aber kein Issue plant sie. Ein Pla
 - **Mehr Warnungen**: vor Direktiven und Rollen von Myst, die Blyss noch nicht kennt. Auch Links auf Labels, die einer Seite fehlen, könnten eine Warnung auslösen. Beides bleibt heute unbemerkt.
 - **Bilder neben dem Text**, genannt mit einem relativen Pfad.
 - **Definitionslisten**, Verweise mit `@`, Optionen in den Klammern wie in `{tip .dropdown}` und die Zeilen `^^^` und `+++` in Karten.
+- **Widgets, die andere Widgets verwenden**, wie die Spezifikation von anywidget sie beschreibt. Myst kann ein Widget einer Seite noch nicht benennen.
 - **Nummerierte Überschriften** und Verweise von einer Seite auf eine andere.
 - **Andere Dateien einfügen**, Teile anderer Seiten einbetten, Sätze, Beweise und Übungen.
 - **Weitere Felder** im Front Matter, etwa Stichwörter, Abkürzungen und eine Kurzfassung.

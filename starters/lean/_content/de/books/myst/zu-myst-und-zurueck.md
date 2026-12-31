@@ -96,6 +96,8 @@ Mit wenigen Gewohnheiten bleibt ein Text in beiden Werkzeugen zu Hause:
 | ein Label wie `(größe)=` | `(groesse)=`, mit einfachen Buchstaben | Myst liest das Label nicht |
 | `% Bemerkung` | `<!-- Bemerkung -->` | Blyss zeigt die erste Form |
 | `save_changes` in einem Widget | nichts, oder `useState` in React | das Theme von Myst kennt es noch nicht, und das Widget verschwindet |
+| `off` oder `send` in einem Widget | nichts, wie in [den Regeln für beide](/de/books/blyss/komponenten/#worauf-sich-ein-widget-verlassen-kann) | im Theme von Myst werfen sie einen Fehler |
+| `export default () => ({ render })` | `export default { render }` | in Myst bleibt das Widget leer |
 | `> **Hinweis**` und andere eigene Formen | `:::{note}` | beide machen daraus eine Hinweisbox |
 
 Offen bleibt der Link von einem Dokument zum anderen. Der [Fahrplan](/de/books/myst/fahrplan/#was-erwogen-wird) nennt ihn unter den Ideen an erster Stelle.

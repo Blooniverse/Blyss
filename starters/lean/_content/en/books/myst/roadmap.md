@@ -7,7 +7,7 @@ translationKey: myst-roadmap
 
 This roadmap gives an order, not dates. The issues on Github hold the details: [issue 145](https://github.com/Blooniverse/Blyss/issues/145) plans the building blocks and roles, [issue 161](https://github.com/Blooniverse/Blyss/issues/161) the front matter, the components and the widgets. [Issue 209](https://github.com/Blooniverse/Blyss/issues/209) plans more structured data, with further fields of the front matter.
 
-Status: 30 December 2026. The [latest version](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/en/books/myst/roadmap.md) is on Github.
+Status: 31 December 2026. The [latest version](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/en/books/myst/roadmap.md) is on Github.
 
 ## What is done
 
@@ -39,6 +39,7 @@ Status: 30 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 - [Citations](/en/books/blyss/authoring/markdown-spice/#citations) with `{cite}`, `{cite:p}` and `{cite:t}`, from `.bib` files ([#186](https://github.com/Blooniverse/Blyss/pull/186))
 - [More about authors and texts](/en/books/blyss/authoring/pages-and-posts/#authors-licence-and-image) in the front matter: authors with fields such as `orcid` and `affiliations`; also a licence and an image for the structured data ([#215](https://github.com/Blooniverse/Blyss/pull/215))
 - [One front matter](/en/books/blyss/authoring/pages-and-posts/#front-matter-and-urls) for pages, posts and docs: subtitle, dates, authors and tags work alike on all three ([#218](https://github.com/Blooniverse/Blyss/pull/218))
+- [What a widget can rely on](/en/books/blyss/components/#what-a-widget-can-rely-on): the supported part of the specification of anywidget, tried with the same widgets in Blyss and in Myst ([#227](https://github.com/Blooniverse/Blyss/pull/227))
 
 </div>
 
@@ -69,6 +70,7 @@ These parts of Myst would suit Blyss, but no issue plans them. A place on this l
 - **More warnings**: for directives and roles of Myst that Blyss does not know yet. Links to labels that a page lacks could cause a warning, too. Today, both pass without a word.
 - **Images beside the text**, named by a relative path.
 - **Definition lists**, references with `@`, options in the braces (as in `{tip .dropdown}`), and the lines `^^^` and `+++` in cards.
+- **Widgets that use other widgets**, as the specification of anywidget describes them. Myst has no way to name a widget of a page yet.
 - **Numbered headings**, and references from one page to another.
 - **Including** other files and embedding parts of other pages, as well as theorems, proofs and exercises.
 - **Further fields** of the front matter, such as keywords, abbreviations and an abstract.

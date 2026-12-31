@@ -25,6 +25,7 @@ Blyss folgt Myst, wo immer es kann. Dieses Dokument nennt die Ausnahmen, damit S
 | Daten eines Widgets | JSON oder JSON5 | JSON | JSON5 bräuchte ein weiteres Paket |
 | Ein Widget einer anderen Website | wird vom Build kopiert | wird vom Browser der Besuchenden geladen | der Build holt nichts von anderen Servern |
 | Quellen von Widgets, etwa JSX | werden nicht gelesen | werden zu Modulen | niemand soll für ein Widget ein zweites Werkzeug brauchen |
+| Was ein Widget erhält | `model` und `el` | auch `signal`, `host` und ein vollständiges `model` | die [Spezifikation von anywidget](/de/books/blyss/komponenten/#worauf-sich-ein-widget-verlassen-kann) verlangt sie |
 | Pfade, die mit `/` beginnen | der Ordner des Projekts | auch `static/` | so funktioniert jeder Link einer Website von Blyss |
 | Theme und Vorlage | zwei Wörter für eine Sache | zwei Dinge | ein [Theme](/de/books/blyss/vorlagen/#eigenes-theme) ist alles, was das Aussehen ausmacht, eine Vorlage eine Datei |
 
