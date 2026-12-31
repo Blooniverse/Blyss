@@ -15,7 +15,7 @@ A block, a directive too, shows the component that its first line names:
 
 ::::{grid} 3
 
-:::{card}
+:::{card} Foo
 :::
 
 :::{card} Markdown++
@@ -26,7 +26,7 @@ Blyss builds multilingual static sites from composable, MyST-oriented Markdown++
 Build and preview locally, then publish the static site: The Blyss SSG (static site generator) ships with a versatile and dependency-free Node.js server!
 :::
 
-:::{card}
+:::{card} Bar
 :::
 
 ::::
