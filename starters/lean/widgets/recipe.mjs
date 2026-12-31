@@ -3,7 +3,7 @@
 // - title and label: the texts above the list and before the number;
 // - servings: for how many people the amounts are;
 // - ingredients: a list, each with a name and, if they matter, an amount and a unit.
-function render({ model, el, signal }) {
+function render({ model, el }) {
   const base = model.get("servings");
   const number = new Intl.NumberFormat(document.documentElement.lang || undefined, { maximumFractionDigits: 1 });
   const create = (tag, properties = {}) => Object.assign(document.createElement(tag), properties);
@@ -23,10 +23,10 @@ function render({ model, el, signal }) {
   input.addEventListener("input", () => {
     if (!input.checkValidity() || !input.value) return; // such as while the field is empty
     model.set("servings", input.valueAsNumber);
-  }, { signal });
+  });
   model.on("change:servings", show);
-  signal?.addEventListener("abort", () => model.off("change:servings", show));
   show();
+  return () => el.replaceChildren();
 }
 
 export default { render };

@@ -1,8 +1,9 @@
 // Shows the widget of each component-anywidget once it comes near the window: only then does the browser load its
 // module, from the URL of data-module, and its stylesheet, from that of data-css. The module follows the specification
-// of anywidget (https://anywidget.dev/en/afm/), and this script is its host: it gives the module a model with the data
-// of the widget and an element to fill, in a shadow root, so that the styles of the widget and those of the website
-// stay apart. If the widget cannot be shown, the text of data-error tells why.
+// of anywidget (https://anywidget.dev/en/afm/) as of anywidget 0.11, and this script is its host, for all but widgets
+// that use other widgets: it gives the module a model with the data of the widget and an element to fill, in a shadow
+// root, so that the styles of the widget and those of the website stay apart. If the widget cannot be shown, the text of
+// data-error tells why.
 
 // The state of a widget. Nothing beyond the page keeps it: save_changes and send, which reach Python in a notebook, do
 // nothing here.
@@ -46,8 +47,12 @@ class Model {
   send() {}
 }
 
-// A widget can ask its host for other widgets, which a notebook knows by an id, but no page does.
-const refuse = reference => Promise.reject(new Error(`This page knows no widget ${reference}.`));
+// A widget can ask its host for other widgets, which a notebook knows by an id, but no page does. The specification asks
+// a host without them to refuse, rather than to give no host.
+const refuse = async reference => {
+  if (typeof reference !== "string" || !reference.startsWith("anywidget:")) throw new Error(`${JSON.stringify(reference)} is no reference to a widget, such as "anywidget:<id>".`);
+  throw new Error(`Blyss does not support widgets that use other widgets, such as ${reference}.`);
+};
 const host = { getWidget: refuse, getModel: refuse };
 
 // Runs a hook of a module. The function that it may return cleans up after it, once signal aborts.

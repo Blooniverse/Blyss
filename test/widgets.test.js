@@ -9,6 +9,7 @@ import { prepare } from "../src/build/build.js";
 import { namedFiles } from "../src/build/files.js";
 import { isPublished } from "../src/build/paths.js";
 import { useTestContent } from "./site.js";
+import { data as fixtureData, expected } from "./widgets/expected.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const cli = join(root, "bin", "blyss.js");
@@ -394,30 +395,47 @@ describe("the host of the widgets of the starter", () => {
         return () => log.push("clean initialize");
       },
       async render({ model, el, signal, host }) {
-        log.push("render", el.className, signal.aborted, (await host.getWidget("anywidget:1").catch(error => error.message)));
+        log.push("render", el.className, signal.aborted);
+        for (const reference of ["anywidget:1", 1]) log.push(await host.getWidget(reference).catch(error => error.message));
         return () => log.push("clean render");
       }
     });`, { data: '{ "value": 3 }', class: "wide" });
-    assert.deepEqual(log, ["initialize", 3, undefined, "render", "wide", false, "This page knows no widget anywidget:1."]);
+    assert.deepEqual(log, ["initialize", 3, undefined, "render", "wide", false,
+      "Blyss does not support widgets that use other widgets, such as anywidget:1.", '1 is no reference to a widget, such as "anywidget:<id>".']);
     // A widget that moves is back at once, and one that has gone cleans up, its view first.
     widget.disconnectedCallback();
     widget.connectedCallback();
     await settle();
-    assert.equal(log.length, 7);
+    assert.equal(log.length, 8);
     await leave(widget);
-    assert.deepEqual(log.slice(7), ["clean render", "abort", "clean initialize"]);
+    assert.deepEqual(log.slice(8), ["clean render", "abort", "clean initialize"]);
     delete globalThis.log;
+  });
+
+  // scripts/compare-widgets.js runs the same widgets in Myst.
+  test("keeps to the part of the specification that the docs name", async () => {
+    const directory = join(root, "test", "widgets");
+    const names = (await readdir(directory)).filter(file => file.endsWith(".mjs")).map(file => file.slice(0, -4));
+    assert.deepEqual(names.sort(), Object.keys(expected).sort());
+    try {
+      for (const name of names) {
+        await leave(await place(await readFile(join(directory, `${name}.mjs`), "utf8"), { data: JSON.stringify(fixtureData) }));
+        assert.deepEqual(globalThis.afm?.[name], expected[name].blyss, name);
+      }
+    } finally {
+      delete globalThis.afm;
+    }
   });
 
   test("tells the listeners of a model of each change, until they are off", async () => {
     globalThis.seen = [];
     await place(`export default { render({ model }) {
-      const first = (...given) => seen.push("first", model.get("a"), given.length); const second = () => seen.push("second");
+      const first = () => seen.push("first", model.get("a")); const second = () => seen.push("second");
       model.on("change:a", () => { throw new Error("broken listener"); }); model.on("change:a", first); model.on("change", second);
-      model.set("a", 1); model.set("a", 1); model.save_changes(); model.send({});
+      model.set("a", 1); model.set("a", 1);
       model.off("change:a", first); model.set("a", 2); model.off(); model.set("a", 3); seen.push(model.get("a"));
     } };`);
-    assert.deepEqual(seen, ["first", 1, 0, "second", "second", 3]);
+    assert.deepEqual(seen, ["first", 1, "second", "second", 3]);
     assert.deepEqual(errors.splice(0), ["broken listener", "broken listener"]);
     delete globalThis.seen;
   });
