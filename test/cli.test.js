@@ -4979,7 +4979,7 @@ registerHooks({ resolve(specifier, context, next) {
     await writeFile(join(watched, "blyss.config.js"), 'import site from "./site.config.js";\n// import "./settings/example.js";\n' +
       "const { output, files } = await import(`./settings/${\"names\"}.js`);\nawait import(`./${output}/none.js`).catch(() => {});\n" +
       "import.meta.resolve(`./${output}`);\n\n" +
-      "export default { ...site, directories: { ...site.directories, public: output, static: files } };\n");
+      "export default { ...site, hosting: [\"apache\"], directories: { ...site.directories, public: output, static: files } };\n");
     const names = (output, files) => writeFile(join(watched, "settings", "names.js"),
       `export const output = ${JSON.stringify(output)};\nexport const files = ${JSON.stringify(files)};\n`);
     await mkdir(join(watched, "settings"));
@@ -5036,7 +5036,8 @@ registerHooks({ resolve(specifier, context, next) {
       // That directory holds the output directory as well, which each build changes. It goes with all that it
       // holds and is made anew together with the module. No more is known than that it has gone, and then that it
       // is there again: both count, as the module is no longer what the last build has read.
-      const settled = join("settings", "out", "sitemap.xml");
+      // Wait for the file that a build writes last: a build that still runs would make the deleted directory anew.
+      const settled = join("settings", "out", ".htaccess");
       writeFileSync(join(watched, "settings", "names.js"), 'export const output = "settings/out";\nexport const files = "files";\n');
       await until(() => exists(settled), "a build into settings/out/");
       const failures = () => written().split("was not rebuilt").length;
