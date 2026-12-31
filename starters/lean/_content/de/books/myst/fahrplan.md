@@ -46,6 +46,7 @@ Stand: 31. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 - [Ein Front Matter](/de/books/blyss/verfassen/seiten-und-beitraege/#front-matter-und-urls) für Seiten, Beiträge und Dokumente: Untertitel, Daten, Verfassende und Schlagwörter wirken bei allen gleich ([#218](https://github.com/Blooniverse/Blyss/pull/218))
 - [Eigene Aussagen](/de/books/blyss/verfassen/seiten-und-beitraege/#eigene-aussagen) in den strukturierten Daten, mit dem Feld `statements`, einem Zusatz von Blyss ([#223](https://github.com/Blooniverse/Blyss/pull/223))
 - [Die Herkunft](/de/books/blyss/agentisches-co-authoring/#herkunft-für-programme) der Wechsel von Menschen und KI-Agenten in den strukturierten Daten, ein Zusatz von Blyss ([#224](https://github.com/Blooniverse/Blyss/pull/224))
+- [Worauf sich ein Widget verlassen kann](/de/books/blyss/komponenten/#worauf-sich-ein-widget-verlassen-kann): der unterstützte Teil der Spezifikation von anywidget, erprobt mit denselben Widgets in Blyss und in Myst ([#227](https://github.com/Blooniverse/Blyss/pull/227))
 
 </div>
 
@@ -76,6 +77,7 @@ Diese Teile von Myst würden zu Blyss passen, aber kein Issue plant sie. Ein Pla
 - **Mehr Warnungen**: vor Direktiven und Rollen von Myst, die Blyss noch nicht kennt. Auch Links auf Labels, die einer Seite fehlen, könnten eine Warnung auslösen. Beides bleibt heute unbemerkt.
 - **Bilder neben dem Text**, genannt mit einem relativen Pfad.
 - **Definitionslisten**, Verweise mit `@`, Optionen in den Klammern wie in `{tip .dropdown}` und die Zeilen `^^^` und `+++` in Karten.
+- **Widgets, die andere Widgets verwenden**, wie die Spezifikation von anywidget sie beschreibt. Myst kann ein Widget einer Seite noch nicht benennen, [erwägt dafür aber dessen Label](https://github.com/jupyter-book/mystmd/issues/2961).
 - **Nummerierte Überschriften** und Verweise von einer Seite auf eine andere.
 - **Andere Dateien einfügen**, Teile anderer Seiten einbetten, Sätze, Beweise und Übungen.
 - **Weitere Felder** im Front Matter, etwa Stichwörter, Abkürzungen und eine Kurzfassung.

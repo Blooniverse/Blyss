@@ -46,6 +46,7 @@ Status: 31 December 2026. The [latest version](https://github.com/Blooniverse/Bl
 - [One front matter](/en/books/blyss/authoring/pages-and-posts/#front-matter-and-urls) for pages, posts and docs: subtitle, dates, authors and tags work alike on all three ([#218](https://github.com/Blooniverse/Blyss/pull/218))
 - [Statements of your own](/en/books/blyss/authoring/pages-and-posts/#statements-of-your-own) in the structured data, with the field `statements`, an addition of Blyss ([#223](https://github.com/Blooniverse/Blyss/pull/223))
 - [Provenance](/en/books/blyss/agentic-co-authoring/#provenance-for-programs) of the turns of humans and AI agents in the structured data, an addition of Blyss ([#224](https://github.com/Blooniverse/Blyss/pull/224))
+- [What a widget can rely on](/en/books/blyss/components/#what-a-widget-can-rely-on): the supported part of the specification of anywidget, tried with the same widgets in Blyss and in Myst ([#227](https://github.com/Blooniverse/Blyss/pull/227))
 
 </div>
 
@@ -76,6 +77,7 @@ These parts of Myst would suit Blyss, but no issue plans them. A place on this l
 - **More warnings**: for directives and roles of Myst that Blyss does not know yet. Links to labels that a page lacks could cause a warning, too. Today, both pass without a word.
 - **Images beside the text**, named by a relative path.
 - **Definition lists**, references with `@`, options in the braces (as in `{tip .dropdown}`), and the lines `^^^` and `+++` in cards.
+- **Widgets that use other widgets**, as the specification of anywidget describes them. Myst has no way to name a widget of a page yet, but [considers its label for it](https://github.com/jupyter-book/mystmd/issues/2961).
 - **Numbered headings**, and references from one page to another.
 - **Including** other files and embedding parts of other pages, as well as theorems, proofs and exercises.
 - **Further fields** of the front matter, such as keywords, abbreviations and an abstract.

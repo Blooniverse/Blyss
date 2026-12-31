@@ -245,6 +245,10 @@
   starter. The Demo Book shows three: a recipe that scales with the
   servings, a packing list that is built with Preact, and a solar system in
   three dimensions, with each planet where it stands on a date.
+- **What a widget can rely on**: the book names the part of the
+  specification of anywidget 0.11 that Blyss supports, beside that of
+  Myst, and gives rules for a widget that runs in both. Widgets that use
+  other widgets are not supported, which their error now says.
 - **Widgets with packages and React**: Blyss makes modules of the sources
   `.jsx`, `.tsx` and `.ts` in `widgets/`, which can import packages of npm,
   such as React, and names `widgets/counter.jsx` as `/widgets/counter.js`.

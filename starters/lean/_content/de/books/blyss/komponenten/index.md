@@ -314,7 +314,7 @@ Standardmäßig kommen die Bibliotheken von Jsdelivr, das dabei die IP-Adresse d
 
 ## Widgets
 
-Ein *Widget* ist ein Modul in Javascript, das seinen Platz auf einer Seite mit etwas Eigenem füllt. Beispiele sind ein Formular, ein Spiel oder ein Rechner. Ein Widget folgt der [Spezifikation von anywidget](https://anywidget.dev/en/afm/), wie Widgets in [Myst](https://mystmd.org/guide/widgets), Jupyter Book 2 und Jupyter-Notebooks. Deshalb kann ein Modul ihnen allen dienen. Die Direktive `{anywidget}` von Myst zeigt es:
+Ein *Widget* ist ein Modul in Javascript, das seinen Platz auf einer Seite mit etwas Eigenem füllt. Beispiele sind ein Formular, ein Spiel oder ein Rechner. Ein Widget folgt der [Spezifikation von anywidget](https://anywidget.dev/en/afm/), wie Widgets in [Myst](https://mystmd.org/guide/widgets), Jupyter Book 2 und Jupyter-Notebooks. Deshalb kann ein Modul ihnen allen dienen, in den [Grenzen des jeweiligen Werkzeugs](#worauf-sich-ein-widget-verlassen-kann). Die Direktive `{anywidget}` von Myst zeigt es:
 
 ````markdown
 ```{anywidget} /widgets/counter.mjs
@@ -357,6 +357,35 @@ export default {
 - Neben `render` kann ein Modul `initialize` exportieren, das davor läuft, oder eine Funktion, die beide zurückgibt.
 
 Ein Modul in Javascript (`.mjs` oder `.js`) ist fertig: Blyss veröffentlicht es unverändert, wie Myst, und ein Browser führt es ohne weitere Hilfe aus. Ein Widget kann auch in JSX oder Typescript geschrieben sein und Pakete von npm wie React verwenden. Dann macht Blyss das Modul daraus: siehe [Widgets mit Paketen und React](/de/books/blyss/komponenten/widgets-mit-paketen/).
+
+### Worauf sich ein Widget verlassen kann
+
+Blyss unterstützt einen benannten Teil der [Spezifikation von anywidget](https://anywidget.dev/en/afm/) in der Fassung von anywidget 0.11: alles, was ein einzelnes Widget für sich braucht. Widgets, die andere Widgets verwenden, unterstützt es nicht. Deshalb beansprucht Blyss nicht die ganze Spezifikation. Das Theme von Myst unterstützt bisher einen kleineren Teil:
+
+| Teil der Spezifikation | Blyss | Theme von Myst |
+| --- | --- | --- |
+| `render` mit `model` und `el` sowie die Funktion zum Aufräumen, die es zurückgibt | ja | ja |
+| `get`, `set` und `on` mit `change:<Name>` | ja | ja |
+| `initialize`, das endet, bevor `render` beginnt | ja | ja |
+| Eine Funktion als Default-Export, die beide zurückgibt | ja | nein: das Widget bleibt leer |
+| `signal` | ja | nein: es fehlt |
+| `off` | ja | nein: es wirft einen Fehler |
+| `save_changes` und `send` | bewirken nichts, da kein Python zuhört | nein: sie werfen einen Fehler |
+| `host.getWidget` und `host.getModel`, für andere Widgets | nein: sie lehnen mit einem Fehler ab | nein: `host` fehlt |
+| Ein Objekt, das `initialize` für andere Widgets zurückgibt | nein: es wird ignoriert | nein: es führt zu einem Fehler, sobald das Widget verschwindet |
+
+Auch in Einzelheiten unterscheiden sich die beiden. Blyss ruft einen Listener ohne Argument auf, wie es die Spezifikation verlangt; Myst übergibt ihm ein Ereignis. In Blyss ist `set` mit demselben Wert keine Änderung, in Myst schon.
+
+Ein Widget läuft in beiden, wenn es diese Regeln einhält:
+
+- Exportieren Sie ein Objekt mit `render`, keine Funktion.
+- Geben Sie aus `initialize` nichts oder eine Funktion zurück, nie ein Objekt.
+- Lesen Sie den neuen Wert in einem Listener mit `model.get`, nicht aus einem Argument.
+- Geben Sie aus `render` eine Funktion zurück, die aufräumt. Wenn Sie `signal` nutzen, schreiben Sie `signal?.addEventListener(…)`.
+- Rufen Sie `save_changes` nur für Jupyter auf, und fangen Sie den Fehler ab: `try { model.save_changes(); } catch {}`.
+- Verzichten Sie auf `off`: Die Listener eines Modells verschwinden mit seinem Widget.
+
+Diese Tabelle ist erprobt, nicht nur angelesen: Dieselben kleinen Widgets laufen in Blyss und in Myst (`mystmd` 1.15.0, 31. Dezember 2026). Sie liegen in [`test/widgets/`](https://github.com/Blooniverse/Blyss/tree/main/test/widgets) des Repositorys. Eine von Myst erstellte Website lädt jede Seite neu, deshalb räumen ihre Widgets dort nichts auf; die seines Live-Servers tun es.
 
 ### Dateien eines Widgets
 

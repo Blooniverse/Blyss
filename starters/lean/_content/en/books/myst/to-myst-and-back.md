@@ -101,6 +101,8 @@ A few habits keep a text at home in both tools:
 | a label such as `(größe)=` | `(size)=`, with plain letters | Myst does not read the label |
 | `% remark` | `<!-- remark -->` | Blyss shows the first one |
 | `save_changes` in a widget | nothing, or `useState` in React | the theme of Myst does not know it yet, and the widget vanishes |
+| `off` or `send` in a widget | nothing, as in [the rules for both](/en/books/blyss/components/#what-a-widget-can-rely-on) | they throw an error in the theme of Myst |
+| `export default () => ({ render })` | `export default { render }` | the widget stays empty in Myst |
 | `> **Note**` and other forms of one's own | `:::{note}` | both make a callout of it |
 
 What stays open is the link from one doc to another. The [roadmap](/en/books/myst/roadmap/#under-consideration) names it first among the ideas.
