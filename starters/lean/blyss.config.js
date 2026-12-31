@@ -34,6 +34,10 @@ export default {
     // authors: [{ id: "ada", name: "Ada Lovelace", orcid: "0000-0002-1825-0097", affiliations: ["examples"] }],
     // affiliations: [{ id: "examples", name: "University of Examples", url: "https://example.com" }],
     // license: "CC-BY-4.0", // or the URL of a licence
+    // Optional: the prefixes of further vocabularies for the JSON-LD, and statements about the website, as nodes in JSON-LD;
+    // the same file tells more.
+    // vocabularies: { dcterms: "http://purl.org/dc/terms/" },
+    // statements: [{ "@id": "#publisher", "dcterms:subject": { "@id": "https://example.com/topics/computing" } }],
     // The languages, in the order of the language switcher. A key such as "en" names the language's directory in _content/
     // and starts its URLs; every language needs a label, a locale and the same labels.
     // _content/en/books/blyss/configuration.md tells how to add one.

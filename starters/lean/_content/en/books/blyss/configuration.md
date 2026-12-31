@@ -15,6 +15,7 @@ The comments in `blyss.config.js` describe the starter's settings, including the
 - `books` orders the [books](/en/books/blyss/authoring/books/#several-books) of the website (the directories of `_content/<language>/books/`). Those it names come first; the others follow by name.
 - `mainNavigation` lists the links of the top bar; see [Main navigation](#main-navigation).
 - `site.authors` and `site.affiliations` describe authors and their institutions once. `site.license` sets the licence of the website. All three are optional; see [Authors, licence and image](/en/books/blyss/authoring/pages-and-posts/#authors-licence-and-image).
+- `site.vocabularies` and `site.statements` add facts with terms of other vocabularies to the JSON-LD. Both are optional; see [Statements of your own](/en/books/blyss/authoring/pages-and-posts/#statements-of-your-own).
 - `markdown` chooses what reads the Markdown: `"marked"` (the default) or `"myst"` (an experimental option). See [Reading with myst-parser](/en/books/blyss/markdown-and-more/#reading-with-myst-parser).
 - Invalid configuration stops the build before the previous output is deleted.
 

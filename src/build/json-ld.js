@@ -1,4 +1,5 @@
 import { describeSource } from "./source-nodes.js";
+import { assertAdds, contextOf } from "./statements.js";
 
 function absoluteUrl(baseUrl, pathname = "/") {
   return new URL(pathname.replace(/^\//, ""), `${baseUrl.replace(/\/$/, "")}/`).href;
@@ -80,7 +81,8 @@ function pageTypeOf(record) {
 // and every other page are part of the website.
 // translations are the pages that translate the page (see translations.js). Which text is the original is unknown, so
 // each names the others as its workTranslation, by their @id: their nodes are in the graphs of their languages.
-export function createJsonLd({ site, record, contributions = [], sources = [], trail = [], translations = [] }) {
+// statements are the nodes of site.statements, which only a home page gets, and file is the one of the page, for errors.
+export function createJsonLd({ site, record, file, contributions = [], sources = [], trail = [], translations = [], statements = [] }) {
   const siteUrl = absoluteUrl(site.baseUrl, "/");
   const canonicalUrl = absoluteUrl(site.baseUrl, record.url);
   const publisherId = `${siteUrl}#publisher`;
@@ -178,9 +180,19 @@ export function createJsonLd({ site, record, contributions = [], sources = [], t
   if (record.license) text.license = record.license;
   if (record.image) text.image = absoluteUrl(site.baseUrl, record.image);
   if (contributions.length) text.contributor = contributorsOf(contributions, publisherId);
+  if (record.statements) {
+    assertAdds(text, record.statements, `Cannot build ${file}`);
+    Object.assign(text, record.statements);
+  }
   graph.push(...nodes.values());
+  for (const added of statements) {
+    const node = graph.find(({ "@id": id }) => id === added["@id"]);
+    if (node) assertAdds(node, added, "Cannot use site.statements");
+    if (node) Object.assign(node, added);
+    else graph.push(added);
+  }
 
-  return { "@context": "https://schema.org", "@graph": graph };
+  return { "@context": contextOf(site.vocabularies ?? {}, graph), "@graph": graph };
 }
 
 // Unicode escapes keep "</script>" and "<!--" in values from ending or altering the script element.

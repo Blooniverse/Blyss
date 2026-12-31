@@ -41,6 +41,7 @@ Die Felder heißen wie in [Myst](https://mystmd.org/guide/frontmatter): `title`,
 - `translationKey`, `dateModified` und `draft` sind eigene Felder von Blyss: Myst verknüpft keine Übersetzungen, datiert keine Änderungen und kennt keine Entwürfe.
 - `slug` und `order` stehen auf der Seite. Myst nimmt dagegen die URL aus dem Namen der Datei und die Reihenfolge aus dem `toc` seiner `myst.yml`.
 - `type` ist ebenfalls ein eigenes Feld: Es gibt einer Seite in ihrem JSON-LD einen anderen Typ von Schema.org, etwa `type: AboutPage`. Endet der Typ eines Beitrags oder Dokuments auf `Page`, beschreibt er die Seite. Jeder andere Typ beschreibt den Artikel, etwa `type: NewsArticle`.
+- `statements` ergänzt das JSON-LD um [eigene Aussagen](#eigene-aussagen), für die Myst kein Feld hat.
 - Ein `date` darf eine Uhrzeit haben, die Myst weglässt.
 - Die Verfassenden in `blyss.config.js` gehören nur zu den Texten, die sie nennen. In Myst haben die aus `myst.yml` jede Seite ohne eigene Angabe verfasst.
 
@@ -136,6 +137,48 @@ Bei jedem anderen Text stoppt der Build: Nennen Sie eine solche Lizenz mit ihrer
 ### Bild
 
 `thumbnail` ist das Bild, das für den Text steht: ein Pfad oder eine URL mit `https://` am Anfang. Ein Pfad ist relativ zur Markdown-Datei oder beginnt mit `/`, etwa `/assets/img/engine.jpg`. Es wird zum `image` des JSON-LD, das Suchmaschinen neben einem Ergebnis zeigen können. Fehlt die Datei, stoppt der Build.
+
+## Eigene Aussagen
+
+Das JSON-LD beschreibt eine Website mit den Begriffen von [Schema.org](https://schema.org/). `statements` ergänzt, was Blyss nicht weiß, etwa das Thema eines Textes:
+
+```markdown
+---
+title: Das erste Programm
+statements:
+  about: https://www.wikidata.org/wiki/Q7259
+  dcterms:subject: [https://example.com/themen/informatik, Geschichte der Informatik]
+---
+```
+
+Jedes Feld ist ein Begriff mit seinem Wert:
+
+- Ein Begriff ohne Präfix stammt von Schema.org, etwa `about`.
+- Ein Begriff mit Präfix stammt aus einem anderen Vokabular, etwa `dcterms:subject`. Das Präfix legt `blyss.config.js` fest.
+- Eine Webadresse benennt etwas anderes (als `@id` im JSON-LD). Alles andere ist ein Text. Eine Liste gibt mehrere Werte an.
+
+Bei einem Beitrag oder einem Dokument beschreiben die Aussagen den Artikel, bei jeder anderen Seite die Seite selbst.
+
+`site` in `blyss.config.js` legt die Präfixe fest und kann Aussagen über die Website selbst machen:
+
+```js
+vocabularies: {
+  dcterms: "http://purl.org/dc/terms/",
+  skos: "http://www.w3.org/2004/02/skos/core#"
+},
+statements: [
+  { "@id": "#publisher", sameAs: ["https://www.linkedin.com/company/example"] },
+  { "@id": "#topics", "@type": "skos:ConceptScheme", "skos:prefLabel": "Unsere Themen" }
+],
+```
+
+- `vocabularies` gibt jedem Präfix die URL, mit der seine Begriffe beginnen. Diese URL endet auf `/` oder `#`: Sonst verschmelzen die URL und der Begriff zu einem Wort. Der `@context` jeder Seite nennt die Präfixe dann nach Schema.org.
+- `statements` ist eine Liste von Knoten in JSON-LD. Die `@id` sagt, was ein Knoten beschreibt: eine URL oder, mit `#` am Anfang, einen Teil der Website. Blyss selbst schreibt `#publisher` und `#website`.
+- Diese Knoten stehen auf den Startseiten und im [Graphen jeder Sprache](/de/books/blyss/bereitstellung/#für-ki-agenten-und-andere-programme), nicht auf jeder Seite.
+
+Aussagen ergänzen nur. Der Build stoppt, wenn eine von ihnen ein Feld setzt, das Blyss bereits schreibt, etwa `headline`. Er stoppt auch bei einem Präfix, das nicht festgelegt ist. Blyss prüft nicht, ob ein Vokabular einen Begriff kennt. Falsch geschriebene Begriffe von Schema.org findet der [Validator von Schema.org](https://validator.schema.org/).
+
+Ohne diese Einstellungen nutzt das JSON-LD allein Schema.org.
 
 ## Entwürfe
 

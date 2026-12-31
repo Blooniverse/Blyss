@@ -35,7 +35,10 @@ class FrontMatterError extends Error {
 const isItem = text => /^-(?:\s|$)/.test(text);
 // An item starts with a field if it starts with a name, a colon and a space or the end of the line. Any other item
 // with a colon is a text, such as one in quotes, a URL or an object of JSON.
-const startsField = text => /^[\p{L}_][\p{L}\p{N}_.-]*:(?:\s|$)/u.test(text);
+const startsField = text => /^[\p{L}_][\p{L}\p{N}_.-]*(?::[\p{L}_][\p{L}\p{N}_.-]*)?:(?:\s|$)/u.test(text);
+// The colon that ends the name of a field: the first one or, after a name with a prefix as in "skos:broader: Topic", the
+// second.
+const colonOf = text => /^[\p{L}_][\p{L}\p{N}_.-]*:[\p{L}_][\p{L}\p{N}_.-]*(?=:(?:\s|$))/u.exec(text)?.[0].length ?? text.indexOf(":");
 
 // The fields of the lines between the two ---.
 function readFields(source) {
@@ -77,7 +80,7 @@ function readFields(source) {
   function group(indent, first) {
     const fields = new Map();
     for (let entry = first ?? next(indent); entry; entry = next(indent)) {
-      const colon = entry.text.indexOf(":");
+      const colon = colonOf(entry.text);
       const key = entry.text.slice(0, Math.max(colon, 0)).trim();
       if (!key || isItem(entry.text)) {
         fail(entry, `is ${shown(entry)}, which is no field.\nWrite a field as in "title: Blyss". ` +
