@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: blyss-labels-nbrs-refs
+tags: [markdown, science, figures, formulae]
 ---
 
 A *label* names an element of a page, a post or a doc. Blyss numbers the figures and the formulae that have a label, as well as the footnotes: each kind counts on its own and starts from 1 on every page. The numbers follow the order in which the page shows the elements. A reference to a label then shows the number or the name of its element.

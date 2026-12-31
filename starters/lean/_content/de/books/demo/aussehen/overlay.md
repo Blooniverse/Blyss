@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: demo-look-overlay
+tags: [design, komponenten, karten]
 ---
 
 Das *Overlay* hält auf jeder Seite etwas Nützliches einen Klick entfernt bereit, ohne Ihrem Text Platz zu nehmen: Eine Leiste wartet am unteren Fensterrand, und ihre Schaltfläche öffnet ein Panel mit den Komponenten und Karten Ihrer Wahl.

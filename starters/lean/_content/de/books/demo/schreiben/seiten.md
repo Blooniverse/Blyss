@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-writing-pages
+tags: [schreiben, front matter]
 ---
 
 Manche Texte sollen bleiben: wer Sie sind, wie man Sie erreicht, wie Sie mit Daten umgehen. In Blyss ist jeder davon eine *Seite*: eine Markdown-Datei mit ein paar Zeilen am Anfang. Jede erhält eine kurze, lesbare Adresse.

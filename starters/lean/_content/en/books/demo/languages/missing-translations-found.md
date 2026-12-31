@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: demo-languages-missing
+tags: [languages, cli]
 ---
 
 In a website of several languages, it is easy to lose track of which page still waits for its translation. Blyss keeps track for you: a single check names each gap and tells you how to fill it.

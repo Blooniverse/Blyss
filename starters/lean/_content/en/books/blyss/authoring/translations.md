@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: blyss-translations
+tags: [languages, navigation]
 ---
 
 ## Linking translations

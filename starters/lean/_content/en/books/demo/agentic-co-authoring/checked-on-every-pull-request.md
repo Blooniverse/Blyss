@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: demo-agentic-check
+tags: [co-authoring, ai, cli, github]
 ---
 
 A turn that would break your website never goes live unnoticed. Every new Blyss website comes with a check that runs on each pull request. An AI agent can read the check's report and act on it by itself.

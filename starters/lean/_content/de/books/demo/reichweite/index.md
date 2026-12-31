@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 8
 translationKey: demo-reach
+tags: [publizieren, seo, sicherheit, datenschutz, rss]
 ---
 
 Ein guter Text verdient Leserinnen und Leser. Bei jedem Build schreibt Blyss alles, was Suchmaschinen, Feedreader und Hosts brauchen. So können sie Ihre Website finden, ihr folgen und sie ausliefern. Dabei bleibt die Privatsphäre der Besuchenden gewahrt und die Website selbst schlank.

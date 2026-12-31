@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: demo-agentic-kit
+tags: [co-authoring, ki]
 ---
 
 Ein KI-Agent schreibt besser, wenn er Ihre Regeln kennt. Jede neue Blyss-Website bringt eine kleine Werkzeugkiste aus einfachen Dateien mit. Die Dateien sagen dem Agenten, wie er arbeitet, welchen Ton er trifft und was jeder Inhalt braucht. Blyss veröffentlicht sie nie.

@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 6
 translationKey: demo-writing-copy-markdown
+tags: [markdown, ai]
 ---
 
 Want to quote a doc in your notes, adapt it for your own website or ask an AI assistant about it? The **Copy Markdown** button puts the doc's text on your clipboard, as the plain Markdown it was written in.

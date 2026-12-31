@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-agentic-turns
+tags: [co-authoring, ki, json-ld]
 ---
 
 Schreiben ein Mensch und ein KI-Agent gemeinsam, sollen Lesende wissen, wer was gesagt hat. Blyss gibt jedem *Wechsel* einen eigenen Block mit Namen und Datum, der Mensch und Agent unterscheidet. So bleibt das Gespräch ehrlich und leicht zu verfolgen.

@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 6
 translationKey: demo-writing-copy-markdown
+tags: [markdown, ki]
 ---
 
 Sie möchten ein Dokument in Ihren Notizen zitieren, es für Ihre eigene Website anpassen oder einem KI-Assistenten Fragen dazu stellen? Der Button **Markdown kopieren** legt den Text des Dokuments in Ihre Zwischenablage. Sie erhalten ihn als das schlichte Markdown, in dem er geschrieben ist.

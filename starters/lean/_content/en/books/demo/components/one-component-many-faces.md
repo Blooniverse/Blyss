@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 11
 translationKey: demo-components-many-faces
+tags: [components, configuration]
 ---
 
 Set a component up once and use it wherever it helps: each block gives it a title, a text and settings of its own. One slider can rate a spice while another beside it sets a temperature, without touching the defaults.

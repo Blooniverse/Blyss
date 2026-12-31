@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: demo-reach-publish-anywhere
+tags: [publishing, hosting, github]
 ---
 
 Your website should not depend on one provider. Blyss builds it into `public/`: a folder of plain HTML, CSS, images and feeds. The folder needs no database and no code on the server, and holds nothing that only one host understands. Upload it wherever you like, and move it whenever you like.

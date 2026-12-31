@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-reach-sitemap
+tags: [seo, sprachen, sitemap]
 ---
 
 Eine Suchmaschine zeigt allen Lesenden die passende Seite, wenn sie alle Ihre Seiten und deren Zusammenhang kennt. Die deutschsprachige Leserschaft bekommt die deutsche Seite, die englischsprachige die englische. Bei jedem Build sagt Blyss der Suchmaschine, was sie dafür wissen muss.

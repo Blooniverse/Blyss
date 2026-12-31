@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 9
 translationKey: demo-writing-new
+tags: [schreiben, cli, front matter]
 ---
 
 Keine alten Dateien kopieren, keine vergessenen Felder: `npx blyss new` legt eine Seite, einen Beitrag oder ein Dokument für Sie an. Die Datei landet mit dem richtigen Namen im richtigen Ordner, samt einem Front Matter, das Blyss annimmt. Sie brauchen nur einen Titel.

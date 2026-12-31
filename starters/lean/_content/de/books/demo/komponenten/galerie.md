@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: demo-components-gallery
+tags: [komponenten, medien, abbildungen]
 ---
 
 Erzählen Sie eine Geschichte in Bildern: Die Galerie reiht Ihre Bilder auf und holt jeweils eines in die Mitte. Dort zeigt das Bild seinen Bildtext, und ein Klick oder Fingertipp vergrößert es. Sie schreiben eine einfache Liste von Bildern, um den Rest kümmert sich Blyss.

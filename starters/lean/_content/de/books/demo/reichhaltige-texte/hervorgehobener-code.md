@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: demo-rich-texts-code
+tags: [markdown]
 ---
 
 In Farbe liest sich Code leichter. Nennen Sie die Sprache eines Codeblocks, und Blyss hebt ihn beim Erstellen der Website mit highlight.js hervor: Die Seite braucht dafür kein Skript, und Lesende sehen die Farben sofort.

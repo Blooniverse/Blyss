@@ -8,6 +8,7 @@ authors:
     github: Blooniverse
 date: 2027-01-01
 translationKey: demo
+tags: [blyss]
 ---
 
 Welcome to the tour. Each doc of this book shows one thing that Blyss does for you: first comes the feature itself, live on the page. The few lines of Markdown or settings behind it follow, then a short how-to. Where you want the full story, a link leads into the [Documentation](/en/books/blyss/).

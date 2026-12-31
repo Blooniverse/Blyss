@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: blyss-agentic-co-authoring
+tags: [co-authoring, ai, json-ld]
 ---
 
 A text that a human and an AI agent write together shows who wrote what: each *turn* is a `{contribution}`, attributed to its author and dated.

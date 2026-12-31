@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-rich-texts-callouts
+tags: [markdown, callouts]
 ---
 
 A *callout* sets a note, a tip or a warning apart from the text around it. That way, readers see what matters at a glance. You pick its kind and, if you like, its title; Blyss picks the colour.

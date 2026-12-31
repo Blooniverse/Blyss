@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: demo-rich-texts-code
+tags: [markdown]
 ---
 
 Code is easier to read in colour. Name the language of a code block, and Blyss highlights it with highlight.js while it builds the website: the page needs no script for it, and readers see the colours at once.

@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-look-theme
+tags: [design, vorlagen]
 ---
 
 Jede neue Blyss-Website beginnt mit dem Lean-Theme: einer klaren, ruhigen Gestaltung, die Ihren Text in den Mittelpunkt stellt. Auf dem Smartphone sieht sie ebenso gut aus wie auf einem breiten Bildschirm. Sie können damit sofort veröffentlichen oder das Theme zum Ausgangspunkt für einen eigenen Auftritt machen.

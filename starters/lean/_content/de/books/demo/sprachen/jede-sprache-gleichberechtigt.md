@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-languages-equal
+tags: [sprachen]
 ---
 
 In einer Website mit Blyss liegt keine Sprache als Übersetzungsschicht über einer anderen. Jede hat ihre eigenen Inhalte und ihre eigenen Adressen: Für Ihr deutschsprachiges Publikum schreiben Sie daher so frei wie für das englischsprachige.

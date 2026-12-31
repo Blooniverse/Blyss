@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: demo-writing-navigation
+tags: [navigation, authoring, books]
 ---
 
 A long book needs good signposts. Blyss sets them up from what you write anyway: your folders and your headings, so your readers always know where they are and where to go next.
@@ -54,6 +55,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: demo-writing-navigation
+tags: [navigation, authoring, books]
 ---
 
 A long book needs good signposts.

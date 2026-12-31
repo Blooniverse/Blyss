@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-reach-search-engines
+tags: [seo, ai, json-ld, front matter]
 ---
 
 Search engines and assistants based on artificial intelligence (AI) understand a page better when it tells them what it is. Blyss writes that description into every page for you. It says what kind of text the page holds and who publishes it. It also names the page's website, its book and the path that leads there.
@@ -49,6 +50,12 @@ This very doc carries Schema.org JSON-LD, a small graph of facts. It stands in a
         "url": "https://blooniverse.com",
         "sameAs": "https://github.com/Blooniverse"
       },
+      "keywords": [
+        { "@id": "https://example.com/en/tags/seo/#term" },
+        { "@id": "https://example.com/en/tags/ai/#term" },
+        { "@id": "https://example.com/en/tags/json-ld/#term" },
+        { "@id": "https://example.com/en/tags/front-matter/#term" }
+      ],
       "datePublished": "2027-01-01"
     },
     {
@@ -93,6 +100,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-reach-search-engines
+tags: [seo, ai, json-ld, front matter]
 ---
 ```
 

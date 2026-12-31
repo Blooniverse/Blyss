@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 7
 translationKey: myst-differences
+tags: [myst, markdown, jupyter]
 ---
 
 Blyss folgt Myst, wo immer es kann. Dieses Dokument nennt die Ausnahmen, damit Sie kein Unterschied überrascht.

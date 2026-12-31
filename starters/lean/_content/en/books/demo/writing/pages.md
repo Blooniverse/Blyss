@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-writing-pages
+tags: [authoring, front matter]
 ---
 
 Some texts are meant to stay: who you are, how to reach you, how you handle data. In Blyss, each of them is a *page*: one Markdown file with a few lines on top. It gets a short, readable address of its own.

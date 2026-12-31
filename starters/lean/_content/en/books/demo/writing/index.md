@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-writing
+tags: [authoring, preview, books]
 ---
 
 With Blyss, you write plain text files and get a whole website: lasting pages, dated and tagged posts, and books like this one. You see each change in your browser as you save it, and one command checks everything before it goes live.

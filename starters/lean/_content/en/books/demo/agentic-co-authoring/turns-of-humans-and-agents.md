@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-agentic-turns
+tags: [co-authoring, ai, json-ld]
 ---
 
 When a human and an AI agent write together, readers deserve to know who said what. Blyss gives each *turn* a block of its own that shows a name and a date and tells a human from an agent. That keeps the conversation honest and easy to follow.

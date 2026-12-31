@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 11
 translationKey: demo-components-many-faces
+tags: [komponenten, konfiguration]
 ---
 
 Richten Sie eine Komponente einmal ein und setzen Sie sie überall ein, wo sie hilft: Jeder Block gibt ihr einen eigenen Titel, einen eigenen Text und eigene Einstellungen. So bewertet ein Schieberegler die Schärfe und ein zweiter daneben die Temperatur, ohne dass sich die Vorgaben ändern.

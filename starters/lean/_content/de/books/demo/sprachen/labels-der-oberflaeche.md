@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: demo-languages-labels
+tags: [sprachen, konfiguration]
 ---
 
 Eine Seite ist mehr als ihr Text: Es gibt Schaltflächen, Überschriften von Listen und den Link zum nächsten Dokument. Blyss schreibt sie in der Sprache jeder Seite, aus Texten, die Sie an einer Stelle ändern können.

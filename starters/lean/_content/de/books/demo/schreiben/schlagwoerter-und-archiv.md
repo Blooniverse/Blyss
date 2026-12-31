@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: demo-writing-tags
-tags: [blyss, markdown]
+tags: [blyss, schreiben, markdown, front matter]
 ---
 
 Wer einen Text mag, möchte oft mehr davon lesen. Blyss bietet Ihren Leserinnen und Lesern ein Archiv aller Beiträge. Dazu kommt eine Seite für jedes Schlagwort, mit seinen Seiten, Beiträgen und Dokumenten. Die Schlagwortseiten entstehen aus den Schlagwörtern in Ihrem Front Matter, ohne dass Sie etwas von Hand pflegen.

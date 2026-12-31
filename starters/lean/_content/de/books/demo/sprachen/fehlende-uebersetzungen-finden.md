@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: demo-languages-missing
+tags: [sprachen, cli]
 ---
 
 In einer mehrsprachigen Website verliert man leicht den Überblick, welche Seite noch auf ihre Übersetzung wartet. Blyss behält ihn für Sie: Eine einzige Prüfung nennt jede Lücke und sagt Ihnen, wie Sie sie schließen.

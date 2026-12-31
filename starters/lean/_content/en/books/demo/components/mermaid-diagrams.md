@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 6
 translationKey: demo-components-mermaid
+tags: [components, diagrams, mermaid]
 ---
 
 Describe a diagram in words, and the page draws it: Mermaid turns a few lines of text into a flowchart, a pie chart or a timeline. Change a line, and the diagram follows; no drawing program needed.

@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 7
 translationKey: demo-languages
+tags: [languages]
 ---
 
 Blyss treats no language as an afterthought. English and German come with the starter, and you can add as many more as your readers speak: each gets its own texts and addresses, and Blyss links the versions of a page to each other.

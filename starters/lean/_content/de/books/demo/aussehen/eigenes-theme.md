@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 8
 translationKey: demo-look-own-theme
+tags: [design, vorlagen, komponenten]
 ---
 
 Das Lean-Theme ist ein Ausgangspunkt, kein Korsett. Seine Vorlagen, Stylesheets und Komponenten sind Dateien Ihrer Website: Ändern Sie sie, ersetzen Sie sie oder halten Sie mehrere Themes nebeneinander bereit. Ihre Texte bleiben, wie sie sind, und kein Update von Blyss überschreibt Ihre Gestaltung.

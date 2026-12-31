@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 7
 translationKey: demo-look-not-found
+tags: [authoring, design, hosting, 404]
 ---
 
 A mistyped address or an old link should not leave your readers stranded. Blyss gives every language its own not-found page, which points them back to your content. It is written in Markdown like any other.

@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: myst-abstract
+tags: [myst, jupyter]
 ---
 
 **The idea.** A text should outlast the tool that publishes it. Blyss therefore invents as little syntax of its own as it can. It follows [Myst](https://mystmd.org/), an open language for structured Markdown from the world of science. One Markdown file can then serve a website of Blyss, a book in Jupyter Book and an AI agent – and purposes that nobody has thought of yet. [The reason why](/en/books/myst/reasons/) tells more.

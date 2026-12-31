@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-components-video-player
+tags: [komponenten, medien]
 ---
 
 Zeigen Sie Ihre Videos nacheinander in einem einfachen Player: Er spielt Dateien von Ihrer Website oder von anderswo ab, ebenso Videos auf Youtube und Vimeo. Auch Streams in HTTP Live Streaming (HLS) und Dynamic Adaptive Streaming over HTTP (DASH) versteht er. Besuchende starten, pausieren, springen weiter und wählen ein Element aus der Wiedergabeliste darunter.

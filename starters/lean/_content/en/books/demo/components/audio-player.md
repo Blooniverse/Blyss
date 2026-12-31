@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: demo-components-audio-player
+tags: [components, media]
 ---
 
 Give your sounds a compact player: a podcast, a piece of music or the sound of a place. It plays a list of items one after another: audio files from your website or from elsewhere, and streams. For streams, it reads HTTP Live Streaming (HLS) and Dynamic Adaptive Streaming over HTTP (DASH).

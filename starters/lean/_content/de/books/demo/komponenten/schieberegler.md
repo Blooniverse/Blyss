@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: demo-components-slider
+tags: [komponenten, interaktiv]
 ---
 
 Machen Sie einen Ablauf greifbar: Der Schieberegler reicht von einem Anfang bis zu einem Ende. Er markiert die Schritte dazwischen, jeden mit einem Namen Ihrer Wahl. Gut passt er zu den Phasen eines Projekts, den Stufen eines Kurses oder den Etappen eines Plans.

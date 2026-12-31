@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: blyss-agentic-co-authoring
+tags: [co-authoring, ki, json-ld]
 ---
 
 Schreiben ein Mensch und ein KI-Agent gemeinsam einen Text, zeigt dieser, wer was geschrieben hat: Jeder *Wechsel* ist ein `{contribution}`, der nennt, wer ihn verfasst hat, und wann.

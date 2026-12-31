@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: demo-languages-more
+tags: [sprachen, konfiguration]
 ---
 
 Englisch und Deutsch sind nur der Anfang des Starters. Vielleicht spricht Ihr Publikum auch Französisch, Portugiesisch oder Japanisch. Blyss gibt jeder Sprache denselben Rang, ohne Plugin und ohne Änderung an den Vorlagen.

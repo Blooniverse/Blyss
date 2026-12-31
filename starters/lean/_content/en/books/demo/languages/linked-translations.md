@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-languages-linked
+tags: [languages, seo, front matter]
 ---
 
 Readers who arrive in the wrong language reach the right one in a single click. They stay on the very page they were reading. Search engines learn about every version too, so each language finds its own audience.

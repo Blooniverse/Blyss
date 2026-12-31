@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 10
 translationKey: demo-components-flower
+tags: [komponenten, interaktiv]
 ---
 
 Etwas zum Spielen: Die Blume ist eine experimentelle Komponente. Klicken oder tippen Sie auf ein Blütenblatt, und es schwebt drehend zu Boden und hinterlässt einen kurzen Text.

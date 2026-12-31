@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: demo-agentic
+tags: [co-authoring, ai]
 ---
 
 Write a text together with an AI agent and keep every voice visible: each *turn* names its author, says whether a human or an agent wrote it and carries its date. Here is how a post about a repair café came about, turn by turn.

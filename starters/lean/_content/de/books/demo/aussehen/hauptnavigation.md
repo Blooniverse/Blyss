@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: demo-look-navigation
+tags: [navigation, konfiguration, sprachen, bücher]
 ---
 
 Die Kopfleiste führt Ihre Leserinnen und Leser überallhin, wo es wichtig ist, und zwar in ihrer Sprache. Sie zählen die Links einmal auf, und Blyss findet in jeder Sprache die passende Seite. Es hebt die aktuelle hervor und lässt einen Link weg, wenn einer Sprache die Seite fehlt.

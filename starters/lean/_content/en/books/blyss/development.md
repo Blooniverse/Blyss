@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 9
 translationKey: blyss-development
+tags: [blyss, github, javascript]
 ---
 
 ## Repository

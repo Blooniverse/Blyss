@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 7
 translationKey: demo-look-not-found
+tags: [schreiben, design, hosting, 404]
 ---
 
 Eine vertippte Adresse oder ein veralteter Link soll niemanden im Regen stehen lassen. Blyss gibt jeder Sprache ihre eigene Fehlerseite, die zurück zu Ihren Inhalten führt. Sie ist in Markdown geschrieben wie jede andere.

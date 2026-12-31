@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 6
 translationKey: blyss-configuration
+tags: [konfiguration, sprachen, navigation]
 ---
 
 ## Website einstellen

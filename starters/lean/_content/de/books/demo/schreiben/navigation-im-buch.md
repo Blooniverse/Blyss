@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: demo-writing-navigation
+tags: [navigation, schreiben, bücher]
 ---
 
 Ein langes Buch braucht gute Wegweiser. Blyss stellt sie aus dem auf, was Sie ohnehin schreiben: Ihren Ordnern und Überschriften. So wissen Ihre Leserinnen und Leser immer, wo sie sind und wohin es weitergeht.
@@ -54,6 +55,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: demo-writing-navigation
+tags: [navigation, schreiben, bücher]
 ---
 
 Ein langes Buch braucht gute Wegweiser.

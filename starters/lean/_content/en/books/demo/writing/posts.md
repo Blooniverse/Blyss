@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-writing-posts
+tags: [authoring, front matter]
 ---
 
 News, release notes, a story from your week: a *post* is a text with a date. Blyss sorts your posts by this date and lists them in an archive. It also shows the newest ones wherever you ask for them.

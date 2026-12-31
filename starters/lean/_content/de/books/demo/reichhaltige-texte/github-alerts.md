@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: demo-rich-texts-alerts
+tags: [markdown, hinweisboxen, github]
 ---
 
 Sie schreiben Hinweise schon für Github? Ein *Alert* von Github ist ein Zitat, das mit seiner Art in eckigen Klammern beginnt. Blyss zeigt es als Hinweisbox, sodass eine README-Datei und Ihre Website denselben Text teilen können.

@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 6
 translationKey: demo-look
+tags: [design, navigation, cards]
 ---
 
 A Blyss website looks finished from its first build: the lean theme gives it a calm frame, a clear top bar, readable text and a few touches of colour. Everything you see is a setting or a file of your website, so you can shape it to your taste without touching Blyss itself.

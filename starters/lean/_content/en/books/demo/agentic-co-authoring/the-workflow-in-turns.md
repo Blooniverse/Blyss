@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-agentic-workflow
+tags: [co-authoring, ai, preview]
 ---
 
 Working with an AI agent stays relaxed when every step has its place: you set the direction, and the agent proposes in a branch of its own. Nothing reaches your website before you have seen it.

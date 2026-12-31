@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: demo-reach-feeds
+tags: [publizieren, rss, bücher]
 ---
 
 Wer Ihre Website schätzt, möchte Ihre Neuigkeiten mitbekommen, ohne täglich nachzusehen. Dafür schreibt Blyss Feeds im Format Really Simple Syndication (RSS): Ein Feedreader zeigt dann jeden neuen Beitrag und jedes neue Dokument an.

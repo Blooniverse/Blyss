@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-look-layout
+tags: [design, konfiguration]
 ---
 
 Zentriert wie ein Magazincover oder linksbündig wie ein Bericht? Sieben Einstellungen bestimmen, wie viel Raum Ihr Inhalt erhält und wo er steht. Die Startseite, die übrigen Seiten, der Hero und das Overlay haben je eine eigene Ausrichtung. So findet jeder Teil seinen Ton.

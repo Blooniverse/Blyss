@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: demo-reach-publish-anywhere
+tags: [publizieren, hosting, github]
 ---
 
 Ihre Website soll nicht von einem einzigen Anbieter abhängen. Blyss erstellt sie in `public/`: ein Ordner aus einfachem HTML, CSS, Bildern und Feeds. Der Ordner braucht weder eine Datenbank noch Code auf dem Server und enthält nichts, was nur ein Host versteht. Laden Sie ihn hoch, wo Sie möchten, und ziehen Sie um, wann Sie möchten.

@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-rich-texts-callouts
+tags: [markdown, hinweisboxen]
 ---
 
 Eine *Hinweisbox* hebt eine Anmerkung, einen Tipp oder eine Warnung vom umgebenden Text ab. So sehen Lesende das Wichtige auf einen Blick. Sie wählen die Art und, wenn Sie möchten, den Titel; die Farbe wählt Blyss.

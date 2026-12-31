@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 9
 translationKey: demo-writing-new
+tags: [authoring, cli, front matter]
 ---
 
 No copying of old files, no forgotten fields: `npx blyss new` creates a page, a post or a doc for you. The file lands in the right folder, with the right name and a front matter that Blyss accepts. You only need a title.

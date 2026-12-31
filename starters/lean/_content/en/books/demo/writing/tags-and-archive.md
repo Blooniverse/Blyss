@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: demo-writing-tags
-tags: [blyss, markdown]
+tags: [blyss, authoring, markdown, front matter]
 ---
 
 Readers who like one of your texts want more of the same. Blyss gives them an archive of all your posts and a page for each tag, with its pages, posts and docs. The tag pages come from the tags you write in the front matter, with nothing to maintain by hand.

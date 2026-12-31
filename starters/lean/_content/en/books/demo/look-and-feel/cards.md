@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 6
 translationKey: demo-look-cards
+tags: [design, markdown, cards]
 ---
 
 *Cards* present a few key points at a glance: short texts side by side under one heading. They stand in as many columns as the screen has room for. You write them as a `{grid}` of `{card}`s in any Markdown, and Blyss lays them out.

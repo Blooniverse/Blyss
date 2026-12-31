@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: demo-writing-books
+tags: [schreiben, navigation, bücher, rss]
 ---
 
 Manche Themen brauchen mehr als eine Seite: ein Handbuch, eine Anleitung, einen Kurs in Kapiteln. In Blyss werden daraus *Bücher*, Ordner voller Dokumente, die Blyss zu einem Ganzen verknüpft. Eine Website kann so viele davon haben, wie Sie möchten.
