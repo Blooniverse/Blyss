@@ -15,7 +15,7 @@ title: Hello World
 description: The first post of this website.
 date: 2026-11-10
 translationKey: 261110-init-hello-world
-tags: [Blyss, Markdown]
+tags: [blyss, markdown]
 ---
 ```
 
@@ -204,7 +204,7 @@ To publish a draft, remove the field or set it to `false`. Any other value stops
 
 ## Posts and lists
 
-Pages, posts and docs may have tags as `tags: [Blyss, Markdown]` or as a YAML block list. As in Myst, a text such as `tags: Blyss, Markdown` is no list and stops the build.
+Pages, posts and docs may have tags as `tags: [blyss, markdown]` or as a YAML block list. As in Myst, a text such as `tags: blyss, markdown` is no list and stops the build.
 
 A text may name its [authors](#authors) in `authors`: one name (as in `authors: Ada Lovelace`) or several (as in `authors: [Ada Lovelace, Grace Hopper]` or a YAML block list). A name may contain a comma, as in `authors: "Doe, Jane"`, since only a list names several. Its page shows them below its dates. Its JSON-LD names each as a `Person`, and the RSS feeds of posts and docs as `dc:creator`. Without `authors`, the publisher of the website is the author of a post or a doc; a name that equals `site.publisher.name` is the publisher too.
 

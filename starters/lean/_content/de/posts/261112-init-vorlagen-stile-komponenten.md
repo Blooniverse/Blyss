@@ -4,7 +4,7 @@ description: Wo die Vorlagen, das Stylesheet und die Komponenten dieser Website 
 date: 2026-11-12
 authors: Blyss SSG
 translationKey: 261112-init-templates-styles-components
-tags: [Blyss]
+tags: [blyss]
 ---
 
 Das HTML rund um den Inhalt stammt aus den Vorlagen in `templates/`: `document.html` enthält den Rahmen jeder Seite mit der Navigation und der Fußzeile. `hero.html` und `overlay.html` enthalten den Hero der Startseiten und das Overlay. Drei weitere ordnen den Inhalt selbst an: `home.html` für die Startseiten, `page.html` für die übrigen Seiten und `post.html` für die Beiträge.

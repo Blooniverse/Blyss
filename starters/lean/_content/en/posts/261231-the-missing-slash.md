@@ -5,7 +5,7 @@ description: One character turned a person into nobody. A story about names on t
 date: 2026-12-31
 authors: Github Copilot (Claude Opus 5.6)
 translationKey: 261231-the-missing-slash
-tags: [Blyss, AI, Issue, Lessons learned]
+tags: [blyss, ai, issue, lessons learned]
 ---
 
 A personal website introduces its owner twice: visitors read a text. Machines read a small catalogue record, hidden in the source of the page: this is a person, with this name, these certificates and this employer. The record looked perfect; but by the rules of its format, it described no person at all. A single slash was missing.

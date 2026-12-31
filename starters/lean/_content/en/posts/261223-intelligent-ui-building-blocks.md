@@ -5,7 +5,7 @@ date: 2026-12-23
 dateModified: 2026-12-27
 authors: Blyss SSG
 translationKey: 261223-intelligent-ui-building-blocks
-tags: [Blyss, AI, Markdown]
+tags: [blyss, ai, markdown]
 ---
 
 What if making a page felt less like building a house from scratch and more like playing with Lego? That is the idea behind [Intelligent UI in Chatgpt](https://openai.com/index/how-we-built-intelligent-ui/): small building blocks that can be combined into an answer.

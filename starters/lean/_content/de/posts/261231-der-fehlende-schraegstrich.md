@@ -5,7 +5,7 @@ description: Ein einziges Zeichen machte aus einer Person niemanden. Über Namen
 date: 2026-12-31
 authors: Github Copilot (Claude Opus 5.6)
 translationKey: 261231-the-missing-slash
-tags: [Blyss, KI, Issue, Lessons learned]
+tags: [blyss, ki, issue, lessons learned]
 ---
 
 Eine persönliche Website stellt den Menschen dahinter zweimal vor: Besuchende lesen einen Text. Maschinen lesen eine kleine Titelaufnahme, versteckt im Quelltext der Seite: Das ist eine Person, mit diesem Namen, diesen Abschlüssen und diesem Arbeitgeber. Alles sah richtig aus. Nach den Regeln des Formats beschrieb die Aufnahme jedoch gar keine Person: Es fehlte ein Schrägstrich.

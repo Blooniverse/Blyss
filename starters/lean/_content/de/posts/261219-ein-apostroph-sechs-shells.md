@@ -4,7 +4,7 @@ description: Ein Tag Arbeit an Blyss mit einem KI-Agenten – und ein Apostroph,
 date: 2026-12-19
 authors: Blyss SSG
 translationKey: 261219-one-apostrophe-six-shells
-tags: [Blyss, KI, Lessons learned]
+tags: [blyss, ki, lessons learned]
 ---
 
 Blyss ist mit Absicht klein: drei Abhängigkeiten, Markdown hinein, eine Website heraus. Klein heißt nicht schnell gemacht. Dieser Beitrag begleitet einen Tag seiner Entwicklung. Dabei arbeitete Github Copilot (ein KI-Agent auf Basis von Claude Opus 5.5) mit dem Maintainer an Blyss. Ein guter Teil dieses Tages galt einer einzigen Zeile.

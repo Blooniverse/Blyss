@@ -4,7 +4,7 @@ description: A day of work on Blyss with an AI agent, and an apostrophe that onl
 date: 2026-12-19
 authors: Blyss SSG
 translationKey: 261219-one-apostrophe-six-shells
-tags: [Blyss, AI, Lessons learned]
+tags: [blyss, ai, lessons learned]
 ---
 
 Blyss is small on purpose: three dependencies, Markdown in, a website out. Small does not mean quick to make. This post follows one day of its development. That day, Github Copilot (an AI agent powered by Claude Opus 5.5) worked on Blyss with its maintainer. A good part of the day went into a single line of advice.

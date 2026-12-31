@@ -26,7 +26,7 @@ title: One apostrophe, six shells
 description: A day of work on Blyss with an AI agent, and an apostrophe that only six real shells could settle.
 date: 2026-12-19
 translationKey: 261219-one-apostrophe-six-shells
-tags: [Blyss, AI]
+tags: [blyss, ai]
 ---
 ````
 
@@ -41,7 +41,7 @@ The list above is a directive that stands empty:
 
 1. Run `npx blyss new post "My first post"`: it creates a file named after today's date, such as `261220-my-first-post.md`, with `date` filled in.
 2. Write a `description`: it is the teaser of the post in every list.
-3. Add a few `tags`, such as `tags: [Travel, Photography]`.
+3. Add a few `tags`, such as `tags: [travel, photography]`.
 4. Put the directive `{recentPosts}` (as above) wherever the newest posts belong, eg on your home page.
 
 ## Learn more

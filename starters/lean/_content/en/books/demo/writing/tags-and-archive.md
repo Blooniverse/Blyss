@@ -4,7 +4,7 @@ description: Every post in an archive and every text on the pages of its tags, a
 order: 3
 translationKey: demo-writing-tags
 date: 2026-12-30
-tags: [Blyss, Markdown]
+tags: [blyss, markdown]
 ---
 
 Readers who like one of your texts want more of the same. Blyss gives them an archive of all your posts and a page for each tag, with its pages, posts and docs. The tag pages come from the tags you write in the front matter, with nothing to maintain by hand.
@@ -15,7 +15,7 @@ Open the lists of this website:
 
 - [All posts](/en/posts/): the archive, newest first.
 - [Tags](/en/tags/): a *tag cloud*, in which a tag looks the larger the more texts it has.
-- [Tag: Blyss](/en/tags/blyss/): every text tagged "Blyss", this doc included. Its own tags stand behind the button "Details" above.
+- [Tag: blyss](/en/tags/blyss/): every text tagged "blyss", this doc included. Its own tags stand behind the button "Details" above.
 
 Each list shows its texts as cards. Each card has the title, the date, the description, the tags and a "Read more" link. Beside the cards, an index folds all of them by year. As your readers scroll down, the next cards join by themselves. A click on "Older posts" or "Older texts" brings more after that:
 
@@ -32,7 +32,7 @@ Without Javascript, the same lists work as plain pages (`/en/posts/page/2/` and 
 The tags of a text, in its front matter:
 
 ````yaml
-tags: [Blyss, Markdown]
+tags: [blyss, markdown]
 ````
 
 The number of cards per page, in `blyss.config.js`:
