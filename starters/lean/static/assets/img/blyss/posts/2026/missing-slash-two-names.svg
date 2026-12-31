@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="228" viewBox="0 0 640 228" role="img" aria-labelledby="title desc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
+  <title id="title">The same thing under two names</title>
+  <desc id="desc">Two catalogue cards show the same person. One is filed under http://schema.org/Person, the other under https://schema.org/Person. A sign between them says that they are not equal.</desc>
+  <rect x="1" y="1" width="638" height="226" rx="12" fill="#f8fafb" stroke="#c9d6de"/>
+  <rect x="24" y="34" width="270" height="160" rx="8" fill="#fff" stroke="#005180" stroke-width="2"/>
+  <path d="M24 72h270" stroke="#b3261e" stroke-width="1.5" opacity=".55"/>
+  <circle cx="159" cy="180" r="6" fill="#f8fafb" stroke="#005180" stroke-width="2"/>
+  <rect x="42" y="43" width="71.3" height="24" rx="4" fill="#fff3d6"/>
+  <text x="46" y="60" font-size="15.5" fill="#9a6700" text-anchor="start" font-weight="700" textLength="65.3" lengthAdjust="spacingAndGlyphs">http://</text>
+  <text x="111.3" y="60" font-size="15.5" fill="#1d2a33" text-anchor="start" font-weight="400" textLength="158.6" lengthAdjust="spacingAndGlyphs">schema.org/Person</text>
+  <g transform="translate(159 126) scale(1.2)" fill="#005180"><circle cx="0" cy="-15" r="11"/><path d="M-21 21a21 20 0 0 1 42 0z"/></g>
+  <rect x="346" y="34" width="270" height="160" rx="8" fill="#fff" stroke="#005180" stroke-width="2"/>
+  <path d="M346 72h270" stroke="#b3261e" stroke-width="1.5" opacity=".55"/>
+  <circle cx="481" cy="180" r="6" fill="#f8fafb" stroke="#005180" stroke-width="2"/>
+  <rect x="364" y="43" width="80.6" height="24" rx="4" fill="#fff3d6"/>
+  <text x="368" y="60" font-size="15.5" fill="#9a6700" text-anchor="start" font-weight="700" textLength="74.6" lengthAdjust="spacingAndGlyphs">https://</text>
+  <text x="442.6" y="60" font-size="15.5" fill="#1d2a33" text-anchor="start" font-weight="400" textLength="158.6" lengthAdjust="spacingAndGlyphs">schema.org/Person</text>
+  <g transform="translate(481 126) scale(1.2)" fill="#005180"><circle cx="0" cy="-15" r="11"/><path d="M-21 21a21 20 0 0 1 42 0z"/></g>
+  <path d="M308 108h24M308 122h24M327 98l-14 34" stroke="#b3261e" stroke-width="4" stroke-linecap="round"/>
+</svg>
