@@ -2,8 +2,9 @@
 title: Verknüpfte Übersetzungen
 description: Ein translationKey verbindet die Fassungen einer Seite, damit Lesende die Sprache wechseln und Suchmaschinen jede Fassung finden.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 2

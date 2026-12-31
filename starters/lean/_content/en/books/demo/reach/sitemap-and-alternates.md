@@ -2,8 +2,9 @@
 title: Sitemap and language alternates
 description: The build lists every page in a sitemap and links each page to its translations, so that search engines show readers their own language.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 2

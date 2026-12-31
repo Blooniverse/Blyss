@@ -2,8 +2,9 @@
 title: Labels and references
 description: Name a figure, a formula or a callout once, and every reference to it shows the right number or title.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 7

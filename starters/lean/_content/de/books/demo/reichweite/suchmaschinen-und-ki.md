@@ -2,8 +2,9 @@
 title: Von Suchmaschinen und KI gefunden
 description: Jede Seite trägt strukturierte Daten nach Schema.org in einem Graphen, den Suchmaschinen und KI-Assistenten ohne Plugin lesen.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 1
@@ -43,9 +44,9 @@ Dieses Dokument selbst trägt Schema.org-JSON-LD, einen kleinen Graphen von Anga
       "workTranslation": [{ "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#article" }],
       "headline": "Von Suchmaschinen und KI gefunden",
       "author": {
-        "@type": "Person",
-        "name": "Blyss SSG",
-        "url": "https://blyss-ssg.dev",
+        "@type": "Organization",
+        "name": "Blooniverse",
+        "url": "https://blooniverse.com",
         "sameAs": "https://github.com/Blooniverse"
       },
       "datePublished": "2027-01-01"
@@ -85,8 +86,9 @@ Der Graph entsteht aus dem Front Matter und aus `blyss.config.js`, die Sie ohneh
 title: Von Suchmaschinen und KI gefunden
 description: Jede Seite trägt strukturierte Daten nach Schema.org in einem Graphen, den Suchmaschinen und KI-Assistenten ohne Plugin lesen.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 1

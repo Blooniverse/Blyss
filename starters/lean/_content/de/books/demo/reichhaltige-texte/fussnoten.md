@@ -2,8 +2,9 @@
 title: Fußnoten
 description: Randbemerkungen, Quellen und Details unter dem Text, automatisch nummeriert und in beide Richtungen verlinkt.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 9

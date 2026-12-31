@@ -2,8 +2,9 @@
 title: Linked translations
 description: One translationKey joins the versions of a page, so that readers can switch language and search engines find each version.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 2

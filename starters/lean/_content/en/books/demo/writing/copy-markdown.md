@@ -2,8 +2,9 @@
 title: Copy Markdown
 description: One button copies the Markdown of a doc, a page or a post, ready to paste into your notes, an email or an AI assistant.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 6
@@ -36,7 +37,7 @@ There is nothing to write: the starter's templates have the button. What you pas
 ````markdown
 # Copy Markdown
 
-Blyss SSG · 2027-01-01 · <https://example.com/en/books/demo/writing/copy-markdown/>
+Blooniverse · 2027-01-01 · <https://example.com/en/books/demo/writing/copy-markdown/>
 
 Want to quote a doc in your notes, adapt it for your own website or ask an AI assistant about it?
 ````

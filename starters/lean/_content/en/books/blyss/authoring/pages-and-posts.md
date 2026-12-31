@@ -2,8 +2,9 @@
 title: Pages and posts
 description: Write pages and posts, with their front matter, their URLs, their tags and their lists.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 1
@@ -43,6 +44,7 @@ The fields have the names of [Myst](https://mystmd.org/guide/frontmatter): `titl
 - `translationKey`, `dateModified` and `draft` are Blyss's own: Myst links no translations, dates no changes and has no drafts.
 - `slug` and `order` belong to the page. Myst, by contrast, takes the URL from the name of the file and the order from the `toc` of its `myst.yml`.
 - `type` is Blyss's own too: it gives a page another type of Schema.org in its JSON-LD, as in `type: AboutPage`. If the type of a post or a doc ends in `Page`, it describes the page. Any other type describes the article, as in `type: NewsArticle`.
+- `by` marks an [author](#authors) as an organisation or an AI agent, for which Myst has no field.
 - `statements` adds [facts of your own](#statements-of-your-own) to the JSON-LD, for which Myst has no field.
 - A `date` may have a time, which Myst drops.
 - The authors in `blyss.config.js` belong only to the texts that name them. In Myst, those of `myst.yml` are the authors of every page without its own.
@@ -104,6 +106,7 @@ The build writes them into the JSON-LD of the page, for search engines and other
 - `url` is the author's website, and `github` the name of the account on Github.
 - `affiliations` names the institutions: a list, or a text with semicolons between them. An institution is a name or a group with `name` and `url`.
 - `id` is a short name of your own for an author or an institution. Elsewhere in the same front matter, that `id` is enough. Institutions can also stand in a field `affiliations` of the page.
+- `by` tells who the author is: `human` (the default), `organization` or `agent` for an AI agent. Only a human has an `orcid` and `affiliations`.
 
 Describe those who write often once, in `site` of `blyss.config.js`:
 
@@ -119,11 +122,15 @@ license: "CC-BY-4.0",
 
 A text then names them by their `id`, as in `authors: ada` or `authors: [ada, Grace Hopper]`. A text without `authors` does not get them: a post or a doc is then by the publisher of the website, and a page names no author. A name that equals `site.publisher.name` is the publisher too. If the publisher is a `Person` and an author in `site.authors` has the same name, the publisher gets the fields of that author.
 
-In the JSON-LD, an author is a `Person`:
+In the JSON-LD, a human author is a `Person`:
 
 - Its `@id` is the ORCID. Otherwise it is a URL made from the `id`, such as `https://example.com/#person-ada`. An `id` that only one text describes counts for that page alone.
 - An author with a name alone gets no `@id`, as two people can share a name.
 - `github` becomes `sameAs`, and `affiliations` the `affiliation`: each an `Organization`.
+
+An author with `by: organization` is an `Organization`, whose `url` and `github` are used alike. An organisation with an `id` has an `@id` such as `https://example.com/#organization-examples`.
+
+An AI agent is no `author` there, as Schema.org expects a person or an organisation. The text names the agent in `prov:wasAttributedTo`, as a `prov:SoftwareAgent`; see [Provenance for programs](/en/books/blyss/agentic-co-authoring/#provenance-for-programs). If a post or a doc has no other author, its `author` is the publisher of the website.
 
 The build warns of fields that only Myst uses (such as `email` or `roles`) and leaves them out. An email address therefore never gets into the JSON-LD.
 
@@ -181,7 +188,7 @@ statements: [
 
 Statements only add. The build stops if one sets a field that Blyss already writes, such as `headline`. It also stops at a prefix without a declaration. Blyss does not check whether a vocabulary has a term. The [validator of Schema.org](https://validator.schema.org/) finds misspelt terms of Schema.org.
 
-Without these settings and [`site.provenance`](/en/books/blyss/agentic-co-authoring/#provenance-for-programs), the JSON-LD uses Schema.org alone.
+Without these settings, the JSON-LD uses Schema.org alone. The exception is the [Provenance Ontology (PROV-O)](/en/books/blyss/agentic-co-authoring/#provenance-for-programs), for AI agents and with `site.provenance`.
 
 ## Drafts
 

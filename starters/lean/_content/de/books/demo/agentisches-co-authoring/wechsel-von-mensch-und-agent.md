@@ -2,8 +2,9 @@
 title: Wechsel von Mensch und Agent
 description: Ein Block pro Wechsel zeigt, wer ihn wann geschrieben hat, Mensch oder KI-Agent, und lässt einen anderen Wechsel darauf verlinken.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 1
@@ -46,12 +47,14 @@ Auch Suchmaschinen erfahren, wer mitgeschrieben hat: aus den strukturierten Date
 ```json
 "contributor": [
   { "@type": "Person", "name": "Ada" },
-  { "@type": "SoftwareApplication", "name": "Claude" },
   { "@id": "https://example.com/#publisher" }
+],
+"prov:wasAttributedTo": [
+  { "@id": "https://example.com/de/books/demo/agentisches-co-authoring/wechsel-von-mensch-und-agent/#agent-Claude" }
 ]
 ```
 
-Ein Mensch ist eine `Person`, ein Agent eine `SoftwareApplication`. Ein Wechsel eines Menschen ohne Namen (wie der letzte) gehört dem Herausgeber der Website. Mit `site.provenance` beschreibt Blyss auch jeden Wechsel mit seinem Datum; siehe [Herkunft für Programme](/de/books/blyss/agentisches-co-authoring/#herkunft-für-programme).
+Ein Mensch ist eine `Person`. Der Text wird dem Agenten zugeschrieben, den ein eigener Knoten als `prov:SoftwareAgent` beschreibt. Ein Wechsel eines Menschen ohne Namen (wie der letzte) gehört dem Herausgeber der Website. Mit `site.provenance` beschreibt Blyss auch jeden Wechsel mit seinem Datum; siehe [Herkunft für Programme](/de/books/blyss/agentisches-co-authoring/#herkunft-für-programme).
 
 ## Der Code
 

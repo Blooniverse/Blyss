@@ -171,10 +171,10 @@ export function locateGraphs(config, records, locate) {
 // itself tells all of it, so the fields of all are united.
 // The context of the pages, https://schema.org, is a file that a program has to download. That of a graph means the same
 // without a download, as RDF programs often run offline: Schema.org's file puts this URL, with http, before its terms. It
-// also declares prefixes, but the build accepts only those that the website declares (see statements.js).
+// also declares prefixes, but the build accepts only those that the website declares (see statements.js). Only the pages
+// that name an AI agent may have the prefix of PROV-O.
 export function renderGraph(graphs) {
-  const [, vocabularies] = [graphs[0]["@context"]].flat();
-  const context = { "@vocab": "http://schema.org/", ...vocabularies };
+  const context = Object.assign({ "@vocab": "http://schema.org/" }, ...graphs.map(graph => [graph["@context"]].flat()[1]));
   const nodes = new Map();
   for (const node of graphs.flatMap(graph => graph["@graph"])) nodes.set(node["@id"], uniteNodes(nodes.get(node["@id"]), node));
   const lines = [...nodes.values()].map(node => `    ${JSON.stringify(node)}`);

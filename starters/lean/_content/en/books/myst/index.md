@@ -2,8 +2,9 @@
 title: The Myst Compass
 description: Why Blyss follows Myst, how far it has come, what is next, and how to take texts from one to the other.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 translationKey: myst

@@ -2,8 +2,9 @@
 title: Entwürfe
 description: Markieren Sie einen Text als Entwurf, und er erscheint in Ihrer Vorschau, aber nie auf der veröffentlichten Website.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 7

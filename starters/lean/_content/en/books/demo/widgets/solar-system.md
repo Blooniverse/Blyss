@@ -2,8 +2,9 @@
 title: A solar system to explore
 description: With a few lines of Markdown, a widget shows the planets in three dimensions where they really stand on a chosen date.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 2

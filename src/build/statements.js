@@ -16,7 +16,8 @@ const termPattern = new RegExp(`^(?:(${name}):)?${name}$`, "u");
 const aliases = ["id", "type"];
 const keywords = ["@id", "@type", "@value", "@language", "@list", "@set"];
 
-// What site.provenance describes contributions with (see json-ld.js), PROV-O, and the types of its dates.
+// What site.provenance describes contributions with (see json-ld.js), PROV-O, and the types of its dates. AI agents need
+// PROV-O also without it.
 const ofProvenance = { prov: "http://www.w3.org/ns/prov#", xsd: "http://www.w3.org/2001/XMLSchema#" };
 
 // The prefixes of site.vocabularies, each with the URL that its terms start with, and those that site.provenance needs.
@@ -172,8 +173,15 @@ export function assertSiteAdds(graph, statements) {
   }
 }
 
-// The context of the JSON-LD. A prefix that is also a term of the graph would change what that term means.
-export function contextOf(vocabularies, graph) {
+// The context of the JSON-LD, with the prefix of PROV-O if the graph names an AI agent. A prefix that is also a term of
+// the graph would change what that term means.
+export function contextOf(declared, graph) {
+  const { prov } = ofProvenance;
+  const hasAgent = graph.some(({ "@type": type }) => Array.isArray(type) && type.includes("prov:SoftwareAgent"));
+  if (hasAgent && Object.hasOwn(declared, "prov") && declared.prov !== prov) {
+    throw refuse("site.vocabularies.prov", declared.prov, `"${prov}", as the JSON-LD of AI agents uses that prefix`);
+  }
+  const vocabularies = hasAgent ? { prov, ...declared } : declared;
   if (!Object.keys(vocabularies).length) return "https://schema.org";
   const check = value => {
     if (Array.isArray(value)) return value.forEach(check);

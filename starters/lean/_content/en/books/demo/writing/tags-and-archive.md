@@ -2,8 +2,9 @@
 title: Tags and the archive
 description: Every post in an archive and every text on the pages of its tags, as cards that keep on loading while your readers scroll.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 3

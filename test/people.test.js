@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
@@ -176,6 +176,94 @@ describe("the authors, the licence and the image of a text", () => {
       assert.ok(await nodeOf("en/pages/about", `${url}#organization-engines`));
     } finally {
       await configure(register);
+    }
+  });
+
+  test("attributes a text to its AI agents, and names a human or the publisher as its author", async () => {
+    const files = ["en", "de"].flatMap(language => [`${language}/posts/agent.md`, `${language}/pages/agent.md`, `${language}/posts/both.md`]);
+    const agents = "authors:\n  - name: Claude B\n    by: agent\n    url: https://claude.example/\n    github: claude";
+    const turns = ":::{contribution}\n:by: agent\n:author: Claude B\nA turn.\n:::\n\n:::{contribution}\n:by: agent\n:author: bot\nBeep.\n:::\n\n:::{contribution}\n:by: agent\n:author: Bot\nBeep.\n:::\n\n:::{contribution}\n:by: human\n:author: Ada\nThanks.\n:::\n";
+    try {
+      await configure(register.replace("authors: [", 'authors: [{ id: "bot", name: "Bot", by: "agent" },'));
+      for (const language of ["en", "de"]) {
+        await text(`${language}/posts/agent.md`, agents);
+        await text(`${language}/pages/agent.md`, agents);
+        await text(`${language}/posts/both.md`, `${agents}\n  - name: Grace Hopper\n    by: human\n  - bot`);
+        await appendFile(join(site, "_content", language, "posts/both.md"), `\n${turns}`);
+      }
+      build();
+      for (const language of ["en", "de"]) {
+        const claude = path => ({ "@id": `${url}${language}/${path}/#agent-Claude%20B` });
+        const { author, "prov:wasAttributedTo": attributed } = await textOf(`${language}/posts/agent`);
+        assert.deepEqual([author, attributed], [publisher, [claude("posts/agent")]]);
+        assert.deepEqual(await nodeOf(`${language}/posts/agent`, claude("posts/agent")["@id"]), { "@type": ["SoftwareApplication", "prov:SoftwareAgent"],
+          ...claude("posts/agent"), name: "Claude B", url: "https://claude.example/", sameAs: "https://github.com/claude" });
+        const page = await textOf(`${language}/pages/agent`);
+        assert.deepEqual([page.author, page["prov:wasAttributedTo"]], [undefined, [claude("pages/agent")]]);
+        // Both agents also wrote turns, which name one of them by its id and by its name.
+        const both = await textOf(`${language}/posts/both`);
+        assert.deepEqual(both.author, { "@type": "Person", name: "Grace Hopper" });
+        assert.deepEqual(both.contributor, [{ "@type": "Person", name: "Ada" }]);
+        assert.deepEqual(both["prov:wasAttributedTo"], [claude("posts/both"), { "@id": `${url}#software-bot` }]);
+        assert.equal((await nodeOf(`${language}/posts/both`, `${url}#software-bot`)).name, "Bot");
+        assert.match(await html(`${language}/posts/both`), /Claude B, Grace Hopper,? (?:and|und) Bot/);
+        // Only the pages that name an agent have the prefix, but the graph unites them all.
+        assert.match(await html(`${language}/posts/agent`), /"prov": "http:\/\/www\.w3\.org\/ns\/prov#"/);
+        assert.match(await html(`${language}/posts/known`), /"@context": "https:\/\/schema\.org",/);
+        const context = JSON.parse(await readFile(join(site, "public", language, "graph.jsonld"), "utf8"))["@context"];
+        assert.deepEqual(context, { "@vocab": "http://schema.org/", prov: "http://www.w3.org/ns/prov#" });
+      }
+      for (const [settings, lines, message] of [
+        [register, "authors:\n  - name: Claude\n    by: robot", 'its author "Claude" has the by "robot", which must be "human", "organization" or "agent"'],
+        [register, "authors:\n  - name: Claude\n    by: agent\n    affiliation: MIT", 'its author "Claude" has by: agent and the field "affiliations", which only a human can have.'],
+        [`${register}\n    vocabularies: { prov: "https://example.org/" },`, agents, 'Cannot use site.vocabularies.prov "https://example.org/": it must be "http://www.w3.org/ns/prov#"']
+      ]) {
+        await configure(settings);
+        await text(files[0], lines);
+        const { stderr } = run("check");
+        assert.ok(stderr.includes(message), stderr);
+      }
+    } finally {
+      for (const file of files) await rm(join(site, "_content", file), { force: true });
+      await configure(register);
+      build();
+    }
+  });
+
+  test("describes an organization that writes as one, and as the publisher by its name", async () => {
+    const files = ["en", "de"].map(language => `${language}/posts/organization.md`);
+    const authors = "authors:\n  - name: Blyss\n    by: organization\n    url: https://blyss.example/\n    github: blyss\n  - name: Example Publisher\n    by: organization\n  - name: Penn\n    id: penn\n    by: organization";
+    try {
+      for (const file of files) await text(file, authors);
+      build();
+      for (const language of ["en", "de"]) {
+        const path = `${language}/posts/organization`;
+        const penn = `${url}${path}/#organization-penn`;
+        assert.deepEqual((await textOf(path)).author,
+          [{ "@type": "Organization", name: "Blyss", url: "https://blyss.example/", sameAs: "https://github.com/blyss" }, publisher, { "@id": penn }]);
+        assert.deepEqual(await nodeOf(path, penn), { "@type": "Organization", "@id": penn, name: "Penn" });
+      }
+      // A person who publishes the website is no organization of that name.
+      await configure(register, "Person");
+      build();
+      assert.deepEqual((await textOf("en/posts/organization")).author[1], { "@type": "Organization", name: "Example Publisher" });
+    } finally {
+      for (const file of files) await rm(join(site, "_content", file), { force: true });
+      await configure(register);
+      build();
+    }
+  });
+
+  test("keeps two AI agents apart if the id of one is the name of the other", async () => {
+    const file = "en/posts/namesake.md";
+    try {
+      await text(file, "authors:\n  - name: Claude\n    id: Ada\n    by: agent\n  - name: Ada\n    by: agent");
+      build();
+      const path = "en/posts/namesake";
+      const agents = await Promise.all((await textOf(path))["prov:wasAttributedTo"].map(({ "@id": id }) => nodeOf(path, id)));
+      assert.deepEqual(agents.map(({ name }) => name), ["Claude", "Ada"]);
+    } finally {
+      await rm(join(site, "_content", file), { force: true });
     }
   });
 

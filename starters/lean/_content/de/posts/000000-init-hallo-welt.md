@@ -2,7 +2,9 @@
 title: Hallo Blyss
 description: Small source. Big expression.
 date: 2000-01-01
-authors: Blyss SSG
+authors:
+  - name: Blooniverse
+    by: organization
 translationKey: 000000-init-hello-world
 tags: [blyss, markdown]
 ---

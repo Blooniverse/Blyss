@@ -2,8 +2,9 @@
 title: Freundliche Fehlerseiten
 description: Eine hilfreiche Seite in der Sprache der Lesenden für jede Adresse, die ins Leere führt, in Markdown wie alle Seiten.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 7

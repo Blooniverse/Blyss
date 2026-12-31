@@ -2,8 +2,9 @@
 title: Publish anywhere
 description: A Blyss website is a folder of plain files that any web server delivers, with ready-made settings for popular hosts.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 4

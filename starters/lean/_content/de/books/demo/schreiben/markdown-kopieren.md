@@ -2,8 +2,9 @@
 title: Markdown kopieren
 description: Ein Klick kopiert das Markdown eines Dokuments, einer Seite oder eines Beitrags, bereit für Ihre Notizen, eine E-Mail oder einen KI-Assistenten.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 6
@@ -36,7 +37,7 @@ Hier gibt es nichts zu schreiben: Die Vorlagen des Starters enthalten den Button
 ````markdown
 # Markdown kopieren
 
-Blyss SSG · 2027-01-01 · <https://example.com/de/books/demo/schreiben/markdown-kopieren/>
+Blooniverse · 2027-01-01 · <https://example.com/de/books/demo/schreiben/markdown-kopieren/>
 
 Sie möchten ein Dokument in Ihren Notizen zitieren, es für Ihre eigene Website anpassen oder einem KI-Assistenten Fragen dazu stellen?
 ````

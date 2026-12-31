@@ -3,7 +3,9 @@ title: "Intelligent UI: A box of building blocks for the web"
 description: What Chatgpt's building blocks inspire for Blyss, which of them you can use today, and why it all began with Myst.
 date: 2026-12-23
 dateModified: 2026-12-27
-authors: Blyss SSG
+authors:
+  - name: Blooniverse
+    by: organization
 translationKey: 261223-intelligent-ui-building-blocks
 tags: [blyss, ai, markdown]
 ---

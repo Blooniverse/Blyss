@@ -2,7 +2,9 @@
 title: "Widgets auf Reisen: was ein Standard verspricht und was dazugehört"
 description: Dasselbe Widget soll in Blyss, in Myst und in Jupyter laufen. Wir haben zwölf kleine erprobt und notiert, was wirklich gilt.
 date: 2026-12-31
-authors: Blyss SSG
+authors:
+  - name: Blooniverse
+    by: organization
 translationKey: 261231-widgets-that-travel
 tags: [blyss, markdown]
 ---

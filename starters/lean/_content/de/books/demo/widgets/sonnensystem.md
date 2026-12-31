@@ -2,8 +2,9 @@
 title: Ein Sonnensystem zum Erkunden
 description: Mit wenigen Zeilen Markdown zeigt ein Widget die Planeten in drei Dimensionen dort, wo sie am gewählten Datum wirklich stehen.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 2

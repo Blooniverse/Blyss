@@ -2,8 +2,9 @@
 title: Flowcharts
 description: Draw decisions and steps as a classic flowchart with flowchart.js, from a short list of boxes and arrows.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 7

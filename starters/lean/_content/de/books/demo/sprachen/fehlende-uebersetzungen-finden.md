@@ -2,8 +2,9 @@
 title: Fehlende Übersetzungen finden
 description: Ein Befehl nennt jede Seite, der noch eine Übersetzung fehlt, und den Befehl, der sie anlegt.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 3

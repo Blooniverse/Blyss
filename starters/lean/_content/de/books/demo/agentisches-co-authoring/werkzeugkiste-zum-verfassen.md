@@ -2,8 +2,9 @@
 title: Werkzeugkiste zum Verfassen
 description: "AGENTS.md, ein Styleguide, ein Glossar und Briefings: die Dateien, die einem KI-Agenten sagen, wie er für Ihre Website schreibt."
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 3

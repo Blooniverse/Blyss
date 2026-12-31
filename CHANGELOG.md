@@ -153,9 +153,12 @@
   after its first colon, is thus the field `title:Foo`, as in YAML.
 - **Provenance of contributions in the JSON-LD**: `site.provenance: true` in
   `blyss.config.js` describes each `{contribution}` as a part of its text,
-  with its author and its date, in the vocabulary PROV-O. An AI agent is
-  then a `prov:SoftwareAgent` in `prov:wasAttributedTo`, no longer a
-  `contributor`. Without the setting, the JSON-LD stays as it is.
+  with its author and its date, in the vocabulary PROV-O.
+- **Organisations and AI agents as authors**: `by` in a group of `authors`
+  tells who writes. With `by: organization`, the `author` in the JSON-LD is
+  an `Organization` rather than a `Person`. With `by: agent`, the JSON-LD
+  attributes the text to an AI agent in `prov:wasAttributedTo`. If a post or
+  a doc has no other author, the publisher is its `author`.
 - **Dates of pages in the JSON-LD**: the `date` and `dateModified` of a page
   are now in its JSON-LD, as those of posts and docs were already.
 - **Copy Markdown on pages and posts**: the button now stands at the top
@@ -278,6 +281,12 @@
 
 ### Changes
 
+- **AI agents in the JSON-LD**: the agent of a `{contribution}` is now a
+  `prov:SoftwareAgent` in `prov:wasAttributedTo`, no longer a `contributor`,
+  for which Schema.org expects a person or an organisation. Websites have
+  nothing to do unless `site.vocabularies` gives `prov` another URL: the
+  build then stops. A program that looks for agents in `contributor` finds
+  them in the new place.
 - **Page and article in the JSON-LD**: a post or a doc and its page are now
   two nodes. The `WebPage` keeps the `@id` that ends in `#webpage` and its
   place in the website (`isPartOf`). The article, such as a `BlogPosting` or

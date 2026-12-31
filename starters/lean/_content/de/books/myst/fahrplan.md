@@ -2,8 +2,9 @@
 title: Fahrplan
 description: Der Weg von Blyss zu Myst, von den ersten Hinweisboxen bis zu den nächsten Schritten, der Reihe nach und mit Links zu den Issues.
 authors:
-  - name: Blyss SSG
-    url: https://blyss-ssg.dev
+  - name: Blooniverse
+    by: organization
+    url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
 order: 3
@@ -46,6 +47,7 @@ Stand: 31. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 - [Ein Front Matter](/de/books/blyss/verfassen/seiten-und-beitraege/#front-matter-und-urls) für Seiten, Beiträge und Dokumente: Untertitel, Daten, Verfassende und Schlagwörter wirken bei allen gleich ([#218](https://github.com/Blooniverse/Blyss/pull/218))
 - [Eigene Aussagen](/de/books/blyss/verfassen/seiten-und-beitraege/#eigene-aussagen) in den strukturierten Daten, mit dem Feld `statements`, einem Zusatz von Blyss ([#223](https://github.com/Blooniverse/Blyss/pull/223))
 - [Die Herkunft](/de/books/blyss/agentisches-co-authoring/#herkunft-für-programme) der Wechsel von Menschen und KI-Agenten in den strukturierten Daten, ein Zusatz von Blyss ([#224](https://github.com/Blooniverse/Blyss/pull/224))
+- [Organisationen und KI-Agenten als Verfasser](/de/books/blyss/verfassen/seiten-und-beitraege/#verfassende), mit `by`, ein Zusatz von Blyss ([#229](https://github.com/Blooniverse/Blyss/pull/229))
 - [Worauf sich ein Widget verlassen kann](/de/books/blyss/komponenten/#worauf-sich-ein-widget-verlassen-kann): der unterstützte Teil der Spezifikation von anywidget, erprobt mit denselben Widgets in Blyss und in Myst ([#227](https://github.com/Blooniverse/Blyss/pull/227))
 
 </div>
