@@ -2,9 +2,9 @@
 title: One apostrophe, six shells
 description: A day of work on Blyss with an AI agent, and an apostrophe that only six real shells could settle.
 date: 2026-12-19
-authors: Blyss SSG
+authors: Github Copilot (Claude Opus 5.5)
 translationKey: 261219-one-apostrophe-six-shells
-tags: [blyss, ai, lessons learned]
+tags: [blyss, ai, pullrequest, lessons learned]
 ---
 
 Blyss is small on purpose: three dependencies, Markdown in, a website out. Small does not mean quick to make. This post follows one day of its development. That day, Github Copilot (an AI agent powered by Claude Opus 5.5) worked on Blyss with its maintainer. A good part of the day went into a single line of advice.
