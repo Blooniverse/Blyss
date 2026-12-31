@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-reach-sitemap
+tags: [seo, languages, sitemap]
 ---
 
 A search engine shows each reader the right page if it knows all your pages and how they belong together. Your German readers get the German page, your English readers the English one. With every build, Blyss tells the search engine what it needs to know for that.

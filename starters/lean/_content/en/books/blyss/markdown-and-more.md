@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: blyss-markdown-and-more
+tags: [markdown, myst, front matter, github]
 ---
 
 Every page, post and doc of a Blyss website is a Markdown file. This doc sums up plain Markdown first, then the superset that Blyss reads on top of it.

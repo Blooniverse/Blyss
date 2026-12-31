@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: myst-specs
+tags: [myst, markdown, front matter]
 ---
 
 Diese Tabellen fassen zusammen, was Myst Schreibenden bietet und was Blyss daraus macht. Sie sind ein Überblick: Die Einzelheiten stehen in der [Spezifikation](https://mystmd.org/spec) und im [Leitfaden von Myst](https://mystmd.org/guide) (beide auf Englisch), die Pläne im [Fahrplan](/de/books/myst/fahrplan/).

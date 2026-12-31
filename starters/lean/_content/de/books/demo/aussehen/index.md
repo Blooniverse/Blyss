@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 6
 translationKey: demo-look
+tags: [design, navigation, karten]
 ---
 
 Eine Blyss-Website sieht schon nach dem ersten Build fertig aus: Das Lean-Theme gibt ihr einen ruhigen Rahmen, eine klare Kopfleiste, gut lesbaren Text und ein paar Farbtupfer. Alles, was Sie sehen, ist eine Einstellung oder eine Datei Ihrer Website. So passen Sie es Ihrem Geschmack an, ohne Blyss selbst anzufassen.

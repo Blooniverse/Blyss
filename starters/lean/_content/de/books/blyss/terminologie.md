@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 0
 translationKey: blyss-terminology
+tags: [blyss, komponenten, myst, jupyter, widgets, drupal, wordpress]
 ---
 
 Viele Programme verwenden dieselben Wörter für Verschiedenes. Dieses Dokument fasst zuerst die Begriffe von Blyss zusammen. Dann vergleicht es sie mit denen von Myst, Jupyter Book, Drupal, Wordpress und Astro. Es behandelt auch Wörter, die Blyss selbst nicht verwendet.

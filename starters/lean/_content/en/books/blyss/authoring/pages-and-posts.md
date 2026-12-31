@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: blyss-pages-and-posts
+tags: [authoring, markdown, front matter, json-ld, drafts]
 ---
 
 ## Front matter and URLs

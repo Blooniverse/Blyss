@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 10
 translationKey: demo-writing-check
+tags: [schreiben, cli]
 ---
 
 Bevor Sie veröffentlichen, lassen Sie Blyss noch einmal alles lesen. `npx blyss check` geht jede Seite, jeden Beitrag und jedes Dokument durch, auch die Entwürfe. Der Befehl schreibt nichts und sagt Ihnen klar, was wo zu beheben ist.

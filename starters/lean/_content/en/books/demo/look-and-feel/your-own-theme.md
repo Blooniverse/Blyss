@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 8
 translationKey: demo-look-own-theme
+tags: [design, templates, components]
 ---
 
 The lean theme is a starting point, not a cage. Its templates, styles and components are files of your website: change them, replace them or keep several themes side by side. Your texts stay as they are, and no update of Blyss overwrites your design.

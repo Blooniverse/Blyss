@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 10
 translationKey: demo-writing-check
+tags: [authoring, cli]
 ---
 
 Before you publish, let Blyss read everything once more. `npx blyss check` goes through every page, post and doc, drafts included. It writes nothing and tells you in plain words what to fix and where.

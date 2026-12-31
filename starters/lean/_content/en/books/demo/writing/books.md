@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: demo-writing-books
+tags: [authoring, navigation, books, rss]
 ---
 
 Some subjects need more than a page: a user guide, a handbook, a course in chapters. In Blyss, they become *books*, folders of docs that Blyss links into a whole. A website can hold as many of them as you like.

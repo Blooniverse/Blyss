@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-look-theme
+tags: [design, templates]
 ---
 
 Every new Blyss website starts with the lean theme: a clean, quiet design that puts your text first. It looks as good on a phone as on a wide screen. Publish with it as it is, or make it the starting point for a look of your own.

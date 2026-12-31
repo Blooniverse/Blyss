@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: blyss-authoring
+tags: [authoring, markdown, languages]
 ---
 
 All content is Markdown in `_content/<language>/`, with a directory for each kind of content:

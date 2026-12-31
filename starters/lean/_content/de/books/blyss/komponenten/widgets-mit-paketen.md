@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: blyss-widgets-packages
+tags: [widgets, javascript, komponenten, react, typescript]
 ---
 
 Ein [Widget](/de/books/blyss/komponenten/#widgets) in einfachem Javascript braucht kein Werkzeug: Blyss veröffentlicht es unverändert. Dieses Dokument ist für Widgets, die ein Browser nicht von selbst ausführen kann. Der Grund: Sie sind in JSX oder Typescript geschrieben oder verwenden Pakete von npm. Blyss macht daraus fertige Module mit [esbuild](https://esbuild.github.io/), einem schnellen *Bundler*. Er fügt eine Quelle mit allem zusammen, was sie importiert.

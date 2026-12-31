@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: blyss-authoring-books
+tags: [authoring, navigation, books]
 ---
 
 A *book* is the documentation of a website, such as this one. Its *docs* are the Markdown files in its directory of `_content/<language>/books/`. For this book, that is `_content/<language>/books/blyss/`, published below `/<language>/books/blyss/`. Unlike pages and posts, docs are arranged in sections. Blyss also links them with one another. They share a navigation; each has a table of contents and links to the previous and the next doc. A website can have [several books](#several-books).

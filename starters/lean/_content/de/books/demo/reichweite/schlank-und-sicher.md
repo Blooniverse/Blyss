@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 7
 translationKey: demo-reach-lean-and-secure
+tags: [sicherheit, javascript]
 ---
 
 Jede Software, die eine Website nutzt, braucht Updates, und jedes Update kann etwas zerbrechen. Blyss stützt sich auf sehr wenig, und die damit erstellte Website braucht auf ihrem Server keinerlei Pflege.

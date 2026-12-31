@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: demo-agentic-check
+tags: [co-authoring, ki, cli, github]
 ---
 
 Ein Wechsel geht nie unbemerkt online, wenn er Ihre Website brechen würde. Jede neue Blyss-Website bringt eine Prüfung mit, die bei jedem Pull Request läuft. Den Bericht der Prüfung kann ein KI-Agent selbst lesen und umsetzen.

@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 6
 translationKey: demo-rich-texts-figures
+tags: [markdown, medien, abbildungen]
 ---
 
 Mit einer Bildunterschrift sagt ein Bild mehr. Eine *Abbildung* gibt einem Bild eine Bildunterschrift, eine Größe und einen Platz auf der Seite. Mit einem Label nummeriert Blyss sie für Sie.

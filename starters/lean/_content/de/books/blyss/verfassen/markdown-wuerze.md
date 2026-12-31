@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: blyss-markdown-spice
+tags: [markdown, myst, hinweisboxen, karten, quellenangaben, diagramme, abbildungen, formeln, latex, mermaid]
 ---
 
 Blyss rendert mehr als reines Markdown: Aufgabenlisten, Hinweisboxen, hervorgehobenen Code, Formeln, Abbildungen, Karten, Diagramme, kleine Rollen, Quellenangaben und Fußnoten.

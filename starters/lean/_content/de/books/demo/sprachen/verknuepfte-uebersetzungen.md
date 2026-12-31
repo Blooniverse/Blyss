@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-languages-linked
+tags: [sprachen, seo, front matter]
 ---
 
 Wer in der falschen Sprache ankommt, wechselt mit einem Klick zur richtigen. Der Klick führt zu genau der Seite, die man gerade liest. Auch Suchmaschinen erfahren von jeder Fassung, sodass jede Sprache ihr eigenes Publikum findet.

@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: demo-look-hero
+tags: [design, components, cards]
 ---
 
 The *hero* is the showcase of your home page. It stands below the text and shows what you want every visitor to see: a gallery, a diagram or a few cards that make your case. On a large screen, the hero slides up over the page as the reader scrolls.

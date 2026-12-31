@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: demo-look-overlay
+tags: [design, components, cards]
 ---
 
 The *overlay* keeps something useful one click away on every page, without taking room from your text: a bar waits at the bottom of the window. Its button opens a panel with the components and cards you choose.

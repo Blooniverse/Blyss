@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-reach-search-engines
+tags: [seo, ki, json-ld, front matter]
 ---
 
 Suchmaschinen und Assistenten auf Basis künstlicher Intelligenz (KI) verstehen eine Seite besser, wenn sie ihnen sagt, was sie ist. Blyss schreibt diese Beschreibung für Sie in jede Seite. Sie sagt, welche Art Text die Seite enthält und wer sie veröffentlicht. Außerdem nennt sie die zugehörige Website, das Buch und den Weg zur Seite.
@@ -49,6 +50,12 @@ Dieses Dokument selbst trägt Schema.org-JSON-LD, einen kleinen Graphen von Anga
         "url": "https://blooniverse.com",
         "sameAs": "https://github.com/Blooniverse"
       },
+      "keywords": [
+        { "@id": "https://example.com/de/tags/seo/#term" },
+        { "@id": "https://example.com/de/tags/ki/#term" },
+        { "@id": "https://example.com/de/tags/json-ld/#term" },
+        { "@id": "https://example.com/de/tags/front-matter/#term" }
+      ],
       "datePublished": "2027-01-01"
     },
     {
@@ -93,6 +100,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-reach-search-engines
+tags: [seo, ki, json-ld, front matter]
 ---
 ```
 

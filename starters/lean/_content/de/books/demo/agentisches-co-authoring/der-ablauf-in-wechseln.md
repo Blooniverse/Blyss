@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-agentic-workflow
+tags: [co-authoring, ki, vorschau]
 ---
 
 Die Arbeit mit einem KI-Agenten bleibt entspannt, wenn jeder Schritt seinen Platz hat: Sie geben die Richtung vor, und der Agent macht seinen Vorschlag in einem eigenen Branch. Nichts erreicht Ihre Website, bevor Sie es gesehen haben.

@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-widgets-packing-list
+tags: [widgets, interactive, javascript, react]
 ---
 
 Thousands of ready-made packages of Javascript are free to use, and a widget can build on them. This one uses [Preact](https://preactjs.com/), a small relative of React. Preact redraws a list whenever something on it changes. The package is already in the file of the widget: you install nothing.

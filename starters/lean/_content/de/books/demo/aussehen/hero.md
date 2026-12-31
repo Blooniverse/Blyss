@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: demo-look-hero
+tags: [design, komponenten, karten]
 ---
 
 Der *Hero* ist das Schaufenster Ihrer Startseite. Er steht unter ihrem Text und zeigt, was alle Besuchenden sehen sollen: eine Galerie, ein Diagramm oder ein paar Karten, die für Ihr Anliegen werben. Auf großen Bildschirmen gleitet der Hero beim Scrollen über die Seite.

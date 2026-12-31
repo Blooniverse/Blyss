@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 7
 translationKey: demo-writing-drafts
+tags: [schreiben, vorschau, front matter, cli, entwürfe]
 ---
 
 Gute Texte brauchen Zeit. Markieren Sie einen als *Entwurf*, und Sie können tagelang daran arbeiten und ihn in Ihrer Vorschau ansehen. Die veröffentlichte Website läuft währenddessen weiter, als gäbe es ihn nicht.

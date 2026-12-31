@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-widgets-solar-system
+tags: [widgets, wissenschaft, interaktiv, astronomie]
 ---
 
 Wie viel passt in ein einziges [Widget](/de/books/demo/widgets/)? Ein ganzes Sonnensystem: Die Planeten umkreisen die Sonne in drei Dimensionen, jeder dort, wo er am angezeigten Datum wirklich steht.

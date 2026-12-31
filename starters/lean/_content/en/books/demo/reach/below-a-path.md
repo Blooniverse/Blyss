@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: demo-reach-below-a-path
+tags: [publishing, configuration, hosting]
 ---
 
 Not every website gets a domain of its own. Your documentation may live at `https://example.com/docs/`, or a Github Pages project site at `https://user.github.io/repository/`. Blyss handles that with one setting: your texts, templates and components stay exactly as they are.

@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 8
 translationKey: demo-reach
+tags: [publishing, seo, security, privacy, rss]
 ---
 
 A good text deserves readers. Each build writes what search engines, feed readers and web hosts need. They can then find your website, follow it and serve it. Your visitors keep their privacy, and the website itself stays lean.

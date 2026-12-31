@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 10
 translationKey: demo-components-flower
+tags: [components, interactive]
 ---
 
 Something to play with: the flower is an experimental component. Click or touch a petal, and it twirls to the ground and leaves a short text behind.

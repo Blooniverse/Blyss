@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: myst-roadmap
+tags: [myst, markdown]
 ---
 
 Dieser Fahrplan nennt eine Reihenfolge, keine Termine. Die Einzelheiten stehen in den Issues auf Github: [Issue 145](https://github.com/Blooniverse/Blyss/issues/145) plant die Bausteine und Rollen, [Issue 161](https://github.com/Blooniverse/Blyss/issues/161) das Front Matter, die Komponenten und die Widgets. [Issue 209](https://github.com/Blooniverse/Blyss/issues/209) plant mehr strukturierte Daten, mit weiteren Feldern im Front Matter.

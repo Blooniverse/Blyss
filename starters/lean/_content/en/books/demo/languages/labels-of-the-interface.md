@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: demo-languages-labels
+tags: [languages, configuration]
 ---
 
 A page is more than its text: there are also buttons, the headings of lists and the links to the next doc. Blyss writes them in the language of each page, from texts that you can change in one place.

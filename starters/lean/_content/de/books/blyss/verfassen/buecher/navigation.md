@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: blyss-navigation
+tags: [navigation, bücher, vorlagen]
 ---
 
 ## Navigation

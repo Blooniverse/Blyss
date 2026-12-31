@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-look-layout
+tags: [design, configuration]
 ---
 
 Centred like a magazine cover or left-aligned like a report? Seven settings decide how much room your content gets and where it stands. The home page, the other pages, the hero and the overlay each have their own alignment. That way, every part can find its tone.

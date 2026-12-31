@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: demo-components-gallery
+tags: [components, media, figures]
 ---
 
 Tell a story in pictures: the gallery lines up your images and brings one at a time to the centre. There the image shows its caption, and a click or a touch enlarges it. You write a plain list of images, and Blyss does the rest.

@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: demo-widgets
+tags: [widgets, myst, interaktiv, javascript]
 ---
 
 Manchmal soll eine Seite selbst etwas tun: ein Rezept umrechnen, einen Preis umwandeln, würfeln. Ein *Widget* ist ein solches kleines Programm, eine Datei mit Javascript, die Sie oder andere geschrieben haben. Ihr Text nennt die Datei und gibt ihr die Daten, und die Seite erweckt sie zum Leben.

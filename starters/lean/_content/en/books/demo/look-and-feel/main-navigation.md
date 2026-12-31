@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: demo-look-navigation
+tags: [navigation, configuration, languages, books]
 ---
 
 The top bar takes your readers everywhere that matters, in their own language. You list the links once, and Blyss finds the right page in every language. It marks the page that the reader is on and leaves out a link that a language lacks.

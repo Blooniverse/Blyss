@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: demo-languages-more
+tags: [languages, configuration]
 ---
 
 English and German are only where the starter begins. Perhaps your readers also speak French, Portuguese or Japanese. Blyss gives each language the same standing, without a plugin and without a change to the templates.

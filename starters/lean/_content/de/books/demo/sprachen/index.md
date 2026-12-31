@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 7
 translationKey: demo-languages
+tags: [sprachen]
 ---
 
 Bei Blyss ist keine Sprache nur ein Anhängsel. Englisch und Deutsch bringt der Starter mit; ergänzen Sie so viele weitere, wie Ihre Leserinnen und Leser sprechen: Jede Sprache bekommt eigene Texte und eigene Adressen, und Blyss verknüpft die Fassungen einer Seite miteinander.

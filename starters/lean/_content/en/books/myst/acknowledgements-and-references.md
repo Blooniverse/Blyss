@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 8
 translationKey: myst-acknowledgements
+tags: [myst, science, citations, jupyter]
 ---
 
 Blyss invents little syntax of its own because others have done that work, and done it well. This chapter thanks them. It also shows how to cite them.

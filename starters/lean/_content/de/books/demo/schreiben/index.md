@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-writing
+tags: [schreiben, vorschau, bücher]
 ---
 
 Mit Blyss schreiben Sie einfache Textdateien und erhalten eine ganze Website: bleibende Seiten, Beiträge mit Datum und Schlagwörtern sowie Bücher wie dieses. Jede Änderung sehen Sie im Browser, sobald Sie speichern. Ein einziger Befehl prüft alles, bevor es online geht.

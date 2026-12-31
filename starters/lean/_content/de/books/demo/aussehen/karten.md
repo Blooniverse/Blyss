@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 6
 translationKey: demo-look-cards
+tags: [design, markdown, karten]
 ---
 
 *Karten* zeigen ein paar Kernpunkte auf einen Blick: kurze Texte nebeneinander unter einer gemeinsamen Überschrift. Die Texte stehen in so vielen Spalten, wie der Bildschirm Platz bietet. Sie schreiben die Karten als `{grid}` aus `{card}`-Blöcken in beliebigem Markdown, und Blyss ordnet sie an.

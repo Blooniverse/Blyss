@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 6
 translationKey: demo-reach-private-by-design
+tags: [security, privacy]
 ---
 
 Your visitors come to read, not to be watched. Blyss adds no tracking, no analytics and no cookies to your website: nothing that would call for a cookie banner. You decide whether anything at all leaves your server.

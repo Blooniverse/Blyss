@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: myst-roadmap
+tags: [myst, markdown]
 ---
 
 This roadmap gives an order, not dates. The issues on Github hold the details: [issue 145](https://github.com/Blooniverse/Blyss/issues/145) plans the building blocks and roles, [issue 161](https://github.com/Blooniverse/Blyss/issues/161) the front matter, the components and the widgets. [Issue 209](https://github.com/Blooniverse/Blyss/issues/209) plans more structured data, with further fields of the front matter.

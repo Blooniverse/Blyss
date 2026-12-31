@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 7
 translationKey: demo-writing-drafts
+tags: [authoring, preview, front matter, cli, drafts]
 ---
 
 Good texts take time. Mark one as a *draft*, and you can work on it for days and look at it in your preview. Meanwhile, the published website carries on as if the draft did not exist.

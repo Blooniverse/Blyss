@@ -8,6 +8,7 @@ authors:
     github: Blooniverse
 date: 2027-01-01
 translationKey: blyss
+tags: [blyss, schreiben]
 ---
 
 Blyss ist ein schlanker Static-Site-Generator: Er macht aus Markdown eine mehrsprachige Website mit Seiten, Beiträgen und einem Buch wie diesem. Diese Dokumentation ist sein Nachschlagewerk und beschreibt jede Datei, jede Einstellung und jeden Befehl. Sie ist für alle, die eine Website schreiben, gestalten, installieren und veröffentlichen, und für alle, die Blyss entwickeln. Für einen geführten Rundgang beginnen Autorinnen und Autoren besser mit dem [Demo-Buch](/de/books/demo/). Es zeigt jede Funktion live und mit kurzer Anleitung.

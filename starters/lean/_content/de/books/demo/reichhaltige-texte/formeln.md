@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: demo-rich-texts-formulae
+tags: [markdown, wissenschaft, formeln, latex]
 ---
 
 Schreiben Sie Mathematik wie auf Papier: Ihre Leserinnen und Leser sehen sie gesetzt, scharf in jeder Größe. Blyss wandelt LaTeX beim Erstellen der Website in MathML um. Die Seite braucht daher kein Skript, um eine Formel zu zeigen.

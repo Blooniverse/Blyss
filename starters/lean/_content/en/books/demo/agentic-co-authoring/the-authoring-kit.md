@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: demo-agentic-kit
+tags: [co-authoring, ai]
 ---
 
 An AI agent writes better when it knows your rules. Every new Blyss website comes with a small kit of plain files. They tell the agent how to work, which voice to use and what each piece of content needs – and Blyss never publishes them.

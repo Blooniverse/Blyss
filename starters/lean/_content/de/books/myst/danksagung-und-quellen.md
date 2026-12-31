@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 8
 translationKey: myst-acknowledgements
+tags: [myst, wissenschaft, quellenangaben, jupyter]
 ---
 
 Blyss erfindet wenig eigene Syntax, denn andere haben diese Arbeit schon getan – und zwar gut. Dieses Kapitel dankt ihnen und zeigt, wie Sie sie zitieren.

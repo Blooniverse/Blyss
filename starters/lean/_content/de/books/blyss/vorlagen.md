@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: blyss-templates
+tags: [design, vorlagen, navigation]
 ---
 
 ## Vorlagen

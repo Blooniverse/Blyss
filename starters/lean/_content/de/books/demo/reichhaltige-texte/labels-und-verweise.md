@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 7
 translationKey: demo-rich-texts-references
+tags: [markdown, wissenschaft, abbildungen, formeln]
 ---
 
 Sie verschieben eine Abbildung nach oben oder fügen eine Formel vor einer anderen ein? Die Nummern ändern sich, und Ihre Verweise ziehen mit. Ein *Label* benennt ein Element einer Seite; ein *Verweis* darauf zeigt seine Nummer oder seinen Titel. Die richtige Angabe setzt Blyss bei jedem Erstellen der Website ein.

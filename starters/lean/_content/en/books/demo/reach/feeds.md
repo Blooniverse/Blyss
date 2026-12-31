@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: demo-reach-feeds
+tags: [publishing, rss, books]
 ---
 
 Readers who like your website want to know when you publish something new, without checking it every day. Blyss writes Really Simple Syndication (RSS) feeds for them: their feed reader shows them each new post or doc.

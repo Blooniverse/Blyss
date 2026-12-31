@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: demo-agentic
+tags: [co-authoring, ki]
 ---
 
 Schreiben Sie einen Text gemeinsam mit einem KI-Agenten, und jede Stimme bleibt erkennbar: Jeder *Wechsel* nennt, wer ihn verfasst hat (Mensch oder Agent), und trägt sein Datum. So ist ein Beitrag über ein Repair-Café entstanden, Wechsel für Wechsel.

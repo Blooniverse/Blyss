@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: blyss-docs
+tags: [schreiben, navigation, bücher, front matter, sprachen]
 ---
 
 ## Ein Dokument hinzufügen

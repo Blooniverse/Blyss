@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: blyss-labels-nbrs-refs
+tags: [markdown, wissenschaft, abbildungen, formeln]
 ---
 
 Ein *Label* benennt ein Element einer Seite, eines Beitrags oder eines Dokuments. Blyss nummeriert die Abbildungen und die Formeln, die ein Label haben, sowie die Fußnoten: Jede Art zählt für sich und beginnt auf jeder Seite bei 1. Die Nummern folgen der Reihenfolge, in der die Seite die Elemente zeigt. Ein Verweis auf ein Label zeigt dann die Nummer oder den Namen seines Elements.

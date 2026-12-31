@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 8
 translationKey: blyss-deployment
+tags: [publishing, seo, hosting, github, json-ld, rss, sitemap]
 ---
 
 ## Before production

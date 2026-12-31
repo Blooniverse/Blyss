@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: demo-rich-texts-alerts
+tags: [markdown, callouts, github]
 ---
 
 Already write notes for Github? A Github *alert* is a quotation that starts with its kind in brackets. Blyss shows it as a callout, so a README and your website can share the same text.

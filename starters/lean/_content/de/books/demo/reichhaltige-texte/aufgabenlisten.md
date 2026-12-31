@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-rich-texts-task-lists
+tags: [markdown]
 ---
 
 Zeigen Sie, was erledigt ist und was noch kommt. Eine *Aufgabenliste* ist eine Liste, deren Punkte mit einem Kontrollkästchen beginnen (angekreuzt oder nicht). Vielleicht kennen Sie sie von Github und aus vielen Markdown-Editoren.

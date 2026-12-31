@@ -9,6 +9,7 @@ authors:
 date: 2027-01-01
 order: 6
 translationKey: myst-to-and-back
+tags: [myst, markdown, jupyter, front matter]
 ---
 
 The routes below were tried with `mystmd` 1.15.0 and Jupyter Book 2.2.0 on the starter, whose Demo Book both tools build.
