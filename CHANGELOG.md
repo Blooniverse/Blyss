@@ -116,7 +116,11 @@
   language, with each node once. `/llms.txt` lists it, and
   `{{exportLinks}}` links each page to it. `exports: { graph: false }` in
   `blyss.config.js` turns it off. `blyss serve`, Azure Static Web Apps and
-  Apache send it as `application/ld+json`.
+  Apache send it as `application/ld+json`. Its `@context` means the same as
+  that of the pages but needs no download, so RDF programs read it offline
+  too. The build now stops at a `type`, in a front matter or of the
+  publisher, with a prefix that `site.vocabularies` does not declare, such
+  as `foaf:Document`.
 - **Translations in the JSON-LD**: each page names its translations in
   `workTranslation`, by their `@id`, which connects the graphs of the
   languages. They come from `translationKey`, so websites have nothing to

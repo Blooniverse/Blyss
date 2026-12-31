@@ -169,11 +169,16 @@ export function locateGraphs(config, records, locate) {
 // Unites the graphs of the pages of a language (see json-ld.js) in one, with a node on each line. Several graphs describe
 // the same node, such as the website or a page above others: they tell the same of it, but only the graph of a page
 // itself tells all of it, so the fields of all are united.
+// The context of the pages, https://schema.org, is a file that a program has to download. That of a graph means the same
+// without a download, as RDF programs often run offline: Schema.org's file puts this URL, with http, before its terms. It
+// also declares prefixes, but the build accepts only those that the website declares (see statements.js).
 export function renderGraph(graphs) {
+  const [, vocabularies] = [graphs[0]["@context"]].flat();
+  const context = { "@vocab": "http://schema.org/", ...vocabularies };
   const nodes = new Map();
   for (const node of graphs.flatMap(graph => graph["@graph"])) nodes.set(node["@id"], uniteNodes(nodes.get(node["@id"]), node));
   const lines = [...nodes.values()].map(node => `    ${JSON.stringify(node)}`);
-  return `{\n  "@context": ${JSON.stringify(graphs[0]["@context"])},\n  "@graph": [\n${lines.join(",\n")}\n  ]\n}\n`;
+  return `{\n  "@context": ${JSON.stringify(context)},\n  "@graph": [\n${lines.join(",\n")}\n  ]\n}\n`;
 }
 
 // The <link rel="alternate"> of a page to its Markdown and to the graph of its language, which also describes the lists.
