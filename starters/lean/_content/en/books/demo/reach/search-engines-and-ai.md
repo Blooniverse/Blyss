@@ -103,4 +103,5 @@ site: {
 ## Learn more
 
 - [Deployment and SEO: before production](/en/books/blyss/deployment/#before-production)
+- [Statements of your own](/en/books/blyss/authoring/pages-and-posts/#statements-of-your-own), for facts that Blyss does not know (also with other vocabularies)
 - [Deployment and SEO: for AI agents and other programs](/en/books/blyss/deployment/#for-ai-agents-and-other-programs), on the Markdown of each page, `/llms.txt` and `graph.jsonld`

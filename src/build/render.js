@@ -279,7 +279,8 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   const takenIds = new Set(idsOf(templates.document + innerTemplate + regionTemplates));
   const show = withRecentPosts(placeholders, record, records);
   const body = await renderBody(record, file, components, show, takenIds, isBook);
-  const jsonLd = createJsonLd({ site, record, contributions: body.contributions, sources: body.sources, trail, translations: translationsOf(record, translationIndex) });
+  const jsonLd = createJsonLd({ site, record, file, contributions: body.contributions, sources: body.sources, trail,
+    translations: translationsOf(record, translationIndex), statements: home ? site.statements : [] });
   onJsonLd(jsonLd);
   const content = applyTemplate(innerTemplate, {
     ...placeholders,

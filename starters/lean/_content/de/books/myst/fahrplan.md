@@ -7,7 +7,7 @@ translationKey: myst-roadmap
 
 Dieser Fahrplan nennt eine Reihenfolge, keine Termine. Die Einzelheiten stehen in den Issues auf Github: [Issue 145](https://github.com/Blooniverse/Blyss/issues/145) plant die Bausteine und Rollen, [Issue 161](https://github.com/Blooniverse/Blyss/issues/161) das Front Matter, die Komponenten und die Widgets. [Issue 209](https://github.com/Blooniverse/Blyss/issues/209) plant mehr strukturierte Daten, mit weiteren Feldern im Front Matter.
 
-Stand: 30. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/de/books/myst/fahrplan.md) steht auf Github.
+Stand: 31. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/de/books/myst/fahrplan.md) steht auf Github.
 
 ## Was getan ist
 
@@ -39,6 +39,7 @@ Stand: 30. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 - [Quellenangaben](/de/books/blyss/verfassen/markdown-wuerze/#quellenangaben) mit `{cite}`, `{cite:p}` und `{cite:t}`, aus `.bib`-Dateien ([#186](https://github.com/Blooniverse/Blyss/pull/186))
 - [Mehr über Verfassende und Texte](/de/books/blyss/verfassen/seiten-und-beitraege/#verfassende-lizenz-und-bild) im Front Matter: Verfassende mit Feldern wie `orcid` und `affiliations`; dazu eine Lizenz und ein Bild für die strukturierten Daten ([#215](https://github.com/Blooniverse/Blyss/pull/215))
 - [Ein Front Matter](/de/books/blyss/verfassen/seiten-und-beitraege/#front-matter-und-urls) für Seiten, Beiträge und Dokumente: Untertitel, Daten, Verfassende und Schlagwörter wirken bei allen gleich ([#218](https://github.com/Blooniverse/Blyss/pull/218))
+- [Eigene Aussagen](/de/books/blyss/verfassen/seiten-und-beitraege/#eigene-aussagen) in den strukturierten Daten, mit dem Feld `statements`, einem Zusatz von Blyss ([#223](https://github.com/Blooniverse/Blyss/pull/223))
 
 </div>
 

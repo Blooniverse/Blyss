@@ -103,4 +103,5 @@ site: {
 ## Mehr erfahren
 
 - [Veröffentlichung: Vor der Veröffentlichung](/de/books/blyss/bereitstellung/#vor-der-veröffentlichung)
+- [Eigene Aussagen](/de/books/blyss/verfassen/seiten-und-beitraege/#eigene-aussagen): Fakten, die Blyss nicht kennt (auch mit anderen Vokabularen)
 - [Veröffentlichung: Für KI-Agenten und andere Programme](/de/books/blyss/bereitstellung/#für-ki-agenten-und-andere-programme), über das Markdown jeder Seite, `/llms.txt` und `graph.jsonld`

@@ -139,6 +139,14 @@
   tag in `keywords` is now a `DefinedTerm` with the URL of its page, no
   longer a text. Websites have nothing to do; a program that reads
   `keywords` finds the `name` of a tag in the node that its `@id` names.
+- **Own statements and vocabularies in the JSON-LD**: the field
+  `statements` in the front matter adds facts to a text, and
+  `site.statements` in `blyss.config.js` to the website, with terms of
+  Schema.org or of the vocabularies whose prefixes `site.vocabularies`
+  declares. Without these settings, the JSON-LD stays as it is. In a front
+  matter, the name of a field can now have a prefix, as in
+  `skos:note: A text`. A line such as `title:Foo: bar`, without a space
+  after its first colon, is thus the field `title:Foo`, as in YAML.
 - **Dates of pages in the JSON-LD**: the `date` and `dateModified` of a page
   are now in its JSON-LD, as those of posts and docs were already.
 - **Copy Markdown on pages and posts**: the button now stands at the top

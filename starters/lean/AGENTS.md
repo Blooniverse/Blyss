@@ -49,6 +49,7 @@ Each file starts with a front matter between two lines of `---`. Blyss reads a s
 | `affiliations` | all | The institutions that the authors name by their `id`: groups with `id`, `name` and `url`. |
 | `license` | all | The URL of a licence or an identifier such as `CC-BY-4.0`. Without it, `site.license` applies. Only a human decides on it. |
 | `thumbnail` | all | The image for search engines, such as `/assets/img/engine.jpg`. |
+| `statements` | all | A group of facts for the JSON-LD, one per line, such as `about: https://example.com/topic`. A prefix, as in `dcterms:subject`, must stand in `site.vocabularies` of `blyss.config.js`. Never invent such facts, and add them only if asked. |
 | `order` | docs | A number that places the doc in the navigation. |
 | `slug` | all but `index.md` and `404.md` | Only for a URL other than the file name: lower-case letters, digits, hyphens. |
 | `draft` | all | `true` keeps the page out of the build. Only `true` or `false`. |
