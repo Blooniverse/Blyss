@@ -1,6 +1,11 @@
 ---
 title: Von Suchmaschinen und KI gefunden
 description: Jede Seite trägt strukturierte Daten nach Schema.org in einem Graphen, den Suchmaschinen und KI-Assistenten ohne Plugin lesen.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: demo-reach-search-engines
 ---
@@ -37,7 +42,13 @@ Dieses Dokument selbst trägt Schema.org-JSON-LD, einen kleinen Graphen von Anga
       "mainEntityOfPage": { "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#webpage" },
       "workTranslation": [{ "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#article" }],
       "headline": "Von Suchmaschinen und KI gefunden",
-      "author": { "@id": "https://example.com/#publisher" }
+      "author": {
+        "@type": "Person",
+        "name": "Blyss SSG",
+        "url": "https://blyss-ssg.dev",
+        "sameAs": "https://github.com/Blooniverse"
+      },
+      "datePublished": "2027-01-01"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,6 +84,11 @@ Der Graph entsteht aus dem Front Matter und aus `blyss.config.js`, die Sie ohneh
 ---
 title: Von Suchmaschinen und KI gefunden
 description: Jede Seite trägt strukturierte Daten nach Schema.org in einem Graphen, den Suchmaschinen und KI-Assistenten ohne Plugin lesen.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: demo-reach-search-engines
 ---
@@ -103,4 +119,5 @@ site: {
 ## Mehr erfahren
 
 - [Veröffentlichung: Vor der Veröffentlichung](/de/books/blyss/bereitstellung/#vor-der-veröffentlichung)
+- [Eigene Aussagen](/de/books/blyss/verfassen/seiten-und-beitraege/#eigene-aussagen): Fakten, die Blyss nicht kennt (auch mit anderen Vokabularen)
 - [Veröffentlichung: Für KI-Agenten und andere Programme](/de/books/blyss/bereitstellung/#für-ki-agenten-und-andere-programme), über das Markdown jeder Seite, `/llms.txt` und `graph.jsonld`

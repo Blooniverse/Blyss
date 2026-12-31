@@ -1,6 +1,11 @@
 ---
 title: Leicht geschrieben
 description: Seiten, Beiträge, Bücher, Entwürfe und eine Live-Vorschau – alles vom ersten Wort bis zum fertigen Text.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: demo-writing
 ---

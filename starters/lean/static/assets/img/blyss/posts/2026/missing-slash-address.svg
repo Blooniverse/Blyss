@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="232" viewBox="0 0 640 232" role="img" aria-labelledby="title desc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
+  <title id="title">With and without the slash</title>
+  <desc id="desc">Above, the tiles https://schema.org and Person stand side by side without a slash and lead to a dashed outline of a person with a cross. Below, a tile with a slash stands between them, and they lead to a person with a tick.</desc>
+  <rect x="1" y="1" width="638" height="230" rx="12" fill="#f8fafb" stroke="#c9d6de"/>
+  <rect x="30" y="34" width="252" height="60" rx="8" fill="#dcebf4" stroke="#005180" stroke-width="2"/>
+  <text x="156" y="71" font-size="20" fill="#1d2a33" text-anchor="middle" font-weight="400" textLength="216.7" lengthAdjust="spacingAndGlyphs">https://schema.org</text>
+  <rect x="282" y="34" width="104" height="60" rx="8" fill="#fff" stroke="#005180" stroke-width="2"/>
+  <text x="334" y="71" font-size="20" fill="#1d2a33" text-anchor="middle" font-weight="400" textLength="72.2" lengthAdjust="spacingAndGlyphs">Person</text>
+  <path d="M420 64H486" stroke="#5b6b75" stroke-width="3" fill="none"/><path d="M477 56l10 8-10 8" stroke="#5b6b75" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(540 66) scale(1.05)" fill="none" stroke="#5b6b75" stroke-width="2.5" stroke-dasharray="5 4"><circle cx="0" cy="-15" r="11"/><path d="M-21 21a21 20 0 0 1 42 0z"/></g>
+  <path transform="translate(594 64) scale(1.2)" d="M-7-7l14 14M7-7l-14 14" fill="none" stroke="#b3261e" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="30" y="138" width="252" height="60" rx="8" fill="#dcebf4" stroke="#005180" stroke-width="2"/>
+  <text x="156" y="175" font-size="20" fill="#1d2a33" text-anchor="middle" font-weight="400" textLength="216.7" lengthAdjust="spacingAndGlyphs">https://schema.org</text>
+  <rect x="282" y="138" width="36" height="60" rx="8" fill="#fff3d6" stroke="#9a6700" stroke-width="2"/>
+  <text x="300" y="176" font-size="26" fill="#9a6700" text-anchor="middle" font-weight="700" textLength="15.7" lengthAdjust="spacingAndGlyphs">/</text>
+  <rect x="318" y="138" width="104" height="60" rx="8" fill="#fff" stroke="#005180" stroke-width="2"/>
+  <text x="370" y="175" font-size="20" fill="#1d2a33" text-anchor="middle" font-weight="400" textLength="72.2" lengthAdjust="spacingAndGlyphs">Person</text>
+  <path d="M444 168H486" stroke="#5b6b75" stroke-width="3" fill="none"/><path d="M477 160l10 8-10 8" stroke="#5b6b75" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(540 170) scale(1.05)" fill="#005180"><circle cx="0" cy="-15" r="11"/><path d="M-21 21a21 20 0 0 1 42 0z"/></g>
+  <path transform="translate(594 168) scale(1.2)" d="M-8 0l6 7 11-14" fill="none" stroke="#1f7a4d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

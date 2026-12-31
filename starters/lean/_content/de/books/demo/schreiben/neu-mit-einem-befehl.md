@@ -1,6 +1,11 @@
 ---
 title: Ein neuer Text mit einem Befehl
 description: Ein Befehl legt eine Seite, einen Beitrag oder ein Dokument als Entwurf an – mit einem Front Matter, das bereit zum Ausfüllen ist.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 9
 translationKey: demo-writing-new
 ---

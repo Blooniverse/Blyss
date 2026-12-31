@@ -1,6 +1,11 @@
 ---
 title: Pages and posts
 description: Write pages and posts, with their front matter, their URLs, their tags and their lists.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: blyss-pages-and-posts
 ---
@@ -15,7 +20,7 @@ title: Hello World
 description: The first post of this website.
 date: 2026-11-10
 translationKey: 261110-init-hello-world
-tags: [Blyss, Markdown]
+tags: [blyss, markdown]
 ---
 ```
 
@@ -38,6 +43,7 @@ The fields have the names of [Myst](https://mystmd.org/guide/frontmatter): `titl
 - `translationKey`, `dateModified` and `draft` are Blyss's own: Myst links no translations, dates no changes and has no drafts.
 - `slug` and `order` belong to the page. Myst, by contrast, takes the URL from the name of the file and the order from the `toc` of its `myst.yml`.
 - `type` is Blyss's own too: it gives a page another type of Schema.org in its JSON-LD, as in `type: AboutPage`. If the type of a post or a doc ends in `Page`, it describes the page. Any other type describes the article, as in `type: NewsArticle`.
+- `statements` adds [facts of your own](#statements-of-your-own) to the JSON-LD, for which Myst has no field.
 - A `date` may have a time, which Myst drops.
 - The authors in `blyss.config.js` belong only to the texts that name them. In Myst, those of `myst.yml` are the authors of every page without its own.
 
@@ -134,6 +140,49 @@ The build stops at any other text: name such a licence by its URL. `site.license
 
 `thumbnail` is the image that stands for the text: a path or a URL that starts with `https://`. A path is relative to the Markdown file or starts with `/`, such as `/assets/img/engine.jpg`. It becomes the `image` of the JSON-LD, which search engines can show beside a result. The build stops if the file is missing.
 
+## Statements of your own
+
+The JSON-LD describes a website with the terms of [Schema.org](https://schema.org/). `statements` adds what Blyss does not know, such as the topic of a text:
+
+```markdown
+---
+title: The first program
+statements:
+  about: https://www.wikidata.org/wiki/Q7259
+  dcterms:subject: [https://example.com/topics/computing, History of computing]
+---
+```
+
+Each field is a term with its value:
+
+- A term without a prefix is one of Schema.org, such as `about`.
+- A term with a prefix is one of another vocabulary, such as `dcterms:subject`. `blyss.config.js` declares the prefix.
+- A web address names another thing (as `@id` in the JSON-LD). Anything else is a text. A list gives several values.
+
+In a post or a doc, the statements describe the article; on any other page, they describe the page.
+
+`site` of `blyss.config.js` declares the prefixes and can make statements about the website itself:
+
+```js
+vocabularies: {
+  dcterms: "http://purl.org/dc/terms/",
+  skos: "http://www.w3.org/2004/02/skos/core#"
+},
+statements: [
+  { "@id": "#publisher", sameAs: ["https://www.linkedin.com/company/example"] },
+  { "@id": "#topics", "@type": "skos:ConceptScheme", "skos:prefLabel": "Our topics" }
+],
+```
+
+- `vocabularies` gives each prefix the URL that its terms start with. That URL ends in `/` or `#`: otherwise the URL and the term would run into one word. The `@context` of every page then lists the prefixes after Schema.org.
+- `statements` is a list of nodes in JSON-LD. The `@id` tells what a node describes: a URL or (with `#` at its start) a part of the website. Blyss itself writes `#publisher` and `#website`.
+- A node can hold others, as `about: { "@id": "#topics" }` does. The same rules apply to them.
+- These nodes stand on the home pages and in the [graph of each language](/en/books/blyss/deployment/#for-ai-agents-and-other-programs), not on every page.
+
+Statements only add. The build stops if one sets a field that Blyss already writes, such as `headline`. It also stops at a prefix without a declaration. Blyss does not check whether a vocabulary has a term. The [validator of Schema.org](https://validator.schema.org/) finds misspelt terms of Schema.org.
+
+Without these settings and [`site.provenance`](/en/books/blyss/agentic-co-authoring/#provenance-for-programs), the JSON-LD uses Schema.org alone.
+
 ## Drafts
 
 `draft: true` in its front matter makes a page, a post or a doc a *draft*:
@@ -160,7 +209,7 @@ To publish a draft, remove the field or set it to `false`. Any other value stops
 
 ## Posts and lists
 
-Pages, posts and docs may have tags as `tags: [Blyss, Markdown]` or as a YAML block list. As in Myst, a text such as `tags: Blyss, Markdown` is no list and stops the build.
+Pages, posts and docs may have tags as `tags: [blyss, markdown]` or as a YAML block list. As in Myst, a text such as `tags: blyss, markdown` is no list and stops the build.
 
 A text may name its [authors](#authors) in `authors`: one name (as in `authors: Ada Lovelace`) or several (as in `authors: [Ada Lovelace, Grace Hopper]` or a YAML block list). A name may contain a comma, as in `authors: "Doe, Jane"`, since only a list names several. Its page shows them below its dates. Its JSON-LD names each as a `Person`, and the RSS feeds of posts and docs as `dc:creator`. Without `authors`, the publisher of the website is the author of a post or a doc; a name that equals `site.publisher.name` is the publisher too.
 

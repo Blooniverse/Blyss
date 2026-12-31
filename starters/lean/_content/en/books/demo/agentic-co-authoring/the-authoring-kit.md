@@ -1,6 +1,11 @@
 ---
 title: The authoring kit
 description: "AGENTS.md, a style guide, a glossary and briefs: the files that tell an AI agent how to write for your website."
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 3
 translationKey: demo-agentic-kit
 ---

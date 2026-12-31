@@ -1,6 +1,11 @@
 ---
 title: The hero
 description: A showcase below the content of the home page, with text, cards and components of your choice.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 4
 translationKey: demo-look-hero
 ---

@@ -1,6 +1,11 @@
 ---
 title: Mermaid diagrams
 description: Draw flowcharts, pie charts and timelines from a few lines of text with Mermaid, and give each diagram a title.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 6
 translationKey: demo-components-mermaid
 ---

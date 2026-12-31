@@ -1,6 +1,11 @@
 ---
 title: Gute Gründe
 description: Sechs Gründe, warum Blyss Myst folgt, von Texten, die ihr Werkzeug überdauern, bis zu den Ansprüchen der Wissenschaft.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 2
 translationKey: myst-reasons
 ---

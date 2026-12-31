@@ -1,6 +1,11 @@
 ---
 title: Der Hero
 description: Ein Schaufenster unter dem Inhalt der Startseite, mit Text, Karten und Komponenten Ihrer Wahl.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 4
 translationKey: demo-look-hero
 ---

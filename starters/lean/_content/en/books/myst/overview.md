@@ -1,6 +1,11 @@
 ---
 title: Myst at a glance
 description: What Myst and Jupyter Book 2 are, where they come from, which tools read Myst, and how they compare with Blyss.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 4
 translationKey: myst-overview
 ---

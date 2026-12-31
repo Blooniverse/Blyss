@@ -1,6 +1,11 @@
 ---
 title: Medienplayer
 description: Mischen Sie Videos, Klänge, Bilder und Texte in einer Wiedergabeliste, mit Zufallswiedergabe, Wiederholung, Tempo, Untertiteln und Vollbild.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: demo-components-media-player
 ---

@@ -1,6 +1,11 @@
 ---
 title: Installation und Einstieg
 description: Eine Website sicher anlegen, erstellen und lokal ansehen.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 7
 translationKey: blyss-installation
 ---

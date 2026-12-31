@@ -23,6 +23,7 @@ import { assertSite, basePathOf, booksOf, isBookName, layoutOf, orderBooks, refu
 import { isEmpty, licenceRequirement, licenceUrl, peopleOf, readPeople } from "./people.js";
 import { arrangeRegions } from "./regions.js";
 import { renderSitemap } from "./sitemap.js";
+import { assertSiteAdds, assertType, siteStatementsOf, statementsOf, vocabulariesOf } from "./statements.js";
 import { arrangeBooks } from "./book.js";
 import { assertMainNavigation, mainNavigationOf } from "./navigation.js";
 import { indexTranslations } from "./translations.js";
@@ -62,9 +63,9 @@ function assertTexts(file, metadata, fields) {
 }
 
 // The fields of the front matter of a page, a post or a doc, as MyST names them where it has them. author is MyST's
-// other name of authors; dateModified, translationKey, draft, order, slug and type are Blyss's own.
+// other name of authors; dateModified, translationKey, draft, order, slug, type and statements are Blyss's own.
 export const pageFields = ["title", "subtitle", "description", "date", "dateModified", "authors", "author", "tags", "translationKey", "draft",
-  "order", "slug", "type", "affiliations", "license", "thumbnail"];
+  "order", "slug", "type", "affiliations", "license", "thumbnail", "statements"];
 
 // A field that Blyss does not know changes nothing, such as a misspelt one or one that only MyST uses. As in MyST, the
 // build goes on and warns of it.
@@ -110,12 +111,14 @@ function parseLicence(file, { license }, site) {
 }
 
 // The settings of site that the texts share: the authors and affiliations that they name by an id, and the licence of
-// those without one of their own.
+// those without one of their own, and what they add to the JSON-LD (see statements.js).
 function sharedOf({ site }, warn) {
   const fail = problem => new BlyssError(`Cannot use site.authors and site.affiliations: ${problem}`);
   const { license } = site;
   if (!isEmpty(license) && !licenceUrl(license)) throw refuse("site.license", license, licenceRequirement);
-  return { people: peopleOf(site, { fail, warn }), license: licenceUrl(license) };
+  const vocabularies = vocabulariesOf(site);
+  assertType(site.publisher.type, vocabularies, "Cannot use site.publisher");
+  return { people: peopleOf(site, { fail, warn }), license: licenceUrl(license), vocabularies, statements: siteStatementsOf(site, vocabularies) };
 }
 
 function assertDates(file, metadata) {
@@ -259,13 +262,17 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
     const notices = new Set();
     const authors = parseAuthors(file, frontMatter, config.site.people, message => notices.add(message));
     const license = parseLicence(file, metadata, config.site);
+    const types = [listOrValue(frontMatter, "type")].flat().filter(type => !isEmpty(type));
+    metadata.type = types.length > 1 ? types : types[0];
+    assertType(metadata.type, config.site.vocabularies, `Cannot build ${file}`);
+    const statements = statementsOf(file, frontMatter, config.site.vocabularies);
     // pages/404.md becomes /<language>/404.html, the file name static hosts expect for "not found" pages.
     const isPage404 = type === 'page' && !nested.length && filename === '404';
     const isIndex = type !== 'post' && filename === 'index';
     uselessFieldsOf({ ...metadata, slug: isIndex || isPage404 ? metadata.slug : undefined }, type, isPage404).forEach(message => notices.add(message));
     if (isPage404) {
       // No list leads to a missing page, so its tags are only checked.
-      return { sourceFile, languageKey, languageConfig, type, metadata, markdown, tags: [], notices: [...notices], draft, notFound: true, ...locate([languageKey], '404.html') };
+      return { sourceFile, languageKey, languageConfig, type, metadata, markdown, tags: [], statements, notices: [...notices], draft, notFound: true, ...locate([languageKey], '404.html') };
     }
     const slug = metadata.slug || filename;
     // Each of these names is one part of the URL and one directory of the output: with a "/" or as "..", it would
@@ -283,7 +290,7 @@ async function discoverContent(projectDir, config, contentDirectory, locate, dra
     if (isIndex) urlParts.pop();
     if (isIndex && type === 'page' && !nested.length) urlParts.pop();
     return { sourceFile, languageKey, languageConfig, type, ...(book ? { book } : {}),
-      metadata, markdown, tags, authors, license, notices: [...notices], draft, ...locate(urlParts) };
+      metadata, markdown, tags, authors, license, statements, notices: [...notices], draft, ...locate(urlParts) };
   });
 }
 
@@ -500,8 +507,12 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
     });
     return { record, html: withBasePath(withExternalLinks(html, config.site.baseUrl), basePath) };
   }, { sequential: true });
+  // The home pages have the statements of the website, so that they are also about nodes that only other pages describe.
+  const { statements } = config.site;
+  for (const record of records.filter(record => kindOf(record) !== "home")) assertSiteAdds(jsonLdOf.get(record)["@graph"], statements);
   for (const file of generated.filter(file => file.setting === "exports.graph")) {
-    file.text = renderGraph(records.filter(record => record.languageKey === file.languageKey && !record.notFound).map(record => jsonLdOf.get(record)));
+    const own = records.filter(record => record.languageKey === file.languageKey && !record.notFound).map(record => jsonLdOf.get(record));
+    file.text = renderGraph([...own, { "@graph": statements }]);
   }
   const configFile = relative(projectDir, resolve(projectDir, configPath));
   const ignored = [...[...configNotices].map(message => ({ file: configFile, message })),

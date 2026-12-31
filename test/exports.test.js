@@ -141,7 +141,8 @@ describe("the files for programs that read no HTML", () => {
     const files = (await readdir(join(site, "public"), { recursive: true })).map(file => file.replaceAll("\\", "/")).filter(file => file.endsWith(".html"));
     for (const language of ["en", "de"]) {
       const { "@context": context, "@graph": graph } = JSON.parse(await output(`${language}/graph.jsonld`));
-      assert.equal(context, "https://schema.org");
+      // Unlike the pages, a graph needs no file of Schema.org.
+      assert.deepEqual(context, { "@vocab": "http://schema.org/" });
       const byId = new Map(graph.map(node => [node["@id"], node]));
       assert.equal(byId.size, graph.length);
       const ids = new Set();

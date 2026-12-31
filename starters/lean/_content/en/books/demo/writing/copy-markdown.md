@@ -1,6 +1,11 @@
 ---
 title: Copy Markdown
 description: One button copies the Markdown of a doc, a page or a post, ready to paste into your notes, an email or an AI assistant.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 6
 translationKey: demo-writing-copy-markdown
 ---
@@ -26,17 +31,17 @@ The text comes from a file with a URL of its own, for AI agents and other progra
 
 ## The code
 
-There is nothing to write: the starter's templates have the button. What you paste looks like this, starting with the title and the URL of the doc:
+There is nothing to write: the starter's templates have the button. What you paste looks like this, starting with the title, the author, the date and the URL of the doc:
 
 ````markdown
 # Copy Markdown
 
-<https://example.com/en/books/demo/writing/copy-markdown/>
+Blyss SSG · 2027-01-01 · <https://example.com/en/books/demo/writing/copy-markdown/>
 
 Want to quote a doc in your notes, adapt it for your own website or ask an AI assistant about it?
 ````
 
-If a text names its authors and dates, the line below the title holds more:
+If a text has changed since its publication, the line below the title names both dates:
 
 ````markdown
 Ada Example · 2026-11-10 (updated 2026-11-12) · <https://example.com/en/posts/my-post/>

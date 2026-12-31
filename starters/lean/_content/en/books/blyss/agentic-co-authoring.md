@@ -1,6 +1,11 @@
 ---
 title: Agentic co-authoring
 description: How a human and an AI agent write a text together, in turns that the page attributes and dates.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 3
 translationKey: blyss-agentic-co-authoring
 ---
@@ -47,6 +52,16 @@ One that keeps each language in Markdown files of its own.
 - `:author:` names the author and `:date:` dates the turn, as in `2026-11-26`. The date may include the time and time zone, as in `2026-11-26T09:30:00+01:00` or `2026-11-26T08:30:00Z`.
 - A label on the line above, `(name)=`, lets another turn link to it; see [Labels and numbers](/en/books/blyss/authoring/labels-numbers-references/#labels).
 - The JSON-LD of the page names the authors as its `contributor`: a human as a `Person`, an agent as a `SoftwareApplication`. A human without a name is the publisher of the website.
+
+### Provenance for programs
+
+Schema.org expects a person or an organisation as a `contributor`, not an AI agent. The [Provenance Ontology (PROV-O)](https://www.w3.org/TR/prov-o/), a vocabulary of the World Wide Web Consortium (W3C), has a class for agents. `provenance: true` in `site` of `blyss.config.js` makes the JSON-LD use it:
+
+- **Agents** become a `prov:SoftwareAgent` as well as a `SoftwareApplication`. The text names them in `prov:wasAttributedTo`, no longer in `contributor`.
+- **Humans** stand in both.
+- **Each turn** becomes a part of the text (`hasPart`) with its author. Its date is `dateCreated`. A date with a time is also `prov:generatedAtTime`. The `url` of a turn with a label leads to that turn.
+
+The same name stands for the same author within a page, but not across pages. Without the setting, the JSON-LD describes the turns with Schema.org alone. The page itself looks the same either way.
 
 
 

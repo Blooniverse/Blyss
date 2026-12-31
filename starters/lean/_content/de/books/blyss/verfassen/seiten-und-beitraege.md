@@ -1,6 +1,11 @@
 ---
 title: Seiten und Beiträge
 description: Seiten und Beiträge schreiben, mit ihrem Front Matter, ihren URLs, ihren Schlagwörtern und ihren Listen.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: blyss-pages-and-posts
 ---
@@ -16,7 +21,7 @@ description: Der erste Beitrag dieser Website.
 date: 2026-11-10
 dateModified: 2026-11-12
 translationKey: 261110-init-hello-world
-tags: [Blyss, Markdown]
+tags: [blyss, markdown]
 ---
 
 Ein erster Absatz.
@@ -41,6 +46,7 @@ Die Felder heißen wie in [Myst](https://mystmd.org/guide/frontmatter): `title`,
 - `translationKey`, `dateModified` und `draft` sind eigene Felder von Blyss: Myst verknüpft keine Übersetzungen, datiert keine Änderungen und kennt keine Entwürfe.
 - `slug` und `order` stehen auf der Seite. Myst nimmt dagegen die URL aus dem Namen der Datei und die Reihenfolge aus dem `toc` seiner `myst.yml`.
 - `type` ist ebenfalls ein eigenes Feld: Es gibt einer Seite in ihrem JSON-LD einen anderen Typ von Schema.org, etwa `type: AboutPage`. Endet der Typ eines Beitrags oder Dokuments auf `Page`, beschreibt er die Seite. Jeder andere Typ beschreibt den Artikel, etwa `type: NewsArticle`.
+- `statements` ergänzt das JSON-LD um [eigene Aussagen](#eigene-aussagen), für die Myst kein Feld hat.
 - Ein `date` darf eine Uhrzeit haben, die Myst weglässt.
 - Die Verfassenden in `blyss.config.js` gehören nur zu den Texten, die sie nennen. In Myst haben die aus `myst.yml` jede Seite ohne eigene Angabe verfasst.
 
@@ -137,6 +143,49 @@ Bei jedem anderen Text stoppt der Build: Nennen Sie eine solche Lizenz mit ihrer
 
 `thumbnail` ist das Bild, das für den Text steht: ein Pfad oder eine URL mit `https://` am Anfang. Ein Pfad ist relativ zur Markdown-Datei oder beginnt mit `/`, etwa `/assets/img/engine.jpg`. Es wird zum `image` des JSON-LD, das Suchmaschinen neben einem Ergebnis zeigen können. Fehlt die Datei, stoppt der Build.
 
+## Eigene Aussagen
+
+Das JSON-LD beschreibt eine Website mit den Begriffen von [Schema.org](https://schema.org/). `statements` ergänzt, was Blyss nicht weiß, etwa das Thema eines Textes:
+
+```markdown
+---
+title: Das erste Programm
+statements:
+  about: https://www.wikidata.org/wiki/Q7259
+  dcterms:subject: [https://example.com/themen/informatik, Geschichte der Informatik]
+---
+```
+
+Jedes Feld ist ein Begriff mit seinem Wert:
+
+- Ein Begriff ohne Präfix stammt von Schema.org, etwa `about`.
+- Ein Begriff mit Präfix stammt aus einem anderen Vokabular, etwa `dcterms:subject`. Das Präfix legt `blyss.config.js` fest.
+- Eine Webadresse benennt etwas anderes (als `@id` im JSON-LD). Alles andere ist ein Text. Eine Liste gibt mehrere Werte an.
+
+Bei einem Beitrag oder einem Dokument beschreiben die Aussagen den Artikel, bei jeder anderen Seite die Seite selbst.
+
+`site` in `blyss.config.js` legt die Präfixe fest und kann Aussagen über die Website selbst machen:
+
+```js
+vocabularies: {
+  dcterms: "http://purl.org/dc/terms/",
+  skos: "http://www.w3.org/2004/02/skos/core#"
+},
+statements: [
+  { "@id": "#publisher", sameAs: ["https://www.linkedin.com/company/example"] },
+  { "@id": "#topics", "@type": "skos:ConceptScheme", "skos:prefLabel": "Unsere Themen" }
+],
+```
+
+- `vocabularies` gibt jedem Präfix die URL, mit der seine Begriffe beginnen. Diese URL endet auf `/` oder `#`: Sonst verschmelzen die URL und der Begriff zu einem Wort. Der `@context` jeder Seite nennt die Präfixe dann nach Schema.org.
+- `statements` ist eine Liste von Knoten in JSON-LD. Die `@id` sagt, was ein Knoten beschreibt: eine URL oder, mit `#` am Anfang, einen Teil der Website. Blyss selbst schreibt `#publisher` und `#website`.
+- Ein Knoten kann andere enthalten, wie `about: { "@id": "#topics" }`. Für sie gelten dieselben Regeln.
+- Diese Knoten stehen auf den Startseiten und im [Graphen jeder Sprache](/de/books/blyss/bereitstellung/#für-ki-agenten-und-andere-programme), nicht auf jeder Seite.
+
+Aussagen ergänzen nur. Der Build stoppt, wenn eine von ihnen ein Feld setzt, das Blyss bereits schreibt, etwa `headline`. Er stoppt auch bei einem Präfix, das nicht festgelegt ist. Blyss prüft nicht, ob ein Vokabular einen Begriff kennt. Falsch geschriebene Begriffe von Schema.org findet der [Validator von Schema.org](https://validator.schema.org/).
+
+Ohne diese Einstellungen und [`site.provenance`](/de/books/blyss/agentisches-co-authoring/#herkunft-für-programme) nutzt das JSON-LD allein Schema.org.
+
 ## Entwürfe
 
 `draft: true` im Front Matter macht eine Seite, einen Beitrag oder ein Dokument zu einem *Entwurf*:
@@ -163,14 +212,14 @@ Um einen Entwurf zu veröffentlichen, entfernen Sie das Feld oder setzen es auf 
 
 ## Beiträge und Listen
 
-Seiten, Beiträge und Dokumente können Schlagwörter als `tags: [Blyss, Markdown]` oder als YAML-Liste erhalten. Wie in Myst ist ein Text wie `tags: Blyss, Markdown` keine Liste und stoppt den Build.
+Seiten, Beiträge und Dokumente können Schlagwörter als `tags: [blyss, markdown]` oder als YAML-Liste erhalten. Wie in Myst ist ein Text wie `tags: blyss, markdown` keine Liste und stoppt den Build.
 
 Ein Text kann in `authors` nennen, wer ihn [verfasst](#verfassende) hat: einen Namen (wie in `authors: Ada Lovelace`) oder mehrere (wie in `authors: [Ada Lovelace, Grace Hopper]` oder als YAML-Liste). Ein Name darf ein Komma enthalten, wie in `authors: "Doe, Jane"`, da nur eine Liste mehrere Namen nennt. Seine Seite zeigt sie unter seinen Daten. Sein JSON-LD nennt jeden als `Person`, und die RSS-Feeds der Beiträge und Dokumente nennen ihn als `dc:creator`. Ohne `authors` hat der Publisher der Website einen Beitrag oder ein Dokument verfasst; ein Name, der `site.publisher.name` entspricht, ist ebenfalls der Publisher.
 
 Blyss listet die Beiträge im Archiv auf und alle Texte mit Schlagwörtern auf deren Seiten:
 
 - Es erzeugt pro Sprache das Archiv `/de/posts/`, den Index `/de/tags/` und Seiten wie `/de/tags/markdown/`. Belegen Sie diese URLs nicht mit eigenen Inhalten: Kollisionen mit anderen Dateien oder generierten Seiten stoppen den Build.
-- Tags erhalten ASCII-Slugs: `Über Blyss` wird `/de/tags/uber-blyss/`.
+- Tags erhalten ASCII-Slugs: `über blyss` wird `/de/tags/uber-blyss/`.
 - Gleiche Slugs verbinden Tagseiten über Sprachen hinweg; angezeigt wird die Schreibweise des neuesten Textes.
 - Der Index der Schlagwörter ist eine *Schlagwortwolke* über die ganze Breite der Seite: Die Schlagwörter stehen alphabetisch, jedes mit der Zahl seiner Texte. Je mehr Texte ein Schlagwort hat, desto größer ist es. Sein `data-weight` reicht in logarithmischen Stufen von `1` für das seltenste bis `9` für das häufigste Schlagwort. So bleiben auch die Unterschiede zwischen den selteneren sichtbar. Haben alle gleich viele Texte, erhalten alle `1`. Das Stylesheet des Starters richtet die Schriftgröße nach diesem Gewicht, und ein eigenes Theme kann es ebenso tun. Dieses Stylesheet zeichnet die Wolke außerdem zerzaust, getönt von Gelb zu Blau wie der Rahmen der Seite.
 - Archiv und Tagseiten sind nach Datum absteigend sortiert und zeigen `pagination.pageSize` Texte pro Seite; weitere Seiten liegen etwa unter `/de/posts/page/2/` und `/de/tags/markdown/page/2/`. Links führen zu neueren und älteren Texten.

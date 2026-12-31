@@ -1,6 +1,11 @@
 ---
 title: Übersetzungen
 description: Wie Blyss die Fassungen einer Seite in mehreren Sprachen verknüpft.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 3
 translationKey: blyss-translations
 ---

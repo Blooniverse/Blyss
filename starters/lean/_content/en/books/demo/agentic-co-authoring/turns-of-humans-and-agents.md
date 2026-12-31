@@ -1,6 +1,11 @@
 ---
 title: Turns of humans and agents
 description: One block per turn shows who wrote it, human or AI agent, and when, and lets another turn answer it by a link.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: demo-agentic-turns
 ---
@@ -46,7 +51,7 @@ The page also tells search engines who contributed, in its structured data, JSON
 ]
 ```
 
-A human is a `Person`, an agent is a `SoftwareApplication`. A human turn without an author (such as the last one) belongs to the publisher of the website.
+A human is a `Person`, an agent is a `SoftwareApplication`. A human turn without an author (such as the last one) belongs to the publisher of the website. With `site.provenance`, Blyss also describes each turn with its date; see [Provenance for programs](/en/books/blyss/agentic-co-authoring/#provenance-for-programs).
 
 ## The code
 

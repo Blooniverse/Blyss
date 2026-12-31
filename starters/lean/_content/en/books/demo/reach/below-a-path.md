@@ -1,6 +1,11 @@
 ---
 title: Below a path
 description: A website can live below a path of its domain, such as https://example.com/docs/, without a change to its content.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 5
 translationKey: demo-reach-below-a-path
 ---

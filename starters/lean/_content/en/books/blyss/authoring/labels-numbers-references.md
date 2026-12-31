@@ -1,6 +1,11 @@
 ---
 title: Labels, numbers, references
 description: How to label the elements of a text, how Blyss numbers its figures, formulae and footnotes, and how to refer to them.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 5
 translationKey: blyss-labels-nbrs-refs
 ---

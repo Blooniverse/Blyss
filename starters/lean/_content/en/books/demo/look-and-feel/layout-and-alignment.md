@@ -1,6 +1,11 @@
 ---
 title: Layout and alignment
 description: Set the margins, the paddings and the alignment of the pages, the hero and the overlay with a few lines of configuration.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 2
 translationKey: demo-look-layout
 ---

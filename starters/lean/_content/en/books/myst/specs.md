@@ -1,6 +1,11 @@
 ---
 title: Myst specs
 description: The syntax, directives, roles and front matter of Myst in tables, each with its status in Blyss and a link to its description.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 5
 translationKey: myst-specs
 ---
@@ -151,3 +156,4 @@ Myst has no counterpart for these. It leaves such a field out with a warning, an
 | `{recentPosts}` | the newest posts |
 | `{componentSlider}` and the other components | see [Components](/en/books/blyss/components/) |
 | `dateModified`, `translationKey`, `draft`, `order`, `slug`, `type` | fields of the front matter |
+| `statements` | facts for the structured data, also with other vocabularies; see [Statements of your own](/en/books/blyss/authoring/pages-and-posts/#statements-of-your-own) |

@@ -1,6 +1,11 @@
 ---
 title: Bücher
 description: So viele Bücher, wie Sie möchten (etwa ein Handbuch oder ein Kurs), jedes mit eigener Navigation, Startseite und eigenem Feed.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 4
 translationKey: demo-writing-books
 ---

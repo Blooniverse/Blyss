@@ -1,6 +1,11 @@
 ---
 title: Code highlighting
 description: Code in colour, in almost any programming language, highlighted while the website is built.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 4
 translationKey: demo-rich-texts-code
 ---

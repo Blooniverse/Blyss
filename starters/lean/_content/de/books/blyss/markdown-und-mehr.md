@@ -1,6 +1,11 @@
 ---
 title: Markdown und mehr
 description: Die Grundlagen von Markdown, und was Blyss ihnen hinzufügt, und woher.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: blyss-markdown-and-more
 ---

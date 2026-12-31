@@ -1,6 +1,11 @@
 ---
 title: The overlay
 description: On the kinds of pages you choose, a bar at the bottom of the window opens a panel of components and cards.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 5
 translationKey: demo-look-overlay
 ---

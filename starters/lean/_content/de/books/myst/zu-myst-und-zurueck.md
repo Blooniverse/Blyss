@@ -1,6 +1,11 @@
 ---
 title: Zu Myst und zurück
 description: Ein Buch von Blyss in Myst oder Jupyter Book öffnen, Texte von Myst zu Blyss bringen und Markdown schreiben, das zu beiden passt.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 6
 translationKey: myst-to-and-back
 ---

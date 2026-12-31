@@ -1,6 +1,11 @@
 ---
 title: Markdown kopieren
 description: Ein Klick kopiert das Markdown eines Dokuments, einer Seite oder eines Beitrags, bereit für Ihre Notizen, eine E-Mail oder einen KI-Assistenten.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 6
 translationKey: demo-writing-copy-markdown
 ---
@@ -26,17 +31,17 @@ Der Text stammt aus einer Datei mit eigener URL, für KI-Agenten und andere Prog
 
 ## Der Code
 
-Hier gibt es nichts zu schreiben: Die Vorlagen des Starters enthalten den Button. Was Sie einfügen, sieht so aus und beginnt mit dem Titel und der URL des Dokuments:
+Hier gibt es nichts zu schreiben: Die Vorlagen des Starters enthalten den Button. Was Sie einfügen, sieht so aus und beginnt mit Titel, Verfasserangabe, Datum und URL des Dokuments:
 
 ````markdown
 # Markdown kopieren
 
-<https://example.com/de/books/demo/schreiben/markdown-kopieren/>
+Blyss SSG · 2027-01-01 · <https://example.com/de/books/demo/schreiben/markdown-kopieren/>
 
 Sie möchten ein Dokument in Ihren Notizen zitieren, es für Ihre eigene Website anpassen oder einem KI-Assistenten Fragen dazu stellen?
 ````
 
-Nennt ein Text Verfassende und Daten, enthält die Zeile unter dem Titel mehr:
+Wurde ein Text nach seiner Veröffentlichung geändert, nennt die Zeile unter dem Titel beide Daten:
 
 ````markdown
 Ada Example · 2026-11-10 (aktualisiert am 2026-11-12) · <https://example.com/de/posts/mein-beitrag/>

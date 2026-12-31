@@ -1,6 +1,11 @@
 ---
 title: Slider
 description: Let visitors slide through a range of values with steps that you name, such as the stages of a project.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 5
 translationKey: demo-components-slider
 ---

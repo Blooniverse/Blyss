@@ -1,6 +1,11 @@
 ---
 title: Found by search engines and AI
 description: Every page carries Schema.org structured data in one graph, which search engines and AI assistants read without a plugin.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: demo-reach-search-engines
 ---
@@ -37,7 +42,13 @@ This very doc carries Schema.org JSON-LD, a small graph of facts. It stands in a
       "mainEntityOfPage": { "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#webpage" },
       "workTranslation": [{ "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#article" }],
       "headline": "Found by search engines and AI",
-      "author": { "@id": "https://example.com/#publisher" }
+      "author": {
+        "@type": "Person",
+        "name": "Blyss SSG",
+        "url": "https://blyss-ssg.dev",
+        "sameAs": "https://github.com/Blooniverse"
+      },
+      "datePublished": "2027-01-01"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,6 +84,11 @@ The graph comes from the front matter and from `blyss.config.js`, which you writ
 ---
 title: Found by search engines and AI
 description: Every page carries Schema.org structured data in one graph, which search engines and AI assistants read without a plugin.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: demo-reach-search-engines
 ---
@@ -103,4 +119,5 @@ site: {
 ## Learn more
 
 - [Deployment and SEO: before production](/en/books/blyss/deployment/#before-production)
+- [Statements of your own](/en/books/blyss/authoring/pages-and-posts/#statements-of-your-own), for facts that Blyss does not know (also with other vocabularies)
 - [Deployment and SEO: for AI agents and other programs](/en/books/blyss/deployment/#for-ai-agents-and-other-programs), on the Markdown of each page, `/llms.txt` and `graph.jsonld`

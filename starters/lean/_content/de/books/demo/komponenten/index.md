@@ -1,6 +1,11 @@
 ---
 title: Komponenten
 description: Galerien, Schieberegler, Diagramme, Player und ein Markdown-Editor zum Ausprobieren, jeweils mit einem eigenen Block in die Seite gesetzt.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 4
 translationKey: demo-components
 ---

@@ -61,3 +61,28 @@ test("names the line of a front matter that it cannot read, and what to write in
     });
   }
 });
+
+test("reads the prefix of a field as a part of its name, and any other colon as before", () => {
+  const { metadata } = parseFrontMatter(`---
+title:No space
+time: 10:30: late
+link:https://example.com: a
+statements:
+  skos:broader: https://example.com/a
+  skos:note: A text: with a colon
+  dcterms:subject:
+    - One
+items:
+  - skos:note: First
+    about: Second
+  - text:with a colon
+---
+`);
+  assert.deepEqual(metadata, {
+    title: "No space",
+    time: "10:30: late",
+    link: "https://example.com: a",
+    statements: { "skos:broader": "https://example.com/a", "skos:note": "A text: with a colon", "dcterms:subject": ["One"] },
+    items: [{ "skos:note": "First", about: "Second" }, "text:with a colon"]
+  });
+});

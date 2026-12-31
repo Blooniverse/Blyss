@@ -5,7 +5,7 @@ date: 2026-12-23
 dateModified: 2026-12-27
 authors: Blyss SSG
 translationKey: 261223-intelligent-ui-building-blocks
-tags: [Blyss, KI, Markdown]
+tags: [blyss, ki, markdown]
 ---
 
 Was wäre, wenn eine Seite weniger wie ein Haus von Grund auf entstünde und mehr wie ein Modell aus Lego? Das ist die Idee hinter [Intelligent UI in Chatgpt](https://openai.com/index/how-we-built-intelligent-ui/): kleine Bausteine, die sich zu einer Antwort zusammensetzen lassen.

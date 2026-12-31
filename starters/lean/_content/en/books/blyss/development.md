@@ -1,6 +1,11 @@
 ---
 title: Developing Blyss
 description: Work on the engine and bundled starter.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 9
 translationKey: blyss-development
 ---

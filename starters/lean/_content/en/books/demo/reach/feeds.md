@@ -1,6 +1,11 @@
 ---
 title: Feeds for your followers
 description: Every language gets an RSS feed of its posts and every book a feed of its docs, so that readers follow your website in their feed reader.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 3
 translationKey: demo-reach-feeds
 ---

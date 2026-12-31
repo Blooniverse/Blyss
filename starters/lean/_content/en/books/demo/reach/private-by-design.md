@@ -1,6 +1,11 @@
 ---
 title: Private by design
 description: Blyss adds no tracking and sets no cookies, and the few outside requests of the starter can stay on your own server.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 6
 translationKey: demo-reach-private-by-design
 ---

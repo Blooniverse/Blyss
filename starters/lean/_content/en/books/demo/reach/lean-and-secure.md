@@ -1,6 +1,11 @@
 ---
 title: Lean and secure
 description: Three dependencies, a server with none and plain static files leave little to attack and little to update, and links to other websites stay safe.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 7
 translationKey: demo-reach-lean-and-secure
 ---

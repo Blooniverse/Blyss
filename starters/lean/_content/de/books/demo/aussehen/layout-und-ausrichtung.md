@@ -1,6 +1,11 @@
 ---
 title: Layout und Ausrichtung
 description: Ränder, Innenabstände und die Ausrichtung von Seiten, Hero und Overlay mit wenigen Zeilen Konfiguration festlegen.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 2
 translationKey: demo-look-layout
 ---

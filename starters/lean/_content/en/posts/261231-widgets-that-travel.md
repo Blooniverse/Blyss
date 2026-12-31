@@ -4,7 +4,7 @@ description: The same widget should run in Blyss, in Myst and in Jupyter. We tri
 date: 2026-12-31
 authors: Blyss SSG
 translationKey: 261231-widgets-that-travel
-tags: [Blyss, Markdown]
+tags: [blyss, markdown]
 ---
 
 Write a small interactive program once, and use it everywhere: on a website, in a scientific article, in a notebook. That is the promise behind the *widgets* of [anywidget](https://anywidget.dev/). Blyss shows such widgets with the same directive as [Myst](https://mystmd.org/guide/widgets), `{anywidget}`.

@@ -1,6 +1,11 @@
 ---
 title: Flower
 description: An experimental, playful component that drops a petal at each click and reveals the text that the petal held.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 10
 translationKey: demo-components-flower
 ---

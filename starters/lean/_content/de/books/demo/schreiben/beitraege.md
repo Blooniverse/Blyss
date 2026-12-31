@@ -1,6 +1,11 @@
 ---
 title: Beiträge
 description: Beiträge mit Datum für Neuigkeiten und Geschichten, und eine Liste der neuesten auf jeder Seite, die Sie wählen.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 2
 translationKey: demo-writing-posts
 ---
@@ -26,7 +31,7 @@ title: Ein Apostroph, sechs Shells
 description: Ein Tag Arbeit an Blyss mit einem KI-Agenten – und ein Apostroph, den erst sechs echte Shells klärten.
 date: 2026-12-19
 translationKey: 261219-one-apostrophe-six-shells
-tags: [Blyss, KI]
+tags: [blyss, ki]
 ---
 ````
 
@@ -41,7 +46,7 @@ Die Liste oben ist eine Direktive, die leer bleibt:
 
 1. Führen Sie `npx blyss new post --lang de "Mein erster Beitrag"` aus: Es legt eine Datei an, etwa `261220-mein-erster-beitrag.md`. Sie ist nach dem heutigen Datum benannt, und ihr `date` ist schon ausgefüllt.
 2. Schreiben Sie eine `description`: Sie ist der Anreißer des Beitrags in jeder Liste.
-3. Vergeben Sie ein paar Schlagwörter, etwa `tags: [Reisen, Fotografie]`.
+3. Vergeben Sie ein paar Schlagwörter, etwa `tags: [reisen, fotografie]`.
 4. Setzen Sie die Direktive `{recentPosts}` (wie oben) überall dorthin, wo die neuesten Beiträge hingehören – etwa auf Ihre Startseite.
 
 ## Mehr erfahren

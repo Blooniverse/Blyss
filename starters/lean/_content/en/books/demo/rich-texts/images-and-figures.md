@@ -1,6 +1,11 @@
 ---
 title: Images and figures
 description: Pictures with captions, sizes and alignment, numbered for you and shown side by side.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 6
 translationKey: demo-rich-texts-figures
 ---

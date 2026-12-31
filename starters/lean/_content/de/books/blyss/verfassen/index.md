@@ -1,6 +1,11 @@
 ---
 title: Verfassen
 description: Dokumente, Seiten und Beiträge schreiben, übersetzen und ihr Markdown würzen.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 2
 translationKey: blyss-authoring
 ---

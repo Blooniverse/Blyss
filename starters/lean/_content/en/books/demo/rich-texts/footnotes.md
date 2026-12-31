@@ -1,6 +1,11 @@
 ---
 title: Footnotes
 description: Asides, sources and details below the text, numbered for you and linked both ways.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 9
 translationKey: demo-rich-texts-footnotes
 ---

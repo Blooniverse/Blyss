@@ -1,6 +1,11 @@
 ---
 title: Book navigation
 description: The side navigation, "On this page" and the links to the previous and the next doc – all made from your folders and headings.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 5
 translationKey: demo-writing-navigation
 ---
@@ -40,6 +45,11 @@ _content/en/books/demo/
 ---
 title: Book navigation
 description: The side navigation, "On this page" and the links to the previous and the next doc.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 5
 translationKey: demo-writing-navigation
 ---

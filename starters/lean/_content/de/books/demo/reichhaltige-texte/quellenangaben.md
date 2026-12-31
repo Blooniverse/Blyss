@@ -1,6 +1,11 @@
 ---
 title: Quellenangaben
 description: Quellen, mit einem kurzen Schlüssel genannt und unter dem Text aufgelistet, einheitlich und in beide Richtungen verlinkt.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 8
 translationKey: demo-rich-texts-citations
 ---

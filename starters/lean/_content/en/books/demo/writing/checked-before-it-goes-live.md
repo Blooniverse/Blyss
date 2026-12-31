@@ -1,6 +1,11 @@
 ---
 title: Checked before it goes live
 description: One command checks the whole website, drafts included, and lists every problem at once with the way to fix it.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 10
 translationKey: demo-writing-check
 ---

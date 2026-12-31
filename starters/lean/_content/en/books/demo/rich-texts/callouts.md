@@ -1,6 +1,11 @@
 ---
 title: Callouts
 description: Notes, tips and warnings that stand apart from the text, in ten kinds and four colours.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 2
 translationKey: demo-rich-texts-callouts
 ---

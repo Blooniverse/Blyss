@@ -1,6 +1,11 @@
 ---
 title: Cards
 description: Short texts side by side in a page, a post, a doc, the hero or the overlay, written as a grid of cards.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 6
 translationKey: demo-look-cards
 ---

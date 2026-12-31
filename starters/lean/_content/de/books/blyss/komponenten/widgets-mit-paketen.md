@@ -1,6 +1,11 @@
 ---
 title: Widgets mit Paketen und React
 description: Widgets in JSX und Typescript schreiben und mit Paketen von npm, etwa React, Preact, MUI oder Material Web.
+authors:
+  - name: Blyss SSG
+    url: https://blyss-ssg.dev
+    github: Blooniverse
+date: 2027-01-01
 order: 1
 translationKey: blyss-widgets-packages
 ---
