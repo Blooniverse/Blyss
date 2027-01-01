@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: demo-components
-tags: [components, diagrams, media, interactive]
+tags: [visualisation, data-visualisation, components, diagrams, media, interactive, storytelling]
 ---
 
 A *component* is a native Markdown component of Blyss: a ready-made building block, such as a gallery or a slider. You place it in a page, a post or a doc with a block of two lines. Give the block settings and a text; the same component then shows other images, texts and settings wherever it stands. Its defaults stay as they are.

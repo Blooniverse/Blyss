@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: myst-overview
-tags: [myst, jupyter]
+tags: [myst, jupyter, wissenschaftliches schreiben]
 ---
 
 ## Was Myst ist

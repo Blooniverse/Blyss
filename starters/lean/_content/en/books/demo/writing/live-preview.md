@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 8
 translationKey: demo-writing-live-preview
-tags: [authoring, cli, preview, drafts]
+tags: [authoring, cli, preview, drafts, local-first]
 ---
 
 Writing is easier when you see the result. With the live preview, your website runs on your own computer. Each time you save a file, Blyss rebuilds the website and your browser reloads the page by itself.

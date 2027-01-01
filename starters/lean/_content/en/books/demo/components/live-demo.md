@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 9
 translationKey: demo-components-live-demo
-tags: [components, markdown, interactive]
+tags: [visualisation, components, markdown, interactive]
 ---
 
 Show, don't tell: the live demo puts an editor beside its result. Visitors try Markdown for themselves and watch the page change as they type. You choose the examples it offers, and what visitors write stays in their browser.

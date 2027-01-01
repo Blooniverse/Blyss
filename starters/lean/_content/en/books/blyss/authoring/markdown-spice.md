@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: blyss-markdown-spice
-tags: [markdown, myst, callouts, cards, citations, diagrams, figures, formulae, latex, mermaid]
+tags: [visualisation, data-visualisation, markdown, myst, callouts, cards, citations, diagrams, figures, formulae, latex, mermaid, scientific writing]
 ---
 
 Blyss renders more than plain Markdown: task lists, callouts, highlighted code, formulae, figures, cards, diagrams, small roles, citations and footnotes.

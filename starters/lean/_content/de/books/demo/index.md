@@ -8,7 +8,7 @@ authors:
     github: Blooniverse
 date: 2027-01-01
 translationKey: demo
-tags: [blyss]
+tags: [visualisierung, blyss]
 ---
 
 Willkommen zum Rundgang. Jedes Dokument dieses Buchs zeigt eine Sache, die Blyss für Sie erledigt: Zuerst kommt die Funktion selbst, live auf der Seite. Es folgen die wenigen Zeilen Markdown oder Einstellungen dahinter, dann eine kurze Anleitung. Wo Sie mehr wissen möchten, führt ein Link in die [Dokumentation](/de/books/blyss/).

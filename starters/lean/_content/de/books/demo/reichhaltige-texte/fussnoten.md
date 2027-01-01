@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 9
 translationKey: demo-rich-texts-footnotes
-tags: [markdown, quellenangaben]
+tags: [markdown, quellenangaben, wissenschaftliches schreiben]
 ---
 
 Eine Fußnote hält eine Quelle oder eine Randbemerkung aus dem Weg, ohne sie zu verlieren. Blyss nummeriert Ihre Fußnoten und listet sie unter dem Text auf. Jede führt per Link zurück zu der Stelle, an der sie steht.

@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 8
 translationKey: demo-components-vega-lite
-tags: [komponenten, diagramme, vega-lite]
+tags: [visualisierung, datenvisualisierung, komponenten, diagramme, vega-lite]
 ---
 
 Lassen Sie Ihre Zahlen sprechen: Beschreiben Sie ein Diagramm in wenigen Zeilen, und Vega-Lite zeichnet es. Das Diagramm erhält Achsen, Farben und einen Tooltip für jeden Balken. Die Daten können direkt in der Seite stehen.

@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 3
 translationKey: demo-widgets
-tags: [widgets, myst, interactive, javascript]
+tags: [visualisation, widgets, myst, interactive, javascript]
 ---
 
 Sometimes a page should do something of its own: scale a recipe, convert a price, roll the dice. A *widget* is such a small program, a file of Javascript that you or someone else has written. Your text names the file and gives it the data, and the page brings it to life.

@@ -8,7 +8,7 @@ authors:
     github: Blooniverse
 date: 2027-01-01
 translationKey: myst
-tags: [myst, markdown, jupyter]
+tags: [myst, markdown, jupyter, scientific writing]
 ---
 
 [Myst](https://mystmd.org/) (short for Markedly Structured Text) is Markdown for demanding texts, and Blyss follows it. This book is the compass for that course: it tells why Blyss has chosen this course, where Blyss stands and where it goes next. The book also shows the routes from Blyss to Myst and [Jupyter Book](https://jupyterbook.org/), and back.

@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 7
 translationKey: demo-components-flowcharts
-tags: [components, diagrams]
+tags: [visualisation, components, diagrams]
 ---
 
 Make a decision easy to follow: list the boxes first, then the arrows between them. From your list, flowchart.js draws a classic flowchart with yes and no on its branches.

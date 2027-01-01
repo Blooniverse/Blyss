@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 7
 translationKey: blyss-installation
-tags: [blyss, cli]
+tags: [blyss, cli, local-first]
 ---
 
 ## Create a website

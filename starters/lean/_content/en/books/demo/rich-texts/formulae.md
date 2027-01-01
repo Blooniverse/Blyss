@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: demo-rich-texts-formulae
-tags: [markdown, science, formulae, latex]
+tags: [markdown, science, formulae, latex, scientific writing]
 ---
 
 Write mathematics as you would on paper: readers see it typeset, sharp at any size. Blyss turns LaTeX into MathML while it builds the website, so the page needs no script to show a formula.

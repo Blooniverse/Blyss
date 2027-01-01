@@ -10,7 +10,7 @@ date: 2027-01-01
 dateModified: 2027-01-01
 order: 11
 translationKey: demo-writing-editors
-tags: [authoring, markdown, editors]
+tags: [authoring, markdown, editors, local-first]
 ---
 
 There is no special program to learn and no database to log in to. Every page, post and doc of a Blyss website is a plain Markdown file in a folder. That lets you write with whatever editor you enjoy. And your texts stay yours, readable in any editor for years to come.

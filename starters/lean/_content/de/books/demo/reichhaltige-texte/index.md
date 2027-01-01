@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-rich-texts
-tags: [markdown, hinweisboxen, quellenangaben, abbildungen, formeln]
+tags: [visualisierung, markdown, hinweisboxen, quellenangaben, abbildungen, formeln, verweise, wissenschaftliches schreiben]
 ---
 
 Blyss ergänzt Markdown um das, was ein Text braucht, um zu informieren und zu überzeugen: auffällige Boxen, nummerierte Abbildungen, echte Formeln und mehr. Sie schreiben weiterhin einfache Textdateien; Blyss macht daraus eine ansprechende Seite. Markdown selbst behandelt das Dokument [Markdown und mehr](/de/books/blyss/markdown-und-mehr/) der Dokumentation; dieses Kapitel zeigt, was Blyss hinzufügt.

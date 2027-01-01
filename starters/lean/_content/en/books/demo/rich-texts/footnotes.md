@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 9
 translationKey: demo-rich-texts-footnotes
-tags: [markdown, citations]
+tags: [markdown, citations, scientific writing]
 ---
 
 A footnote keeps a source or a side remark out of the way without losing it. Blyss numbers your footnotes, lists them below the text and links each one back to where you read it.
