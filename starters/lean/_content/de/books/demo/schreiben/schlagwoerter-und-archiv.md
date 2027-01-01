@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 3
 translationKey: demo-writing-tags
 tags: [blyss, schreiben, markdown, front matter]
@@ -40,10 +41,11 @@ Die Schlagwörter eines Textes, in seinem Front Matter:
 tags: [blyss, markdown]
 ````
 
-Die Zahl der Karten pro Seite, in `blyss.config.js`:
+Die Zahl der Karten pro Seite und die Reihenfolge der Schlagwörter, in `blyss.config.js`:
 
 ````js
 pagination: { pageSize: 10 },
+tags: { order: "frequency" }, // oder "author"
 ````
 
 ## So geht's
@@ -52,6 +54,7 @@ pagination: { pageSize: 10 },
 2. Schreiben Sie ein Schlagwort in allen Texten gleich; der neueste Text bestimmt, wie es erscheint.
 3. Verlinken Sie Archiv und Schlagwörter in der oberen Leiste: Die `mainNavigation` des Starters enthält sie schon, als `blyss:posts` und `blyss:tags`.
 4. Ändern Sie `pagination.pageSize` in `blyss.config.js` für mehr oder weniger Karten pro Seite.
+5. Setzen Sie `tags.order` auf `"author"`, wenn jeder Text seine Schlagwörter so zeigen soll, wie Sie sie geschrieben haben.
 
 ## Mehr erfahren
 

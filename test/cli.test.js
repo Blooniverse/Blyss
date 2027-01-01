@@ -4127,6 +4127,45 @@ describe("invalid configuration", () => {
     assert.deepEqual(await listFiles(join(sandbox, "unsafe")), files);
   });
 
+  test("orders the tags of a text as its author or by their frequency, and only in the output", async () => {
+    const files = ["en", "de"].flatMap(language => ["tagged-a", "tagged-b"].map(name => join(site, "_content", language, "posts", `${name}.md`)));
+    const orderOf = async (pattern, ...path) => [...(await readFile(join(site, "public", ...path), "utf8")).matchAll(pattern)].map(([, tag]) => tag);
+    try {
+      for (const file of files) {
+        const tags = file.endsWith("a.md") ? "[rare z, rare a, often]" : "[often]";
+        await writeFile(file, `---\ntitle: ${file.endsWith("a.md") ? "Tagged" : "Other"}\ndate: 2027-01-01\ntags: ${tags}\n---\n\nText.\n`);
+      }
+      const written = ["rare z", "rare a", "often"];
+      for (const [order, expected] of [['"frequency"', ["often", "rare z", "rare a"]], ['"author"', written], ["undefined", written]]) {
+        await withConfig('order: "frequency"', `order: ${order}`, async () => {
+          const result = run(["build"], site);
+          assert.equal(result.status, 0, result.stderr);
+          for (const language of ["en", "de"]) {
+            const page = [language, "posts", "tagged-a"];
+            assert.deepEqual(await orderOf(/rel="tag">([^<]*)</g, ...page, "index.html"), expected, `${language} ${order}`);
+            assert.deepEqual(await orderOf(/"@type": "DefinedTerm",\s+"@id": "[^"]*",\s+"name": "([^"]*)"/g, ...page, "index.html"), expected);
+            assert.deepEqual(await orderOf(/^ {2}- "((?:rare|often)[^"]*)"$/gm, ...page, "index.md"), expected);
+            // The card of the text on the page of a tag that only it has.
+            assert.deepEqual(await orderOf(/rel="tag">([^<]*)</g, language, "tags", "rare-a", "index.html"), expected);
+          }
+        });
+      }
+      for (const [value, message] of [
+        ['{ order: "weight" }', 'tags.order "weight": it must be "author" or "frequency"'],
+        ["{ order: null }", 'tags.order null: it must be "author" or "frequency"'],
+        ['"frequency"', 'tags "frequency": it must be an object such as { order: "frequency" }']
+      ]) {
+        await withConfig('tags: { order: "frequency" }', `tags: ${value}`, async () => {
+          const result = run(["build"], site);
+          assert.equal(result.status, 1, value);
+          assert.equal(result.stderr, `Cannot use ${message}.\n`);
+        });
+      }
+    } finally {
+      for (const file of files) await rm(file, { force: true });
+    }
+  });
+
   test("refuses a pagination.pageSize that is not a whole number greater than 0", async () => {
     for (const value of ["0", '"10"']) {
       await withConfig("pageSize: 10", `pageSize: ${value}`, async () => {

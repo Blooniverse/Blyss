@@ -1,5 +1,6 @@
 import { BlyssError } from "../errors.js";
 import { escapeHtml, newestFirst } from "./render.js";
+import { listOf, refuse } from "./settings.js";
 
 // ASCII slugs keep tag URLs portable: "Über Blyss" becomes "uber-blyss".
 function slugify(name) {
@@ -117,6 +118,15 @@ function pageSizeOf(config) {
   throw new BlyssError(`Cannot use pagination.pageSize ${JSON.stringify(pageSize)}: it must be a whole number greater than 0.`);
 }
 
+// How the tags of a text are ordered: "author" keeps the order of its front matter, and "frequency" puts those first that
+// most texts of the language have, in the order of the front matter among equals.
+function tagOrderOf({ tags = {} }) {
+  if (typeof tags !== "object" || tags === null || Array.isArray(tags)) throw refuse("tags", tags, 'an object such as { order: "frequency" }');
+  const { order = "author" } = tags;
+  if (!["author", "frequency"].includes(order)) throw refuse("tags.order", order, listOf(["author", "frequency"]));
+  return order;
+}
+
 // Creates the post archive, the tag index and one page per tag for every language with content.
 // The archive lists the posts, and the page of a tag its pages, posts and docs.
 // Tag pages share a translationKey across languages when their slugs match.
@@ -127,6 +137,7 @@ function pageSizeOf(config) {
 // its posts, the tags are above the page of each tag, and the first page of a list is above its further pages.
 export function createListRecords(config, records, locate) {
   const pageSize = pageSizeOf(config);
+  const tagOrder = tagOrderOf(config);
   const lists = [];
   for (const languageKey of new Set(records.map(record => record.languageKey))) {
     const languageConfig = config.site.languages[languageKey];
@@ -163,6 +174,11 @@ export function createListRecords(config, records, locate) {
         tagged.push(text);
         return { name, slug, url };
       });
+    }
+    // Only now is it known how many texts have each tag.
+    if (tagOrder === "frequency") {
+      const countOf = ({ slug }) => tags.get(slug).texts.length;
+      for (const text of texts) text.tags.sort((left, right) => countOf(right) - countOf(left));
     }
     const sortedTags = [...tags.values()].sort((left, right) => left.name.localeCompare(right.name, languageConfig.locale));
 
