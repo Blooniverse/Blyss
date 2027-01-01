@@ -147,6 +147,7 @@ Blyss depends on marked, Temml and highlight.js – none of which has dependenci
 - Keep the Marktext theme `starters/lean/_authoring/desktop/marktext/blyss.css` in line with the starter's `static/assets/css/main.css`. It repeats the look of the texts for the exports of [Marktext](https://marktext.me/docs/export-themes):
   - **Update it** in the same pull request as a medium or large change to that look. Examples are a new palette, other fonts or restyled headings. The same goes for a change to the architecture of the stylesheet, such as renamed custom properties or a split into several files.
   - **Leave it** for small corrections. Leave it also for what an export does not show (such as the top bar, the overlay or the components).
+  - **Before a release**, compare the theme with `main.css`: small corrections can add up.
   - **Test it** in Marktext: export a text as HTML and as PDF with the theme "Blyss".
 - Add an entry to `CHANGELOG.md`, in the section of the unreleased version: `- **Topic**: what changed`. It goes under `### Breaking changes`, `### New features`, `### Changes` or `### Fixes`; these headings keep this order, so add a missing one in its place.
 - Leave `version` in `package.json`, the date of a version in `CHANGELOG.md` and the releases to the maintainer: `cd-prod-publish-npm.yml` publishes a Github release to npm.
