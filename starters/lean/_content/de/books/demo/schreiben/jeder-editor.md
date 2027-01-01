@@ -49,10 +49,13 @@ _content/
 2. Bearbeiten und speichern Sie; läuft die [Live-Vorschau](/de/books/demo/schreiben/live-vorschau/), zeigt Ihr Browser die Änderung.
 3. Verwalten Sie Ihre Website mit Git, um jede Änderung nachzuverfolgen und an mehreren Rechnern oder mit anderen daran zu arbeiten.
 4. Lieber im Browser bearbeiten? Content-Management-Systeme für Markdown-Dateien in einem Git-Repository kommen auch mit diesen Dateien zurecht. Zwei Beispiele sind [Decap CMS](https://decapcms.org/) und [Tina](https://tina.io/). Ein solches System richten Sie selbst ein, denn Blyss bringt keine Konfiguration dafür mit.
-5. Exportieren Sie Texte mit Marktext? Sein [Export-Theme](https://marktext.me/docs/export-themes) "Blyss" gibt den HTML- und PDF-Dateien das Aussehen des Starters:
+5. Schreiben Sie mit Marktext? Geben Sie seinem Fenster das Aussehen des Starters:
+   - Öffnen Sie in Marktext die Einstellungen, dann "Darstellung". Schalten Sie "Systemdarstellung folgen" aus und wählen Sie das Theme "Light".
+   - Kopieren Sie den Inhalt von `_authoring/desktop/marktext/blyss-editor.css` in das Feld, das sich dort unter "Benutzerdefiniertes CSS" öffnet.
+6. Exportieren Sie Texte mit Marktext? Sein [Export-Theme](https://marktext.me/docs/export-themes) "Blyss" gibt den HTML- und PDF-Dateien dasselbe Aussehen. Es ist eine eigene Datei, die nicht in das Feld "Benutzerdefiniertes CSS" gehört:
    - Kopieren Sie `_authoring/desktop/marktext/blyss.css` Ihrer Website nach `themes/export/` in den Ordner, in dem Marktext seine Daten ablegt. Legen Sie den Ordner an, falls er fehlt. Marktext legt seine Daten unter Linux in `~/.config/marktext` ab, unter Macos in `~/Library/Application Support/marktext` und unter Windows in `%APPDATA%\marktext`.
-   - Starten Sie Marktext neu und wählen Sie beim Export das Theme "Blyss".
-   - Ändern Sie die Farben am Anfang der Datei, wenn Ihre Website eigene hat. Marktext zeigt die Direktiven von Blyss als Code oder Text.
+   - Starten Sie Marktext neu und exportieren Sie einen Text. Wählen Sie "Blyss" im Export-Dialog auf dem Reiter "Design": Die Themes der Einstellungen führen es nicht auf.
+   - Ändern Sie die Farben am Anfang beider Dateien, wenn Ihre Website eigene hat. Marktext zeigt die Direktiven von Blyss als Code oder Text.
 
 ## Mehr erfahren
 

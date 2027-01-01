@@ -1,0 +1,87 @@
+/* The look of static/assets/css/main.css for the editor window of Marktext: paste this file into Preferences > Appearance >
+   Custom CSS, with the theme "Light". Tested with Marktext 0.24. The exports take blyss.css beside this file instead. */
+
+:root {
+  --themeColor: hsl(202 100% 25%);
+  --editorColor: #000;
+  --editorBgColor: #fff;
+  --selectionColor: hsl(202 80% 80% / .5);
+  --highlightColor: hsl(40 90% 60% / .4);
+  --linkColor: hsl(202 100% 25%);
+  --h1Color: hsl(202 100% 25%);
+  --h2Color: hsl(202 100% 25%);
+  --h3Color: hsl(202 100% 25%);
+  --h4Color: #000;
+  --h5Color: #000;
+  --h6Color: hsl(202 10% 30% / .9);
+  --blockquoteTextColor: #000;
+  --blockquoteBorderColor: hsl(202 80% 80%);
+  --hrColor: hsl(202 30% 30% / .25);
+  --tableBorderColor: hsl(202 30% 30% / .25);
+  --codeBlockBgColor: #f6f8fa;
+  --codeBlockColor: #000;
+
+  /* The names of the same colours in the text itself */
+  --theme-color: var(--themeColor);
+  --editor-color: var(--editorColor);
+  --editor-bg-color: var(--editorBgColor);
+  --selection-color: var(--selectionColor);
+  --highlight-color: var(--highlightColor);
+  --link-color: var(--linkColor);
+  --h1-color: var(--h1Color);
+  --h2-color: var(--h2Color);
+  --h3-color: var(--h3Color);
+  --h4-color: var(--h4Color);
+  --h5-color: var(--h5Color);
+  --h6-color: var(--h6Color);
+  --blockquote-text-color: var(--blockquoteTextColor);
+  --blockquote-border-color: var(--blockquoteBorderColor);
+  --hr-color: var(--hrColor);
+  --table-border-color: var(--tableBorderColor);
+  --code-block-bg-color: var(--codeBlockBgColor);
+  --code-block-color: var(--codeBlockColor);
+}
+
+/* The font and the line height; !important, as Marktext sets those of its preferences on the editor itself. */
+.mu-editor {
+  font-family: "Fira Sans Condensed", "Aptos Narrow", system-ui, -apple-system, "Noto Music", "Noto Sans Math", sans-serif !important;
+  --mu-line-height: 1.4 !important;
+}
+
+/* Headings */
+.mu-container :is(h1, h2, h3, h4, h5, h6) { margin: 1em 0 .5rem; line-height: 1.1; }
+.mu-container h1 {
+  padding-bottom: .25em;
+  border-bottom: 2px solid;
+  border-image: linear-gradient(15deg, hsl(40 90% 60%), hsl(202 80% 80%)) 1;
+  font-size: 2em;
+  letter-spacing: .05em;
+}
+.mu-container h2 { font-size: 1.5em; letter-spacing: .04em; }
+.mu-container h3 { font-size: 1.3em; }
+.mu-container h4 { font-size: 1.1em; }
+.mu-container :is(h5, h6) { font-size: 1em; }
+
+/* Text */
+.mu-container :is(a.mu-inline-rule, span.mu-inline-rule.mu-link) { color: inherit; text-decoration: underline var(--themeColor) dotted; }
+.mu-container blockquote { padding: 0 0 0 1em; }
+.mu-container blockquote::before { left: 0; width: 3px; }
+.mu-thematic-break:not(.mu-active)::before { border-top: 1px solid var(--hrColor) !important; }
+
+/* Code and tables */
+.mu-container code.mu-inline-rule { padding: .1em .25em; border-radius: 4px; font-size: .85em; background-color: #f3f4f6; }
+.mu-container :is(.mu-code-block, .mu-frontmatter, .mu-html-container, .mu-math-container, .mu-diagram-container) { border-color: #e5e7eb; border-radius: 6px; }
+.mu-container .mu-table-inner tr:nth-child(odd):not(:first-child) { background: hsl(202 30% 30% / .06); }
+
+/* Github alerts, such as > [!NOTE], in the colours of the callouts of Blyss */
+.mu-container .mu-github-alert {
+  --mu-alert-color: var(--themeColor);
+  padding: .5em .75em;
+  border: 1px solid #e5e7eb;
+  border-left: .3em solid var(--mu-alert-color);
+  border-radius: 8px;
+  background: #fafafa;
+}
+.mu-container .mu-github-alert[data-alert-type="important"] { --mu-alert-color: var(--themeColor); }
+.mu-container .mu-github-alert[data-alert-type="tip"] { --mu-alert-color: hsl(150 70% 22%); }
+.mu-container .mu-github-alert:is([data-alert-type="warning"], [data-alert-type="caution"]) { --mu-alert-color: hsl(30 90% 30%); }
