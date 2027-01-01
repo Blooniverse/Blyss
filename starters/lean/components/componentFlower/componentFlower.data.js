@@ -3,6 +3,8 @@
 // around the centre, their texts and the ground with a place for each fallen petal. The first text of the flower
 // belongs to the first petal, the second to the second and so on; a petal without a text falls all the same, and
 // texts beyond the last petal are left out.
+import { headingOf } from "../_shared/title.js";
+
 const percentage = /^\d*\.?\d+%$/;
 const duration = /^\d*\.?\d+m?s$/; // in lower case, as the flower's script reads it
 // The hues of the centre and of the stem, as angles from the hue of the petals on the colour wheel.
@@ -33,6 +35,7 @@ export default function ({ settings, texts, frontMatter, escapeHtml, refuse }) {
   // A fallen petal lies on its side, its tip pointing away from the stem, a little askew and each one differently.
   const lie = index => (angle(index) <= 180 ? 90 : -90) + (index * 37) % 25 - 12;
   return {
+    ...headingOf({ settings, frontMatter, escapeHtml }, "Flower"),
     huePetals: colourBaseHue,
     hueCentre: centre,
     hueStem: stem,

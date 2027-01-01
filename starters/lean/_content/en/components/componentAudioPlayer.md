@@ -1,5 +1,5 @@
 ---
-title: Audio player
+ariaLabel: Audio player
 labelPlay: Play
 labelPause: Pause
 labelPrevious: Previous item

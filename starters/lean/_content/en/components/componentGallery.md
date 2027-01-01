@@ -1,5 +1,5 @@
 ---
-title: Gallery
+ariaLabel: Gallery
 previous: Previous image
 next: Next image
 ---

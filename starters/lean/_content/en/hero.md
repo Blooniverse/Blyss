@@ -6,7 +6,8 @@ A block, a directive too, shows the component that its first line names:
 - Its settings are the lines between its two ---, which blyss.config.js explains. A setting that is left out, like
   the libraries of the diagrams, is that of components.<name> there.
 - Its text is the hero's own: title among the settings, and the text below the second ---. A block without
-  them shows the title and the text of components/<name>.md beside this file. The text of a diagram is its code.
+  a title shows none. A block without a text shows that of components/<name>.md beside this file. The text of a
+  diagram is its code.
 - overlay.md beside this file holds each component of the starter in such a block, ready to copy.
 -->
 
