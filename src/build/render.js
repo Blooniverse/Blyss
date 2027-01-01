@@ -71,7 +71,7 @@ export const withRecentPosts = (placeholders, record, records) =>
 
 const idsOf = html => [...html.matchAll(/\sid="([^"{}]+)"/g)].map(match => match[1]);
 
-// The headings of a doc, each with its depth in the table of contents, its text and its id: a heading with a label has
+// The headings of a page, a post or a doc, each with its depth in the table of contents, its text and its id: a heading with a label has
 // that as its id, and any other a marker in its place, \0<index>\0, as its id is known only once the whole page is
 // rendered (see identifyHeadings).
 function markHeadings(tokens) {
@@ -89,7 +89,7 @@ function markHeadings(tokens) {
   return headings;
 }
 
-// Like GitHub, gives each heading of a doc without a label an id from its text, such as "getting-started",
+// Like GitHub, gives each heading of a page, a post or a doc without a label an id from its text, such as "getting-started",
 // "getting-started-1" for the next of that text and "section" for one without letters or digits, in place of its
 // marker in html, the whole page (see markHeadings). A page renders its text before its regions, its fragments and
 // its templates, so only then are all of its ids known, none of which a heading takes: those of its templates, such
@@ -109,7 +109,7 @@ function identifyHeadings(html, headings, takenIds) {
   return html.replace(/(?<=\sid="|\shref="#)\0(\d+)\0(?=")/g, (marker, index) => ids[index] ?? marker);
 }
 
-// The table of contents of a doc links to its ## headings, each with the ### headings that follow it. The heading
+// The table of contents of a page, a post or a doc links to its ## headings, each with the ### headings that follow it. The heading
 // of the sources that it cites is no section of its text, so a class sets its entry apart.
 function renderToc(headings, label) {
   const items = [];
@@ -191,9 +191,9 @@ export function componentsIn(texts, file, { names, languages, unknown, former },
 
 // The HTML of the text of a page, with its components and its newest posts (see componentsIn above): show gives the
 // HTML of one of them for its name and what its directive holds. takenIds are the ids of the templates, which no label
-// of the text can be. In a doc, the headings are returned too, each with its id or a marker in its place until the
-// whole page is rendered (see markHeadings).
-async function renderBody(record, file, components, show, takenIds, isBook) {
+// of the text can be. With hasToc, the headings are returned too, each with its id or a marker in its place
+// until the whole page is rendered (see markHeadings).
+async function renderBody(record, file, components, show, takenIds, hasToc) {
   if (record.type === "list") return { html: record.html, headings: [], contributions: [], sources: [] };
   const { tokens, texts, ids, contributions, sources } = lexDocument(record.markdown, file, record.languageConfig.labels, components.names);
   for (const id of ids) {
@@ -206,7 +206,7 @@ async function renderBody(record, file, components, show, takenIds, isBook) {
     const values = token.own && await components.valuesOf(token.name, record.languageKey, token.own, file);
     token.html = show[token.name](values);
   }
-  const headings = isBook ? markHeadings(tokens) : [];
+  const headings = hasToc ? markHeadings(tokens) : [];
   return { html: renderTokens(tokens), headings, contributions, sources };
 }
 
@@ -270,6 +270,8 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   const kind = kindOf(record);
   const home = kind === "home";
   const isBook = record.type === "book";
+  // The home, the not-found page and the lists have no table of contents, and their headings no ids.
+  const hasToc = ["page", "post", "book"].includes(kind);
   // Without a home.html, a book.html or a list.html template, home pages, docs and lists use page.html.
   const inner = (record.type === "post" && templates.post && "post") || (isBook && templates.book && "book") || (home && templates.home && "home") ||
     (kind === "list" && templates.list && "list") || "page";
@@ -278,7 +280,7 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   const regionTemplates = Object.values(shown).map(region => region?.template ?? "").join("");
   const takenIds = new Set(idsOf(templates.document + innerTemplate + regionTemplates));
   const show = withRecentPosts(placeholders, record, records);
-  const body = await renderBody(record, file, components, show, takenIds, isBook);
+  const body = await renderBody(record, file, components, show, takenIds, hasToc);
   const jsonLd = createJsonLd({ site, record, file, contributions: body.contributions, sources: body.sources, trail,
     translations: translationsOf(record, translationIndex), statements: home ? site.statements : [] });
   onJsonLd(jsonLd);
@@ -287,7 +289,7 @@ export async function renderRecord({ record, file, templates, templateFile = nam
     ...book,
     ...Object.fromEntries(["copyMarkdown", "markdownCopied", "markdownCopyFailed", "markdownCopyUnavailable"]
       .map(key => [`${key}Label`, escapeHtml(record.languageConfig.labels[key])])),
-    bookToc: isBook ? renderToc(body.headings, record.languageConfig.labels.onThisPage) : "",
+    bookToc: hasToc ? renderToc(body.headings, record.languageConfig.labels.onThisPage) : "",
     title: escapeHtml(title), description: escapeHtml(description), subtitle: escapeHtml(subtitle), dateBlock: renderDates(record), author: renderAuthors(record),
     tags: renderTags(record), subtitleBlock: renderSubtitle(record), detailsBlock: renderDetails(record),
     basePath: escapeHtml(basePath),

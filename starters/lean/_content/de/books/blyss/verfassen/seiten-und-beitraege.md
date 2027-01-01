@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 1
 translationKey: blyss-pages-and-posts
 tags: [schreiben, markdown, front matter, json-ld, entwürfe]
@@ -42,6 +43,8 @@ Für das Front Matter gilt:
 - Beide warnen auch vor zwei Feldern, wo diese nichts ändern: Nur Dokumente haben ein `order`. Die Startseite eines Verzeichnisses (`index.md`) und die Fehlerseite haben keinen `slug`.
 
 Seiten, Beiträge und Dokumente teilen sich diese Felder, bis auf `order`. Der Starter zeigt sie überall gleich: den Untertitel unter dem Titel, dann den Button "Details" mit dem Datum. Ein Klick darauf öffnet die Daten, die Verfassenden und die [Schlagwörter](#beiträge-und-listen) über dem Text. Ein Text ohne diese Angaben hat keinen Button, ebenso wenig die Startseite.
+
+Ihre Überschriften der zweiten und dritten Ebene bilden das Inhaltsverzeichnis "Auf dieser Seite". Wo es steht, erklärt [Überschriften](/de/books/blyss/verfassen/buecher/navigation/#überschriften). Die Startseite und die Fehlerseite haben keines.
 
 Die Felder heißen wie in [Myst](https://mystmd.org/guide/frontmatter): `title`, `subtitle`, `description`, `date`, `authors` (auch `author` geschrieben), `affiliations`, `license`, `thumbnail` und `tags`. Blyss weicht von Myst ab, wo eine Website mehr braucht oder die Engine kleiner bleibt:
 

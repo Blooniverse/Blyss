@@ -340,7 +340,7 @@ describe("the build of a website with .bib files", () => {
     assert.ok((await readFile(join(site, "public", "en", "index.html"), "utf8")).includes("<p>See {cite}<code>x-one</code> and {cite}<code>nobody</code>.</p>"));
     const german = await read("de");
     assert.ok(german.includes(">Two (o. J.)</a>"));
-    assert.ok(german.includes("<h3>Quellen</h3>"));
+    assert.ok(german.includes('<h3 id="quellen">Quellen</h3>'));
     assert.ok(german.includes("<em>Two</em> (2. Aufl.)"));
   });
 

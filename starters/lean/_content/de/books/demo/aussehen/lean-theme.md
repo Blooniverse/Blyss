@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 1
 translationKey: demo-look-theme
 tags: [design, vorlagen]
@@ -30,7 +31,7 @@ Die Teile jeder Seite des Lean-Themes.
 - **Die Kopfleiste** bleibt beim Scrollen oben. Sie enthält das Logo, die [Hauptnavigation](/de/books/demo/aussehen/hauptnavigation/), einen Platz für ein Suchfeld und den Sprachwechsler. Auf schmalen Bildschirmen bricht sie in mehrere Zeilen um.
 - **Schriften**: Fira Sans Condensed für den Text, Fira Mono für Code. Der Text wächst ein wenig mit dem Fenster, bleibt aber auch auf dem Smartphone gut lesbar.
 - **Die Startseite** empfängt Besuchende mit einem sanften Leuchten hinter dem Titel und mit dem [Hero](/de/books/demo/aussehen/hero/) unter dem Text. Der Hero enthält die [Karten](/de/books/demo/aussehen/karten/) und Komponenten Ihrer Wahl. Sehen Sie sich die [Startseite](/de/) an.
-- **Dokumente** wie dieses erhalten die Navigation ihres Buchs und ein Inhaltsverzeichnis. Dazu kommen Links zum vorigen und zum nächsten Dokument und eine Schaltfläche, die ihr Markdown kopiert.
+- **Seiten, Beiträge und Dokumente** haben ein Inhaltsverzeichnis und die Schaltfläche "Markdown kopieren". Dokumente wie dieses erhalten dazu die Navigation ihres Buchs und Links zum vorigen und zum nächsten Dokument.
 - **Die Fußzeile** schließt jede Seite mit einem flachen Streifen ab, Ihre Links nebeneinander.
 - **Das Overlay** wartet als Leiste am unteren Fensterrand; seine Schaltfläche öffnet ein [Panel](/de/books/demo/aussehen/overlay/).
 

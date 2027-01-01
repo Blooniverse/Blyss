@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 1
 translationKey: demo-look-theme
 tags: [design, templates]
@@ -30,7 +31,7 @@ The parts of every page of the lean theme.
 - **The top bar** stays at the top while you scroll. It holds the logo, the [main navigation](/en/books/demo/look-and-feel/main-navigation/), a place for a search field and the language switcher. On a narrow screen it wraps into several rows.
 - **Fonts**: Fira Sans Condensed for the text and Fira Mono for code. The text grows a little with the window, but never becomes too small to read on a phone.
 - **The home page** greets readers with a soft glow behind its title and the [hero](/en/books/demo/look-and-feel/hero/) below its text: the hero holds the [cards](/en/books/demo/look-and-feel/cards/) and components you choose. See it on the [home page](/en/).
-- **Docs** like this one get the navigation of their book and a table of contents. They also have links to the previous and the next doc and a button that copies their Markdown.
+- **Pages, posts and docs** share a table of contents and a button that copies their Markdown. Docs like this one also get the navigation of their book and links to the previous and the next doc.
 - **The footer** ends every page in a flat strip, with your links side by side.
 - **The overlay** waits as a bar at the bottom of the window; its button opens a [panel](/en/books/demo/look-and-feel/overlay/).
 

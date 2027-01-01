@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 5
 translationKey: blyss-templates
 tags: [design, vorlagen, navigation]
@@ -38,7 +39,8 @@ Die Inhaltsvorlagen kennen diese Platzhalter:
 - `{{content}}`: ihr Text; in `list.html` die Liste, die Blyss erzeugt.
 - `{{basePath}}`: der Pfad einer Website [unterhalb eines Pfads](/de/books/blyss/bereitstellung/#unterhalb-eines-pfads), sonst leer.
 - Die Platzhalter der [Komponenten](/de/books/blyss/komponenten/).
-- In `book.html` zusätzlich `{{bookNavigation}}`, `{{bookToc}}` und `{{bookPager}}`: Navigation, Inhaltsverzeichnis sowie vorheriges und nächstes Dokument. Außerhalb von Dokumenten sind sie leer. Mehr dazu unter [Navigation](/de/books/blyss/verfassen/buecher/navigation/).
+- `{{bookToc}}`: das Inhaltsverzeichnis einer Seite, eines Beitrags oder eines Dokuments. Ohne Überschriften der zweiten oder dritten Ebene ist es leer. Die Startseite, die Fehlerseite und die Listen haben keines. Der Starter lädt direkt darunter `page-outline.js`.
+- In `book.html` zusätzlich `{{bookNavigation}}` und `{{bookPager}}`: Navigation sowie vorheriges und nächstes Dokument. Außerhalb von Dokumenten sind sie leer. Mehr dazu unter [Navigation](/de/books/blyss/verfassen/buecher/navigation/).
 - `{{copyMarkdownLabel}}`, `{{markdownCopiedLabel}}`, `{{markdownCopyFailedLabel}}` und `{{markdownCopyUnavailableLabel}}`: die Beschriftungen des Buttons Markdown kopieren.
 
 `document.html` kennt diese Platzhalter:

@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 5
 translationKey: demo-writing-navigation
 tags: [navigation, schreiben, bücher]
@@ -24,7 +25,7 @@ Auf einem breiten Bildschirm bleibt die Navigation beim Scrollen neben dem Text 
 
 ### Auf dieser Seite
 
-"Auf dieser Seite" listet die `##`-Überschriften dieses Dokuments auf, jede mit ihren `###`-Überschriften wie dieser. Jeder Eintrag springt direkt zu seiner Überschrift. In einem breiten Fenster bleibt die Liste neben dem Text stehen. Bei weniger Platz öffnet sie eine Schaltfläche oben rechts. Auf einem Handy im Hochformat ist sie ein Kasten über dem Text.
+"Auf dieser Seite" listet die `##`-Überschriften dieses Dokuments auf, jede mit ihren `###`-Überschriften wie dieser. Jeder Eintrag springt direkt zu seiner Überschrift. In einem breiten Fenster bleibt die Liste neben dem Text stehen. Bei weniger Platz öffnet sie eine Schaltfläche oben rechts. Auf einem Handy im Hochformat ist sie ein Kasten über dem Text. Seiten und Beiträge haben dieselbe Liste.
 
 ### Zurück und weiter
 

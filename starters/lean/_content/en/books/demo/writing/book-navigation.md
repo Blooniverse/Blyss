@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 5
 translationKey: demo-writing-navigation
 tags: [navigation, authoring, books]
@@ -24,7 +25,7 @@ On a wide screen, the navigation stays beside the text while you scroll; on a na
 
 ### On this page
 
-"On this page" lists the `##` headings of this doc, each with its `###` headings (such as this one). Each entry leads straight to its heading. In a wide window, the list stays beside the text; with less room, a button at the top right opens it. On an upright phone, it is a box above the text.
+"On this page" lists the `##` headings of this doc, each with its `###` headings (such as this one). Each entry leads straight to its heading. In a wide window, the list stays beside the text; with less room, a button at the top right opens it. On an upright phone, it is a box above the text. Pages and posts have the same list.
 
 ### Previous and next
 
