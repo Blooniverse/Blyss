@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 4
 translationKey: blyss-markdown-spice
 tags: [visualisierung, datenvisualisierung, markdown, myst, hinweisboxen, karten, quellenangaben, diagramme, abbildungen, formeln, latex, mermaid, wissenschaftliches schreiben]
@@ -490,7 +491,7 @@ Die Quellen stehen in Dateien mit der Endung `.bib`, im Format Bibtex. Literatur
 - **Strukturierte Daten**: Das JSON-LD der Seite nennt jede Quelle in der `citation` ihres Textes, mit den meisten Angaben der Liste. Der Typ des Eintrags bestimmt den Typ von Schema.org: `@article` und `@inproceedings` werden zu `ScholarlyArticle`, `@book` zu `Book`, `@incollection` zu `Chapter` und `@phdthesis` zu `Thesis`. Ein Eintrag wie `@misc` wird zu `CreativeWork`. Ein DOI identifiziert seine Quelle (`@id`): Programme erkennen dieselbe Quelle so auch in anderen Texten und auf anderen Websites.
 - **LaTeX in einem Eintrag**: Akzente wie `{\"o}` werden zu Buchstaben, und `$…$` enthält eine Formel.
 - **Wörter**: Die Labels jeder Sprache in `blyss.config.js` benennen die Liste (`references`) und liefern ihre Abkürzungen, etwa `citationPages` für "S.". Die Regeln für die Klasse `references` in `static/assets/css/main.css` gestalten sie.
-- **Inhaltsverzeichnis**: In einem Dokument zeigt es die Liste kursiv, denn sie ist kein Abschnitt des Textes. Dafür sorgt die Regel für die Klasse `back-matter` in `main.css`.
+- **Inhaltsverzeichnis**: Es zeigt die Liste kursiv, denn sie ist kein Abschnitt des Textes. Dafür sorgt die Regel für die Klasse `back-matter` in `main.css`.
 
 
 

@@ -8,7 +8,7 @@ import { runInNewContext } from "node:vm";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const script = await readFile(join(root, "starters/lean/static/assets/js/page-outline.js"), "utf8");
 
-// A doc with a table of contents, unless outline is false, in a browser that knows popovers, unless popovers is false.
+// A page with a table of contents, unless outline is false, in a browser that knows popovers, unless popovers is false.
 function load({ outline = true, popovers = true } = {}) {
   const handlers = {};
   const state = { hidden: 0 };
@@ -27,17 +27,19 @@ function load({ outline = true, popovers = true } = {}) {
       observe(element) { state.observed = element; }
     },
     document: {
-      querySelector: selector => (outline && selector === ".book article > header + nav" ? nav : null),
+      querySelector: selector => (outline && selector === ".page article > header + nav" ? nav : null),
       createElement: tag => ({ tag, offsetHeight: 40, children: [], append(child) { this.children.push(child); } })
     }
   });
   return { nav, handlers, state };
 }
 
-describe("the table of contents of a doc", () => {
-  test("has the script right below it in the template of the starter", async () => {
-    const template = await readFile(join(root, "starters/lean/templates/book.html"), "utf8");
-    assert.match(template, /<\/header>\s*\{\{bookToc\}\}\s*<script src="\/assets\/js\/page-outline\.js"><\/script>/);
+describe("the table of contents of a page, a post or a doc", () => {
+  test("has the script right below it in the templates of the starter", async () => {
+    for (const name of ["page", "post", "book"]) {
+      const template = await readFile(join(root, `starters/lean/templates/${name}.html`), "utf8");
+      assert.match(template, /<\/header>\s*\{\{bookToc\}\}\s*<script src="\/assets\/js\/page-outline\.js"><\/script>/, name);
+    }
   });
 
   test("becomes a popover with a button of its name", () => {
@@ -68,7 +70,7 @@ describe("the table of contents of a doc", () => {
     assert.equal(state.hidden, 1);
   });
 
-  test("stays as it is in a browser without popovers, and a doc without one gets no button", () => {
+  test("stays as it is in a browser without popovers, and a page without one gets no button", () => {
     const { nav, state } = load({ popovers: false });
     assert.equal(nav.popover, undefined);
     assert.equal(state.bar, undefined);

@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 4
 translationKey: blyss-markdown-spice
 tags: [visualisation, data-visualisation, markdown, myst, callouts, cards, citations, diagrams, figures, formulae, latex, mermaid, scientific writing]
@@ -489,7 +490,7 @@ The sources stand in files with the ending `.bib`, in the format Bibtex. Referen
 - **Structured data**: the JSON-LD of the page names each source in the `citation` of its text, with most details of the list. The type of the entry decides the type of Schema.org: `@article` and `@inproceedings` become a `ScholarlyArticle`, `@book` a `Book`, `@incollection` a `Chapter` and `@phdthesis` a `Thesis`. An entry such as `@misc` becomes a `CreativeWork`. A DOI identifies its source (`@id`): programs then recognise the same source in other texts and on other websites.
 - **LaTeX in an entry**: accents such as `{\"o}` become letters, and `$…$` holds a formula.
 - **Words**: the labels of each language in `blyss.config.js` name the list (`references`) and give its abbreviations, such as `citationPages` for "pp.". The rules for the class `references` in `static/assets/css/main.css` style it.
-- **Table of contents**: that of a doc shows the list in italics, as it is no section of the text. The rule for the class `back-matter` in `main.css` does this.
+- **Table of contents**: it shows the list in italics, as it is no section of the text. The rule for the class `back-matter` in `main.css` does this.
 
 
 

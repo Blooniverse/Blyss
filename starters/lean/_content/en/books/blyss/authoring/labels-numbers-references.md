@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 5
 translationKey: blyss-labels-nbrs-refs
 tags: [markdown, science, figures, formulae, labels, references, scientific writing]
@@ -36,7 +37,7 @@ A label follows these rules:
 
 - **Form**: it consists of letters, digits, hyphens, underscores, full stops and colons. It starts with a letter or a digit, as in `fig-rings` or `eq:area`.
 - **One element**: it names one element of its page. The build stops at a label that stands twice. It also stops at one that is the `id` of an element of the templates, of a footnote or of a citation.
-- **Headings**: a heading has its label as its `id`, in a doc in place of [the one from its text](/en/books/blyss/authoring/books/navigation/#headings).
+- **Headings**: a heading has its label as its `id`, in place of [the one from its text](/en/books/blyss/authoring/books/navigation/#headings).
 
 
 
