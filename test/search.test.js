@@ -106,7 +106,11 @@ describe("the search field", () => {
     ...page("config", "Configuration", "Every setting. Configuration configuration configuration."),
     ...page("other", "Other", "The configuration of the host, with a search."),
     { type: "lvl2", url: "/other/#deep", hierarchy: { lvl1: "Other", lvl2: "Übersetzung" } },
-    { type: "content", url: "/other/#deep", hierarchy: { lvl1: "Other", lvl2: "Übersetzung" }, content: "Straße und Café." }
+    { type: "content", url: "/other/#deep", hierarchy: { lvl1: "Other", lvl2: "Übersetzung" }, content: "Straße und Café. Die Textübertragung." },
+    { type: "lvl3", url: "/other/#deeper", hierarchy: { lvl1: "Other", lvl2: "Übersetzung", lvl3: "Format" } },
+    { type: "content", url: "/other/#deeper", hierarchy: { lvl1: "Other", lvl2: "Übersetzung", lvl3: "Format" }, content: "Atom, in any Übersetzung." },
+    { type: "lvl2", url: "/other/#last", hierarchy: { lvl1: "Other", lvl2: "Last" } },
+    { type: "content", url: "/other/#last", hierarchy: { lvl1: "Other", lvl2: "Last" }, content: "Atom." }
   ]);
   const search = query => Array.from(findPages(words, query).results, ({ section }) => section.url);
 
@@ -119,6 +123,9 @@ describe("the search field", () => {
     assert.deepEqual(search("other übersetzung"), ["/other/#deep"]);
     assert.deepEqual(search("other cafe"), ["/other/#deep"]);
     assert.deepEqual(search("other"), ["/other/"]);
+    // So does the heading above a section.
+    assert.deepEqual(search("übersetzung atom"), ["/other/#deeper"]);
+    for (const query of ["übertragung", "uebertragung"]) assert.deepEqual(search(query), ["/other/#deep"], query);
     for (const query of ["Übersetzung", "ubersetzung", "uebersetzung"]) assert.deepEqual(search(query), ["/other/#deep"], query);
     for (const query of ["", "?", "nowhere", "configuration nowhere"]) assert.deepEqual(search(query), [], query);
   });

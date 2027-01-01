@@ -27,11 +27,19 @@ function indexSections(records) {
   const sections = new Map();
   const words = new Map();
   let page;
+  let path = []; // the sections from the top of the page down to the current one
   for (const { type, url, hierarchy, content = "", description = "", tags = [] } of records) {
-    if (type === "lvl1") page = { url, title: hierarchy.lvl1, description };
-    if (!sections.has(url)) sections.set(url, { page, url, titles: Object.values(hierarchy).slice(1), content: "" });
+    if (type === "lvl1") {
+      path = [];
+      page = { url, title: hierarchy.lvl1, description };
+    }
+    if (!sections.has(url)) {
+      const depth = Object.keys(hierarchy).length;
+      path = path.filter(section => section.depth < depth);
+      sections.set(url, { page, url, depth, above: path, titles: Object.values(hierarchy).slice(1), content: "" });
+      path = [...path, sections.get(url)];
+    }
     const section = sections.get(url);
-    if (type === "lvl1") page.top = section;
     section.content += content;
     const texts = type === "content" ? [[content, 1]] : [[Object.values(hierarchy).at(-1), type === "lvl1" ? 10 : 6], [tags.join(" "), 5], [description, 4]];
     for (const [text, weight] of texts) {
@@ -62,7 +70,7 @@ function findPages(words, query) {
     // German writes "ue" for "ü" where a keyboard lacks it.
     const plain = term.replace(/([aou])e/g, "$1");
     const exact = word => (word === term ? 1 : isLetter ? 0 : word.startsWith(term) ? .7 : word.includes(term) ? .3
-      : plain.length > 2 && plain !== term && word.startsWith(plain) ? .5 : 0);
+      : plain === term || plain.length < 3 ? 0 : word.startsWith(plain) ? .5 : plain.length > 3 && word.includes(plain) ? .2 : 0);
     const matching = rate => [...words.keys()].map(word => [word, rate(word)]).filter(([, rating]) => rating);
     let matches = matching(exact);
     // A pasted text can be one endless word, whose typos would be too many.
@@ -81,17 +89,13 @@ function findPages(words, query) {
     }
   });
   const sum = numbers => numbers.reduce((total, number) => total + number, 0);
-  const results = [...pages].filter(([, { best }]) => best.every(Boolean)).map(([page, { best, sections }]) => {
-    // What the top of a page holds, such as its title, counts for each of its sections, so that a section with a further
-    // word of the query outdoes it.
-    const shared = sections.get(page.top) ?? terms.map(() => 0);
-    let section = page.top;
-    let highest = sum(shared);
-    for (const [candidate, ratings] of sections) {
-      const rating = sum(ratings.map((own, index) => Math.max(own, shared[index])));
-      if (rating > highest) [section, highest] = [candidate, rating];
-    }
-    return { score: sum(best), section };
+  const results = [...pages.values()].filter(({ best }) => best.every(Boolean)).map(({ best, sections }) => {
+    // What the sections above one hold, such as the title of the page, counts for it too, so that it outdoes them with a
+    // further word of the query. Of two that hold the same, the upper one is the better.
+    const rated = [...sections.keys()].map(section => ({ section,
+      rating: sum(terms.map((term, index) => Math.max(...[...section.above, section].map(each => sections.get(each)?.[index] ?? 0)))) }));
+    rated.sort((left, right) => right.rating - left.rating || left.section.depth - right.section.depth);
+    return { score: sum(best), section: rated[0].section };
   });
   return { found, results: results.sort((left, right) => right.score - left.score) };
 }
