@@ -38,12 +38,14 @@ Den Rest erledigen `npx blyss build` und `npm run dev`. Eine Website ohne solche
 | Datei in `widgets/` | Was Blyss damit macht |
 | --- | --- |
 | `counter.jsx`, `counter.tsx` oder `counter.ts` | macht daraus das Modul `/widgets/counter.js` |
-| `parts/label.ts`, in einem Verzeichnis darunter | für sich nichts: Sie ist da, damit die anderen Quellen sie importieren |
+| `counter/counter.jsx`, benannt wie ihr Verzeichnis | macht daraus das Modul `/widgets/counter/counter.js` |
+| `counter/label.ts`, anders benannt als ihr Verzeichnis | für sich nichts: Sie ist da, damit andere Quellen sie importieren |
 | `recipe.mjs` oder `recipe.js` | veröffentlicht sie unverändert, wie Myst: Javascript ist ein fertiges Modul |
 | `counter.css` | veröffentlicht sie unverändert oder, wenn `counter.jsx` sie importiert, mit allem, was sie importiert |
 | `types.d.ts` | nichts: Sie enthält nur Typen |
 
 - **Javascript mit Paketen**: Lassen Sie den Namen der Datei auf `.jsx` enden, auch wenn sie kein JSX enthält. Ein Browser findet ein Paket nicht über seinen Namen. Der Build warnt vor einem fertigen Modul, das eines importiert. Der Text nennt in beiden Fällen `/widgets/counter.js`.
+- **Hilfsdateien**: Eine *Hilfsdatei* ist eine Quelle, die nur andere Quellen importieren. Die eines einzelnen Widgets gehört in dessen eigenes Verzeichnis, etwa `widgets/counter/format.ts`. Die mehrerer Widgets gehören in `widgets/_shared/`: Aus einem Verzeichnis, dessen Name mit `_` beginnt, veröffentlicht Blyss nichts. Anderswo würde Blyss zwei Arten von Hilfsdateien wie Widgets veröffentlichen: solche direkt in `widgets/` und solche mit dem Namen ihres Verzeichnisses, etwa `parts/parts.ts`.
 - **Gemeinsame Pakete**: Was mehrere Widgets verwenden, etwa React, wird einmal in `/widgets/blyss-shared/` veröffentlicht und einmal geladen.
 - **Fehler**: Bei einem Fehler in einer Quelle hält der Build an und nennt ihre Datei und Zeile, ebenso `npx blyss check`. Fehlt ein Paket, nennt er den Befehl, der es installiert.
 - **Typen**: esbuild entfernt sie, ohne sie zu prüfen; siehe [Die Typen prüfen](#die-typen-prüfen).
@@ -185,7 +187,7 @@ Auch der Build liest `tsconfig.json`. Ihre kurzen Namen unter `paths` funktionie
 
 Myst veröffentlicht nur fertige Module. Ein Widget für beide Werkzeuge wird deshalb einmal von Hand gemacht, und sein Name endet auf `.mjs`:
 
-1. Bewahren Sie die Quelle in einem Verzeichnis darunter auf, etwa `widgets/sources/counter.jsx`, wo Blyss nichts daraus macht.
+1. Bewahren Sie die Quelle in einem Verzeichnis mit anderem Namen auf, etwa `widgets/sources/counter.jsx`. Dort macht Blyss nichts daraus.
 2. Machen Sie das fertige Modul:
 
    ```bash
@@ -195,6 +197,6 @@ Myst veröffentlicht nur fertige Module. Ein Widget für beide Werkzeuge wird de
 
 3. Nennen Sie im Text `/widgets/counter.mjs`.
 
-Der Starter zeigt ein so gemachtes Widget: eine [Packliste mit Preact](/de/books/demo/widgets/packliste/). Seine Quelle liegt in `widgets/sources/`.
+Der Starter zeigt ein so gemachtes Widget: eine [Packliste mit Preact](/de/books/demo/widgets/packliste/). Seine Quelle liegt in `widgets/blyss/sources/`.
 
 Wiederholen Sie den zweiten Schritt nach jeder Änderung der Quelle. Ein solches Modul enthält alles, was es braucht, auch React. Zwei davon auf einer Seite laden React deshalb zweimal. Ein Browser nimmt jeden Namen nur einmal an, deshalb können zwei Module mit derselben Webkomponente nicht auf einer Seite stehen.

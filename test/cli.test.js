@@ -596,7 +596,7 @@ describe("a generated starter", () => {
     for (const feed of feeds) assert.ok(languages.some(language => feed === `${language}/feed.xml`) || paths.includes(feed.replace(/feed\.xml$/, "index.html")), feed);
     assert.deepEqual(await listFiles(join(site, "public")), [...await listStarterFiles(join(starter, "static")),
       ...[...componentFiles, ...rendererFiles].map(file => `components/${file}`),
-      ...(await listStarterFiles(join(starter, "widgets"))).filter(file => !file.startsWith("sources/")).map(file => `widgets/${file}`), "sitemap.xml", "staticwebapp.config.json", ...paths,
+      ...(await listStarterFiles(join(starter, "widgets"))).filter(file => !/^(_shared|blyss\/sources)\//.test(file)).map(file => `widgets/${file}`), "sitemap.xml", "staticwebapp.config.json", ...paths,
       ...notFoundPages, ...feeds, "llms.txt", ...languages.flatMap(language => [`${language}/graph.jsonld`, `${language}/search.json`]),
       // The Markdown of each page, post and doc; the build makes the lists itself.
       ...pages.filter(page => page.section !== "lists").map(page => page.path.replace(/index\.html$/, "index.md"))].sort());

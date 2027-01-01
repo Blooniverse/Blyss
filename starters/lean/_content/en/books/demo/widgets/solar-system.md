@@ -18,8 +18,8 @@ How much fits into one [widget](/en/books/demo/widgets/)? A whole solar system: 
 
 Drag the picture to turn it, and click a planet to visit it. Saturn is worth the journey.
 
-```{anywidget} /widgets/solar-system.mjs
-:css: /widgets/solar-system.css
+```{anywidget} /widgets/blyss/solar-system/solar-system.mjs
+:css: /widgets/blyss/solar-system/solar-system.css
 
 {
   "locale": "en-GB",
@@ -46,8 +46,8 @@ With the keyboard, the arrow keys turn the picture; + and − zoom. On a touch s
 The first two lines name the widget and its stylesheet. The data are yours: the language of the numbers and dates, the speed and the moments with their texts. The speed is the number of days that pass in a second, from 1 to 1000.
 
 ````markdown
-```{anywidget} /widgets/solar-system.mjs
-:css: /widgets/solar-system.css
+```{anywidget} /widgets/blyss/solar-system/solar-system.mjs
+:css: /widgets/blyss/solar-system/solar-system.css
 
 {
   "locale": "en-GB",
@@ -63,7 +63,7 @@ The first two lines name the widget and its stylesheet. The data are yours: the 
 
 ## How to
 
-1. Copy the block above into a page. The starter has `solar-system.mjs` and `solar-system.css` in `widgets/`.
+1. Copy the block above into a page. The starter has `solar-system.mjs` and `solar-system.css` in `widgets/blyss/solar-system/`.
 2. Write moments of your own, each with a `text` and a `date` from 1800 to 2050. If you like, add `"true": true` for true distances or a `zoom`. A date counts as noon in Coordinated Universal Time (UTC); for an event of a few hours, add the time, as in `"2012-06-06T01:30Z"`.
 3. Set a first date with `"start": "1969-07-20"`; without it, the picture starts today.
 4. Translate the words in `names` and `labels` for another language, as the [German translation](/de/books/demo/widgets/sonnensystem/) of this doc does.

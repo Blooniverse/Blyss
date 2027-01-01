@@ -223,8 +223,8 @@ autoplayNext: false
 -->
 
 <!--
-```{anywidget} /widgets/recipe.mjs
-:css: /widgets/recipe.css
+```{anywidget} /widgets/blyss/recipe/recipe.mjs
+:css: /widgets/blyss/recipe/recipe.css
 
 { "title": "Pfannkuchen", "label": "Portionen", "servings": 4, "ingredients": [{ "name": "Mehl", "amount": 250, "unit": "g" }, { "name": "Eier", "amount": 3 }] }
 ```

@@ -246,9 +246,11 @@
 - **Widgets**: the Myst directive `{anywidget}` shows an interactive module
   of Javascript that follows the specification of anywidget, with a
   stylesheet and data in JSON, as in
-  `` ```{anywidget} /widgets/recipe.mjs ``. Paths mean the same as in Myst,
-  and `widgets/`, which `directories.widgets` can rename, is published at
-  `/widgets/`. To use it in a website, copy
+  `` ```{anywidget} /widgets/blyss/recipe/recipe.mjs ``. Paths mean the same as in
+  Myst, and `widgets/`, which `directories.widgets` can rename, is published
+  at `/widgets/`, with its directories. The starter keeps its own widgets in
+  `widgets/blyss/`, apart from those of authors. To use the directive in a
+  website, copy
   `components/componentAnywidget/` and its text in each language from the
   starter. The Demo Book shows three: a recipe that scales with the
   servings, a packing list that is built with Preact, and a solar system in
@@ -260,6 +262,10 @@
 - **Widgets with packages and React**: Blyss makes modules of the sources
   `.jsx`, `.tsx` and `.ts` in `widgets/`, which can import packages of npm,
   such as React, and names `widgets/counter.jsx` as `/widgets/counter.js`.
+  A widget can keep its files together in a directory of its name, as in
+  `widgets/counter/counter.jsx`; the other sources there are its helpers.
+  Those of several widgets have their place in `widgets/_shared/`, of which
+  nothing is published.
   It needs `esbuild` for them, an optional peer dependency: a website that
   has such sources installs it with
   `npm install --save-exact esbuild@0.28.2`, and nothing changes for other

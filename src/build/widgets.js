@@ -84,13 +84,14 @@ function configurations(root, onFile) {
 }
 
 const asked = "asked"; // marks what the plugin itself asks esbuild to resolve
+const fromWidgets = "blyss-widgets:"; // starts a URL in a stylesheet that is relative to directories.widgets, until its place is known
 const named = "blyss-named"; // the namespace of the files that stylesheets name: esbuild reads a file once in each
 
 // Tells esbuild what a path means on a website, and onFile each file that is read, also if the build then stops. A path
 // that starts with / is a URL of the website, such as that of an image in static/, and not a path of the computer. A
-// relative one in a stylesheet of directories.widgets, whose files are published, is a URL as well: it gets the place at
-// which the stylesheet of the widget is published, /widgets/. What the stylesheet of a package names, such as the images
-// of a map, is published beside what the widgets share.
+// relative one in a stylesheet of directories.widgets, whose files are published, is a URL as well, and has to lead to the
+// same file from where the stylesheet of the widget is published (see placed). What the stylesheet of a package names, such
+// as the images of a map, is published beside what the widgets share.
 const websitePaths = (widgetsDirectory, onFile, { tellOf }) => ({
   name: "blyss",
   setup(build) {
@@ -102,7 +103,7 @@ const websitePaths = (widgetsDirectory, onFile, { tellOf }) => ({
         const found = await build.resolve(path, { kind, importer, resolveDir, pluginData: asked });
         return found.namespace === "file" && !found.external && !found.errors.length ? { ...found, namespace: named } : found;
       }
-      return { path: posix.join(dirname(relative(widgetsDirectory, importer)).split(sep).join("/"), path), external: true };
+      return { path: fromWidgets + posix.join(dirname(relative(widgetsDirectory, importer)).split(sep).join("/"), path), external: true };
     });
     build.onLoad({ filter: /./, namespace: "file" }, async ({ path }) => {
       onFile(path);
@@ -115,11 +116,18 @@ const websitePaths = (widgetsDirectory, onFile, { tellOf }) => ({
   }
 });
 
-// Makes a module of each source, given by the name of its module without .js. All are built at once, so that what several
-// of them import, such as React, is in a file that they share: a browser loads it once, and a custom element is defined
-// once. Returns what is to be published, by its path below /widgets/, each as { content, inputs } with the files that it
-// was made of, and the warnings. Nothing is written yet. directory is the real path of directories.widgets, and shown how
-// a message names it. onFile learns each file that is read and, if one is missing, the paths at which it may appear.
+// The content of a file published at a path below /widgets/, its URLs relative to directories.widgets made relative to it.
+function placed(path, content) {
+  if (!path.endsWith(".css")) return content;
+  return Buffer.from(content).toString("utf8").replaceAll(fromWidgets, "../".repeat(path.split(sep).length - 1));
+}
+
+// Makes a module of each source, given by the path of its module below /widgets/ without .js. All are built at once, so
+// that what several of them import, such as React, is in a file that they share: a browser loads it once, and a custom
+// element is defined once. Returns what is to be published, by its path below /widgets/, each as { content, inputs } with
+// the files that it was made of, and the warnings. Nothing is written yet. directory is the real path of
+// directories.widgets, and shown how a message names it. onFile learns each file that is read and, if one is missing, the
+// paths at which it may appear.
 export async function buildWidgets(root, { directory, shown }, sources, onFile) {
   const esbuild = await loadEsbuild(shown);
   const configured = configurations(root, onFile);
@@ -128,7 +136,7 @@ export async function buildWidgets(root, { directory, shown }, sources, onFile) 
   const told = ({ text, location }) => `${text}${location ? `\n  ${location.line} | ${location.lineText.trim().slice(0, 160)}` : ""}`;
   try {
     const { outputFiles, metafile, warnings } = await esbuild.build({
-      entryPoints: [...sources].map(([name, file]) => ({ in: file, out: name })),
+      entryPoints: [...sources].map(([name, file]) => ({ in: file, out: name.split(sep).join("/") })),
       absWorkingDir: root,
       nodePaths: [join(root, "node_modules")], // also for a directory outside the website, to which a link may lead
       outdir: output,
@@ -140,7 +148,10 @@ export async function buildWidgets(root, { directory, shown }, sources, onFile) 
     });
     const inputsOf = path => Object.keys(metafile.outputs[relative(root, path).split(sep).join("/")].inputs).map(name => resolve(root, name));
     return {
-      outputs: new Map(outputFiles.map(({ path, contents }) => [relative(output, path), { content: contents, inputs: inputsOf(path) }])),
+      outputs: new Map(outputFiles.map(({ path, contents }) => {
+        const name = relative(output, path);
+        return [name, { content: placed(name, contents), inputs: inputsOf(path) }];
+      })),
       warnings: warnings.map(warning => ({ file: warning.location ? fileOf(warning.location) : shown, message: told(warning) }))
     };
   } catch (error) {

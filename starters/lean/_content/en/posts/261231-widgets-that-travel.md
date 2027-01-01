@@ -89,8 +89,8 @@ Widgets that use other widgets are the part that is missing. A notebook knows ea
 
 The recipe of the starter keeps to these rules. Change the number of servings:
 
-```{anywidget} /widgets/recipe.mjs
-:css: /widgets/recipe.css
+```{anywidget} /widgets/blyss/recipe/recipe.mjs
+:css: /widgets/blyss/recipe/recipe.css
 
 {
   "title": "Punch without alcohol for New Year's Eve",

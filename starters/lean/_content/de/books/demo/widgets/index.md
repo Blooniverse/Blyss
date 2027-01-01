@@ -18,8 +18,8 @@ Manchmal soll eine Seite selbst etwas tun: ein Rezept umrechnen, einen Preis umw
 
 Wie viele Gäste kommen? Ändern Sie die Zahl, und die Mengen folgen:
 
-```{anywidget} /widgets/recipe.mjs
-:css: /widgets/recipe.css
+```{anywidget} /widgets/blyss/recipe/recipe.mjs
+:css: /widgets/blyss/recipe/recipe.css
 
 {
   "title": "Pfannkuchen",
@@ -39,8 +39,8 @@ Wie viele Gäste kommen? Ändern Sie die Zahl, und die Mengen folgen:
 Die erste Zeile nennt die Datei des Widgets und `:css:` sein Stylesheet; der Text enthält seine Daten in JSON:
 
 ````markdown
-```{anywidget} /widgets/recipe.mjs
-:css: /widgets/recipe.css
+```{anywidget} /widgets/blyss/recipe/recipe.mjs
+:css: /widgets/blyss/recipe/recipe.css
 
 {
   "title": "Pfannkuchen",
@@ -60,7 +60,7 @@ Dasselbe Widget dient jedem Rezept und jeder Sprache, denn alle seine Wörter st
 
 ## So geht's
 
-1. Legen Sie die Dateien des Widgets in `widgets/` ab, wie `recipe.mjs` und `recipe.css` des Starters.
+1. Legen Sie die Dateien des Widgets in `widgets/` oder einem Verzeichnis darin ab, wie der Starter `recipe.mjs` und `recipe.css` in `widgets/blyss/recipe/`.
 2. Nennen Sie die Datei hinter `{anywidget}` und ihr Stylesheet (falls sie eines hat) in `:css:`.
 3. Schreiben Sie unter eine Leerzeile in JSON die Daten, die das Widget erwartet. Namen und Texte stehen in doppelten Anführungszeichen, und nach dem letzten Eintrag steht kein Komma.
 4. Führen Sie `npx blyss check` aus: Es meldet, wenn eine Datei fehlt oder die Daten kein gültiges JSON sind.

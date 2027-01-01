@@ -18,8 +18,8 @@ Wie viel passt in ein einziges [Widget](/de/books/demo/widgets/)? Ein ganzes Son
 
 Ziehen Sie am Bild, um es zu drehen, und klicken Sie auf einen Planeten, um ihn zu besuchen. Saturn ist die Reise wert.
 
-```{anywidget} /widgets/solar-system.mjs
-:css: /widgets/solar-system.css
+```{anywidget} /widgets/blyss/solar-system/solar-system.mjs
+:css: /widgets/blyss/solar-system/solar-system.css
 
 {
   "locale": "de",
@@ -56,8 +56,8 @@ Mit der Tastatur drehen die Pfeiltasten das Bild; + und − zoomen. Auf einem To
 Die ersten beiden Zeilen nennen das Widget und sein Stylesheet. Die Daten gehören Ihnen: die Sprache der Zahlen und Daten, die Momente mit ihren Texten und alle Wörter auf Deutsch. Dazu kommt das Tempo: die Zahl der Tage, die in einer Sekunde vergehen (1 bis 1000).
 
 ````markdown
-```{anywidget} /widgets/solar-system.mjs
-:css: /widgets/solar-system.css
+```{anywidget} /widgets/blyss/solar-system/solar-system.mjs
+:css: /widgets/blyss/solar-system/solar-system.css
 
 {
   "locale": "de",
@@ -83,7 +83,7 @@ Die ersten beiden Zeilen nennen das Widget und sein Stylesheet. Die Daten gehör
 
 ## So geht's
 
-1. Kopieren Sie den Block oben in eine Seite. Der Starter hat `solar-system.mjs` und `solar-system.css` in `widgets/`.
+1. Kopieren Sie den Block oben in eine Seite. Der Starter hat `solar-system.mjs` und `solar-system.css` in `widgets/blyss/solar-system/`.
 2. Schreiben Sie eigene Momente, jeden mit einem `text` und einem `date` von 1800 bis 2050. Bei Bedarf kommt `"true": true` für wahre Abstände oder ein `zoom` hinzu. Ein Datum gilt als Mittag in koordinierter Weltzeit (UTC); für ein Ereignis von wenigen Stunden ergänzen Sie die Uhrzeit, wie in `"2012-06-06T01:30Z"`.
 3. Legen Sie mit `"start": "1969-07-20"` ein erstes Datum fest; ohne es beginnt das Bild heute.
 4. Übersetzen Sie für eine weitere Sprache die Wörter in `names` und `labels`. Ohne die beiden spricht das Widget Englisch, wie in der [englischen Übersetzung](/en/books/demo/widgets/solar-system/) dieses Dokuments.

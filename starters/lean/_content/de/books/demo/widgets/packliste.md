@@ -18,8 +18,8 @@ Tausende fertige Pakete in Javascript stehen frei zur Verfügung, und ein Widget
 
 Haken Sie Eingepacktes ab, ergänzen Sie Fehlendes und entfernen Sie, was zu Hause bleibt:
 
-```{anywidget} /widgets/packing-list.mjs
-:css: /widgets/packing-list.css
+```{anywidget} /widgets/blyss/packing-list/packing-list.mjs
+:css: /widgets/blyss/packing-list/packing-list.css
 
 {
   "title": "Ein Tag am See",
@@ -37,8 +37,8 @@ Haken Sie Eingepacktes ab, ergänzen Sie Fehlendes und entfernen Sie, was zu Hau
 Der Block sieht aus wie der jedes anderen Widgets. Ob ein Widget ein Paket verwendet, spielt für Ihren Text keine Rolle:
 
 ````markdown
-```{anywidget} /widgets/packing-list.mjs
-:css: /widgets/packing-list.css
+```{anywidget} /widgets/blyss/packing-list/packing-list.mjs
+:css: /widgets/blyss/packing-list/packing-list.css
 
 {
   "title": "Ein Tag am See",
@@ -56,7 +56,7 @@ Alle Wörter stehen in den Daten. Für `{count}`, `{total}` und `{item}` setzt d
 
 ## So geht's
 
-1. Kopieren Sie den Block oben in eine Seite. Der Starter hat `packing-list.mjs` und `packing-list.css` in `widgets/`.
+1. Kopieren Sie den Block oben in eine Seite. Der Starter hat `packing-list.mjs` und `packing-list.css` in `widgets/blyss/packing-list/`.
 2. Schreiben Sie einen eigenen `title` und eigene `items`.
 3. Übersetzen Sie für eine andere Sprache auch die übrigen Texte, wie es die [englische Übersetzung](/en/books/demo/widgets/packing-list/) dieses Dokuments tut.
 
@@ -64,11 +64,11 @@ Die Seite behält keine Änderungen: Lädt sie neu, beginnt die Liste von vorn. 
 
 ### Das Widget selbst ändern
 
-Seine Quelle ist `widgets/sources/packing-list.jsx`: etwa 50 Zeilen in JSX, das HTML innerhalb von Javascript schreibt. Haben Sie sie geändert, machen Sie die fertige Datei neu:
+Seine Quelle ist `widgets/blyss/sources/packing-list.jsx`: etwa 50 Zeilen in JSX, das HTML innerhalb von Javascript schreibt. Haben Sie sie geändert, machen Sie die fertige Datei neu:
 
 ```bash
 npm install --no-save preact@11.3.0 esbuild@0.28.2
-npx esbuild widgets/sources/packing-list.jsx --bundle --format=esm --jsx=automatic --minify --outfile=widgets/packing-list.mjs
+npx esbuild widgets/blyss/sources/packing-list.jsx --bundle --format=esm --jsx=automatic --minify --outfile=widgets/blyss/packing-list/packing-list.mjs
 ```
 
 ## Mehr erfahren

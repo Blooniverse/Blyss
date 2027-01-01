@@ -404,6 +404,7 @@ Paths mean the same as in Myst:
 
 - A path that starts with `/` also finds a file in `static/`, as every link of Blyss does. This goes beyond Myst.
 - Keep a widget of several files in `widgets/`. Myst copies only the module that the text names, so for both tools, a module is a single file. A file elsewhere (such as one beside the text) is published alone and under a name of its own. It therefore cannot load the files beside it.
+- A widget can have a directory of its own: the text names `widgets/counter/counter.mjs` as `/widgets/counter/counter.mjs`. The starter keeps its widgets in `widgets/blyss/`, apart from yours. A source can have one too if it is named after it, such as [`widgets/counter/counter.jsx`](/en/books/blyss/components/widgets-with-packages/#which-files-do-what).
 - `directories.widgets` in `blyss.config.js` names another directory than `widgets/`. In it, a name that starts with `.` or `_` is not published.
 - In `blyss.config.js`, a relative path starts at the folder of the website.
 - A missing file stops the build, and so does a file that both `widgets/` and `static/widgets/` hold.

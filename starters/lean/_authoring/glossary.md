@@ -29,7 +29,8 @@ The terms of the website in each of its languages. Add a column for each further
 | component block, block | Komponentenblock, Block | A directive that shows a component, such as `{componentSlider}` |
 | data file | Datendatei | `<name>.data.js` of a component, which the build runs |
 | widget | Widget | A module of Javascript in `widgets/` that `{anywidget}` shows |
-| source, of a widget | Quelle | A file in `widgets/` of which Blyss makes a module, such as `counter.jsx` |
+| source, of a widget | Quelle | A file in `widgets/` of which Blyss makes a module, such as `counter.jsx` or `counter/counter.jsx` |
+| helper, of widgets | Hilfsdatei | A source that only other sources import, such as `_shared/format.ts` |
 | plugin | Plugin | The general word; in Blyss, a component is one |
 | extension | Erweiterung | The general word, as for Sphinx; Blyss has no term of its own for it |
 | module | Modul | A file of Javascript that exports something, such as a widget; in Drupal, a package |

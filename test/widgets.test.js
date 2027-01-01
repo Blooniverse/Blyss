@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { lstat, mkdir, mkdtemp, readdir, readFile, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, join } from "node:path";
+import { basename, join, sep } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { prepare } from "../src/build/build.js";
@@ -15,8 +15,9 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const cli = join(root, "bin", "blyss.js");
 const starter = join(root, "starters", "lean");
 
-// What the starter publishes in widgets/: its directory sources/ only holds what finished modules are made of.
-const starterWidgets = (await readdir(join(starter, "widgets"), { withFileTypes: true })).filter(entry => entry.isFile() && isPublished(entry.name)).map(({ name }) => name);
+// What the starter publishes in widgets/blyss/: its directory sources/ only holds what finished modules are made of.
+const starterWidgets = (await readdir(join(starter, "widgets"), { recursive: true }))
+  .filter(file => file.split(sep).every(isPublished) && !file.startsWith(join("blyss", "sources")));
 
 describe("a site with widgets", () => {
   let site;
@@ -44,26 +45,26 @@ describe("a site with widgets", () => {
   after(() => rm(site, { recursive: true, force: true }));
 
   test("finds the files of a widget as MyST does, and those of static/, and publishes them", async () => {
-    await write("```{anywidget} /widgets/recipe.mjs\n:css: /widgets/recipe.css\n:class: wide tall\n\n" +
+    await write("```{anywidget} /widgets/blyss/recipe/recipe.mjs\n:css: /widgets/blyss/recipe/recipe.css\n:class: wide tall\n\n" +
       '{ "text": "</script><b>", "list": [1, true, null] }\n```\n\n' +
-      "- Item\n\n  :::{anywidget} ../../../widgets/recipe.mjs\n  :::\n\n```{anywidget} ./near.mjs\n```\n\n```{anywidget} near.mjs?theme=dark\n{}\n```\n\n" +
+      "- Item\n\n  :::{anywidget} ../../../widgets/blyss/recipe/recipe.mjs\n  :::\n\n```{anywidget} ./near.mjs\n```\n\n```{anywidget} near.mjs?theme=dark\n{}\n```\n\n" +
       "```{anywidget} /lib/far.mjs\n```\n\n```{anywidget} /scripts/still.js?v=2\n```\n\n```{anywidget} ../../../static/scripts/still.js\n```\n\n" +
       "```{anywidget} https://example.org/remote.mjs\n:css: https://example.org/remote.css\n```\n\n" +
-      '```{componentAnywidget}\n---\nmodule: /widgets/recipe.mjs\n---\n{ "value": 1 }\n```\n\n```{anywidget} /widgets/my recipe.mjs\n```\n\n```{anywidget} /widgets/parts/my part#1.mjs\n```\n');
+      '```{componentAnywidget}\n---\nmodule: /widgets/blyss/recipe/recipe.mjs\n---\n{ "value": 1 }\n```\n\n```{anywidget} /widgets/my recipe.mjs\n```\n\n```{anywidget} /widgets/parts/my part#1.mjs\n```\n');
     const result = run(["build"]);
     assert.equal(result.status, 0, result.stderr);
     const widgets = widgetsOf(await page("en/pages/widgets"));
     const [near, dark, far] = [["near"], ["near", "\\?theme=dark"], ["far"]].map(([name, query = ""]) =>
       new RegExp(`^/components/blyss-files/${name}-[0-9a-f]{10}\\.mjs${query}$`));
-    const expected = ["/widgets/recipe.mjs", "/widgets/recipe.mjs", near, dark, far, "/scripts/still.js?v=2", "/scripts/still.js",
-      "https://example.org/remote.mjs", "/widgets/recipe.mjs", "/widgets/my%20recipe.mjs", "/widgets/parts/my%20part%231.mjs"];
+    const expected = ["/widgets/blyss/recipe/recipe.mjs", "/widgets/blyss/recipe/recipe.mjs", near, dark, far, "/scripts/still.js?v=2", "/scripts/still.js",
+      "https://example.org/remote.mjs", "/widgets/blyss/recipe/recipe.mjs", "/widgets/my%20recipe.mjs", "/widgets/parts/my%20part%231.mjs"];
     assert.equal(widgets.length, expected.length);
     for (const [index, module] of expected.entries()) {
       if (typeof module === "string") assert.equal(widgets[index].module, module);
       else assert.match(widgets[index].module, module);
       assert.equal(widgets[index].id, `componentAnywidget-${index + 1}`);
     }
-    assert.deepEqual([widgets[0].css, widgets[0].classes, widgets[0].names], ["/widgets/recipe.css", "component wide tall", "wide tall"]);
+    assert.deepEqual([widgets[0].css, widgets[0].classes, widgets[0].names], ["/widgets/blyss/recipe/recipe.css", "component wide tall", "wide tall"]);
     assert.equal(widgets[7].css, "https://example.org/remote.css");
     assert.equal(widgets[0].data, '{"text":"\\u003c/script>\\u003cb>","list":[1,true,null]}');
     assert.deepEqual([widgets[1].data, widgets[8].data], ["{}", '{"value":1}']);
@@ -117,15 +118,15 @@ describe("a site with widgets", () => {
   });
 
   test("refuses a file that would be published twice, but follows a link to static/", async () => {
-    await write("```{anywidget} /widgets/recipe.mjs\n```\n");
-    const twin = join(site, "static", "widgets");
-    await mkdir(twin);
+    await write("```{anywidget} /widgets/blyss/recipe/recipe.mjs\n```\n");
+    const twin = join(site, "static", "widgets", "blyss", "recipe");
+    await mkdir(twin, { recursive: true });
     await writeFile(join(twin, "recipe.mjs"), "export default {};\n");
     try {
-      assert.equal(run(["build"]).stderr, `Cannot build with ${join("widgets", "recipe.mjs")} and ${join("static", "widgets", "recipe.mjs")}: ` +
-        "both would be published at /widgets/recipe.mjs.\nRemove or rename one of them.\n");
+      assert.equal(run(["build"]).stderr, `Cannot build with ${join("widgets", "blyss", "recipe", "recipe.mjs")} and ${join("static", "widgets", "blyss", "recipe", "recipe.mjs")}: ` +
+        "both would be published at /widgets/blyss/recipe/recipe.mjs.\nRemove or rename one of them.\n");
     } finally {
-      await rm(twin, { recursive: true });
+      await rm(join(site, "static", "widgets"), { recursive: true });
     }
     // As for MyST, which looks for /scripts/still.js in the folder of the website.
     await symlink(join(site, "static", "scripts"), join(site, "scripts"), "junction");
@@ -139,7 +140,7 @@ describe("a site with widgets", () => {
   });
 
   test("publishes the files that links in widgets/ lead to, and stops before it writes if one leads nowhere", async () => {
-    await write("```{anywidget} /widgets/recipe.mjs\n```\n\n```{anywidget} /widgets/again/recipe.mjs\n```\n");
+    await write("```{anywidget} /widgets/blyss/recipe/recipe.mjs\n```\n\n```{anywidget} /widgets/again/blyss/recipe/recipe.mjs\n```\n");
     const widgets = join(site, "widgets");
     const shared = `${site}-shared`;
     const output = join(site, "public", "widgets");
@@ -152,7 +153,7 @@ describe("a site with widgets", () => {
       for (const { module } of widgetsOf(await page("en/pages/widgets"))) assert.ok((await lstat(join(site, "public", module))).isFile(), module);
       for (const path of [output, join(output, "linked")]) assert.ok((await lstat(path)).isDirectory(), path);
       assert.ok((await lstat(join(output, "linked", "far.mjs"))).isFile());
-      assert.deepEqual((await readdir(output)).sort(), ["linked", "my recipe.mjs", "parts", ...starterWidgets].sort());
+      assert.deepEqual((await readdir(output)).sort(), ["blyss", "linked", "my recipe.mjs", "parts"]);
       // A server watches these files, which are in none of the directories that it watches.
       const files = [];
       const [contentDirectory, publicDirectory, staticDirectory] = ["_content", "public", "static"].map(name => join(site, name));
@@ -160,7 +161,7 @@ describe("a site with widgets", () => {
       assert.deepEqual(files, [join(widgets, "linked", "far.mjs")]);
       await symlink(join(site, "gone"), join(shared, "gone"), "junction");
       assert.equal(run(["build"]).stderr, `Cannot build with ${join("widgets", "gone")}: this link leads to no file.\nRemove it, or put the file back.\n`);
-      assert.ok((await readdir(output)).includes("recipe.mjs"));
+      assert.ok((await readdir(output)).includes("blyss"));
       await rm(join(shared, "gone"));
     } finally {
       for (const name of ["linked", "again"]) await rm(join(shared, name));
@@ -198,7 +199,7 @@ describe("a site with widgets", () => {
   test("starts a relative path where it is set: in a block, in blyss.config.js or in the text of a component", async () => {
     const file = join(site, "blyss.config.js");
     const config = await readFile(file, "utf8");
-    const own = config.replace(/^  components: \{$/m, '$&\n    componentAnywidget: { css: "./widgets/recipe.css" },\n    componentCover: { cover: "./nowhere.svg" },');
+    const own = config.replace(/^  components: \{$/m, '$&\n    componentAnywidget: { css: "./widgets/blyss/recipe/recipe.css" },\n    componentCover: { cover: "./nowhere.svg" },');
     assert.notEqual(own, config);
     await writeFile(file, own);
     const cover = join(site, "components", "componentCover");
@@ -215,7 +216,7 @@ describe("a site with widgets", () => {
       assert.equal(result.status, 0, result.stderr);
       const html = await page("en/pages/widgets");
       const [{ module, css }] = widgetsOf(html);
-      assert.equal(css, "/widgets/recipe.css");
+      assert.equal(css, "/widgets/blyss/recipe/recipe.css");
       assert.match(module, /^\/components\/blyss-files\/near-/);
       for (const hours of ["", "nine and ten"]) assert.ok(html.includes(`<img class="cover" src="/scripts/still.js" alt="${hours}">`), hours);
       // Another component can name a video that ends in .ts, or Javascript to download: neither has to run in a browser.
@@ -505,7 +506,7 @@ describe("the host of the widgets of the starter", () => {
 describe("the solar system of the starter", () => {
   let positionOf;
   let timeOf;
-  before(async () => ({ positionOf, timeOf } = await import(pathToFileURL(join(starter, "widgets", "solar-system.mjs")).href)));
+  before(async () => ({ positionOf, timeOf } = await import(pathToFileURL(join(starter, "widgets", "blyss", "solar-system", "solar-system.mjs")).href)));
   const fromEarth = (name, time) => {
     const earth = positionOf("earth", time);
     return (name === "sun" ? [0, 0, 0] : positionOf(name, time)).map((value, axis) => value - earth[axis]);

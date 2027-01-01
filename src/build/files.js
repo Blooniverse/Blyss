@@ -22,16 +22,17 @@ const packageIn = text => text.matchAll(atStart).map(([, , , name]) => name).fin
 // a text can be taken there: a relative one starts at the directory of the text, and one that starts with / at the
 // folder of the website. In Blyss, such a path is also a URL of the website, that of a file in static/ or in
 // directories.widgets, which is published at /widgets/: a source there, such as counter.jsx, as the module that is made of
-// it, /widgets/counter.js (see widgets.js). A file elsewhere, such as one beside the text, is published with a name of its
-// own, which its content gives it. onFile learns each path at which the build looks for a file, so that a server can watch
-// it (see tellServer in watch.js).
+// it, /widgets/counter.js (see widgets.js). In a directory there, only the source that is named after it makes a module,
+// such as counter/counter.jsx: the others are parts that sources import. A file elsewhere, such as one beside the text, is
+// published with a name of its own, which its content gives it. onFile learns each path at which the build looks for a
+// file, so that a server can watch it (see tellServer in watch.js).
 export async function namedFiles(projectDir, { contentDirectory, publicDirectory, staticDirectory, widgetsDirectory }, onFile = () => {}) {
   const root = resolve(projectDir);
   const shown = path => relative(root, path);
   const urlBelow = (directory, path) => relative(directory, path).split(sep).join("/");
   const [realStatic, realWidgets] = await Promise.all([staticDirectory, widgetsDirectory].map(realOf));
   const widgets = new Map(); // the files in directories.widgets that are published as they are, by their paths below it
-  const sources = new Map(); // the sources of widgets directly in it, by the names of their modules without .js
+  const sources = new Map(); // the sources of which modules are made, by the paths of these below it without .js
   const copies = new Map(); // what is published of the files elsewhere, by its path in the output
   const checked = new Set(); // the modules whose imports have been looked at
   const warnings = new Map(); // what an author is warned of, by the file and the message
@@ -39,7 +40,9 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
 
   const onlyThere = "Blyss makes modules for browsers only of sources in directories.widgets, outside static/";
   const moduleOf = path => basename(path, extname(path));
-  const publishedAs = path => (isSource(path) ? `${moduleOf(path)}.js` : basename(path));
+  // Whether a module is made of the source at a path below directories.widgets.
+  const makesModule = name => !name.endsWith(".d.ts") && (!name.includes(sep) || basename(dirname(name)) === moduleOf(name));
+  const publishedAs = path => join(dirname(relative(widgetsDirectory, path)), isSource(path) ? `${moduleOf(path)}.js` : basename(path)).split(sep).join("/");
   const inCase = (name, other) => (name === other ? "" : ", as macOS and Windows ignore the case of a name");
   const taken = (source, other) => new BlyssError(`Cannot build with ${shown(source)} and ${shown(other)}: both would be published at ` +
     `/widgets/${publishedAs(source)}${inCase(publishedAs(source), publishedAs(other))}.\nRemove or rename one of them.`);
@@ -70,8 +73,8 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
     if (!info) throw new BlyssError(`Cannot build with ${shown(path)}: this link leads to no file.\nRemove it, or put the file back.`);
     if (!info.isDirectory() && isSource(name)) {
       // The other sources are only imported by these, and a .d.ts holds nothing but types.
-      if (name.includes(sep) || name.endsWith(".d.ts")) return;
-      const module = moduleOf(name);
+      if (!makesModule(name)) return;
+      const module = join(dirname(name), moduleOf(name));
       const other = [...sources.keys()].find(other => folded(other) === folded(module));
       if (other !== undefined) throw taken(sources.get(other), path);
       sources.set(module, path);
@@ -188,16 +191,18 @@ export async function namedFiles(projectDir, { contentDirectory, publicDirectory
       const listed = inWidgets !== undefined && widgets.has(join(...inWidgets.split("/")));
       if (isSource(file)) {
         const [module] = [...sources].find(([, source]) => source === file) ?? [];
-        if (module !== undefined) return { requirement: `the path of the module that Blyss makes of ${shown(file)}: "/widgets/${module}.js"` };
+        if (module !== undefined) return { requirement: `the path of the module that Blyss makes of ${shown(file)}: "/widgets/${module.split(sep).join("/")}.js"` };
         if (inWidgets !== undefined) {
-          return { requirement: `the path of a widget: ${shown(file)} is only for the sources in ${shown(widgetsDirectory)}/ to import. Move it there` };
+          return { requirement: `the path of a widget: ${shown(file)} is only for other sources to import. ` +
+            `Blyss makes modules of the sources directly in ${shown(widgetsDirectory)}/, and of one named after its directory, such as counter/counter.jsx` };
         }
         if (asModule) return { requirement: `the path of a module that a browser can run, which ${shown(file)} is not: ${onlyThere}` };
       }
       const imported = asModule && /\.m?js$/.test(file) && !checked.has(file) && packageIn(await readFile(file, "utf8"));
       if (asModule) checked.add(file);
       if (imported) {
-        const module = basename(file, extname(file));
+        const own = inWidgets !== undefined && makesModule(join(...inWidgets.split("/")));
+        const module = own ? inWidgets.slice(0, -extname(file).length) : moduleOf(file);
         warn(shown(file), `It imports "${imported}", a package, which a browser cannot find by its name. ${isApart
           ? `Make it ${shown(join(widgetsDirectory, `${module}.jsx`))}, which Blyss builds with its packages, and name /widgets/${module}.js in the text`
           : onlyThere}.`);

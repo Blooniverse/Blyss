@@ -92,6 +92,48 @@ describe("the sources of widgets", () => {
     delete globalThis.tinyLoads;
   });
 
+  test("become modules in a directory as well, if they are named after it", async () => {
+    await put(sources);
+    const nested = {
+      "widgets/_shared/_shared.ts": 'export const mark: string = "!";\n',
+      "widgets/own/six/six.jsx": 'import { mark } from "../../_shared/_shared";\nimport { label } from "./label";\nimport "./six.css";\nimport "../../parts/base.css";\nexport default { render: () => <p>{label + mark}</p> };\n',
+      "widgets/own/six/label.ts": 'export const label: string = "six";\n',
+      "widgets/own/six/six.css": "p { background: url(six.png); }\nq { background: url(../../../assets/c.svg); }\n",
+      "widgets/own/six/six.d.ts": "export {};\n"
+    };
+    const [source, finished] = [join("widgets", "own", "six", "six.jsx"), join("widgets", "own", "six", "six.js")];
+    try {
+      await put(nested);
+      await show("/widgets/own/six/six.js\n:css: /widgets/own/six/six.css", "/widgets/one.js");
+      const result = run(["build"]);
+      assert.equal(result.status, 0, result.stderr);
+      assert.deepEqual(urlsOf(await page()), [["/widgets/own/six/six.js", "/widgets/own/six/six.css"], ["/widgets/one.js", ""]]);
+      assert.deepEqual((await published()).filter(file => /^(own|_shared)\//.test(file)), ["own/six/six.css", "own/six/six.js"]);
+      // Each URL leads from the published stylesheet to the same file as from its source.
+      const at = "https://example.com/widgets/own/six/six.css";
+      const css = await readFile(join(site, "public", "widgets", "own", "six", "six.css"), "utf8");
+      assert.deepEqual([...css.matchAll(/url\("?([^")]*)/g)].map(([, url]) => new URL(url, at).pathname).sort(),
+        ["/assets/a.svg", "/assets/b.svg", "/assets/c.svg", "/widgets/own/six/six.png", "/widgets/parts/d.png"]);
+      await put({ "public/package.json": '{ "type": "module" }' });
+      const { default: six } = await import(pathToFileURL(join(site, "public", "widgets", "own", "six", "six.js")).href);
+      assert.deepEqual(six.render(), { type: "p", props: { children: "six!" } });
+
+      await show("/widgets/own/six/six.jsx");
+      assert.equal(run(["build"]).stderr, `Cannot build ${text}: its {anywidget} block cannot use module "/widgets/own/six/six.jsx", ` +
+        `which must be the path of the module that Blyss makes of ${source}: "/widgets/own/six/six.js".\n`);
+      await put({ "widgets/own/six/six.js": 'import { greet } from "tiny";\nexport default { render: greet };\n' });
+      assert.equal(run(["build"]).stderr, `Cannot build with ${source} and ${finished}: both would be published at /widgets/own/six/six.js.\nRemove or rename one of them.\n`);
+      await rm(join(site, source));
+      await show("/widgets/own/six/six.js");
+      assert.deepEqual(JSON.parse(run(["check", "--json"]).stdout).warnings.filter(({ message }) => message.startsWith("It imports")), [{ file: finished,
+        message: 'It imports "tiny", a package, which a browser cannot find by its name. ' +
+          `Make it ${source}, which Blyss builds with its packages, and name /widgets/own/six/six.js in the text.` }]);
+    } finally {
+      await rm(join(site, "widgets", "own"), { recursive: true });
+      await rm(join(site, "widgets", "_shared", "_shared.ts"));
+    }
+  });
+
   test("stop the build and the check with what is wrong and what helps", async () => {
     await put(sources);
     await show("/widgets/one.js");
@@ -150,8 +192,8 @@ describe("the sources of widgets", () => {
         cannot(`"/${file.replace("static/", "")}", which must be the path of a module that a browser can run, which ${join(...file.split("/"))} is not: ` +
           "Blyss makes modules for browsers only of sources in directories.widgets, outside static/"), `/${file.replace("static/", "")}`]),
       [{}, cannot(`"/widgets/one.jsx", which must be the path of the module that Blyss makes of ${one}: "/widgets/one.js"`), "/widgets/one.jsx"],
-      [{}, cannot(`"/widgets/parts/who.ts", which must be the path of a widget: ${join("widgets", "parts", "who.ts")} is only for the sources in widgets/ to import. ` +
-        "Move it there"), "/widgets/parts/who.ts"]
+      [{}, cannot(`"/widgets/parts/who.ts", which must be the path of a widget: ${join("widgets", "parts", "who.ts")} is only for other sources to import. ` +
+        "Blyss makes modules of the sources directly in widgets/, and of one named after its directory, such as counter/counter.jsx"), "/widgets/parts/who.ts"]
     ]) {
       await put(files);
       if (block) await show(block);

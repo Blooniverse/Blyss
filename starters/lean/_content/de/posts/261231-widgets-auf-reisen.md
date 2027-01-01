@@ -89,8 +89,8 @@ Anders liegt es bei `save_changes` und `send`. Sie bringen Daten zu Python, und 
 
 Das Rezept des Starters hält sich an diese Regeln. Ändern Sie die Zahl der Gläser:
 
-```{anywidget} /widgets/recipe.mjs
-:css: /widgets/recipe.css
+```{anywidget} /widgets/blyss/recipe/recipe.mjs
+:css: /widgets/blyss/recipe/recipe.css
 
 {
   "title": "Punsch ohne Alkohol für Silvester",

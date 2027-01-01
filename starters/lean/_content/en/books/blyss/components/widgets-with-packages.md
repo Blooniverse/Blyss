@@ -38,12 +38,14 @@ A [widget](/en/books/blyss/components/#widgets) in plain Javascript needs no too
 | File in `widgets/` | What Blyss does with it |
 | --- | --- |
 | `counter.jsx`, `counter.tsx` or `counter.ts` | makes the module `/widgets/counter.js` of it |
-| `parts/label.ts`, in a directory below | nothing by itself: it is there for the other sources to import |
+| `counter/counter.jsx`, named after its directory | makes the module `/widgets/counter/counter.js` of it |
+| `counter/label.ts`, with another name than its directory | nothing by itself: it is there for other sources to import |
 | `recipe.mjs` or `recipe.js` | publishes it as it is, as Myst does: Javascript is a finished module |
 | `counter.css` | publishes it as it is or, if `counter.jsx` imports it, with all that it imports |
 | `types.d.ts` | nothing: it holds only types |
 
 - **Javascript with packages**: let the name of its file end in `.jsx`, also if it holds no JSX. A browser cannot find a package by its name, and the build warns of a finished module that imports one. The text names `/widgets/counter.js` in both cases.
+- **Helpers**: a *helper* is a source that only other sources import. Keep that of a single widget in the widget's own directory, such as `widgets/counter/format.ts`. Those of several widgets belong in `widgets/_shared/`: Blyss publishes nothing of a directory whose name starts with `_`. Elsewhere, Blyss would publish two kinds of helpers as if they were widgets: those directly in `widgets/` and those with the name of their directory, such as `parts/parts.ts`.
 - **Shared packages**: what several widgets use, such as React, is published once, in `/widgets/blyss-shared/`, and loaded once.
 - **Mistakes**: the build stops at an error in a source and names its file and its line, as does `npx blyss check`. A package that is missing is named with the command that installs it.
 - **Types**: esbuild removes them without checking them; see [Check the types](#check-the-types).
@@ -185,7 +187,7 @@ The build reads `tsconfig.json` as well. Short names that you set in its `paths`
 
 Myst publishes finished modules only. A widget for both tools is therefore made once by hand, and its name ends in `.mjs`:
 
-1. Keep the source in a directory below, such as `widgets/sources/counter.jsx`, where Blyss makes nothing of it.
+1. Keep the source in a directory of another name, such as `widgets/sources/counter.jsx`. Blyss makes nothing of it there.
 2. Make the finished module:
 
    ```bash
@@ -195,6 +197,6 @@ Myst publishes finished modules only. A widget for both tools is therefore made 
 
 3. Name `/widgets/counter.mjs` in the text.
 
-The starter shows a widget made in this way: a [packing list with Preact](/en/books/demo/widgets/packing-list/). Its source is in `widgets/sources/`.
+The starter shows a widget made in this way: a [packing list with Preact](/en/books/demo/widgets/packing-list/). Its source is in `widgets/blyss/sources/`.
 
 Repeat the second step after each change of the source. Such a module holds all that it needs, also React. Two of them on one page therefore load React twice. A browser takes each name only once, so two modules with the same web component cannot stand on one page.
