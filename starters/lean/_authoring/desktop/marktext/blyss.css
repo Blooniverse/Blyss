@@ -1,6 +1,7 @@
 /** Blyss **/
 
 /* The look of static/assets/css/main.css for the exports of Marktext. Its first line names the theme in Marktext.
+   It goes into the folder themes/export/, not into the field Custom CSS, which takes blyss-editor.css.
    Marktext adds these rules after its Github style; for a PDF, it puts them into @media print. */
 
 :root {
@@ -109,7 +110,7 @@
 
 /* The gradient frame and the text column of a website, in exported HTML only: a PDF has the margins of its pages. */
 @media screen {
-  body {
+  body:has(.markdown-body) {
     box-sizing: border-box;
     min-height: 100vh;
     margin: 0;
