@@ -223,8 +223,8 @@ autoplayNext: false
 -->
 
 <!--
-```{anywidget} /widgets/recipe.mjs
-:css: /widgets/recipe.css
+```{anywidget} /widgets/blyss/recipe/recipe.mjs
+:css: /widgets/blyss/recipe/recipe.css
 
 { "title": "Pancakes", "label": "Servings", "servings": 4, "ingredients": [{ "name": "flour", "amount": 250, "unit": "g" }, { "name": "eggs", "amount": 3 }] }
 ```

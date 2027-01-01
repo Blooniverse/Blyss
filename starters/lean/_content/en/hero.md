@@ -31,8 +31,8 @@ Build and preview locally, then publish the static site: The Blyss SSG (static s
 ::::
 
 
-```{anywidget} /widgets/solar-system.mjs
-:css: /widgets/solar-system.css
+```{anywidget} /widgets/blyss/solar-system/solar-system.mjs
+:css: /widgets/blyss/solar-system/solar-system.css
 
 {
   "locale": "en-GB",

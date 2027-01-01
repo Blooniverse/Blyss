@@ -18,8 +18,8 @@ Thousands of ready-made packages of Javascript are free to use, and a widget can
 
 Tick off what is in the bag, add what is missing, and remove what stays at home:
 
-```{anywidget} /widgets/packing-list.mjs
-:css: /widgets/packing-list.css
+```{anywidget} /widgets/blyss/packing-list/packing-list.mjs
+:css: /widgets/blyss/packing-list/packing-list.css
 
 {
   "title": "A day at the lake",
@@ -37,8 +37,8 @@ Tick off what is in the bag, add what is missing, and remove what stays at home:
 The block looks like that of any other widget. Whether a widget uses a package makes no difference to your text:
 
 ````markdown
-```{anywidget} /widgets/packing-list.mjs
-:css: /widgets/packing-list.css
+```{anywidget} /widgets/blyss/packing-list/packing-list.mjs
+:css: /widgets/blyss/packing-list/packing-list.css
 
 {
   "title": "A day at the lake",
@@ -56,7 +56,7 @@ All words are in the data. `{count}`, `{total}` and `{item}` stand for what the 
 
 ## How to
 
-1. Copy the block above into a page. The starter has `packing-list.mjs` and `packing-list.css` in `widgets/`.
+1. Copy the block above into a page. The starter has `packing-list.mjs` and `packing-list.css` in `widgets/blyss/packing-list/`.
 2. Write a `title` and `items` of your own.
 3. Translate the other texts too for another language, as the [German translation](/de/books/demo/widgets/packliste/) of this doc does.
 
@@ -64,11 +64,11 @@ The page keeps no changes: when it loads again, the list starts afresh. Compress
 
 ### Change the widget itself
 
-Its source is `widgets/sources/packing-list.jsx`: about 50 lines in JSX, which writes HTML within Javascript. Once you have changed it, make the finished file anew:
+Its source is `widgets/blyss/sources/packing-list.jsx`: about 50 lines in JSX, which writes HTML within Javascript. Once you have changed it, make the finished file anew:
 
 ```bash
 npm install --no-save preact@11.3.0 esbuild@0.28.2
-npx esbuild widgets/sources/packing-list.jsx --bundle --format=esm --jsx=automatic --minify --outfile=widgets/packing-list.mjs
+npx esbuild widgets/blyss/sources/packing-list.jsx --bundle --format=esm --jsx=automatic --minify --outfile=widgets/blyss/packing-list/packing-list.mjs
 ```
 
 ## Learn more

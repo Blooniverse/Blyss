@@ -404,6 +404,7 @@ Pfade bedeuten dasselbe wie in Myst:
 
 - Auch eine Datei in `static/` findet ein Pfad, der mit `/` beginnt, wie jeder Link in Blyss. Das geht über Myst hinaus.
 - Legen Sie ein Widget aus mehreren Dateien in `widgets/` ab. Myst kopiert nur das Modul, das der Text nennt. Deshalb ist ein Modul für beide Werkzeuge eine einzige Datei. Eine Datei an einem anderen Ort (etwa neben dem Text) wird allein und unter einem eigenen Namen veröffentlicht. Sie kann deshalb die Dateien neben ihr nicht laden.
+- Ein Widget kann ein eigenes Verzeichnis haben: Der Text nennt `widgets/counter/counter.mjs` als `/widgets/counter/counter.mjs`. Der Starter bewahrt seine Widgets in `widgets/blyss/` auf, getrennt von Ihren. Nur eine Quelle, etwa `counter.jsx`, muss direkt in `widgets/` liegen: Aus einer in einem Verzeichnis darunter macht Blyss kein Modul.
 - `directories.widgets` in `blyss.config.js` nennt ein anderes Verzeichnis als `widgets/`. Darin werden Namen mit `.` oder `_` am Anfang nicht veröffentlicht.
 - In `blyss.config.js` beginnt ein relativer Pfad im Ordner der Website.
 - Eine fehlende Datei stoppt den Build, ebenso eine Datei, die sowohl `widgets/` als auch `static/widgets/` enthalten.

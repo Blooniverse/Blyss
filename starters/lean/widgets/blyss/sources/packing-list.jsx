@@ -22,11 +22,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
-// The source of the widget in ../packing-list.mjs: a list of things to pack, which visitors tick off, add and remove.
+// The source of the widget in ../packing-list/packing-list.mjs: a list of things to pack, which visitors tick off,
+// add and remove.
 // Blyss makes nothing of a source in this directory, so that a website needs neither Preact nor esbuild to show the
 // widget. After a change here, make the finished module anew, in the folder of the website:
 //   npm install --no-save preact@11.3.0 esbuild@0.28.2
-//   npx esbuild widgets/sources/packing-list.jsx --bundle --format=esm --jsx=automatic --minify --outfile=widgets/packing-list.mjs
+//   npx esbuild widgets/blyss/sources/packing-list.jsx --bundle --format=esm --jsx=automatic --minify --outfile=widgets/blyss/packing-list/packing-list.mjs
 // The data of the widget are
 // - title and items: the text above the list, and the names of the things on it;
 // - packed and done: how many are packed, with {count} and {total}, and what stands there once all are;

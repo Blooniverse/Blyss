@@ -70,8 +70,8 @@ Die Karten stehen nebeneinander, wo Platz ist, und sonst untereinander. [Raster 
 
 Raster und Karten ordnen einen Text an. Mit `{anywidget}` kann eine Seite auch auf ihre Leserinnen und Leser reagieren. Ein Beispiel aus dem Artikel über Chatgpt ist ein Rezept, das sich der Zahl der Bagels anpasst. Probieren Sie es mit Pfannkuchen aus und ändern Sie die Zahl der Portionen:
 
-```{anywidget} /widgets/recipe.mjs
-:css: /widgets/recipe.css
+```{anywidget} /widgets/blyss/recipe/recipe.mjs
+:css: /widgets/blyss/recipe/recipe.css
 
 {
   "title": "Pfannkuchen",

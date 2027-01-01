@@ -246,9 +246,11 @@
 - **Widgets**: the Myst directive `{anywidget}` shows an interactive module
   of Javascript that follows the specification of anywidget, with a
   stylesheet and data in JSON, as in
-  `` ```{anywidget} /widgets/recipe.mjs ``. Paths mean the same as in Myst,
-  and `widgets/`, which `directories.widgets` can rename, is published at
-  `/widgets/`. To use it in a website, copy
+  `` ```{anywidget} /widgets/blyss/recipe/recipe.mjs ``. Paths mean the same as in
+  Myst, and `widgets/`, which `directories.widgets` can rename, is published
+  at `/widgets/`, with its directories. The starter keeps its own widgets in
+  `widgets/blyss/`, apart from those of authors. To use the directive in a
+  website, copy
   `components/componentAnywidget/` and its text in each language from the
   starter. The Demo Book shows three: a recipe that scales with the
   servings, a packing list that is built with Preact, and a solar system in

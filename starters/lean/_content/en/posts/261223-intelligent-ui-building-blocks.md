@@ -70,8 +70,8 @@ The cards stand side by side where there is room, and one above the other where 
 
 Grids and cards arrange a text. With `{anywidget}`, a page can also respond to its readers. One example from the article on Chatgpt is a recipe that adapts to the number of bagels. Try it with pancakes, and change the number of servings:
 
-```{anywidget} /widgets/recipe.mjs
-:css: /widgets/recipe.css
+```{anywidget} /widgets/blyss/recipe/recipe.mjs
+:css: /widgets/blyss/recipe/recipe.css
 
 {
   "title": "Pancakes",

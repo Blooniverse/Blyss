@@ -18,8 +18,8 @@ Sometimes a page should do something of its own: scale a recipe, convert a price
 
 How many guests are coming? Change the number, and the amounts follow:
 
-```{anywidget} /widgets/recipe.mjs
-:css: /widgets/recipe.css
+```{anywidget} /widgets/blyss/recipe/recipe.mjs
+:css: /widgets/blyss/recipe/recipe.css
 
 {
   "title": "Pancakes",
@@ -39,8 +39,8 @@ How many guests are coming? Change the number, and the amounts follow:
 The first line names the file of the widget and `:css:` its stylesheet; the text holds its data in JSON:
 
 ````markdown
-```{anywidget} /widgets/recipe.mjs
-:css: /widgets/recipe.css
+```{anywidget} /widgets/blyss/recipe/recipe.mjs
+:css: /widgets/blyss/recipe/recipe.css
 
 {
   "title": "Pancakes",
@@ -60,7 +60,7 @@ The same widget serves every recipe and every language, since all its words are 
 
 ## How to
 
-1. Put the files of the widget into `widgets/`, such as the starter's `recipe.mjs` and `recipe.css`.
+1. Put the files of the widget into `widgets/` or a directory in it, as the starter does with `recipe.mjs` and `recipe.css` in `widgets/blyss/recipe/`.
 2. Name the file after `{anywidget}` and its stylesheet (if it has one) in `:css:`.
 3. Write the data that the widget asks for below an empty line, in JSON. Put names and texts in double quotes, and no comma after the last entry.
 4. Run `npx blyss check`: it tells if a file is missing or the data is not valid JSON.

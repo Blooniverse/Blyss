@@ -13,8 +13,8 @@ Ein Block, ebenfalls eine Direktive, zeigt die Komponente, die seine erste Zeile
 
 ### Warum Blyss
 
-```{anywidget} /widgets/solar-system.mjs
-:css: /widgets/solar-system.css
+```{anywidget} /widgets/blyss/solar-system/solar-system.mjs
+:css: /widgets/blyss/solar-system/solar-system.css
 
 {
   "locale": "de",
