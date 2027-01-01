@@ -28,7 +28,7 @@ describe("the index of the search", () => {
     config = (await readFile(join(site, "blyss.config.js"), "utf8")).replace('baseUrl: "https://example.com"', 'baseUrl: "https://example.com/docs"');
     await writeFile(join(site, "blyss.config.js"), config);
     await writeFile(join(site, "_content/en/posts/found.md"), "---\ntitle: Found & kept\ndescription: What it says\ndate: 2031-01-02\ntags: [Blyss]\n---\n" +
-      "First *wor*d &amp; more.[^1]\n\n## One `a < b`\n\n| A | B |\n| - | - |\n| c | d |\n\n### Deeper\n\n$x^2$ stays out.\n\n(own-label)=\n## Two\n\n<!-- hidden -->\n\nLast.\n\n[^1]: The note.\n");
+      "First *wor*d &amp; more.[^1]\n\n## One `a < b`\n\n| A | B |\n| - | - |\n| c | d |\n\n### Deeper $\\text{metres}$\n\n$x^2$ stays out.\n\n(own-label)=\n## Two\n\n<!-- hidden -->\n\nLast.\n\n[^1]: The note.\n");
     await writeFile(join(site, "_content/en/posts/unfinished.md"), "---\ntitle: Left out\ndraft: true\n---\nText.\n");
     const result = run("build");
     assert.equal(result.status, 0, result.stderr);
@@ -48,8 +48,8 @@ describe("the index of the search", () => {
       { hierarchy: { lvl1 }, type: "content", url, content: "First word & more.", position: 1 },
       { hierarchy: one, type: "lvl2", url: `${url}#one-a--b`, position: 2 },
       { hierarchy: one, type: "content", url: `${url}#one-a--b`, content: "A B c d", position: 3 },
-      { hierarchy: deeper, type: "lvl3", url: `${url}#deeper`, position: 4 },
-      { hierarchy: deeper, type: "content", url: `${url}#deeper`, content: "stays out.", position: 5 },
+      { hierarchy: deeper, type: "lvl3", url: `${url}#deeper-metres`, position: 4 },
+      { hierarchy: deeper, type: "content", url: `${url}#deeper-metres`, content: "stays out.", position: 5 },
       { hierarchy: two, type: "lvl2", url: `${url}#own-label`, position: 6 }
     ]);
     for (const { url } of records.filter(record => record.url.includes("#"))) {
@@ -115,6 +115,10 @@ describe("the search field", () => {
     assert.deepEqual(search("CONFIG"), ["/config/", "/other/"]);
     assert.deepEqual(search("configuration host"), ["/other/"]);
     assert.deepEqual(search("strasse cafe"), ["/other/#deep"]);
+    // The title of the page counts for its sections too.
+    assert.deepEqual(search("other übersetzung"), ["/other/#deep"]);
+    assert.deepEqual(search("other cafe"), ["/other/#deep"]);
+    assert.deepEqual(search("other"), ["/other/"]);
     for (const query of ["Übersetzung", "ubersetzung", "uebersetzung"]) assert.deepEqual(search(query), ["/other/#deep"], query);
     for (const query of ["", "?", "nowhere", "configuration nowhere"]) assert.deepEqual(search(query), [], query);
   });
@@ -136,28 +140,53 @@ describe("the search field", () => {
     assert.equal(Array.from(excerptOf(text, new Set(["cafe"]), Infinity), piece => piece.text).join(""), text);
   });
 
-  test("closes for good: an index that loads later, or the focus that Escape gives back, does not open it again", async () => {
-    const element = (more = {}) => ({ handlers: {}, addEventListener(type, handler) { this.handlers[type] = handler; }, ...more });
-    const list = element({ querySelectorAll: () => [], querySelector: () => null, replaceChildren() {} });
+  // The script on a page whose index loads once answer is called, with the results that it shows.
+  function open() {
+    const element = (more = {}) => ({ handlers: {}, addEventListener(type, handler) { this.handlers[type] = handler; }, append() {}, ...more });
+    const clicked = [];
+    let shown = [];
+    const list = element({ querySelectorAll: () => [], replaceChildren: (...items) => { shown = items; },
+      querySelector: () => shown[0] && { click: () => clicked.push(shown[0].link.href) } });
     const panel = { hidden: true, querySelector: selector => (selector === "ul" ? list : {}) };
-    const input = element({ value: "nowhere", focus() { this.handlers.focus(); } });
+    const input = element({ value: "", focus() { this.handlers.focus(); } });
     const field = element({ hidden: true, dataset: { index: "/en/search.json", nothing: "Nothing" }, contains: () => false,
       querySelector: selector => (selector === "input" ? input : panel) });
-    const document = element({ querySelector: () => field });
+    const document = element({ querySelector: () => field, createElement: () => element({ append(link) { this.link = link; } }) });
+    const records = ["alpha", "beta"].map(name => ({ type: "lvl1", url: `/${name}/`, hierarchy: { lvl1: name } }));
     let answer;
-    runInNewContext(script, { document, fetch: () => new Promise(resolve => { answer = () => resolve({ ok: true, json: async () => ({ records: [] }) }); }) });
+    runInNewContext(script, { document, fetch: () => new Promise(resolve => { answer = () => resolve({ ok: true, json: async () => ({ records }) }); }) });
     const settled = () => new Promise(resolve => setTimeout(resolve, 5));
-    assert.equal(field.hidden, false);
-    input.handlers.input();
-    document.handlers.click({});
-    answer();
-    await settled();
-    assert.equal(panel.hidden, true);
-    input.handlers.input();
-    await settled();
-    assert.equal(panel.hidden, false);
-    field.handlers.keydown({ key: "Escape" });
-    await settled();
-    assert.equal(panel.hidden, true);
+    return { document, field, input, panel, clicked, settled,
+      type: value => { input.value = value; input.handlers.input(); }, press: key => field.handlers.keydown({ key, target: input }),
+      answer: () => { answer(); return settled(); } };
+  }
+
+  test("closes for good: an index that loads later, or the focus that Escape gives back, does not open it again", async () => {
+    for (const leave of [page => page.document.handlers.click({}), page => page.press("Escape")]) {
+      const page = open();
+      assert.equal(page.field.hidden, false);
+      page.type("alpha");
+      leave(page);
+      await page.answer();
+      assert.equal(page.panel.hidden, true);
+      page.type("alpha");
+      await page.settled();
+      assert.equal(page.panel.hidden, false);
+      page.press("Escape");
+      await page.settled();
+      assert.equal(page.panel.hidden, true);
+    }
+  });
+
+  test("opens the first result at Enter, but none of a word typed after it", async () => {
+    const page = open();
+    page.type("alpha");
+    page.press("Enter");
+    page.type("beta");
+    await page.answer();
+    assert.deepEqual(page.clicked, []);
+    page.press("Enter");
+    await page.settled();
+    assert.deepEqual(page.clicked, ["/beta/"]);
   });
 });

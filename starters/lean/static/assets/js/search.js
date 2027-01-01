@@ -31,6 +31,7 @@ function indexSections(records) {
     if (type === "lvl1") page = { url, title: hierarchy.lvl1, description };
     if (!sections.has(url)) sections.set(url, { page, url, titles: Object.values(hierarchy).slice(1), content: "" });
     const section = sections.get(url);
+    if (type === "lvl1") page.top = section;
     section.content += content;
     const texts = type === "content" ? [[content, 1]] : [[Object.values(hierarchy).at(-1), type === "lvl1" ? 10 : 6], [tags.join(" "), 5], [description, 4]];
     for (const [text, weight] of texts) {
@@ -80,9 +81,18 @@ function findPages(words, query) {
     }
   });
   const sum = numbers => numbers.reduce((total, number) => total + number, 0);
-  const results = [...pages.values()].filter(({ best }) => best.every(Boolean)).map(({ best, sections }) => ({
-    score: sum(best), section: [...sections].reduce((left, right) => (sum(right[1]) > sum(left[1]) ? right : left))[0]
-  }));
+  const results = [...pages].filter(([, { best }]) => best.every(Boolean)).map(([page, { best, sections }]) => {
+    // What the top of a page holds, such as its title, counts for each of its sections, so that a section with a further
+    // word of the query outdoes it.
+    const shared = sections.get(page.top) ?? terms.map(() => 0);
+    let section = page.top;
+    let highest = sum(shared);
+    for (const [candidate, ratings] of sections) {
+      const rating = sum(ratings.map((own, index) => Math.max(own, shared[index])));
+      if (rating > highest) [section, highest] = [candidate, rating];
+    }
+    return { score: sum(best), section };
+  });
   return { found, results: results.sort((left, right) => right.score - left.score) };
 }
 
@@ -152,13 +162,14 @@ if (searchField?.dataset.index) {
     latest++;
     panel.hidden = true;
   };
+  // Returns whether it shows the results, which no later letter and no closing came before.
   const update = async () => {
     const query = input.value;
     const own = ++latest;
     if (!wordsIn(query).length) {
       list.replaceChildren();
       close();
-      return;
+      return false;
     }
     let items = [];
     let message;
@@ -169,10 +180,11 @@ if (searchField?.dataset.index) {
     } catch {
       message = failed;
     }
-    if (own !== latest) return;
+    if (own !== latest) return false;
     list.replaceChildren(...items);
     status.textContent = message;
     panel.hidden = false;
+    return true;
   };
 
   input.addEventListener("focus", () => {
@@ -184,12 +196,11 @@ if (searchField?.dataset.index) {
     if (event.isComposing) return;
     const links = [...list.querySelectorAll("a")];
     const current = links.indexOf(document.activeElement);
-    if (event.key === "Escape" && !panel.hidden) {
-      input.focus();
+    if (event.key === "Escape") {
+      if (!panel.hidden) input.focus();
       close();
     } else if (event.key === "Enter" && event.target === input) {
-      await update();
-      list.querySelector("a")?.click();
+      if (await update()) list.querySelector("a")?.click();
     } else if (event.key === "ArrowDown" && !panel.hidden) {
       event.preventDefault();
       links[Math.min(current + 1, links.length - 1)]?.focus();

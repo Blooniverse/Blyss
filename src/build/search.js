@@ -50,9 +50,11 @@ function recordsOf({ record, title, html, headings }, basePath) {
     if (start === -1) continue;
     addText(hierarchy, sectionUrl, html.slice(from, start));
     from = html.indexOf(`</${tag}>`, start) + `</${tag}>`.length;
+    // Its letters in a formula are no words, unless it has nothing else.
+    const name = textOf(html.slice(start, from)) || textOf(text);
     // The title of the page is the only one of the first level.
     const level = Math.max(depth, 2);
-    hierarchy = { ...Object.fromEntries(Object.entries(hierarchy).filter(([name]) => Number(name.slice(3)) < level)), [`lvl${level}`]: textOf(text) };
+    hierarchy = { ...Object.fromEntries(Object.entries(hierarchy).filter(([name]) => Number(name.slice(3)) < level)), [`lvl${level}`]: name };
     sectionUrl = `${url}#${id}`;
     add({ hierarchy, type: `lvl${level}`, url: sectionUrl });
   }

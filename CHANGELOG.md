@@ -295,8 +295,8 @@
   `search: false` in `blyss.config.js` turns both off. To update a website,
   copy `static/assets/js/search.js` from the starter, its `<script>` and the
   `<search>` element from `templates/document.html`, and the rules of
-  `.search-panel` from `main.css`. Translate the labels `searchResults`,
-  `searchNothing` and `searchFailed` in each language but English.
+  `.search-panel` from `main.css`. Add the labels `searchResults`,
+  `searchNothing` and `searchFailed` to every language in `blyss.config.js`.
 
 ### Changes
 
