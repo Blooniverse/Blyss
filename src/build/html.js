@@ -212,7 +212,7 @@ const decodeText = html => decodeReferences(html.replace(accented, (match, lette
 
 // What shows no text, or a drawing or a formula, whose letters are no words.
 const withoutText = /<!--[\s\S]*?-->|<(script|style|template|svg|math)\b[\s\S]*?<\/\1\s*>|<sup class="footnote-ref">.*?<\/sup>|<a\b[^>]*role="doc-backlink"[\s\S]*?<\/a>/gi;
-const tags = /<\/?([a-z][^\s/>]*)(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
+const tags = /<\/?([a-z][^\s/>]*)(?=[\s/>])(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
 // The elements within a word or a sentence; any other ends one.
 const inline = new Set(["a", "abbr", "b", "bdi", "cite", "code", "del", "dfn", "em", "i", "ins", "kbd", "mark", "q", "s", "small", "span",
   "strong", "sub", "sup", "time", "u", "var", "wbr"]);
