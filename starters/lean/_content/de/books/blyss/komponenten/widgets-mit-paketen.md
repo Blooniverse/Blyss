@@ -38,7 +38,8 @@ Den Rest erledigen `npx blyss build` und `npm run dev`. Eine Website ohne solche
 | Datei in `widgets/` | Was Blyss damit macht |
 | --- | --- |
 | `counter.jsx`, `counter.tsx` oder `counter.ts` | macht daraus das Modul `/widgets/counter.js` |
-| `parts/label.ts`, in einem Verzeichnis darunter | für sich nichts: Sie ist da, damit die anderen Quellen sie importieren |
+| `counter/counter.jsx`, benannt wie ihr Verzeichnis | macht daraus das Modul `/widgets/counter/counter.js` |
+| `counter/label.ts`, anders benannt als ihr Verzeichnis | für sich nichts: Sie ist da, damit andere Quellen sie importieren |
 | `recipe.mjs` oder `recipe.js` | veröffentlicht sie unverändert, wie Myst: Javascript ist ein fertiges Modul |
 | `counter.css` | veröffentlicht sie unverändert oder, wenn `counter.jsx` sie importiert, mit allem, was sie importiert |
 | `types.d.ts` | nichts: Sie enthält nur Typen |
@@ -185,7 +186,7 @@ Auch der Build liest `tsconfig.json`. Ihre kurzen Namen unter `paths` funktionie
 
 Myst veröffentlicht nur fertige Module. Ein Widget für beide Werkzeuge wird deshalb einmal von Hand gemacht, und sein Name endet auf `.mjs`:
 
-1. Bewahren Sie die Quelle in einem Verzeichnis darunter auf, etwa `widgets/sources/counter.jsx`, wo Blyss nichts daraus macht.
+1. Bewahren Sie die Quelle in einem Verzeichnis mit anderem Namen auf, etwa `widgets/sources/counter.jsx`. Dort macht Blyss nichts daraus.
 2. Machen Sie das fertige Modul:
 
    ```bash

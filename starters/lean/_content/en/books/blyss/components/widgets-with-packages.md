@@ -38,7 +38,8 @@ A [widget](/en/books/blyss/components/#widgets) in plain Javascript needs no too
 | File in `widgets/` | What Blyss does with it |
 | --- | --- |
 | `counter.jsx`, `counter.tsx` or `counter.ts` | makes the module `/widgets/counter.js` of it |
-| `parts/label.ts`, in a directory below | nothing by itself: it is there for the other sources to import |
+| `counter/counter.jsx`, named after its directory | makes the module `/widgets/counter/counter.js` of it |
+| `counter/label.ts`, with another name than its directory | nothing by itself: it is there for other sources to import |
 | `recipe.mjs` or `recipe.js` | publishes it as it is, as Myst does: Javascript is a finished module |
 | `counter.css` | publishes it as it is or, if `counter.jsx` imports it, with all that it imports |
 | `types.d.ts` | nothing: it holds only types |
@@ -185,7 +186,7 @@ The build reads `tsconfig.json` as well. Short names that you set in its `paths`
 
 Myst publishes finished modules only. A widget for both tools is therefore made once by hand, and its name ends in `.mjs`:
 
-1. Keep the source in a directory below, such as `widgets/sources/counter.jsx`, where Blyss makes nothing of it.
+1. Keep the source in a directory of another name, such as `widgets/sources/counter.jsx`. Blyss makes nothing of it there.
 2. Make the finished module:
 
    ```bash

@@ -262,6 +262,8 @@
 - **Widgets with packages and React**: Blyss makes modules of the sources
   `.jsx`, `.tsx` and `.ts` in `widgets/`, which can import packages of npm,
   such as React, and names `widgets/counter.jsx` as `/widgets/counter.js`.
+  A widget can keep its files together in a directory of its name, as in
+  `widgets/counter/counter.jsx`; the other sources there are its parts.
   It needs `esbuild` for them, an optional peer dependency: a website that
   has such sources installs it with
   `npm install --save-exact esbuild@0.28.2`, and nothing changes for other
