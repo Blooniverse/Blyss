@@ -50,7 +50,7 @@ _content/
 3. Keep your website in Git to track every change, and to work on it from several computers or with others.
 4. Prefer to edit in the browser? Content management systems that edit Markdown files in a Git repository can work on these files too. Two examples are [Decap CMS](https://decapcms.org/) and [Tina](https://tina.io/). You set up such a system yourself, as Blyss brings no configuration for it.
 5. Do you export texts with Marktext? Its [export theme](https://marktext.me/docs/export-themes) "Blyss" gives the HTML and PDF files the look of the starter:
-   - Copy `_authoring/marktext/blyss.css` of your website into `themes/export/` in the folder where Marktext keeps its data. Create the folder if it is missing. Marktext keeps its data in `~/.config/marktext` on Linux, in `~/Library/Application Support/marktext` on Macos and in `%APPDATA%\marktext` on Windows.
+   - Copy `_authoring/desktop/marktext/blyss.css` of your website into `themes/export/` in the folder where Marktext keeps its data. Create the folder if it is missing. Marktext keeps its data in `~/.config/marktext` on Linux, in `~/Library/Application Support/marktext` on Macos and in `%APPDATA%\marktext` on Windows.
    - Restart Marktext and choose "Blyss" as the theme when you export.
    - Change the colours at the top of the file if your website has its own. Marktext shows the directives of Blyss as code or text.
 
