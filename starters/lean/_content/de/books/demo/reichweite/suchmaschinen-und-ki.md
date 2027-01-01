@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 1
 translationKey: demo-reach-search-engines
 tags: [seo, ki, json-ld, front matter]
@@ -56,7 +57,14 @@ Dieses Dokument selbst trägt Schema.org-JSON-LD, einen kleinen Graphen von Anga
         { "@id": "https://example.com/de/tags/json-ld/#term" },
         { "@id": "https://example.com/de/tags/front-matter/#term" }
       ],
-      "datePublished": "2027-01-01"
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "hasPart": [
+        { "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#section-so-sieht-es-aus" },
+        { "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#section-der-code" },
+        { "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#section-so-gehts" },
+        { "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#section-mehr-erfahren" }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -66,6 +74,34 @@ Dieses Dokument selbst trägt Schema.org-JSON-LD, einen kleinen Graphen von Anga
         { "@type": "ListItem", "position": 2, "name": "Ihre Leserschaft erreichen", "item": "https://example.com/de/books/demo/reichweite/" },
         { "@type": "ListItem", "position": 3, "name": "Von Suchmaschinen und KI gefunden", "item": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/" }
       ]
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#section-so-sieht-es-aus",
+      "url": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#so-sieht-es-aus",
+      "name": "So sieht es aus",
+      "position": 1
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#section-der-code",
+      "url": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#der-code",
+      "name": "Der Code",
+      "position": 2
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#section-so-gehts",
+      "url": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#so-gehts",
+      "name": "So geht's",
+      "position": 3
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#section-mehr-erfahren",
+      "url": "https://example.com/de/books/demo/reichweite/suchmaschinen-und-ki/#mehr-erfahren",
+      "name": "Mehr erfahren",
+      "position": 4
     }
   ]
 }
@@ -79,6 +115,8 @@ Jede Art von Seite erhält den passenden Typ:
 - Jede andere Seite ist eine `WebPage`.
 
 Ein Beitrag oder ein Dokument und die zugehörige Seite sind zwei Knoten, die einander nennen (`mainEntity` und `mainEntityOfPage`). Die Seite hat ihren Platz in der Website; der Artikel hat Verfassende, Daten und Lizenz. Er nennt auch seine Schlagwörter und seine Quellen.
+
+Jeder Abschnitt eines Textes ist ein Teil davon (`hasPart`): ein `WebPageElement` mit seiner Überschrift und dem Link, der dorthin führt. Ein Programm kann so auf einen Abschnitt statt auf die ganze Seite verweisen.
 
 Ein Text nennt auch seine Übersetzungen (`workTranslation`), hier die englische Fassung dieses Dokuments.
 
@@ -98,6 +136,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 1
 translationKey: demo-reach-search-engines
 tags: [seo, ki, json-ld, front matter]

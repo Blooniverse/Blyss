@@ -283,6 +283,13 @@
   from the starter.
 - **Security policy**: `SECURITY.md` says how to report a vulnerability in
   private, what Blyss trusts and what counts as a vulnerability.
+- **Sections in the JSON-LD**: each `##` heading of a page, a post or a doc
+  is a part of its text (`hasPart`), a `WebPageElement` with its name, its
+  link and its position, and has the `###` headings below it as parts of its
+  own. Programs can thus name a section, in the graph of the page and in
+  `graph.jsonld`. Websites have nothing to do, unless a text with headings
+  sets `hasPart` in its `statements`: the build then stops, as Blyss writes
+  it.
 
 ### Changes
 

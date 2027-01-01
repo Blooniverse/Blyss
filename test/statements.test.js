@@ -229,6 +229,42 @@ statements:
     }
   });
 
+  test("has the sections of a page, a post and a doc as parts of its text, in the graph of the page and of the language", async () => {
+    const markdown = "---\ntitle: Sections\n---\n\n### Before\n\n## Über &amp; `a < b`\n\n### Inner\n\n#### Deep\n\n(named)=\n### Second\n\n## Article\n\n## Inner\n\n" +
+      "## Half $\\frac{1}{2}$ *and $a<b$*[^1] &ndash; caf&eacute;\n\n## ![The logo](/assets/img/blyss/logo.svg)\n\n[^1]: A note.\n";
+    const paths = ["pages", "posts", "books/blyss"].map(directory => `en/${directory}/sectioned`);
+    try {
+      for (const path of paths) await writeFile(join(site, "_content", `${path}.md`), markdown);
+      const result = run("build");
+      assert.equal(result.status, 0, result.stderr);
+      for (const path of paths) {
+        const id = `${url}${path}/`;
+        const html = await readFile(join(site, "public", path, "index.html"), "utf8");
+        for (const graph of [await jsonLdOf(path), await graphOf("en")]) {
+          const partsOf = node => (node.hasPart ?? []).map(({ "@id": part }) => {
+            const { "@type": type, "@id": own, url: link, name, position, ...rest } = nodeOf(graph, part);
+            const heading = decodeURIComponent(link.split("#")[1]);
+            assert.equal(type, "WebPageElement");
+            assert.equal(own, link.replace("#", "#section-"));
+            assert.ok(html.includes(` id="${heading}"`), heading);
+            return [position, heading, name, ...(rest.hasPart ? [partsOf(rest)] : [])];
+          });
+          assert.deepEqual(partsOf(nodeOf(graph, `${id}#${path.includes("pages") ? "webpage" : "article"}`)), [
+            [1, "before", "Before"],
+            [2, "über--a--b", "Über & a < b", [[1, "inner", "Inner"], [2, "named", "Second"]]],
+            [3, "article", "Article"],
+            [4, "inner-1", "Inner"],
+            [5, "half-12-and-ab--caf", "Half \\frac{1}{2} and a<b – café"],
+            [6, "section", "The logo"]
+          ]);
+        }
+      }
+      assert.equal(nodeOf(await jsonLdOf("en"), `${url}en/#webpage`).hasPart, undefined);
+    } finally {
+      for (const path of paths) await rm(join(site, "_content", `${path}.md`), { force: true });
+    }
+  });
+
   test("stops at statements of a text that it cannot add, and names the file", async () => {
     const path = "en/posts/refused.md";
     const file = join("_content", path);
