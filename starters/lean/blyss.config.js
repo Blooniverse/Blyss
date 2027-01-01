@@ -24,12 +24,13 @@
 // Published files
 //  10. feeds                   the RSS feeds of the posts and of the books
 //  11. exports                 the Markdown, /llms.txt and the JSON-LD for AI agents and programs
-//  12. hosting                 the hosts that the build writes configuration files for
+//  12. search                  the index of the search field
+//  13. hosting                 the hosts that the build writes configuration files for
 //
 // Technical settings
-//  13. markdown                what reads the Markdown
-//  14. directories             the directories of the website
-//  15. server                  the address and port of the local server
+//  14. markdown                what reads the Markdown
+//  15. directories             the directories of the website
+//  16. server                  the address and port of the local server
 //
 export default {
   // ▀ 1. SITE
@@ -157,7 +158,10 @@ export default {
           overlay: "Overlay",
           hero: "Highlights",
           close: "Close",
-          search: "Search"
+          search: "Search",
+          searchResults: "Results", // before their number, as in "Results: 3"
+          searchNothing: "Nothing found.",
+          searchFailed: "The search could not be loaded."
         }
       },
       de: {
@@ -226,7 +230,10 @@ export default {
           overlay: "Overlay",
           hero: "Highlights",
           close: "Schließen",
-          search: "Suchen"
+          search: "Suchen",
+          searchResults: "Ergebnisse",
+          searchNothing: "Nichts gefunden.",
+          searchFailed: "Die Suche konnte nicht geladen werden."
         }
       }
     }
@@ -497,7 +504,12 @@ export default {
     graph: true
   },
 
-  // ▀ 12. HOSTING: The hosts for which the build writes files into public/. The files make a host
+  // ▀ 12. SEARCH: The index that the search field of the top bar searches in the browser of a
+  // visitor, /<language>/search.json. false does not write it and hides the field.
+  // See _content/en/books/blyss/deployment.md.
+  search: true,
+
+  // ▀ 13. HOSTING: The hosts for which the build writes files into public/. The files make a host
   // redirect / to the default language with HTTP 302 and answer a missing route with /404.html and
   // HTTP 404, as blyss serve does. They follow site.defaultLanguage and the path of site.baseUrl by
   // themselves. List any of these hosts, or none:
@@ -509,12 +521,12 @@ export default {
   // See _content/en/books/blyss/deployment.md on how to configure other hosts.
   hosting: ["azureStaticWebApps"],
 
-  // ▀ 13. MARKDOWN: The parser of the texts. "marked" is the default; "myst" names myst-parser, an
+  // ▀ 14. MARKDOWN: The parser of the texts. "marked" is the default; "myst" names myst-parser, an
   // experimental option, once the website has installed its packages.
   // See _content/en/books/blyss/markdown-and-more.md.
   markdown: "marked", // or "myst"
 
-  // ▀ 14. DIRECTORIES: The directories of the website, relative to its root.
+  // ▀ 15. DIRECTORIES: The directories of the website, relative to its root.
   directories: {
     components: "components",
     content: "_content",
@@ -532,7 +544,7 @@ export default {
     widgets: "widgets"
   },
 
-  // ▀ 15. SERVER
+  // ▀ 16. SERVER
   server: {
     // Address: blyss serve listens on it. 127.0.0.1 is only for this computer, 0.0.0.0 for every
     // network, as a container needs. --hostbind and the environment variable BLYSS_HOSTBIND come

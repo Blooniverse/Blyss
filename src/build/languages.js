@@ -60,7 +60,11 @@ const defaultLabels = {
   warning: "Warning",
   // The kinds of the authors of a contribution (see directives.js).
   contributionHuman: "Human",
-  contributionAgent: "AI agent"
+  contributionAgent: "AI agent",
+  // The words of the search field of the starter.
+  searchResults: "Results",
+  searchNothing: "Nothing found.",
+  searchFailed: "The search could not be loaded."
 };
 
 const isObject = value => typeof value === "object" && value !== null && !Array.isArray(value);

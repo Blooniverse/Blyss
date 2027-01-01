@@ -200,6 +200,16 @@ function decodedPath(path) {
   }
 }
 
+// The text of HTML without tags, as a browser shows it: also the named references of letters with an accent, such as
+// &ouml;, and of a few other characters of texts, which decodeReferences leaves as they are.
+const accents = { uml: "\u0308", acute: "\u0301", grave: "\u0300", circ: "\u0302", tilde: "\u0303", cedil: "\u0327", ring: "\u030a", caron: "\u030c" };
+const characters = { szlig: "ß", aelig: "æ", AElig: "Æ", oelig: "œ", OElig: "Œ", oslash: "ø", Oslash: "Ø", nbsp: " ", ensp: " ", emsp: " ", thinsp: " ", shy: "",
+  ndash: "–", mdash: "—", hellip: "…", laquo: "«", raquo: "»", bdquo: "„", ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’", euro: "€", copy: "©", times: "×", middot: "·" };
+const accented = new RegExp(`&([A-Za-z])(${Object.keys(accents).join("|")});`, "g");
+export const decodeText = html => decodeReferences(html.replace(accented, (match, letter, accent) => `${letter}${accents[accent]}`.normalize("NFC"))
+  .replace(/&([A-Za-z]+);/g, (match, name) => (Object.hasOwn(characters, name) ? characters[name] : match)))
+  .replace(/\u00ad/g, "").replace(/\s+/g, " ").trim();
+
 // The character references as a browser reads them: the numeric ones, such as https&#58;//, those from &#128; to
 // &#159; as windows-1252 has them, and the named ones that spell ASCII, such as &bsol;&bsol;. Their names are
 // case-sensitive; the legacy ones, which a browser also reads without a semicolon, come first. Other names, such as

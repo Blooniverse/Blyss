@@ -597,7 +597,7 @@ describe("a generated starter", () => {
     assert.deepEqual(await listFiles(join(site, "public")), [...await listStarterFiles(join(starter, "static")),
       ...[...componentFiles, ...rendererFiles].map(file => `components/${file}`),
       ...(await listStarterFiles(join(starter, "widgets"))).filter(file => !file.startsWith("sources/")).map(file => `widgets/${file}`), "sitemap.xml", "staticwebapp.config.json", ...paths,
-      ...notFoundPages, ...feeds, "llms.txt", ...languages.map(language => `${language}/graph.jsonld`),
+      ...notFoundPages, ...feeds, "llms.txt", ...languages.flatMap(language => [`${language}/graph.jsonld`, `${language}/search.json`]),
       // The Markdown of each page, post and doc; the build makes the lists itself.
       ...pages.filter(page => page.section !== "lists").map(page => page.path.replace(/index\.html$/, "index.md"))].sort());
     for (const page of [...paths, ...notFoundPages]) {
@@ -768,7 +768,7 @@ describe("a built website", () => {
     const german = await readFile(join(site, "public", "de", "index.html"), "utf8");
     const hero = await contentCards("de", "hero");
     for (const label of [`<h3>${hero.title}</h3>`,
-      '<input type="search" aria-label="Suchen" placeholder="Suchen">']) {
+      '<input type="search" aria-label="Suchen" placeholder="Suchen" ']) {
       assert.ok(german.includes(label), label);
     }
     assert.doesNotMatch(german, /<component-(?:gallery|flower|mermaid|flowchart|vega-lite) /);
@@ -2475,7 +2475,7 @@ describe("a site with its own main navigation", () => {
       const result = run(["build"], site);
       assert.equal(result.status, 0, result.stderr);
       const html = await readFile(join(site, "public", "en", "pages", "about", "index.html"), "utf8");
-      assert.match(html, /<a class="logo" href="\/en\/">.*?<\/a>\s*<search>/s);
+      assert.match(html, /<a class="logo" href="\/en\/">.*?<\/a>\s*<search /s);
     } finally {
       await writeFile(join(site, "blyss.config.js"), config);
     }
@@ -4205,7 +4205,7 @@ describe("invalid configuration", () => {
         'letters, digits and hyphens, such as "en" or "pt-br"'],
       ['label: "Deutsch"', 'label: " "', 'site.languages.de.label " ": it must be the name of the language, such as "Deutsch"'],
       ['locale: "en"', 'locale: "en_GB"', 'site.languages.en.locale "en_GB": it must be a language tag, such as "en" or "en-GB"'],
-      ['search: "Suchen"', "", 'site.languages.de.labels: every language needs the same labels, but it lacks "search"']
+      ['search: "Suchen",', "", 'site.languages.de.labels: every language needs the same labels, but it lacks "search"']
     ]) {
       await withConfig(search, replacement, async () => {
         for (const command of ["build", "serve"]) {

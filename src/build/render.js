@@ -73,7 +73,7 @@ const idsOf = html => [...html.matchAll(/\sid="([^"{}]+)"/g)].map(match => match
 
 // The headings of a page, a post or a doc, each with its depth in the table of contents, its text and its id: a heading with a label has
 // that as its id, and any other a marker in its place, \0<index>\0, as its id is known only once the whole page is
-// rendered (see identifyHeadings).
+// rendered (see idsOfHeadings).
 function markHeadings(tokens) {
   const headings = [];
   for (const [index, token] of tokens.entries()) {
@@ -84,7 +84,7 @@ function markHeadings(tokens) {
     const slug = text.replace(/&#?\w+;/g, "").toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, "").replaceAll(" ", "-") || "section";
     const id = token.label ?? `\0${headings.length}\0`;
     tokens[index] = { type: "html", block: true, raw: token.raw, text: `<h${token.depth} id="${id}">${html}</h${token.depth}>\n` };
-    headings.push({ depth: token.backMatter ? 2 : token.depth, backMatter: token.backMatter, id, slug: token.label === undefined ? slug : undefined, text });
+    headings.push({ depth: token.backMatter ? 2 : token.depth, tag: `h${token.depth}`, backMatter: token.backMatter, id, slug: token.label === undefined ? slug : undefined, text });
   }
   return headings;
 }
@@ -96,18 +96,19 @@ function markHeadings(tokens) {
 // as "overlay", of its labels, and of the HTML and the components of its text, its regions and its fragments.
 // takenIds holds those of the templates and the labels (see renderBody). A marker stands in the id of its heading
 // and in the link to it in the table of contents, and only there does it give way to the id.
-function identifyHeadings(html, headings, takenIds) {
-  if (!headings.length) return html;
+// Returns the ids in the order of the headings (see withIds).
+function idsOfHeadings(html, headings, takenIds) {
   const taken = new Set([...takenIds, ...idsOf(html).filter(id => !id.includes("\0"))]);
-  const ids = headings.map(({ id, slug }) => {
+  return headings.map(({ id, slug }) => {
     if (slug === undefined) return id;
     let named = slug;
     for (let number = 1; taken.has(named); number++) named = `${slug}-${number}`;
     taken.add(named);
     return named;
   });
-  return html.replace(/(?<=\sid="|\shref="#)\0(\d+)\0(?=")/g, (marker, index) => ids[index] ?? marker);
 }
+
+const withIds = (html, ids) => (ids.length ? html.replace(/(?<=\sid="|\shref="#)\0(\d+)\0(?=")/g, (marker, index) => ids[index] ?? marker) : html);
 
 // The table of contents of a page, a post or a doc links to its ## headings, each with the ### headings that follow it. The heading
 // of the sources that it cites is no section of its text, so a class sets its entry apart.
@@ -258,10 +259,12 @@ function renderDetails(record) {
 // start pages of the books of the record's language (see navigation.js); basePath is the path below which the
 // website is hosted, {{basePath}} in every template; feeds are the RSS feeds of the website, which {{feedLinks}} links
 // to (see feeds.js); exported tells which files {{exportLinks}} links to, the Markdown of the page and the graph of its
-// language (see exports.js), which takes the JSON-LD of the page from onJsonLd.
+// language (see exports.js), which takes the JSON-LD of the page from onJsonLd. searchIndex is the URL of the index of the
+// language, if it has one (see search.js), which takes the title, the text and the headings of the page from onText.
 export async function renderRecord({ record, file, templates, templateFile = name => `${name}.html`, translationIndex, site, records = [],
   layout, fragments = {}, components, placeholders = {}, regions = { of: () => ({}) }, book = {},
-  trail = [], mainNavigation = [], bookStarts = [], basePath = "", feeds = [], exported = {}, onJsonLd = () => {} }) {
+  trail = [], mainNavigation = [], bookStarts = [], basePath = "", feeds = [], exported = {}, onJsonLd = () => {}, searchIndex = "",
+  onText = () => {} }) {
   const metadata = record.metadata;
   const title = metadata.title || site.name;
   const description = metadata.description || record.languageConfig.description;
@@ -312,6 +315,7 @@ export async function renderRecord({ record, file, templates, templateFile = nam
     alternateLinks: renderAlternateLinks(record, translationIndex, site.defaultLanguage),
     feedLinks: renderFeedLinks(record, feeds),
     exportLinks: renderExportLinks(record, exported),
+    searchIndex: escapeHtml(searchIndex),
     jsonLd: renderJsonLd(jsonLd),
     languageKey: escapeHtml(record.languageKey),
     kind,
@@ -348,5 +352,7 @@ export async function renderRecord({ record, file, templates, templateFile = nam
     return blank ? "" : html;
   } : ""]);
   const html = applyTemplate(templates.document, { ...values, ...Object.fromEntries(regionValues) }, templateFile("document"));
-  return identifyHeadings(html, body.headings, takenIds);
+  const ids = idsOfHeadings(html, body.headings, takenIds);
+  onText({ title, html: withIds(body.html, ids), headings: body.headings.map(({ depth, tag, text }, index) => ({ depth, tag, text, id: ids[index] })) });
+  return withIds(html, ids);
 }

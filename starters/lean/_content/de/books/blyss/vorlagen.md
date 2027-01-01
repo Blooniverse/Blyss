@@ -127,7 +127,7 @@ Die Kopfleiste und die Farben des Starters passen Sie so an:
 - Logo: Ersetzen Sie `static/assets/img/blyss/logo.svg` und passen Sie `alt`, `width` und `height` in `templates/document.html` an.
 - Favicon: Der Kopf von `templates/document.html` verweist auf das Platzhalter-Favicon, das Zeichen des Logos. Ersetzen Sie `static/assets/img/blyss/favicon.svg` durch Ihr eigenes.
 - Navigation: Ihre Links zählt `mainNavigation` in `blyss.config.js` auf.
-- Suchfeld: Es ist in der Starter-Kopfleiste noch ohne Funktion und sendet nichts.
+- Suchfeld: Es [durchsucht die Website im Browser](/de/books/blyss/bereitstellung/#für-das-suchfeld). `{{searchIndex}}` ist die URL seines Index, leer bei `search: false`.
 - Farben für hervorgehobenen Code: Sie stehen in `static/assets/css/main.css`; erhalten Sie mindestens 4,5:1 Kontrast zum Codehintergrund.
 
 Der Kopf einer Tabelle im Text bleibt unter der Kopfleiste stehen, während ihre Zeilen durchlaufen. Das gelingt in Chrome und Edge ab Version 156. In Browsern, die es noch nicht unterstützen, läuft der Kopf mit seiner Tabelle weg.

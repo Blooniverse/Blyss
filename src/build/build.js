@@ -7,7 +7,7 @@ import { takeIgnoredOptions } from "./directives.js";
 import { loadComponents } from "./components.js";
 import { entriesOf, sourcesOf } from "./bibtex.js";
 import { indexSources } from "./citations.js";
-import { createMarkdownFiles, exportsSettingsOf, heroMarkdown, locateGraphs, renderGraph } from "./exports.js";
+import { createMarkdownFiles, exportsSettingsOf, hasMarkdown, heroMarkdown, locateGraphs, renderGraph } from "./exports.js";
 import { createFeeds } from "./feeds.js";
 import { hostingFiles, hostingOf } from "./hosting.js";
 import { withBasePath, withExternalLinks } from "./html.js";
@@ -22,6 +22,7 @@ import { kindOf, renderRecord, withRecentPosts } from "./render.js";
 import { assertSite, basePathOf, booksOf, isBookName, layoutOf, orderBooks, refuse } from "./settings.js";
 import { isEmpty, licenceRequirement, licenceUrl, peopleOf, readPeople } from "./people.js";
 import { arrangeRegions } from "./regions.js";
+import { locateIndexes, renderIndex } from "./search.js";
 import { renderSitemap } from "./sitemap.js";
 import { assertSiteAdds, assertType, siteStatementsOf, statementsOf, vocabulariesOf } from "./statements.js";
 import { arrangeBooks } from "./book.js";
@@ -457,6 +458,7 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
     }
   };
   const graphs = locateGraphs(config, records, locate);
+  const indexes = locateIndexes(config, records, locate);
   const exported = { ...exportsSettingsOf(config), graphs };
   const feeds = createFeeds(config, records, locate, books.starts);
   // The hero belongs to a page only if document.html shows it.
@@ -468,7 +470,8 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   const generated = [
     ...feeds.map(feed => ({ ...feed, text: feed.xml, name: `the feed ${feed.url}`, setting: "feeds.enabled" })),
     ...markdownFiles.map(file => ({ ...file, name: `the file ${file.url}`, setting: "exports.markdown" })),
-    ...graphs.map(graph => ({ ...graph, name: `the file ${graph.url}`, setting: "exports.graph" }))
+    ...graphs.map(graph => ({ ...graph, name: `the file ${graph.url}`, setting: "exports.graph" })),
+    ...indexes.map(index => ({ ...index, name: `the file ${index.url}`, setting: "search" }))
   ];
   assertFileUrls(generated, records, record => (record.sourceFile ? relative(projectDir, record.sourceFile) : record.url));
   // As with the files of the hosts, such a file in static/ would replace the one that the build writes, or be replaced
@@ -489,6 +492,7 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   // a template with a placeholder that it lacks, stops the build in time.
   const fileOf = record => record.sourceFile && relative(projectDir, record.sourceFile);
   const jsonLdOf = new Map();
+  const textOfPage = new Map();
   const pages = await eachChecked(records, fileOf, async record => {
     // The components of the page, of its fragments and of its regions count their ids together.
     const placeholders = components.placeholders(record.languageKey);
@@ -498,6 +502,8 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
       feeds,
       exported,
       onJsonLd: jsonLd => jsonLdOf.set(record, jsonLd),
+      searchIndex: indexes.filter(index => index.languageKey === record.languageKey).map(index => `${basePath}${index.url}`).join(),
+      onText: text => textOfPage.set(record, { record, ...text }),
       bookStarts: books.starts(record.languageKey, config.books),
       fragments: fragments.valuesOf(record.languageKey, withRecentPosts(placeholders, record, content)),
       components,
@@ -513,6 +519,9 @@ export async function prepare(projectDir, configPath = './blyss.config.js', { dr
   for (const file of generated.filter(file => file.setting === "exports.graph")) {
     const own = records.filter(record => record.languageKey === file.languageKey && !record.notFound).map(record => jsonLdOf.get(record));
     file.text = renderGraph([...own, { "@graph": statements }]);
+  }
+  for (const file of generated.filter(file => file.setting === "search")) {
+    file.text = renderIndex(content.filter(record => record.languageKey === file.languageKey && hasMarkdown(record)).map(record => textOfPage.get(record)), basePath);
   }
   const configFile = relative(projectDir, resolve(projectDir, configPath));
   const ignored = [...[...configNotices].map(message => ({ file: configFile, message })),
