@@ -422,8 +422,9 @@
 - **Order of blyss.config.js**: the starter's `blyss.config.js` lists its
   settings in five groups, from the website to the technical settings, with
   `directories` and `server` last. Each comment starts with its topic and
-  stands above its setting if it is long. Names, values and defaults stay
-  the same, so websites have nothing to do.
+  stands above its setting if it is long. The headings of the sections stand
+  in capitals after a `▀`. Names, values and defaults stay the same, so
+  websites have nothing to do.
 
 ### Fixes
 
