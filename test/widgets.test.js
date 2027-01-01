@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { lstat, mkdir, mkdtemp, readdir, readFile, rename, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, join } from "node:path";
+import { basename, join, sep } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { prepare } from "../src/build/build.js";
@@ -17,7 +17,7 @@ const starter = join(root, "starters", "lean");
 
 // What the starter publishes in widgets/blyss/: its directory sources/ only holds what finished modules are made of.
 const starterWidgets = (await readdir(join(starter, "widgets"), { recursive: true }))
-  .filter(file => isPublished(file) && !file.startsWith(join("blyss", "sources")));
+  .filter(file => file.split(sep).every(isPublished) && !file.startsWith(join("blyss", "sources")));
 
 describe("a site with widgets", () => {
   let site;

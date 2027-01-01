@@ -95,7 +95,8 @@ describe("the sources of widgets", () => {
   test("become modules in a directory as well, if they are named after it", async () => {
     await put(sources);
     const nested = {
-      "widgets/own/six/six.jsx": 'import { label } from "./label";\nimport "./six.css";\nimport "../../parts/base.css";\nexport default { render: () => <p>{label}</p> };\n',
+      "widgets/_shared/_shared.ts": 'export const mark: string = "!";\n',
+      "widgets/own/six/six.jsx": 'import { mark } from "../../_shared/_shared";\nimport { label } from "./label";\nimport "./six.css";\nimport "../../parts/base.css";\nexport default { render: () => <p>{label + mark}</p> };\n',
       "widgets/own/six/label.ts": 'export const label: string = "six";\n',
       "widgets/own/six/six.css": "p { background: url(six.png); }\nq { background: url(../../../assets/c.svg); }\n",
       "widgets/own/six/six.d.ts": "export {};\n"
@@ -107,7 +108,7 @@ describe("the sources of widgets", () => {
       const result = run(["build"]);
       assert.equal(result.status, 0, result.stderr);
       assert.deepEqual(urlsOf(await page()), [["/widgets/own/six/six.js", "/widgets/own/six/six.css"], ["/widgets/one.js", ""]]);
-      assert.deepEqual((await published()).filter(file => file.startsWith("own/")), ["own/six/six.css", "own/six/six.js"]);
+      assert.deepEqual((await published()).filter(file => /^(own|_shared)\//.test(file)), ["own/six/six.css", "own/six/six.js"]);
       // Each URL leads from the published stylesheet to the same file as from its source.
       const at = "https://example.com/widgets/own/six/six.css";
       const css = await readFile(join(site, "public", "widgets", "own", "six", "six.css"), "utf8");
@@ -115,7 +116,7 @@ describe("the sources of widgets", () => {
         ["/assets/a.svg", "/assets/b.svg", "/assets/c.svg", "/widgets/own/six/six.png", "/widgets/parts/d.png"]);
       await put({ "public/package.json": '{ "type": "module" }' });
       const { default: six } = await import(pathToFileURL(join(site, "public", "widgets", "own", "six", "six.js")).href);
-      assert.deepEqual(six.render(), { type: "p", props: { children: "six" } });
+      assert.deepEqual(six.render(), { type: "p", props: { children: "six!" } });
 
       await show("/widgets/own/six/six.jsx");
       assert.equal(run(["build"]).stderr, `Cannot build ${text}: its {anywidget} block cannot use module "/widgets/own/six/six.jsx", ` +
@@ -129,6 +130,7 @@ describe("the sources of widgets", () => {
           `Make it ${source}, which Blyss builds with its packages, and name /widgets/own/six/six.js in the text.` }]);
     } finally {
       await rm(join(site, "widgets", "own"), { recursive: true });
+      await rm(join(site, "widgets", "_shared", "_shared.ts"));
     }
   });
 

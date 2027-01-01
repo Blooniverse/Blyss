@@ -45,6 +45,7 @@ Den Rest erledigen `npx blyss build` und `npm run dev`. Eine Website ohne solche
 | `types.d.ts` | nichts: Sie enthält nur Typen |
 
 - **Javascript mit Paketen**: Lassen Sie den Namen der Datei auf `.jsx` enden, auch wenn sie kein JSX enthält. Ein Browser findet ein Paket nicht über seinen Namen. Der Build warnt vor einem fertigen Modul, das eines importiert. Der Text nennt in beiden Fällen `/widgets/counter.js`.
+- **Hilfsdateien**: Eine *Hilfsdatei* ist eine Quelle, die nur andere Quellen importieren. Die eines einzelnen Widgets gehört in dessen eigenes Verzeichnis, etwa `widgets/counter/format.ts`. Die mehrerer Widgets gehören in `widgets/_shared/`: Aus einem Verzeichnis, dessen Name mit `_` beginnt, veröffentlicht Blyss nichts. Anderswo würde Blyss zwei Arten von Hilfsdateien wie Widgets veröffentlichen: solche direkt in `widgets/` und solche mit dem Namen ihres Verzeichnisses, etwa `parts/parts.ts`.
 - **Gemeinsame Pakete**: Was mehrere Widgets verwenden, etwa React, wird einmal in `/widgets/blyss-shared/` veröffentlicht und einmal geladen.
 - **Fehler**: Bei einem Fehler in einer Quelle hält der Build an und nennt ihre Datei und Zeile, ebenso `npx blyss check`. Fehlt ein Paket, nennt er den Befehl, der es installiert.
 - **Typen**: esbuild entfernt sie, ohne sie zu prüfen; siehe [Die Typen prüfen](#die-typen-prüfen).

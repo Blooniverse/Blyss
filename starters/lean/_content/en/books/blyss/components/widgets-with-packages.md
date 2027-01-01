@@ -45,6 +45,7 @@ A [widget](/en/books/blyss/components/#widgets) in plain Javascript needs no too
 | `types.d.ts` | nothing: it holds only types |
 
 - **Javascript with packages**: let the name of its file end in `.jsx`, also if it holds no JSX. A browser cannot find a package by its name, and the build warns of a finished module that imports one. The text names `/widgets/counter.js` in both cases.
+- **Helpers**: a *helper* is a source that only other sources import. Keep that of a single widget in the widget's own directory, such as `widgets/counter/format.ts`. Those of several widgets belong in `widgets/_shared/`: Blyss publishes nothing of a directory whose name starts with `_`. Elsewhere, Blyss would publish two kinds of helpers as if they were widgets: those directly in `widgets/` and those with the name of their directory, such as `parts/parts.ts`.
 - **Shared packages**: what several widgets use, such as React, is published once, in `/widgets/blyss-shared/`, and loaded once.
 - **Mistakes**: the build stops at an error in a source and names its file and its line, as does `npx blyss check`. A package that is missing is named with the command that installs it.
 - **Types**: esbuild removes them without checking them; see [Check the types](#check-the-types).
