@@ -49,10 +49,13 @@ _content/
 2. Edit and save; with the [live preview](/en/books/demo/writing/live-preview/) running, your browser shows the change.
 3. Keep your website in Git to track every change, and to work on it from several computers or with others.
 4. Prefer to edit in the browser? Content management systems that edit Markdown files in a Git repository can work on these files too. Two examples are [Decap CMS](https://decapcms.org/) and [Tina](https://tina.io/). You set up such a system yourself, as Blyss brings no configuration for it.
-5. Do you export texts with Marktext? Its [export theme](https://marktext.me/docs/export-themes) "Blyss" gives the HTML and PDF files the look of the starter:
+5. Do you write with Marktext? Give its window the look of the starter:
+   - In Marktext, open Preferences, then "Appearance". Turn off "Follow system appearance" and choose the theme "Light".
+   - Copy the contents of `_authoring/desktop/marktext/blyss-editor.css` into the field that "Custom CSS" opens there.
+6. Do you export texts with Marktext? Its [export theme](https://marktext.me/docs/export-themes) "Blyss" gives the HTML and PDF files the same look. It is a file of its own, which the field "Custom CSS" does not take:
    - Copy `_authoring/desktop/marktext/blyss.css` of your website into `themes/export/` in the folder where Marktext keeps its data. Create the folder if it is missing. Marktext keeps its data in `~/.config/marktext` on Linux, in `~/Library/Application Support/marktext` on Macos and in `%APPDATA%\marktext` on Windows.
-   - Restart Marktext and choose "Blyss" as the theme when you export.
-   - Change the colours at the top of the file if your website has its own. Marktext shows the directives of Blyss as code or text.
+   - Restart Marktext and export a text. Choose "Blyss" in the export dialog, on the tab "Theme": the themes of the preferences do not list it.
+   - Change the colours at the top of both files if your website has its own. Marktext shows the directives of Blyss as code or text.
 
 ## Learn more
 
