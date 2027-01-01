@@ -118,12 +118,14 @@ function pageSizeOf(config) {
   throw new BlyssError(`Cannot use pagination.pageSize ${JSON.stringify(pageSize)}: it must be a whole number greater than 0.`);
 }
 
-// How the tags of a text are ordered: "author" keeps the order of its front matter, and "frequency" puts those first that
-// most texts of the language have, in the order of the front matter among equals.
+// How the tags of a text are ordered: "author" keeps the order of its front matter, "frequency" puts those first that
+// most texts of the language have, in the order of the front matter among equals, and "alphabetical" follows the alphabet
+// of the language, as the tag cloud does.
+const tagOrders = ["author", "frequency", "alphabetical"];
 function tagOrderOf({ tags = {} }) {
   if (typeof tags !== "object" || tags === null || Array.isArray(tags)) throw refuse("tags", tags, 'an object such as { order: "frequency" }');
   const { order = "author" } = tags;
-  if (!["author", "frequency"].includes(order)) throw refuse("tags.order", order, listOf(["author", "frequency"]));
+  if (!tagOrders.includes(order)) throw refuse("tags.order", order, listOf(tagOrders));
   return order;
 }
 
@@ -175,12 +177,12 @@ export function createListRecords(config, records, locate) {
         return { name, slug, url };
       });
     }
-    // Only now is it known how many texts have each tag.
-    if (tagOrder === "frequency") {
-      const countOf = ({ slug }) => tags.get(slug).texts.length;
-      for (const text of texts) text.tags.sort((left, right) => countOf(right) - countOf(left));
-    }
-    const sortedTags = [...tags.values()].sort((left, right) => left.name.localeCompare(right.name, languageConfig.locale));
+    // Only now are the number of texts and the spelling of each tag known.
+    const byName = (left, right) => left.name.localeCompare(right.name, languageConfig.locale);
+    const countOf = ({ slug }) => tags.get(slug).texts.length;
+    const compare = { frequency: (left, right) => countOf(right) - countOf(left), alphabetical: byName }[tagOrder];
+    if (compare) for (const text of texts) text.tags.sort(compare);
+    const sortedTags = [...tags.values()].sort(byName);
 
     const archive = addPostLists([languageKey, "posts"], labels.posts, postsKey, postWords(labels), posts);
     for (const post of posts) post.parent = archive;

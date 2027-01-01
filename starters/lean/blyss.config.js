@@ -269,8 +269,9 @@ export default {
   pagination: { pageSize: 10 },
 
   // 5. Tags: The order in which a text shows its tags. "author" keeps that of its front matter;
-  // "frequency" puts the tags first that most texts of the same language have. The build never
-  // changes the front matter, so you can switch back at any time.
+  // "frequency" puts the tags first that most texts of the same language have; "alphabetical"
+  // sorts them from A to Z. The build never changes the front matter, so you can switch back at
+  // any time.
   tags: { order: "frequency" },
 
   // 6. Layout: Each length is a CSS length in px, rem, vw, vh, vmin or vmax. The alignments:

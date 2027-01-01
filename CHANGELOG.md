@@ -72,9 +72,9 @@
   `blyss new doc --book <name> --slug index "<title>"` starts a book.
 - **Order of tags**: with `tags: { order: "frequency" }` in
   `blyss.config.js`, each text shows the tags first that most texts of its
-  language have. `"author"`, the default, keeps the order of the front
-  matter, so nothing changes for existing websites. The starter uses
-  `"frequency"`.
+  language have, and with `"alphabetical"` from A to Z. `"author"`, the
+  default, keeps the order of the front matter, so nothing changes for
+  existing websites. The starter uses `"frequency"`.
 - **Post authors**: `authors` in the front matter of a post, one name or a
   list, names who wrote it in its JSON-LD, its RSS feeds and `{{author}}`,
   which the starter shows with the date (see the next entry).

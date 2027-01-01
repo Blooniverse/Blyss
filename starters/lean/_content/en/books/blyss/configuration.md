@@ -20,7 +20,7 @@ The comments in `blyss.config.js` describe the starter's settings, including the
 - Paths in `directories` are relative to the website root.
 - Each build moves the previous output aside, to `.blyss.deleting/` beside `directories.public`, and deletes it there: another program that writes into the output meanwhile (such as the Finder of Macos) therefore does not stop the build. Keep no files of your own in that directory: no directory of `directories` may lie in it or be named so.
 - `pagination.pageSize` must be a positive whole number.
-- `tags.order` orders the tags of a text: `"author"` (the default) or `"frequency"`. See [Posts and lists](/en/books/blyss/authoring/pages-and-posts/#posts-and-lists).
+- `tags.order` orders the tags of a text: `"author"` (the default), `"frequency"` or `"alphabetical"`. See [Posts and lists](/en/books/blyss/authoring/pages-and-posts/#posts-and-lists).
 - `books` orders the [books](/en/books/blyss/authoring/books/#several-books) of the website (the directories of `_content/<language>/books/`). Those it names come first; the others follow by name.
 - `mainNavigation` lists the links of the top bar; see [Main navigation](#main-navigation).
 - `site.authors` and `site.affiliations` describe authors and their institutions once. `site.license` sets the licence of the website. All three are optional; see [Authors, licence and image](/en/books/blyss/authoring/pages-and-posts/#authors-licence-and-image).

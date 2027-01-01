@@ -45,7 +45,7 @@ Die Zahl der Karten pro Seite und die Reihenfolge der Schlagwörter, in `blyss.c
 
 ````js
 pagination: { pageSize: 10 },
-tags: { order: "frequency" }, // oder "author"
+tags: { order: "frequency" }, // oder "author" oder "alphabetical"
 ````
 
 ## So geht's
@@ -54,7 +54,7 @@ tags: { order: "frequency" }, // oder "author"
 2. Schreiben Sie ein Schlagwort in allen Texten gleich; der neueste Text bestimmt, wie es erscheint.
 3. Verlinken Sie Archiv und Schlagwörter in der oberen Leiste: Die `mainNavigation` des Starters enthält sie schon, als `blyss:posts` und `blyss:tags`.
 4. Ändern Sie `pagination.pageSize` in `blyss.config.js` für mehr oder weniger Karten pro Seite.
-5. Setzen Sie `tags.order` auf `"author"`, wenn jeder Text seine Schlagwörter so zeigen soll, wie Sie sie geschrieben haben.
+5. Setzen Sie `tags.order` auf `"author"`, wenn jeder Text seine Schlagwörter so zeigen soll, wie Sie sie geschrieben haben. Mit `"alphabetical"` stehen sie von A bis Z.
 
 ## Mehr erfahren
 
