@@ -8,4 +8,7 @@ translationKey: home
 Text.
 
 ```{componentLiveDemo}
+---
+title: Live ausprobieren
+---
 ```

@@ -14,6 +14,8 @@
 // and references. It draws Mermaid diagrams itself. It does not support other components, {recentPosts}, front
 // matter and, as the browser has no .bib files, citations, which it shows as they are written. In the browser, code is
 // highlighted in the languages that highlight.js calls common.
+import { headingOf } from "../_shared/title.js";
+
 export const renderer = true;
 
 const themes = ["default", "neutral", "dark", "forest", "base"];
@@ -79,6 +81,7 @@ export default function ({ settings, source, frontMatter, labels, renderDocument
       `      <template>${renderDocument(markdown)}</template>\n    </li>`;
   });
   return {
+    ...headingOf({ settings, frontMatter, escapeHtml }, "Live demo"),
     ...Object.fromEntries(Object.entries(defaults).map(([key, text]) => [key, escapeHtml(frontMatter[key] || text)])),
     rows,
     libraryMermaid: escapeHtml(libraryMermaid.startsWith("/") ? basePath + libraryMermaid : libraryMermaid),

@@ -91,6 +91,7 @@ A block without a text shows the text of `_content/en/components/componentFlower
 <!--
 ```{componentLiveDemo}
 ---
+title: Try it live
 rows: 7
 themeMermaid: dark
 ---

@@ -1,5 +1,5 @@
 ---
-title: Flower
+ariaLabel: Flower
 petal: Petal
 ---
 

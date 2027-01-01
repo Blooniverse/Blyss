@@ -2,7 +2,9 @@
 // the values of its template. The slider runs through the whole numbers from start to end and starts halfway. Its
 // steps mark values on the way and are sorted by value. Each has a description: a text for every language, as in
 // blyss.config.js, or a text alone, as in a block, which belongs to the page of one language.
-export default function ({ settings, languageKey, escapeHtml, refuse }) {
+import { headingOf } from "../_shared/title.js";
+
+export default function ({ settings, languageKey, frontMatter, escapeHtml, refuse }) {
   const { start = 0, end = 100, steps = [] } = settings;
   if (!Number.isInteger(start)) throw refuse("start", start, "a whole number");
   if (!Number.isInteger(end) || end <= start) throw refuse("end", end, `a whole number greater than start (${start})`);
@@ -27,5 +29,9 @@ export default function ({ settings, languageKey, escapeHtml, refuse }) {
     return `  <li style="--position: ${position}%"${current}><data value="${step.value}">${step.value}</data> ` +
       `<span>${escapeHtml(step.description)}</span></li>`;
   });
-  return { start, end, value, steps: items.length ? `<ol class="steps">\n${items.join("\n")}\n</ol>` : "" };
+  return {
+    ...headingOf({ settings, frontMatter, escapeHtml }, "Slider"),
+    start, end, value,
+    steps: items.length ? `<ol class="steps">\n${items.join("\n")}\n</ol>` : ""
+  };
 }
