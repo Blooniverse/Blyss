@@ -283,6 +283,15 @@
   from the starter.
 - **Security policy**: `SECURITY.md` says how to report a vulnerability in
   private, what Blyss trusts and what counts as a vulnerability.
+- **Search**: the search field of the top bar works. The build writes an
+  index for each language, `/<language>/search.json`, in the form of Myst's,
+  and the starter's `search.js` searches it in the browser, without a
+  service. It finds parts of words and forgives one typo in a word.
+  `search: false` in `blyss.config.js` turns both off. To update a website,
+  copy `static/assets/js/search.js` from the starter, its `<script>` and the
+  `<search>` element from `templates/document.html`, and the rules of
+  `.search-panel` from `main.css`. Translate the labels `searchResults`,
+  `searchNothing` and `searchFailed` in each language but English.
 
 ### Changes
 

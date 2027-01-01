@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 8
 translationKey: blyss-deployment
 tags: [publishing, seo, hosting, github, json-ld, rss, sitemap]
@@ -46,6 +47,17 @@ In the Markdown, three things differ from what visitors see:
 - The overlay is missing, since it belongs to the website rather than to a single page.
 
 To write no Markdown and no `/llms.txt`, set `exports.markdown` to `false` in `blyss.config.js`. The Copy Markdown button then hides, as it has nothing to copy. To write no graphs, set `exports.graph` to `false`.
+
+### For the search field
+
+The search field of the top bar finds the pages, posts and docs of the current language. It needs no service and no server:
+
+- **Index**: the build writes `/<language>/search.json`, such as `/en/search.json`, with a record for each page, each heading and the text below it. The records have the form of the search index of Myst. Unlike Myst, Blyss writes one file per language, so that a visitor loads only the texts of their own. The record of a page also has its `description` and its `tags`.
+- **Search**: the starter's `static/assets/js/search.js` loads the index once a visitor uses the field, and searches it in the browser. No word of the search leaves the page.
+- **Words**: a page has to hold every word of the search, in any order. The start or a part of a word is enough; case and accents do not count, and "ue" also finds "ü". A word that no text holds is read as one with a typo: a letter that is missing, wrong or too much, or two that are swapped. This takes a word of 4 to 32 letters.
+- **Order**: words in a title count most, then those in headings, tags and descriptions. A result links to the section that fits best.
+
+The index has all the text of a language: about 150 KB for this website, as hosts send it compressed. Formulas, drafts, lists and the 404 pages are not in it. Neither are the hero and the overlay. To write no index and to hide the field, set `search` to `false` in `blyss.config.js`. Without Javascript, the field is hidden as well.
 
 ## Hosting
 

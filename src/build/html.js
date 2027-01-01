@@ -214,7 +214,7 @@ const references = {
 const legacy = new Set(["amp", "AMP", "lt", "LT", "gt", "GT", "quot", "QUOT"]);
 const windows1252 = "\u20ac\x81\u201a\u0192\u201e\u2026\u2020\u2021\u02c6\u2030\u0160\u2039\u0152\x8d\u017d\x8f" +
   "\x90\u2018\u2019\u201c\u201d\u2022\u2013\u2014\u02dc\u2122\u0161\u203a\u0153\x9d\u017e\u0178";
-function decodeReferences(value) {
+export function decodeReferences(value) {
   return value.replace(/&(?:#(\d+)|#[xX]([\da-fA-F]+)|([A-Za-z]+))(;?)/g, (match, decimal, hexadecimal, named, end, at) => {
     if (named) {
       const next = value[at + match.length] ?? "";

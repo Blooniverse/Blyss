@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 6
 translationKey: demo-reach-private-by-design
 tags: [sicherheit, datenschutz, local-first]
@@ -24,7 +25,7 @@ Was eine Blyss-Website ohne fremde Hilfe erledigt:
 
 - Formeln werden beim Build zu MathML, mit einer Schrift, die die Website selbst ausliefert.
 - Code wird beim Build hervorgehoben, nicht im Browser.
-- Das Suchfeld der oberen Leiste sendet nichts.
+- Das Suchfeld der oberen Leiste sucht im Browser: Kein Wort davon verlässt die Seite.
 - Was Besuchende in die Live-Demo tippen, bleibt in ihrem Browser.
 
 Zwei Dinge des Starters kommen standardmäßig von außen, und beide können Sie zu sich holen: Die Schriften stammen von Google Fonts, die Diagrammbibliotheken aus dem Content Delivery Network (CDN) Jsdelivr. Eine Seite lädt eine Diagrammbibliothek nur, wenn sie ein Diagramm zeigt. Dann sieht das CDN die IP-Adresse Ihrer Besuchenden, es sei denn, Sie hosten die Bibliotheken selbst.

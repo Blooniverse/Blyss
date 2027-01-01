@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 8
 translationKey: blyss-deployment
 tags: [publizieren, seo, hosting, github, json-ld, rss, sitemap]
@@ -46,6 +47,17 @@ Im Markdown weicht dreierlei von dem ab, was Besuchende sehen:
 - Das Overlay fehlt, da es zur Website gehört und nicht zu einer einzelnen Seite.
 
 Sollen das Markdown und `/llms.txt` fehlen, setzen Sie `exports.markdown` in `blyss.config.js` auf `false`. Der Button Markdown kopieren ist dann ausgeblendet, da es nichts zu kopieren gibt. Sollen die Graphen fehlen, setzen Sie `exports.graph` auf `false`.
+
+### Für das Suchfeld
+
+Das Suchfeld der oberen Leiste findet die Seiten, Beiträge und Dokumente der aktuellen Sprache. Es braucht weder einen Dienst noch einen Server:
+
+- **Index**: Der Build schreibt `/<sprache>/search.json`, etwa `/de/search.json`, mit einem Eintrag für jede Seite, jede Überschrift und den Text darunter. Die Einträge haben die Form des Suchindex von Myst. Anders als Myst schreibt Blyss eine Datei pro Sprache: Besuchende laden so nur die Texte ihrer eigenen. Der Eintrag einer Seite hat zudem ihre `description` und ihre `tags`.
+- **Suche**: `static/assets/js/search.js` des Starters lädt den Index, sobald jemand das Feld benutzt, und durchsucht ihn im Browser. Kein Wort der Suche verlässt die Seite.
+- **Wörter**: Eine Seite muss jedes Wort der Suche enthalten, in beliebiger Reihenfolge. Der Anfang oder ein Teil eines Wortes genügt; Groß- und Kleinschreibung und Akzente zählen nicht. Auch "ue" findet "ü". Ein Wort, das in keinem Text steht, gilt als eines mit Tippfehler: Ein Buchstabe fehlt, ist falsch oder zu viel, oder zwei sind vertauscht. Das Wort braucht dafür 4 bis 32 Buchstaben.
+- **Reihenfolge**: Wörter in einem Titel zählen am meisten, danach die in Überschriften, Schlagwörtern und Beschreibungen. Ein Treffer führt zum Abschnitt, der am besten passt.
+
+Der Index enthält den ganzen Text einer Sprache: bei dieser Website rund 150 KB, komprimiert, wie Hosts ihn senden. Formeln, Entwürfe, Listen und die 404-Seiten stehen nicht darin. Auch der Hero und das Overlay fehlen. Sollen der Index und das Feld entfallen, setzen Sie `search` in `blyss.config.js` auf `false`. Ohne Javascript ist das Feld ebenfalls ausgeblendet.
 
 Kontrollieren Sie URLs und strukturierte Daten nach dem Build.
 
