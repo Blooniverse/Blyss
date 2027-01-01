@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 6
 translationKey: blyss-configuration
 tags: [configuration, languages, navigation]
@@ -14,7 +15,7 @@ tags: [configuration, languages, navigation]
 
 ## Configuration
 
-The comments in `blyss.config.js` describe the starter's settings, including their values and defaults. They cover the site, pagination, books, main navigation, layout, overlay, components, directories, server and hosting. Beyond these comments:
+The comments in `blyss.config.js` describe the starter's settings, including their values and defaults. The list at its top names them in five groups: the website, its content, its appearance, the published files and the technical settings. Beyond these comments:
 
 - Paths in `directories` are relative to the website root.
 - Each build moves the previous output aside, to `.blyss.deleting/` beside `directories.public`, and deletes it there: another program that writes into the output meanwhile (such as the Finder of Macos) therefore does not stop the build. Keep no files of your own in that directory: no directory of `directories` may lie in it or be named so.
