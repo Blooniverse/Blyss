@@ -94,6 +94,7 @@ describe("the index of the search", () => {
   test("reads the text of HTML: words across inline elements, blocks apart, no scripts, drawings or formulas", () => {
     assert.equal(textOf('<p title="a > b">Wo<b>rd</b></p><p>Next&nbsp;one&shy;s</p><svg><text>no</text></svg><math><mi>x</mi></math><script>no</script>'), "Word Next ones");
     assert.equal(textOf("K&ouml;ln &ndash; caf&eacute;, Stra&szlig;e &amp;ouml;"), "Köln – café, Straße &ouml;");
+    assert.equal(textOf("Move &rarr; &frac12; &alpha;&Omega; &le; &there4; &amp;rarr; &lt;b&gt; &lang;x&rang; &unknown;"), "Move → ½ αΩ ≤ ∴ &rarr; <b> \u27e8x\u27e9 &unknown;");
   });
 });
 
