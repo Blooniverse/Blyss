@@ -1,5 +1,5 @@
 ---
-title: Live ausprobieren
+ariaLabel: Live-Demo
 examples: Beispiele
 editor: Markdown
 result: Ergebnis

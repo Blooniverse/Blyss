@@ -766,18 +766,17 @@ describe("a built website", () => {
     assert.ok(english.includes(`</header><div class="page"><main><header><h1>${title}</h1><h2>${subtitle || description}</h2></header><article>`));
     assert.match(english, /<\/article><\/main><\/div><aside class="hero" aria-label="Highlights">.*<\/aside><section class="hero-after" [^>]*>.*<\/section><footer>/s);
     const german = await readFile(join(site, "public", "de", "index.html"), "utf8");
-    const [slider, hero] = await Promise.all([contentText("de", "components", "componentSlider.md"), contentCards("de", "hero")]);
-    for (const label of [`<h3><label for="componentSlider-1-input">${slider.title}</label></h3>`, `<h3>${hero.title}</h3>`,
+    const hero = await contentCards("de", "hero");
+    for (const label of [`<h3>${hero.title}</h3>`,
       '<input type="search" aria-label="Suchen" placeholder="Suchen" ']) {
       assert.ok(german.includes(label), label);
     }
     assert.doesNotMatch(german, /<component-(?:gallery|flower|mermaid|flowchart|vega-lite) /);
-    // The block of the gallery has no title and shows that of the component's text; the block of the flower has its own.
+    // The block of the gallery has no title, so only its name for screen readers shows; the block of the flower has one.
     const switchedOn = await readFile(join(full, "public", "de", "index.html"), "utf8");
-    for (const [name, { title: heading }] of [["componentGallery", await contentText("de", "components", "componentGallery.md")],
-      ["componentFlower", await contentBlock("de", "hero", "componentFlower")]]) {
-      assert.ok(heading && switchedOn.includes(`<h3 id="${name}-1-title">${heading}</h3>`), name);
-    }
+    assert.match(switchedOn, /<component-gallery [^>]*aria-label="Galerie"[^>]*>\s*<div class="stage">/);
+    const { title: heading } = await contentBlock("de", "hero", "componentFlower");
+    assert.match(switchedOn, new RegExp(`<component-flower [^>]*aria-label="${heading}"[^>]*>\\s*<h3>${heading}</h3>`));
   });
 
   test("shows heroAfter.md after the hero of the home pages, its title as the heading, and on no other page", async () => {
@@ -797,7 +796,7 @@ describe("a built website", () => {
 
   test("shows the gallery of the overlay with its settings, its texts and its images, which load lazily and have a text each", async () => {
     const html = await readFile(join(full, "public", "de", "pages", "about", "index.html"), "utf8");
-    assert.ok(html.includes('<component-gallery class="component" role="group" aria-labelledby="componentGallery-1-title" ' +
+    assert.ok(html.includes('<component-gallery class="component" role="group" aria-label="Galerie" ' +
       'style="--height-overall: 8rem; --scale-center: 1.4; --height-expanded: 70; --speed-scrolling: 400ms; --speed-enlargement: 300ms; ' +
       '--font-size-text: 0.8">'));
     for (const label of ["Vorheriges Bild", "Nächstes Bild"]) assert.ok(html.includes(`<button type="button" aria-label="${label}">`), label);
@@ -809,11 +808,11 @@ describe("a built website", () => {
 
   test("shows the flower of the hero with its colours, a button for each petal and the texts of its block, one for each petal", async () => {
     for (const [language, label] of [["en", "Petal"], ["de", "Blütenblatt"]]) {
-      const { headings } = await contentBlock(language, "hero", "componentFlower");
+      const { title, headings } = await contentBlock(language, "hero", "componentFlower");
       assert.equal(headings.length, 4, language);
       const html = await readFile(join(full, "public", language, "index.html"), "utf8");
       const flower = html.slice(html.indexOf("<component-flower "), html.indexOf("</component-flower>"));
-      assert.ok(flower.startsWith('<component-flower class="component" role="group" aria-labelledby="componentFlower-1-title" ' +
+      assert.ok(flower.startsWith('<component-flower class="component" role="group" aria-label="' + title + '" ' +
         'style="--hue-petals: 202; --hue-centre: 322; --hue-stem: 82; --petal-width: 0.9; --speed-falling: 3s; --speed-text: 3s; ' +
         '--speed-fading: 4s; --opacity-fallen: 0.2; --font-size-text: 0.6">'), language);
       assert.deepEqual([...flower.matchAll(/<button type="button" class="petal" style="--angle: ([\d.]+)deg" aria-label="([^"]+)" disabled><\/button>/g)]
@@ -879,8 +878,8 @@ describe("a built website", () => {
   test("shows a component in a post that names it in an empty block or in one of its own, next to the overlay's", async () => {
     const html = await readFile(join(site, "public", "en", "posts", sliderPost.slug, "index.html"), "utf8");
     const [article, overlay] = html.split('<aside class="overlay"');
-    const hero = await contentText("en", "components", "componentSlider.md");
-    assert.ok(article.includes(`<label for="componentSlider-1-input">${hero.title}</label>`));
+    const [empty] = article.match(/<component-slider [\s\S]*?<\/component-slider>/);
+    assert.ok(!empty.includes("<h3>") && empty.includes(' aria-label="Slider">'), empty);
     const source = [...sliderPost.markdown.matchAll(/^```\{componentSlider\}\n[\s\S]*?^```$/gm)].at(-1)?.[0];
     assert.ok(source);
     const code = article.match(/<pre tabindex="0"><code class="language-markdown">([\s\S]*?)<\/code><\/pre>/);
@@ -889,16 +888,16 @@ describe("a built website", () => {
     assert.ok(article.indexOf(code[0]) < article.indexOf('id="componentSlider-2-input"'));
     const { metadata } = parseFrontMatter(source.slice(source.indexOf("\n") + 1, -3));
     const value = Math.floor((Number(metadata.start) + Number(metadata.end)) / 2);
-    assert.ok(article.includes(`<label for="componentSlider-2-input">${escapeHtml(metadata.title)}</label>`));
-    assert.ok(article.includes(`<input id="componentSlider-2-input" type="range" min="${metadata.start}" max="${metadata.end}" value="${value}">`));
+    assert.ok(article.includes(`<h3>${escapeHtml(metadata.title)}</h3>`));
+    assert.ok(article.includes(`<input id="componentSlider-2-input" type="range" min="${metadata.start}" max="${metadata.end}" value="${value}" aria-label="${escapeHtml(metadata.title)}">`));
     // The slider of the overlay is a block of the overlay.md, with a title and a text of its own and with
     // steps that are described in its language alone.
     const own = await contentBlock("en", "overlay", "componentSlider");
-    assert.ok(own.title && own.title !== hero.title);
-    assert.ok(overlay.includes(`<label for="componentSlider-3-input">${own.title}</label>`));
+    assert.ok(own.title && own.title !== metadata.title);
+    assert.ok(overlay.includes(`<h3>${own.title}</h3>`));
     const text = html => html.match(/<\/ol>\n(<p>[\s\S]*?<\/p>)\s*<\/component-slider>/)?.[1];
     assert.ok(text(overlay) && text(article) && text(overlay) !== text(article));
-    assert.ok(overlay.includes('<input id="componentSlider-3-input" type="range" min="1" max="10000" value="5000">'));
+    assert.ok(overlay.includes(`<input id="componentSlider-3-input" type="range" min="1" max="10000" value="5000" aria-label="${own.title}">`));
     assert.ok(overlay.includes('<li style="--position: 100%"><data value="10000">10000</data> <span>And Full</span></li>'));
     assert.equal(html.match(/ id="[^"]+"/g).length, new Set(html.match(/ id="[^"]+"/g)).size);
   });
@@ -2553,7 +2552,7 @@ describe("a site with its own fragments", () => {
     const banner = html.slice(html.indexOf('<section class="banner">'), html.indexOf('<div class="page">'));
     assert.ok(banner.startsWith('<section class="banner"><p>Today:</p>\n<link rel="stylesheet" href="/components/componentSlider/'));
     // The page shows the first slider, the banner the second and the overlay the third.
-    assert.ok(banner.includes('<input id="componentSlider-2-input" type="range" min="0" max="4" value="2">'));
+    assert.ok(banner.includes('<input id="componentSlider-2-input" type="range" min="0" max="4" value="2" '));
     assert.ok(html.includes('<input id="componentSlider-3-input" '));
     assert.ok(banner.includes("<p>{{componentSlyder}}</p>"));
     assert.ok(banner.includes("<!-- An old note\n<!---->\n<p>after it. --&gt;</p>"), banner);
@@ -2705,17 +2704,17 @@ ${regions}  components: {
   });
 
   test("runs the slider from start to end, starting halfway, with its steps sorted and described in each language", async () => {
-    const steps = (cold, frost, hot) => '  <output for="componentSlider-1-input" aria-hidden="true">10</output>\n' +
-      '  <input id="componentSlider-1-input" type="range" min="-10" max="30" value="10">\n<ol class="steps">\n' +
+    const steps = (name, cold, frost, hot) => '  <output for="componentSlider-1-input" aria-hidden="true">10</output>\n' +
+      '  <input id="componentSlider-1-input" type="range" min="-10" max="30" value="10" aria-label="' + name + '">\n<ol class="steps">\n' +
       `  <li style="--position: 0%"><data value="-10">-10</data> <span>${cold}</span></li>\n` +
       `  <li style="--position: 25%" aria-current="step"><data value="0">0</data> <span>${frost}</span></li>\n` +
       `  <li style="--position: 100%"><data value="30">30</data> <span>${hot}</span></li>\n</ol>`;
-    assert.ok((await slider("en/index.html")).includes(steps("Cold &amp; &lt;icy&gt;", "Frost", "Hot")));
-    assert.ok((await slider("de/index.html")).includes(steps("Kalt", "Frost", "Heiß")));
-    assert.ok((await slider("de/index.html")).includes('<h3><label for="componentSlider-1-input">Schieberegler</label></h3>'));
+    assert.ok((await slider("en/index.html")).includes(steps("Slider", "Cold &amp; &lt;icy&gt;", "Frost", "Hot")));
+    assert.ok((await slider("de/index.html")).includes(steps("Schieberegler", "Kalt", "Frost", "Heiß")));
+    assert.ok(!(await slider("de/index.html")).includes("<h3>"));
     // The overlay's slider has settings of its own.
     assert.ok((await slider("de/pages/about/index.html")).includes('  <output for="componentSlider-1-input" aria-hidden="true">2</output>\n' +
-      '  <input id="componentSlider-1-input" type="range" min="0" max="4" value="2">\n<ol class="steps">\n' +
+      '  <input id="componentSlider-1-input" type="range" min="0" max="4" value="2" aria-label="Schieberegler">\n<ol class="steps">\n' +
       '  <li style="--position: 0%" aria-current="step"><data value="0">0</data> <span>Leer</span></li>\n' +
       '  <li style="--position: 100%"><data value="4">4</data> <span>Voll</span></li>\n</ol>'));
   });
@@ -2727,7 +2726,7 @@ ${regions}  components: {
 
   test("gives the flower its petals, colours and times, and each petal the text of its number", async () => {
     const english = await flower("en/index.html");
-    assert.ok(english.startsWith('<component-flower class="component" role="group" aria-labelledby="componentFlower-1-title" ' +
+    assert.ok(english.startsWith('<component-flower class="component" role="group" aria-label="Flower" ' +
       'style="--hue-petals: 40; --hue-centre: 220; --hue-stem: 40; --petal-width: 0.846; --speed-falling: 1500ms; --speed-text: 2s; ' +
       '--speed-fading: .5s; --opacity-fallen: 0.2; --font-size-text: 0.75">'));
     assert.deepEqual([...english.matchAll(/style="--angle: ([\d.]+)deg" aria-label="([^"]+)" disabled>/g)].map(match => match.slice(1)),
@@ -2751,7 +2750,7 @@ ${regions}  components: {
     assert.ok((await page("en/index.html")).includes(`<body data-kind="home" data-align="center" ${attributes}>`));
     assert.ok((await page("en/pages/about/index.html")).includes(`<body data-kind="page" data-align="left" ${attributes}>`));
     const fallback = await slider("en/index.html");
-    assert.ok(fallback.includes('<input id="componentSlider-1-input" type="range" min="0" max="100" value="50">'));
+    assert.ok(fallback.includes('<input id="componentSlider-1-input" type="range" min="0" max="100" value="50" '));
     assert.doesNotMatch(fallback, /<ol/);
     assert.ok((await gallery("en/index.html")).endsWith(
       'style="--height-overall: 8rem; --scale-center: 1.3; --height-expanded: 70; --speed-scrolling: 400ms; --speed-enlargement: 300ms; --font-size-text: 0.8">'));
@@ -2866,7 +2865,7 @@ describe("a site with its own hero and overlay", () => {
     for (const path of ["en/index.html", "en/pages/about/index.html", "en/tags/index.html"]) {
       const overlay = await region(path, "overlay");
       assert.deepEqual(components(overlay), ["component-flower"], path);
-      assert.ok(overlay.includes('aria-labelledby="componentFlower-'), path);
+      assert.ok(overlay.includes('aria-label="Flower"'), path);
       assert.ok(!overlay.includes("<h3>Overlay</h3>"), path);
     }
     assert.equal(content(await region("en/pages/about/index.html", "overlay")), content(hero));
@@ -3177,12 +3176,14 @@ export default ({ settings, languageKey, escapeHtml, refuse }) => {
   test("gives a block of the flower its petals, its colours and its texts, and the names of the component's text", async () => {
     const html = await page("de/pages/blocks/index.html");
     const flower = html.slice(html.indexOf("<component-flower "), html.indexOf("</component-flower>"));
-    assert.ok(flower.startsWith('<component-flower class="component" role="group" aria-labelledby="componentFlower-1-title" ' +
+    assert.ok(flower.startsWith('<component-flower class="component" role="group" aria-label="Blume" ' +
       'style="--hue-petals: 202; --hue-centre: 22; --hue-stem: 202; --petal-width: 0.9; --speed-falling: 3s; --speed-text: 3s; ' +
-      '--speed-fading: 4s; --opacity-fallen: 0.2; --font-size-text: 0.8">\n  <h3 id="componentFlower-1-title">Blume</h3>'));
+      '--speed-fading: 4s; --opacity-fallen: 0.2; --font-size-text: 0.8">'));
     assert.deepEqual([...flower.matchAll(/style="--angle: ([\d.]+)deg" aria-label="([^"]+)" disabled>/g)].map(match => match.slice(1)),
       [["0", "Blütenblatt 1"], ["120", "Blütenblatt 2"], ["240", "Blütenblatt 3"]]);
     assert.deepEqual([...flower.matchAll(/<li>\n<h3>([^<]+)<\/h3>/g)].map(match => match[1]), ["Eins", "Zwei"]);
+    // The block has no title, so no heading stands above the flower.
+    assert.ok(!flower.slice(0, flower.indexOf('<div class="flower">')).includes("<h3>"));
   });
 
   test("gives an image of the gallery the text that follows it in its list item as its caption, unless more than a text follows", async () => {
@@ -4125,6 +4126,47 @@ describe("invalid configuration", () => {
       });
     }
     assert.deepEqual(await listFiles(join(sandbox, "unsafe")), files);
+  });
+
+  test("orders the tags of a text as its author, by their frequency or by the alphabet, and only in the output", async () => {
+    const files = ["en", "de"].flatMap(language => ["tagged-a", "tagged-b"].map(name => join(site, "_content", language, "posts", `${name}.md`)));
+    const orderOf = async (pattern, ...path) => [...(await readFile(join(site, "public", ...path), "utf8")).matchAll(pattern)].map(([, tag]) => tag);
+    try {
+      for (const file of files) {
+        const tags = file.endsWith("a.md") ? "[rare z, räre a, often]" : "[often]";
+        await writeFile(file, `---\ntitle: ${file.endsWith("a.md") ? "Tagged" : "Other"}\ndate: 2027-01-01\ntags: ${tags}\n---\n\nText.\n`);
+      }
+      // The alphabet of a language puts ä beside a, not behind z.
+      const written = ["rare z", "räre a", "often"];
+      for (const [order, expected] of [['"frequency"', ["often", "rare z", "räre a"]], ['"alphabetical"', ["often", "räre a", "rare z"]],
+        ['"author"', written], ["undefined", written]]) {
+        await withConfig('order: "frequency"', `order: ${order}`, async () => {
+          const result = run(["build"], site);
+          assert.equal(result.status, 0, result.stderr);
+          for (const language of ["en", "de"]) {
+            const page = [language, "posts", "tagged-a"];
+            assert.deepEqual(await orderOf(/rel="tag">([^<]*)</g, ...page, "index.html"), expected, `${language} ${order}`);
+            assert.deepEqual(await orderOf(/"@type": "DefinedTerm",\s+"@id": "[^"]*",\s+"name": "([^"]*)"/g, ...page, "index.html"), expected);
+            assert.deepEqual(await orderOf(/^ {2}- "((?:r[aä]re|often)[^"]*)"$/gm, ...page, "index.md"), expected);
+            // The card of the text on the page of a tag that only it has.
+            assert.deepEqual(await orderOf(/rel="tag">([^<]*)</g, language, "tags", "rare-a", "index.html"), expected);
+          }
+        });
+      }
+      for (const [value, message] of [
+        ['{ order: "weight" }', 'tags.order "weight": it must be "author", "frequency" or "alphabetical"'],
+        ["{ order: null }", 'tags.order null: it must be "author", "frequency" or "alphabetical"'],
+        ['"frequency"', 'tags "frequency": it must be an object such as { order: "frequency" }']
+      ]) {
+        await withConfig('tags: { order: "frequency" }', `tags: ${value}`, async () => {
+          const result = run(["build"], site);
+          assert.equal(result.status, 1, value);
+          assert.equal(result.stderr, `Cannot use ${message}.\n`);
+        });
+      }
+    } finally {
+      for (const file of files) await rm(file, { force: true });
+    }
   });
 
   test("refuses a pagination.pageSize that is not a whole number greater than 0", async () => {

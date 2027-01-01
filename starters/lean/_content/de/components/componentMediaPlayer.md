@@ -1,5 +1,5 @@
 ---
-title: Medienplayer
+ariaLabel: Medienplayer
 labelPlay: Abspielen
 labelPause: Pausieren
 labelPrevious: Vorheriges Element

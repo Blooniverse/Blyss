@@ -1,5 +1,5 @@
 ---
-title: Blume
+ariaLabel: Blume
 petal: Blütenblatt
 ---
 

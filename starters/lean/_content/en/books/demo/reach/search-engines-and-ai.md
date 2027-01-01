@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 1
 translationKey: demo-reach-search-engines
 tags: [seo, ai, json-ld, front matter]
@@ -51,12 +52,13 @@ This very doc carries Schema.org JSON-LD, a small graph of facts. It stands in a
         "sameAs": "https://github.com/Blooniverse"
       },
       "keywords": [
-        { "@id": "https://example.com/en/tags/seo/#term" },
+        { "@id": "https://example.com/en/tags/front-matter/#term" },
         { "@id": "https://example.com/en/tags/ai/#term" },
-        { "@id": "https://example.com/en/tags/json-ld/#term" },
-        { "@id": "https://example.com/en/tags/front-matter/#term" }
+        { "@id": "https://example.com/en/tags/seo/#term" },
+        { "@id": "https://example.com/en/tags/json-ld/#term" }
       ],
-      "datePublished": "2027-01-01"
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01"
     },
     {
       "@type": "BreadcrumbList",
@@ -98,6 +100,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 1
 translationKey: demo-reach-search-engines
 tags: [seo, ai, json-ld, front matter]

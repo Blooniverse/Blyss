@@ -6,8 +6,8 @@ Ein Block, ebenfalls eine Direktive, zeigt die Komponente, die seine erste Zeile
 - Ihre Einstellungen sind die Zeilen zwischen seinen beiden ---, die blyss.config.js erklärt. Fehlt eine
   Einstellung, wie die Bibliotheken der Diagramme, gilt die von components.<name> dort.
 - Ihr Text gehört nur zum Hero: title unter den Einstellungen und der Text unter dem zweiten ---. Ein Block
-  ohne beides zeigt Titel und Text aus components/<name>.md neben dieser Datei. Der Text eines Diagramms ist sein
-  Code.
+  ohne title zeigt keinen Titel. Ein Block ohne Text zeigt den Text aus components/<name>.md neben dieser Datei.
+  Der Text eines Diagramms ist sein Code.
 - overlay.md neben dieser Datei enthält jede Komponente des Starters in einem solchen Block, bereit zum Kopieren.
 -->
 
