@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 2
 translationKey: blyss-navigation
 tags: [navigation, books, templates]
@@ -18,19 +19,19 @@ The navigation lists the start page of the documentation first. Its docs and sec
 
 ## Headings
 
-Each heading of a doc gets an id from its text, as on Github: this one is `#headings`. A [label](/en/books/blyss/authoring/labels-numbers-references/#labels) above a heading gives it an id of your choice. The table of contents lists the second-level headings, each with its third-level headings.
+The headings of pages, posts and docs get ids from their text – as on Github. This one is `#headings`. A [label](/en/books/blyss/authoring/labels-numbers-references/#labels) above a heading gives it an id of your choice. The table of contents lists the second-level headings, each with its third-level headings.
 
 Its place depends on the room beside the text:
 
 - **Wide windows** show it to the right of the text, where it stays in view.
 - **Landscape windows with less room** show a button at the top right instead. It opens the table of contents over the text. A click on an entry or beside it closes it again, as does the Escape key.
-- **Narrow and upright windows** show it as a box above the text, as does a printed doc.
+- **Narrow and upright windows** show it as a box above the text, as does a printed text.
 
 Chrome and the browsers based on it set the section that you are reading in bold. The starter's `static/assets/js/page-outline.js` makes the button; without Javascript, the box above the text takes its place. Wide windows need no script.
 
 ### Tips
 
-- Start the text below the title with a second-level heading: the title is the doc's first-level heading.
+- Write the headings of the text from the second level on: the title is its first-level heading.
 - Keep headings short, since the table of contents lists them.
 
 ## Templates

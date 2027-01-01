@@ -1551,7 +1551,7 @@ describe("a site with several tagged posts", () => {
     try {
       const result = run(["build"], site);
       assert.equal(result.status, 0, result.stderr);
-      assert.match(await opening("en/tags"), /^<main><article><header><h1>Tags<\/h1><\/header><ul/);
+      assert.match(await opening("en/tags"), /^<main><article><header><h1>Tags<\/h1><\/header>(?:<script[^>]*><\/script>)?<ul/);
     } finally {
       await writeFile(template, source);
       assert.equal(run(["build"], site).status, 0);
@@ -1874,6 +1874,33 @@ describe("a site with technical documentation", () => {
     assert.doesNotMatch(await page("en/books/manual/later"), /On this page/);
   });
 
+  test("gives a page and a post the same ids and the same table of contents, but not the home page or the not-found page", async () => {
+    const body = "## First\n\n### Part\n\n## First\n";
+    const files = [["pages/outlined.md", "title: Outlined"], ["posts/outlined.md", "title: Outlined\ndate: 2026-11-02"]];
+    const own = ["pages/index.md", "pages/404.md"].map(name => join(site, "_content", "en", name));
+    const sources = await Promise.all(own.map(file => readFile(file, "utf8")));
+    for (const [name, frontMatter] of files) await writeFile(join(site, "_content", "en", name), `---\n${frontMatter}\n---\n\n${body}`);
+    for (const [index, file] of own.entries()) await writeFile(file, `${sources[index]}\n${body}`);
+    try {
+      const result = run(["build"], site);
+      assert.equal(result.status, 0, result.stderr);
+      for (const path of ["en/pages/outlined", "en/posts/outlined"]) {
+        const html = await page(path);
+        assert.ok(html.includes('</header>\n<nav aria-label="On this page">\n<p>On this page</p>\n<ul>\n' +
+          '  <li><a href="#first">First</a>\n    <ul>\n      <li><a href="#part">Part</a></li>\n    </ul>\n  </li>\n' +
+          '  <li><a href="#first-1">First</a></li>\n</ul>\n</nav>'), path);
+        assert.ok(html.includes('<h2 id="first">First</h2>\n<h3 id="part">Part</h3>\n<h2 id="first-1">First</h2>'), path);
+      }
+      for (const html of [await page("en"), await readFile(join(site, "public", "en", "404.html"), "utf8")]) {
+        assert.ok(html.includes("<h2>First</h2>\n<h3>Part</h3>"));
+        assert.doesNotMatch(html, /<nav aria-label="On this page">/);
+      }
+    } finally {
+      for (const [name] of files) await rm(join(site, "_content", "en", name));
+      for (const [index, file] of own.entries()) await writeFile(file, sources[index]);
+    }
+  });
+
   test("describes docs as TechArticle, keeps them out of the posts and lists them with their tags", async () => {
     const html = await page("en/books/manual/apple");
     assert.ok(html.includes('<body data-kind="book" '));
@@ -1922,8 +1949,8 @@ describe("a site with technical documentation", () => {
       const result = run(["build"], site);
       assert.equal(result.status, 0, result.stderr);
       const html = await page("en/books/manual/guides/setup");
-      assert.match(withoutCopy(html), /<main>\s*<article>\s*<header>\s*<h1>Setup<\/h1>\s*<\/header>\s*<h2 id="overview">Overview<\/h2>/);
-      assert.doesNotMatch(html, /<nav aria-label="(?:Documentation|On this page|Pagination)">/);
+      assert.match(withoutCopy(html), /<main>\s*<article>\s*<header>\s*<h1>Setup<\/h1>\s*<\/header>\s*<nav aria-label="On this page">/);
+      assert.doesNotMatch(html, /<nav aria-label="(?:Documentation|Pagination)">/);
     } finally {
       await writeFile(template, source);
     }

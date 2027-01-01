@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 1
 translationKey: blyss-pages-and-posts
 tags: [authoring, markdown, front matter, json-ld, drafts]
@@ -39,6 +40,8 @@ The front matter follows these rules:
 - They also warn of two fields where these change nothing. Only docs have an `order`. The start page of a directory (`index.md`) and the not-found page take no `slug`.
 
 Pages, posts and docs share these fields, except for `order`. The starter shows them alike: the subtitle below the title, then the button "Details" with the date. A click on it opens the dates, the authors and the [tags](#posts-and-lists) over the text. A text without any of them has no button, and neither has the home page.
+
+Their second- and third-level headings make up the table of contents "On this page". [Headings](/en/books/blyss/authoring/books/navigation/#headings) tells where it stands. The home page and the not-found page have none.
 
 The fields have the names of [Myst](https://mystmd.org/guide/frontmatter): `title`, `subtitle`, `description`, `date`, `authors` (also written `author`), `affiliations`, `license`, `thumbnail` and `tags`. Blyss differs from Myst where a website needs more or the engine stays smaller:
 

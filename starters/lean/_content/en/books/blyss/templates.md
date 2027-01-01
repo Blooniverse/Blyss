@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 5
 translationKey: blyss-templates
 tags: [design, templates, navigation]
@@ -38,7 +39,8 @@ Content templates can use these placeholders:
 - `{{content}}`: its text; in `list.html`, the list that Blyss generates.
 - `{{basePath}}`: the path of a website [below a path](/en/books/blyss/deployment/#below-a-path), and empty otherwise.
 - The placeholders of the [components](/en/books/blyss/components/).
-- In `book.html` also `{{bookNavigation}}`, `{{bookToc}}` and `{{bookPager}}`: the book's navigation, the doc's table of contents and the links to the previous and next doc. They are empty outside docs. See [Navigation](/en/books/blyss/authoring/books/navigation/).
+- `{{bookToc}}`: the table of contents of a page, a post or a doc. It is empty without second- or third-level headings. The home page, the not-found page and the lists have none. The starter loads `page-outline.js` right below it.
+- In `book.html` also `{{bookNavigation}}` and `{{bookPager}}`: the book's navigation and the links to the previous and next doc. They are empty outside docs. See [Navigation](/en/books/blyss/authoring/books/navigation/).
 - `{{copyMarkdownLabel}}`, `{{markdownCopiedLabel}}`, `{{markdownCopyFailedLabel}}` and `{{markdownCopyUnavailableLabel}}`: the labels of the Copy Markdown button.
 
 `document.html` can use these placeholders:

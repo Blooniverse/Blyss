@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 1
 translationKey: blyss-markdown-and-more
 tags: [visualisation, markdown, myst, front matter, github]
@@ -66,7 +67,7 @@ Every file starts with *front matter*, as introduced by [Jekyll](https://jekyllr
 - **Autolinks**: a bare URL such as https://example.com/ becomes a link.
 - **Task lists**: a list item that starts with `[ ]` or `[x]` shows a checkbox.
 - **Alerts**: a quotation that starts with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` becomes a callout.
-- **Heading ids**: each heading of a doc gets an id from its text, as on Github. Links to it thus look alike on both.
+- **Heading ids**: the headings of pages, posts and docs get ids from their text – as on Github. Links to them thus look alike on both.
 
 The footnotes of Github (a name in square brackets after a caret) go back to [PHP Markdown Extra](https://michelf.ca/projects/php-markdown/extra/) and [Pandoc](https://pandoc.org/MANUAL.html#footnotes). Blyss numbers them in the order of their references and lists them below the text.
 

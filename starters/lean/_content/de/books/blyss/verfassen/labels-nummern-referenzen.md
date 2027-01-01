@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 5
 translationKey: blyss-labels-nbrs-refs
 tags: [markdown, wissenschaft, abbildungen, formeln, labels, verweise, wissenschaftliches schreiben]
@@ -36,7 +37,7 @@ Für ein Label gelten diese Regeln:
 
 - **Form**: Es besteht aus Buchstaben, Ziffern, Bindestrichen, Unterstrichen, Punkten und Doppelpunkten. Am Anfang steht ein Buchstabe oder eine Ziffer, wie in `abb-ringe` oder `gl:flaeche`.
 - **Ein Element**: Es benennt ein Element seiner Seite. Der Build stoppt bei einem Label, das zweimal vorkommt. Er stoppt auch bei einem, das die `id` eines Elements der Vorlagen, einer Fußnote oder einer Quellenangabe ist.
-- **Überschriften**: Eine Überschrift hat ihr Label als `id`, in einem Dokument anstelle [der ID aus ihrem Text](/de/books/blyss/verfassen/buecher/navigation/#überschriften).
+- **Überschriften**: Eine Überschrift hat ihr Label als `id`, anstelle [der ID aus ihrem Text](/de/books/blyss/verfassen/buecher/navigation/#überschriften).
 
 
 

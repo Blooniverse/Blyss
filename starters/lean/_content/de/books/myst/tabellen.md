@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 5
 translationKey: myst-specs
 tags: [myst, markdown, front matter]
@@ -77,7 +78,7 @@ Myst führt sie in seinem [Verzeichnis der Direktiven](https://mystmd.org/guide/
 | `{code}`, `{code-block}` | Geplant | [Code](https://mystmd.org/guide/code) mit Beschriftung, Dateinamen und Zeilennummern | Issue 145; Codeblöcke mit einer Sprache funktionieren |
 | `{blockquote}`, `{epigraph}`, `{pull-quote}` | Geplant | Zitate mit ihrer Quelle | Issue 145; Zitate in Markdown funktionieren |
 | `{glossary}` | Geplant | [Begriffe und ihre Bedeutungen](https://mystmd.org/guide/glossaries-and-terms) | Issue 145 |
-| `{toc}` | Geplant | ein Inhaltsverzeichnis innerhalb eines Textes | Issue 145; jedes Dokument hat ein eigenes |
+| `{toc}` | Geplant | ein Inhaltsverzeichnis innerhalb eines Textes | Issue 145; jede Seite, jeder Beitrag und jedes Dokument hat ein eigenes |
 | `{bibliography}` | Geplant | [ein Quellenverzeichnis](https://mystmd.org/guide/citations) | Issue 188; bis dahin folgt die Liste von selbst auf den Text |
 | `{include}`, `{literalinclude}` | Erwogen | der Text einer anderen Datei | |
 | `{embed}` | Erwogen | [ein Teil einer anderen Seite](https://mystmd.org/guide/embed) | |

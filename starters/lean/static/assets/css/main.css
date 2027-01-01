@@ -524,16 +524,17 @@ footer:has(> .footer-sections > div:only-child > p:only-child) > .footer-section
 .footer-sections li { margin: 0 0 .15em; }
 
 /* Docs (templates/book.html): the navigation of the documentation, beside the doc on wide screens and above it on
-   others, the table of contents of the doc and the links to the previous and the next doc below it. */
-:is(.book > nav, .book article > nav) { font-size: .85rem; text-align: start; }
-:is(.book > nav, .book article > nav) ul { display: block; margin: 0; }
-:is(.book > nav, .book article > nav) ul ul { margin-left: 1em; }
-:is(.book > nav, .book article > nav) li { margin: .2em 0; }
-:is(.book > nav, .book article > nav) a:not(:hover) { text-decoration: none; }
+   others, and the links to the previous and the next doc below it. Pages, posts and docs share the look of the table
+   of contents. */
+:is(.book > nav, .page article > header + nav) { font-size: .85rem; text-align: start; }
+:is(.book > nav, .page article > header + nav) ul { display: block; margin: 0; }
+:is(.book > nav, .page article > header + nav) ul ul { margin-left: 1em; }
+:is(.book > nav, .page article > header + nav) li { margin: .2em 0; }
+:is(.book > nav, .page article > header + nav) a:not(:hover) { text-decoration: none; }
 .book > nav { margin-bottom: 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--card-border); }
-.book article > nav { margin-bottom: 1rem; padding: .5rem .75rem; border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card); }
-.book article > nav p { margin-bottom: .2em; font-weight: 700; color: var(--color202); }
-.book article > nav .back-matter { font-style: italic; } /* the references, which are no section of the text */
+.page article > header + nav { margin-bottom: 1rem; padding: .5rem .75rem; border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card); }
+.page article > header + nav p { margin-bottom: .2em; font-weight: 700; color: var(--color202); }
+.page article > header + nav .back-matter { font-style: italic; } /* the references, which are no section of the text */
 .book main > nav ul { justify-content: space-between; margin-top: 2rem; }
 .book main > nav li:has([rel="next"]) { margin-left: auto; }
 /* A window that the zoom of the browser has made narrow for its text, [data-narrow] of assets/js/zoom.js, keeps one
@@ -555,15 +556,15 @@ footer:has(> .footer-sections > div:only-child > p:only-child) > .footer-section
     border-right: 1px solid var(--card-border);
   }
 }
-/* The table of contents, {{bookToc}} right below the header of a doc, stays in reach on wide screens. With enough room
+/* The table of contents, {{bookToc}} right below the header of a page, a post or a doc, stays in reach on wide screens. With enough room
    beside the text, it stands to the right of it. With less, assets/js/page-outline.js opens it as a popover over the
    text, from a button in a strip that stays below the top bar; without the script, it is a box above the text, as it is
    on narrow and upright windows and in print. The steps follow the width of .page in rem: the text column never gives up any of its own. */
-body[data-kind="book"] > .page { container-type: inline-size; isolation: isolate; /* keeps the strip below the menus of the top bar */ }
+body:is([data-kind="page"], [data-kind="post"], [data-kind="book"]) > .page { container-type: inline-size; isolation: isolate; /* keeps the strip below the menus of the top bar */ }
 .outline-bar { display: none; }
-.book article > header + nav[popover] { display: block; position: static; width: auto; height: auto; margin: 0 0 1rem; color: inherit; overflow: visible; }
-.book article > header + nav > ul { scroll-target-group: auto; }
-.book article > header + nav a:target-current { font-weight: 700; } /* the current section, in browsers that know it */
+.page article > header + nav[popover] { display: block; position: static; width: auto; height: auto; margin: 0 0 1rem; color: inherit; overflow: visible; }
+.page article > header + nav > ul { scroll-target-group: auto; }
+.page article > header + nav a:target-current { font-weight: 700; } /* the current section, in browsers that know it */
 @media screen and (min-width: 48rem) and (orientation: landscape) {
   @container (width < 64.2rem) {
     .outline-bar {
@@ -578,10 +579,10 @@ body[data-kind="book"] > .page { container-type: inline-size; isolation: isolate
       background: #fff;
     }
     /* The strip starts in the row of the details, which lie above it, and leaves them behind as the text scrolls. */
-    .book article:has(> .outline-bar) > header:has(> .page-details) { margin-bottom: 0; }
-    .book article > header:has(> .page-details) ~ .outline-bar { margin-top: -2rem; }
-    .book article > header + nav[popover]:not(:popover-open) { display: none; }
-    .book article > header + nav:popover-open {
+    .page article:has(> .outline-bar) > header:has(> .page-details) { margin-bottom: 0; }
+    .page article > header:has(> .page-details) ~ .outline-bar { margin-top: -2rem; }
+    .page article > header + nav[popover]:not(:popover-open) { display: none; }
+    .page article > header + nav:popover-open {
       position: fixed;
       inset: calc(var(--bar-current-height, var(--bar-height)) + 2.2rem) calc(var(--frame) + var(--site-margin)) auto auto;
       width: 16rem;
@@ -593,24 +594,26 @@ body[data-kind="book"] > .page { container-type: inline-size; isolation: isolate
     }
     /* Below the button, wherever the scrolling has left it, and no taller than the room there. */
     @supports (position-area: bottom span-left) {
-      .book article > header + nav:popover-open { position-area: bottom span-left; inset: auto; max-height: calc(100% - 3rem); margin-top: .3rem; }
+      .page article > header + nav:popover-open { position-area: bottom span-left; inset: auto; max-height: calc(100% - 3rem); margin-top: .3rem; }
     }
-    .book article > header + nav:popover-open > p { display: none; } /* the button above it says the same */
+    .page article > header + nav:popover-open > p { display: none; } /* the button above it says the same */
     /* Keeps linked and focused elements clear of the strip. */
-    .book article:has(> .outline-bar) :is([id], :focus-visible) { scroll-margin-top: 2.2rem; }
+    .page article:has(> .outline-bar) :is([id], :focus-visible) { scroll-margin-top: 2.2rem; }
     /* The sticky heads of tables stay below the strip, and the links in their rows clear of both. */
     @supports named-feature(single-axis-scroll-container) {
-      .book article:has(> .outline-bar) table:not(.component table) {
+      .page article:has(> .outline-bar) table:not(.component table) {
         & > thead { top: calc(var(--bar-current-height, var(--bar-height)) + 2rem); }
         & > tbody :is(a, [id]) { scroll-margin-top: 5.25rem; }
       }
     }
   }
   @container (width >= 64.2rem) {
+    /* A page or a post leaves room for the table of contents on both sides, also in a font wider than that of the starter. */
+    .page > main:has(> article > header + nav) { max-width: min(var(--column), 100cqw - 24rem); }
     /* The navigation of the book gives up to 3rem to the table of contents. */
     .book:has(article > header + nav) { grid-template-columns: clamp(11rem, 100cqw - 53.2rem, 14rem) minmax(0, 1fr) 10rem; }
-    .book:has(article > header + nav) article { display: flow-root; } /* at least as tall as the table of contents */
-    .book article > header + :is(nav, nav[popover]) {
+    .page article:has(> header + nav) { display: flow-root; } /* at least as tall as the table of contents */
+    .page article > header + :is(nav, nav[popover]) {
       float: right;
       position: sticky;
       top: calc(var(--bar-current-height, var(--bar-height)) + 1rem);
@@ -775,9 +778,9 @@ body[data-kind="list"][data-align="centerLeft"] main > header { max-width: var(-
   pointer-events: none;
 }
 .overlay:is(:hover, :focus-within) { opacity: 1; }
-:is(.overlay-toggle, #overlay) { pointer-events: auto; }
+:is(.overlay-toggle, #overlay[popover]) { pointer-events: auto; }
 
-#overlay {
+#overlay[popover] {
   inset: auto 0 0;
   width: auto;
   height: 80vh;
@@ -836,7 +839,7 @@ body[data-kind="list"][data-align="centerLeft"] main > header { max-width: var(-
    all of it, "centerExtra" all but its cards, which stay left-aligned with their titles, and "left" none of it. A
    component is centered where the text around it is: in such a hero or overlay and in a centered page. */
 :is([data-align-hero="center"], [data-align-hero="centerExtra"]) :is(.hero-panel, .hero-after),
-:is([data-align-overlay="center"], [data-align-overlay="centerExtra"]) #overlay { text-align: center; }
+:is([data-align-overlay="center"], [data-align-overlay="centerExtra"]) #overlay[popover] { text-align: center; }
 [data-align-hero="centerExtra"] :is(.hero-panel, .hero-after) .card,
 [data-align-overlay="centerExtra"] #overlay .card { text-align: start; }
 [data-align="center"] .page .component,
@@ -860,9 +863,9 @@ body[data-kind="list"][data-align="centerLeft"] main > header { max-width: var(-
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #overlay { translate: 0 100%; transition: translate .28s ease, display .28s allow-discrete, overlay .28s allow-discrete; }
-  #overlay:popover-open { translate: none; }
-  @starting-style { #overlay:popover-open { translate: 0 100%; } }
+  #overlay[popover] { translate: 0 100%; transition: translate .28s ease, display .28s allow-discrete, overlay .28s allow-discrete; }
+  #overlay[popover]:popover-open { translate: none; }
+  @starting-style { #overlay[popover]:popover-open { translate: 0 100%; } }
   /* A dropdown of commands unfolds and turns its chevron, where the browser can animate the height of its content. */
   .commands { interpolate-size: allow-keywords; }
   .commands > summary::after { transition: rotate .2s ease, margin-top .2s ease; }
