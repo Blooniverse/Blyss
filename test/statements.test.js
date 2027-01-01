@@ -231,7 +231,7 @@ statements:
 
   test("has the sections of a page, a post and a doc as parts of its text, in the graph of the page and of the language", async () => {
     const markdown = "---\ntitle: Sections\n---\n\n### Before\n\n## Über &amp; `a < b`\n\n### Inner\n\n#### Deep\n\n(named)=\n### Second\n\n## Article\n\n## Inner\n\n" +
-      "## Half $\\frac{1}{2}$ *and $a<b$*[^1] &ndash; caf&eacute;\n\n## ![The logo](/assets/img/blyss/logo.svg)\n\n[^1]: A note.\n";
+      "## Half $\\frac{1}{2}$ *and $a<b$*[^1] &ndash; caf&eacute;\n\n## <img src='/assets/img/blyss/logo.svg' alt='The logo'>\n\n[^1]: A note.\n";
     const paths = ["pages", "posts", "books/blyss"].map(directory => `en/${directory}/sectioned`);
     try {
       for (const path of paths) await writeFile(join(site, "_content", `${path}.md`), markdown);

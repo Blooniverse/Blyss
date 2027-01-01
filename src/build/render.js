@@ -3,7 +3,7 @@ import { authorsOf, datesOf } from "./byline.js";
 import { isDirective, recentPosts } from "./directives.js";
 import { renderExportLinks } from "./exports.js";
 import { renderFeedLinks } from "./feeds.js";
-import { escapeHtml, textOf } from "./html.js";
+import { escapeHtml, textOf, withDescriptions } from "./html.js";
 import { createJsonLd, renderJsonLd } from "./json-ld.js";
 import { lexDocument, renderInlineTokens, renderTokens } from "./markdown.js";
 import { renderMainNavigation } from "./navigation.js";
@@ -75,7 +75,7 @@ const idsOf = html => [...html.matchAll(/\sid="([^"{}]+)"/g)].map(match => match
 function nameOf(tokens) {
   const withLatex = tokens => tokens.map(token => (token.latex !== undefined ? { type: "text", raw: token.latex, text: token.latex }
     : token.tokens ? { ...token, tokens: withLatex(token.tokens) } : token));
-  return textOf(renderInlineTokens(withLatex(tokens)).replace(/<img\b[^>]*?\salt="([^"]*)"[^>]*>/g, "$1")) || undefined;
+  return textOf(withDescriptions(renderInlineTokens(withLatex(tokens)))) || undefined;
 }
 
 // The headings of a page, a post or a doc, each with its depth in the table of contents, its text and its id: a heading with a label has

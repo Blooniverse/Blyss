@@ -217,6 +217,10 @@ const tags = /<\/?([a-z][^\s/>]*)(?=[\s/>])(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
 const inline = new Set(["a", "abbr", "b", "bdi", "cite", "code", "del", "dfn", "em", "i", "ins", "kbd", "mark", "q", "s", "small", "span",
   "strong", "sub", "sup", "time", "u", "var", "wbr"]);
 
+// The HTML with the description of each image in its place. A "<" in it starts no tag.
+export const withDescriptions = html => html.replace(/<img(?=[\s/>])(?:"[^"]*"|'[^']*'|[^'">])*>/gi, tag =>
+  (readAttributes(tag, "<img".length)?.get("alt")?.value ?? "").replaceAll("<", "&lt;"));
+
 // The text of HTML for programs, such as the search and the JSON-LD.
 export const textOf = html => decodeText(html.replace(withoutText, " ")
   .replace(tags, (tag, name) => (inline.has(name.toLowerCase()) ? "" : " ")));
