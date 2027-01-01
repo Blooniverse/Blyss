@@ -36,6 +36,26 @@ function attribute(contributions, { provenance, publisherId, canonicalUrl, addNo
   return { humans: distinct(humans), attributed, parts: provenance ? parts : [] };
 }
 
+// The sections of a text, one for each ## heading and, as parts of it, one for each ### heading below it, as in the table
+// of contents. Each links its heading and names its place, as the lists of a graph have no order.
+function describeSections(headings, { canonicalUrl, addNode }) {
+  const sections = [];
+  for (const { depth, id, name } of headings.filter(heading => heading.depth === 2 || heading.depth === 3)) {
+    const siblings = depth === 3 && sections.length ? sections.at(-1).parts : sections;
+    siblings.push({ id, name, parts: [] });
+  }
+  const describe = ({ id, name, parts }, index) => addNode({
+    "@type": "WebPageElement",
+    // Not the id alone, which could be that of another node, such as article.
+    "@id": `${canonicalUrl}#section-${encodeURIComponent(id)}`,
+    url: `${canonicalUrl}#${encodeURIComponent(id)}`,
+    name,
+    position: index + 1,
+    hasPart: parts.length ? parts.map(describe) : undefined
+  });
+  return sections.map(describe);
+}
+
 const oneOrMany = values => (values.length > 1 ? values : values[0]);
 const distinct = values => [...new Map(values.map(value => [JSON.stringify(value), value])).values()];
 
@@ -109,8 +129,9 @@ function pageTypeOf(record) {
 // and every other page are part of the website.
 // translations are the pages that translate the page (see translations.js). Which text is the original is unknown, so
 // each names the others as its workTranslation, by their @id: their nodes are in the graphs of their languages.
+// sections are the headings of the text with their ids (see render.js).
 // statements are the nodes of site.statements, which only a home page gets, and file is the one of the page, for errors.
-export function createJsonLd({ site, record, file, contributions = [], sources = [], trail = [], translations = [], statements = [] }) {
+export function createJsonLd({ site, record, file, contributions = [], sections = [], sources = [], trail = [], translations = [], statements = [] }) {
   const siteUrl = absoluteUrl(site.baseUrl, "/");
   const canonicalUrl = absoluteUrl(site.baseUrl, record.url);
   const publisherId = `${siteUrl}#publisher`;
@@ -216,7 +237,8 @@ export function createJsonLd({ site, record, file, contributions = [], sources =
     agentOf: agent => agentOf(known(agent) ?? agent) });
   if (humans.length) text.contributor = humans;
   if (agents.length || attributed.length) text["prov:wasAttributedTo"] = distinct([...agents, ...attributed]);
-  if (parts.length) text.hasPart = parts;
+  const allParts = [...describeSections(sections, { canonicalUrl, addNode }), ...parts];
+  if (allParts.length) text.hasPart = allParts;
   if (record.statements) {
     assertAdds(text, record.statements, `Cannot build ${file}`);
     Object.assign(text, record.statements);

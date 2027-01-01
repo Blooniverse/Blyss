@@ -58,7 +58,13 @@ This very doc carries Schema.org JSON-LD, a small graph of facts. It stands in a
         { "@id": "https://example.com/en/tags/json-ld/#term" }
       ],
       "datePublished": "2027-01-01",
-      "dateModified": "2027-01-01"
+      "dateModified": "2027-01-01",
+      "hasPart": [
+        { "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#section-see-it" },
+        { "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#section-the-code" },
+        { "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#section-how-to" },
+        { "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#section-learn-more" }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -68,6 +74,34 @@ This very doc carries Schema.org JSON-LD, a small graph of facts. It stands in a
         { "@type": "ListItem", "position": 2, "name": "Reach your readers", "item": "https://example.com/en/books/demo/reach/" },
         { "@type": "ListItem", "position": 3, "name": "Found by search engines and AI", "item": "https://example.com/en/books/demo/reach/search-engines-and-ai/" }
       ]
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#section-see-it",
+      "url": "https://example.com/en/books/demo/reach/search-engines-and-ai/#see-it",
+      "name": "See it",
+      "position": 1
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#section-the-code",
+      "url": "https://example.com/en/books/demo/reach/search-engines-and-ai/#the-code",
+      "name": "The code",
+      "position": 2
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#section-how-to",
+      "url": "https://example.com/en/books/demo/reach/search-engines-and-ai/#how-to",
+      "name": "How to",
+      "position": 3
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://example.com/en/books/demo/reach/search-engines-and-ai/#section-learn-more",
+      "url": "https://example.com/en/books/demo/reach/search-engines-and-ai/#learn-more",
+      "name": "Learn more",
+      "position": 4
     }
   ]
 }
@@ -81,6 +115,8 @@ Each kind of page gets the type that fits it:
 - Every other page is a `WebPage`.
 
 A post or a doc and its page are two nodes, which name each other (`mainEntity` and `mainEntityOfPage`). The page has its place in the website; the article has its author, dates and licence. It also names its tags and the sources that it cites.
+
+Each section of a text is a part of it (`hasPart`): a `WebPageElement` with its heading and the link that leads there. A program can thus point to a section instead of the whole page.
 
 A text also names its translations (`workTranslation`), here the German version of this doc.
 

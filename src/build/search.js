@@ -1,4 +1,4 @@
-import { decodeText } from "./html.js";
+import { textOf } from "./html.js";
 import { hasMarkdown } from "./exports.js";
 import { refuse } from "./settings.js";
 
@@ -18,16 +18,6 @@ export function locateIndexes(config, records, locate) {
   return Object.keys(config.site.languages).filter(key => records.some(record => record.languageKey === key && hasMarkdown(record)))
     .map(languageKey => ({ languageKey, ...locate([languageKey], indexName) }));
 }
-
-// What shows no text, or a drawing or a formula, whose letters are no words.
-const withoutText = /<!--[\s\S]*?-->|<(script|style|template|svg|math)\b[\s\S]*?<\/\1\s*>|<sup class="footnote-ref">.*?<\/sup>|<a\b[^>]*role="doc-backlink"[\s\S]*?<\/a>/gi;
-const tags = /<\/?([a-z][^\s/>]*)(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
-// The elements within a word or a sentence; any other ends one.
-const inline = new Set(["a", "abbr", "b", "bdi", "cite", "code", "del", "dfn", "em", "i", "ins", "kbd", "mark", "q", "s", "small", "span",
-  "strong", "sub", "sup", "time", "u", "var", "wbr"]);
-
-export const textOf = html => decodeText(html.replace(withoutText, " ")
-  .replace(tags, (tag, name) => (inline.has(name.toLowerCase()) ? "" : " ")));
 
 // The records of a page in the form of Myst's search index: one for the page, one for each heading and one for the text
 // below each, all with the titles above them. html is the text of the page, and headings are those with an id in it, in

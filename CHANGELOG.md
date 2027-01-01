@@ -297,6 +297,13 @@
   `<search>` element from `templates/document.html`, and the rules of
   `.search-panel` from `main.css`. Add the labels `searchResults`,
   `searchNothing` and `searchFailed` to every language in `blyss.config.js`.
+- **Sections in the JSON-LD**: each `##` heading of a page, a post or a doc
+  is a part of its text (`hasPart`), a `WebPageElement` with its name, its
+  link and its position, and has the `###` headings below it as parts of its
+  own. Programs can thus name a section, in the graph of the page and in
+  `graph.jsonld`. Websites have nothing to do, unless a text with headings
+  sets `hasPart` in its `statements`: the build then stops, as Blyss writes
+  it.
 
 ### Changes
 

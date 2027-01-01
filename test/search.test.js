@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
-import { textOf } from "../src/build/search.js";
+import { textOf, withDescriptions } from "../src/build/html.js";
 import { useTestContent } from "./site.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -94,7 +94,15 @@ describe("the index of the search", () => {
   test("reads the text of HTML: words across inline elements, blocks apart, no scripts, drawings or formulas", () => {
     assert.equal(textOf('<p title="a > b">Wo<b>rd</b></p><p>Next&nbsp;one&shy;s</p><svg><text>no</text></svg><math><mi>x</mi></math><script>no</script>'), "Word Next ones");
     assert.equal(textOf("K&ouml;ln &ndash; caf&eacute;, Stra&szlig;e &amp;ouml;"), "Köln – café, Straße &ouml;");
+    assert.equal(textOf("Move &rarr; &frac12; &alpha;&Omega; &le; &there4; &amp;rarr; &lt;b&gt; &lang;x&rang; &unknown;"), "Move → ½ αΩ ≤ ∴ &rarr; <b> \u27e8x\u27e9 &unknown;");
   });
+});
+
+test("reads the description of an image, however its attributes are written", () => {
+  for (const [tag, text] of [
+    ['<img src="/a.svg" alt="The logo">', "The logo"], ["<IMG src='/a.svg' ALT='The logo'/>", "The logo"], ["<img alt=Logo src=/a.svg>", "Logo"],
+    ['<img title="a > b" alt="c > d" data-note="e > f">', "c > d"], ['<img alt="a <b> &amp; &ouml;">', "a <b> & ö"], ["<img src=/a.svg>", ""], ["<img alt>", ""]
+  ]) assert.equal(textOf(withDescriptions(`Of ${tag}.`)), `Of ${text}.`, tag);
 });
 
 describe("the search field", () => {

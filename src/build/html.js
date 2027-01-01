@@ -200,15 +200,44 @@ function decodedPath(path) {
   }
 }
 
-// The text of HTML without tags, as a browser shows it: also the named references of letters with an accent, such as
-// &ouml;, and of a few other characters of texts, which decodeReferences leaves as they are.
+// The text without its references, as a browser shows it: also the named ones of HTML 4, such as &rarr;, and those of
+// letters with an accent, such as &ouml;, which decodeReferences leaves as they are. HTML 5 knows some 2000 more, for
+// which the character itself does as well.
 const accents = { uml: "\u0308", acute: "\u0301", grave: "\u0300", circ: "\u0302", tilde: "\u0303", cedil: "\u0327", ring: "\u030a", caron: "\u030c" };
-const characters = { szlig: "ß", aelig: "æ", AElig: "Æ", oelig: "œ", OElig: "Œ", oslash: "ø", Oslash: "Ø", nbsp: " ", ensp: " ", emsp: " ", thinsp: " ", shy: "",
-  ndash: "–", mdash: "—", hellip: "…", laquo: "«", raquo: "»", bdquo: "„", ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’", euro: "€", copy: "©", times: "×", middot: "·" };
+const named = Object.fromEntries((
+  "iexcl¡ cent¢ pound£ curren¤ yen¥ brvbar¦ sect§ uml¨ copy© ordfª laquo« not¬ reg® macr¯ deg° plusmn± sup2² sup3³ " +
+  "acute´ microµ para¶ middot· cedil¸ sup1¹ ordmº raquo» frac14¼ frac12½ frac34¾ iquest¿ AEligÆ ETHÐ times× OslashØ " +
+  "THORNÞ szligß aeligæ ethð divide÷ oslashø thornþ OEligŒ oeligœ fnofƒ circˆ tilde˜ AlphaΑ BetaΒ GammaΓ DeltaΔ " +
+  "EpsilonΕ ZetaΖ EtaΗ ThetaΘ IotaΙ KappaΚ LambdaΛ MuΜ NuΝ XiΞ OmicronΟ PiΠ RhoΡ SigmaΣ TauΤ UpsilonΥ PhiΦ ChiΧ " +
+  "PsiΨ OmegaΩ alphaα betaβ gammaγ deltaδ epsilonε zetaζ etaη thetaθ iotaι kappaκ lambdaλ muμ nuν xiξ omicronο piπ " +
+  "rhoρ sigmafς sigmaσ tauτ upsilonυ phiφ chiχ psiψ omegaω thetasymϑ upsihϒ pivϖ ndash– mdash— lsquo‘ rsquo’ sbquo‚ " +
+  "ldquo“ rdquo” bdquo„ dagger† Dagger‡ bull• hellip… permil‰ prime′ Prime″ lsaquo‹ rsaquo› oline‾ frasl⁄ euro€ " +
+  "imageℑ weierp℘ realℜ trade™ alefsymℵ larr← uarr↑ rarr→ darr↓ harr↔ crarr↵ lArr⇐ uArr⇑ rArr⇒ dArr⇓ hArr⇔ forall∀ " +
+  "part∂ exist∃ empty∅ nabla∇ isin∈ notin∉ ni∋ prod∏ sum∑ minus− lowast∗ radic√ prop∝ infin∞ ang∠ and∧ or∨ cap∩ " +
+  "cup∪ int∫ there4∴ sim∼ cong≅ asymp≈ ne≠ equiv≡ le≤ ge≥ sub⊂ sup⊃ nsub⊄ sube⊆ supe⊇ oplus⊕ otimes⊗ perp⊥ sdot⋅ " +
+  "lceil⌈ rceil⌉ lfloor⌊ rfloor⌋ loz◊ spades♠ clubs♣ hearts♥ diams♦"
+).split(" ").map(pair => [pair.slice(0, -1), pair.slice(-1)]));
+Object.assign(named, { nbsp: " ", ensp: " ", emsp: " ", thinsp: " ", shy: "", zwnj: "\u200c", zwj: "\u200d", lrm: "\u200e", rlm: "\u200f",
+  lang: "\u27e8", rang: "\u27e9" }); // the brackets of HTML 5, which browsers show
 const accented = new RegExp(`&([A-Za-z])(${Object.keys(accents).join("|")});`, "g");
-export const decodeText = html => decodeReferences(html.replace(accented, (match, letter, accent) => `${letter}${accents[accent]}`.normalize("NFC"))
-  .replace(/&([A-Za-z]+);/g, (match, name) => (Object.hasOwn(characters, name) ? characters[name] : match)))
+const decodeText = html => decodeReferences(html.replace(accented, (match, letter, accent) => `${letter}${accents[accent]}`.normalize("NFC"))
+  .replace(/&([A-Za-z]+\d*);/g, (match, name) => (Object.hasOwn(named, name) ? named[name] : match)))
   .replace(/\u00ad/g, "").replace(/\s+/g, " ").trim();
+
+// What shows no text, or a drawing or a formula, whose letters are no words.
+const withoutText = /<!--[\s\S]*?-->|<(script|style|template|svg|math)\b[\s\S]*?<\/\1\s*>|<sup class="footnote-ref">.*?<\/sup>|<a\b[^>]*role="doc-backlink"[\s\S]*?<\/a>/gi;
+const tags = /<\/?([a-z][^\s/>]*)(?=[\s/>])(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
+// The elements within a word or a sentence; any other ends one.
+const inline = new Set(["a", "abbr", "b", "bdi", "cite", "code", "del", "dfn", "em", "i", "ins", "kbd", "mark", "q", "s", "small", "span",
+  "strong", "sub", "sup", "time", "u", "var", "wbr"]);
+
+// The HTML with the description of each image in its place. A "<" in it starts no tag.
+export const withDescriptions = html => html.replace(/<img(?=[\s/>])(?:"[^"]*"|'[^']*'|[^'">])*>/gi, tag =>
+  (readAttributes(tag, "<img".length)?.get("alt")?.value ?? "").replaceAll("<", "&lt;"));
+
+// The text of HTML for programs, such as the search and the JSON-LD.
+export const textOf = html => decodeText(html.replace(withoutText, " ")
+  .replace(tags, (tag, name) => (inline.has(name.toLowerCase()) ? "" : " ")));
 
 // The character references as a browser reads them: the numeric ones, such as https&#58;//, those from &#128; to
 // &#159; as windows-1252 has them, and the named ones that spell ASCII, such as &bsol;&bsol;. Their names are
