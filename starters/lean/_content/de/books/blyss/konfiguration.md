@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 6
 translationKey: blyss-configuration
 tags: [konfiguration, sprachen, navigation]
@@ -14,7 +15,7 @@ tags: [konfiguration, sprachen, navigation]
 
 ## Website einstellen
 
-Die Kommentare in `blyss.config.js` erklären die Einstellungen des Starters und seiner Komponenten. Ersetzen Sie vor der Veröffentlichung insbesondere die mit `CHANGE BEFORE PRODUCTION` markierten Werte für Website und Publisher. `site.baseUrl` bestimmt die öffentlichen URLs für Canonical-Links, `hreflang` und JSON-LD; mit einem Pfad, wie in `https://example.com/docs`, liegt die Website [unterhalb dieses Pfads](/de/books/blyss/bereitstellung/#unterhalb-eines-pfads).
+Die Kommentare in `blyss.config.js` erklären die Einstellungen des Starters und seiner Komponenten. Die Liste am Anfang der Datei nennt sie in fünf Gruppen: die Website, ihre Inhalte, ihr Aussehen, die veröffentlichten Dateien und die technischen Einstellungen. Ersetzen Sie vor der Veröffentlichung insbesondere die mit `CHANGE BEFORE PRODUCTION` markierten Werte für Website und Publisher. `site.baseUrl` bestimmt die öffentlichen URLs für Canonical-Links, `hreflang` und JSON-LD; mit einem Pfad, wie in `https://example.com/docs`, liegt die Website [unterhalb dieses Pfads](/de/books/blyss/bereitstellung/#unterhalb-eines-pfads).
 
 Weitere Einstellungen:
 

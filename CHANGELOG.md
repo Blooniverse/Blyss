@@ -407,6 +407,11 @@
 - **The Myst Compass**: the starter's book on Myst has a new chapter,
   "Acknowledgements and references". It thanks the projects that Blyss builds
   on and shows how to cite them, with the DOI of `mystmd`.
+- **Order of blyss.config.js**: the starter's `blyss.config.js` lists its
+  settings in five groups, from the website to the technical settings, with
+  `directories` and `server` last. Each comment starts with its topic and
+  stands above its setting if it is long. Names, values and defaults stay
+  the same, so websites have nothing to do.
 
 ### Fixes
 
