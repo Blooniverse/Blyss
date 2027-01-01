@@ -1,7 +1,8 @@
 // Checks the settings of the audio player, those of a block or of components.componentAudioPlayer in
 // blyss.config.js, and turns the list of its text into its playlist: audio files, the sound of video files, and HLS
 // and DASH streams (see ../_shared/media.js).
-import { headingOf, layoutOf, playerSettings, playlistOf } from "../_shared/media.js";
+import { layoutOf, playerSettings, playlistOf } from "../_shared/media.js";
+import { headingOf } from "../_shared/title.js";
 
 export default function ({ settings, content, frontMatter, escapeHtml, refuse, basePath }) {
   return {

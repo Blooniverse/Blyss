@@ -4,7 +4,8 @@
 // setting asks for "simple" ones. textStyle shows the texts "plain" or as a "statement" (see
 // ../shared/mediaPlayer.css). The playlist names the type of each item before its title, as the labels of the
 // player's text name them.
-import { aspectRatioOf, durationOf, headingOf, layoutOf, playerSettings, playlistOf } from "../_shared/media.js";
+import { aspectRatioOf, durationOf, layoutOf, playerSettings, playlistOf } from "../_shared/media.js";
+import { headingOf } from "../_shared/title.js";
 
 // The labels of the types of the items, and their texts where the player's text leaves them out.
 const types = { labelVideo: "Video", labelAudio: "Audio", labelStream: "Stream", labelImage: "Image", labelText: "Text" };

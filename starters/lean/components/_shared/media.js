@@ -203,16 +203,6 @@ export function playlistOf(content, { kinds, fallback, refuse, component, types 
   };
 }
 
-// The heading of a player, if its block, its text or blyss.config.js has a title, and its name for screen readers: the
-// title or, without one, labelPlayer of its text.
-export function headingOf({ settings, frontMatter, escapeHtml }, fallback) {
-  const title = frontMatter.title ?? settings.title;
-  return {
-    heading: title === undefined ? "" : `  <h3>${escapeHtml(title)}</h3>`,
-    name: escapeHtml(title || frontMatter.labelPlayer || fallback)
-  };
-}
-
 // The settings of every player: its controls, "simple" or "full" (see ../shared/mediaPlayer.css), whether its
 // playlist shows at the start, shuffle, repeat, autoplayNext and the libraries for the streams, which the browser
 // loads from a URL that starts with https:// or, for a copy in static/, with /, below the path of a website that is

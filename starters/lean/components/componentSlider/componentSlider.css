@@ -1,6 +1,7 @@
 /* The slider below its heading, with its value above it and its steps below it, each at its value. It uses the
    colours of main.css. */
 component-slider { display: block; max-width: 40rem; }
+component-slider h3:empty { display: none; }
 component-slider output { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 component-slider input { display: block; width: 100%; accent-color: var(--color202); }
 component-slider .steps {

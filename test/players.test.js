@@ -79,21 +79,6 @@ test("shows the media player's texts plain or as statements, and refuses any oth
   assert.throws(() => mediaPlayer({ ...values, settings: { textStyle: "bold" } }), /^Error: textStyle: bold is not "plain" or "statement"$/);
 });
 
-test("heads a player only with a title of its own, and names it for screen readers in any case", () => {
-  const values = { settings: {}, content: '<ul>\n<li><a href="/chimes.mp3">Chimes</a></li>\n</ul>', escapeHtml, refuse: options.refuse };
-  const labelPlayer = "Musik & Ton";
-  for (const player of [videoPlayer, audioPlayer, mediaPlayer]) {
-    const shown = frontMatter => {
-      const { heading, name } = player({ ...values, frontMatter });
-      return [heading.trim(), name];
-    };
-    assert.deepEqual(shown({ labelPlayer }), ["", "Musik &amp; Ton"]);
-    assert.deepEqual(shown({ labelPlayer, title: "" }), ["<h3></h3>", "Musik &amp; Ton"]);
-    assert.deepEqual(shown({ labelPlayer, title: "Dawn & dusk" }), ["<h3>Dawn &amp; dusk</h3>", "Dawn &amp; dusk"]);
-    assert.match(shown({})[1], /^(?:Video|Audio|Media) player$/);
-  }
-});
-
 test("shows simple or full controls in every player, with the playlist shown or hidden at the start", () => {
   const values = { settings: {}, content: '<ul>\n<li><a href="/chimes.mp3">Chimes</a></li>\n</ul>', frontMatter: {}, escapeHtml,
     refuse: options.refuse };

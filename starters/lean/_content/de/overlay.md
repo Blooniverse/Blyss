@@ -6,8 +6,8 @@ Ein Block, ebenfalls eine Direktive, zeigt die Komponente, die seine erste Zeile
 - Ihre Einstellungen sind die Zeilen zwischen seinen beiden ---, die blyss.config.js erklärt. Fehlt eine
   Einstellung, wie die Bibliotheken der Diagramme, gilt die von components.<name> dort.
 - Ihr Text gehört nur zum Overlay: title unter den Einstellungen und der Text unter dem zweiten ---, wie beim
-  Schieberegler und bei der Blume. Ein Block ohne beides, wie der der Galerie, zeigt Titel und Text aus
-  components/<name>.md neben dieser Datei. Der Text eines Diagramms ist sein Code.
+  Schieberegler und bei der Blume. Ein Block ohne title zeigt keinen Titel. Ein Block ohne Text, wie der der
+  Galerie, zeigt den Text aus components/<name>.md neben dieser Datei. Der Text eines Diagramms ist sein Code.
 - Ein Kommentar wie dieser blendet aus, was er enthält, etwa die Komponenten unten: Entfernen Sie die Zeile über
   und die Zeile unter einem Block, um ihn zu zeigen.
 -->
@@ -136,6 +136,7 @@ Ein Block ohne Text zeigt den Text aus `_content/de/components/componentFlower.m
 <!--
 ```{componentLiveDemo}
 ---
+title: Live ausprobieren
 rows: 7
 themeMermaid: dark
 ---

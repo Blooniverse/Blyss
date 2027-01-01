@@ -63,7 +63,7 @@ The starter's components keep their localised default texts in `_content/<langua
 
 - Every component of the website can stand there, the diagrams and the live demo as well.
 - An empty [block](#blocks) shows a component as it is; options and a body give it settings and a text of its own.
-- The text of a region's component stands in its block: `title` among the settings, the text itself below the second `---`. A block without them shows the title and the text of `components/<name>.md`, like every other occurrence of the component.
+- The text of a region's component stands in its block: `title` among the settings, the text itself below the second `---`. A block without a text shows that of `components/<name>.md`, like every other occurrence of the component. A block without a `title` shows none.
 - The components appear where the file has them, among its text and its cards.
 - A name in braces that is neither a component nor a directive stops the build here, eg a misspelt one. Elsewhere, its block stays code or text.
 - A line `<!--` above a component and a line `-->` below it hide it, whatever it holds. Such a comment ends only at a line that ends in `-->`. The arrows within the lines of a diagram do not end it. A comment without such a line stops the build. The starter's `overlay.md` holds each of its components with its settings, most of them hidden in this way. The slider and the flower also have a text of their own there.
@@ -120,6 +120,7 @@ Options and body are optional:
 - They merge with and override the component text's front matter; options matching settings also override the configuration.
 - JSON values such as `5`, `true`, `"5"` and `[1, 2]` keep their types; other values are text.
 - Between two lines of `---`, an option without a value holds the lines below it: a list or group of fields. The `steps` of the slider above are an example; see [front matter](/en/books/blyss/authoring/pages-and-posts/#front-matter-and-urls).
+- `title` is the heading of the component, or the caption of a diagram. Without it, the component shows none. Screen readers then name it by `ariaLabel` from its text in `_content/<language>/components/`; a diagram has no such name.
 - The block body replaces the component's body; without a body it keeps it.
 - An empty block, only its two fences, shows the component as it is.
 - A block has no argument: a text after the name in braces stops the build.
@@ -242,8 +243,6 @@ The starter includes three players, which play a playlist, item after item:
 - `componentMediaPlayer`: all of these, images and texts.
 
 The [demo](/en/books/demo/components/media-player/) shows each of them. A player's block holds its playlist: the first list of its text, one item per line. The text before the list introduces the player.
-
-A `title` in the block stands above the player as its heading. Without one, the player shows no heading. Screen readers then name the player by `labelPlayer` from its text in `_content/<language>/components/`.
 
 - A link plays its target, and its text is the item's title. The target is a video or an audio file, a stream, or a video on Youtube or Vimeo. A stream uses HTTP Live Streaming (HLS) or Dynamic Adaptive Streaming over HTTP (DASH). HLS files end in `.m3u8`, DASH files in `.mpd`.
 - An image after the link is the item's poster, and a further link to a Webvtt file (`.vtt`) gives its subtitles. The text of that link is the name of the subtitles. The rest of the item is its caption. The name of the file can give the language of the subtitles, as `dawn.de.vtt` does; otherwise, they are in the page's language. With subtitles in several languages, the subtitles button switches from one to the next. Subtitles from another website need its permission for cross-origin resource sharing (CORS); the video then needs it as well.

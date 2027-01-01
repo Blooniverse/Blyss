@@ -1,5 +1,5 @@
 ---
-labelPlayer: Video player
+ariaLabel: Video player
 labelPlay: Play
 labelPause: Pause
 labelPrevious: Previous item

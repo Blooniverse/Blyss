@@ -63,7 +63,7 @@ Die Komponenten des Starters halten ihre sprachabhängigen Standardtexte in `_co
 
 - Jede Komponente der Website kann dort stehen, auch die Diagramme und die Live-Demo.
 - Ein leerer [Block](#blöcke-pro-verwendung) zeigt eine Komponente unverändert; Optionen und ein Inhalt geben ihr eigene Einstellungen und einen eigenen Text.
-- Der Text einer Komponente eines Bereichs steht in ihrem Block: `title` unter den Einstellungen und der Text unter dem zweiten `---`. Ein Block ohne beides zeigt Titel und Text aus `components/<name>.md`, wie jede andere Verwendung der Komponente.
+- Der Text einer Komponente eines Bereichs steht in ihrem Block: `title` unter den Einstellungen und der Text unter dem zweiten `---`. Ein Block ohne Text zeigt den aus `components/<name>.md`, wie jede andere Verwendung der Komponente. Ein Block ohne `title` zeigt keinen Titel.
 - Die Komponenten erscheinen an ihrer Stelle in der Datei, zwischen deren Text und Karten.
 - Ein Name in Klammern stoppt hier den Build, wenn er weder eine Komponente noch eine Direktive nennt. Das gilt etwa für einen falsch geschriebenen Namen. Anderswo bleibt der Block eines solchen Namens Code oder Text.
 - Eine Zeile `<!--` über einer Komponente und eine Zeile `-->` darunter blenden sie aus, was immer sie enthält. Ein solcher Kommentar endet nur an einer Zeile, die auf `-->` endet. Die Pfeile innerhalb der Zeilen eines Diagramms beenden ihn nicht. Ein Kommentar ohne eine solche Zeile stoppt den Build. Die `overlay.md` des Starters enthält jede seiner Komponenten mit ihren Einstellungen, die meisten davon so ausgeblendet. Der Slider und die Blume haben dort auch einen eigenen Text.
@@ -120,6 +120,7 @@ Für einen Block gilt:
 - Sie ergänzen die Felder der Textdatei und ersetzen gleichnamige Felder; zugleich überschreiben sie gleichnamige Einstellungen aus `blyss.config.js`.
 - JSON-Werte wie `5`, `true`, `"5"` und `[1, 2]` behalten ihren Typ; andere Werte sind Text.
 - Zwischen zwei Zeilen aus `---` enthält eine Option ohne Wert die Zeilen darunter: eine Liste oder eine Gruppe von Feldern. Ein Beispiel sind die `steps` des Sliders oben; siehe [Front Matter](/de/books/blyss/verfassen/seiten-und-beitraege/#front-matter-und-urls).
+- `title` ist die Überschrift der Komponente oder die Bildunterschrift eines Diagramms. Ohne ihn zeigt die Komponente keine. Screenreader nennen sie dann nach `ariaLabel` aus ihrer Textdatei in `_content/<Sprache>/components/`; ein Diagramm hat keinen solchen Namen.
 - Der Markdown-Text ersetzt den der Textdatei; fehlt er, bleibt dieser erhalten.
 - Ein leerer Block, nur seine zwei Begrenzungen, zeigt die Komponente unverändert.
 - Ein Block hat kein Argument: Ein Text hinter dem Namen in Klammern stoppt den Build.
@@ -242,8 +243,6 @@ Der Starter enthält drei Player, die eine Wiedergabeliste Element für Element 
 - `componentMediaPlayer`: all dies, dazu Bilder und Texte.
 
 Die [Demo](/de/books/demo/komponenten/medienplayer/) zeigt jeden von ihnen. Der Block eines Players enthält seine Wiedergabeliste: die erste Liste seines Textes, ein Element pro Zeile. Der Text vor der Liste leitet den Player ein.
-
-Ein `title` im Block steht als Überschrift über dem Player. Ohne ihn zeigt der Player keine Überschrift. Screenreader nennen den Player dann nach `labelPlayer` aus seinem Text in `_content/<Sprache>/components/`.
 
 - Ein Link spielt sein Ziel ab, und sein Text ist der Titel des Elements. Das Ziel ist eine Video- oder Audiodatei, ein Stream oder ein Video auf Youtube oder Vimeo. Ein Stream nutzt HTTP Live Streaming (HLS) oder Dynamic Adaptive Streaming over HTTP (DASH). Dateien von HLS enden auf `.m3u8`, Dateien von DASH auf `.mpd`.
 - Ein Bild nach dem Link ist das Vorschaubild des Elements, ein weiterer Link auf eine Webvtt-Datei (`.vtt`) liefert seine Untertitel. Der Text dieses Links ist der Name der Untertitel. Der Rest des Elements ist seine Bildunterschrift. Der Name der Datei kann die Sprache der Untertitel angeben, wie `dawn.de.vtt`; sonst sind sie in der Sprache der Seite. Hat ein Element Untertitel in mehreren Sprachen, schaltet die Schaltfläche für Untertitel von einer zur nächsten. Untertitel von einer anderen Website brauchen deren Erlaubnis für Cross-Origin Resource Sharing (CORS), dann auch das Video.
