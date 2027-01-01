@@ -189,7 +189,7 @@
   simple or full controls in one row, which holds the settings in a menu
   and folds what doesn't fit; the media player also shows images and texts,
   plain or as statements. To use them, copy their directories,
-  `components/_shared/media.js`, `components/shared/`, their texts and their
+  `components/_shared/`, `components/shared/`, their texts and their
   settings from the starter. `blyss serve` sends media with their content
   types and answers range requests, so that a browser can seek.
 - **Template of the lists**: the optional `templates/list.html` renders the
@@ -416,14 +416,22 @@
   of any height; copy them too.
 - **Starter hero**: `hero.md` no longer holds the components of the starter
   in comments; `overlay.md` still has them all, ready to copy.
+- **Titles of components**: a component of the starter shows a heading only
+  if it has a `title`, no longer a default one such as "Gallery", and a
+  diagram a caption only if it has one. Screen readers name a component
+  without a title by the new `ariaLabel` of its text. Websites keep their
+  components. To follow, copy the starter's `components/`, rename `title` to
+  `ariaLabel` in the texts of `_content/<language>/components/`, and give a
+  `title` to each block that should show one.
 - **The Myst Compass**: the starter's book on Myst has a new chapter,
   "Acknowledgements and references". It thanks the projects that Blyss builds
   on and shows how to cite them, with the DOI of `mystmd`.
 - **Order of blyss.config.js**: the starter's `blyss.config.js` lists its
   settings in five groups, from the website to the technical settings, with
   `directories` and `server` last. Each comment starts with its topic and
-  stands above its setting if it is long. Names, values and defaults stay
-  the same, so websites have nothing to do.
+  stands above its setting if it is long. The headings of the sections stand
+  in capitals after a `▀`. Names, values and defaults stay the same, so
+  websites have nothing to do.
 
 ### Fixes
 

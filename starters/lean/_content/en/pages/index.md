@@ -20,4 +20,7 @@ npm run start
 :::
 
 ```{componentLiveDemo}
+---
+title: Try it live
+---
 ```

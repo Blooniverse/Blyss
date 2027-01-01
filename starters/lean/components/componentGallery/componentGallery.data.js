@@ -2,6 +2,8 @@
 // the values of its template. heightCenter becomes the factor by which the
 // image in the centre grows, heightExpanded the height in percent of the screen's to which a click or a touch
 // expands it, and fontSizeText the factor by which the texts of the images differ from the default text size.
+import { headingOf } from "../_shared/title.js";
+
 const length = /^\d*\.?\d+(?:px|rem|vw|vh|vmin|vmax)$/i;
 const percentage = /^\d*\.?\d+%$/;
 const duration = /^\d*\.?\d+m?s$/; // in lower case, as the gallery's script reads it
@@ -10,7 +12,7 @@ const duration = /^\d*\.?\d+m?s$/; // in lower case, as the gallery's script rea
 const item = /<li>(?:<p>)?(<img [^>]*>)(?:<\/p>\s*<p>|\s*)([\s\S]*?)\s*(?:<\/p>\s*)?<\/li>/g;
 const noText = /<\/?(?:img|p|li|ul|ol|div|pre|blockquote|table|h[1-6]|hr|figure|details)\b/;
 
-export default function ({ settings, content, refuse }) {
+export default function ({ settings, content, frontMatter, escapeHtml, refuse }) {
   const { heightOverall = "8rem", heightCenter = "130%", heightExpanded = "70%", animationSpeedScrolling = "400ms",
     animationSpeedImgEnlargement = "300ms", fontSizeText = "80%" } = settings;
   if (!length.test(heightOverall)) {
@@ -29,6 +31,7 @@ export default function ({ settings, content, refuse }) {
     throw refuse("fontSizeText", fontSizeText, 'a percentage of the default text size above 0%, such as "80%"');
   }
   return {
+    ...headingOf({ settings, frontMatter, escapeHtml }, "Gallery"),
     heightOverall,
     scaleCenter: parseFloat(heightCenter) / 100,
     heightExpanded: parseFloat(heightExpanded),

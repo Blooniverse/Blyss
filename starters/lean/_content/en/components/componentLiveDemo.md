@@ -1,5 +1,5 @@
 ---
-title: Try it live
+ariaLabel: Live demo
 examples: Examples
 editor: Markdown
 result: Result

@@ -24,6 +24,7 @@ component-live-demo :is(.choice, .live, .examples)[hidden] { display: none; }
 /* The title beside the buttons of the examples, where both have room. */
 component-live-demo .head { display: flex; flex-wrap: wrap; align-items: center; gap: .4em 1.2em; margin-bottom: .7em; }
 component-live-demo h3 { margin: 0; color: var(--demo-ink); }
+component-live-demo h3:empty { display: none; }
 component-live-demo :focus-visible { outline-color: var(--demo-teal); }
 component-live-demo .choice { display: flex; flex-wrap: wrap; gap: .4em; }
 component-live-demo button {
