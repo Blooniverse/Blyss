@@ -109,7 +109,7 @@ describe("the renderer of Blyss in the browser", () => {
     }
     const configFile = join(plain, "blyss.config.js");
     const config = await readFile(configFile, "utf8");
-    const settings = /,\n {4}\/\/ The live demo[\s\S]*?\n {4}componentLiveDemo: \{[\s\S]*?\n {4}\}/;
+    const settings = /,\n\n?(?: {4}\/\/.*\n)* {4}componentLiveDemo: \{[\s\S]*?\n {4}\}/;
     assert.match(config, settings);
     await writeFile(configFile, config.replace(settings, ""));
     let result = run(["build"], plain);
