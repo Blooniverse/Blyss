@@ -200,6 +200,16 @@ function decodedPath(path) {
   }
 }
 
+// The text of HTML without tags, as a browser shows it: also the named references of letters with an accent, such as
+// &ouml;, and of a few other characters of texts, which decodeReferences leaves as they are.
+const accents = { uml: "\u0308", acute: "\u0301", grave: "\u0300", circ: "\u0302", tilde: "\u0303", cedil: "\u0327", ring: "\u030a", caron: "\u030c" };
+const characters = { szlig: "ß", aelig: "æ", AElig: "Æ", oelig: "œ", OElig: "Œ", oslash: "ø", Oslash: "Ø", nbsp: " ", ensp: " ", emsp: " ", thinsp: " ", shy: "",
+  ndash: "–", mdash: "—", hellip: "…", laquo: "«", raquo: "»", bdquo: "„", ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’", euro: "€", copy: "©", times: "×", middot: "·" };
+const accented = new RegExp(`&([A-Za-z])(${Object.keys(accents).join("|")});`, "g");
+export const decodeText = html => decodeReferences(html.replace(accented, (match, letter, accent) => `${letter}${accents[accent]}`.normalize("NFC"))
+  .replace(/&([A-Za-z]+);/g, (match, name) => (Object.hasOwn(characters, name) ? characters[name] : match)))
+  .replace(/\u00ad/g, "").replace(/\s+/g, " ").trim();
+
 // The character references as a browser reads them: the numeric ones, such as https&#58;//, those from &#128; to
 // &#159; as windows-1252 has them, and the named ones that spell ASCII, such as &bsol;&bsol;. Their names are
 // case-sensitive; the legacy ones, which a browser also reads without a semicolon, come first. Other names, such as
@@ -214,7 +224,7 @@ const references = {
 const legacy = new Set(["amp", "AMP", "lt", "LT", "gt", "GT", "quot", "QUOT"]);
 const windows1252 = "\u20ac\x81\u201a\u0192\u201e\u2026\u2020\u2021\u02c6\u2030\u0160\u2039\u0152\x8d\u017d\x8f" +
   "\x90\u2018\u2019\u201c\u201d\u2022\u2013\u2014\u02dc\u2122\u0161\u203a\u0153\x9d\u017e\u0178";
-export function decodeReferences(value) {
+function decodeReferences(value) {
   return value.replace(/&(?:#(\d+)|#[xX]([\da-fA-F]+)|([A-Za-z]+))(;?)/g, (match, decimal, hexadecimal, named, end, at) => {
     if (named) {
       const next = value[at + match.length] ?? "";

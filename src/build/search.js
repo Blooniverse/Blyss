@@ -1,4 +1,4 @@
-import { decodeReferences } from "./html.js";
+import { decodeText } from "./html.js";
 import { hasMarkdown } from "./exports.js";
 import { refuse } from "./settings.js";
 
@@ -26,17 +26,8 @@ const tags = /<\/?([a-z][^\s/>]*)(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
 const inline = new Set(["a", "abbr", "b", "bdi", "cite", "code", "del", "dfn", "em", "i", "ins", "kbd", "mark", "q", "s", "small", "span",
   "strong", "sub", "sup", "time", "u", "var", "wbr"]);
 
-// The named character references of letters with an accent, such as &ouml;, and of a few other characters of texts;
-// decodeReferences knows the numeric ones and those of ASCII.
-const accents = { uml: "\u0308", acute: "\u0301", grave: "\u0300", circ: "\u0302", tilde: "\u0303", cedil: "\u0327", ring: "\u030a", caron: "\u030c" };
-const characters = { szlig: "ß", aelig: "æ", AElig: "Æ", oelig: "œ", OElig: "Œ", oslash: "ø", Oslash: "Ø", nbsp: " ", ensp: " ", emsp: " ", thinsp: " ", shy: "",
-  ndash: "–", mdash: "—", hellip: "…", laquo: "«", raquo: "»", bdquo: "„", ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’", euro: "€", copy: "©", times: "×", middot: "·" };
-const withCharacters = html => html.replace(new RegExp(`&([A-Za-z])(${Object.keys(accents).join("|")});`, "g"), (match, letter, accent) => `${letter}${accents[accent]}`.normalize("NFC"))
-  .replace(/&([A-Za-z]+);/g, (match, name) => (Object.hasOwn(characters, name) ? characters[name] : match));
-
-export const textOf = html => decodeReferences(withCharacters(html.replace(withoutText, " ")
-  .replace(tags, (tag, name) => (inline.has(name.toLowerCase()) ? "" : " "))))
-  .replace(/\u00ad/g, "").replace(/\s+/g, " ").trim();
+export const textOf = html => decodeText(html.replace(withoutText, " ")
+  .replace(tags, (tag, name) => (inline.has(name.toLowerCase()) ? "" : " ")));
 
 // The records of a page in the form of Myst's search index: one for the page, one for each heading and one for the text
 // below each, all with the titles above them. html is the text of the page, and headings are those with an id in it, in
