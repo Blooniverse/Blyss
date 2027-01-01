@@ -1,0 +1,932 @@
+/* A lean style after philippschaffner.ch: one palette, one gradient frame, 75ch lines. */
+
+:root {
+  --color202: hsla(202, 100%, 25%, 1);
+  --color202grey: hsla(202, 10%, 30%, .9); /* at least 4.5 to 1 on white and on the tint of the hero and the overlay */
+  --color202black: hsla(202, 50%, 10%, .8);
+  --color202border: hsla(202, 80%, 80%, 1);
+  --color040border: hsla(40, 90%, 60%, 1);
+  --color040dark: hsla(40, 90%, 34%, 1);
+  --h-textshadow: .01em .01em .01em hsla(202, 20%, 5%, .8);
+  --tint: hsla(202, 30%, 30%, .2);
+  --card: #fafafa;
+  --card-border: #e5e7eb;
+  --table-line: hsla(202, 30%, 30%, .25);
+  --table-shade: hsla(202, 30%, 30%, .06);
+  --radius: 8px;
+  --bar-height: 2.25rem;
+  --column: 75ch; /* the width of the text column, about 39em in Fira Sans Condensed */
+  --frame: 1.6vmin; /* the width of the gradient frame */
+  --overlay-bar-height: 2rem;
+}
+/* In whole pixels, as browsers draw the frame, so that the footer ends exactly on its bottom. */
+@supports (width: round(down, 1.6vmin, 1px)) {
+  :root { --frame: round(down, 1.6vmin, 1px); }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-family: "Fira Sans Condensed", "Aptos Narrow", system-ui, -apple-system, sans-serif;
+  /* Grows with the window and, through assets/js/zoom.js, with the zoom of the browser, as long as about 17rem fit into
+     the width; 16px, or 1rem for readers who chose a larger size, stay legible on phones. */
+  font-size: max(16px, 1rem, min(3vmin * var(--zoom, 1), 6vw));
+  line-height: 1.4;
+  scroll-padding-top: calc(var(--bar-current-height, 2.25em) + 1em); /* keeps focused and linked elements clear of the sticky top bar; in em, as Safari takes a rem here for 16px */
+  -webkit-font-smoothing: antialiased;
+}
+@media (orientation: portrait) {
+  html { scroll-padding-top: calc(var(--bar-current-height, 4.5em) + 1em); } /* the top bar wraps into two or three rows */
+}
+
+/* A column whose last element, the footer, stays at the bottom of the window on a page shorter than the window. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: var(--site-margin); /* layout.margin in blyss.config.js, set by templates/document.html */
+  border: var(--frame) solid;
+  border-image: linear-gradient(15deg, var(--color040border), var(--color202border)) 1% 1 1 stretch;
+}
+
+body[data-kind="home"] main {
+  position: relative;
+  isolation: isolate;
+}
+/* The background of the home pages reaches beyond their text, but never widens the page on a narrow screen. */
+body[data-kind="home"] .page { overflow-x: clip; }
+
+body[data-kind="home"] main::before {
+  content: "";
+  position: absolute;
+  inset: -2rem;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 80%, hsla(40, 90%, 60%, .22), transparent 65%),
+    radial-gradient(ellipse at 80% 20%, hsla(202, 100%, 25%, .15), transparent 65%);
+  -webkit-mask-image: radial-gradient(ellipse closest-side, black 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side, black 30%, transparent 100%);
+}
+
+h1, h2, h3 { color: var(--color202); text-wrap: balance; }
+h1 { font-size: 2rem; letter-spacing: .05em; line-height: 1; margin: -.1rem 0 .1rem; text-shadow: var(--h-textshadow); }
+h2 { font-size: 1.5rem; letter-spacing: .04em; line-height: 1.1; margin-bottom: .5rem; }
+h3 { font-size: 1.3rem; letter-spacing: 0em; line-height: 1.1; margin-bottom: .5rem; }
+body[data-kind="home"] main > header > h1 { letter-spacing: .18em; word-spacing: .12em; }
+body[data-kind="home"] main > header > h2 { letter-spacing: -.025em; word-spacing: -.04em; }
+article h2 { margin-top: 1em; }
+body[data-kind="home"] article > h3 {
+  background: linear-gradient(15deg, var(--color202), var(--color040border));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+body[data-kind="home"] article > h3::after {
+  content: "";
+  display: block;
+  width: 4.5em;
+  height: .45em;
+  margin: .1em auto 0;
+  border-bottom: 2px solid var(--color202);
+  border-radius: 0 0 50% 70%;
+  transform: translateX(.75em) rotate(-3deg);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 70%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 15%, black 70%, transparent);
+}
+
+/* On pages, posts and lists, a stroke in the colours of the frame bends from below the "B" of the logo down to the
+   first letter of the heading, behind it. It is the rounded bottom-left padding of a box from the one to the other,
+   cut out by the mask and coloured by the background. .page is a container, so that 100cqw, its width, gives the room
+   between its edge, where the logo lies, and the heading in the middle. Where the heading starts at the edge, as with
+   "left" or on a phone, the padding and the stroke are 0. */
+body:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) > .page { container-type: inline-size; }
+body:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) :is(main > header, main > article > header) > h1 {
+  position: relative;
+  isolation: isolate;
+}
+body[data-align="center"]:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) :is(main > header, main > article > header) > h1 {
+  width: fit-content; /* so that the box starts where its text does */
+  max-width: 100%; /* so that a long word still breaks */
+  margin-inline: auto;
+}
+body:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) :is(main > header, main > article > header) > h1::before,
+body:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) :is(main > header, main > article > header) > h1::after {
+  --room: calc((100cqw - 100%) / 2); /* percentages of the heading's width, in left, right, margin and padding */
+  --stroke: clamp(0px, (var(--room) - 2rem) * 1000, var(--width));
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -.5rem;
+  bottom: -.1em;
+  left: calc(.75rem - var(--room)); /* the middle of the "B", 1.5rem wide */
+  right: calc(100% - .3em); /* the middle of the first letter */
+  padding: 0 0 var(--stroke) var(--stroke);
+  border-bottom-left-radius: 100% 100%;
+  background: linear-gradient(to bottom right, hsla(40, 90%, 60%, 0), var(--color040border) 25%, var(--color202border) 75%, hsla(202, 80%, 80%, 0)); /* fading in and out */
+  -webkit-mask: var(--grain, linear-gradient(#000 0 0)), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: source-in, xor;
+  mask: var(--grain, linear-gradient(#000 0 0)) intersect, linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+body:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) :is(main > header, main > article > header) > h1::before { --width: 3px; opacity: .85; }
+/* A wider fringe around the line, roughened by a grain like that of a dry brush. */
+body:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) :is(main > header, main > article > header) > h1::after {
+  --width: 12px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3 -1.1'/%3E%3C/filter%3E%3Crect width='64' height='64' filter='url(%23g)'/%3E%3C/svg%3E");
+  margin: 0 0 calc(var(--stroke) * -.35) calc(var(--stroke) * -.35);
+  opacity: .47;
+}
+body[data-align="left"]:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) :is(main > header, main > article > header) > h1::before,
+body[data-align="left"]:is([data-kind="page"], [data-kind="post"], [data-kind="list"]) :is(main > header, main > article > header) > h1::after { display: none; }
+
+main { max-width: var(--column); overflow-wrap: break-word; } /* a long word, such as a path in code, breaks rather than widen the page */
+:is(p, ul, ol, pre, blockquote, table, figure, .admonition) { margin-bottom: .6em; }
+hr { margin: 1.5em 0; border: 0; border-top: 1px solid var(--table-line); }
+:is(ul, ol) { --list-indent: 1.2em; padding-left: var(--list-indent); }
+/* Task lists, as on GitHub: an item that starts with a checkbox shows it in place of its marker, as large as the
+   text and as far from it as the marker of another item. */
+li:has(> input[type="checkbox"]:first-child, > p:first-child > input[type="checkbox"]:first-child) { list-style: none; }
+:is(li, li > p:first-child) > input[type="checkbox"]:first-child {
+  width: .8em;
+  height: .8em;
+  margin: 0 .15em 0 calc(-1 * var(--list-indent));
+  font: inherit; /* a checkbox has the size of small controls otherwise */
+  vertical-align: -.05em;
+  accent-color: var(--color202);
+}
+blockquote { padding-left: 1em; border-left: 3px solid var(--color202border); }
+a { color: inherit; text-decoration: underline var(--color202) dotted; }
+:focus-visible { outline: 2px solid var(--color202); outline-offset: 2px; }
+img { max-width: 100%; height: auto; }
+code { padding: .1em .25em; border-radius: 4px; font-family: "Fira Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85em; background: #f3f4f6; }
+kbd { padding: .1em .4em; border: 1px solid var(--card-border); border-bottom-width: 2px; border-radius: 4px; font: inherit; font-size: .85em; background: #f6f8fa; }
+sub, sup { line-height: 0; } /* keeps the lines of the text at their distance */
+.smallcaps { font-variant-caps: small-caps; }
+/* Code keeps its indentation in centered text. */
+pre { padding: .5em .75em; overflow: auto; border: 1px solid var(--card-border); border-radius: 6px; text-align: start; background: #f6f8fa; }
+pre code { padding: 0; background: none; }
+/* Tables look like those of GitHub: lines around the cells, a bold head and a shade on every second row; the lines
+   and the shade are translucent, so that they show on white, on a card and on the tint of the hero and of the
+   overlay. A table is as wide as its content, and one that is wider than the text scrolls sideways, as code does.
+   The cells of its head are centered and the others start at the left, also in centered text, unless the Markdown
+   aligns their column, as with |:---| or |---:|. */
+table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; text-align: start; font-variant-numeric: tabular-nums; }
+:is(th, td) { padding: .35em .8em; border: 1px solid var(--table-line); }
+tr:nth-child(even) { background: var(--table-shade); }
+/* The head of a table in the text stays below the top bar while its rows scroll by. This takes a browser in which a box
+   can scroll sideways only: elsewhere, the table itself is what its head would stick to, so the head scrolls away. The
+   top bar wraps on narrow windows, and assets/js/menu.js sets --bar-current-height to its height. */
+@media screen {
+  @supports named-feature(single-axis-scroll-container) {
+    main table:not(.component table) {
+      overflow: auto clip;
+      & > thead { position: sticky; top: var(--bar-current-height, var(--bar-height)); z-index: 2; background: #fff; box-shadow: inset 0 -1px var(--table-line); } /* above the links in the rows of a linked card */
+      :is(.admonition, .card, .contribution-agent) & > thead { background: var(--card); }
+      & > tbody :is(a, [id]) { scroll-margin-top: 3.25rem; } /* keeps focused and linked elements clear of the head */
+    }
+  }
+}
+time { color: var(--color202grey); }
+:is(article, body[data-kind="list"] main) > header { margin-bottom: 1rem; }
+/* body[data-kind] outweighs the class in :is(p, …, .admonition) above, so the lines below the title stay tight. */
+body[data-kind] article > header p { margin: 0; font-size: .9rem; }
+body[data-kind] article > header .subtitle { font-size: 1.1rem; }
+article > header p:has(> time) { color: var(--color202grey); }
+/* {{dateBlock}} and {{author}} in a template share a line: 2026-12-19 | Ada Lovelace. */
+article > header > p:has(> time):has(+ .author), article > header > p:has(> time) + .author { display: inline-block; }
+article > header > p:has(> time) + .author::before { content: "| "; content: "| " / ""; color: var(--color202grey); }
+/* The details of a text, {{detailsBlock}}: a button at the far left opens its dates, authors and tags over the text;
+   assets/js/menu.js closes them as it closes the menus of the top bar. */
+.page:has(.page-details) { isolation: isolate; } /* keeps the details below the top bar */
+.page-details { position: relative; z-index: 4; width: fit-content; height: 2rem; padding: .3rem 0; text-align: start; }
+.page-details > summary { width: fit-content; list-style: none; white-space: nowrap; }
+.page-details > summary::-webkit-details-marker { display: none; }
+:is(.page-details > summary, .outline-bar button) {
+  padding: .15em .6em;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: .8rem;
+  color: var(--color202);
+  background: var(--card);
+  cursor: pointer;
+}
+body[data-kind] article > header .page-details p + p { margin-top: .25em; }
+/* The button "Copy Markdown" floats at the top right of the page, so that a long title wraps around it. */
+/* The heading beside the button is a box over the whole width, which would otherwise take the clicks. */
+.copy-markdown { position: relative; z-index: 1; float: right; margin-left: 1rem; font-size: .8rem; letter-spacing: normal; text-align: right; }
+.copy-markdown button { padding: .3em .65em; border: 1px solid var(--color202); border-radius: 4px; color: var(--color202); background: white; font: inherit; cursor: pointer; }
+.copy-markdown [role="status"]:not(:empty) { position: absolute; z-index: 1; top: 100%; right: 0; padding: .1em .3em; border-radius: 4px; background: white; width: max-content; max-width: 14rem; }
+/* A centered title stays in the middle of the page, with the same room on both sides. */
+@media (min-width: 48rem) {
+  [data-align="center"] header:has(> .copy-markdown:not([hidden])) {
+    position: relative;
+    & > .copy-markdown { position: absolute; top: 0; right: 0; }
+    & > h1 { max-width: calc(100% - 18rem); margin-inline: auto; }
+  }
+}
+@media print { .copy-markdown { display: none; } }
+
+/* Formulas are MathML, laid out by Temml's stylesheet, static/assets/temml/Temml-Local.css. A formula on lines of
+   its own scrolls sideways where it is wider than the text, and its number stands at the end of its line, where
+   Chromium places it by -webkit-right. */
+.math { margin-bottom: .6em; padding-block: .2em; overflow-x: auto; }
+mtd:has(> .tml-tag) { text-align: right; text-align: -webkit-right; }
+
+/* Callouts, such as ```{note}: a card with the colour of its kind at its side and in its title, each clear enough
+   on the card (a contrast of at least 4.5 to 1). As in MyST, the kinds share four colours: blue informs, green
+   advises, amber cautions and red warns of danger. A callout keeps its text at the start, also in centered text. */
+.admonition {
+  --kind: var(--color202);
+  padding: .5em .75em;
+  border: 1px solid var(--card-border);
+  border-left: .3em solid var(--kind);
+  border-radius: var(--radius);
+  text-align: start;
+  background: var(--card);
+}
+.admonition:is(.hint, .seealso, .tip) { --kind: hsl(150 70% 22%); }
+.admonition:is(.attention, .caution, .warning) { --kind: hsl(30 90% 30%); }
+.admonition:is(.danger, .error) { --kind: hsl(0 65% 38%); }
+.admonition-title { margin-bottom: .3em; font-weight: 700; color: var(--kind); }
+.admonition > :last-child { margin-bottom: 0; }
+/* A callout with the class dropdown is a <details>, which opens at a click on its title. */
+details.admonition > summary { cursor: pointer; }
+details.admonition:not([open]) > summary { margin-bottom: 0; }
+/* A dropdown with the class commands is a code block of commands: its title, the first command, shows alone until a
+   click on it shows the commands below it. A chevron at its end points down while it is closed and up when open. */
+details.admonition.commands { padding: .35em .6em; color: var(--color202grey); border: 1px solid var(--card-border); border-radius: 6px; background: #f6f8fa; }
+.commands > summary { display: flex; align-items: center; gap: .75em; margin: 0; font-weight: 400; color: inherit; list-style: none; }
+.commands > summary::-webkit-details-marker { display: none; }
+.commands > summary::after {
+  content: "";
+  flex: none;
+  width: .4em;
+  height: .4em;
+  margin: -.2em 0 0 auto;
+  border: solid var(--color202);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+.commands[open] > summary::after { margin-top: .2em; rotate: 225deg; }
+.commands > summary code { min-width: 0; padding: 0; overflow-x: auto; white-space: pre; background: none; }
+.admonition.commands pre { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+
+/* Contributions, :::{contribution}: the turns of a text that a human and an agent write together. Each starts with
+   its kind, its author and its date; a human's turn stands at the start with a blue line, an agent's is indented
+   and has an amber one, so that a reader follows who wrote what. */
+.contribution {
+  --by: var(--color202);
+  margin-bottom: .6em;
+  padding: .1em 0 .1em .75em;
+  border-left: .3em solid var(--by);
+  text-align: start;
+}
+.contribution-agent { --by: hsl(30 90% 30%); margin-left: 1.5em; background: var(--card); }
+.contribution-meta { font-size: .85em; color: var(--color202grey); }
+.contribution-by { font-weight: 700; color: var(--by); }
+.contribution > :last-child { margin-bottom: 0; }
+
+/* Grids and cards, ::::{grid} and :::{card}: a grid shows its cards in as many columns as its numbers say for its
+   own width, not that of the window (see directives.js), so that it fits the text column and the hero alike. As the
+   type grows with the window, the steps are in em: the first number counts below 26em, the width of any phone held
+   upright; the second from 26em; the third from 28em, about the width of a tablet held upright or of a doc beside
+   its navigation; the fourth from 34em, where three columns stay readable. A card is a box with its title in bold;
+   the footers of a row of cards line up at their bottom. A card with a URL is a link as a whole: its own title, the
+   text of the link, stretches over it, and the links and the controls within it stay above that, but only within the
+   card, so that they pass below what covers it, such as the button that closes the overlay. */
+.grid-container { container-type: inline-size; margin-bottom: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(var(--columns-xs), minmax(0, 1fr)); gap: 1rem; }
+@container (min-width: 26em) { .grid { grid-template-columns: repeat(var(--columns-sm), minmax(0, 1fr)); } }
+@container (min-width: 28em) { .grid { grid-template-columns: repeat(var(--columns-md), minmax(0, 1fr)); } }
+@container (min-width: 34em) { .grid { grid-template-columns: repeat(var(--columns-lg), minmax(0, 1fr)); } }
+:is(.grid > *, .grid-item > :last-child) { margin-bottom: 0; }
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: .5rem .75rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.card > :last-child:not(.card-footer) { margin-bottom: 0; }
+.card-title { margin-bottom: .3em; font-size: 1.1em; font-weight: 700; line-height: 1.2; color: var(--color202); }
+:is(.card-header, .card-footer) { font-size: .85em; color: var(--color202grey); }
+.card-header { margin: -.5rem -.75rem .5rem; padding: .3rem .75rem; border-bottom: 1px solid var(--card-border); }
+.card-footer { margin: auto -.75rem -.5rem; padding: .3rem .75rem; border-top: 1px solid var(--card-border); }
+.card-link { position: relative; isolation: isolate; transition: border-color .2s, box-shadow .2s; }
+.card-link:hover { border-color: var(--color202border); box-shadow: 0 2px 8px rgb(0 0 0 / .08); }
+.card-link > .card-title > a:not(:hover) { text-decoration: none; }
+.card-link > .card-title > a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.card-link > .card-title > a:focus-visible { outline: none; }
+.card-link > .card-title > a:focus-visible::after { outline: 2px solid var(--color202); outline-offset: 2px; }
+.card-link :is(a, button, summary, label, input, select, textarea, iframe, embed, audio[controls], video[controls],
+  [tabindex]):not(.card-link > .card-title > a) { position: relative; z-index: 1; }
+
+/* Timelines, <div class="timeline"> around a Markdown list: its items stand along a line, those of a bulleted list at
+   filled dots, those of a numbered one at rings with their numbers. The dots have borders as wide as they are, which
+   forced colours and print keep; the empty marker, unlike none, lets Safari still announce a list. */
+.timeline { margin-bottom: 1rem; text-align: start; }
+.timeline > :is(ul, ol) { --dot: .8em; --list-indent: 0em; margin: 0; padding-left: 2.1em; list-style-type: ""; }
+.timeline > ol { --dot: 1.6em; }
+.timeline > * > li { position: relative; padding-bottom: .6em; }
+.timeline > * > li:last-child { padding-bottom: 0; }
+.timeline > * > li::before {
+  content: "";
+  position: absolute;
+  top: calc(.7em - var(--dot) / 2); /* the middle of the first line */
+  left: calc(-1.3em - var(--dot) / 2);
+  width: var(--dot);
+  height: var(--dot);
+  border: calc(var(--dot) / 2) solid var(--color202);
+  border-radius: 50%;
+  background: var(--color202); /* fills the gap that rounded borders leave in the middle */
+}
+.timeline > ol > li::before {
+  content: counter(list-item);
+  display: grid;
+  place-content: center;
+  border-width: 2px;
+  color: var(--color202);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap; /* a number of two digits stays whole in a wide font */
+  background: none;
+}
+.timeline > * > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(.7em + var(--dot) / 2);
+  bottom: calc(var(--dot) / 2 - .7em);
+  left: calc(-1.3em - 1px);
+  border-left: 2px solid var(--color202border);
+}
+
+/* Images and figures, ```{image} and ```{figure}: their align sets one of these classes, without which they stand
+   like the text around them. A figure shows its caption below its image, in smaller type. */
+.align-left { text-align: left; }
+.align-center { text-align: center; }
+.align-right { text-align: right; }
+figure > img { vertical-align: bottom; }
+figcaption { margin-top: .3em; font-size: .85rem; color: var(--color202grey); }
+figcaption > :last-child { margin-bottom: 0; }
+.caption-number { font-weight: 700; } /* the number of a figure, as in "Figure 1:", and the letter of one of its images */
+/* The images of a figure without a URL stand side by side, as many as fit, each with its letter below it and the
+   caption of them all below the last. */
+.subfigures { display: flex; flex-wrap: wrap; gap: .6em 1rem; }
+.subfigures > figure { flex: 1 1 8rem; margin: 0; }
+.subfigures > figure > img { width: 100%; }
+.subfigures > figcaption { flex-basis: 100%; margin-top: 0; }
+
+/* Highlighted code: the classes of highlight.js in the colours of this stylesheet, each clear enough on the
+   background of code for small text (a contrast of at least 4.5 to 1). */
+.hljs-comment, .hljs-quote, .hljs-meta { color: hsl(202 10% 38%); }
+.hljs-comment, .hljs-quote, .hljs-emphasis { font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-name, .hljs-section, .hljs-doctag { color: var(--color202); }
+.hljs-keyword, .hljs-section, .hljs-strong { font-weight: 700; }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-attribute { color: hsl(150 70% 22%); }
+.hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet, .hljs-link { color: hsl(22 85% 32%); }
+.hljs-title, .hljs-selector-id, .hljs-selector-class { color: hsl(275 55% 38%); }
+.hljs-built_in, .hljs-type, .hljs-attr, .hljs-variable, .hljs-template-variable { color: hsl(335 65% 35%); }
+.hljs-deletion { color: hsl(0 65% 38%); }
+
+/* The sources that a page, a post or a doc cites follow its text, and then its footnotes below a line, both in smaller type. */
+.footnote-ref a, [role="doc-backlink"] { text-decoration: none; color: var(--color202); }
+.footnotes { margin-top: 2rem; padding-top: .6em; border-top: 1px solid var(--card-border); font-size: .85rem; text-align: start; }
+.footnotes li:target, .references li:target { background: var(--card); }
+.references { margin-top: 2rem; font-size: .85rem; text-align: start; overflow-wrap: anywhere; }
+.references h3 { font-size: 1.1rem; }
+.references ol { padding: 0; list-style: none; }
+.references li { margin-block: .5em; padding-left: 1.5em; text-indent: -1.5em; }
+
+nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: 0; list-style: none; }
+[aria-current="page"], [aria-current="true"] { font-weight: 700; text-decoration: none; }
+/* A link of the main navigation with an icon shows only the icon, as high as the text. */
+nav a:has(> img) { display: block; text-decoration: none; }
+nav a > img { display: block; width: auto; height: 1.25em; }
+nav a:hover > img { opacity: .7; }
+/* The menu of the books, "blyss:books" of mainNavigation, opens below its button; assets/js/menu.js closes it at a
+   click elsewhere and at Escape. */
+.site-bar details { position: relative; }
+.site-bar summary { cursor: pointer; list-style: none; }
+.site-bar summary::-webkit-details-marker { display: none; }
+.site-bar summary::after { content: "▾"; margin-left: .25em; }
+.site-bar summary > img { display: inline-block; width: auto; height: 1.25em; vertical-align: middle; }
+.site-bar details:has([aria-current]) > summary { font-weight: 700; }
+:is(.site-bar details > ul, .page-details > div) {
+  position: absolute;
+  top: calc(100% + .4rem);
+  left: 0;
+  z-index: 4;
+  display: block;
+  width: max-content;
+  max-width: min(20rem, 100cqw, calc(100vw - 2 * var(--site-margin))); /* longer titles wrap; 100cqw leaves out a scrollbar */
+  overflow-wrap: anywhere;
+  padding: .35rem .75rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / .08);
+}
+.site-bar details li { margin: .25em 0; }
+/* The top bar stays at the top of the window on every page and spans the page up to its frame. */
+.site-bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1rem;
+  min-height: var(--bar-height);
+  margin: 0 calc(-1 * var(--site-margin)) 1rem; /* spans the side margins up to the frame */
+  padding: .25rem var(--site-margin);
+  font-size: .8rem;
+  background: #fff;
+  box-shadow: 0 1px 0 var(--card-border);
+}
+/* In a window that the zoom of the browser has made low for its text, [data-low] of assets/js/zoom.js, the bar scrolls
+   away with the page: its rows would cover most of the text. */
+@media screen {
+  :root[data-low] { --bar-current-height: 0px !important; } /* in place of the height that assets/js/menu.js sets */
+  [data-low] .site-bar { position: relative; }
+}
+.site-bar ul { margin: 0; }
+/* The links of the top bar, of the footer and of the tag cloud show their dotted underline only while hovered, and
+   then barely. */
+:is(.site-bar, body > footer, .tag-cloud) a { text-decoration-color: transparent; }
+:is(.site-bar, body > footer, .tag-cloud) a:hover { text-decoration-color: hsla(202, 100%, 25%, .2); }
+/* So do those of the list pages but the titles of the post cards, a little more visibly; :where() lets the tag cloud
+   keep its fainter underline. */
+:where(body[data-kind="list"] main) a:where(:not(.post-card h2 a)) { text-decoration-color: transparent; }
+:where(body[data-kind="list"] main) a:where(:not(.post-card h2 a)):hover { text-decoration-color: hsla(202, 100%, 25%, .4); }
+.logo { flex: none; text-decoration: none; }
+.logo img { display: block; width: auto; height: 1.5rem; }
+.site-bar search { margin-left: auto; }
+.site-bar input {
+  width: 12em;
+  max-width: 100%;
+  padding: .1em .6em;
+  border: 1px solid var(--color202border);
+  border-radius: var(--radius);
+  font: inherit;
+  color: inherit;
+  background: #fff;
+}
+/* The results of the search, below the top bar at its right; on a narrow window over its whole width. */
+.search-panel {
+  position: absolute;
+  top: 100%;
+  right: var(--site-margin);
+  width: min(32rem, 100% - 2 * var(--site-margin));
+  max-height: calc(100svh - var(--bar-current-height, var(--bar-height)) - 3rem);
+  overflow-y: auto;
+  padding: .5rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  text-align: start;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / .08);
+}
+.search-panel p { margin: 0 .5rem; color: var(--color202grey); }
+.search-panel ul { padding: 0; list-style: none; }
+.search-panel a { display: block; padding: .35rem .5rem; border-radius: 4px; text-decoration: none; overflow-wrap: anywhere; }
+.search-panel a:is(:hover, :focus-visible) { background: var(--card); }
+.search-panel :is(strong, small, a > span) { display: block; }
+.search-panel strong { color: var(--color202); }
+.search-panel small { font-size: .9em; color: var(--color202grey); }
+.search-panel mark { color: inherit; background: hsla(40, 90%, 60%, .35); }
+
+/* The footer is flat, starts on the left whatever the alignment of the page, and lies at the bottom of the page
+   (not of the window), from frame to frame, down to the bottom of the frame, which stays visible. The last of the
+   page, the hero and the content after it grows, so that the footer reaches the bottom of a short page. It ends in a
+   strip as tall as the part of the collapsed overlay's bar above the frame, which lies behind the bar; a footer that
+   is taller rises above it, in the tint of the overlay. */
+:is(.page:not(:has(~ .hero)), .hero:not(:has(~ .hero-after > :not(h3:empty))), .hero-after) { flex-grow: 1; }
+footer {
+  --bar-button-room: 0px;
+  --bar-strip: calc(var(--overlay-bar-height) - var(--frame));
+  margin: 4vh calc(-1 * var(--site-margin)) calc(-1 * var(--site-margin));
+  padding: 0 var(--site-margin) var(--bar-strip);
+  border-top: 1px solid var(--card-border);
+  font-size: .64rem;
+  color: var(--color202grey);
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  background: linear-gradient(var(--tint), var(--tint)), #fff;
+}
+/* A flat footer.md fills that strip itself: a single paragraph, or sections of a #### heading and one paragraph each,
+   each heading before its paragraph. Short, they make one line, so that the whole footer lies behind the bar; longer,
+   they wrap, each section in its column. Its text ends before the button of the bar, at the bar's right end. */
+.overlay ~ footer { --bar-button-room: 7rem; }
+footer:is(:has(> .footer-sections > div:only-child > p:only-child),
+    :has(> .footer-sections > div > h4:first-child):not(:has(> .footer-sections > div > :not(h4:first-child, p:nth-child(2):last-child)))) {
+  padding-bottom: 0;
+  & > .footer-sections {
+    align-items: baseline;
+    column-gap: 1.5rem;
+    min-height: var(--bar-strip);
+    padding-block: calc((var(--bar-strip) - 1lh) / 2);
+    padding-inline-end: var(--bar-button-room);
+  }
+  & > .footer-sections > div { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .5em; }
+  & > .footer-sections > div > * { margin: 0; }
+}
+footer:has(> .footer-sections > div:only-child > p:only-child) > .footer-sections > div { flex: auto; }
+/* The sections of _content/<language>/footer.md, each from one #### heading to the next, in columns from the left to
+   the right, as many as fit side by side. */
+.footer-sections { display: flex; flex-wrap: wrap; gap: .4rem 3rem; padding-top: .6rem; }
+.footer-sections > div { flex: 0 1 auto; max-width: 18rem; }
+.footer-sections:not(:has(> div)) { display: none; } /* without footer.md */
+.footer-sections > div > :last-child { margin-bottom: 0; }
+.footer-sections h4 { margin: 0 0 .2em; font-size: 1em; color: var(--color202); }
+.footer-sections p { margin-bottom: .3em; }
+.footer-sections :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.footer-sections li { margin: 0 0 .15em; }
+
+/* Docs (templates/book.html): the navigation of the documentation, beside the doc on wide screens and above it on
+   others, and the links to the previous and the next doc below it. Pages, posts and docs share the look of the table
+   of contents. */
+:is(.book > nav, .page article > header + nav) { font-size: .85rem; text-align: start; }
+:is(.book > nav, .page article > header + nav) ul { display: block; margin: 0; }
+:is(.book > nav, .page article > header + nav) ul ul { margin-left: 1em; }
+:is(.book > nav, .page article > header + nav) li { margin: .2em 0; }
+:is(.book > nav, .page article > header + nav) a:not(:hover) { text-decoration: none; }
+.book > nav { margin-bottom: 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--card-border); }
+.page article > header + nav { margin-bottom: 1rem; padding: .5rem .75rem; border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--card); }
+.page article > header + nav p { margin-bottom: .2em; font-weight: 700; color: var(--color202); }
+.page article > header + nav .back-matter { font-style: italic; } /* the references, which are no section of the text */
+.book main > nav ul { justify-content: space-between; margin-top: 2rem; }
+.book main > nav li:has([rel="next"]) { margin-left: auto; }
+/* A window that the zoom of the browser has made narrow for its text, [data-narrow] of assets/js/zoom.js, keeps one
+   column, as an upright one does. */
+@media (min-width: 48rem) and (orientation: landscape) {
+  :where(:root:not([data-narrow])) .book { display: grid; grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  /* As wide as its column: with the auto margins of a centered layout, a grid item is otherwise as wide as its
+     content, and a long line of code or a wide table would push the doc beyond the window. */
+  :where(:root:not([data-narrow])) .book > main { width: 100%; }
+  /* The navigation stays beside the doc, between the top bar and the overlay's bar, and scrolls if it is longer. */
+  :where(:root:not([data-narrow])) .book > nav {
+    position: sticky;
+    top: calc(var(--bar-current-height, var(--bar-height)) + 1rem);
+    max-height: calc(100svh - var(--bar-current-height, var(--bar-height)) - 4rem);
+    overflow: auto;
+    margin: 0;
+    padding: 0 1rem 0 0;
+    border: 0;
+    border-right: 1px solid var(--card-border);
+  }
+}
+/* The table of contents, {{bookToc}} right below the header of a page, a post or a doc, stays in reach on wide screens. With enough room
+   beside the text, it stands to the right of it. With less, assets/js/page-outline.js opens it as a popover over the
+   text, from a button in a strip that stays below the top bar; without the script, it is a box above the text, as it is
+   on narrow and upright windows and in print. The steps follow the width of .page in rem: the text column never gives up any of its own. */
+body:is([data-kind="page"], [data-kind="post"], [data-kind="book"]) > .page { container-type: inline-size; isolation: isolate; /* keeps the strip below the menus of the top bar */ }
+.outline-bar { display: none; }
+.page article > header + nav[popover] { display: block; position: static; width: auto; height: auto; margin: 0 0 1rem; color: inherit; overflow: visible; }
+.page article > header + nav > ul { scroll-target-group: auto; }
+.page article > header + nav a:target-current { font-weight: 700; } /* the current section, in browsers that know it */
+@media screen and (min-width: 48rem) and (orientation: landscape) {
+  @container (width < 64.2rem) {
+    .outline-bar {
+      display: flex;
+      justify-content: flex-end;
+      position: sticky;
+      top: var(--bar-current-height, var(--bar-height));
+      z-index: 3; /* above the sticky heads of tables, below the details */
+      height: 2rem;
+      margin-bottom: .5rem;
+      padding: .3rem 0;
+      background: #fff;
+    }
+    /* The strip starts in the row of the details, which lie above it, and leaves them behind as the text scrolls. */
+    .page article:has(> .outline-bar) > header:has(> .page-details) { margin-bottom: 0; }
+    .page article > header:has(> .page-details) ~ .outline-bar { margin-top: -2rem; }
+    .page article > header + nav[popover]:not(:popover-open) { display: none; }
+    .page article > header + nav:popover-open {
+      position: fixed;
+      inset: calc(var(--bar-current-height, var(--bar-height)) + 2.2rem) calc(var(--frame) + var(--site-margin)) auto auto;
+      width: 16rem;
+      max-height: calc(100svh - var(--bar-current-height, var(--bar-height)) - 5rem);
+      margin: 0;
+      overflow: auto;
+      background: #fff;
+      box-shadow: 0 4px 12px rgb(0 0 0 / .18);
+    }
+    /* Below the button, wherever the scrolling has left it, and no taller than the room there. */
+    @supports (position-area: bottom span-left) {
+      .page article > header + nav:popover-open { position-area: bottom span-left; inset: auto; max-height: calc(100% - 3rem); margin-top: .3rem; }
+    }
+    .page article > header + nav:popover-open > p { display: none; } /* the button above it says the same */
+    /* Keeps linked and focused elements clear of the strip. */
+    .page article:has(> .outline-bar) :is([id], :focus-visible) { scroll-margin-top: 2.2rem; }
+    /* The sticky heads of tables stay below the strip, and the links in their rows clear of both. */
+    @supports named-feature(single-axis-scroll-container) {
+      .page article:has(> .outline-bar) table:not(.component table) {
+        & > thead { top: calc(var(--bar-current-height, var(--bar-height)) + 2rem); }
+        & > tbody :is(a, [id]) { scroll-margin-top: 5.25rem; }
+      }
+    }
+  }
+  @container (width >= 64.2rem) {
+    /* A page or a post leaves room for the table of contents on both sides, also in a font wider than that of the starter. */
+    .page > main:has(> article > header + nav) { max-width: min(var(--column), 100cqw - 24rem); }
+    /* The navigation of the book gives up to 3rem to the table of contents. */
+    .book:has(article > header + nav) { grid-template-columns: clamp(11rem, 100cqw - 53.2rem, 14rem) minmax(0, 1fr) 10rem; }
+    .page article:has(> header + nav) { display: flow-root; } /* at least as tall as the table of contents */
+    .page article > header + :is(nav, nav[popover]) {
+      float: right;
+      position: sticky;
+      top: calc(var(--bar-current-height, var(--bar-height)) + 1rem);
+      width: 10rem;
+      max-height: calc(100svh - var(--bar-current-height, var(--bar-height)) - 4rem);
+      margin: 0 -12rem 0 0; /* in the third column, so that the text does not flow around it */
+      padding: 0 0 0 1rem;
+      overflow: auto;
+      border: 0;
+      border-left: 1px solid var(--card-border);
+      border-radius: 0;
+      background: none;
+    }
+  }
+}
+
+/* The archive and the tag pages: the stream of the cards of the posts, and beside it on wide screens the index of all
+   posts, folded by year and closed, which stays in view and scrolls if it is longer. On narrow screens, the index follows. */
+.post-card {
+  margin-bottom: 1rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: start;
+}
+.post-card h2 { margin: 0 0 .25rem; font-size: 1.3rem; }
+.post-card h2 a:not(:hover) { text-decoration: none; }
+.post-card p { margin-bottom: .3em; }
+.post-card :is(.post-card-date, .post-card-tags) { font-size: .85rem; color: var(--color202grey); }
+.post-card-more { margin: 0; }
+.post-stream > nav ul { justify-content: space-between; }
+.post-stream > nav li:has([rel="next"]) { margin-left: auto; }
+.post-stream-status:empty { display: none; }
+.post-stream-status { font-style: italic; color: var(--color202grey); }
+.post-index { margin-top: 2rem; font-size: .9rem; text-align: start; }
+.post-index h2 { margin-top: 0; font-size: 1.1rem; }
+.post-index summary { cursor: pointer; font-weight: 700; color: var(--color202); }
+.post-index ul { margin: .2em 0 .5em; }
+.post-index li { margin: .15em 0; }
+.post-index time { color: var(--color202grey); }
+/* The tag index: a cloud of the tags across the whole width of the page, on a soft tint from yellow to blue like the
+   frame, whose puffs give it ragged edges. Each tag is the larger, the bolder and the darker by its data-weight, from
+   1 for the rarest tag to 9 for the most used one, and the more so on a wide screen; the lines are centered, and the
+   tags lie higher or lower, wider apart or slightly tilted, in patterns that rarely repeat. */
+body[data-kind="list"] main:has(.tag-cloud) { max-width: none; }
+.tag-cloud {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1em 1.1em;
+  margin: 3.5rem 1rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 7vw, 6rem);
+  list-style: none;
+  line-height: 1.1;
+  text-align: center;
+}
+.tag-cloud::before {
+  --puff: black 55%, transparent 100%;
+  content: "";
+  position: absolute;
+  inset: -3rem -1rem;
+  z-index: -1;
+  background: linear-gradient(15deg, hsla(40, 90%, 84%, 1), hsla(202, 80%, 86%, 1));
+  -webkit-mask-image: radial-gradient(44% 44% at 50% 52%, var(--puff)), radial-gradient(16% 36% at 18% 42%, var(--puff)),
+    radial-gradient(18% 36% at 79% 40%, var(--puff)), radial-gradient(16% 30% at 31% 67%, var(--puff)),
+    radial-gradient(18% 30% at 66% 69%, var(--puff)), radial-gradient(14% 26% at 46% 27%, var(--puff)),
+    radial-gradient(10% 24% at 11% 63%, var(--puff)), radial-gradient(10% 22% at 89% 63%, var(--puff));
+  mask-image: radial-gradient(44% 44% at 50% 52%, var(--puff)), radial-gradient(16% 36% at 18% 42%, var(--puff)),
+    radial-gradient(18% 36% at 79% 40%, var(--puff)), radial-gradient(16% 30% at 31% 67%, var(--puff)),
+    radial-gradient(18% 30% at 66% 69%, var(--puff)), radial-gradient(14% 26% at 46% 27%, var(--puff)),
+    radial-gradient(10% 24% at 11% 63%, var(--puff)), radial-gradient(10% 22% at 89% 63%, var(--puff));
+}
+.tag-cloud li { --weight: 1; position: relative; min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-size: calc(.9rem + (var(--weight) - 1) * clamp(.2rem, .35vw, .35rem)); }
+.tag-cloud li:nth-child(3n + 1) { top: -.3em; }
+.tag-cloud li:nth-child(3n + 2) { top: .25em; }
+.tag-cloud li:nth-child(5n + 2) { translate: 0 .4em; }
+.tag-cloud li:nth-child(5n + 4) { translate: .3em -.45em; }
+.tag-cloud li:nth-child(4n + 1) { rotate: -2.5deg; }
+.tag-cloud li:nth-child(7n + 3) { rotate: 3deg; }
+.tag-cloud li:nth-child(6n + 5) { rotate: 1.5deg; }
+.tag-cloud li:nth-child(7n + 1) { margin-inline: .7em; }
+.tag-cloud li:nth-child(4n + 2) { margin-inline-end: 1.3em; }
+.tag-cloud a { color: color-mix(in srgb, var(--color202) calc((var(--weight) - 1) * 12.5%), var(--color202grey)); }
+.tag-count { font-size: .75rem; font-weight: 400; color: var(--color202grey); }
+.tag-cloud [data-weight="2"] { --weight: 2; }
+.tag-cloud [data-weight="3"] { --weight: 3; }
+.tag-cloud [data-weight="4"] { --weight: 4; }
+.tag-cloud [data-weight="5"] { --weight: 5; font-weight: 600; }
+.tag-cloud [data-weight="6"] { --weight: 6; font-weight: 600; }
+.tag-cloud [data-weight="7"] { --weight: 7; font-weight: 600; }
+.tag-cloud [data-weight="8"] { --weight: 8; font-weight: 700; }
+.tag-cloud [data-weight="9"] { --weight: 9; font-weight: 700; }
+/* With "centerLeft", the heading of a list page lies where that of any other page does: at the start of the text
+   column, centered in the window, rather than at the start of the wider list. */
+body[data-kind="list"][data-align="centerLeft"] main > header { max-width: var(--column); margin-inline: auto; }
+@media (min-width: 48rem) and (orientation: landscape) {
+  :where(:root:not([data-narrow])) body[data-kind="list"] main:has(.post-list) { max-width: calc(var(--column) + 18rem); }
+  :where(:root:not([data-narrow])) .post-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, 16rem); gap: 2rem; align-items: start; }
+  :where(:root:not([data-narrow])) .post-index {
+    position: sticky;
+    top: calc(var(--bar-current-height, var(--bar-height)) + 1rem);
+    max-height: calc(100svh - var(--bar-current-height, var(--bar-height)) - 4rem);
+    overflow: auto;
+    margin: 0;
+    padding-left: 1rem;
+    border-left: 1px solid var(--card-border);
+  }
+}
+
+/* layout.alignHome and layout.alignOther in blyss.config.js align the page, but not the footer: "center" centers the
+   text column and its text, and "centerLeft" only the column. */
+[data-align="center"] > .page { text-align: center; }
+[data-align="center"] .page nav ul { justify-content: center; }
+:is([data-align="center"], [data-align="centerLeft"]) main { margin-inline: auto; }
+
+/* The hero (templates/hero.html) follows the page on the home pages: a panel as tall as its content, with
+   layout.paddingHero in blyss.config.js above and below it, set by templates/document.html. */
+.hero { margin-top: 1rem; }
+.hero-panel {
+  padding: var(--hero-padding) 1rem;
+  border-radius: var(--radius);
+  background: linear-gradient(var(--tint), var(--tint)), #fff;
+}
+/* The content after the hero, _content/<language>/heroAfter.md, has the alignment and the padding of the hero, but not
+   its tint. Without a title, its heading is hidden; in a language without the file, it holds nothing else, and all
+   of it is hidden. */
+.hero-after { margin-top: 1rem; padding: var(--hero-padding) 1rem; }
+.hero-after > h3:empty, .hero-after:not(:has(> :not(h3:empty))) { display: none; }
+
+/* The overlay (templates/overlay.html): a bar at the bottom of the window whose button opens it as a popover,
+   closed by its own button, by Escape or by a click outside. Only the button and the opened overlay take clicks, so
+   that the links of the footer behind the bar stay clickable. */
+.overlay-toggle {
+  padding: .15em .6em;
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: .8rem;
+  color: #fff;
+  background: #222;
+  cursor: pointer;
+}
+
+.overlay {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: var(--overlay-bar-height);
+  padding: 0 .75rem;
+  border-top: 1px solid var(--card-border);
+  background: var(--tint);
+  box-shadow: 0 -2px 8px rgb(0 0 0 / .08);
+  opacity: .65; /* dimmed until it is used, but with a contrast of 4.5 to 1 for the text of its button */
+  transition: opacity .28s;
+  pointer-events: none;
+}
+.overlay:is(:hover, :focus-within) { opacity: 1; }
+:is(.overlay-toggle, #overlay[popover]) { pointer-events: auto; }
+
+#overlay[popover] {
+  inset: auto 0 0;
+  width: auto;
+  height: 80vh;
+  margin: 0;
+  padding: var(--overlay-padding) 1rem; /* layout.paddingOverlay in blyss.config.js, set by templates/document.html */
+  border: 0;
+  border-top: 1px solid var(--card-border);
+  color: inherit;
+  background: linear-gradient(var(--tint), var(--tint)), #fff;
+  box-shadow: 0 -12px 32px rgb(0 0 0 / .18);
+}
+.overlay-toggle[popovertargetaction="hide"] { position: sticky; top: 0; z-index: 1; display: block; margin: 0 0 .5rem auto; }
+/* The headings of the overlay are labels. Those of the hero and of the content after it have the gradient of the heading
+   of the home pages the other way round, from a darker amber: 3 to 1 on the tint, enough for their large type. */
+:where(.hero-panel, .hero-after, #overlay) h3 {
+  display: inline-block;
+  color: white;
+  background-color: var(--color202black);
+  margin-bottom: 0.3em; 
+}
+:where(.hero-panel, .hero-after, #overlay) h3 { margin-top: 0; font-size: 1.17em; letter-spacing: inherit; line-height: inherit; text-wrap: inherit; }
+:where(.hero-panel, .hero-after) h3 {
+  color: transparent;
+  background: linear-gradient(15deg, var(--color040dark), var(--color202));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+/* The zoom of the browser does not apply to the paper. */
+@media print {
+  html { font-size: max(16px, 1rem, 3vmin); }
+}
+/* Browsers print no backgrounds by default, which would leave the transparent text blank. */
+@media print {
+  body[data-kind="home"] article > h3 { color: var(--color202); -webkit-text-fill-color: currentcolor; background: none; }
+  :where(.hero-panel, .hero-after) h3 { color: var(--color202); background: none; }
+}
+/* Print shows the details of a text in full and without their button. A browser that cannot open closed details for
+   print keeps the button, which has the date. */
+@media print {
+  @supports selector(::details-content) {
+    .page-details { height: auto; padding: 0; }
+    .page-details > summary { display: none; }
+    .page-details::details-content { display: block; content-visibility: visible; }
+    article > header > .page-details > div { position: static; width: auto; max-width: none; padding: 0; border: 0; box-shadow: none; }
+  }
+}
+/* Each component brings its own styles from components/ and keeps its distance below itself. The last element of the
+   hero, of the content after it and of the overlay leaves the space below it to their padding. */
+.component { margin: 0 0 1rem; }
+.hero-panel > :last-child, .hero-after > :last-child, #overlay > :last-child { margin-bottom: 0; }
+/* The grids of the hero, of the content after it and of the overlay have smaller type, while the steps of their
+   columns stay in the type around them, as in a page: a phone held upright shows one column. */
+:where(.hero-panel, .hero-after, #overlay) .grid { font-size: .8rem; }
+
+/* layout.alignHero aligns the hero and the content after it, and layout.alignOverlay the overlay: "center" centers
+   all of it, "centerExtra" all but its cards, which stay left-aligned with their titles, and "left" none of it. A
+   component is centered where the text around it is: in such a hero or overlay and in a centered page. */
+:is([data-align-hero="center"], [data-align-hero="centerExtra"]) :is(.hero-panel, .hero-after),
+:is([data-align-overlay="center"], [data-align-overlay="centerExtra"]) #overlay[popover] { text-align: center; }
+[data-align-hero="centerExtra"] :is(.hero-panel, .hero-after) .card,
+[data-align-overlay="centerExtra"] #overlay .card { text-align: start; }
+[data-align="center"] .page .component,
+:is([data-align-hero="center"], [data-align-hero="centerExtra"]) :is(.hero-panel, .hero-after) .component,
+:is([data-align-overlay="center"], [data-align-overlay="centerExtra"]) #overlay .component { margin-inline: auto; }
+/* In centered text, lists keep their markers next to their items, tables are centered too, and so is a code block,
+   as wide as its code, outside a component, which lays out its own, and a dropdown of commands. */
+:is([data-align="center"] .page, [data-align-hero="center"] :is(.hero-panel, .hero-after), [data-align-overlay="center"] #overlay,
+  [data-align-hero="centerExtra"] :is(.hero-panel, .hero-after) .component, [data-align-overlay="centerExtra"] #overlay .component) :is(ul, ol) {
+  --list-indent: 0em;
+  list-style-position: inside;
+}
+:is([data-align="center"] .page, [data-align-hero="center"] :is(.hero-panel, .hero-after), [data-align-overlay="center"] #overlay,
+  [data-align-hero="centerExtra"] :is(.hero-panel, .hero-after) .component, [data-align-overlay="centerExtra"] #overlay .component) table {
+  margin-inline: auto;
+}
+:is([data-align="center"] .page, [data-align-hero="center"] :is(.hero-panel, .hero-after), [data-align-overlay="center"] #overlay) :is(pre:not(.component pre, .commands pre), .commands) {
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #overlay[popover] { translate: 0 100%; transition: translate .28s ease, display .28s allow-discrete, overlay .28s allow-discrete; }
+  #overlay[popover]:popover-open { translate: none; }
+  @starting-style { #overlay[popover]:popover-open { translate: 0 100%; } }
+  /* A dropdown of commands unfolds and turns its chevron, where the browser can animate the height of its content. */
+  .commands { interpolate-size: allow-keywords; }
+  .commands > summary::after { transition: rotate .2s ease, margin-top .2s ease; }
+  .commands::details-content { block-size: 0; overflow-y: clip; transition: block-size .2s ease, content-visibility .2s allow-discrete; }
+  .commands[open]::details-content { block-size: auto; }
+}
+
+/* While the footer comes into view, the collapsed overlay's bar loses its tint, its line and its shadow and merges with
+   the footer, which then shows only the bar's button. Nothing moves, so this applies with reduced motion too. */
+@supports (animation-timeline: view()) {
+  body { timeline-scope: --footer; }
+  body > footer { view-timeline: --footer block; }
+  .overlay { animation: overlay-merges linear both; animation-timeline: --footer; animation-range: entry 0% entry 100%; }
+}
+
+/* On large screens, the hero slides up over the page and fades it out. The page stops below the top bar, or once its
+   end is in view if it is taller than the window, and stays there while the hero covers it. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-height: 40rem) {
+  @supports (animation-timeline: view()) {
+    .page:has(+ .hero) {
+      animation: page-covered linear both;
+      animation-timeline: view(block calc(var(--bar-height) + 1rem) 0px);
+      animation-range: exit;
+    }
+    /* Keyboard focus in the page turns the effect off, so that the hero never covers the focused element. */
+    .page:has(:focus-visible) { animation: none; }
+    /* At least as tall as the window below the top bar, so that it can cover the page completely. */
+    .hero { position: relative; z-index: 1; min-height: calc(100svh - var(--bar-height) - 1rem); background: #fff; }
+    /* A hero that is shorter stops below the top bar, while the footer follows it into the window. */
+    .hero-panel { position: sticky; top: calc(var(--bar-height) + 1rem); }
+  }
+}
+
+/* While the page leaves the window, it moves down as far as the window scrolls, which keeps it in place. */
+@keyframes page-covered {
+  to { translate: 0 min(100%, 100svh - var(--bar-height) - 1rem); opacity: .12; scale: .955; }
+}
+
+@keyframes overlay-merges {
+  to { border-top-color: transparent; background-color: transparent; box-shadow: none; opacity: 1; }
+}

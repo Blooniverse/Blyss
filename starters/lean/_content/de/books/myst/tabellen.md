@@ -15,7 +15,7 @@ tags: [myst, markdown, front matter]
 
 Diese Tabellen fassen zusammen, was Myst Schreibenden bietet und was Blyss daraus macht. Sie sind ein Überblick: Die Einzelheiten stehen in der [Spezifikation](https://mystmd.org/spec) und im [Leitfaden von Myst](https://mystmd.org/guide) (beide auf Englisch), die Pläne im [Fahrplan](/de/books/myst/fahrplan/).
 
-Stand: 31. Dezember 2026, mit `mystmd` 1.15.0 und Blyss 2.0.0 (noch nicht erschienen). Myst nennt seine Spezifikation unfertig, also kann sich auch seine Seite ändern.
+Stand: 1. Januar 2027, mit `mystmd` 1.15.0 und Blyss 2.0.0 (noch nicht erschienen). Myst nennt seine Spezifikation unfertig, also kann sich auch seine Seite ändern.
 
 ## Der Stand
 

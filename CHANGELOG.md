@@ -292,6 +292,11 @@
   window, `blyss.css` its HTML and PDF exports. The doc "Any editor you
   like" says how to install them; an existing website can copy the files
   from the starter.
+- **Theme for Myst**: `_authoring/desktop/blyss-myst-theme/` of the starter
+  has Myst and Jupyter Book 2 show the texts of a website in the look of the
+  starter, with languages, posts, a tag cloud, feeds, JSON-LD, search and the
+  players. It is experimental, and its `README.md` says how to use it. An
+  existing website can copy the folder from the starter.
 - **Security policy**: `SECURITY.md` says how to report a vulnerability in
   private, what Blyss trusts and what counts as a vulnerability.
 - **Search**: the search field of the top bar works. The build writes an

@@ -1,0 +1,11 @@
+{
+  "name": "blyss-myst-theme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A lean theme for Myst and Jupyter Book 2 with the look and the components of Blyss.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

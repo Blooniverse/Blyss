@@ -1,0 +1,33 @@
+/* What this theme adds to the stylesheet of Blyss, main.css: blocks of Myst that Blyss lacks. */
+body > footer p { margin: 0; }
+.site-title { font-size: 1rem; font-weight: 700; color: var(--color202); white-space: nowrap; }
+.logo:has(img) { display: inline-flex; align-items: center; gap: .5rem; }
+/* On narrow screens, the navigation follows the text. */
+@media not all and (min-width: 48rem) and (orientation: landscape) {
+  .book { display: flex; flex-direction: column; }
+  .book > nav { order: 1; margin: 2rem 0 0; padding: 1rem 0 0; border: 0; border-top: 1px solid var(--card-border); }
+}
+.book > nav .section { font-weight: 700; color: var(--color202grey); }
+math { font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", math; }
+.math { text-align: center; }
+.math-numbered { display: flex; align-items: center; gap: 1rem; }
+.math-numbered > math { flex: 1; }
+.code-file { margin-bottom: .2em; font-family: "Fira Mono", ui-monospace, monospace; font-size: .8rem; color: var(--color202grey); }
+.legend { font-size: .85rem; color: var(--color202grey); }
+.aside { margin-bottom: .6em; padding: .5em .75em; border-left: .2em solid var(--card-border); font-size: .9rem; text-align: start; }
+dl { margin-bottom: .6em; text-align: start; }
+dt { font-weight: 700; }
+dd { margin: 0 0 .4em 1.2em; }
+iframe { display: block; max-width: 100%; margin-bottom: .6em; border: 0; }
+article video { max-width: 100%; }
+
+/* Tabs: each radio button is out of sight, but the keyboard reaches it, and its panel follows its label. */
+.tabs { position: relative; display: flex; flex-wrap: wrap; margin-bottom: .6em; text-align: start; }
+.tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+.tabs > label { padding: .3em .8em; border-bottom: 2px solid var(--card-border); cursor: pointer; }
+.tabs > input:checked + label { border-color: var(--color202); font-weight: 700; color: var(--color202); }
+.tabs > input:focus-visible + label { outline: 2px solid var(--color202); }
+.tabs > .tab { display: none; order: 1; flex: 0 0 100%; min-width: 0; padding: .6em .2em 0; }
+/* A link can lead into a closed tab. */
+.tabs > :is(input:checked + label + .tab, .tab:target, .tab:has(:target)) { display: block; }
+@media print { .tabs { display: block; } .tabs > .tab { display: block !important; } }

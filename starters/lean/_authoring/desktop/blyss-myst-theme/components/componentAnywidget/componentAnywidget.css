@@ -1,0 +1,5 @@
+/* A widget. What its module shows stands in a shadow root, which these rules and those of the website do not reach; its
+   letters and its colours are those of the text around it. */
+component-anywidget { display: block; }
+component-anywidget [role="alert"], component-anywidget noscript p { font-size: .85rem; }
+component-anywidget [role="alert"] { color: #a11; }

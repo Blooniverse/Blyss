@@ -1,0 +1,34 @@
+version: 1
+project:
+  title: Test Website
+  description: A website that tests the theme.
+  license: CC-BY-4.0
+  bibliography: [sources.bib]
+  plugins: [../../../starters/lean/_authoring/desktop/blyss-myst-theme/plugin/blyss.mjs]
+  toc:
+    - file: en/index.md
+    - title: Guide
+      children:
+        - file: en/guide/syntax.md
+        - file: en/guide/components.md
+    - pattern: en/posts/*.md
+    - file: de/index.md
+    - title: Anleitung
+      children:
+        - file: de/guide/komponenten.md
+    - pattern: de/posts/*.md
+site:
+  template: ../../../starters/lean/_authoring/desktop/blyss-myst-theme
+  nav:
+    - title: Syntax
+      url: /en/guide/syntax
+    - title: Komponenten
+      url: /de/guide/komponenten
+  parts:
+    footer: footer.md
+  options:
+    folders: true
+    languages: [en, de]
+    url: https://example.com
+    publisher: Example Publisher
+    page_size: 2

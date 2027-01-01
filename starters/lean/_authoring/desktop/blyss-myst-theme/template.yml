@@ -1,0 +1,78 @@
+myst: v1
+kind: site
+title: Blyss Theme
+description: A lean website with languages, tags, posts, feeds, JSON-LD and media players, readable without Javascript.
+version: 0.1.0
+license: GPL-3.0-only
+source: https://github.com/Blooniverse/Blyss
+authors:
+  - name:
+      literal: Blooniverse
+tags:
+  - book
+  - blog
+  - multilingual
+options:
+  - type: string
+    id: url
+    description: The address of the website, such as https://example.com. The sitemap, the feeds, the JSON-LD and the canonical links need it.
+  - type: string
+    id: languages
+    multiple: true
+    description: The languages, such as [en, de]. Each has a folder of this name; the first is the default. Needs "folders".
+  - type: string
+    id: language
+    description: The language of a website with one language, such as "de"; "en" unless set
+  - type: boolean
+    id: folders
+    description: Keep the folders in the addresses of the pages
+  - type: string
+    id: publisher
+    description: The name of the publisher for the JSON-LD and the footer; the title of the website unless set
+  - type: choice
+    id: publisher_type
+    choices: [Organization, Person]
+    description: Whether the publisher is an organisation or a person; "Organization" unless set
+  - type: number
+    id: page_size
+    integer: true
+    min: 1
+    description: The number of posts on a page of a list; 10 unless set
+  - type: string
+    id: margin
+    description: The margin at the sides of the page, such as "2rem"; "2vmin" unless set
+  - type: file
+    id: logo
+    description: Local path to the logo
+  - type: string
+    id: logo_text
+    description: The text beside the logo; the title of the website unless set
+  - type: file
+    id: favicon
+    description: Local path to the favicon
+  - type: file
+    id: style
+    multiple: true
+    description: Local paths to stylesheets, which follow that of the theme
+  - type: boolean
+    id: hide_search
+    description: Leave out the search
+  - type: boolean
+    id: hide_toc
+    description: Leave out the navigation beside the text
+  - type: boolean
+    id: hide_outline
+    description: Leave out the table of contents of each page
+parts:
+  - id: footer
+    description: The footer of every page
+build:
+  install: node --version
+  start: node src/start.js
+  render: node src/render.js
+files:
+  - components/**/*
+  - assets/**/*
+  - src/**/*
+  - vendor/**/*
+  - package.json

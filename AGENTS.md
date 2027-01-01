@@ -19,6 +19,7 @@ Blyss is a lean multilingual (bilingual by default) static site generator for No
 | `scripts/local-testing-package.sh` | A test of the packed npm package, as its users get it |
 | `scripts/compare-markdown.sh` | Builds a website with marked and with the experimental myst-parser, and compares the output; `--test` takes the texts of `test/content/`, as the CI does |
 | `scripts/compare-widgets.js` | Runs the widgets of `test/widgets/` in Blyss and in Myst with Chrome, and compares the results with `expected.js` there |
+| `scripts/test-myst-theme.sh` | Tests the theme for Myst, `starters/lean/_authoring/desktop/blyss-myst-theme/`, with the website in `test/myst-theme/` and the real `mystmd` and Jupyter Book 2 |
 | `scripts/showcase/` | The source of the starter's showcase illustration, with texts, and `outline.js`, which turns them into outlines |
 | `scripts/hero-media/` | The source of the media of the starter's player "Blyss in under a minute": scenes in HTML, and `render.js`. This script renders them as videos and images with Chrome and ffmpeg |
 | `blyss.config.js` | Only a preview of the starter: it builds `starters/lean/` into `public/` |
@@ -150,6 +151,7 @@ Blyss depends on marked, Temml and highlight.js – none of which has dependenci
   - **Leave them** for small corrections. Leave them also for what Marktext does not show (such as the top bar, the overlay or the components).
   - **Before a release**, compare the themes with `main.css`: small corrections can add up.
   - **Test them** in Marktext: export a text as HTML and as PDF with the theme "Blyss". Paste `blyss-editor.css` into the field "Custom CSS" of the preferences.
+- Keep the theme for Myst in `starters/lean/_authoring/desktop/blyss-myst-theme/` in line with the starter. It holds copies of `main.css`, of scripts, of components and of labels. Change the originals, then run `node starters/lean/_authoring/desktop/blyss-myst-theme/scripts/sync.js`; `test/myst-theme.test.js` fails until then. After a change to the theme itself or to the version of `mystmd`, run `scripts/test-myst-theme.sh`.
 - Add an entry to `CHANGELOG.md`, in the section of the unreleased version: `- **Topic**: what changed`. It goes under `### Breaking changes`, `### New features`, `### Changes` or `### Fixes`; these headings keep this order, so add a missing one in its place.
 - Leave `version` in `package.json`, the date of a version in `CHANGELOG.md` and the releases to the maintainer: `cd-prod-publish-npm.yml` publishes a Github release to npm.
 

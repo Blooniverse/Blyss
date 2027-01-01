@@ -1,5 +1,7 @@
 node_modules/
 public/
+_build/
+test/myst-theme/_start/
 .DS_Store
 
 # Vale downloads the Google style with vale sync; only the Blyss style is kept

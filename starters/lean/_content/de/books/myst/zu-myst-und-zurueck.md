@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 6
 translationKey: myst-to-and-back
 tags: [myst, markdown, jupyter, front matter]
@@ -54,9 +55,29 @@ Blyss beachtet weder `myst.yml` noch den Link oder `_build/`: `npx blyss build` 
 - **Wie es ist**: Markdown, Hinweisboxen, Abbildungen, Formeln, Raster, Karten, Fußnoten, Labels, Verweise, Quellenangaben und Diagramme mit `{mermaid}`. Auch Widgets kommen mit, wenn sie fertige Module (`.mjs` oder `.js`) aus einer einzigen Datei sind.
 - **Nach einem Schritt**: Aus den Quellen von Widgets, etwa `widgets/counter.jsx`, macht Myst keine Module. Machen Sie selbst ein fertiges, wie in [Ein Widget für Blyss und Myst](/de/books/blyss/komponenten/widgets-mit-paketen/#ein-widget-für-blyss-und-myst).
 - **Mit einer Meldung**: Myst lässt die Felder weg, die nur Blyss hat, etwa `translationKey`.
-- **Gar nicht**: Komponenten wie `{componentGallery}`, `{contribution}` und `{recentPosts}`. Myst meldet eine unbekannte Direktive und zeigt ihren Quelltext. Ein [Plugin](https://mystmd.org/guide/javascript-plugins) desselben Namens könnte sie zeigen.
+- **Gar nicht**: Komponenten wie `{componentGallery}`, `{contribution}` und `{recentPosts}`. Myst meldet eine unbekannte Direktive und zeigt ihren Quelltext. Ein [Plugin](https://mystmd.org/guide/javascript-plugins) mit Direktiven desselben Namens kann sie zeigen, etwa das des Themes weiter unten.
 - **Links zwischen Dokumenten**: Blyss schreibt `/de/books/demo/schreiben/`, aber Myst gibt seinen Seiten eigene Adressen. Ein solcher Link führt deshalb in Myst ins Leere. Wenn der Text für immer umzieht, verlinken Sie stattdessen die Dateien – wie in `[Schreiben](./schreiben/index.md)`.
 - **Die Reihenfolge der Dokumente**: Myst sortiert sie nach Dateinamen. Für Ihre eigene Reihenfolge zählen Sie die Dateien in `toc` auf, jede mit einem eigenen `file`.
+
+### Mit dem Aussehen Ihrer Website
+
+Der Starter bringt ein Theme für Myst und Jupyter Book 2 mit, in `_authoring/desktop/blyss-myst-theme/`. Es ist experimentell. Mit ihm zeigen beide Werkzeuge Ihre Texte im Aussehen des Starters: mit allen Sprachen, Beiträgen, einer Schlagwortwolke, Feeds, strukturierten Daten, der Suche und den Playern. Die Adressen beginnen wie in Blyss mit der Sprache. Deshalb funktionieren auch Links wie `/de/books/demo/schreiben/`.
+
+Nennen Sie das Theme und sein Plugin in `myst.yml`:
+
+```yaml
+project:
+  plugins:
+    - _authoring/desktop/blyss-myst-theme/plugin/blyss.mjs
+site:
+  template: _authoring/desktop/blyss-myst-theme
+  options:
+    url: https://example.com
+    folders: true
+    languages: [en, de]
+```
+
+Das Plugin hält außerdem Entwürfe aus `build --html` heraus; ohne das Plugin veröffentlicht Myst sie. Die `README.md` des Themes (auf Englisch) zeigt eine vollständige `myst.yml` und nennt die Grenzen. Eine davon: Die Ausgaben von Notebooks erscheinen nicht.
 
 ## Einen Text von Myst zu Blyss bringen
 
