@@ -13,22 +13,23 @@
 //   2. mainNavigation          the links of the top bar
 //   3. books                   the books of the documentation
 //   4. pagination              the length of the lists of posts
+//   5. tags                    the order of the tags of a text
 //
 // Appearance
-//   5. layout                  the margin, the paddings and the alignments
-//   6. overlay                 the pages of the overlay
-//   7. synchroniseHeroOverlay  the overlay as a copy of the hero
-//   8. components              the settings of each component
+//   6. layout                  the margin, the paddings and the alignments
+//   7. overlay                 the pages of the overlay
+//   8. synchroniseHeroOverlay  the overlay as a copy of the hero
+//   9. components              the settings of each component
 //
 // Published files
-//   9. feeds                   the RSS feeds of the posts and of the books
-//  10. exports                 the Markdown, /llms.txt and the JSON-LD for AI agents and programs
-//  11. hosting                 the hosts that the build writes configuration files for
+//  10. feeds                   the RSS feeds of the posts and of the books
+//  11. exports                 the Markdown, /llms.txt and the JSON-LD for AI agents and programs
+//  12. hosting                 the hosts that the build writes configuration files for
 //
 // Technical settings
-//  12. markdown                what reads the Markdown
-//  13. directories             the directories of the website
-//  14. server                  the address and port of the local server
+//  13. markdown                what reads the Markdown
+//  14. directories             the directories of the website
+//  15. server                  the address and port of the local server
 //
 export default {
   // ▀ 1. SITE
@@ -267,7 +268,13 @@ export default {
   // continues them while one scrolls; later pages are at <list>/page/<n>/.
   pagination: { pageSize: 10 },
 
-  // ▀ 5. LAYOUT: Each length is a CSS length in px, rem, vw, vh, vmin or vmax. The alignments:
+  // ▀ 5. TAGS: The order in which a text shows its tags. "author" keeps that of its front matter;
+  // "frequency" puts the tags first that most texts of the same language have; "alphabetical"
+  // sorts them from A to Z. The build never changes the front matter, so you can switch back at
+  // any time.
+  tags: { order: "frequency" },
+
+  // ▀ 6. LAYOUT: Each length is a CSS length in px, rem, vw, vh, vmin or vmax. The alignments:
   //
   // - "left" aligns everything on the left, "center" centers everything.
   // - "centerLeft" centers the content but keeps its text left-aligned (alignOther only).
@@ -294,7 +301,7 @@ export default {
     alignOverlay: "centerExtra"
   },
 
-  // ▀ 6. OVERLAY: The bar at the bottom of the window whose button opens a panel
+  // ▀ 7. OVERLAY: The bar at the bottom of the window whose button opens a panel
   // (templates/overlay.html). It shows _content/<language>/overlay.md in its order: text, cards and
   // components, each component with its settings and its text. A language without content there has
   // no overlay.
@@ -312,11 +319,11 @@ export default {
     }
   },
 
-  // ▀ 7. SYNCHRONISATION: true makes the overlay a copy of the hero. The overlay then shows
+  // ▀ 8. SYNCHRONISATION: true makes the overlay a copy of the hero. The overlay then shows
   // hero.md, whatever overlay.md says, and overlay.showOn still applies.
   synchroniseHeroOverlay: false,
 
-  // ▀ 8. COMPONENTS: The default settings of the components in components/<name>/, whose texts are
+  // ▀ 9. COMPONENTS: The default settings of the components in components/<name>/, whose texts are
   // in _content/<language>/components/<name>.md. Every instance of a component, in a template or in
   // the Markdown of a page, starts from them. A block overrides any of them, and the text, for that
   // one instance alone, as those of hero.md and of overlay.md do for the hero and the overlay. Each
@@ -464,7 +471,7 @@ export default {
     }
   },
 
-  // ▀ 9. FEEDS: The RSS feeds that the build writes for each language: /<language>/feed.xml of its
+  // ▀ 10. FEEDS: The RSS feeds that the build writes for each language: /<language>/feed.xml of its
   // posts, and one of the docs of each book, feed.xml at the URL of its start page, such as
   // /<language>/books/blyss/feed.xml. Pages are in no feed.
   //
@@ -477,7 +484,7 @@ export default {
     maxItems: 20 // the newest items of each feed, from 1 up
   },
 
-  // ▀ 10. EXPORTS: The files that the build writes beside the pages for programs that read no HTML,
+  // ▀ 11. EXPORTS: The files that the build writes beside the pages for programs that read no HTML,
   // such as AI agents.
   exports: {
     // Markdown: index.md beside the index.html of each page, post and doc, and /llms.txt, which
@@ -490,7 +497,7 @@ export default {
     graph: true
   },
 
-  // ▀ 11. HOSTING: The hosts for which the build writes files into public/. The files make a host
+  // ▀ 12. HOSTING: The hosts for which the build writes files into public/. The files make a host
   // redirect / to the default language with HTTP 302 and answer a missing route with /404.html and
   // HTTP 404, as blyss serve does. They follow site.defaultLanguage and the path of site.baseUrl by
   // themselves. List any of these hosts, or none:
@@ -502,12 +509,12 @@ export default {
   // See _content/en/books/blyss/deployment.md on how to configure other hosts.
   hosting: ["azureStaticWebApps"],
 
-  // ▀ 12. MARKDOWN: The parser of the texts. "marked" is the default; "myst" names myst-parser, an
+  // ▀ 13. MARKDOWN: The parser of the texts. "marked" is the default; "myst" names myst-parser, an
   // experimental option, once the website has installed its packages.
   // See _content/en/books/blyss/markdown-and-more.md.
   markdown: "marked", // or "myst"
 
-  // ▀ 13. DIRECTORIES: The directories of the website, relative to its root.
+  // ▀ 14. DIRECTORIES: The directories of the website, relative to its root.
   directories: {
     components: "components",
     content: "_content",
@@ -525,7 +532,7 @@ export default {
     widgets: "widgets"
   },
 
-  // ▀ 14. SERVER
+  // ▀ 15. SERVER
   server: {
     // Address: blyss serve listens on it. 127.0.0.1 is only for this computer, 0.0.0.0 for every
     // network, as a container needs. --hostbind and the environment variable BLYSS_HOSTBIND come
