@@ -51,7 +51,7 @@ Status: 1 January 2027. The [latest version](https://github.com/Blooniverse/Blys
 - [Provenance](/en/books/blyss/agentic-co-authoring/#provenance-for-programs) of the turns of humans and AI agents in the structured data, an addition of Blyss ([#224](https://github.com/Blooniverse/Blyss/pull/224))
 - [Organisations and AI agents as authors](/en/books/blyss/authoring/pages-and-posts/#authors), with `by`, an addition of Blyss ([#229](https://github.com/Blooniverse/Blyss/pull/229))
 - [What a widget can rely on](/en/books/blyss/components/#what-a-widget-can-rely-on): the supported part of the specification of anywidget, tried with the same widgets in Blyss and in Myst ([#227](https://github.com/Blooniverse/Blyss/pull/227))
-- [A theme for Myst](/en/books/myst/to-myst-and-back/#with-the-look-of-your-website) and Jupyter Book 2 in the starter, experimental: it shows the texts of a website in its own look ([#PRNUM](https://github.com/Blooniverse/Blyss/pull/PRNUM))
+- [A theme for Myst](/en/books/myst/to-myst-and-back/#with-the-look-of-your-website) and Jupyter Book 2 in the starter, experimental: it shows the texts of a website in its own look ([#243](https://github.com/Blooniverse/Blyss/pull/243))
 
 </div>
 

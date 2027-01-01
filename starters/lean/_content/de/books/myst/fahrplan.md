@@ -51,7 +51,7 @@ Stand: 1. Januar 2027. Die [neueste Fassung](https://github.com/Blooniverse/Blys
 - [Die Herkunft](/de/books/blyss/agentisches-co-authoring/#herkunft-für-programme) der Wechsel von Menschen und KI-Agenten in den strukturierten Daten, ein Zusatz von Blyss ([#224](https://github.com/Blooniverse/Blyss/pull/224))
 - [Organisationen und KI-Agenten als Verfasser](/de/books/blyss/verfassen/seiten-und-beitraege/#verfassende), mit `by`, ein Zusatz von Blyss ([#229](https://github.com/Blooniverse/Blyss/pull/229))
 - [Worauf sich ein Widget verlassen kann](/de/books/blyss/komponenten/#worauf-sich-ein-widget-verlassen-kann): der unterstützte Teil der Spezifikation von anywidget, erprobt mit denselben Widgets in Blyss und in Myst ([#227](https://github.com/Blooniverse/Blyss/pull/227))
-- [Ein Theme für Myst](/de/books/myst/zu-myst-und-zurueck/#mit-dem-aussehen-ihrer-website) und Jupyter Book 2 im Starter, experimentell: Es zeigt die Texte einer Website in ihrem eigenen Aussehen ([#PRNUM](https://github.com/Blooniverse/Blyss/pull/PRNUM))
+- [Ein Theme für Myst](/de/books/myst/zu-myst-und-zurueck/#mit-dem-aussehen-ihrer-website) und Jupyter Book 2 im Starter, experimentell: Es zeigt die Texte einer Website in ihrem eigenen Aussehen ([#243](https://github.com/Blooniverse/Blyss/pull/243))
 
 </div>
 
