@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 8
 translationKey: demo-components-vega-lite
-tags: [components, diagrams, vega-lite]
+tags: [visualisation, data-visualisation, components, diagrams, vega-lite]
 ---
 
 Let your figures speak: describe a chart in a few lines, and Vega-Lite draws it. The chart gets axes, colours and a tooltip for every bar. The data can stand right in the page.

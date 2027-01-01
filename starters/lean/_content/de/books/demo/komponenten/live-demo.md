@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 9
 translationKey: demo-components-live-demo
-tags: [komponenten, markdown, interaktiv]
+tags: [visualisierung, komponenten, markdown, interaktiv]
 ---
 
 Zeigen statt erklären: Die Live-Demo stellt einen Editor neben sein Ergebnis. Besuchende probieren Markdown selbst aus und sehen, wie sich die Seite beim Tippen ändert. Sie wählen die Beispiele aus, und was Besuchende schreiben, bleibt in ihrem Browser.

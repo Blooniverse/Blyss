@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 7
 translationKey: demo-rich-texts-references
-tags: [markdown, science, figures, formulae]
+tags: [markdown, science, figures, formulae, labels, references, scientific writing]
 ---
 
 Move a figure up, add a formula before another: the numbers change, and your references keep up. A *label* names an element of a page; a *reference* to it shows its number or its title. Blyss fills in the right one every time it builds the website.

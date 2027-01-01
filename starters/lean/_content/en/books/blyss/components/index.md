@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: blyss-components
-tags: [components, widgets, diagrams, media, templates, mermaid, vega-lite]
+tags: [visualisation, data-visualisation, components, widgets, diagrams, media, templates, mermaid, vega-lite]
 ---
 
 A *component* is a native Markdown component of Blyss: an element such as a gallery or a slider, which a text shows with a few lines of Markdown. [Widgets](#widgets) are not native. They are modules of Javascript that follow the specification of anywidget and can also run elsewhere, such as in Myst.

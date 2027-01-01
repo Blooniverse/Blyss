@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: myst-reasons
-tags: [myst, wissenschaft]
+tags: [myst, wissenschaft, wissenschaftliches schreiben]
 ---
 
 Ein Static-Site-Generator käme gut mit einem eigenen Markdown-Dialekt aus. Viele tun das, und wer umzieht, merkt es: Was der Dialekt hinzugefügt hat, geht verloren. Blyss hat den anderen Weg gewählt, aus diesen Gründen.

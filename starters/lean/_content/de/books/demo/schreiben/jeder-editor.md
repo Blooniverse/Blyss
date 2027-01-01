@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 11
 translationKey: demo-writing-editors
-tags: [schreiben, markdown, editoren]
+tags: [schreiben, markdown, editoren, local-first]
 ---
 
 Kein Spezialprogramm zum Lernen, keine Datenbank zum Anmelden: Jede Seite, jeder Beitrag und jedes Dokument einer Blyss-Website ist eine einfache Markdown-Datei in einem Ordner. Sie schreiben also mit dem Editor, der Ihnen gefällt. Und Ihre Texte bleiben Ihre, auch in vielen Jahren noch in jedem Editor lesbar.

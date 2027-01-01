@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-components-media-player
-tags: [komponenten, medien]
+tags: [komponenten, medien, storytelling]
 ---
 
 Erzählen Sie eine Geschichte mit Medien jeder Art: Der Medienplayer spielt Videos und Klänge ab und zeigt Bilder und Texte. Alle stehen in einer Wiedergabeliste, die jedes Bild und jeden Text eine Weile zeigt. Zu den Bedienelementen des Players gehören standardmäßig Zufallswiedergabe, Wiederholung, Tempo, Untertitel, Bild im Bild, Vollbild und Tasten. Damit gehen sie weiter als die des Videoplayers.

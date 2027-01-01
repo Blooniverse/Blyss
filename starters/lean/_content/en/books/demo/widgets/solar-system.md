@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-widgets-solar-system
-tags: [widgets, science, interactive, astronomy]
+tags: [visualisation, data-visualisation, widgets, science, interactive, astronomy]
 ---
 
 How much fits into one [widget](/en/books/demo/widgets/)? A whole solar system: the planets circle the Sun in three dimensions, each where it really stands on the date shown.

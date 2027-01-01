@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 6
 translationKey: demo-rich-texts-figures
-tags: [markdown, media, figures]
+tags: [visualisation, markdown, media, figures, scientific writing]
 ---
 
 A picture says more with a caption. A *figure* gives an image a caption, a size and a place on the page. Give the figure a label, and Blyss numbers it for you.

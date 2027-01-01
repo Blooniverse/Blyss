@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 4
 translationKey: demo-components
-tags: [komponenten, diagramme, medien, interaktiv]
+tags: [visualisierung, datenvisualisierung, komponenten, diagramme, medien, interaktiv, storytelling]
 ---
 
 Eine *Komponente* ist eine native Markdown-Komponente von Blyss: ein fertiger Baustein, etwa eine Galerie oder ein Schieberegler. Sie setzen ihn mit einem Block aus zwei Zeilen in eine Seite, einen Beitrag oder ein Dokument. Mit eigenen Einstellungen und eigenem Text zeigt dieselbe Komponente an jeder Stelle andere Bilder, Texte und Einstellungen; ihre Vorgaben bleiben dabei unverändert.

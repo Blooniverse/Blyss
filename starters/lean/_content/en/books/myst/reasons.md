@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: myst-reasons
-tags: [myst, science]
+tags: [myst, science, scientific writing]
 ---
 
 A static-site generator could do well with a Markdown dialect of its own. Many do, and their authors notice it when they move: what the dialect added is lost. Blyss has chosen the other way, for these reasons.

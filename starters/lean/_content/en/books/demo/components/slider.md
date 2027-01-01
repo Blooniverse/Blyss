@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 5
 translationKey: demo-components-slider
-tags: [components, interactive]
+tags: [components, interactive, storytelling]
 ---
 
 Turn a sequence into something visitors can touch: the slider runs from a start to an end. It marks the steps on the way, each with a name of yours. The slider suits the stages of a project, the levels of a course or the phases of a plan.

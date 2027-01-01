@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 8
 translationKey: demo-writing-live-preview
-tags: [schreiben, cli, vorschau, entwürfe]
+tags: [schreiben, cli, vorschau, entwürfe, local-first]
 ---
 
 Schreiben fällt leichter, wenn Sie das Ergebnis sehen. Mit der Live-Vorschau läuft Ihre Website auf Ihrem eigenen Rechner. Nach jedem Speichern einer Datei erstellt Blyss die Website neu, und Ihr Browser lädt die Seite von selbst neu.

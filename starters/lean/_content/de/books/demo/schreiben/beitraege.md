@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-writing-posts
-tags: [schreiben, front matter]
+tags: [schreiben, front matter, storytelling]
 ---
 
 Neuigkeiten, Versionshinweise, eine Geschichte aus Ihrer Woche: Ein *Beitrag* ist ein Text mit Datum. Blyss sortiert Ihre Beiträge danach und listet sie in einem Archiv auf. Die neuesten zeigt es überall dort, wo Sie sie haben möchten.

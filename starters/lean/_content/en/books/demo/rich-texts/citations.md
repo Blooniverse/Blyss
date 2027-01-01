@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 8
 translationKey: demo-rich-texts-citations
-tags: [markdown, science, citations]
+tags: [markdown, science, citations, scientific writing]
 ---
 
 Say where a thought comes from, and leave the rest to Blyss. A *citation* names a source by a short key. Blyss writes the authors and the year in its place, and lists every source below the text.

@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 7
 translationKey: demo-components-flowcharts
-tags: [komponenten, diagramme]
+tags: [visualisierung, komponenten, diagramme]
 ---
 
 Machen Sie eine Entscheidung leicht nachvollziehbar: Zählen Sie erst die Kästen auf, dann die Pfeile dazwischen. Daraus zeichnet flowchart.js ein klassisches Flussdiagramm mit Ja und Nein an den Abzweigungen.

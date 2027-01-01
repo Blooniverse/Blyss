@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 6
 translationKey: demo-components-mermaid
-tags: [komponenten, diagramme, mermaid]
+tags: [visualisierung, datenvisualisierung, komponenten, diagramme, mermaid]
 ---
 
 Beschreiben Sie ein Diagramm in Worten, und die Seite zeichnet es: Mermaid macht aus wenigen Zeilen Text ein Flussdiagramm, ein Tortendiagramm oder eine Zeitleiste. Ändern Sie eine Zeile, und das Diagramm folgt, ganz ohne Zeichenprogramm.

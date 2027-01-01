@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 8
 translationKey: demo-rich-texts-citations
-tags: [markdown, wissenschaft, quellenangaben]
+tags: [markdown, wissenschaft, quellenangaben, wissenschaftliches schreiben]
 ---
 
 Sagen Sie, woher ein Gedanke stammt, und überlassen Sie Blyss den Rest. Eine *Quellenangabe* nennt eine Quelle mit einem kurzen Schlüssel. Blyss schreibt an diese Stelle die Verfassenden und das Jahr und listet jede Quelle unter dem Text auf.

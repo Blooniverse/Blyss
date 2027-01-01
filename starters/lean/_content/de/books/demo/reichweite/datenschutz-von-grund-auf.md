@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 6
 translationKey: demo-reach-private-by-design
-tags: [sicherheit, datenschutz]
+tags: [sicherheit, datenschutz, local-first]
 ---
 
 Ihre Besuchenden kommen zum Lesen, nicht um beobachtet zu werden. Blyss fügt Ihrer Website kein Tracking, keine Statistikdienste und keine Cookies hinzu: nichts, was ein Cookie-Banner erfordern würde. Sie entscheiden, ob überhaupt etwas Ihren Server verlässt.

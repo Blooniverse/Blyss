@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 1
 translationKey: demo-components-media-player
-tags: [components, media]
+tags: [components, media, storytelling]
 ---
 
 Tell a story with every kind of media: the media player plays videos and sounds and shows images and texts. All of them share one playlist, which shows each image and text for a time. By default, the player's controls include shuffle, repeat, speed, subtitles, picture in picture, full screen and keys. With these, they go further than those of the video player.

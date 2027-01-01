@@ -9,7 +9,7 @@ authors:
 date: 2027-01-01
 order: 2
 translationKey: demo-rich-texts
-tags: [markdown, callouts, citations, figures, formulae]
+tags: [visualisation, markdown, callouts, citations, figures, formulae, references, scientific writing]
 ---
 
 Blyss adds to Markdown what a text needs to inform and persuade: boxes that stand out, numbered figures, real formulae and more. You keep writing plain text files; Blyss turns them into a polished page. Markdown itself is the subject of the Documentation's [Markdown and more](/en/books/blyss/markdown-and-more/); this chapter shows what Blyss adds to it.
