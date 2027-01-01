@@ -1,5 +1,5 @@
 ---
-title: Videoplayer
+labelPlayer: Videoplayer
 labelPlay: Abspielen
 labelPause: Pausieren
 labelPrevious: Vorheriges Element

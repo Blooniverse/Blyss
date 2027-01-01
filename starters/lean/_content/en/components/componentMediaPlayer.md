@@ -1,5 +1,5 @@
 ---
-title: Media player
+labelPlayer: Media player
 labelPlay: Play
 labelPause: Pause
 labelPrevious: Previous item

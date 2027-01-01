@@ -504,9 +504,7 @@ export class MediaPlayer extends HTMLElement {
   #modal() {
     const dialog = this.#dialog = Object.assign(document.createElement("dialog"), { className: "modal" });
     const poster = this.querySelector(".playlist .poster");
-    const title = this.querySelector(":scope > h3");
-    if (title?.textContent.trim()) dialog.setAttribute("aria-labelledby", title.id);
-    else dialog.setAttribute("aria-label", this.dataset.labelOpen);
+    dialog.setAttribute("aria-label", this.getAttribute("aria-label"));
     const close = button("close", this.dataset.labelClose, "M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z");
     close.addEventListener("click", () => dialog.close());
     const stage = this.#stage = Object.assign(document.createElement("div"), { className: "stage" });
@@ -848,7 +846,7 @@ export class MediaPlayer extends HTMLElement {
     const item = this.#items[this.#index];
     const poster = item.querySelector(".poster");
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: item.querySelector(".title").textContent, album: this.querySelector("h3")?.textContent ?? "",
+      title: item.querySelector(".title").textContent, album: this.querySelector(":scope > h3")?.textContent ?? "",
       artwork: poster ? [{ src: poster.currentSrc || poster.src }] : []
     });
     const handlers = {

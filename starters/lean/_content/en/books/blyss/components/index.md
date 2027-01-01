@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 4
 translationKey: blyss-components
 tags: [visualisation, data-visualisation, components, widgets, diagrams, media, templates, mermaid, vega-lite]
@@ -241,6 +242,8 @@ The starter includes three players, which play a playlist, item after item:
 - `componentMediaPlayer`: all of these, images and texts.
 
 The [demo](/en/books/demo/components/media-player/) shows each of them. A player's block holds its playlist: the first list of its text, one item per line. The text before the list introduces the player.
+
+A `title` in the block stands above the player as its heading. Without one, the player shows no heading. Screen readers then name the player by `labelPlayer` from its text in `_content/<language>/components/`.
 
 - A link plays its target, and its text is the item's title. The target is a video or an audio file, a stream, or a video on Youtube or Vimeo. A stream uses HTTP Live Streaming (HLS) or Dynamic Adaptive Streaming over HTTP (DASH). HLS files end in `.m3u8`, DASH files in `.mpd`.
 - An image after the link is the item's poster, and a further link to a Webvtt file (`.vtt`) gives its subtitles. The text of that link is the name of the subtitles. The rest of the item is its caption. The name of the file can give the language of the subtitles, as `dawn.de.vtt` does; otherwise, they are in the page's language. With subtitles in several languages, the subtitles button switches from one to the next. Subtitles from another website need its permission for cross-origin resource sharing (CORS); the video then needs it as well.

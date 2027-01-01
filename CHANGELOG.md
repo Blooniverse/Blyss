@@ -188,7 +188,8 @@
   or in an overlay, with their playlist shown or hidden at the start and
   simple or full controls in one row, which holds the settings in a menu
   and folds what doesn't fit; the media player also shows images and texts,
-  plain or as statements. To use them, copy their directories,
+  plain or as statements. A player shows a heading only if it has a
+  `title`. To use them, copy their directories,
   `components/_shared/media.js`, `components/shared/`, their texts and their
   settings from the starter. `blyss serve` sends media with their content
   types and answers range requests, so that a browser can seek.

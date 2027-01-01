@@ -1,5 +1,5 @@
 ---
-title: Medienplayer
+labelPlayer: Medienplayer
 labelPlay: Abspielen
 labelPause: Pausieren
 labelPrevious: Vorheriges Element
