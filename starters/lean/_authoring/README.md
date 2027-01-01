@@ -5,6 +5,7 @@ What you and the agents you work with need to write the content of this website.
 - [`style-guide.md`](style-guide.md): the voice, the tone and the conventions of the website in every language.
 - [`glossary.md`](glossary.md): the terms of the website and their translations.
 - [`briefs/`](briefs/): one brief per piece of content, the task that a human gives an agent. Copy [`briefs/_template.md`](briefs/_template.md) to start one.
+- [`desktop/marktext/blyss.css`](desktop/marktext/blyss.css): a theme for the exports of Marktext, in the look of the starter. Copy it into `themes/export/` in Marktext's data folder.
 
 [`AGENTS.md`](../AGENTS.md) tells an agent how to work on this website, and points it here.
 
