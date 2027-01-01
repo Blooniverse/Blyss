@@ -49,6 +49,17 @@ In the Markdown, three things differ from what visitors see:
 
 To write no Markdown and no `/llms.txt`, set `exports.markdown` to `false` in `blyss.config.js`. The Copy Markdown button then hides, as it has nothing to copy. To write no graphs, set `exports.graph` to `false`.
 
+### For the search field
+
+The search field of the top bar finds the pages, posts and docs of the current language. It needs no service and no server:
+
+- **Index**: the build writes `/<language>/search.json`, such as `/en/search.json`, with a record for each page, each heading and the text below it. The records have the form of the search index of Myst. Unlike Myst, Blyss writes one file per language, so that a visitor loads only the texts of their own. The record of a page also has its `description` and its `tags`.
+- **Search**: the starter's `static/assets/js/search.js` loads the index once a visitor uses the field, and searches it in the browser. No word of the search leaves the page.
+- **Words**: a page has to hold every word of the search, in any order. The start or a part of a word is enough; case and accents do not count, and "ue" also finds "ü". A word that no text holds is read as one with a typo: a letter that is missing, wrong or too much, or two that are swapped. This takes a word of 4 to 32 letters; a letter too much takes at least 5.
+- **Order**: words in a title count most, then those in headings, tags and descriptions. A result links to the section that fits best.
+
+The index has all the text of a language: about 150 KB for this website, as hosts send it compressed. Formulas, drafts, lists and the 404 pages are not in it. Neither are the hero and the overlay. To write no index and to hide the field, set `search` to `false` in `blyss.config.js`. Without Javascript, the field is hidden as well.
+
 ## Hosting
 
 Deploy `public/`, not the source directories. Blyss does not generate `public/index.html`, so configure the host as `blyss serve` already does:

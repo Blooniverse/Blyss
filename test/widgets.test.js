@@ -286,8 +286,8 @@ describe("a site with widgets", () => {
     assert.equal(result.status, 0, result.stderr);
     assert.ok(result.stdout.includes(`Warning: ${text}: Its {mermaid} directive has the MyST option "label", which Blyss ignores.\n`));
     const html = await page("en/pages/widgets");
-    const [plain, titled] = [1, 2].map(id => html.slice(html.indexOf(`id="componentMermaid-${id}"`)).match(/<pre tabindex="0">([^<]*)<\/pre>\s*<figcaption>([^<]*)</).slice(1));
-    assert.deepEqual([plain, titled], [["graph TD", ""], ["graph TD", "Flow"]]);
+    const [plain, titled] = [1, 2].map(id => html.slice(html.indexOf(`id="componentMermaid-${id}"`)).match(/<pre tabindex="0">([^<]*)<\/pre>\s*(?:<figcaption>([^<]*)<\/figcaption>\s*)?<\/figure>/).slice(1));
+    assert.deepEqual([plain, titled], [["graph TD", undefined], ["graph TD", "Flow"]]);
     // Also of a directive that can have any other option, as it names none.
     const file = join(site, "components", "componentMermaid", "componentMermaid.data.js");
     const source = await readFile(file, "utf8");

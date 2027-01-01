@@ -52,10 +52,10 @@ Dieses Dokument selbst trägt Schema.org-JSON-LD, einen kleinen Graphen von Anga
         "sameAs": "https://github.com/Blooniverse"
       },
       "keywords": [
-        { "@id": "https://example.com/de/tags/seo/#term" },
+        { "@id": "https://example.com/de/tags/front-matter/#term" },
         { "@id": "https://example.com/de/tags/ki/#term" },
-        { "@id": "https://example.com/de/tags/json-ld/#term" },
-        { "@id": "https://example.com/de/tags/front-matter/#term" }
+        { "@id": "https://example.com/de/tags/seo/#term" },
+        { "@id": "https://example.com/de/tags/json-ld/#term" }
       ],
       "datePublished": "2027-01-01",
       "dateModified": "2027-01-01",

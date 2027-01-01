@@ -70,6 +70,11 @@
   `{ translationKey: "blyss:books", label: "book" }` of `mainNavigation` is
   a dropdown of the books of a language, or a link with one book.
   `blyss new doc --book <name> --slug index "<title>"` starts a book.
+- **Order of tags**: with `tags: { order: "frequency" }` in
+  `blyss.config.js`, each text shows the tags first that most texts of its
+  language have, and with `"alphabetical"` from A to Z. `"author"`, the
+  default, keeps the order of the front matter, so nothing changes for
+  existing websites. The starter uses `"frequency"`.
 - **Post authors**: `authors` in the front matter of a post, one name or a
   list, names who wrote it in its JSON-LD, its RSS feeds and `{{author}}`,
   which the starter shows with the date (see the next entry).
@@ -189,7 +194,7 @@
   simple or full controls in one row, which holds the settings in a menu
   and folds what doesn't fit; the media player also shows images and texts,
   plain or as statements. To use them, copy their directories,
-  `components/_shared/media.js`, `components/shared/`, their texts and their
+  `components/_shared/`, `components/shared/`, their texts and their
   settings from the starter. `blyss serve` sends media with their content
   types and answers range requests, so that a browser can seek.
 - **Template of the lists**: the optional `templates/list.html` renders the
@@ -283,6 +288,15 @@
   from the starter.
 - **Security policy**: `SECURITY.md` says how to report a vulnerability in
   private, what Blyss trusts and what counts as a vulnerability.
+- **Search**: the search field of the top bar works. The build writes an
+  index for each language, `/<language>/search.json`, in the form of Myst's,
+  and the starter's `search.js` searches it in the browser, without a
+  service. It finds parts of words and forgives one typo in a word.
+  `search: false` in `blyss.config.js` turns both off. To update a website,
+  copy `static/assets/js/search.js` from the starter, its `<script>` and the
+  `<search>` element from `templates/document.html`, and the rules of
+  `.search-panel` from `main.css`. Add the labels `searchResults`,
+  `searchNothing` and `searchFailed` to every language in `blyss.config.js`.
 - **Sections in the JSON-LD**: each `##` heading of a page, a post or a doc
   is a part of its text (`hasPart`), a `WebPageElement` with its name, its
   link and its position, and has the `###` headings below it as parts of its
@@ -416,14 +430,22 @@
   of any height; copy them too.
 - **Starter hero**: `hero.md` no longer holds the components of the starter
   in comments; `overlay.md` still has them all, ready to copy.
+- **Titles of components**: a component of the starter shows a heading only
+  if it has a `title`, no longer a default one such as "Gallery", and a
+  diagram a caption only if it has one. Screen readers name a component
+  without a title by the new `ariaLabel` of its text. Websites keep their
+  components. To follow, copy the starter's `components/`, rename `title` to
+  `ariaLabel` in the texts of `_content/<language>/components/`, and give a
+  `title` to each block that should show one.
 - **The Myst Compass**: the starter's book on Myst has a new chapter,
   "Acknowledgements and references". It thanks the projects that Blyss builds
   on and shows how to cite them, with the DOI of `mystmd`.
 - **Order of blyss.config.js**: the starter's `blyss.config.js` lists its
   settings in five groups, from the website to the technical settings, with
   `directories` and `server` last. Each comment starts with its topic and
-  stands above its setting if it is long. Names, values and defaults stay
-  the same, so websites have nothing to do.
+  stands above its setting if it is long. The headings of the sections stand
+  in capitals after a `▀`. Names, values and defaults stay the same, so
+  websites have nothing to do.
 
 ### Fixes
 

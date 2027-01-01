@@ -87,7 +87,7 @@ The sticky top bar in `document.html` holds:
 
 - A placeholder logo. Replace `static/assets/img/blyss/logo.svg` and adjust its image's alt text and dimensions in the template.
 - The main navigation, whose links `mainNavigation` in `blyss.config.js` lists.
-- A search field, which is not functional and sends nothing.
+- A search field, which [searches the website in the browser](/en/books/blyss/deployment/#for-the-search-field). `{{searchIndex}}` is the URL of its index, empty with `search: false`.
 - The language switcher.
 
 The bar wraps on narrow screens.

@@ -20,13 +20,17 @@
   <script src="/assets/js/menu.js" defer></script>
   <script src="/assets/js/post-stream.js" defer></script>
   <script src="/assets/js/copy-markdown.js" defer></script>
+  <script src="/assets/js/search.js" defer></script>
 {{jsonLd}}
 </head>
 <body data-kind="{{kind}}" data-align="{{layoutAlign}}" data-align-hero="{{layoutAlignHero}}" data-align-overlay="{{layoutAlignOverlay}}" style="--site-margin: {{layoutMargin}}; --hero-padding: {{layoutPaddingHero}}; --overlay-padding: {{layoutPaddingOverlay}}">
   <header class="site-bar">
     <a class="logo" href="/{{languageKey}}/"><img src="/assets/img/blyss/logo.svg" alt="Blyss" width="93" height="32"></a>
     {{mainNavigation}}
-    <search><input type="search" aria-label="{{searchLabel}}" placeholder="{{searchLabel}}"></search>
+    <search data-index="{{searchIndex}}" data-results="{{searchResultsLabel}}" data-nothing="{{searchNothingLabel}}" data-failed="{{searchFailedLabel}}" hidden>
+      <input type="search" aria-label="{{searchLabel}}" placeholder="{{searchLabel}}" autocomplete="off" spellcheck="false">
+      <div class="search-panel" hidden><p role="status"></p><ul></ul></div>
+    </search>
     {{languageSwitcher}}
   </header>
   <div class="page">

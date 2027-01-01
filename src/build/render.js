@@ -3,7 +3,7 @@ import { authorsOf, datesOf } from "./byline.js";
 import { isDirective, recentPosts } from "./directives.js";
 import { renderExportLinks } from "./exports.js";
 import { renderFeedLinks } from "./feeds.js";
-import { decodeText, escapeHtml } from "./html.js";
+import { escapeHtml, textOf } from "./html.js";
 import { createJsonLd, renderJsonLd } from "./json-ld.js";
 import { lexDocument, renderInlineTokens, renderTokens } from "./markdown.js";
 import { renderMainNavigation } from "./navigation.js";
@@ -75,8 +75,7 @@ const idsOf = html => [...html.matchAll(/\sid="([^"{}]+)"/g)].map(match => match
 function nameOf(tokens) {
   const withLatex = tokens => tokens.map(token => (token.latex !== undefined ? { type: "text", raw: token.latex, text: token.latex }
     : token.tokens ? { ...token, tokens: withLatex(token.tokens) } : token));
-  const html = renderInlineTokens(withLatex(tokens)).replace(/<sup class="footnote-ref">.*?<\/sup>/g, "");
-  return decodeText(html.replace(/<img\b[^>]*?\salt="([^"]*)"[^>]*>/g, "$1").replace(/<[^>]*>/g, "")) || undefined;
+  return textOf(renderInlineTokens(withLatex(tokens)).replace(/<img\b[^>]*?\salt="([^"]*)"[^>]*>/g, "$1")) || undefined;
 }
 
 // The headings of a page, a post or a doc, each with its depth in the table of contents, its text and its id: a heading with a label has
@@ -92,7 +91,8 @@ function markHeadings(tokens) {
     const slug = text.replace(/&#?\w+;/g, "").toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, "").replaceAll(" ", "-") || "section";
     const id = token.label ?? `\0${headings.length}\0`;
     tokens[index] = { type: "html", block: true, raw: token.raw, text: `<h${token.depth} id="${id}">${html}</h${token.depth}>\n` };
-    headings.push({ depth: token.backMatter ? 2 : token.depth, backMatter: token.backMatter, id, slug: token.label === undefined ? slug : undefined, text, name: nameOf(token.tokens) });
+    headings.push({ depth: token.backMatter ? 2 : token.depth, tag: `h${token.depth}`, backMatter: token.backMatter, id,
+      slug: token.label === undefined ? slug : undefined, text, name: nameOf(token.tokens) });
   }
   return headings;
 }
@@ -270,10 +270,12 @@ function renderDetails(record) {
 // start pages of the books of the record's language (see navigation.js); basePath is the path below which the
 // website is hosted, {{basePath}} in every template; feeds are the RSS feeds of the website, which {{feedLinks}} links
 // to (see feeds.js); exported tells which files {{exportLinks}} links to, the Markdown of the page and the graph of its
-// language (see exports.js), which takes the JSON-LD of the page from onJsonLd.
+// language (see exports.js), which takes the JSON-LD of the page from onJsonLd. searchIndex is the URL of the index of the
+// language, if it has one (see search.js), which takes the title, the text and the headings of the page from onText.
 export async function renderRecord({ record, file, templates, templateFile = name => `${name}.html`, translationIndex, site, records = [],
   layout, fragments = {}, components, placeholders = {}, regions = { of: () => ({}) }, book = {},
-  trail = [], mainNavigation = [], bookStarts = [], basePath = "", feeds = [], exported = {}, onJsonLd = () => {} }) {
+  trail = [], mainNavigation = [], bookStarts = [], basePath = "", feeds = [], exported = {}, onJsonLd = () => {}, searchIndex = "",
+  onText = () => {} }) {
   const metadata = record.metadata;
   const title = metadata.title || site.name;
   const description = metadata.description || record.languageConfig.description;
@@ -321,6 +323,7 @@ export async function renderRecord({ record, file, templates, templateFile = nam
     alternateLinks: renderAlternateLinks(record, translationIndex, site.defaultLanguage),
     feedLinks: renderFeedLinks(record, feeds),
     exportLinks: renderExportLinks(record, exported),
+    searchIndex: escapeHtml(searchIndex),
     jsonLd: jsonLdMarker,
     languageKey: escapeHtml(record.languageKey),
     kind,
@@ -358,9 +361,11 @@ export async function renderRecord({ record, file, templates, templateFile = nam
   } : ""]);
   const html = applyTemplate(templates.document, { ...values, ...Object.fromEntries(regionValues) }, templateFile("document"));
   const ids = idsOfHeadings(html, body.headings, takenIds);
+  const headings = body.headings.map((heading, index) => ({ ...heading, id: ids[index] }));
+  onText({ title, html: withIds(body.html, ids), headings });
   // The JSON-LD links the sections of the text by the ids of their headings, known only now.
   const jsonLd = createJsonLd({ site, record, file, contributions: body.contributions, sources: body.sources, trail,
-    sections: body.headings.map((heading, index) => ({ ...heading, id: ids[index] })).filter(heading => !heading.backMatter),
+    sections: headings.filter(heading => !heading.backMatter),
     translations: translationsOf(record, translationIndex), statements: home ? site.statements : [] });
   onJsonLd(jsonLd);
   return withIds(html, ids).replaceAll(jsonLdMarker, () => renderJsonLd(jsonLd));

@@ -306,10 +306,12 @@ describe("the live demo of the starter", () => {
   test("shows each example of its text as code, with the result of the build, in every language", async () => {
     for (const [language, { labels }] of Object.entries(starterConfig.site.languages)) {
       const file = join(language, "components", "componentLiveDemo.md");
-      const { metadata, markdown } = parseFrontMatter(await readFile(join(content, file), "utf8"));
+      const { markdown } = parseFrontMatter(await readFile(join(content, file), "utf8"));
       const html = await page(join(language, "index.html"));
       const demo = html.slice(html.indexOf("<component-live-demo "), html.indexOf("</component-live-demo>"));
-      assert.ok(demo.includes(`<h3 id="componentLiveDemo-1-title">${metadata.title}</h3>`), language);
+      // The block of the page has a title.
+      const [, title] = (await readFile(join(content, language, "pages", "index.md"), "utf8")).match(/\{componentLiveDemo\}\n---\ntitle: (.+)\n/);
+      assert.ok(demo.includes(`<h3>${title}</h3>`), language);
       assert.ok(demo.includes('<textarea id="componentLiveDemo-1-editor" rows="7"'), language);
       assert.ok(demo.includes('<iframe title="') && demo.includes('sandbox="allow-same-origin"'), language);
       const examples = examplesOf(demo);
@@ -329,7 +331,7 @@ describe("the live demo of the starter", () => {
   test("gives a block its own title, lines, note and examples, and refuses what the demo cannot use", async () => {
     const html = await page(join("en", "pages", "demo", "index.html"));
     const demo = html.slice(html.indexOf("<component-live-demo "), html.indexOf("</component-live-demo>"));
-    assert.ok(demo.includes('<h3 id="componentLiveDemo-1-title">Own demo</h3>'));
+    assert.ok(demo.includes('<h3>Own demo</h3>'));
     assert.ok(demo.includes('<textarea id="componentLiveDemo-1-editor" rows="4"'));
     assert.ok(demo.includes('<div class="note">\n<p>A <em>note</em> of its own.</p>\n'));
     // A ### heading within the Markdown of an example belongs to it.

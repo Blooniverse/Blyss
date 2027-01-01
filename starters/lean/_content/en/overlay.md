@@ -6,8 +6,8 @@ A block, a directive too, shows the component that its first line names:
 - Its settings are the lines between its two ---, which blyss.config.js explains. A setting that is left out, like
   the libraries of the diagrams, is that of components.<name> there.
 - Its text is the overlay's own: title among the settings, and the text below the second ---, as for the slider and
-  the flower. A block without them, like that of the gallery, shows the title and the text of components/<name>.md
-  beside this file. The text of a diagram is its code.
+  the flower. A block without a title shows none. A block without a text, like that of the gallery, shows the text of
+  components/<name>.md beside this file. The text of a diagram is its code.
 - A comment like this one hides what it holds, such as the components below: remove the line above and the line
   below a block to show it.
 -->
@@ -136,6 +136,7 @@ A block without a text shows the text of `_content/en/components/componentFlower
 <!--
 ```{componentLiveDemo}
 ---
+title: Try it live
 rows: 7
 themeMermaid: dark
 ---

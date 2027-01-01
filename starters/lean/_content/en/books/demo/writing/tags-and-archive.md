@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 3
 translationKey: demo-writing-tags
 tags: [blyss, authoring, markdown, front matter]
@@ -40,10 +41,11 @@ The tags of a text, in its front matter:
 tags: [blyss, markdown]
 ````
 
-The number of cards per page, in `blyss.config.js`:
+The number of cards per page and the order of the tags, in `blyss.config.js`:
 
 ````js
 pagination: { pageSize: 10 },
+tags: { order: "frequency" }, // or "author" or "alphabetical"
 ````
 
 ## How to
@@ -52,6 +54,7 @@ pagination: { pageSize: 10 },
 2. Keep the spelling of a tag the same across texts; the newest text decides how it is shown.
 3. Link the archive and the tags from the top bar: the starter's `mainNavigation` has them already, as `blyss:posts` and `blyss:tags`.
 4. Change `pagination.pageSize` in `blyss.config.js` for more or fewer cards per page.
+5. Set `tags.order` to `"author"` if each text shall show its tags in the order you wrote them, or to `"alphabetical"` for A to Z.
 
 ## Learn more
 

@@ -200,15 +200,26 @@ function decodedPath(path) {
   }
 }
 
-// The text of HTML without tags, as a browser shows it: also the named references of letters with an accent, such as
+// The text without its references, as a browser shows it: also the named references of letters with an accent, such as
 // &ouml;, and of a few other characters of texts, which decodeReferences leaves as they are.
 const accents = { uml: "\u0308", acute: "\u0301", grave: "\u0300", circ: "\u0302", tilde: "\u0303", cedil: "\u0327", ring: "\u030a", caron: "\u030c" };
 const characters = { szlig: "ß", aelig: "æ", AElig: "Æ", oelig: "œ", OElig: "Œ", oslash: "ø", Oslash: "Ø", nbsp: " ", ensp: " ", emsp: " ", thinsp: " ", shy: "",
   ndash: "–", mdash: "—", hellip: "…", laquo: "«", raquo: "»", bdquo: "„", ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’", euro: "€", copy: "©", times: "×", middot: "·" };
 const accented = new RegExp(`&([A-Za-z])(${Object.keys(accents).join("|")});`, "g");
-export const decodeText = html => decodeReferences(html.replace(accented, (match, letter, accent) => `${letter}${accents[accent]}`.normalize("NFC"))
+const decodeText = html => decodeReferences(html.replace(accented, (match, letter, accent) => `${letter}${accents[accent]}`.normalize("NFC"))
   .replace(/&([A-Za-z]+);/g, (match, name) => (Object.hasOwn(characters, name) ? characters[name] : match)))
   .replace(/\u00ad/g, "").replace(/\s+/g, " ").trim();
+
+// What shows no text, or a drawing or a formula, whose letters are no words.
+const withoutText = /<!--[\s\S]*?-->|<(script|style|template|svg|math)\b[\s\S]*?<\/\1\s*>|<sup class="footnote-ref">.*?<\/sup>|<a\b[^>]*role="doc-backlink"[\s\S]*?<\/a>/gi;
+const tags = /<\/?([a-z][^\s/>]*)(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
+// The elements within a word or a sentence; any other ends one.
+const inline = new Set(["a", "abbr", "b", "bdi", "cite", "code", "del", "dfn", "em", "i", "ins", "kbd", "mark", "q", "s", "small", "span",
+  "strong", "sub", "sup", "time", "u", "var", "wbr"]);
+
+// The text of HTML for programs, such as the search and the JSON-LD.
+export const textOf = html => decodeText(html.replace(withoutText, " ")
+  .replace(tags, (tag, name) => (inline.has(name.toLowerCase()) ? "" : " ")));
 
 // The character references as a browser reads them: the numeric ones, such as https&#58;//, those from &#128; to
 // &#159; as windows-1252 has them, and the named ones that spell ASCII, such as &bsol;&bsol;. Their names are

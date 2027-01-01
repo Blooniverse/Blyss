@@ -44,7 +44,7 @@ Each file starts with a front matter between two lines of `---`. Blyss reads a s
 | `subtitle` | all | A short line below the title. A home page without it shows its description there. |
 | `translationKey` | all | The same key in every language links the translations. Unique per language. |
 | `date`, `dateModified` | all | `2026-11-26` or `2026-11-26T09:30:00+01:00`. The page shows them behind its button "Details". |
-| `tags` | all | `[tag one, tag two]`, always a list. The page of a tag lists its pages, posts and docs. |
+| `tags` | all | `[tag one, tag two]`, always a list. The page of a tag lists its pages, posts and docs. `tags.order` in `blyss.config.js` decides in which order a text shows them. |
 | `authors` | all | `Ada Lovelace` or `[Ada Lovelace, Grace Hopper]`. An author can also be an `id` of `site.authors` in `blyss.config.js` or a group with `name` and optionally `id`, `orcid`, `url`, `github` and `affiliations`. In such a group, `by: organization` marks an organisation and `by: agent` an AI agent; neither has an `orcid` or `affiliations`. Without `authors`, the publisher wrote a post or a doc. Never invent such details. |
 | `affiliations` | all | The institutions that the authors name by their `id`: groups with `id`, `name` and `url`. |
 | `license` | all | The URL of a licence or an identifier such as `CC-BY-4.0`. Without it, `site.license` applies. Only a human decides on it. |

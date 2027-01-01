@@ -5,6 +5,7 @@
 // ../shared/mediaPlayer.css). The playlist names the type of each item before its title, as the labels of the
 // player's text name them.
 import { aspectRatioOf, durationOf, layoutOf, playerSettings, playlistOf } from "../_shared/media.js";
+import { headingOf } from "../_shared/title.js";
 
 // The labels of the types of the items, and their texts where the player's text leaves them out.
 const types = { labelVideo: "Video", labelAudio: "Audio", labelStream: "Stream", labelImage: "Image", labelText: "Text" };
@@ -15,6 +16,7 @@ export default function ({ settings, content, frontMatter, escapeHtml, refuse, b
   const type = label => escapeHtml(frontMatter[label] || types[label]);
   const [video, stream] = [type("labelVideo"), type("labelStream")];
   return {
+    ...headingOf({ settings, frontMatter, escapeHtml }, "Media player"),
     ...playerSettings({ controls: "full", ...settings }, { escapeHtml, refuse, basePath }),
     ...layoutOf(settings, refuse),
     textStyle,

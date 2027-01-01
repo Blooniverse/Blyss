@@ -28,7 +28,7 @@ Die Teile jeder Seite des Lean-Themes.
 ```
 
 - **Ein farbiger Rahmen** umgibt jede Seite, von warmem Bernstein bis Hellblau.
-- **Die Kopfleiste** bleibt beim Scrollen oben. Sie enthält das Logo, die [Hauptnavigation](/de/books/demo/aussehen/hauptnavigation/), einen Platz für ein Suchfeld und den Sprachwechsler. Auf schmalen Bildschirmen bricht sie in mehrere Zeilen um.
+- **Die Kopfleiste** bleibt beim Scrollen oben. Sie enthält das Logo, die [Hauptnavigation](/de/books/demo/aussehen/hauptnavigation/), ein [Suchfeld](/de/books/blyss/bereitstellung/#für-das-suchfeld) und den Sprachwechsler. Auf schmalen Bildschirmen bricht sie in mehrere Zeilen um.
 - **Schriften**: Fira Sans Condensed für den Text, Fira Mono für Code. Der Text wächst ein wenig mit dem Fenster, bleibt aber auch auf dem Smartphone gut lesbar.
 - **Die Startseite** empfängt Besuchende mit einem sanften Leuchten hinter dem Titel und mit dem [Hero](/de/books/demo/aussehen/hero/) unter dem Text. Der Hero enthält die [Karten](/de/books/demo/aussehen/karten/) und Komponenten Ihrer Wahl. Sehen Sie sich die [Startseite](/de/) an.
 - **Seiten, Beiträge und Dokumente** haben ein Inhaltsverzeichnis und die Schaltfläche "Markdown kopieren". Dokumente wie dieses erhalten dazu die Navigation ihres Buchs und Links zum vorigen und zum nächsten Dokument.
