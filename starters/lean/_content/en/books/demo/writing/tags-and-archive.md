@@ -45,7 +45,7 @@ The number of cards per page and the order of the tags, in `blyss.config.js`:
 
 ````js
 pagination: { pageSize: 10 },
-tags: { order: "frequency" }, // or "author" or "alphabetical"
+tags: { order: "alphabetical" }, // or "author" or "frequency"
 ````
 
 ## How to
@@ -54,7 +54,7 @@ tags: { order: "frequency" }, // or "author" or "alphabetical"
 2. Keep the spelling of a tag the same across texts; the newest text decides how it is shown.
 3. Link the archive and the tags from the top bar: the starter's `mainNavigation` has them already, as `blyss:posts` and `blyss:tags`.
 4. Change `pagination.pageSize` in `blyss.config.js` for more or fewer cards per page.
-5. Set `tags.order` to `"author"` if each text shall show its tags in the order you wrote them, or to `"alphabetical"` for A to Z.
+5. Set `tags.order` to `"author"` if each text shall show its tags in the order you wrote them, or to `"frequency"` for the most used ones first. The starter sorts them from A to Z.
 
 ## Learn more
 
