@@ -296,7 +296,9 @@
   has Myst and Jupyter Book 2 show the texts of a website in the look of the
   starter, with languages, posts, a tag cloud, feeds, JSON-LD, search and the
   players. It is experimental, and its `README.md` says how to use it. An
-  existing website can copy the folder from the starter.
+  existing website can copy the folder from the starter. A website of Myst
+  without Blyss can load the theme from `blyss-myst-theme.zip` and its plugin
+  from `blyss-myst-plugin.mjs`, which each release brings.
 - **Security policy**: `SECURITY.md` says how to report a vulnerability in
   private, what Blyss trusts and what counts as a vulnerability.
 - **Search**: the search field of the top bar works. The build writes an

@@ -63,6 +63,25 @@ Status: experimental, version 0.1.0. It was tested with `mystmd` 1.15.0 and Jupy
 
 Without the option `url`, the website has no sitemap, feeds, JSON-LD or canonical links: all of them need its address. Set the environment variable `BASE_URL`, such as `/docs`, for a website below a path.
 
+## Without a website of Blyss
+
+Each release of Blyss from 2.0.0 on brings the theme and its plugin as two files, which Myst downloads by itself. `myst.yml` names them with the version that you want:
+
+```yaml
+version: 1
+project:
+  title: My Book
+  plugins:
+    - https://github.com/Blooniverse/Blyss/releases/download/v2.0.0/blyss-myst-plugin.mjs
+site:
+  template: https://github.com/Blooniverse/Blyss/releases/download/v2.0.0/blyss-myst-theme.zip
+  options:
+    url: https://example.com
+    folders: true
+```
+
+Use the same version for both. Myst keeps what it has downloaded in `_build/`, so a new version in the address makes it download anew.
+
 ## How it arranges the texts
 
 - **Languages**: the address of a page starts at the folder of its language, as in Blyss. `_content/en/books/demo/index.md` becomes `/en/books/demo/`. The first language of `languages` is the default. Leave the option out for a website with one language.

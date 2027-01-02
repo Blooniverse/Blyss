@@ -31,6 +31,7 @@
 #      then merge the branch.
 #   3. Publish a GitHub release whose tag is that version with a leading "v", such as v1.0.1.
 #   4. Approve the deployment of the "NPM" environment; the workflow checks the tag and the post, tests, then publishes.
+#      It also attaches the theme for Myst to the release, as blyss-myst-theme.zip and blyss-myst-plugin.mjs.
 
 name: CD > NPM publish workflow
 
@@ -113,3 +114,22 @@ jobs:
     - run: npm run test
     - name: Publish to npm
       run: npm publish
+
+  # Attaches the theme for Myst to the release. A job of its own, which installs nothing, since it may write to the
+  # repository. If it fails, it can run again by itself: the version on npm is not concerned.
+  attach-myst-theme:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # lets gh add files to the release
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+    - run: scripts/pack-myst-theme.sh "$RUNNER_TEMP/myst-theme"
+    - name: Attach the files to the release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TAG: ${{ github.event.release.tag_name }}
+      run: gh release upload "$TAG" "$RUNNER_TEMP"/myst-theme/* --clobber --repo "$GITHUB_REPOSITORY"

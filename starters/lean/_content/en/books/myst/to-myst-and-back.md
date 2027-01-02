@@ -79,6 +79,25 @@ site:
 
 The plugin also keeps drafts out of `build --html`; without it, Myst publishes them. The `README.md` of the theme shows a complete `myst.yml` and names the limits. One of them is that the outputs of notebooks do not show.
 
+### The same look without Blyss
+
+A website of Myst or Jupyter Book can have this look without Blyss. Each release from 2.0.0 on brings two files, which both tools download by themselves. Name them in `myst.yml`, with the version that you want:
+
+```yaml
+version: 1
+project:
+  title: My Book
+  plugins:
+    - https://github.com/Blooniverse/Blyss/releases/download/v2.0.0/blyss-myst-plugin.mjs
+site:
+  template: https://github.com/Blooniverse/Blyss/releases/download/v2.0.0/blyss-myst-theme.zip
+  options:
+    url: https://example.com
+    folders: true
+```
+
+To look at the files first, download the newest [theme](https://github.com/Blooniverse/Blyss/releases/latest/download/blyss-myst-theme.zip) and its [plugin](https://github.com/Blooniverse/Blyss/releases/latest/download/blyss-myst-plugin.mjs).
+
 ## Bring a text from Myst to Blyss
 
 1. Copy the file into the website, such as into `_content/en/pages/` or into a [book](/en/books/blyss/authoring/books/).
