@@ -279,7 +279,7 @@ export default {
   // "frequency" puts the tags first that most texts of the same language have; "alphabetical"
   // sorts them from A to Z. The build never changes the front matter, so you can switch back at
   // any time.
-  tags: { order: "frequency" },
+  tags: { order: "alphabetical" },
 
   // ▀ 6. LAYOUT: Each length is a CSS length in px, rem, vw, vh, vmin or vmax. The alignments:
   //
