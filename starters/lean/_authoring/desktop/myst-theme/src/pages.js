@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderFeed, renderSitemap } from "./feeds.js";
-import { attributes, encodePath, escapeHtml, timeOf, withBasePath } from "./html.js";
+import { attributes, encodePath, escapeHtml, textOfHtml, timeOf, withBasePath } from "./html.js";
 import { createJsonLd, renderJsonLd } from "./json-ld.js";
 import { labelsOf } from "./labels.js";
 import { createLists, renderRecentPosts } from "./lists.js";
@@ -166,7 +166,7 @@ export function createPages(loaded, { basePath = "", warn = () => {}, script = "
 
   function renderPage(page, content, { head = [], jsonLd } = {}) {
     const { labels, language } = page;
-    const hasSearch = !options.hide_search && loaded.search.records?.length;
+    const hasSearch = !options.hide_search && byLanguage.has(language) && loaded.search.records?.length;
     const title = page.title === site.title ? site.title : `${page.title} – ${site.title}`;
     const feed = `${site.prefixOf(language)}feed.xml`;
     const logo = [options.logo && `<img src="${escapeHtml(fileOf(options.logo))}" alt="">`, `<span class="site-title">${escapeHtml(options.logo_text ?? site.title)}</span>`].filter(Boolean).join("");
@@ -217,7 +217,7 @@ export function createPages(loaded, { basePath = "", warn = () => {}, script = "
     const content = navigation ? `<div class="book">\n${navigation}${main}</div>\n<script src="/blyss-theme/js/book-navigation.js" defer></script>\n` : main;
     const cited = page.content.references?.cite?.data ?? {};
     const jsonLd = origin && createJsonLd(site, page, { tags, trail: trailOf(page), translations: translationsOf(page),
-      sources: renderer.sources.map(label => ({ url: cited[label].doi ? `https://doi.org/${cited[label].doi}` : cited[label].url, name: (cited[label].html ?? label).replace(/<[^>]*>/g, "").trim() })) });
+      sources: renderer.sources.map(label => ({ url: cited[label].doi ? `https://doi.org/${cited[label].doi}` : cited[label].url, name: textOfHtml(cited[label].html ?? label) })) });
     files.set(page.url, renderPage(page, content, { jsonLd, head: markdown ? [`<link rel="alternate" type="text/markdown" href="${escapeHtml(markdownUrl)}">`] : [] }));
   }
   for (const list of lists) {
@@ -233,7 +233,10 @@ export function createPages(loaded, { basePath = "", warn = () => {}, script = "
   files.set("/404.html", notFound(site.defaultLanguage));
   for (const language of site.languages.filter(key => byLanguage.has(key))) files.set(`/${language}/404.html`, notFound(language));
   // No page has the address / of a website with languages, and a static host cannot redirect by itself.
-  if (!files.has("/")) {
+  if (!site.pages.length) {
+    warn("All pages are drafts, so the website is empty.");
+    files.set("/", notFound(site.defaultLanguage));
+  } else if (!files.has("/")) {
     const home = `${basePath}${homeOf(site.allLanguages.includes(site.defaultLanguage) ? site.defaultLanguage : site.allLanguages[0])}`;
     files.set("/", `<!doctype html>\n<html lang="${escapeHtml(site.defaultLanguage)}">\n<head>\n<meta charset="utf-8">\n<title>${escapeHtml(site.title)}</title>\n<meta http-equiv="refresh" content="0; url=${escapeHtml(home)}">\n<meta name="robots" content="noindex">\n</head>\n<body><a href="${escapeHtml(home)}">${escapeHtml(site.title)}</a></body>\n</html>\n`);
   }

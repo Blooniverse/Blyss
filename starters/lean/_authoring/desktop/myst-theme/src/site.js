@@ -27,7 +27,13 @@ function extrasOf({ frontmatter = {}, mdast }) {
   return { ...frontmatter.site, ...node?.fields };
 }
 
-export const isDraft = content => String(extrasOf(content).draft) === "true";
+// As in Blyss, a value other than true or false stops the build: it would publish a page that its author takes for a draft.
+export function isDraft(content) {
+  const draft = String(extrasOf(content).draft ?? "").toLowerCase();
+  if (["", "true", "false"].includes(draft)) return draft === "true";
+  throw new Error(`Cannot build ${content.location}: its draft ${JSON.stringify(draft)} is neither true nor false.\n` +
+    "Write draft: true in a line of its own to leave the page out, or remove the field to publish it.");
+}
 
 // The files that drafts alone use, such as their images and their sources in Markdown: they stay unpublished as well.
 export function filesOfDrafts({ config, contents, files }) {

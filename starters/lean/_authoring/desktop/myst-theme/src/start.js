@@ -1,6 +1,8 @@
 // Shows the website for "myst start" and "jupyter book start": it renders what the content server of Myst has, anew after each
 // change, and tells the open pages to reload.
 import { createServer } from "node:http";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
 import { createPages, themeFiles } from "./pages.js";
 import { loadSite } from "./site.js";
 
@@ -52,11 +54,16 @@ createServer(async (request, response) => {
     if (files.has(`${address}/`)) return response.writeHead(302, { location: `${basePath}${encodeURI(address)}/${search}` }).end();
     // The rest are files of the authors, such as an image; a video needs its ranges to seek.
     const headers = request.headers.range ? { range: request.headers.range } : {};
-    const found = await fetch(`${server}${path}`, { headers });
-    if (!found.ok) return send(404, "text/html; charset=utf-8", files.get("/404.html"));
-    const passed = ["content-type", "content-range", "accept-ranges"].filter(name => found.headers.has(name)).map(name => [name, found.headers.get(name)]);
-    response.writeHead(found.status, Object.fromEntries(passed)).end(Buffer.from(await found.arrayBuffer()));
+    const left = new AbortController();
+    response.on("close", () => left.abort());
+    const found = await fetch(`${server}${path}`, { headers, method: request.method === "HEAD" ? "HEAD" : "GET", signal: left.signal });
+    if (found.status === 404) return send(404, "text/html; charset=utf-8", files.get(`/${address.split("/")[1]}/404.html`) ?? files.get("/404.html"));
+    const passed = ["content-type", "content-length", "content-range", "accept-ranges"].filter(name => found.headers.has(name)).map(name => [name, found.headers.get(name)]);
+    response.writeHead(found.status, Object.fromEntries(passed));
+    if (!found.body) return response.end();
+    await pipeline(Readable.fromWeb(found.body), response);
   } catch (error) {
+    if (response.destroyed) return; // a visitor who has left, such as one who seeks in a video
     console.error(error.message);
     if (!response.headersSent) send(500, "text/plain; charset=utf-8", error.message);
   }

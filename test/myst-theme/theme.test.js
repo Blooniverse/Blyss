@@ -113,6 +113,7 @@ describe("a website with Myst", () => {
   it("describes a text in JSON-LD, whose references all have a node", () => {
     const html = built.read("/en/guide/syntax/");
     const article = nodeOf(html, "TechArticle");
+    assert.equal(article.citation[0].name, "Knuth, D. E. (1984). The TeXbook. Addison-Wesley. 10.1000/texbook");
     assert.equal(article.headline, "Syntax & more");
     assert.equal(article.datePublished, "2026-12-01");
     assert.equal(article.dateModified, "2026-12-24");
@@ -159,7 +160,7 @@ describe("a website with Myst", () => {
     assert.match(html, /<data value="6">6<\/data> <span>Half a year<\/span>/);
     assert.match(html, /<data value="8">8<\/data> <span>Eight<\/span>/);
     assert.match(html, /contribution-agent[\s\S]*?Claude/);
-    assert.match(html, /<script type="application\/json">\{"count":3,"text":"\\u003c\/script>"\}<\/script>/);
+    assert.match(html, /<script type="application\/json">\{"count":3,"text":"\\u003c\/script\\u003e"\}<\/script>/);
   });
 });
 
@@ -273,7 +274,8 @@ After the sources.
     "below.md": "---\nkernelspec:\n  name: python3\n  display_name: Python 3\n---\n\n# Below\n\n```{code-cell} python\n:tags: [remove-input]\nREMOVED = 1\n```\n\n```{code-cell} python\n:tags: [hide-input]\nFOLDED = 1\n```\n",
     "posts/trip/index.md": "---\ntitle: Trip\ndate: 2026-12-02\n---\n\nText.\n",
     "posts/plain.md": "---\ntitle: Plain\ndate: 2026-12-01\n---\n\nText.\n",
-    "posts/unfinished.md": "---\ntitle: Unfinished\ndraft: true\ndate: 2026-12-04\ntags: [early]\n---\n\n(early-label)=\n## Part\n\n![Draft](../media/draft-only.svg)\n",
+    // All lines of a front matter can be indented.
+    "posts/unfinished.md": "---\n  title: Unfinished\n  draft: true # not yet\n  date: 2026-12-04\n  tags: [early]\n---\n\n(early-label)=\n## Part\n\n![Draft](../media/draft-only.svg)\n",
     "media/draft-only.svg": `${readFileSync(join(site, "media/rings.svg"), "utf8")}<!-- unfinished -->`,
     "posts/secret.md": "---\ntitle: Secret\ndate: 2026-12-03\ntags: [hush]\n---\n\nText.\n",
     "media/plain.svg": readFileSync(join(site, "media/rings.svg"), "utf8"),
@@ -354,6 +356,59 @@ describe("a website with an index.md and a pages/index.md", () => {
   });
 });
 
+// Small websites, each of the files given and a myst.yml with the plugin.
+describe("drafts and keys in the front matter", () => {
+  const buildOf = (name, files, options = "") => {
+    const cwd = join(output, name);
+    const all = { ...files, "myst.yml": `version: 1\nproject:\n  title: Small\n  plugins: ["${join(theme, "plugin/blyss.mjs")}"]\n  toc:\n${Object.keys(files).map(file => `    - file: ${file}\n`).join("")}` +
+      `site:\n  template: ${theme}\n  options: {url: "https://example.com", folders: true${options}}\n` };
+    for (const [path, content] of Object.entries(all)) {
+      mkdirSync(dirname(join(cwd, path)), { recursive: true });
+      writeFileSync(join(cwd, path), content);
+    }
+    return build("myst", {}, cwd);
+  };
+
+  it("stops at a draft that is neither true nor false", async () => {
+    await assert.rejects(buildOf("misspelt", { "index.md": "# Start\n", "page.md": "---\ntitle: Page\ndraft: treu\n---\n\nText.\n" }),
+      ({ stdout, stderr }) => /page\.md: its draft "treu" is neither true nor false/.test(stdout + stderr));
+    assert.ok(!existsSync(join(output, "misspelt/_build/html/page")));
+  });
+  it("builds a website whose pages are all drafts", async () => {
+    for (const [name, options] of [["empty", ""], ["empty-languages", ", languages: [en, de]"]]) {
+      const built = await buildOf(name, { "en/index.md": "---\ntitle: Start\ndraft: true\n---\n\nText.\n" }, options);
+      assert.match(built.log, /All pages are drafts/);
+      assert.match(built.read("/"), /<h1>Page not found<\/h1>/);
+      assert.doesNotMatch(built.read("/"), /http-equiv="refresh"/);
+    }
+  });
+  // Each way to write a draft that Myst accepts either hides the page or stops the build, but never publishes it.
+  it("publishes no draft, however its front matter is written", async () => {
+    const notebook = (source, metadata = {}) => JSON.stringify({ cells: [{ cell_type: "markdown", metadata: {}, source }], metadata: { kernelspec: { name: "python3", display_name: "Python 3" }, ...metadata }, nbformat: 4, nbformat_minor: 5 });
+    const drafts = {
+      "braces.md": "---\n{title: Page, draft: true}\n---\n\nText.\n", "json.md": "---\n{\n  \"title\": \"Page\",\n  \"draft\": true\n}\n---\n\nText.\n",
+      "words.md": "---\n{title: Page, description: 'draft: false', draft: true}\n---\n\nText.\n",
+      "long.md": "---\ntitle: Page\ndraft: true\n-----\n\nText.\n", "indented.md": "---\ntitle: Page\ndraft: true\n ---\n\nText.\n", "four.md": "----\ntitle: Page\ndraft: true\n----\n\nText.\n",
+      "fenced.md": "```yaml\ntitle: Page\ndraft: true\n```\n\nText.\n", "returns.md": "---\rtitle: Page\rdraft: true\r---\r\rText.\r", "open.md": "---\ntitle: Page\ndraft: true\n",
+      "upper.MD": "---\ntitle: Page\n\"draft\" : True\n---\n\nText.\n", "upper-notebook.IPYNB": notebook(["---\n", "title: Page\n", "draft: true\n", "---\n", "\n", "Text."]),
+      "cell.ipynb": notebook("---\ntitle: Page\ndraft: true\n---\n\nText."), "metadata.ipynb": notebook("Text.", { title: "Page", draft: true })
+    };
+    const built = await buildOf("written", { "index.md": "---\ntitle: Start\nabstract: |\n  The draft: a story\n---\n\nText.\n", "guide.md": "---\n{\"title\": \"Writing a draft: a guide\"}\n---\n\nText.\n", ...drafts });
+    assert.deepEqual(built.pages.sort(), ["/", "/404.html", "/guide/"]);
+    for (const [name, field] of [["next-line", "draft:\n  true"], ["question", "? draft\n: true"]]) {
+      await assert.rejects(buildOf(name, { "index.md": "# Start\n", "page.md": `---\ntitle: Page\n${field}\n---\n\nText.\n` }), ({ stdout, stderr }) => /neither true nor false/.test(stdout + stderr), name);
+    }
+  });
+  it("keeps what follows a # in quotes, and the texts of widgets and of the JSON-LD", async () => {
+    const page = (title, key) => `---\ntitle: "${title} href='/en/'"\ntranslationKey: ${key}\n---\n\nText.\n`;
+    const built = await buildOf("keys", { "en/index.md": page("One", '"guide #1"'), "en/two.md": page("Two", "'guide #2' # the second"), "de/index.md": page("Eins", "guide #1") , "de/zwei.md": page("Zwei", '"guide #2"') }, ", languages: [en, de]");
+    assert.match(built.read("/en/two/"), /hreflang="de" href="https:\/\/example\.com\/de\/zwei\/"/);
+    assert.doesNotMatch(built.read("/en/"), /rel="alternate" hreflang="de"/);
+    const { jsonInHtml, withBasePath } = await import(join(theme, "src/html.js"));
+    assert.deepEqual(JSON.parse(withBasePath(jsonInHtml({ text: " href='/en/' </script>" }), "/docs")), { text: " href='/en/' </script>" });
+  });
+});
+
 describe("myst start", () => {
   // A copy beside the test website, as the test changes a file.
   const copy = join(test, "_start");
@@ -395,7 +450,12 @@ describe("myst start", () => {
     const part = await fetch(`${address}${video}`, { headers: { range: "bytes=0-9" } });
     assert.equal(part.status, 206);
     assert.equal((await part.arrayBuffer()).byteLength, 10);
-    assert.equal((await fetch(`${address}/en/missing/`)).status, 404);
+    assert.equal(Number((await fetch(`${address}${video}`, { method: "HEAD" })).headers.get("content-length")), (await (await fetch(`${address}${video}`)).arrayBuffer()).byteLength);
+    for (const language of ["en", "de"]) {
+      const missing = await fetch(`${address}/${language}/missing/`);
+      assert.equal(missing.status, 404);
+      assert.match(await missing.text(), new RegExp(`<html lang="${language}">`));
+    }
   });
 
   it("shows drafts", async () => {

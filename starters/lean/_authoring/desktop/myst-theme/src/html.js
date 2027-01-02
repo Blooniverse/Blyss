@@ -17,6 +17,14 @@ export const timeOf = date => (date ? `<time datetime="${escapeHtml(date)}">${es
 const located = /(\s(?:href|src|poster|action|data-(?:css|module|index|library(?:-hls|-dash)?))=["'])\/(?!\/)/g;
 export const withBasePath = (html, basePath) => (basePath ? html.replace(located, `$1${basePath}/`) : html);
 
+// The text of a piece of HTML that Myst has made, such as a source of the bibliography.
+const named = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0" };
+export const textOfHtml = html => html.split(/<[^>]*>/).join("").replace(/&(?:#x([\da-f]+)|#(\d+)|(\w+));/gi, (reference, hex, number, name) =>
+  (name ? named[name] ?? reference : String.fromCodePoint(hex ? parseInt(hex, 16) : Number(number)))).trim();
+
+// JSON for a script element: "</script>" would end it, and withBasePath would take href='/a' in a text for an address.
+export const jsonInHtml = (data, space) => JSON.stringify(data, null, space).replace(/[<>&'\u2028\u2029]/g, character => `\\u${character.charCodeAt(0).toString(16).padStart(4, "0")}`);
+
 // An address of a file with a "%" or a "#" in its name, as a browser needs it.
 export const encodePath = path => path.split("/").map(encodeURIComponent).join("/");
 

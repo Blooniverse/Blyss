@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { escapeHtml } from "./html.js";
+import { escapeHtml, jsonInHtml } from "./html.js";
 
 // The components are those of Blyss (see scripts/sync.js): each folder holds a template, a module that fills
 // it from its settings and its text, and what the browser loads.
@@ -32,6 +32,5 @@ export function renderComponent(name, { settings = {}, content = "", words = {},
 // Myst has already read a widget: its module, its stylesheet and its data are files and values of the page.
 export const widgetSettings = ({ esm, css, model, class: names }) => ({
   module: escapeHtml(esm), css: escapeHtml(css ?? ""), class: escapeHtml(names ?? ""),
-  // The data lie in a script element, which "</script>" would end.
-  data: JSON.stringify(model ?? {}).replaceAll("<", "\\u003c")
+  data: jsonInHtml(model ?? {})
 });

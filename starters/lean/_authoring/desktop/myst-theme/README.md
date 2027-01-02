@@ -67,7 +67,7 @@ Without the option `url`, the website has no sitemap, feeds, JSON-LD or canonica
 
 - **Languages**: the address of a page starts at the folder of its language, as in Blyss. `_content/en/books/demo/index.md` becomes `/en/books/demo/`. The first language of `languages` is the default. Leave the option out for a website with one language.
 - **Translations**: texts with the same `translationKey` translate each other.
-- **Drafts**: a text with `draft: true` shows in `start` and is left out of `build --html`, with its source and its images. This needs the plugin.
+- **Drafts**: a text with `draft: true` shows in `start` and is left out of `build --html`, with its source and its images. As in Blyss, a value other than `true` or `false` stops the build. This needs the plugin, which reads the front matter between lines of `---` at the start of a file.
 - **Posts**: a file in a folder named `posts` is a post. Posts appear at `/en/posts/` and in `/en/feed.xml`, newest first.
 - **Tags**: the `tags` in the front matter make the tag cloud at `/en/tags/` and a page for each tag.
 - **Directives**: the plugin adds `{componentMediaPlayer}`, `{componentVideoPlayer}`, `{componentAudioPlayer}`, `{componentGallery}`, `{componentSlider}`, `{contribution}` and `{recentPosts}`.

@@ -1,4 +1,5 @@
 import { escapeHtml, timeOf } from "./html.js";
+import { labelsOf } from "./labels.js";
 import { listable, newestFirst, tagsOf } from "./site.js";
 
 // A list is no article, and neither is the start page of a language.
@@ -43,7 +44,7 @@ export const renderRecentPosts = (site, language) => listOf(newestFirst(listable
 // The lists of a language, each a page with its HTML: the posts, the tags as a cloud and the texts of each tag. Long
 // ones go on at page/2/ and so on. A language without posts or without tags has no such list.
 export function createLists(site, language) {
-  const { labels } = site.pages.find(page => page.language === language);
+  const labels = labelsOf(language);
   const size = site.options.page_size ?? 10;
   const tags = tagsOf(site, language);
   const bySlug = new Map(tags.map(tag => [tag.slug, tag]));

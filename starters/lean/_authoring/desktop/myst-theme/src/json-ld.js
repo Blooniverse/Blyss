@@ -1,4 +1,4 @@
-import { encodePath } from "./html.js";
+import { encodePath, jsonInHtml } from "./html.js";
 import { contentTypeOf } from "./lists.js";
 
 // JSON-LD of a page: one @graph with the publisher, the website, the page and, for a post or a doc, its article, as in
@@ -73,5 +73,4 @@ export function createJsonLd(site, page, { trail = [], translations = [], tags =
   return { "@context": "https://schema.org", "@graph": [...graph, ...nodes.values()] };
 }
 
-// Unicode escapes keep "</script>" in a value from ending the element.
-export const renderJsonLd = data => `<script type="application/ld+json">\n${JSON.stringify(data, null, 2).replaceAll("<", "\\u003c").replaceAll(">", "\\u003e").replaceAll("&", "\\u0026")}\n</script>`;
+export const renderJsonLd = data => `<script type="application/ld+json">\n${jsonInHtml(data, 2)}\n</script>`;
