@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { execFile, spawn } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createServer as createWebServer } from "node:http";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -418,6 +419,37 @@ describe("drafts and keys in the front matter", () => {
     assert.doesNotMatch(built.read("/en/"), /rel="alternate" hreflang="de"/);
     const { jsonInHtml, withBasePath } = await import(join(theme, "src/html.js"));
     assert.deepEqual(JSON.parse(withBasePath(jsonInHtml({ text: " href='/en/' </script>" }), "/docs")), { text: " href='/en/' </script>" });
+  });
+});
+
+// The files that a release brings, loaded from an address as a website without Blyss does.
+describe("the theme and its plugin from a release", () => {
+  it("builds a website with both tools", async () => {
+    const files = join(output, "release");
+    await promisify(execFile)(join(test, "../../scripts/pack-myst-theme.sh"), [files]);
+    const served = new Map(readdirSync(files).map(name => [`/${name}`, readFileSync(join(files, name))]));
+    assert.deepEqual([...served.keys()].sort(), ["/blyss-myst-plugin.mjs", "/blyss-myst-theme.zip"]);
+    const server = createWebServer((request, response) => {
+      const content = served.get(request.url);
+      response.writeHead(content ? 200 : 404).end(content);
+    });
+    await new Promise(resolve => server.listen(0, "localhost", resolve));
+    try {
+      const address = `http://localhost:${server.address().port}`;
+      const cwd = join(output, "elsewhere");
+      mkdirSync(cwd);
+      writeFileSync(join(cwd, "index.md"), "---\ntitle: Start\ntags: [one]\n---\n\n```{componentSlider}\n:end: 10\nA slider.\n```\n");
+      writeFileSync(join(cwd, "myst.yml"), `version: 1\nproject:\n  title: Elsewhere\n  plugins: ["${address}/blyss-myst-plugin.mjs"]\n` +
+        `site:\n  template: ${address}/blyss-myst-theme.zip\n  options: {url: "https://example.com", folders: true}\n`);
+      for (const name of ["myst", "jupyter-book"]) {
+        const built = await build(name, {}, cwd);
+        assertLinks(built);
+        assert.match(built.read("/"), /<component-slider/);
+        assert.ok(built.pages.includes("/tags/one/"));
+      }
+    } finally {
+      server.close();
+    }
   });
 });
 
