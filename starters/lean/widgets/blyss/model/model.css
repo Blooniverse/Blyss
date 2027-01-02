@@ -1,0 +1,12 @@
+/* The styles of the widget in model.mjs, which reach nothing else on the page. */
+.model { position: relative; margin: 0; border-radius: .5em; overflow: hidden; color: #1d2b36; background: linear-gradient(#cfe3ee, #f3ece0); text-align: start; }
+.model:fullscreen { display: flex; flex-direction: column; border-radius: 0; }
+canvas { display: block; width: 100%; aspect-ratio: 16 / 10; min-height: 18em; max-height: 70vh; cursor: grab; touch-action: pan-y; }
+.model:fullscreen canvas { flex: 1; min-height: 0; max-height: none; aspect-ratio: auto; touch-action: none; }
+canvas:active { cursor: grabbing; }
+figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .4em .6em; padding: .5em .8em; font-size: .85em; }
+figcaption span { margin-inline-end: auto; }
+button { min-width: 2.4em; min-height: 2.2em; padding: .15em .7em; border: 1px solid #7c93a3; border-radius: 1em; font: inherit; color: inherit; background: #ffffffb0; cursor: pointer; }
+button:hover { border-color: #1d2b36; background: #fff; }
+:focus-visible { outline: 2px solid #005180; outline-offset: -2px; }
+@media (max-width: 30em) { figcaption span { flex-basis: 100%; } }
