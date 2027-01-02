@@ -545,3 +545,73 @@ describe("the solar system of the starter", () => {
     }
   });
 });
+
+describe("the widget of the starter for 3D models", () => {
+  let readModel;
+  let addressOf;
+  before(async () => ({ readModel, addressOf } = await import(pathToFileURL(join(starter, "widgets", "blyss", "model", "model.mjs")).href)));
+
+  // A file of glTF with one triangle, in a node that moves it, turns it a quarter and mirrors it.
+  const pack = (changes = {}) => {
+    const binary = Buffer.alloc(80);
+    [0, 0, 0, 2, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1].forEach((value, at) => binary.writeFloatLE(value, at * 4));
+    [0, 1, 2].forEach((value, at) => binary.writeUInt16LE(value, 72 + at * 2));
+    const json = {
+      asset: { version: "2.0" }, scenes: [{ nodes: [0] }], buffers: [{ byteLength: 80 }],
+      nodes: [{ translation: [10, 0, 0], children: [1] }, { rotation: [0, 0, Math.SQRT1_2, Math.SQRT1_2], scale: [1, 1, -1], mesh: 0 }],
+      meshes: [{ primitives: [{ attributes: { POSITION: 0, NORMAL: 1 }, indices: 2, material: 0 }] }],
+      materials: [{ pbrMetallicRoughness: { baseColorFactor: [1, 0, 0, 1], metallicFactor: 0 } }],
+      bufferViews: [{ buffer: 0, byteLength: 72 }, { buffer: 0, byteOffset: 72, byteLength: 6 }],
+      accessors: [{ bufferView: 0, componentType: 5126, count: 3, type: "VEC3" }, { bufferView: 0, byteOffset: 36, componentType: 5126, count: 3, type: "VEC3" },
+        { bufferView: 1, componentType: 5123, count: 3, type: "SCALAR" }], ...changes
+    };
+    let text = JSON.stringify(json);
+    text = text.padEnd(Math.ceil(Buffer.byteLength(text) / 4) * 4);
+    const chunk = (kind, content) => { const head = Buffer.alloc(8); head.writeUInt32LE(content.length, 0); head.writeUInt32LE(kind, 4); return Buffer.concat([head, content]); };
+    const body = Buffer.concat([chunk(0x4e4f534a, Buffer.from(text)), chunk(0x004e4942, binary)]);
+    const head = Buffer.alloc(12);
+    [0x46546c67, 2, 12 + body.length].forEach((value, at) => head.writeUInt32LE(value, at * 4));
+    return new Uint8Array(Buffer.concat([head, body])).buffer;
+  };
+  const rounded = values => [...values].map(value => Math.round(value * 1000) / 1000 + 0);
+
+  test("places the points of a model as its nodes say", () => {
+    const { parts: [part], middle, radius } = readModel(pack());
+    assert.deepEqual(rounded(part.places), [10, 0, 0, 10, 2, 0, 6, 0, 0]);
+    assert.deepEqual(rounded(part.normals), [0, 0, -1, 0, 0, -1, 0, 0, -1]);
+    assert.deepEqual([...part.triangles], [0, 1, 2]);
+    assert.deepEqual(part.colour, [1, 0, 0, 1]);
+    assert.deepEqual([rounded(middle), rounded([radius])], [[8, 1, 0], [2.236]]);
+  });
+  test("separates the triangles of strips and fans", () => {
+    const trianglesOf = mode => [...readModel(pack({
+      meshes: [{ primitives: [{ attributes: { POSITION: 0 }, indices: 2, mode }] }], bufferViews: [{ buffer: 0, byteLength: 80 }, { buffer: 0, byteOffset: 72, byteLength: 8 }],
+      accessors: [{ bufferView: 0, componentType: 5126, count: 3, type: "VEC3" }, {}, { bufferView: 1, componentType: 5123, count: 4, type: "SCALAR" }]
+    })).parts[0].triangles];
+    assert.deepEqual(trianglesOf(5), [0, 1, 2, 1, 0, 2]); // the four corners are 0, 1, 2 and 0
+    assert.deepEqual(trianglesOf(6), [0, 1, 2, 0, 2, 0]);
+  });
+  test("takes only the pictures that it shows, and places them as the file says", () => {
+    const { parts: [part], pictures } = readModel(pack({
+      meshes: [{ primitives: [{ attributes: { POSITION: 0, TEXCOORD_0: 1 }, material: 0 }] }],
+      accessors: [{ bufferView: 0, componentType: 5126, count: 3, type: "VEC3" }, { bufferView: 0, componentType: 5126, count: 3, type: "VEC2" }],
+      materials: [{ normalTexture: { index: 0 }, emissiveTexture: { index: 1 }, emissiveFactor: [1, 1, 1],
+        pbrMetallicRoughness: { baseColorTexture: { index: 2, extensions: { KHR_texture_transform: { offset: [.5, 0], rotation: Math.PI / 2, scale: [3, 1] } } } } }],
+      textures: [{ source: 0 }, { source: 1 }, { source: 2 }], images: [{ uri: "bumps.png" }, { bufferView: 0, mimeType: "image/png" }, { bufferView: 0, mimeType: "image/png" }]
+    }));
+    assert.deepEqual([[...pictures.keys()].sort(), part.picture, part.lamp], [[1, 2], 2, 1]);
+    assert.deepEqual([rounded(part.lampCorners), rounded(part.corners)], [[0, 0, 0, 2, 0, 0], [.5, 0, 2.5, 0, .5, 0]]);
+  });
+  test("names what it cannot read", () => {
+    assert.throws(() => readModel(new TextEncoder().encode("solid of an STL file, long enough").buffer), /no \.glb file/);
+    assert.throws(() => readModel(pack({ extensionsRequired: ["KHR_draco_mesh_compression"] })), /KHR_draco_mesh_compression.*without compression/);
+    assert.throws(() => readModel(pack({ buffers: [{ byteLength: 80, uri: "model.bin" }] })), /another file/);
+    assert.throws(() => readModel(pack({ scenes: [{ nodes: [] }] })), /no surfaces/);
+  });
+  test("finds a file of the website, also below a path", () => {
+    const at = base => addressOf("/assets/chair.glb", `${base}/widgets/blyss/model/model.mjs`);
+    assert.equal(at("https://example.com"), "https://example.com/assets/chair.glb");
+    assert.equal(at("https://example.com/docs"), "https://example.com/docs/assets/chair.glb");
+    assert.equal(addressOf("https://other.example/chair.glb", "https://example.com/widgets/blyss/model/model.mjs"), "https://other.example/chair.glb");
+  });
+});

@@ -299,6 +299,11 @@
   existing website can copy the folder from the starter. A website of Myst
   without Blyss can load the theme from `blyss-myst-theme.zip` and its plugin
   from `blyss-myst-plugin.mjs`, which each release brings.
+- **3D models**: a new widget of the starter, `widgets/blyss/model/`, shows a
+  model from Blender or another program that exports GLTF 2.0 as `.glb`. The
+  Demo Book shows a lighthouse with it and says how to use a model of one's
+  own. It also says how to show a scene of K3D-jupyter. An existing website can
+  copy the directory from the starter.
 - **Security policy**: `SECURITY.md` says how to report a vulnerability in
   private, what Blyss trusts and what counts as a vulnerability.
 - **Search**: the search field of the top bar works. The build writes an
