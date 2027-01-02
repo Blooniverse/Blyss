@@ -38,6 +38,10 @@ options:
     integer: true
     min: 1
     description: The number of posts on a page of a list; 10 unless set
+  - type: choice
+    id: tag_order
+    choices: [alphabetical, author]
+    description: Whether a text shows its tags from A to Z or as its front matter has them; "alphabetical" unless set
   - type: string
     id: margin
     description: The margin at the sides of the page, such as "2rem"; "2vmin" unless set

@@ -110,6 +110,14 @@ describe("a website with Myst", () => {
     assert.match(built.read("/en/"), /2026-12-03<\/time> <a href="\/en\/posts\/261203-post-3\/">Post 3<\/a>/);
   });
 
+  it("shows the tags of a text from A to Z, not in the order of its front matter", () => {
+    const expected = ["alpha", "Über uns"];
+    const html = built.read("/en/guide/syntax/");
+    const card = /<a href="\/en\/guide\/syntax\/">[\s\S]*?<p class="post-card-tags">(.*?)<\/p>/.exec(built.read("/en/tags/alpha/"))[1];
+    for (const shown of [html, card]) assert.deepEqual([...shown.matchAll(/rel="tag">([^<]*)</g)].map(([, name]) => name), expected);
+    assert.deepEqual(graphOf(html).filter(node => node["@type"] === "DefinedTerm").map(({ name }) => name), expected);
+  });
+
   it("describes a text in JSON-LD, whose references all have a node", () => {
     const html = built.read("/en/guide/syntax/");
     const article = nodeOf(html, "TechArticle");
@@ -207,6 +215,7 @@ site:
   parts:
     footer: footer.md
   options:
+    tag_order: author
     url: https://example.com
     language: de
     folders: true
@@ -266,7 +275,7 @@ Cited {cite:p}\`knuth1984\`.
 After the sources.
 `,
     "footer.md": "## Contact\n\nFooter[^a].\n\n[^a]: Of the footer.\n",
-    "search.md": "---\ntitle: A very long title about the search\ntags: [C, C++, C#, Python, Python 入門]\n---\n\nText.\n",
+    "search.md": "---\ntitle: A very long title about the search\ntags: [Python, C, C++, C#, Python 入門]\n---\n\nText.\n",
     "概要.md": "# 概要\n\nText.\n",
     "入門.md": "# 入門\n\nText.\n",
     "ordner/index.md": "---\ntitle: Folder\n---\n\nText.\n",
@@ -305,6 +314,9 @@ After the sources.
   });
   it("keeps tags apart that differ in a sign or a script", () => {
     for (const slug of ["c", "c-plus-plus", "c-sharp", "python", "python-入門"]) assert.ok(built.pages.includes(`/tags/${slug}/`), slug);
+  });
+  it("keeps the tags in the order of the front matter with tag_order: author", () => {
+    assert.deepEqual([...built.read("/search/").matchAll(/rel="tag">([^<]*)</g)].map(([, name]) => name), ["Python", "C", "C++", "C#", "Python 入門"]);
   });
   it("shows a hidden post at its address alone", () => {
     assert.ok(built.pages.some(page => page.endsWith("/secret/")));

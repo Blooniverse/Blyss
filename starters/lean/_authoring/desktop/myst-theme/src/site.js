@@ -169,7 +169,9 @@ export const newestFirst = pages => [...pages].sort((left, right) => (timeOf(rig
 // What the lists, the feeds and the tags of a language show: a page that the table of contents hides has an address alone.
 export const listable = (site, language) => site.pages.filter(page => page.language === language && !page.hidden);
 
-// The tags of a language, each with its texts and the spelling of the newest.
+// The tags of a language from A to Z, each with its texts and the spelling of the newest. Unless the option
+// tag_order is "author", it puts those of each page in the same order, for its details, its card, the feed, the JSON-LD
+// and the search.
 export function tagsOf(site, language) {
   const tags = new Map();
   for (const page of newestFirst(listable(site, language))) {
@@ -178,7 +180,12 @@ export function tagsOf(site, language) {
       tags.get(slug).pages.push(page);
     }
   }
-  return [...tags.values()].sort((left, right) => left.name.localeCompare(right.name, language));
+  const sorted = [...tags.values()].sort((left, right) => left.name.localeCompare(right.name, language));
+  if (site.options.tag_order === "author") return sorted;
+  const places = new Map(sorted.map(({ slug }, index) => [slug, index]));
+  const placeOf = ({ slug }) => places.get(slug) ?? places.size;
+  for (const page of site.pages.filter(page => page.language === language)) page.tags.sort((left, right) => placeOf(left) - placeOf(right));
+  return sorted;
 }
 
 // The navigation of a language as a tree, in the order of the table of contents of Myst. Posts are in their own list.

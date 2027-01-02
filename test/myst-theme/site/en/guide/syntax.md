@@ -8,7 +8,7 @@ authors:
   - name: Ada Lovelace
     orcid: 0000-0002-1825-0097
     affiliations: [Analytical Engines]
-tags: [alpha, Über uns]
+tags: [Über uns, alpha]
 ---
 
 ## Text

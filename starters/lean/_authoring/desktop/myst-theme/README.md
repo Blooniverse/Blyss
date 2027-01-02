@@ -69,7 +69,7 @@ Without the option `url`, the website has no sitemap, feeds, JSON-LD or canonica
 - **Translations**: texts with the same `translationKey` translate each other.
 - **Drafts**: a text with `draft: true` shows in `start` and is left out of `build --html`, with its source and its images. As in Blyss, a value other than `true` or `false` stops the build. This needs the plugin, which reads the front matter between lines of `---` at the start of a file.
 - **Posts**: a file in a folder named `posts` is a post. Posts appear at `/en/posts/` and in `/en/feed.xml`, newest first.
-- **Tags**: the `tags` in the front matter make the tag cloud at `/en/tags/` and a page for each tag.
+- **Tags**: the `tags` in the front matter make the tag cloud at `/en/tags/` and a page for each tag. A text shows its tags from A to Z. To show them in the order of its front matter, set the option `tag_order: author` in `myst.yml`; Myst does not read `tags.order` in `blyss.config.js`.
 - **Directives**: the plugin adds `{componentMediaPlayer}`, `{componentVideoPlayer}`, `{componentAudioPlayer}`, `{componentGallery}`, `{componentSlider}`, `{contribution}` and `{recentPosts}`.
 
 [`template.yml`](template.yml) lists all options, such as `publisher`, `logo`, `favicon`, `style`, `margin` and `hide_search`.
