@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-02
 order: 6
 translationKey: myst-to-and-back
 tags: [myst, markdown, jupyter, front matter]
@@ -54,9 +55,29 @@ Blyss takes no notice of `myst.yml`, the link or `_build/`: `npx blyss build` wo
 - **As it is**: Markdown, callouts, figures, formulae, grids, cards, footnotes, labels, references, citations and diagrams with `{mermaid}`. Widgets carry over as well if they are finished modules (`.mjs` or `.js`) of a single file.
 - **After one step**: Myst makes no modules of the sources of widgets, such as `widgets/counter.jsx`. Make a finished one yourself, as in [One widget for Blyss and Myst](/en/books/blyss/components/widgets-with-packages/#one-widget-for-blyss-and-myst).
 - **With a message**: Myst leaves out the fields that only Blyss has, such as `translationKey`.
-- **Not at all**: components such as `{componentGallery}`, `{contribution}` and `{recentPosts}`. Myst reports an unknown directive and shows its source. A [plugin](https://mystmd.org/guide/javascript-plugins) of the same name could show them.
+- **Not at all**: components such as `{componentGallery}`, `{contribution}` and `{recentPosts}`. Myst reports an unknown directive and shows its source. A [plugin](https://mystmd.org/guide/javascript-plugins) of the same name can show them, such as that of the theme below.
 - **Links between docs**: Blyss writes `/en/books/demo/writing/`, but Myst gives its pages addresses of its own. Such a link therefore leads nowhere in Myst. If the text moves for good, rewrite the links as links to files – as in `[Writing](./writing/index.md)`.
 - **The order of the docs**: Myst sorts them by file name. For your own order, list the files in `toc` with one `file` each.
+
+### With the look of your website
+
+The starter brings a theme for Myst and Jupyter Book 2, in `_authoring/desktop/myst-theme/`. Blyss itself does not use it: Myst and Jupyter Book load it from there, as `myst.yml` tells them. It is experimental. With it, both tools show your texts in the look of the starter: with every language, posts, a tag cloud, feeds, structured data, the search and the players. The addresses start at the language as in Blyss, so links such as `/en/books/demo/writing/` work too.
+
+Name the theme and its plugin in `myst.yml`:
+
+```yaml
+project:
+  plugins:
+    - _authoring/desktop/myst-theme/plugin/blyss.mjs
+site:
+  template: _authoring/desktop/myst-theme
+  options:
+    url: https://example.com
+    folders: true
+    languages: [en, de]
+```
+
+The plugin also keeps drafts out of `build --html`; without it, Myst publishes them. The `README.md` of the theme shows a complete `myst.yml` and names the limits. One of them is that the outputs of notebooks do not show.
 
 ## Bring a text from Myst to Blyss
 

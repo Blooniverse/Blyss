@@ -66,3 +66,15 @@ jobs:
     - run: npm ci
     - run: scripts/compare-markdown.sh --test
     - run: node --test test/*.test.js
+
+  # The theme for Myst in the starter, with the versions of mystmd and Jupyter Book that scripts/test-myst-theme.sh names.
+  # Not a required check: the two come from elsewhere, and a fault of theirs blocks no merge.
+  myst-theme:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24.x
+    - run: scripts/test-myst-theme.sh

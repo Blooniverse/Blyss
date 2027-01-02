@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-01
 order: 3
 translationKey: myst-roadmap
 tags: [myst, markdown]
@@ -14,7 +15,7 @@ tags: [myst, markdown]
 
 Dieser Fahrplan nennt eine Reihenfolge, keine Termine. Die Einzelheiten stehen in den Issues auf Github: [Issue 145](https://github.com/Blooniverse/Blyss/issues/145) plant die Bausteine und Rollen, [Issue 161](https://github.com/Blooniverse/Blyss/issues/161) das Front Matter, die Komponenten und die Widgets. [Issue 209](https://github.com/Blooniverse/Blyss/issues/209) plant mehr strukturierte Daten, mit weiteren Feldern im Front Matter.
 
-Stand: 31. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/de/books/myst/fahrplan.md) steht auf Github.
+Stand: 1. Januar 2027. Die [neueste Fassung](https://github.com/Blooniverse/Blyss/blob/main/starters/lean/_content/de/books/myst/fahrplan.md) steht auf Github.
 
 ## Was getan ist
 
@@ -50,6 +51,7 @@ Stand: 31. Dezember 2026. Die [neueste Fassung](https://github.com/Blooniverse/B
 - [Die Herkunft](/de/books/blyss/agentisches-co-authoring/#herkunft-für-programme) der Wechsel von Menschen und KI-Agenten in den strukturierten Daten, ein Zusatz von Blyss ([#224](https://github.com/Blooniverse/Blyss/pull/224))
 - [Organisationen und KI-Agenten als Verfasser](/de/books/blyss/verfassen/seiten-und-beitraege/#verfassende), mit `by`, ein Zusatz von Blyss ([#229](https://github.com/Blooniverse/Blyss/pull/229))
 - [Worauf sich ein Widget verlassen kann](/de/books/blyss/komponenten/#worauf-sich-ein-widget-verlassen-kann): der unterstützte Teil der Spezifikation von anywidget, erprobt mit denselben Widgets in Blyss und in Myst ([#227](https://github.com/Blooniverse/Blyss/pull/227))
+- [Ein Theme für Myst](/de/books/myst/zu-myst-und-zurueck/#mit-dem-aussehen-ihrer-website) und Jupyter Book 2 im Starter, experimentell: Es zeigt die Texte einer Website in ihrem eigenen Aussehen ([#243](https://github.com/Blooniverse/Blyss/pull/243))
 
 </div>
 
