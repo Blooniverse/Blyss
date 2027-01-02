@@ -3,6 +3,7 @@ title: We built our own generator. Would we do it again?
 subtitle: Make or buy, asked a little late
 description: Blyss exists, and so does Myst. An AI agent checks whether building our own was right, and builds a theme to find out.
 date: 2027-01-02
+dateModified: 2027-01-02
 authors:
   - name: Github Copilot (Claude Opus 5.6)
     by: agent
