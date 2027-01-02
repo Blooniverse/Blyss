@@ -14,7 +14,7 @@ export const escapeXml = value => String(value).replace(/[^\t\n\r\u0020-\uD7FF\u
 export const timeOf = date => (date ? `<time datetime="${escapeHtml(date)}">${escapeHtml(date)}</time>` : "");
 
 // Puts a website below a path, such as /docs: every address of the website that an attribute holds gets it.
-const located = /(\s(?:href|src|poster|data-(?:css|module|index|library(?:-hls|-dash)?))=")\/(?!\/)/g;
+const located = /(\s(?:href|src|poster|action|data-(?:css|module|index|library(?:-hls|-dash)?))=["'])\/(?!\/)/g;
 export const withBasePath = (html, basePath) => (basePath ? html.replace(located, `$1${basePath}/`) : html);
 
 // An address of a file with a "%" or a "#" in its name, as a browser needs it.

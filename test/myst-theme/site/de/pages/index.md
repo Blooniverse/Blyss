@@ -5,7 +5,7 @@ translationKey: home
 tags: [alpha]
 ---
 
-Siehe [die Komponenten](./guide/komponenten.md).
+Siehe [die Komponenten](../guide/komponenten.md).
 
 :::{note}
 Ein Hinweis.

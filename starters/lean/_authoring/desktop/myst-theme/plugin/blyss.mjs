@@ -1,9 +1,9 @@
 // The directives of Blyss for Myst and Jupyter Book 2: the players, the gallery, the slider, contributions and the newest
-// posts, and the fields of the front matter that Myst does not know. The theme blyss-myst-theme shows them.
+// posts, and the fields of the front matter that Myst does not know. The theme around this folder shows them.
 //
 //   project:
 //     plugins:
-//       - _authoring/desktop/blyss-myst-theme/plugin/blyss.mjs
+//       - _authoring/desktop/myst-theme/plugin/blyss.mjs
 import { readFileSync } from "node:fs";
 
 const text = { type: String };

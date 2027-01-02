@@ -19,7 +19,7 @@ Blyss is a lean multilingual (bilingual by default) static site generator for No
 | `scripts/local-testing-package.sh` | A test of the packed npm package, as its users get it |
 | `scripts/compare-markdown.sh` | Builds a website with marked and with the experimental myst-parser, and compares the output; `--test` takes the texts of `test/content/`, as the CI does |
 | `scripts/compare-widgets.js` | Runs the widgets of `test/widgets/` in Blyss and in Myst with Chrome, and compares the results with `expected.js` there |
-| `scripts/test-myst-theme.sh` | Tests the theme for Myst, `starters/lean/_authoring/desktop/blyss-myst-theme/`, with the website in `test/myst-theme/` and the real `mystmd` and Jupyter Book 2 |
+| `scripts/test-myst-theme.sh` | Tests the theme for Myst, `starters/lean/_authoring/desktop/myst-theme/`, with the website in `test/myst-theme/` and the real `mystmd` and Jupyter Book 2 |
 | `scripts/showcase/` | The source of the starter's showcase illustration, with texts, and `outline.js`, which turns them into outlines |
 | `scripts/hero-media/` | The source of the media of the starter's player "Blyss in under a minute": scenes in HTML, and `render.js`. This script renders them as videos and images with Chrome and ffmpeg |
 | `blyss.config.js` | Only a preview of the starter: it builds `starters/lean/` into `public/` |
@@ -146,12 +146,12 @@ Blyss depends on marked, Temml and highlight.js – none of which has dependenci
   - **A new doc** gets the day of its addition as its `date`. It also gets the `authors` of the other docs: a group with `name: Blooniverse`, `by: organization`, `url: https://blooniverse.com` and `github: Blooniverse`.
   - **A changed doc** keeps its `date` and gets the day of the change as its `dateModified`, below `date`. It needs none while its `date` is still to come, or if readers do not see the change (such as a new `order` alone).
   - **A doc that shows its own front matter, byline or JSON-LD** as an example, such as `search-engines-and-ai.md` in the demo book, gets the new date there too.
-- Keep the two Marktext themes in `starters/lean/_authoring/desktop/marktext/` in line with the starter's `static/assets/css/main.css`. They repeat the look of the texts for [Marktext](https://marktext.me/docs/export-themes): `blyss.css` for its exports and `blyss-editor.css` for its window:
+- Keep the two Marktext themes in `starters/lean/_authoring/desktop/marktext-theme/` in line with the starter's `static/assets/css/main.css`. They repeat the look of the texts for [Marktext](https://marktext.me/docs/export-themes): `blyss.css` for its exports and `blyss-editor.css` for its window:
   - **Update them** in the same pull request as a medium or large change to that look. Examples are a new palette, other fonts or restyled headings. The same goes for a change to the architecture of the stylesheet, such as renamed custom properties or a split into several files.
   - **Leave them** for small corrections. Leave them also for what Marktext does not show (such as the top bar, the overlay or the components).
   - **Before a release**, compare the themes with `main.css`: small corrections can add up.
   - **Test them** in Marktext: export a text as HTML and as PDF with the theme "Blyss". Paste `blyss-editor.css` into the field "Custom CSS" of the preferences.
-- Keep the theme for Myst in `starters/lean/_authoring/desktop/blyss-myst-theme/` in line with the starter. It holds copies of `main.css`, of scripts, of components and of labels. Change the originals, then run `node starters/lean/_authoring/desktop/blyss-myst-theme/scripts/sync.js`; `test/myst-theme.test.js` fails until then. After a change to the theme itself or to the version of `mystmd`, run `scripts/test-myst-theme.sh`.
+- Keep the theme for Myst in `starters/lean/_authoring/desktop/myst-theme/` in line with the starter. It holds copies of `main.css`, of scripts, of components and of labels. Change the originals, then run `node starters/lean/_authoring/desktop/myst-theme/scripts/sync.js`; `test/myst-theme.test.js` fails until then. After a change to the theme itself or to the version of `mystmd`, run `scripts/test-myst-theme.sh`.
 - Add an entry to `CHANGELOG.md`, in the section of the unreleased version: `- **Topic**: what changed`. It goes under `### Breaking changes`, `### New features`, `### Changes` or `### Fixes`; these headings keep this order, so add a missing one in its place.
 - Leave `version` in `package.json`, the date of a version in `CHANGELOG.md` and the releases to the maintainer: `cd-prod-publish-npm.yml` publishes a Github release to npm.
 

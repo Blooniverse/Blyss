@@ -11,9 +11,9 @@ import { promisify } from "node:util";
 
 const test = dirname(fileURLToPath(import.meta.url));
 const site = join(test, "site");
-const theme = join(test, "../../starters/lean/_authoring/desktop/blyss-myst-theme");
+const theme = join(test, "../../starters/lean/_authoring/desktop/myst-theme");
 const tool = name => join(process.env.MYST_TOOLS, "node_modules/.bin", name);
-const output = mkdtempSync(join(tmpdir(), "blyss-myst-theme-"));
+const output = mkdtempSync(join(tmpdir(), "myst-theme-"));
 after(() => rmSync(output, { recursive: true, force: true }));
 
 // Builds the test website with a tool and returns its files and what the tool said.
@@ -141,6 +141,9 @@ describe("a website with Myst", () => {
     const { records } = JSON.parse(built.read("/blyss-theme/search/en.json"));
     assert.ok(records.every(({ url }) => url.startsWith("/en/")));
     assert.deepEqual(records.find(({ type, url }) => type === "lvl1" && url === "/en/guide/syntax/").tags, ["alpha", "Über uns"]);
+    // The heading gives its name to the callout of this label (see "shows every block").
+    assert.equal(records.find(({ type, hierarchy }) => type === "lvl3" && hierarchy.lvl3 === "Twice").url, "/en/guide/syntax/#twice-1");
+    assert.equal(JSON.parse(built.read("/myst.xref.json")).references.find(({ kind, identifier }) => kind === "heading" && identifier === "twice").html_id, "twice-1");
     assert.match(built.read("/robots.txt"), /Sitemap: https:\/\/example\.com\/sitemap\.xml/);
   });
 
@@ -328,6 +331,27 @@ After the sources.
     assert.ok(!JSON.stringify(graphOf(built.read("/below/"))).includes("outside"));
   });
   it("keeps the search beside a page named search", () => assert.ok(JSON.parse(built.read("/blyss-theme/search/de.json")).records.length));
+});
+
+// Each language has two start pages, in either order of the table of contents.
+describe("a website with an index.md and a pages/index.md", () => {
+  it("keeps both at the addresses of their files", async () => {
+    const cwd = join(output, "two");
+    const order = { en: ["index", "pages/index"], de: ["pages/index", "index"] };
+    const files = { "myst.yml": `version: 1\nproject:\n  title: Two\n  toc:\n${Object.entries(order).flatMap(([language, names]) => names.map(name => `    - file: ${language}/${name}.md\n`)).join("")}` +
+      `site:\n  template: ${theme}\n  options: {folders: true, languages: [en, de], url: "https://example.com"}\n` };
+    for (const [language, names] of Object.entries(order)) for (const name of names) files[`${language}/${name}.md`] = `# ${language} ${name}\n\nText.\n`;
+    for (const [path, content] of Object.entries(files)) {
+      mkdirSync(dirname(join(cwd, path)), { recursive: true });
+      writeFileSync(join(cwd, path), content);
+    }
+    const built = await build("myst", {}, cwd);
+    for (const language of ["en", "de"]) {
+      assert.match(built.read(`/${language}/`), new RegExp(`<h1>${language} index</h1>`));
+      assert.match(built.read(`/${language}/pages/`), new RegExp(`<h1>${language} pages/index</h1>`));
+    }
+    assert.doesNotMatch(built.log, /share the address/);
+  });
 });
 
 describe("myst start", () => {

@@ -7,7 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
-dateModified: 2027-01-01
+dateModified: 2027-01-02
 order: 6
 translationKey: myst-to-and-back
 tags: [myst, markdown, jupyter, front matter]
@@ -61,16 +61,16 @@ Blyss takes no notice of `myst.yml`, the link or `_build/`: `npx blyss build` wo
 
 ### With the look of your website
 
-The starter brings a theme for Myst and Jupyter Book 2, in `_authoring/desktop/blyss-myst-theme/`. It is experimental. With it, both tools show your texts in the look of the starter: with every language, posts, a tag cloud, feeds, structured data, the search and the players. The addresses start at the language as in Blyss, so links such as `/en/books/demo/writing/` work too.
+The starter brings a theme for Myst and Jupyter Book 2, in `_authoring/desktop/myst-theme/`. Blyss itself does not use it: Myst and Jupyter Book load it from there, as `myst.yml` tells them. It is experimental. With it, both tools show your texts in the look of the starter: with every language, posts, a tag cloud, feeds, structured data, the search and the players. The addresses start at the language as in Blyss, so links such as `/en/books/demo/writing/` work too.
 
 Name the theme and its plugin in `myst.yml`:
 
 ```yaml
 project:
   plugins:
-    - _authoring/desktop/blyss-myst-theme/plugin/blyss.mjs
+    - _authoring/desktop/myst-theme/plugin/blyss.mjs
 site:
-  template: _authoring/desktop/blyss-myst-theme
+  template: _authoring/desktop/myst-theme
   options:
     url: https://example.com
     folders: true

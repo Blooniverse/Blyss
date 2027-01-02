@@ -16,7 +16,7 @@ function addressOf({ slug, location, isIndex }, language) {
   // Myst calls the first page "index" wherever it lies, so its folder comes from its file.
   const parts = isIndex ? places.filter((part, index) => index < places.length - 1 || !/^(?:index|readme)$/i.test(part)).map(part => slugify(part) || part) : fromSlug;
   const at = parts.findIndex(part => part.toLowerCase() === language.toLowerCase());
-  return at === -1 ? withSlashes(`${language}/${parts.join("/")}`) : withSlashes([language, ...parts.slice(at + 1)].join("/"));
+  return withSlashes([language, ...parts.slice(at + 1)].join("/"));
 }
 
 // The fields of Blyss that Myst leaves out of the front matter come from the plugin (see plugin/blyss.mjs); without
@@ -88,6 +88,24 @@ export function arrangeSite({ config, project, entries, contents, search }, warn
   } else warn('Without the option "url", the website has no sitemap, feeds, JSON-LD or canonical links.');
 
   const languageIn = location => location.split("/").map(part => languages.find(key => key.toLowerCase() === part.toLowerCase())).find(Boolean);
+  // The pages with their languages and the addresses of their files. As in Blyss, pages/index.md of a language is its home
+  // page, unless an index.md in the folder of the language is.
+  const located = new Map();
+  for (const { slug } of entries) {
+    const content = contents.get(slug);
+    if (!content || (!withDrafts && isDraft(content))) continue;
+    const { location = "" } = content;
+    const { lang } = extrasOf(content);
+    const language = languages.length ? languages.find(key => key === lang) ?? languageIn(location) ?? defaultLanguage : defaultLanguage;
+    located.set(slug, { language, url: addressOf({ slug, location, isIndex: slug === project.index }, languages.length ? language : "") });
+  }
+  const urls = new Set([...located.values()].map(({ url }) => url));
+  for (const [slug, place] of located) {
+    const home = `/${place.language}/`;
+    const isStart = /(?:^|\/)pages\/(?:index|readme)\.\w+$/i.test(contents.get(slug).location ?? "");
+    if (languages.length && isStart && place.url === `${home}pages/` && !urls.has(home)) place.url = home;
+  }
+
   const pages = [];
   const byAddress = new Map();
   for (const entry of entries.filter(({ slug }) => slug !== undefined && slug !== null)) {
@@ -99,9 +117,7 @@ export function arrangeSite({ config, project, entries, contents, search }, warn
     const { location = "", frontmatter = {} } = content;
     if (!withDrafts && isDraft(content)) continue;
     const extras = extrasOf(content);
-    const language = languages.length ? languages.find(key => key === extras.lang) ?? languageIn(location) ?? defaultLanguage : defaultLanguage;
-    const isIndex = entry.slug === project.index;
-    const wanted = addressOf({ slug: entry.slug, location, isIndex }, languages.length ? language : "");
+    const { language, url: wanted } = located.get(entry.slug);
     let url = wanted;
     for (let number = 2; byAddress.has(url); number++) url = wanted === "/" ? `/page-${number}/` : `${wanted.slice(0, -1)}-${number}/`;
     if (url !== wanted) warn(`${location} and ${byAddress.get(wanted).location} share the address ${wanted}; the former gets ${url}.`);

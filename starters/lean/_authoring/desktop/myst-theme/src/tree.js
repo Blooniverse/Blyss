@@ -83,7 +83,7 @@ export function createRenderer({ page, link, warn, recentPosts = () => "", prefi
       const id = idOf(node);
       const html = `${node.enumerator ? `${escapeHtml(node.enumerator)} ` : ""}${inner(node)}`;
       // The links of a heading would nest in those of the table of contents.
-      if (id) headings.push({ depth, id, html: html.replace(/<\/?a\b[^>]*>|<sup class="footnote-ref">.*?<\/sup>|\sid="[^"]*"/g, ""), text: textOf(node) });
+      if (id) headings.push({ name: nameOf(node), depth, id, html: html.replace(/<\/?a\b[^>]*>|<sup class="footnote-ref">.*?<\/sup>|\sid="[^"]*"/g, ""), text: textOf(node) });
       return `<h${depth}${attributes({ id, class: node.class })}>${html}</h${depth}>\n`;
     },
     link: node => {

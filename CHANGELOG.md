@@ -287,12 +287,12 @@
   `npm install --save-exact markdown-it-dollarmath@0.5.0 myst-parser@1.8.1`,
   and nothing changes for other websites. The option may change or go in
   any version.
-- **Theme for Marktext**: two files in `_authoring/desktop/marktext/` of the
+- **Theme for Marktext**: two files in `_authoring/desktop/marktext-theme/` of the
   starter give Marktext the look of the starter: `blyss-editor.css` its
   window, `blyss.css` its HTML and PDF exports. The doc "Any editor you
   like" says how to install them; an existing website can copy the files
   from the starter.
-- **Theme for Myst**: `_authoring/desktop/blyss-myst-theme/` of the starter
+- **Theme for Myst**: `_authoring/desktop/myst-theme/` of the starter
   has Myst and Jupyter Book 2 show the texts of a website in the look of the
   starter, with languages, posts, a tag cloud, feeds, JSON-LD, search and the
   players. It is experimental, and its `README.md` says how to use it. An

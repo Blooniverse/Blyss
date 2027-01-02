@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests the theme for Myst in starters/lean/_authoring/desktop/blyss-myst-theme/: builds the website in test/myst-theme/site/
+# Tests the theme for Myst in starters/lean/_authoring/desktop/myst-theme/: builds the website in test/myst-theme/site/
 # with mystmd and with Jupyter Book 2, and checks the results. Needs the internet, as it installs the two in a temporary
 # folder; they are no dependencies of Blyss.
 #

@@ -193,11 +193,15 @@ export function createPages(loaded, { basePath = "", warn = () => {}, script = "
     return withBasePath(html, basePath);
   }
 
+  // The ids that the headings of each page have got, by the name that Myst has for them: of two with one name, only one
+  // keeps it (see tree.js).
+  const headingIds = new Map();
   for (const page of site.pages) {
     const { tags: known } = byLanguage.get(page.language);
     const tags = page.tags.map(({ slug }) => known.get(slug)).filter(tag => tag && listed.has(tag.url));
     const renderer = createRenderer({ page, warn, link: (url, how) => addressOf(url, page, how), recentPosts: () => renderRecentPosts(site, page.language) });
     const body = renderer.page();
+    headingIds.set(page, Map.groupBy(renderer.headings.filter(({ name }) => name), ({ name }) => name));
     const { labels } = page;
     const markdown = page.content.frontmatter?.exports?.find(({ format, url }) => format === "md" && url)?.url;
     const markdownUrl = markdown && fileOf(markdown);
@@ -238,10 +242,17 @@ export function createPages(loaded, { basePath = "", warn = () => {}, script = "
   // website, and the record of a page its description and its tags.
   if (!options.hide_search) {
     const indexes = new Map(site.allLanguages.map(language => [language, []]));
+    // The records follow the text: a heading comes before its content.
+    const seen = new Map();
     for (const record of loaded.search.records ?? []) {
-      const [, path, fragment] = /^([^#]*)(.*)$/.exec(record.url);
+      const [, path, name] = /^([^#]*)#?(.*)$/.exec(record.url);
       const page = site.byMystUrl.get(path);
       if (!page || page.hidden) continue;
+      const key = `${page.url}#${name}`;
+      if (name && record.type !== "content") seen.set(key, (seen.get(key) ?? 0) + 1);
+      const headings = headingIds.get(page).get(name) ?? [];
+      const id = (headings[(seen.get(key) ?? 1) - 1] ?? headings.at(-1))?.id ?? name;
+      const fragment = id && `#${id}`;
       indexes.get(page.language).push({ ...record, url: `${basePath}${page.url}${fragment}`, ...(record.type === "lvl1" ? { description: page.description, tags: page.tags.map(tag => tag.name) } : {}) });
     }
     for (const [language, records] of indexes) files.set(searchIndexOf(language), `${JSON.stringify({ version: "1", records })}\n`);
@@ -259,7 +270,8 @@ export function createPages(loaded, { basePath = "", warn = () => {}, script = "
   // Other projects of Myst refer to this one through these files.
   files.set("/myst.xref.json", JSON.stringify({ ...loaded.xref, references: (loaded.xref.references ?? []).filter(reference => site.byMystUrl.has(reference.url)).map(reference => {
     const target = site.byMystUrl.get(reference.url);
-    return { ...reference, url: target.url, data: reference.data?.replace(/^\/content(?=\/)/, "") };
+    const heading = reference.implicit && reference.kind === "heading" ? headingIds.get(target).get(reference.html_id ?? reference.identifier)?.[0] : undefined;
+    return { ...reference, ...(heading && heading.id !== reference.identifier ? { html_id: heading.id } : {}), url: target.url, data: reference.data?.replace(/^\/content(?=\/)/, "") };
   }) }));
   for (const [slug, content] of loaded.contents) if (site.bySlug.has(slug)) files.set(`/${slug}.json`, JSON.stringify(content));
 

@@ -1,6 +1,10 @@
 # Blyss theme for Myst and Jupyter Book 2
 
-With this theme, [Myst](https://mystmd.org/) and [Jupyter Book 2](https://jupyterbook.org/) show the texts of this website in its own look. Its pages are plain HTML that can be read without Javascript. Blyss itself neither needs nor publishes this folder: delete it if you don't use Myst.
+With this theme, [Myst](https://mystmd.org/) and [Jupyter Book 2](https://jupyterbook.org/) show the texts of this website in its own look. Its pages are plain HTML that can be read without Javascript.
+
+What Myst calls a theme is more than colours and fonts: it is the program that makes the pages, the navigation, the lists and the search. This folder also holds a plugin, with which Myst reads the directives of Blyss.
+
+Blyss itself neither needs nor publishes this folder: delete it if you don't use Myst.
 
 Status: experimental, version 0.1.0. It was tested with `mystmd` 1.15.0 and Jupyter Book 2.2.0.
 
@@ -26,7 +30,7 @@ Status: experimental, version 0.1.0. It was tested with `mystmd` 1.15.0 and Jupy
      title: My Website
      bibliography: [_content/bib/sources.bib]
      plugins:
-       - _authoring/desktop/blyss-myst-theme/plugin/blyss.mjs
+       - _authoring/desktop/myst-theme/plugin/blyss.mjs
      toc:
        - file: _content/en/books/demo/index.md
        - pattern: _content/en/books/demo/**/*.md
@@ -35,7 +39,7 @@ Status: experimental, version 0.1.0. It was tested with `mystmd` 1.15.0 and Jupy
        - pattern: _content/de/books/demo/**/*.md
        - pattern: _content/de/posts/*.md
    site:
-     template: _authoring/desktop/blyss-myst-theme
+     template: _authoring/desktop/myst-theme
      options:
        url: https://example.com
        folders: true
@@ -75,7 +79,7 @@ Without the option `url`, the website has no sitemap, feeds, JSON-LD or canonica
 The theme holds copies of the stylesheet, the scripts, the components and the labels of the website. After a change to these, copy them again:
 
 ```bash
-node _authoring/desktop/blyss-myst-theme/scripts/sync.js
+node _authoring/desktop/myst-theme/scripts/sync.js
 ```
 
 This also brings the labels of a further language, if `blyss.config.js` has one. What only this theme adds to the look is in `assets/css/theme.css`.

@@ -2,7 +2,7 @@
 // Copies what this theme shares with the website around it, unchanged: the stylesheet, the scripts, the components and the
 // words of the interface. Change these files in the website, then run this, so that the theme looks like the website:
 //
-//   node _authoring/desktop/blyss-myst-theme/scripts/sync.js [path/to/website]
+//   node _authoring/desktop/myst-theme/scripts/sync.js [path/to/website]
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";

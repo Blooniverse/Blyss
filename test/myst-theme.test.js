@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const starter = fileURLToPath(new URL("../starters/lean/", import.meta.url));
-const place = "_authoring/desktop/blyss-myst-theme";
-const directory = mkdtempSync(join(tmpdir(), "blyss-myst-theme-"));
+const place = "_authoring/desktop/myst-theme";
+const directory = mkdtempSync(join(tmpdir(), "myst-theme-"));
 after(() => rmSync(directory, { recursive: true, force: true }));
 
 // The words in src/labels/ come from the texts of the starter, whose change must not break a test.
@@ -44,4 +44,21 @@ test("Git ignores no file of the theme for Myst", () => {
   const git = (...options) => execFileSync("git", options, { cwd: website, encoding: "utf8" });
   git("init", "--quiet");
   assert.equal(git("ls-files", "--others", "--ignored", "--exclude-standard", place), "");
+});
+
+test("the theme for Myst says in English what a language lacks", async () => {
+  const website = join(directory, "french");
+  cpSync(join(starter, place), website, { recursive: true });
+  writeFileSync(join(website, "src/labels/fr.json"), JSON.stringify({ posts: "Articles", components: { componentVideoPlayer: { ariaLabel: "Lecteur" } } }));
+  const { labelsOf } = await import(pathToFileURL(join(website, "src/labels.js")));
+  const { posts, tags, components } = labelsOf("fr-CH");
+  assert.deepEqual([posts, tags, components.componentVideoPlayer.ariaLabel], ["Articles", labelsOf("en").tags, "Lecteur"]);
+  assert.equal(components.componentVideoPlayer.labelPlay, labelsOf("en").components.componentVideoPlayer.labelPlay);
+  assert.ok(components.componentGallery.next);
+});
+
+test("the theme for Myst puts every address of the website below its path", async () => {
+  const { withBasePath } = await import(pathToFileURL(join(starter, place, "src/html.js")));
+  assert.equal(withBasePath(`<a href='/en/'><img src="/a.svg"><a href="//cdn.example/x"><a href='https://example.com/'>`, "/docs"),
+    `<a href='/docs/en/'><img src="/docs/a.svg"><a href="//cdn.example/x"><a href='https://example.com/'>`);
 });

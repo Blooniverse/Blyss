@@ -5,9 +5,9 @@ What you and the agents you work with need to write the content of this website.
 - [`style-guide.md`](style-guide.md): the voice, the tone and the conventions of the website in every language.
 - [`glossary.md`](glossary.md): the terms of the website and their translations.
 - [`briefs/`](briefs/): one brief per piece of content, the task that a human gives an agent. Copy [`briefs/_template.md`](briefs/_template.md) to start one.
-- [`desktop/marktext/blyss-editor.css`](desktop/marktext/blyss-editor.css): the look of the starter for the window of Marktext. Paste it into the field "Custom CSS" of its preferences.
-- [`desktop/marktext/blyss.css`](desktop/marktext/blyss.css): a theme for the exports of Marktext, in the look of the starter. Copy it into `themes/export/` in Marktext's data folder.
-- [`desktop/blyss-myst-theme/`](desktop/blyss-myst-theme/README.md): a theme with which Myst and Jupyter Book 2 show the texts in the look of the starter. Delete it if you don't use them.
+- [`desktop/marktext-theme/blyss-editor.css`](desktop/marktext-theme/blyss-editor.css): the look of the starter for the window of Marktext. Paste it into the field "Custom CSS" of its preferences.
+- [`desktop/marktext-theme/blyss.css`](desktop/marktext-theme/blyss.css): a theme for the exports of Marktext, in the look of the starter. Copy it into `themes/export/` in Marktext's data folder.
+- [`desktop/myst-theme/`](desktop/myst-theme/README.md): a theme with which Myst and Jupyter Book 2 show the texts in the look of the starter. Delete it if you don't use them.
 
 [`AGENTS.md`](../AGENTS.md) tells an agent how to work on this website, and points it here.
 

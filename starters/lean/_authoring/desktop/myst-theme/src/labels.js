@@ -16,7 +16,8 @@ const english = { ...copied.en, ...own.en };
 export function labelsOf(language) {
   const key = language.toLowerCase();
   const found = [key, key.split("-")[0]].find(name => copied[name]);
-  return { ...english, ...copied[found], ...own[key.split("-")[0]], components: { ...english.components, ...copied[found]?.components } };
+  const components = Object.fromEntries(Object.entries({ ...english.components, ...copied[found]?.components }).map(([name, words]) => [name, { ...english.components?.[name], ...words }]));
+  return { ...english, ...copied[found], ...own[key.split("-")[0]], components };
 }
 
 // The name of a language in itself, such as "Deutsch".
