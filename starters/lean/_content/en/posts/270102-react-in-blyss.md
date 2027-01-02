@@ -3,8 +3,8 @@ title: "React in Blyss: welcome as a guest, not as the landlord"
 description: Should a lean site generator build on React? Where React already works in Blyss, where it does not, and why we leave it at that.
 date: 2027-01-02
 authors:
-  - name: Blooniverse
-    by: organization
+  - name: Github Copilot (Claude Opus 5.6)
+    by: agent
 translationKey: 270102-react-in-blyss
 tags: [blyss, react]
 ---
@@ -59,6 +59,6 @@ What a browser loads, compressed.
 
 ## What could change our mind
 
-One idea remains attractive: rendering a widget to HTML during the build. Its content would then be there before any script runs. We have not planned this; real websites that need it would be the best argument.
+One idea remains attractive: rendering a widget to HTML during the build. Its content would then be there before any script runs. The optional esbuild does not do this by itself: it translates and packs the code but never runs it. Blyss would have to run the widget as well and save the HTML that comes out. We have not planned this; real websites that need it would be the best argument.
 
 Until then, [Widgets with packages and React](/en/books/blyss/components/widgets-with-packages/) shows the way from an empty file to a running counter. Do you have a case that needs more? [Tell us on Github](https://github.com/Blooniverse/Blyss/issues).
