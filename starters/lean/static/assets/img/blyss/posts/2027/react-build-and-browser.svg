@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="250" viewBox="0 0 640 250" role="img" aria-labelledby="title desc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
+  <title id="title">From the source of a widget to the browser</title>
+  <desc id="desc">In Node.js, esbuild turns counter.jsx into counter.js. The browser loads the module and shows a button inside a page of plain HTML.</desc>
+  <rect x="1" y="1" width="638" height="248" rx="12" fill="#f8fafb" stroke="#c9d6de"/>
+  <rect x="20" y="48" width="372" height="180" rx="10" fill="#dcebf4"/>
+  <rect x="424" y="48" width="196" height="180" rx="10" fill="#fff3d6"/>
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <text x="206" y="34" fill="#005180">Node.js</text>
+    <text x="522" y="34" fill="#9a6700">Browser</text>
+  </g>
+  <g fill="#fff" stroke="#005180" stroke-width="2">
+    <rect x="36" y="94" width="96" height="88" rx="6"/>
+    <rect x="280" y="94" width="96" height="88" rx="6"/>
+  </g>
+  <rect x="166" y="112" width="80" height="52" rx="8" fill="#005180"/>
+  <g font-size="12" font-weight="700" text-anchor="middle">
+    <text x="84" y="116" fill="#005180">counter.jsx</text>
+    <text x="206" y="142" fill="#fff">esbuild</text>
+    <text x="328" y="116" fill="#005180">counter.js</text>
+  </g>
+  <path d="M52 134h56M52 148h40M52 162h50M296 134h64M296 148h64M296 162h64" stroke="#c9d6de" stroke-width="4" stroke-linecap="round"/>
+  <g fill="none" stroke="#5b6b75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M138 138h20M151 131l7 7-7 7M252 138h20M265 131l7 7-7 7M382 138h48M423 131l7 7-7 7"/>
+  </g>
+  <rect x="440" y="64" width="164" height="148" rx="6" fill="#fff" stroke="#9a6700" stroke-width="2"/>
+  <text x="522" y="84" font-size="12" font-weight="700" fill="#5b6b75" text-anchor="middle">HTML</text>
+  <path d="M456 100h132M456 114h108M456 184h132M456 198h84" stroke="#c9d6de" stroke-width="4" stroke-linecap="round"/>
+  <rect x="466" y="130" width="112" height="38" rx="19" fill="#9a6700"/>
+  <text x="522" y="154" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">+ 1</text>
+</svg>

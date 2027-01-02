@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="150" viewBox="0 0 640 150" role="img" aria-labelledby="title desc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace">
+  <title id="title">The size of React and of Preact</title>
+  <desc id="desc">Two bars, drawn to scale: React with about 70 kilobytes and Preact with about 8 kilobytes, both compressed.</desc>
+  <rect x="1" y="1" width="638" height="148" rx="12" fill="#f8fafb" stroke="#c9d6de"/>
+  <rect x="110" y="28" width="420" height="38" rx="4" fill="#005180"/>
+  <rect x="110" y="84" width="48" height="38" rx="4" fill="#9a6700"/>
+  <g font-size="15" font-weight="700">
+    <text x="96" y="52" fill="#005180" text-anchor="end">React</text>
+    <text x="96" y="108" fill="#9a6700" text-anchor="end">Preact</text>
+    <text x="542" y="52" fill="#005180">~ 70 kB</text>
+    <text x="170" y="108" fill="#9a6700">~ 8 kB</text>
+  </g>
+</svg>
