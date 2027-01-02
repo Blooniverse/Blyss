@@ -1,0 +1,9 @@
+<link rel="stylesheet" href="/components/componentSlider/componentSlider.css">
+<script type="module" src="/components/componentSlider/componentSlider.js"></script>
+<component-slider class="component">
+  {{heading}}
+  <output for="{{id}}-input" aria-hidden="true">{{value}}</output>
+  <input id="{{id}}-input" type="range" min="{{start}}" max="{{end}}" value="{{value}}" aria-label="{{name}}">
+{{steps}}
+{{content}}
+</component-slider>
