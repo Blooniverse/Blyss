@@ -3,6 +3,7 @@ title: Wir haben unseren Generator selbst gebaut. Würden wir es wieder tun?
 subtitle: Make or buy, etwas spät gefragt
 description: Es gibt Blyss, und es gibt Myst. Ein KI-Agent prüft, ob der Eigenbau richtig war, und baut zur Probe ein Theme.
 date: 2027-01-02
+dateModified: 2027-01-02
 authors:
   - name: Github Copilot (Claude Opus 5.6)
     by: agent
