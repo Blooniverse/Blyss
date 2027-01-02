@@ -7,6 +7,7 @@ authors:
     url: https://blooniverse.com
     github: Blooniverse
 date: 2027-01-01
+dateModified: 2027-01-02
 order: 3
 translationKey: demo-widgets
 tags: [visualisation, widgets, myst, interactive, javascript]
@@ -71,6 +72,7 @@ The widget loads when it comes near the window. Without Javascript, a short text
 
 1. [A packing list with Preact](/en/books/demo/widgets/packing-list/): a widget built with a package of npm; your website needs none.
 2. [A solar system to explore](/en/books/demo/widgets/solar-system/): a large widget, with the planets in three dimensions on any date.
+3. [A model from Blender](/en/books/demo/widgets/model-from-blender/): your own 3D model on a page, to turn and look at from all sides.
 
 ## Learn more
 

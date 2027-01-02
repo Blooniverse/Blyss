@@ -21,6 +21,7 @@ Blyss is a lean multilingual (bilingual by default) static site generator for No
 | `scripts/compare-widgets.js` | Runs the widgets of `test/widgets/` in Blyss and in Myst with Chrome, and compares the results with `expected.js` there |
 | `scripts/test-myst-theme.sh` | Tests the theme for Myst, `starters/lean/_authoring/desktop/myst-theme/`, with the website in `test/myst-theme/` and the real `mystmd` and Jupyter Book 2 |
 | `scripts/pack-myst-theme.sh` | Packs the theme for Myst and its plugin for websites of Myst without Blyss |
+| `scripts/lighthouse-model/` | The source of the 3D model in the Demo Book: a script for Blender, which builds and exports it |
 | `scripts/showcase/` | The source of the starter's showcase illustration, with texts, and `outline.js`, which turns them into outlines |
 | `scripts/hero-media/` | The source of the media of the starter's player "Blyss in under a minute": scenes in HTML, and `render.js`. This script renders them as videos and images with Chrome and ffmpeg |
 | `blyss.config.js` | Only a preview of the starter: it builds `starters/lean/` into `public/` |
