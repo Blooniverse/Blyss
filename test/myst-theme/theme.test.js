@@ -427,8 +427,12 @@ describe("the theme and its plugin from a release", () => {
   it("builds a website with both tools", async () => {
     const files = join(output, "release");
     await promisify(execFile)(join(test, "../../scripts/pack-myst-theme.sh"), [files]);
-    assert.deepEqual(readdirSync(files).sort(), ["blyss-myst-plugin.mjs", "blyss-myst-theme.zip"]);
-    const server = createWebServer((request, response) => response.end(readFileSync(join(files, request.url.slice(1)))));
+    const served = new Map(readdirSync(files).map(name => [`/${name}`, readFileSync(join(files, name))]));
+    assert.deepEqual([...served.keys()].sort(), ["/blyss-myst-plugin.mjs", "/blyss-myst-theme.zip"]);
+    const server = createWebServer((request, response) => {
+      const content = served.get(request.url);
+      response.writeHead(content ? 200 : 404).end(content);
+    });
     await new Promise(resolve => server.listen(0, "localhost", resolve));
     try {
       const address = `http://localhost:${server.address().port}`;
