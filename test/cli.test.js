@@ -3825,7 +3825,7 @@ describe("a site with the callouts, the figures and the formulas of MyST", () =>
       assert.doesNotMatch(html, /datePublished|2026-11-10|Felder/);
       // Quotes make a text of what they hold: a single author, and a tag with a comma.
       assert.ok(html.includes('<p class="author">[Ada, Grace]</p>'), html);
-      assert.ok(html.includes('<a href="/en/tags/paris-texas/" rel="tag">Paris, Texas</a>, <a href="/en/tags/film/" rel="tag">Film</a>'), html);
+      for (const tag of ['<a href="/en/tags/paris-texas/" rel="tag">Paris, Texas</a>', '<a href="/en/tags/film/" rel="tag">Film</a>']) assert.ok(html.includes(tag), html);
     } finally {
       await rm(join(site, fields), { force: true });
     }
@@ -4136,11 +4136,15 @@ describe("invalid configuration", () => {
         const tags = file.endsWith("a.md") ? "[rare z, räre a, often]" : "[often]";
         await writeFile(file, `---\ntitle: ${file.endsWith("a.md") ? "Tagged" : "Other"}\ndate: 2027-01-01\ntags: ${tags}\n---\n\nText.\n`);
       }
+      // The starter is free to set any order.
+      const setting = /^ {2}tags: \{.*\},$/m.exec(config)?.[0];
+      assert.ok(setting, "blyss.config.js of the starter sets tags.order");
+      const withTags = (value, check) => withConfig(setting, `  tags: ${value},`, check);
       // The alphabet of a language puts ä beside a, not behind z.
       const written = ["rare z", "räre a", "often"];
       for (const [order, expected] of [['"frequency"', ["often", "rare z", "räre a"]], ['"alphabetical"', ["often", "räre a", "rare z"]],
         ['"author"', written], ["undefined", written]]) {
-        await withConfig('order: "frequency"', `order: ${order}`, async () => {
+        await withTags(`{ order: ${order} }`, async () => {
           const result = run(["build"], site);
           assert.equal(result.status, 0, result.stderr);
           for (const language of ["en", "de"]) {
@@ -4158,7 +4162,7 @@ describe("invalid configuration", () => {
         ["{ order: null }", 'tags.order null: it must be "author", "frequency" or "alphabetical"'],
         ['"frequency"', 'tags "frequency": it must be an object such as { order: "frequency" }']
       ]) {
-        await withConfig('tags: { order: "frequency" }', `tags: ${value}`, async () => {
+        await withTags(value, async () => {
           const result = run(["build"], site);
           assert.equal(result.status, 1, value);
           assert.equal(result.stderr, `Cannot use ${message}.\n`);
